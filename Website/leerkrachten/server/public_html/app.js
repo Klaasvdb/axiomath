@@ -567,6 +567,16 @@ function pdfKnop(b, e, attrs, ...inhoud) {
    al meelezers hebben (Beheer → Dekking). Geen schoolnamen. */
 const JAREN = { 3: "3de jaar", 4: "4de jaar", 5: "5de jaar", 6: "6de jaar" };
 const graadVanJaar = (j) => (j <= 4 ? 2 : 3);
+/* Korte namen van de keuzes bij Mijn lesopdracht, voor de tabellen in Beheer → Dekking (lib.php, PROFIEL_KOEPELS). */
+const KOEPEL_KORT = { KOV: "KOV", GO: "GO!", OVSG: "OVSG", POV: "POV", VO: "VO", andere: "Andere", geen: "Geen school" };
+const lesopdrachtKort = (k, namen = {}) => KOEPEL_KORT[k] || namen[k] || k;
+/* Wat er bij VO en geen school bij de lesopdracht staat: finaliteit, leerjaren en richtingen zijn er niet verplicht. */
+const PROFIEL_UITLEG = {
+  VO: ["Kies de leerjaren en richtingen waarbij je opleiding aansluit, als dat lukt (bv. Wetenschappen-Wiskunde in het tweedekansonderwijs: 3de graad, doorstroom). Niet verplicht.",
+    "Bv. welke opleiding of modules je geeft: Wetenschappen-Wiskunde, AAV, Opfris derde graad aso …"],
+  geen: ["Geef je bijles, ben je met pensioen of help je gewoon graag mee? Welkom! Leerjaren en richtingen kies je alleen als je wil.",
+    "Bv. bijles in het 5de en 6de jaar, of wat je graag naleest."],
+};
 /* Alle richtingen als Map "<graad>|<naam>" -> finaliteit, voor een koepel (KOV, GO) of alle koepels samen. */
 function alleRichtingen(k) {
   const uit = new Map();
@@ -600,8 +610,12 @@ async function toonProfiel(q) {
   const jaarRij = h("div", { class: "chips", role: "group", "aria-label": "Leerjaren" });
   const finRij = h("div", { class: "chips", role: "group", "aria-label": "Finaliteit" });
   const lijst = h("div", { class: "richting-lijst" });
-  const opm = h("textarea", { maxlength: 500, rows: 3, placeholder: "Bv. een richting die er niet bij staat, of een optie als Wiskunde in de praktijk." });
+  const PLAATS = "Bv. een richting die er niet bij staat, of een optie als Wiskunde in de praktijk.";
+  const opm = h("textarea", { maxlength: 500, rows: 3, placeholder: PLAATS });
   opm.value = p.opmerking || "";
+  const vrij = () => (p.vrij || []).includes(k);
+  const uitleg = h("p", { class: "zacht klein", hidden: true });
+  const [jaarKop, finKop, richtKop] = ["Leerjaren waarin je wiskunde geeft", "Finaliteit", "Richtingen"].map((t) => h("p", { class: "veld-kop", "data-kop": t }, t));
   const zichtbaar = () => {
     const graden = new Set([...jaren].map(graadVanJaar));
     return [...alleRichtingen(k)].filter(([s, f]) => graden.has(Number(s.split("|")[0])) && fins.has(f));
@@ -610,9 +624,15 @@ async function toonProfiel(q) {
     koepelRij.replaceChildren(...Object.entries(p.koepels).map(([id, naam]) => chip(naam, k === id, () => { k = id; teken(); })));
     jaarRij.replaceChildren(...Object.entries(JAREN).map(([j, l]) => chip(l, jaren.has(Number(j)), () => wissel(jaren, Number(j)))));
     finRij.replaceChildren(...Object.entries(FINALITEITEN).map(([f, l]) => chip(l[0].toUpperCase() + l.slice(1), fins.has(f), () => wissel(fins, f))));
+    for (const kop of [jaarKop, finKop, richtKop]) kop.textContent = kop.dataset.kop + (vrij() ? " (niet verplicht)" : "");
+    const [tekst, plaats] = PROFIEL_UITLEG[k] || [];
+    uitleg.hidden = !tekst;
+    uitleg.textContent = tekst || "";
+    opm.placeholder = plaats || PLAATS;
     const rs = zichtbaar();
     if (!k || !jaren.size || !fins.size) {
-      lijst.replaceChildren(h("p", { class: "zacht" }, "Kies eerst je koepel, je leerjaren en je finaliteit: dan verschijnen hier de richtingen."));
+      lijst.replaceChildren(h("p", { class: "zacht" }, vrij() ? "Kies je leerjaren en je finaliteit als je wil: dan verschijnen hier de richtingen."
+        : "Kies eerst je koepel, je leerjaren en je finaliteit: dan verschijnen hier de richtingen."));
       return;
     }
     const groepen = new Map();
@@ -642,11 +662,11 @@ async function toonProfiel(q) {
   scherm("", h("div", { class: "paginakop" }, h("div", {}, h("h1", {}, nieuw ? "Welkom! Waar geef je les?" : "Mijn lesopdracht"),
       h("p", {}, "Voor welke koepel, finaliteit, leerjaren en richtingen geef je les? Zo zien we welke handboeken al nagelezen worden door wie ermee lesgeeft, en waar we nog collega's zoeken. We vragen geen schoolnaam, en collega's zien dit niet."))),
     h("div", { class: "formulier kaart profiel" },
-      h("div", { class: "veld" }, h("p", { class: "veld-kop" }, "Leerplannen van je school"), koepelRij,
-        h("button", { type: "button", class: "knop-tekst klein", onclick: ovsgPov }, "OVSG of POV?")),
-      h("div", { class: "veld" }, h("p", { class: "veld-kop" }, "Leerjaren waarin je wiskunde geeft"), jaarRij),
-      h("div", { class: "veld" }, h("p", { class: "veld-kop" }, "Finaliteit"), finRij),
-      h("div", { class: "veld" }, h("p", { class: "veld-kop" }, "Richtingen"),
+      h("div", { class: "veld" }, h("p", { class: "veld-kop" }, "Koepel of onderwijs"), koepelRij,
+        h("button", { type: "button", class: "knop-tekst klein", onclick: ovsgPov }, "OVSG of POV?"), uitleg),
+      h("div", { class: "veld" }, jaarKop, jaarRij),
+      h("div", { class: "veld" }, finKop, finRij),
+      h("div", { class: "veld" }, richtKop,
         h("input", { type: "search", placeholder: "Zoek een richting", "aria-label": "Zoek een richting", oninput: (e) => { zoek = e.target.value; teken(); } }), lijst),
       h("label", { class: "veld" }, "Nog iets? (niet verplicht)", opm),
       fout,
@@ -2059,7 +2079,7 @@ async function beheerMensen() {
 /* Welke handboeken een leerkracht in de klas heeft: een raster met per pakket een rij en per rubriek een kolom, een
    bolletje per handboek. Ingekleurd (in de kleur van de rubriek) als minstens één leerkracht een richting heeft die het
    handboek volgt (verplicht, keuze, uitbreiding of extra) in zijn koepel, en les geeft in het jaar van het handboek
-   (zonder jaar: een jaar van zijn graad). Een koepel zonder eigen indeling (OVSG, POV, andere) telt met alle koepels.
+   (zonder jaar: een jaar van zijn graad). Een koepel zonder eigen indeling (OVSG, POV, VO, andere, geen) telt met alle koepels.
    Beheer telt zelf uit de lesopdrachten (dekkingTellen); Over krijgt alleen de aantallen van de server (meelezers() in lib.php). */
 const RUBRIEK_KLEUR = { Analyse: "analyse", Algebra: "algebra", Meetkunde: "meetkunde", "Discrete wiskunde": "discreet", "Data en onzekerheid": "data" };
 function dekkingTellen(ps) {
@@ -2143,7 +2163,7 @@ async function beheerDekking() {
       const gedekt = alleInGroep.filter(([, x]) => Object.values(x).some(Boolean)).length;
       return h("details", { class: "dekking-groep", open: true },
         h("summary", { class: "sectie-kop" }, kop[0].toUpperCase() + kop.slice(1), h("span", { class: "zacht klein" }, ` · ${gedekt} van ${alleInGroep.length} richtingen met een leerkracht`)),
-        h("div", { class: "tabel-houder" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Richting"), koepels.map((k) => h("th", { class: "getal" }, k === "andere" ? "Andere" : o.koepels[k].replace(/ \(.*\)/, ""))), h("th", { class: "getal" }, "Samen"))),
+        h("div", { class: "tabel-houder" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Richting"), koepels.map((k) => h("th", { class: "getal" }, lesopdrachtKort(k, o.koepels))), h("th", { class: "getal" }, "Samen"))),
           h("tbody", {}, rs.sort(([a], [b]) => a.localeCompare(b, "nl")).map(([s, x, totaal]) => h("tr", { class: totaal ? "" : "leeg-rij" },
             h("td", {}, s.split("|")[1]), koepels.map((k) => cel(x[k])), h("td", { class: "getal" }, h("b", {}, totaal || ""))))))));
     }));
@@ -2159,7 +2179,7 @@ async function beheerDekking() {
       h("div", { class: "teller" }, h("b", {}, o.uitgesteld), h("span", {}, "later gekozen")),
       h("div", { class: "teller" }, h("b", {}, nog), h("span", {}, "nog niet gezien"))),
     h("div", { class: "dekking-rij" },
-      balken("Koepel", telOp(koepels, (p) => [p.koepel]), Object.fromEntries(koepels.map((k) => [k, { KOV: "KOV", andere: "Andere" }[k] || o.koepels[k]]))),
+      balken("Koepel", telOp(koepels, (p) => [p.koepel]), Object.fromEntries(koepels.map((k) => [k, lesopdrachtKort(k, o.koepels)]))),
       balken("Finaliteit", telOp(Object.keys(FINALITEITEN), (p) => p.finaliteiten), finLabels),
       balken("Leerjaar", telOp(Object.keys(JAREN).map(Number), (p) => p.jaren), JAREN)),
     dekkingBoeken(ps),

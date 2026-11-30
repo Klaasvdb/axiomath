@@ -813,8 +813,13 @@ function feedback_een($ik, $m, $id, $actie) {
 
 /* Lesopdracht van een leerkracht: koepel, finaliteiten, leerjaren en richtingen. Zo zien we welke koepels,
    finaliteiten, jaren en richtingen al leerkrachten hebben die meelezen (beheer/dekking), en waar het nog leeg is.
-   Wie het nog niet invulde, krijgt een vraag in de app; 'Later' stelt die een week uit. Geen schoolnamen. */
-const PROFIEL_KOEPELS = ['KOV' => 'Katholiek onderwijs (KOV)', 'GO' => 'GO!', 'OVSG' => 'OVSG', 'POV' => 'POV', 'andere' => 'Andere of weet ik niet'];
+   Wie het nog niet invulde, krijgt een vraag in de app; 'Later' stelt die een week uit. Geen schoolnamen.
+   VO en geen (bijles, gepensioneerd, sympathisant) volgen geen leerjaren en richtingen van het secundair: daar zijn
+   finaliteit, leerjaren en richtingen niet verplicht (PROFIEL_VRIJ). VO schrijft dan bij de opmerking welke opleiding. */
+const PROFIEL_KOEPELS = ['KOV' => 'Katholiek onderwijs (KOV)', 'GO' => 'GO!', 'OVSG' => 'OVSG', 'POV' => 'POV',
+  'VO' => 'Volwassenenonderwijs (CVO, tweedekansonderwijs)', 'andere' => 'Andere school of weet ik niet',
+  'geen' => 'Andere: bijles, gepensioneerd, sympathisant'];
+const PROFIEL_VRIJ = ['VO', 'geen'];
 const PROFIEL_UITSTEL = 7 * 86400;
 
 function profiel_rij($gid) { return rij('SELECT * FROM profielen WHERE gebruiker = ?', [$gid]); }
@@ -827,7 +832,7 @@ function profiel_stand($ik) {
 function json_lijst($s) { $d = json_decode((string)$s, true); return is_array($d) ? $d : []; }
 function profiel_van($ik) {
   $r = profiel_rij($ik['id']);
-  return ['koepels' => PROFIEL_KOEPELS, 'koepel' => $r['koepel'] ?? null, 'finaliteiten' => json_lijst($r['finaliteiten'] ?? ''),
+  return ['koepels' => PROFIEL_KOEPELS, 'vrij' => PROFIEL_VRIJ, 'koepel' => $r['koepel'] ?? null, 'finaliteiten' => json_lijst($r['finaliteiten'] ?? ''),
           'jaren' => json_lijst($r['jaren'] ?? ''), 'richtingen' => json_lijst($r['richtingen'] ?? ''), 'opmerking' => $r['opmerking'] ?? '',
           'ingevuld' => iso($r['ingevuld'] ?? null)];
 }
@@ -842,17 +847,19 @@ function profiel_bewaar($ik) {
   $d = body();
   $koepel = $d['koepel'] ?? '';
   if (!isset(PROFIEL_KOEPELS[$koepel])) fout('Kies de koepel van je school.');
+  $vrij = in_array($koepel, PROFIEL_VRIJ, true);
   $d['jaren'] = array_map('intval', array_filter((array)($d['jaren'] ?? []), 'is_numeric'));  // vóór $kies: fn() neemt $d nu over
   $kies = fn($veld, $mag) => array_values(array_unique(array_filter((array)($d[$veld] ?? []), fn($x) => in_array($x, $mag, true))));
   $fin = $kies('finaliteiten', ['D', 'DA', 'A']);
   $jaren = $kies('jaren', [3, 4, 5, 6]);
   sort($jaren);
-  if (!$fin) fout('Kies minstens één finaliteit.');
-  if (!$jaren) fout('Kies minstens één leerjaar.');
+  if (!$fin && !$vrij) fout('Kies minstens één finaliteit.');
+  if (!$jaren && !$vrij) fout('Kies minstens één leerjaar.');
   $bekend = bekende_richtingen();
   $richtingen = array_slice(array_values(array_unique(array_filter((array)($d['richtingen'] ?? []), fn($x) => is_string($x) && isset($bekend[$x])))), 0, 60);
   $opm = tekstveld($d, 'opmerking', 500, false);
-  if (!$richtingen && $opm === '') fout('Kies je richtingen, of schrijf bij "Nog iets?" welke richting ontbreekt.');
+  if (!$richtingen && $opm === '' && $koepel === 'VO') fout('Schrijf bij "Nog iets?" welke opleiding of modules je geeft.');
+  if (!$richtingen && $opm === '' && !$vrij) fout('Kies je richtingen, of schrijf bij "Nog iets?" welke richting ontbreekt.');
   q('INSERT INTO profielen(gebruiker, koepel, finaliteiten, jaren, richtingen, opmerking, ingevuld) VALUES (?,?,?,?,?,?,?)
      ON CONFLICT(gebruiker) DO UPDATE SET koepel = excluded.koepel, finaliteiten = excluded.finaliteiten, jaren = excluded.jaren,
        richtingen = excluded.richtingen, opmerking = excluded.opmerking, ingevuld = excluded.ingevuld',
@@ -869,7 +876,8 @@ function dekking() {
             'richtingen' => json_lijst($r['richtingen']), 'opmerking' => $r['opmerking'] ?: null, 'ingevuld' => iso($r['ingevuld'])];
   }
   $uitgesteld = (int)rij('SELECT COUNT(*) AS n FROM profielen p JOIN gebruikers g ON g.id = p.gebruiker WHERE g.actief = 1 AND p.ingevuld IS NULL AND p.uitgesteld IS NOT NULL')['n'];
-  antwoord(['accounts' => $alle, 'leerkrachten' => $actief, 'uitgesteld' => $uitgesteld, 'koepels' => PROFIEL_KOEPELS, 'profielen' => $p]);
+  antwoord(['accounts' => $alle, 'leerkrachten' => $actief, 'uitgesteld' => $uitgesteld, 'koepels' => PROFIEL_KOEPELS,
+           'vrij' => PROFIEL_VRIJ, 'profielen' => $p]);
 }
 
 /* Voor iedereen (Over): per handboek hoeveel leerkrachten het in de klas hebben, uit de lesopdrachten. Alleen

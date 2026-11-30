@@ -77,6 +77,24 @@ Zie [Ontwerp/koepels.md](Ontwerp/koepels.md) en [Handboeken/koepels.yaml](Handbo
   - GO! D/A per richting (zie hierboven).
 - **Leerplanverwijzing per pakket:** sinds de omzetting naar één bron per cursus (16 nov 2026) staan de nummers in `\lkr` als `Leerplan \pakketnaam: LPD \alleenvoor{4}{31}\alleenvoor{3}{23}…`. De macro `\doelen{…}` hierboven kan die vervangen.
 
+## Tweedekansonderwijs (CVO)
+
+Leerkrachten uit het TKO stellen hun cursussen zelf samen en vragen naar Axiomath (nov 2026). Sinds 29 nov 2026 hebben ze een eigen keuze bij *Mijn lesopdracht* (VO). Wat er verandert, volgens het voorontwerp van decreet over de onderwijskwalificaties in het volwassenenonderwijs. Op 10 juli 2026 keurde de Vlaamse Regering het een eerste keer goed, op 16 nov 2026 kwam er een protocol van akkoord. Het treedt in werking op **1 sep 2027**, maar is nog niet definitief: het advies van de Raad van State en de stemming in het Parlement komen nog.
+
+| Nu | Vanaf 1 sep 2027 | Doelen wiskunde |
+|---|---|---|
+| Algemene vorming (aso-opleidingen, bv. Wetenschappen-Wiskunde) | Algemene vorming doorstroomfinaliteit → diploma met OK4 | eindtermen + specifieke eindtermen van de doorstroomrichtingen (decreet 14 juli 2023) |
+| Aanvullende algemene vorming (AAV) | Basisvorming Arbeidsmarktfinaliteit → met een beroepsopleiding diploma met OK3 | eindtermen basisvorming A-finaliteit, 2de en 3de graad |
+| (nieuw) | Voorbereidende Vorming Hoger Onderwijs → met een beroepsopleiding diploma met OK4 | 7de jaar gericht op hoger onderwijs: een vaste module en één keuze uit vijf (in de tekst van juli o.a. SMD 6.10.02, uitgebreide analyse en algebra) |
+
+Wie vóór 1 sep 2027 start, kan tot 31 aug 2029 nog een diploma volgens het oude systeem halen. **Er is nog geen datum voor de nieuwe leerplannen:** eerst komen de opleidingsprofielen, dan de leerplannen van de projectgroep TKO en (A)AV ([Samen Volwassenenonderwijs](http://stuurgroepvo.be/tko-aav)). Bronnen: [beslissing Vlaamse Regering](https://www.vlaanderen.be/vlaamse-regering/beslissingen-van-de-vlaamse-regering/invoering-onderwijskwalificaties-volwassenenonderwijs-en-opheffing-opleiding-bedrijfsbeheer-voorontwerp-van-wijzigingsdecreet), [GO! Op Stapel 2026-20](https://pro.g-o.be/download/GOPRO-1830562155-31249), [VLOR-advies](https://www.vlor.be/adviezen/onderwijskwalificaties-het-secundair-volwassenenonderwijs-haalbaar-flexibel-en).
+
+- **Opvolgen:** het decreet (Raad van State, Parlement), de opleidingsprofielen ([kwalificatiesencurriculum.be](https://www.kwalificatiesencurriculum.be/volwassenenonderwijs): modules, lestijden, doelen per module) en de leerplannen. Welke vijf keuzemodules krijgt VVHO? Wat gebeurt er met Opfris derde graad aso?
+- **Afstemmen:** zodra de opleidingsprofielen er zijn, per module nagaan welke doorstroomhandboeken (2de en 3de graad) erbij passen. Dat kan als een eigen "koepel" VO in `koepels.yaml`, met de modules als richtingen.
+- **Arbeidsmarktfinaliteit:** de Basisvorming Arbeidsmarktfinaliteit (OK3) volgt de A-doelen van de 2de én de 3de graad. Axiomath heeft daar alleen het handboek op aanvraag van de 2de graad. Vraag uit het TKO telt mee voor de beslissing (zie Arbeidsmarktfinaliteit hierboven).
+- **VVHO:** de keuzemodule wiskunde (7de jaar gericht op hoger onderwijs) valt buiten de 2de en 3de graad. Nagaan wat de bestaande handboeken van pakket 4 al dekken.
+- **Later:** de minimumdoelen van het secundair worden afgestemd op die van het basisonderwijs (voorontwerp van decreet, 23 okt 2026; eerst de 1ste graad, vanaf 2030-2031). Het TKO volgt die doelen mee.
+
 ## Studiewijzers
 
 - Maak voor elke richting een zeer gedetailleerde studiewijzer. Dit houdt in dat les per les wordt gezegd welke theorie er wordt gezien en welke oefeningen er worden gemaakt. Hou hierbij rekening met het voorziene aantal lesuren per hoofdstuk. Onderverdeel eerst per jaar (hierin ga jij een weloverwogen keuze moeten maken welk jaar het meest geschikte is voor welke leerstof. Hou daarbij ook rekening met welke leerstof voortbouwt op andere leerstof). Bekijk hoeveel jaaruren een richting gemiddeld heeft (rond eerder naar onder af voor snipperruimte en herhalingstoetsen). Je bezorgt dus per richting twee soorten documenten: een graadoverzicht met de volgorde van de hoofdstukken, ingepland in een visuele kalender met in totaal 4 semesters, en per hoofdstuk een studiewijzer. Per koepel: de richtingen, de handboeken en de uren staan nu in `Handboeken/koepels.yaml`.
