@@ -86,7 +86,8 @@ def volgorde(code):
 
 
 def tex(tekst):
-    return tekst.replace("_", r"\_")
+    # '' zou in TeX een aanhalingsteken worden: B+S'' moet twee apostrofs blijven
+    return tekst.replace("_", r"\_").replace("''", "'{}'")
 
 
 def tekst_go(graad, label, arg):
@@ -117,6 +118,9 @@ def schrijf(gen, teksten, graad, naam):
     for tekst in teksten:
         for label, arg in OPROEP.findall(tekst):
             label = label or naam or ""
+            if label not in gezien:  # de weergave van de naam (\doelennaam in opmaak.tex)
+                gezien.add(label)
+                regels.append(rf"\doelenlabel{{{label}}}{{{tex(label)}}}")
             if (label, arg) in gezien:
                 continue
             gezien.add((label, arg))

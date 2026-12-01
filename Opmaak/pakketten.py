@@ -87,4 +87,5 @@ def kies(tekst, pakket, naam=None):
     if pakket is None:
         return tekst
     tekst = _inline(_blokken(tekst, pakket), pakket)
-    return PAKKETNAAM.sub(lambda _: naam, tekst) if naam else tekst
+    # '' zou in TeX een aanhalingsteken worden: B+S'' moet twee apostrofs blijven
+    return PAKKETNAAM.sub(lambda _: naam.replace("''", "'{}'"), tekst) if naam else tekst
