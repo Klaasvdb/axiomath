@@ -25,7 +25,12 @@ const ERNST = ['klein' => 'Klein', 'belangrijk' => 'Belangrijk', 'dringend' => '
 const STATUSSEN = ['nieuw' => 'Nieuw', 'behandeling' => 'Goedgekeurd', 'verwerkt' => 'Verwerkt', 'afgewezen' => 'Afgekeurd'];
 const ACTIES = ['ingediend' => 'Ingediend', 'bewerkt' => 'Bewerkt', 'status' => 'Status', 'reactie' => 'Antwoord', 'notitie' => 'Notitie', 'verwijderd' => 'Verwijderd', 'verplaatst' => 'Verplaatst'];
 const EDITIES = ['handboek' => 'Handboek', 'leerkracht' => 'Leerkrachtenversie', 'zelfstudie' => 'Zelfstudie',
-                 'oplossingen' => 'Oplossingen', 'uitwerkingen' => 'Uitgewerkte oplossingen'];
+                 'oplossingen' => 'Oplossingen', 'uitwerkingen' => 'Uitgewerkte oplossingen',
+                 'oefenbundel' => 'Oefenbundel', 'oefenbundel-gesorteerd' => 'Oefenbundel, gesorteerd',
+                 'oefenbundel-antwoorden' => 'Oefenbundel: antwoorden'];
+/* Zonder account: het handboek en de oefenbundel (beide versies). De antwoorden van de bundel, zoals de oplossingen,
+   alleen met een account. */
+const PUBLIEKE_EDITIES = ['handboek', 'oefenbundel', 'oefenbundel-gesorteerd'];
 date_default_timezone_set('Europe/Brussels');
 const SESSIEDUUR = 30 * 86400;
 const CODEDUUR = 30 * 86400;
@@ -244,12 +249,12 @@ function laatste() {
   if ($l === null) $l = json_bestand('laatste.json') ?? [];
   return $l;
 }
-/* $ik: wie het vraagt. Zonder account (null) alleen de editie 'handboek'. Bij het maken van feedback is er
+/* $ik: wie het vraagt. Zonder account (null) alleen de publieke edities (PUBLIEKE_EDITIES). Bij het maken van feedback is er
    altijd een account, dus daar mag $ik wegblijven. */
 function versie($h, $ik = true) {
   if (!is_string($h) || !preg_match('/^[0-9a-f]{20}$/', $h)) fout('Onbekende versie.', 404);
   $v = json_bestand("versies/$h.json") ?? fout('Onbekende versie.', 404);
-  if (!$ik && $v['editie'] !== 'handboek') fout('Meld je aan om deze editie te lezen.', 401);
+  if (!$ik && !in_array($v['editie'], PUBLIEKE_EDITIES, true)) fout('Meld je aan om deze editie te lezen.', 401);
   return $v;
 }
 function plaats_in_boek($inhoud, $pagina) {
@@ -626,8 +631,8 @@ function route() {
   if ("$m $pad" === 'GET ik') antwoord($ik ? ['id' => (int)$ik['id'], 'naam' => $ik['naam'], 'email' => $ik['email'], 'rol' => $ik['rol'],
                                                'profiel' => profiel_stand($ik)] : null);
 
-  // Zonder account: de boekenkast en de editie 'handboek' (lezen en downloaden). De andere edities
-  // (leerkrachtenversie, zelfstudie, oplossingen) en alle feedback alleen met een account.
+  // Zonder account: de boekenkast en de publieke edities, handboek en oefenbundel (lezen en downloaden). De andere
+  // edities (leerkrachtenversie, zelfstudie, oplossingen, antwoorden van de bundel) en alle feedback alleen met een account.
   if ("$m $pad" === 'GET boeken') boeken($ik);
   if ("$m $pad" === 'GET meelezers') meelezers();  // alleen aantallen per handboek, voor Over
   if ($m === 'GET' && $delen[0] === 'versie' && count($delen) === 2) {
@@ -818,7 +823,7 @@ function herstel_vraag() {
   antwoord($ok);
 }
 
-/* Zonder account: alleen de editie 'handboek' en geen tellingen van de feedback ('feedback' => null). */
+/* Zonder account: alleen de publieke edities (handboek en oefenbundel) en geen tellingen van de feedback ('feedback' => null). */
 function boeken($ik) {
   $bd = boekdata();
   $tel = [];
@@ -831,7 +836,7 @@ function boeken($ik) {
     $ed = laatste()[$b['sleutel']] ?? [];
     $b['edities'] = [];
     foreach (EDITIES as $e => $label) {
-      if (!$ik && $e !== 'handboek') continue;
+      if (!$ik && !in_array($e, PUBLIEKE_EDITIES, true)) continue;
       if (isset($ed[$e])) $b['edities'][] = ['editie' => $e, 'label' => $label, 'hash' => $ed[$e]['hash'],
                                              'paginas' => $ed[$e]['paginas'], 'gebouwd' => iso($ed[$e]['gebouwd'])];
     }
@@ -1122,7 +1127,8 @@ function bezoek_boek($ik) {
    volgende schooljaar). Daarna werkt de link niet meer, tot de leerkracht ze opnieuw activeert. Een klas die een vol
    schooljaar niet meer actief was (actief_tot meer dan een jaar geleden: op 1 september een jaar later), wordt gewist. Een geblokkeerd account: de
    klaslinks werken niet meer. */
-const KLAS_EDITIES = ['handboek', 'zelfstudie', 'oplossingen', 'uitwerkingen'];  // nooit 'leerkracht'
+const KLAS_EDITIES = ['handboek', 'zelfstudie', 'oplossingen', 'uitwerkingen',
+                      'oefenbundel', 'oefenbundel-gesorteerd', 'oefenbundel-antwoorden'];  // nooit 'leerkracht'
 const KLAS_MAX = 50;              // klassen per leerkracht
 const KLAS_REK_MAX = 60;          // handboeken in een rek
 const KLAS_REM = 100;             // ongeldige klaslinks per kwartier per IP-adres (een hele school zit soms achter één adres)

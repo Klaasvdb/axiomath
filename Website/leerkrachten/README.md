@@ -4,7 +4,7 @@ Een site waarop leerkrachten de handboeken lezen en feedback geven: **https://ax
 
 ## Zonder account
 
-Iedereen ziet de boekenkast en kan van elk handboek de editie **Handboek** lezen in de lezer of als PDF downloaden. De andere edities (leerkrachtenversie, zelfstudie, oplossingen, uitgewerkte oplossingen) en alle feedback zijn alleen voor wie aangemeld is: de server weigert ze zonder account (`versie()` en `boeken()` in `lib.php`). De enige uitzondering is een klaslink (zie *Klassen*): die toont wat de leerkracht voor zijn klas openzette, nooit de leerkrachtenversie. Aanmelden staat op `#/aanmelden`; een uitnodigingslink (`#/?code=…`) opent meteen het formulier.
+Iedereen ziet de boekenkast en kan van elk handboek de editie **Handboek** lezen in de lezer of als PDF downloaden, en ook de **Oefenbundel** (door elkaar en gesorteerd) als de cursus er een heeft (`PUBLIEKE_EDITIES` in `lib.php`). De andere edities (leerkrachtenversie, zelfstudie, oplossingen, uitgewerkte oplossingen, de antwoorden van de oefenbundel) en alle feedback zijn alleen voor wie aangemeld is: de server weigert ze zonder account (`versie()` en `boeken()` in `lib.php`). De enige uitzondering is een klaslink (zie *Klassen*): die toont wat de leerkracht voor zijn klas openzette, nooit de leerkrachtenversie. Aanmelden staat op `#/aanmelden`; een uitnodigingslink (`#/?code=…`) opent meteen het formulier.
 
 **Privacy.** De privacyverklaring staat op `#/privacy` (`toonPrivacy()` in `app.js`), voor iedereen, met een link op het aanmeldscherm, bij Uitnodiging en in Over. Ze moet kloppen met wat `lib.php` bewaart: pas ze mee aan. De naam van de verantwoordelijke en het contactadres komen uit `config.php` (`verantwoordelijke`, `contact`), niet uit de repo.
 

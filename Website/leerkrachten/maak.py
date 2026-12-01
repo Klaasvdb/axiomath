@@ -46,6 +46,11 @@ EDITIES = [
     ("zelfstudie", "zelfstudie.pdf"),
     ("oplossingen", "handboek - numerieke oplossingen.pdf"),
     ("uitwerkingen", "handboek - uitgewerkte oplossingen.pdf"),
+    # de oefenbundel (maak-pdf.py, alleen als de cursus een map oefenbundel/ heeft): de twee versies zijn publiek
+    # zoals het handboek, de antwoorden alleen met account (PUBLIEKE_EDITIES in lib.php)
+    ("oefenbundel", "oefenbundel.pdf"),
+    ("oefenbundel-gesorteerd", "oefenbundel - gesorteerd.pdf"),
+    ("oefenbundel-antwoorden", "oefenbundel - antwoorden.pdf"),
 ]
 
 

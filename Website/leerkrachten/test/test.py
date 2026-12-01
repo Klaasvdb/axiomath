@@ -185,8 +185,9 @@ def api_tests(url):
     s, d = x("GET", "ik")
     meld("niet aangemeld: ik = null", s == 200 and d is None, d)
     s, gast = x("GET", "boeken")
-    meld("zonder account: boekenkast met alleen de editie handboek",
-         s == 200 and all(e["editie"] == "handboek" for bk in gast["boeken"] for e in bk["edities"])
+    publiek = {"handboek", "oefenbundel", "oefenbundel-gesorteerd"}
+    meld("zonder account: boekenkast met alleen de publieke edities (handboek en oefenbundel)",
+         s == 200 and all(e["editie"] in publiek for bk in gast["boeken"] for e in bk["edities"])
          and any(bk["edities"] for bk in gast["boeken"]), gast if s != 200 else "")
     meld("zonder account: geen feedbacktellingen", s == 200 and all(bk["feedback"] is None for bk in gast["boeken"]))
     s, d = x("GET", "feedback?niveau=algemeen")
@@ -227,12 +228,26 @@ def api_tests(url):
     meld("zonder account: PDF van het handboek", s == 200 and pdf[:4] == b"%PDF", pdf[:40])
     s, v0 = x("GET", f"versie/{ed['handboek']}")
     meld("zonder account: versie van het handboek", s == 200 and v0["editie"] == "handboek", v0)
-    andere = next((hh for e, hh in ed.items() if e != "handboek"), None)
+    andere = next((hh for e, hh in ed.items() if e not in ("handboek", "oefenbundel", "oefenbundel-gesorteerd")), None)
     if andere:
         s, _ = x("GET", f"pdf/{andere}", ruw=True)
         meld("zonder account: geen PDF van de andere edities", s == 401)
         s, _ = x("GET", f"versie/{andere}")
         meld("zonder account: geen versie van de andere edities", s == 401)
+    # de oefenbundel: beide versies publiek, de antwoorden alleen met account
+    bundel = next((bk for bk in gast["boeken"] if any(e["editie"] == "oefenbundel" for e in bk["edities"])), None)
+    if meld("zonder account: een handboek met een oefenbundel (maak.py)", bundel is not None,
+            "bouw eerst een oefenbundel, bv. python Opmaak/maak-pdf.py 4/Analyse/Integralen --versie oefenbundel"):
+        gast_ed = {e["editie"] for e in bundel["edities"]}
+        s, pdf = x("GET", f"pdf/{next(e['hash'] for e in bundel['edities'] if e['editie'] == 'oefenbundel')}", ruw=True)
+        meld("zonder account: PDF van de oefenbundel", s == 200 and pdf[:4] == b"%PDF" and "oefenbundel-gesorteerd" in gast_ed, pdf[:40])
+        s, d = l("GET", "boeken")
+        mee = next(bk for bk in d["boeken"] if bk["sleutel"] == bundel["sleutel"])
+        ant = next((e["hash"] for e in mee["edities"] if e["editie"] == "oefenbundel-antwoorden"), None)
+        meld("met account: de antwoorden van de oefenbundel", ant is not None and "oefenbundel-antwoorden" not in gast_ed, mee["edities"])
+        if ant:
+            s, _ = x("GET", f"pdf/{ant}", ruw=True)
+            meld("zonder account: geen PDF van de antwoorden van de oefenbundel", s == 401)
     s, _ = l("GET", "versie/../../app/config")
     meld("ongeldige versie geweigerd", s == 404)
     s, f1 = l("POST", "feedback", {"niveau": "plek", "versie": h, "pagina": min(5, v["paginas"]), "rect": [0.1, 0.2, 0.6, 0.3],

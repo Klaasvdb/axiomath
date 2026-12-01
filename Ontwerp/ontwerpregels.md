@@ -18,6 +18,7 @@ Vastgelegd op 5 november 2026. Dit bestand is de enige plaats waar de regels sta
 | Leerkrachtenversie | voorbereiding en les | handboek + didactische tips, onderwerp bij elke opdracht, antwoorden |
 | Zelfstudie | thuis, bij inhalen of herhalen | handboek + extra uitleg, extra opgaven, antwoorden |
 | Numerieke en uitgewerkte oplossingen | apart | antwoorden, met dezelfde nummers |
+| Oefenbundel (door elkaar en gesorteerd) | thuis en in de les, extra oefenen | alleen opgaven, veel; antwoorden apart (zie Oefenbundel) |
 
 Oefeningen hebben in alle versies dezelfde nummers.
 
@@ -135,6 +136,15 @@ Toegevoegd op 5 november 2026, om dezelfde reden: de eerste versie tekende allee
 - **Moeilijkheid:** drie oplopende balkjes naast het nummer (basis, gevorderd, uitdagend), geen sterren. Ze staan bij Opdrachten, Koppel en Test.
 - **Deelvragen:** volzinnen onder elkaar; alleen korte rijtjes, zoals rijen getallen, naast elkaar en uitgelijnd.
 - **Leerkrachtenversie:** bij elke opdracht staat het onderwerp, omdat de opdrachten niet meer per onderwerp staan.
+
+## Oefenbundel
+
+Vastgelegd op 1 december 2026 (proef: Integralen). Naast het handboek een bundel met **irritant veel** extra opgaven: per hoofdstuk van het handboek een deel (richtwaarde 60 tot 100 deelvragen), en achteraan **Gemengd** met opgaven uit alle hoofdstukken door elkaar (30 tot 50).
+
+- **Twee versies met dezelfde opgaven.** *Door elkaar* (standaard): binnen een hoofdstuk zonder label en zonder balkjes, zodat de leerling zelf de methode moet herkennen; de moeilijkheid stijgt wel (eerst niveau 1, dan 2, dan 3). *Gesorteerd*: per soort onder een strook met een label, met de balkjes. De nummers verschillen tussen de twee.
+- **Gevarieerd:** rekenen (drill), inzicht, contexten, fouten zoeken, en waar of niet waar. Vooral niveau 1 en 2 (ongeveer evenveel), en ongeveer een tiende niveau 3.
+- **Antwoorden** in een aparte PDF, voor beide versies. Op de website zijn de twee versies publiek, de antwoorden alleen met een account.
+- Een pakket krijgt alleen opgaven over leerstof die het ziet (`pakketten:`, en `hoofdstukken:` in Gemengd). De werking staat in `Opmaak/README.md`.
 
 ## Koppel
 

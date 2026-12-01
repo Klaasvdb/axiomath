@@ -176,6 +176,12 @@ Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (kl
 Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofdstuk, maar zet ze door elkaar in elk hoofdstuk. Eindig elke bundel met een mengeling van alle hoofdstukken door elkaar.
 - voorzie een keuze om ze gesorteerd en gelabeld te bekijken, of net door elkaar.
 
+**Stand op 1 dec 2026:** de infrastructuur is klaar (zie DONE.md en *De oefenbundel* in `Opmaak/README.md`; hoe je er een schrijft: de skill `handboek-hoofdstuk`), en de proef **Integralen** (pakket 2-4) is gevuld. Nog te doen:
+- de bundel van Integralen laten nalezen door een leerkracht (vooral de denkopgaven en de contexten);
+- de andere cursussen vullen, één opdracht per cursus, het best eerst die met veel rekenwerk: 3de graad Afgeleiden, Limieten en afgeleiden, Integratiemethodes, Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies, Algemene functies, Complexe getallen, Matrices, Rijen, Telproblemen, Kansrekenen, Kansverdelingen, Statistiek, Kegelsneden, Ruimtemeetkunde en de rest; daarna de 2de graad. De bundels Kernvaardigheden hebben er geen nodig (ze zijn al drill);
+- beslissen of de zelfstudieversie naar de bundel mag verwijzen;
+- uitrollen (na toestemming).
+
 ## Feedback verwerken met de eigen Claude van een medewerker
 - **Klaar:** een sleutel per medewerker (*Beheer → Leerkrachten*) met de skill `feedback-verwerken` volstaat: geen MCP-server nodig. Sinds 1 dec 2026 legt `feedback.py haal <handboek>` het handboek 4 uur vast, zodat twee medewerkers niet tegelijk dezelfde feedback verwerken (`bezig`, `vrij`; zie de README van de site).
 - **Nog te bespreken:** daarna altijd alle PDF's opnieuw bouwen en uitrollen. Uitrollen vraagt de FTP-gegevens van de hosting: wie krijgt die, of rolt één persoon uit na een merge? En wie mag in de repo schrijven (PR's naar `main`, wie merget)?

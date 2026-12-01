@@ -609,7 +609,9 @@ def bladwijzer(pakket, map_):
 
 # De ondertitel van elke editie (zoals in Opmaak/boek.tex), voor de voorkanten per koepel op de website.
 ONDERTITELS = {"handboek": "Handboek", "leerkracht": "Leerkrachtenversie", "zelfstudie": "Zelfstudie voor thuis",
-               "oplossingen": "Numerieke oplossingen", "uitwerkingen": "Uitgewerkte oplossingen"}
+               "oplossingen": "Numerieke oplossingen", "uitwerkingen": "Uitgewerkte oplossingen",
+               "oefenbundel": "Oefenbundel", "oefenbundel-gesorteerd": "Oefenbundel, gesorteerd",
+               "oefenbundel-antwoorden": "Oefenbundel: antwoorden"}
 
 
 def bouw_alles(koepel="KOV", lijst=None, naam=None, zonder_kunst=False):

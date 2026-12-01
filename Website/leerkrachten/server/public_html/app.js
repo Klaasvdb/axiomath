@@ -10,7 +10,7 @@
      #/klassen          mijn klassen (met account)   #/klassen/<id>, #/klassen/nieuw   een klas maken of bewerken
      #/klas/<token>     een klaslink: het rek van de klas, voor leerlingen zonder account
      #/klas/<token>/lees/<versie>?p=   de lezer via een klaslink (alleen wat de klas open heeft, geen feedback)
-   Zonder account (S.ik = null) zie je de boekenkast en lees je de editie 'handboek', zonder feedback.
+   Zonder account (S.ik = null) zie je de boekenkast en lees je de editie 'handboek' en de oefenbundel, zonder feedback.
    Alle tekst komt via textContent op de pagina (functie h), nooit via innerHTML, behalve de vaste iconen. */
 "use strict";
 
@@ -2508,7 +2508,7 @@ async function beheerPdf(d) {
 /* Trap 1 van de klasomgeving (TODO.md): een klas is een naam, een koepel en een rek (handboeken in volgorde, met per
    handboek de edities voor leerlingen en eventueel een datum waarop ze opengaan). Leerlingen openen de geheime klaslink
    (#/klas/<token>) zonder account; de server geeft alleen wat open is, en nooit de leerkrachtenversie (klassen in lib.php). */
-const KLAS_EDITIES = () => S.menu?.klas_edities || ["handboek", "zelfstudie", "oplossingen", "uitwerkingen"];
+const KLAS_EDITIES = () => S.menu?.klas_edities || ["handboek", "zelfstudie", "oplossingen", "uitwerkingen", "oefenbundel", "oefenbundel-gesorteerd", "oefenbundel-antwoorden"];
 const dagTekst = (ymd) => new Date(`${ymd}T12:00:00`).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" });
 const vandaagYmd = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const geenPersoonsgegevens = () => h("p", { class: "klas-let" }, h("b", {}, "Geen persoonsgegevens. "),
