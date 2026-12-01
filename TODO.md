@@ -162,9 +162,8 @@ Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofd
 - voorzie een keuze om ze gesorteerd en gelabeld te bekijken, of net door elkaar.
 
 ## Feedback verwerken met de eigen Claude van een medewerker
-- Een MCP-server (of iets anders, bv. een skill met een API-sleutel per medewerker) zodat medewerkers met hun eigen Claude kunnen aanmelden op axiomath.be en de goedgekeurde feedback zelf verwerken, zoals de skill `feedback-verwerken` nu doet.
-- Daarna bouwt die Claude altijd alle PDF's opnieuw en zet ze op de website.
-- Eerst samen bespreken: wie mag dat (rollen op de site), hoe de rechten voor schrijven in de repo en uitrollen geregeld worden, en hoe twee medewerkers niet tegelijk dezelfde feedback verwerken.
+- **Klaar:** een sleutel per medewerker (*Beheer → Leerkrachten*) met de skill `feedback-verwerken` volstaat: geen MCP-server nodig. Sinds 1 dec 2026 legt `feedback.py haal <handboek>` het handboek 4 uur vast, zodat twee medewerkers niet tegelijk dezelfde feedback verwerken (`bezig`, `vrij`; zie de README van de site).
+- **Nog te bespreken:** daarna altijd alle PDF's opnieuw bouwen en uitrollen. Uitrollen vraagt de FTP-gegevens van de hosting: wie krijgt die, of rolt één persoon uit na een merge? En wie mag in de repo schrijven (PR's naar `main`, wie merget)?
 
 ## Na de feedback op Tweedegraadsfuncties (20 nov 2026)
 - **Grafisch vóór algebraïsch, in alle cursussen** (feedback #37): zoek waar een grafische aanpak (een korte schets) achter een algebraïsche regel of een formule om van buiten te leren staat, en draai dat om, zoals bij het tekenschema in Tweedegraadsfuncties. Gedaan: Functies (tekenschema van een eerstegraadsfunctie). Goniometrie (tekens per kwadrant) vertrekt al van een schets van de cirkel. Eerstegraadsvergelijkingen werkt al met de getallenas (nog geen functies). Sinds 1 dec 2026 ook in de 3de graad: Algemene functies, Limieten en afgeleiden, Afgeleiden en Rationale functies (zie DONE.md). Nog: nalezen door een leerkracht, en twee plekken in de opmaak: in Afgeleiden pakket 3 (H3) blijft onderaan een pagina een kwart leeg omdat voorbeeld 2 doorschuift, en in Limieten en afgeleiden en Afgeleiden pakket 2 staan de nieuwe schetsen bovenaan de pagina na hun inleiding.

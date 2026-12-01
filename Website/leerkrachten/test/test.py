@@ -321,6 +321,7 @@ def api_tests(url):
     zoek_tests(url, gast)
     profiel_tests(b, l, x, bks)
     sleutel_tests(url, b, l, f1, f2)
+    claim_tests(url, b, l, f1)
     s, d = b("POST", f"beheer/herstel/{an['id']}")
     herstel = d.get("code") if s == 200 else None
     meld("herstelcode", bool(herstel), d)
@@ -490,6 +491,54 @@ def herplaats_tests(k, l, f1):
     meld("herplaatsen: een leerkracht kan niet verplaatsen", s >= 400, d)
     s, d = k("GET", "logboek")
     meld("herplaatsen: in het logboek", s == 200 and any(x["actie"] == "verplaatst" and x["feedback"] == f1["id"] for x in d), d[:3] if s == 200 else d)
+
+
+def claim_tests(url, b, l, f1):
+    """Twee medewerkers met elk een sleutel: wie een handboek verwerkt, legt het vast (claims)."""
+    sl1 = b("POST", "beheer/sleutel", {"naam": "Eerste"})[1].get("sleutel")
+    sl2 = b("POST", "beheer/sleutel", {"naam": "Tweede"})[1].get("sleutel")
+    k1, k2, boek = Klant(url, sl1), Klant(url, sl2), f1["sleutel"]
+    b("POST", "feedback", {"niveau": "handboek", "sleutel": boek, "soort": "didactiek", "ernst": "klein",
+                           "tekst": "Een opmerking van het team, meteen goedgekeurd."})
+    s, d = k1("POST", "claim", {"boek": boek})
+    meld("claim: een handboek vastleggen", s == 200 and [c["boek"] for c in d] == [boek] and d[0]["naam"] == "Eerste", d)
+    s, d = k1("POST", "claim", {"boek": boek, "uren": 2})
+    meld("claim: dezelfde sleutel mag verlengen", s == 200 and len(d) == 1, d)
+    s, d = k2("POST", "claim", {"boek": boek})
+    meld("claim: een andere sleutel botst, met wie en tot wanneer", s == 409 and "Eerste" in (d or {}).get("fout", ""), d)
+    s, d = k2("POST", "claim", {"boek": "bestaat/niet"})
+    meld("claim: onbekend handboek", s == 404, d)
+    s, d = b("GET", "beheer/claims")
+    meld("claim: de beheerder ziet wie bezig is", s == 200 and [c["naam"] for c in d] == ["Eerste"], d)
+    s, d = l("GET", "beheer/claims")
+    meld("claim: een leerkracht niet", s == 403, d)
+    s, d = k2("DELETE", "claim", {"boek": boek})
+    meld("claim: een ander kan niet vrijgeven", s == 200 and len(d) == 1, d)
+    # feedback.py: haal <handboek> legt vast, en stopt als een ander bezig is; vrij geeft vrij
+    uit = Path(tempfile.mkdtemp(prefix="axiomath-claim-"))
+    script = [sys.executable, "-P", str(HIER.parent / "feedback.py")]
+    env2 = dict(os.environ, AXIOMATH_URL=url, AXIOMATH_SLEUTEL=sl2, AXIOMATH_UIT=str(uit), PYTHONIOENCODING="utf-8")
+    titel = (boek_van(b, boek) or {}).get("titel") or boek
+    r = subprocess.run(script + ["haal", titel], env=env2, capture_output=True, text=True, encoding="utf-8")
+    meld("feedback.py haal: stopt als een ander het handboek verwerkt", r.returncode != 0 and "Eerste" in r.stderr
+         and not (uit / "open.json").exists(), r.stdout + r.stderr)
+    env1 = dict(env2, AXIOMATH_SLEUTEL=sl1)
+    r = subprocess.run(script + ["vrij", titel], env=env1, capture_output=True, text=True, encoding="utf-8")
+    s, d = k2("GET", "claims")
+    meld("feedback.py vrij", r.returncode == 0 and s == 200 and d == [], r.stdout + r.stderr)
+    r = subprocess.run(script + ["haal", titel], env=env2, capture_output=True, text=True, encoding="utf-8")
+    s, d = k1("GET", "claims")
+    meld("feedback.py haal <handboek>: legt vast", r.returncode == 0 and s == 200 and [c["naam"] for c in d] == ["Tweede"], r.stdout + r.stderr)
+    r = subprocess.run(script + ["bezig"], env=env1, capture_output=True, text=True, encoding="utf-8")
+    meld("feedback.py bezig", r.returncode == 0 and "Tweede" in r.stdout, r.stdout + r.stderr)
+    shutil.rmtree(uit, ignore_errors=True)
+    for x in b("GET", "beheer/gebruikers")[1].get("sleutels", []):
+        b("DELETE", f"beheer/sleutel/{x['id']}")
+
+
+def boek_van(b, sleutel):
+    s, d = b("GET", "boeken")
+    return next((x for x in d.get("boeken", []) if x["sleutel"] == sleutel), None) if s == 200 else None
 
 
 def sleutel_tests(url, b, l, f1, f2):

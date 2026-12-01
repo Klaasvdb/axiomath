@@ -58,6 +58,8 @@ py -3.13 -P feedback.py logboek Integralen     # wat er al beslist en verwerkt i
 py -3.13 -P feedback.py zet 12 verwerkt --antwoord "Aangepast, dank je!" --notitie "PR #57"
 ```
 
+**Met meer medewerkers.** Elke medewerker krijgt een eigen sleutel (met zijn naam) en werkt met zijn eigen Claude. `feedback.py haal <handboek>` legt dat handboek 4 uur vast (tabel `claims`, `POST claim` in `lib.php`): een andere sleutel die hetzelfde handboek wil verwerken, krijgt te horen door wie en tot wanneer, en `haal` stopt. `feedback.py bezig` toont wie waaraan werkt (ook voor een beheerder: `GET beheer/claims`), `feedback.py vrij <handboek>` geeft het vrij. Een claim vervalt vanzelf.
+
 In Claude Code doet de skill `feedback-verwerken` (`.claude/skills/`) dat voor je: `/feedback-verwerken Integralen`. Ze haalt de goedgekeurde feedback en het logboek op, zoekt elke opmerking in de bron, legt voor wat ze wil aanpassen en antwoorden, en zet pas daarna de status op de site (alleen *verwerkt*).
 
 ## Werkwijze

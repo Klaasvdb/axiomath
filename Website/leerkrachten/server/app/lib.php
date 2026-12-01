@@ -84,6 +84,7 @@ function db() {
     CREATE TABLE IF NOT EXISTS bezoekdagen(dag TEXT PRIMARY KEY, bezoekers INTEGER NOT NULL DEFAULT 0, weergaven INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE IF NOT EXISTS profielen(gebruiker INTEGER PRIMARY KEY, koepel TEXT, finaliteiten TEXT, jaren TEXT, richtingen TEXT,
       opmerking TEXT, ingevuld INTEGER, uitgesteld INTEGER);
+    CREATE TABLE IF NOT EXISTS claims(boek TEXT PRIMARY KEY, sleutel_id INTEGER NOT NULL, naam TEXT NOT NULL, tot INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS werkplan(sleutel TEXT PRIMARY KEY, plaats INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS werkplan_ingmar(sleutel TEXT PRIMARY KEY, ingmar INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS werkplan_eigen(id INTEGER PRIMARY KEY, titel TEXT NOT NULL, tekst TEXT, door INTEGER NOT NULL,
@@ -695,11 +696,41 @@ function met_sleutel($sl, $m, $pad, $delen) {
     antwoord($rijen);
   }
   if ("$m $pad" === 'GET werkplan') werkplan($ik);  // de prioriteiten en de feedback van het team (alleen lezen)
+  if ("$m $pad" === 'GET claims') antwoord(claims());
+  if ("$m $pad" === 'POST claim') claim_neem($ik);
+  if ("$m $pad" === 'DELETE claim') claim_vrij($ik);
   $id = ($delen[0] === 'feedback' && ctype_digit($delen[1] ?? '')) ? (int)$delen[1] : 0;
   if ($id && $m === 'PATCH' && count($delen) === 2) feedback_een($ik, $m, $id, null);
   if ($id && $m === 'POST' && ($delen[2] ?? '') === 'reactie' && count($delen) === 3) feedback_een($ik, $m, $id, 'reactie');
   if ($id && $m === 'POST' && ($delen[2] ?? '') === 'plek' && count($delen) === 3) feedback_plek($ik, $id);
   fout('Dit kan niet met een sleutel.', 403);
+}
+
+/* Wie verwerkt welk handboek? Een sleutel (feedback.py haal <handboek>) legt een handboek een paar uur vast, zodat
+   twee medewerkers niet tegelijk dezelfde feedback verwerken. Een andere sleutel krijgt dan te horen wie ermee bezig
+   is en tot wanneer; na de tijd vervalt de claim vanzelf. feedback.py vrij <handboek> geeft het eerder vrij. */
+function claims() {
+  q('DELETE FROM claims WHERE tot < ?', [time()]);
+  return array_map(fn($r) => ['boek' => $r['boek'], 'titel' => titel_van($r['boek']), 'naam' => $r['naam'], 'tot' => iso($r['tot']),
+                              'sleutel_id' => (int)$r['sleutel_id']], q('SELECT * FROM claims ORDER BY tot')->fetchAll());
+}
+function claim_neem($ik) {
+  $d = body();
+  $boek = tekstveld($d, 'boek', 200);
+  if (!boek($boek)) fout('Onbekend handboek.', 404);
+  $uren = min(max((float)($d['uren'] ?? 4), 0.5), 24);
+  q('DELETE FROM claims WHERE tot < ?', [time()]);
+  $r = rij('SELECT * FROM claims WHERE boek = ?', [$boek]);
+  if ($r && (int)$r['sleutel_id'] !== $ik['sleutel_id'])
+    fout("{$r['naam']} verwerkt de feedback van " . titel_van($boek) . ' al, tot ' . date('d-m-Y H:i', (int)$r['tot']) . '.', 409);
+  q('INSERT INTO claims(boek, sleutel_id, naam, tot) VALUES (?,?,?,?) ON CONFLICT(boek) DO UPDATE SET tot = excluded.tot',
+    [$boek, $ik['sleutel_id'], $ik['naam'], time() + (int)round($uren * 3600)]);
+  antwoord(claims());
+}
+function claim_vrij($ik) {
+  $boek = tekstveld(body(), 'boek', 200);
+  q('DELETE FROM claims WHERE boek = ? AND sleutel_id = ?', [$boek, $ik['sleutel_id']]);
+  antwoord(claims());
 }
 
 function aanmelden() {
@@ -1172,6 +1203,7 @@ function beheer($ik, $m, $delen) {
     antwoord(['dagen' => $dagen, 'boeken' => $bk, 'totaal' => ['bezoekers' => (int)$tot['b'], 'weergaven' => (int)$tot['w'], 'sinds' => $tot['sinds']]]);
   }
   if ("$m $pad" === 'GET dekking') dekking();
+  if ("$m $pad" === 'GET claims') antwoord(claims());  // wie verwerkt nu welk handboek (met een sleutel)
   if (($delen[0] ?? '') === 'werkplan') werkplan_beheer($ik, $m, array_slice($delen, 1));
   if ("$m $pad" === 'GET feedback') {
     [$waar, $p] = filter_sql($_GET);
