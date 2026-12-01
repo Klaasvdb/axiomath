@@ -52,8 +52,6 @@ Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's 
 - **Grote datasets met statistische software** (cluster 06.01: GO! en KOV Statistiek). Eerst samen bespreken wat en hoe (welke software, hoofdstuk of eigen cursus), daarna pas maken. Kandidaten: Marimo (Python in de browser, zonder installatie; zie DONE.md), een rekenblad, GeoGebra of JASP.
 - **Telproblemen voor pakket 2 en 3** (voor GO!): lichtere versie sinds 18 nov 2026, uit dezelfde bron met `\alleenvoor`. Na te kijken: de afbakening tegenover de GO!-doelen (zie de README van `cursussen/Telproblemen/`).
 - **Modules voor KOV Complementair:** alle modules van het menu (LPD 1-54) hebben sinds 23 nov 2026 een eerste versie, elk als eigen handboek in pakket 4 (PR #50, zie DONE.md). Nog te doen: nalezen door een leerkracht, en de punten onder "Na te kijken" in de README van elk handboek en in de PR (feiten en jaartallen uit het geheugen, Belgische wetgeving in Financiële algebra, ICT-commando's). Na te gaan: welke modules ook bij GO! passen (bv. modulorekenen in Getaltheorie, WD 06.08) en of `Ontwerp/koepels.md` ze moet noemen; de lestijden per module (het leerplan noemt er geen). **[Ingmar]**
-- **Komma's in formules:** `icomma` zet een komma zonder spatie als decimale komma, dus `(2,0)` wordt 2,0. Kegelsneden schrijft zo coördinaten (gevonden bij Affiene en projectieve meetkunde); nakijken in alle cursussen.
-- **Zo werk je met dit boek:** de gedeelde tekst noemt alleen prenten van Pearson Scott Foresman, maar enkele cursussen gebruiken ook andere gravures uit het publiek domein (bv. Rijen, Kansverdelingen).
 
 ## Handboeken afwerken (3de graad)
 
@@ -157,9 +155,6 @@ Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (kl
 - Scholen zonder Smartschool: aanmelden met het schoolaccount van Microsoft of Google als alternatief?
 - LeerID van de Vlaamse overheid (toegang voor leerlingen tot digitale leermiddelen): nog uit te zoeken of we er als aanbieder bij kunnen. De brontekst kon ik niet openen.
 
-## Kenmerk op de voorkant
-- De afdruk in zwart-wit nakijken (de kleuren verschillen dan alleen in grijswaarde).
-
 ## Oefeningenbundels per handboek voorzien. 
 Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofdstuk, maar zet ze door elkaar in elk hoofdstuk. Eindig elke bundel met een mengeling van alle hoofdstukken door elkaar.
 - voorzie een keuze om ze gesorteerd en gelabeld te bekijken, of net door elkaar.
@@ -170,7 +165,7 @@ Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofd
 - Eerst samen bespreken: wie mag dat (rollen op de site), hoe de rechten voor schrijven in de repo en uitrollen geregeld worden, en hoe twee medewerkers niet tegelijk dezelfde feedback verwerken.
 
 ## Na de feedback op Tweedegraadsfuncties (20 nov 2026)
-- **Grafisch vóór algebraïsch, in alle cursussen** (feedback #37): zoek waar een grafische aanpak (een korte schets) achter een algebraïsche regel of een formule om van buiten te leren staat, en draai dat om, zoals bij het tekenschema in Tweedegraadsfuncties. Gedaan: Functies (tekenschema van een eerstegraadsfunctie). Goniometrie (tekens per kwadrant) vertrekt al van een schets van de cirkel. Eerstegraadsvergelijkingen werkt al met de getallenas (nog geen functies). Nog na te kijken, in de 3de graad: Algemene functies, Limieten en de afgeleiden (tekenschema van f').
+- **Grafisch vóór algebraïsch, in alle cursussen** (feedback #37): zoek waar een grafische aanpak (een korte schets) achter een algebraïsche regel of een formule om van buiten te leren staat, en draai dat om, zoals bij het tekenschema in Tweedegraadsfuncties. Gedaan: Functies (tekenschema van een eerstegraadsfunctie). Goniometrie (tekens per kwadrant) vertrekt al van een schets van de cirkel. Eerstegraadsvergelijkingen werkt al met de getallenas (nog geen functies). Sinds 1 dec 2026 ook in de 3de graad: Algemene functies, Limieten en afgeleiden, Afgeleiden en Rationale functies (zie DONE.md). Nog: nalezen door een leerkracht, en twee plekken in de opmaak: in Afgeleiden pakket 3 (H3) blijft onderaan een pagina een kwart leeg omdat voorbeeld 2 doorschuift, en in Limieten en afgeleiden en Afgeleiden pakket 2 staan de nieuwe schetsen bovenaan de pagina na hun inleiding.
 
 ## Bevraging van de leerkrachten
 - Begin december 2026 *Beheer → Dekking* bekijken: hoeveel leerkrachten het invullen, en of er richtingen in "Nog iets?" opduiken die op de site ontbreken.
