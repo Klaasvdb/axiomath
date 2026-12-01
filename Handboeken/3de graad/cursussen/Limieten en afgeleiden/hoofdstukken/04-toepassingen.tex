@@ -419,6 +419,62 @@ Bereken $f''$ en zoek de nulwaarden. Stel een tekentabel op voor $f''$: waar $f'
 \oef{h4-buigpunt2}
 \end{oefeningen}
 
+\section{Limieten met afgeleiden}
+
+\lkr{De regel van de l'Hôpital is bij KOV (B+S'', LPD 26-30) een extra, ook in het servicedocument voor 6 uur. GO! vraagt hem verplicht bij 06.08 (WD3\_06.08.28). De rest van het hoofdstuk steunt niet op deze sectie: wie ze niet ziet, slaat ze over. De opdrachten erbij hebben het thema \textit{l'Hôpital}.}
+
+In hoofdstuk 1 loste je de onbepaalde vorm $\frac00$ op door te ontbinden en weg te delen. Bij $\lim_{x \to 0} \frac{\e^x - 1}{x}$ lukt dat niet: er is geen factor $x$ om weg te delen. Toch zie je de limiet op de grafiek.
+
+\naast{%
+Teller en noemer zijn allebei nul in $0$. Dichtbij $0$ valt de grafiek van $f(x) = \e^x - 1$ bijna samen met haar raaklijn $y = f'(0) \cdot x = x$, en de noemer $g(x) = x$ is zelf een rechte. Het quotiënt van twee rechten door de oorsprong is het quotiënt van hun richtingscoëfficiënten: $\frac{f(x)}{g(x)} \approx \frac{f'(0)\,x}{g'(0)\,x} = \frac{1}{1}$. De limiet is dus $1$. Wat je nodig hebt, zijn de afgeleiden van teller en noemer.}{%
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\scriptsize]
+  \rooster{-1}{1}{1}{-1}{1}{1.5}
+  \draw[grijs,thick] (-1,-1) -- (1,1) node[below right,text=black] {$g$};
+  \kromme{-1}{.9}{exp(\x)-1}
+  \node[accent,above left] at (.75,{exp(.75)-1}) {$f$};
+\end{tikzpicture}}
+
+\begin{theorie}
+\begin{stelling}{Regel van de l'Hôpital}
+Zijn $f$ en $g$ afleidbaar rond $a$, is $f(a) = g(a) = 0$, en bestaat $\lim_{x \to a} \frac{f'(x)}{g'(x)}$, dan is \\[1mm]
+\qquad $\formule{\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}}$. \\[1mm]
+Hetzelfde geldt als teller en noemer allebei naar $\pm\infty$ gaan (de vorm $\frac{\infty}{\infty}$), en ook voor \mbox{$x \to +\infty$} of \mbox{$x \to -\infty$}.
+\end{stelling}
+\begin{bewijs}
+We bewijzen het geval waarin $f'$ en $g'$ continu zijn in $a$ en $g'(a) \neq 0$. Omdat $f(a) = g(a) = 0$, is voor $x \neq a$
+\[
+\frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{\dfrac{f(x) - f(a)}{x - a}}{\dfrac{g(x) - g(a)}{x - a}}.
+\]
+Teller en noemer zijn differentiequotiënten: voor $x \to a$ gaan ze naar $f'(a)$ en $g'(a)$. De limiet is dus $\frac{f'(a)}{g'(a)}$, en dat is $\lim_{x \to a} \frac{f'(x)}{g'(x)}$, want $f'$ en $g'$ zijn continu in $a$. Het algemene geval en de vorm $\frac{\infty}{\infty}$ vragen meer werk; we gebruiken ze zonder bewijs.
+\end{bewijs}
+\end{theorie}
+
+Twee waarschuwingen. Je leidt teller en noemer \textit{apart} af, niet het quotiënt met de quotiëntregel. En de regel geldt alleen bij een onbepaalde vorm: $\lim_{x \to 1} \frac{x}{x + 1} = \frac12$ door in te vullen, terwijl het quotiënt van de afgeleiden $\frac11 = 1$ geeft. Gebruik de regel ook niet voor $\lim_{x \to 0} \frac{\sin x}{x}$: die limiet zit al in de afgeleide van $\sin x$ (hoofdstuk 3), en dan redeneer je in een cirkel.
+
+\voorbeeld{}{Bereken $\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4}$ en $\lim_{x \to 0} \frac{1 - \cos x}{x^2}$.\label{vb:h4-hopital}}{%
+\uitleg{Controleer eerst de onbepaalde vorm. Geeft de nieuwe limiet weer $\frac00$, pas de regel dan opnieuw toe.}
+\begin{stappen}
+\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4} = \lim_{x \to 2} \frac{3x^2}{2x} = \frac{12}{4} = 3 & Invullen gaf $\frac00$. Ontbinden geeft hetzelfde. \\[3ex]
+\lim_{x \to 0} \frac{1 - \cos x}{x^2} = \lim_{x \to 0} \frac{\sin x}{2x} & Invullen gaf $\frac00$, en dit is weer $\frac00$. \\[3ex]
+= \lim_{x \to 0} \frac{\cos x}{2} = \frac12 & Nog eens de regel.
+\end{stappen}}
+
+\voorbeeld{}{Bereken $\lim_{x \to +\infty} \frac{x^2}{\e^x}$.\label{vb:h4-hopital2}}{%
+\uitleg{Teller en noemer gaan allebei naar $+\infty$: de vorm $\frac{\infty}{\infty}$.}
+\begin{stappen}
+\lim_{x \to +\infty} \frac{x^2}{\e^x} = \lim_{x \to +\infty} \frac{2x}{\e^x} = \lim_{x \to +\infty} \frac{2}{\e^x} = 0 & Twee keer de regel, tot de teller een constante is.
+\end{stappen}}
+
+Zo gaat het met elke macht van $x$: de exponentiële functie groeit uiteindelijk sneller.
+
+\begin{werkwijze}
+Vul eerst in. Krijg je $\frac00$ of $\frac{\infty}{\infty}$, leid dan teller en noemer apart af en bereken de nieuwe limiet. Is die weer onbepaald, herhaal dan.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h4-hopital}
+\end{oefeningen}
+
 \section{Optimaliseren}
 
 Bij een optimaliseringsprobleem zoek je de beste keuze: de grootste oppervlakte, het minste materiaal, de kortste tijd. Wiskundig is dat telkens hetzelfde: de grootste of kleinste waarde van een functie. Het afleiden is meestal het makkelijkste deel. Het werk zit in het opstellen van die functie, met één veranderlijke, en in het bepalen van het domein.
@@ -501,6 +557,8 @@ Merk op: $\sqrt3 = \sqrt{1 \cdot 3}$. Hangt de onderrand $a$ boven je ogen en de
 \needspace{10\baselineskip}
 \oef{h4-o16}
 
+\oef{h4-o28}
+
 \oef{h4-o12}
 
 \oef{h4-o1}
@@ -548,13 +606,19 @@ Merk op: $\sqrt3 = \sqrt{1 \cdot 3}$. Hangt de onderrand $a$ boven je ogen en de
 
 \oef{h4-o26}
 
+\oef{h4-o30}
+
 \oef{h4-o25}
 
 \oef{h4-o8}
 
 \oef{h4-o27}
 
+\oef{h4-o29}
+
 \oef{h4-o9}
+
+\oef{h4-o31}
 \end{oefeningen}
 
 %----------------------------------------------------------------------------------------
