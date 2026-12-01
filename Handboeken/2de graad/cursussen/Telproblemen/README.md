@@ -1,13 +1,13 @@
 # Telproblemen: bron
 
-Bron van het handboek Discrete wiskunde/Telproblemen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: eerste versie, getoetst aan het leerplan (november 2026), nog na te lezen.
+Bron van het handboek Discrete wiskunde/Telproblemen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (2 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 Niet te verwarren met de cursus Telproblemen van de 3de graad (`Handboeken/3de graad/cursussen/Telproblemen/`): die bouwt hierop verder met variaties, permutaties, combinaties en het binomium.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
 | 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | 1-5 |
-| 2. Venndiagrammen, som- en complementregel | `hoofdstukken/02-somregel.tex` | 1-5 |
+| 2. Venndiagrammen en de somregel | `hoofdstukken/02-somregel.tex` | 1-5 |
 
 Hoofdstuk 1: systematisch tellen met een boomdiagram (ook een boom die niet overal even breed is), de productregel, kiezen met en zonder herhaling, alle volgordes, beginnen bij de strengste voorwaarde, het wegendiagram en de tabel (roosterdiagram; die twee alleen in pakket 4 en 5). Hoofdstuk 2: verzamelingen en $\#A$, het venndiagram invullen, doorsnede en unie, de somregel, gevallen onderscheiden, de somregel met overlap (inclusie en exclusie bij twee verzamelingen), het complement en de complementregel, *minstens één* en *geen van beide*.
 
@@ -31,7 +31,7 @@ Getoetst aan de geldende KOV-leerplannen van de 2de graad D (november 2026): II-
 
 | Onderdeel | 1 | 2 | 3 | 4 | 5 | Reden |
 |---|---|---|---|---|---|---|
-| H1, sectie 3: wegendiagram en tabel (roosterdiagram), met de korte oefeningen `h1-wegen` en `h1-tabel`, de opdrachten `h1-o4`, `h1-o6`, `h1-o16`, `h1-o17` en de testvragen `h1-t7`, `h1-t8`; in 1-3 volgt Terug naar het probleem meteen op sectie 2 | | | | x | x | extra bij LPD 35 (pakket 4), wenk bij LPD 35 (pakket 5) |
+| H1, sectie 3: wegendiagram en tabel (roosterdiagram), met de korte oefeningen `h1-wegen` en `h1-tabel`, de opdrachten `h1-o4`, `h1-o6`, `h1-o16`, `h1-o17` en de testvragen `h1-t7`, `h1-t8`; Terug naar het probleem staat in alle pakketten vóór sectie 3 | | | | x | x | extra bij LPD 35 (pakket 4), wenk bij LPD 35 (pakket 5) |
 | H2: voorbeeld met een wegendiagram bij Gevallen onderscheiden (`vb:h2-routes`), en de opdrachten `h2-o12` (wegendiagram), `h2-o17` (tabel) en `h2-o22` (rooster) | | | | x | x | idem |
 | H1: de faculteit als notatie ($4! = 4 \cdot 3 \cdot 2 \cdot 1$), alleen als uitleg zonder kader, niet gebruikt in de oefeningen | | | | | x | niet gevraagd; bereidt Telproblemen van pakket 4 van de 3de graad voor |
 | H1, opdrachten van niveau 3: getallen aanvullen met nullen (`h1-o21`), jongens en meisjes afwisselend in een rij (`h1-o24`) | | x | x | x | x | didactische keuze (het leerplan is in alle pakketten hetzelfde) |
@@ -64,10 +64,19 @@ Getoetst aan de geldende KOV-leerplannen van de 2de graad D (november 2026): II-
 - **Notatie.** $\#A$ voor het aantal elementen (zoals in de 3de graad), $\overline{A}$ voor het complement (met de vermelding $U \setminus A$, die de 3de graad gebruikt), en het woord *omgevingsverzameling* voor $U$. Het leerplan legt geen notatie op; kies de afspraak van de school (of die van de 1ste graad) als die anders is, bijvoorbeeld $n(A)$, $A'$ of *referentieverzameling*.
 - **Termen.** *Somregel met overlap* (zoals in de 3de graad), met de vermelding *regel van inclusie en exclusie*; *disjunct* wordt genoemd maar niet gebruikt in de oefeningen. *Wegendiagram* en *tabel* staan als uitleg, niet in een theoriekader. Het leerplan noemt alleen de drie regels.
 - **Didactische keuzes** die het leerplan niet beslist: de niveau 3-opdrachten `h1-o21`, `h1-o24` en `h2-o25` pas vanaf pakket 2 (kan ook naar pakket 1, want het doel is overal hetzelfde); de boom die niet overal even breed is; beginnen bij de strengste voorwaarde.
-- **Titel van hoofdstuk 2** is ingekort tot *Venndiagrammen, som- en complementregel*: de volledige titel uit het voorstel past niet in de hoofdstukband.
+- **Titel van hoofdstuk 2** is ingekort tot *Venndiagrammen en de somregel* (tweede versie; eerst *Venndiagrammen, som- en complementregel*, die in de hoofdstukband op twee regels kwam): de volledige titel uit het voorstel past niet. De complementregel staat in de inleiding en de inhoud (sectie 2.4). Kies gerust een andere korte titel.
 - **Contexten** zijn verzonnen: de nummerplaat (een cijfer, drie letters en drie cijfers) is "in een land" en geen bewering over een echt land.
 - Hoofdstuk 2 verwijst één keer naar een voorbeeld van hoofdstuk 1 (`vb:h1-voorwaarde`); in een snelle bouw van alleen hoofdstuk 2 geeft dat "??".
 
+## Tweede versie (2 dec 2026)
+
+Beide hoofdstukken nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, alle vijf pakketten gebouwd en elke pagina van de handboeken bekeken (steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies). De feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel).
+
+- **Hoofdstuk 1.** *Terug naar het probleem* (het cijferslot van Noor) staat nu in alle pakketten aan het einde van sectie 2, waar het opgelost kan worden; in pakket 4-5 stond het na sectie 3 (wegendiagram en tabel), zodat de noot voor pakket 4 moest zeggen dat je sectie 3 overslaat *op het voorbeeld na*. De inleiding zegt nu eerst boomdiagram en productregel, daarna (4-5) de twee andere tekeningen. Sectie 3 begint met een vraag. Nieuwe figuren: vakjes met het aantal mogelijkheden bij het wachtwoord (26 · 26 · 10 · 10 · 10) en bij de oneven getallen, met de volgorde van de stappen (eerst het laatste cijfer); de stappen zeggen nu ook *stap 1, 2, 3*. Testvragen 3-6 korter geformuleerd, zodat de test van pakket 1-3 met *Fout? Herhaal* op één pagina past (geen schema meer alleen op een pagina).
+- **Hoofdstuk 2.** Titel ingekort (zie *Wat open blijft*). Sectie 2.1 begint met een vraag. Voorbeeld 3 zei "dat zoeken we in de volgende sectie uit", maar dat gebeurt pas in de sectie daarna: nu "bij de somregel met overlap". Nieuwe figuren: een venndiagram bij het voorbeeld Frans en Engels (19, 9, 12, buiten 0) en een complement in $U$ (648 en 252) bij *minstens twee gelijke cijfers*. In pakket 5 staan de opdrachten met drie verzamelingen (`h2-o23`, `h2-o24`) nu vóór de andere van niveau 3, zodat de regel en de opgave die ernaar verwijst samen blijven en de test geen bijna lege pagina meer achterlaat.
+- **Opmaak.** Een `Overfull \hbox` van 11 pt in `h2-o7` (opgave van Tuur) en enkele krappe kolommen naast figuren opgelost. De logs hebben geen `!`, `undefined` of `??` meer, alleen een overfull van 0,6 pt in het gedeelde documentskelet.
+- **Antwoorden.** 275 controles met een Python-script dat waar het kan alle mogelijkheden opsomt (itertools: codes, getallen, dobbelsteenworpen, volgordes, routes, verlopen van een match, kaarten), voor elk antwoord in de oefeningenbank, de tussenresultaten in de uitwerkingen en de getallen in de voorbeelden en de theorie: geen fouten gevonden. Lijsten, tekeningen en uitlegvragen (23 deelvragen) zijn met de hand of met een opsomming nagekeken.
+
 ## Controle
 
-Alle aantallen in de voorbeelden, oefeningen en antwoorden zijn nagerekend met een Python-script (ook die van de nieuwe opdracht `h2-o26`), met brute force waar dat kan (alle codes, getallen, dobbelsteenworpen en volgordes echt opgesomd). Uitlegvragen en tekeningen zijn niet automatisch gecontroleerd. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle aantallen in de voorbeelden, oefeningen en antwoorden zijn nagerekend met een Python-script (ook die van de nieuwe opdracht `h2-o26`), met brute force waar dat kan (alle codes, getallen, dobbelsteenworpen en volgordes echt opgesomd). Uitlegvragen en tekeningen zijn niet automatisch gecontroleerd. Opnieuw nagerekend op 2 december 2026 (275 controles, zie *Tweede versie*). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

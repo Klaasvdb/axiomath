@@ -6,8 +6,12 @@ Handboek voor pakket 5 (B+S'') van de 2de graad, leerplan II-WisS''-d, versie ok
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | LPD 35 (sectie 3: wenk) | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Venndiagrammen, som- en complementregel | `hoofdstukken/02-somregel.tex` | LPD 35 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | LPD 35 (sectie 3: wenk) | tweede versie |
+| 2. Venndiagrammen en de somregel | `hoofdstukken/02-somregel.tex` | LPD 35 | tweede versie |
+
+## Na te kijken
+
+Tweede versie sinds 2 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Telproblemen/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, de nieuwe (kortere) titel van hoofdstuk 2, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -30,4 +34,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-Alle aantallen zijn nagerekend met een Python-script, met brute force waar dat kan. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle aantallen zijn nagerekend met een Python-script, met brute force waar dat kan (opnieuw op 2 december 2026, 275 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
