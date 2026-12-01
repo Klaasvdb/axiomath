@@ -41,4 +41,5 @@ Leerplan: B+S'' (Katholiek Onderwijs Vlaanderen). Doelen volgens de tabel met le
 | [Data en onzekerheid/Lineaire regressie](Data%20en%20onzekerheid/Lineaire%20regressie) | uitbreiding: KOV Complementair (III-WiCo-d) LPD 51-52 | drie hoofdstukken, eerste versie, nog na te lezen |
 | [Data en onzekerheid/Multivariate statistiek](Data%20en%20onzekerheid/Multivariate%20statistiek) | uitbreiding: KOV Complementair (III-WiCo-d) LPD 53-54 | drie hoofdstukken, eerste versie, nog na te lezen |
 | [Onderzoekscompetentie](Onderzoekscompetentie) | LPD 55 | drie hoofdstukken, eerste versie, nog na te lezen |
+| [Kernvaardigheden 5de jaar](Kernvaardigheden%205de%20jaar) | herhaling (drill), geen eigen leerplandoelen; bij Extra op de site | 8 hoofdstukken, eerste versie, nog na te lezen |
 

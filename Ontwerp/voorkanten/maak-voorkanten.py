@@ -55,6 +55,8 @@ P1, P2, P3, P4 = PAKKETTEN
 # graadleerplannen: bij de andere pakketten is de verdeling over de jaren nog niet vastgelegd.
 # (pakket, map, motief, leerjaar)
 HANDBOEKEN_LIJST = []
+# De bundels kernvaardigheden van de 3de graad, een per jaar (ontwerpregels, deel Kernvaardigheden); bij Extra op de site.
+KERN_3 = [("Kernvaardigheden 5de jaar", "kernvaardigheden-5")]
 GEMEEN = [
     ("Analyse/Algemene functies", "algemene-functies"),
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch"),
@@ -74,7 +76,7 @@ for pakket, extra in (
           ("Data en onzekerheid/Kansrekenen", "kansrekenen"),
           ("Data en onzekerheid/Statistiek", "statistiek"), ("Onderzoekscompetentie", "onderzoekscompetentie")]),
 ):
-    HANDBOEKEN_LIJST += [(pakket, m, n, None) for m, n in GEMEEN + extra]
+    HANDBOEKEN_LIJST += [(pakket, m, n, None) for m, n in GEMEEN + extra + KERN_3]
 HANDBOEKEN_LIJST += [(P4, m, n, jaar) for m, n, jaar in [
     ("Analyse/Algemene functies", "algemene-functies", "5de jaar"),
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch", "5de jaar"),
@@ -111,7 +113,7 @@ HANDBOEKEN_LIJST += [(P4, m, n, jaar) for m, n, jaar in [
     ("Data en onzekerheid/Lineaire regressie", "lineaire-regressie", "6de jaar"),
     ("Data en onzekerheid/Multivariate statistiek", "multivariate-statistiek", "6de jaar"),
     ("Onderzoekscompetentie", "onderzoekscompetentie", None),
-]]
+]] + [(P4, m, n, None) for m, n in KERN_3]
 
 # 2de graad: vijf pakketten naar de leerplannen wiskunde 2de graad D (zie Handboeken/2de graad/README.md).
 # Richtingen uit de leerplannen; de uren volgen uit de graaduren van het leerplan en verschillen per school.
@@ -284,6 +286,7 @@ TITELS = {
     "Wiskunde in de praktijk": (r"Wiskunde in\\de praktijk", 46),
     "Kernvaardigheden 3de jaar": (r"Kernvaardigheden\\3de jaar", 46),
     "Kernvaardigheden 4de jaar": (r"Kernvaardigheden\\4de jaar", 46),
+    "Kernvaardigheden 5de jaar": (r"Kernvaardigheden\\5de jaar", 46),
     "Differentiaalvergelijkingen": (r"Differentiaal-\\vergelijkingen", 46),
     "Numerieke methodes": (r"Numerieke\\methodes", 46),
     "Integratiemethodes": (r"Integratie-\\methodes", 52),
@@ -403,7 +406,8 @@ JAAR_VOORSTEL = {
         "Meetkunde/Ruimtemeetkunde": "6de jaar", "Meetkunde/Kegelsneden": "6de jaar", "Meetkunde/Krommen en meetkundige plaatsen": "6de jaar", "Meetkunde/Oppervlakken": "6de jaar", "Meetkunde/Affiene en projectieve meetkunde": "6de jaar", "Algebra/Getaltheorie": "6de jaar", "Algebra/Lineair programmeren": "6de jaar", "Algebra/Vectorruimten": "6de jaar", "Algebra/Eigenwaarden en eigenvectoren": "6de jaar", "Algebra/Groepentheorie": "6de jaar", "Algebra/Financiële algebra": "6de jaar", "Discrete wiskunde/Rijen": "6de jaar",
         "Discrete wiskunde/Telproblemen": "6de jaar", "Discrete wiskunde/Logica en bewijzen": "6de jaar", "Discrete wiskunde/Predicatenlogica": "6de jaar", "Discrete wiskunde/Iteraties en fractalen": "6de jaar",
         "Data en onzekerheid/Kansrekenen": "6de jaar", "Data en onzekerheid/Statistiek": "6de jaar",
-        "Data en onzekerheid/Kansverdelingen": "6de jaar", "Data en onzekerheid/Lineaire regressie": "6de jaar", "Data en onzekerheid/Multivariate statistiek": "6de jaar"},
+        "Data en onzekerheid/Kansverdelingen": "6de jaar", "Data en onzekerheid/Lineaire regressie": "6de jaar", "Data en onzekerheid/Multivariate statistiek": "6de jaar",
+        "Kernvaardigheden 5de jaar": "5de jaar"},
     2: {**{m: ("3de jaar" if i < 9 else "4de jaar") for i, (m, _, _) in enumerate(MODULES_2)},
         "Kernvaardigheden 3de jaar": "3de jaar"},
 }

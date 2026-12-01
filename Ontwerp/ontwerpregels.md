@@ -217,6 +217,7 @@ Toegevoegd op 6 november 2026: elke cursus erfde hetzelfde schilderij van Monet,
 | Groepentheorie | Jacopo de' Barbari (toegeschreven), *Portret van Luca Pacioli*, 1495 | Links hangt een glazen ruitkuboctaëder, rechts staat een regelmatig twaalfvlak: hun draaiingen vormen groepen (24 en 60 elementen), met de 12 draaiingen van de tetraëder (het probleem van hoofdstuk 2) als deelgroep | De stelling van Lagrange in (Z₁₂, +): de deelgroep {0, 4, 8} (fel) en haar drie nevenklassen zijn vier driehoeken die de 12 punten precies één keer bedekken, 12 = 4 · 3. De bovenrand heeft vier gelijke golven, zoals de vier nevenklassen |
 | Integratiemethodes | Francisco de Zurbarán, *Stilleven met vier vaten*, ca. 1650 | Vier vaten op een tafel, elk een omwentelingslichaam: hun inhoud en de oppervlakte van hun wand zijn integralen (hoofdstuk 3) | Een vaas als omwentelingslichaam rond een verticale as, met profiel r(z) = 0,75 + 0,55 sin(1,1 z + 0,3) + 0,08 z, parallelcirkels en één smalle band in fel: het stukje mantel 2π r Δs uit de formule voor de manteloppervlakte |
 | Affiene en projectieve meetkunde | Canaletto, *Het San Marcoplein in Venetië*, ca. 1723-1724 | De evenwijdige gevels en voegen van het plein lopen op het doek samen in één verdwijnpunt op de horizon: punten op oneindig (hoofdstuk 2) | Een tegelvloer in perspectief, echt berekend met oog op hoogte 1,5 en doek op afstand 2,4: de voegen in de diepte lopen naar het verdwijnpunt, de diagonalen (fel) naar het afstandspunt, beide op de horizon, het beeld van de rechte op oneindig van de vloer. De bovenrand van de band is recht, evenwijdig met de horizon |
+| Kernvaardigheden 5de jaar | Edgar Degas, *De dansles*, 1871-1874, het werk van de reeks Kernvaardigheden (deel Kernvaardigheden) | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes met leerstof die elk pakket in het 5de jaar ziet: 8^(2/3) = 4, log₂ 32 = 5 en cos(π/3) = 1/2 |
 
 Vul deze tabel aan bij elk nieuw onderwerp.
 
@@ -287,7 +288,7 @@ Vastgelegd op 20 november 2026 (eerste bundel: 4de jaar, pakket 5). Per jaar een
 - **Test jezelf** en *Fout? Herhaal* blijven, met een pijl naar het voorbeeld of de bundel.
 - **Antwoorden** bij elke deelvraag; een uitwerking alleen waar een stap niet vanzelf spreekt. Reken alle antwoorden na met SymPy.
 - In `handboek.tex`: `\def\cursussoort{kernvaardigheden}`. Dan heet het deel met de opdrachten *Oefenbundels* en past *Zo werk je met dit boek* zich aan (`Opmaak/boek.tex`, `Opmaak/zo-werk-je.tex`).
-- **Voorkant:** de reeks Kernvaardigheden deelt Degas, *De dansles*; de titel draagt het jaar (*Kernvaardigheden 4de jaar*).
+- **Voorkant:** de reeks Kernvaardigheden deelt Degas, *De dansles*, in beide graden (in de 3de graad met de kleuren van de 3de graad); de titel draagt het jaar (*Kernvaardigheden 4de jaar*), en elk jaar heeft een eigen motief.
 
 ## Nog open
 
