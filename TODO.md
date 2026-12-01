@@ -15,7 +15,7 @@ Alle 18 onderwerpen hebben een eerste versie sinds 17 nov 2026 (72 handboeken, P
 | 3 | Analyse/Functies | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 3 | Algebra/Stelsels | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 3 | Meetkunde/Gelijkvormigheid | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
-| 3 | Meetkunde/Driehoeksmeting | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
+| 3 | Meetkunde/Driehoeksmeting | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 3 | Discrete wiskunde/Logica | 1-5 (bewijzen B1 in pakket 5) | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 3 | Data en onzekerheid/Statistiek | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 3 | Data en onzekerheid/Spreidingsdiagrammen | 2-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
