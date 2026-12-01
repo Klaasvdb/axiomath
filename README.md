@@ -265,7 +265,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 **Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **37 %** van 82 handboeken
 
-🔴 19 eerste versie · 🟠 63 tweede versie
+🔴 17 eerste versie · 🟠 65 tweede versie
 
 #### Per richting
 
@@ -281,23 +281,23 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Humane wetenschappen | 2 (B+) | `███████░░░░░░░░░░░░░` |  37 % |
 | Bedrijfswetenschappen | 3 (B+S') | `███████░░░░░░░░░░░░░` |  37 % |
 | Topsport-Economie | 3 (B+S') | `███████░░░░░░░░░░░░░` |  37 % |
-| Architecturale en beeldende vorming | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Biotechnologische STEM-wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Biotechnologische wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Bouwwetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Economische wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Freinetpedagogie | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Grieks-Latijn | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Latijn | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Moderne talen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Sportwetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Technologische wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Topsport-Natuurwetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Economische wetenschappen | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  36 % |
-| Grieks-Latijn | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  36 % |
-| Latijn | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  36 % |
-| Natuurwetenschappen | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  36 % |
-| Technologische wetenschappen | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  36 % |
+| Architecturale en beeldende vorming | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Biotechnologische STEM-wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Biotechnologische wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Bouwwetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Economische wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Freinetpedagogie | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Grieks-Latijn | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Latijn | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Moderne talen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Sportwetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Technologische wetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Topsport-Natuurwetenschappen | 4 (B+S) | `███████░░░░░░░░░░░░░` |  37 % |
+| Economische wetenschappen | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  37 % |
+| Grieks-Latijn | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  37 % |
+| Latijn | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  37 % |
+| Natuurwetenschappen | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  37 % |
+| Technologische wetenschappen | 5 (B+S'') | `███████░░░░░░░░░░░░░` |  37 % |
 
 #### Per handboek
 
@@ -366,7 +366,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/3 Bedrijfswetenschappen, Topsport-Economie (B+S')/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 4de jaar](<Handboeken/2de graad/3 Bedrijfswetenschappen, Topsport-Economie (B+S')/Kernvaardigheden 4de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 4 · B+S &nbsp; `███████░░░░░░░░░░░░░` 36 %
+##### Pakket 4 · B+S &nbsp; `███████░░░░░░░░░░░░░` 37 %
 
 <sub>Economische wetenschappen, Grieks-Latijn, Latijn, Moderne talen, Sportwetenschappen, Technologische wetenschappen en andere</sub>
 
@@ -385,13 +385,13 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Goniometrie](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Meetkunde/Goniometrie/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Ruimtemeetkunde](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Vectoren](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Meetkunde/Vectoren/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [De cirkel](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Meetkunde/De cirkel/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [De cirkel](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Meetkunde/De cirkel/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Telproblemen](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Discrete wiskunde/Telproblemen/README.md>) | Discrete wiskunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Grafen](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Discrete wiskunde/Grafen/README.md>) | Discrete wiskunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 4de jaar](<Handboeken/2de graad/4 Economie, Grieks-Latijn, Latijn, Moderne talen, STEM (B+S)/Kernvaardigheden 4de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 5 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 36 %
+##### Pakket 5 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 37 %
 
 <sub>Economische wetenschappen, Grieks-Latijn, Latijn, Natuurwetenschappen, Technologische wetenschappen</sub>
 
@@ -412,7 +412,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Ruimtemeetkunde](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Vectoren](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Meetkunde/Vectoren/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Analytische meetkunde](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Meetkunde/Analytische meetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [De cirkel](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Meetkunde/De cirkel/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [De cirkel](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Meetkunde/De cirkel/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Telproblemen](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Discrete wiskunde/Telproblemen/README.md>) | Discrete wiskunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Grafen](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Discrete wiskunde/Grafen/README.md>) | Discrete wiskunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/5 Economie, Grieks-Latijn, Latijn, Natuur-, Techn. wet. (B+S'')/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |

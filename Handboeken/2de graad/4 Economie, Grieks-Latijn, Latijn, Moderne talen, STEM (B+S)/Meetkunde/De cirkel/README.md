@@ -6,8 +6,8 @@ Keuzehandboek voor pakket 4 (B+S) van de 2de graad, keuzedoel K1 van het leerpla
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Hoeken in een cirkel | `hoofdstukken/01-hoeken-in-een-cirkel.tex` | LPD K1 (middelpuntshoeken en omtrekshoeken); bewijsopdrachten LPD 4 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Koorden en raaklijnen | `hoofdstukken/02-koorden-en-raaklijnen.tex` | LPD K1 (cirkel door drie punten, apothema, raaklijn, raaklijnen uit een punt, constructies); bewijsopdrachten LPD 4 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Hoeken in een cirkel | `hoofdstukken/01-hoeken-in-een-cirkel.tex` | LPD K1 (middelpuntshoeken en omtrekshoeken); bewijsopdrachten LPD 4 | tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht |
+| 2. Koorden en raaklijnen | `hoofdstukken/02-koorden-en-raaklijnen.tex` | LPD K1 (cirkel door drie punten, apothema, raaklijn, raaklijnen uit een punt, constructies); bewijsopdrachten LPD 4 | tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht |
 
 Aantallen: hoofdstuk 1 heeft 21 opdrachten, 8 korte oefeningen en 7 testvragen; hoofdstuk 2 21 opdrachten, 7 korte oefeningen en 7 testvragen. De vergelijking van een cirkel (extra bij LPD 10) staat in Driehoeksmeting, niet hier.
 
@@ -32,4 +32,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De afgeronde uitkomsten zijn nagerekend met Python. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle berekenbare antwoorden en de figuren zijn nagerekend met SymPy en Python (tweede versie, 2 dec 2026); wat een leerkracht nog moet nakijken, staat onder "Wat open blijft" in de README van de bron. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
