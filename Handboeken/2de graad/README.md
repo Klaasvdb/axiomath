@@ -78,7 +78,7 @@ Een voorstel van hoofdstukken. Tussen haakjes de pakketten waarin een hoofdstuk 
 
 **Algebra/Stelsels.** 1 Grafisch oplossen: twee rechten. 2 Algebraïsch oplossen: substitutie en combinatie. 3 Vraagstukken.
 
-**Meetkunde/Gelijkvormigheid.** 1 Schaal: het effect op lengte, oppervlakte en volume. 2 Gelijkvormige driehoeken: de kenmerken en meetkundige problemen (pakket 5 ook Thales, middenparallel en zwaartelijnen, metrische betrekkingen). 3 Constructies (pakket 4 en 5, voor GO!; KOV vraagt ze niet): met passer en liniaal een lijnstuk verdelen, de vierde evenredige en de middelevenredige construeren, en construeren met een homothetie.
+**Meetkunde/Gelijkvormigheid.** 1 Schaal: het effect op lengte, oppervlakte en volume. 2 Gelijkvormige driehoeken: de kenmerken en meetkundige problemen (pakket 4 en 5 ook de stelling van Thales met een evenwijdige projectie, pakket 5 ook middenparallel en zwaartelijnen, metrische betrekkingen). 3 Constructies (pakket 4 en 5, voor GO!; KOV vraagt ze niet): met passer en liniaal de afstand van een punt tot een rechte, de bijzondere lijnen van een driehoek, de omgeschreven en de ingeschreven cirkel, raaklijnen aan een cirkel, een lijnstuk verdelen, de vierde evenredige en de middelevenredige construeren, en construeren met een homothetie.
 
 **Meetkunde/Driehoeksmeting.** 1 De stelling van Pythagoras in het vlak en in de ruimte, de afstand tussen twee punten. 2 Sinus, cosinus en tangens in een rechthoekige driehoek, de grondformule, hoogtes en afstanden.
 
