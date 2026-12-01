@@ -264,6 +264,20 @@ Vastgelegd op 13 november 2026. De handboeken van de 2de graad (`Handboeken/2de 
 - **Geen Koppel.** De handboeken zijn modules in een volgorde die de school kiest, dus een oefening die verbanden legt met andere leerstof veronderstelt iets wat niet vastligt. Verbanden die zeker gezien zijn (wat in het handboek zelf staat of in het leerplan als voorkennis), komen in de Opdrachten. De rest van de opbouw blijft: Start, leerstof, Opdrachten, Test jezelf.
 - **Voorkant:** bordeaux met goud (zie Voorkant), met frissere en lichtere kunstwerken dan in de 3de graad. Een reeks verwante handboeken (zoals Eerstegraadsvergelijkingen en Stelsels) deelt een kunstwerk; elk handboek heeft zijn eigen motief. De werken en motieven staan in de README van de 2de graad.
 
+## Dubbele finaliteit (D/A): voorstel
+
+**Voorstel van 1 dec 2026, nog samen te bespreken.** De handboeken D/A (3de graad pakket 5-8, 2de graad pakket 6-7) volgen de regels hierboven en de verschillen van de 2de graad, met daarbovenop:
+
+- **De richting als vertrekpunt.** Het Probleem en de meeste voorbeelden en opdrachten komen uit de praktijk van de richtingen van het pakket: bouw en hout, elektriciteit en mechanica, zorg en welzijn, horeca en voeding, handel en logistiek, media en vormgeving. Een handboek dient voor alle richtingen van een pakket, dus een hoofdstuk mengt contexten uit verschillende richtingen, zodat elke leerling er de zijne in herkent. Geen aparte versie per richting.
+- **Minder formele opbouw.** Eerst de situatie en een uitgewerkt voorbeeld, dan de regel in woorden en pas daarna in symbolen. Geen bewijzen; wel een korte verklaring waarom een regel klopt, als die past (een schets, een tabel, een rekenvoorbeeld). Een theoriekader is kort: de regel, de betekenis van de letters met hun eenheid, en één klein voorbeeld.
+- **Rekenen met eenheden en afronden.** Antwoorden in een context hebben een eenheid en een zinnige afronding; de werkwijze zegt hoe je afrondt en controleert (klopt de grootteorde?).
+- **ICT hoort erbij.** Rekenblad, grafische rekenmachine en GeoGebra staan in de werkwijze, met de stappen, zoals de leerplannen D/A vragen. Een berekening met de hand blijft waar ze het begrip draagt.
+- **Kortere hoofdstukken, meer oefening.** Meer uitgewerkte voorbeelden en korte oefeningen tussen de leerstof; in de Opdrachten vooral niveau 1 en 2, niveau 3 als uitdaging. Elk handboek eindigt met één **praktijkopdracht**: een groter probleem uit een richting, in stappen, dat de leerstof van het hele handboek gebruikt.
+- **Taal.** Korte zinnen en eenvoudige woorden; vaktaal (wiskundig en uit de richting) wordt uitgelegd bij het eerste gebruik.
+- **Geen Koppel**, zoals in de 2de graad: de handboeken zijn klein en de volgorde ligt niet vast.
+- **Eén bron waar het kan.** Waar de leerstof dezelfde is als in de doorstroom, gebruikt D/A dezelfde bron met `\alleenvoor{…}` (zie de README van de graad); de contexten en de lichtere opbouw staan dan in eigen secties of varianten met `pakketten:`.
+- **Leerkrachtenversie:** per hoofdstuk een nota over de link met de praktijkvakken van de richtingen en over differentiatie.
+
 ## Kernvaardigheden
 
 Vastgelegd op 20 november 2026 (eerste bundel: 4de jaar, pakket 5). Per jaar een bundel met de rekenvaardigheden die leerlingen vlot moeten beheersen: machten en wortels, merkwaardige producten, ontbinden, breuken, vergelijkingen, stelsels, goniometrische getallen. Een bundel is **vooral drill in bulk**; de theorie wordt alleen beknopt herhaald.
