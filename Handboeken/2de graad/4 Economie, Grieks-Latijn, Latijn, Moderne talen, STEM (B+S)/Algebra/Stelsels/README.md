@@ -6,11 +6,15 @@ Handboek voor pakket 4 (B+S) van de 2de graad, leerplan II-WisS-d (versie oktobe
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | LPD 26 | eerste versie, getoetst aan het leerplan |
-| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | LPD 27 | eerste versie, getoetst aan het leerplan |
-| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | LPD 27, 26 (tarieven), 2 | eerste versie, getoetst aan het leerplan |
+| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | LPD 26 | tweede versie |
+| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | LPD 27 | tweede versie |
+| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | LPD 27, 26 (tarieven), 2 | tweede versie |
 
 De LPD-nummers zijn die van het leerplan van dit pakket en staan ook in de kaders voor de leerkracht. LPD 2 is het algemene doel over vraagstukken. Nog na te lezen: de tekst en de oefeningen, en het gebruik in de klas.
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Stelsels/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -33,4 +37,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De uitkomsten zijn nagerekend met SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De uitkomsten zijn nagerekend met SymPy en Python (opnieuw op 1 december 2026, 943 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

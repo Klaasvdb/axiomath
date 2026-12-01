@@ -62,6 +62,7 @@
 % Rooster met assen: \rooster{xmin}{xstap}{xmax}{ymin}{ystap}{ymax}, met getallen bij elke lijn (niet bij 0).
 % Andere namen voor de assen: \rooster[$t$][$h$]{...}. \roosterleeg doet hetzelfde zonder getallen.
 % Getallen bij een grotere stap: \roosterleeg, en dan \xgetallen{2,4,6} en \ygetallen{10,20}.
+% Ligt de stap op het papier dichter dan 3,3 mm, dan zet \rooster alleen de even getallen (anders lopen ze in elkaar).
 \NewDocumentCommand{\roosterleeg}{O{$x$} O{$y$} m m m m m m}{%
   \draw[black!14,very thin,xstep=#4,ystep=#7] (#3,#6) grid (#5,#8);
   \draw[->,grijs] (#3,0) -- ({#5+.45*#4},0) node[right,text=black,font=\footnotesize] {#1};
@@ -69,8 +70,10 @@
 \NewDocumentCommand{\rooster}{O{$x$} O{$y$} m m m m m m}{%
   \roosterleeg[#1][#2]{#3}{#4}{#5}{#6}{#7}{#8}
   \pgfmathsetmacro{\rtweex}{#3+#4}\pgfmathsetmacro{\rtweey}{#6+#7}
-  \foreach \t in {#3,\rtweex,...,#5}{\pgfmathtruncatemacro{\tt}{round(\t)}\ifdim\t pt=0pt\else\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {$\tt$};\fi}
-  \foreach \t in {#6,\rtweey,...,#8}{\pgfmathtruncatemacro{\tt}{round(\t)}\ifdim\t pt=0pt\else\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {$\tt$};\fi}}
+  \pgfextractx{\roosterdx}{\pgfpointxy{#4}{0}}\pgfextracty{\roosterdy}{\pgfpointxy{0}{#7}}%
+  \foreach \t in {#3,\rtweex,...,#5}{\pgfmathtruncatemacro{\tt}{round(\t)}\ifdim\t pt=0pt\else\ifdim\roosterdx<3.3mm\ifodd\tt\else\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {$\tt$};\fi\else\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {$\tt$};\fi\fi}
+  \foreach \t in {#6,\rtweey,...,#8}{\pgfmathtruncatemacro{\tt}{round(\t)}\ifdim\t pt=0pt\else\ifdim\roosterdy<3.3mm\ifodd\tt\else\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {$\tt$};\fi\else\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {$\tt$};\fi\fi}}
+\newdimen\roosterdx \newdimen\roosterdy
 \newcommand{\xgetallen}[1]{\foreach \t in {#1}{\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {$\t$};}}
 \newcommand{\ygetallen}[1]{\foreach \t in {#1}{\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {$\t$};}}
 \newcommand{\xlabels}[1]{\foreach \t/\l in {#1}{\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {$\l$};}}
