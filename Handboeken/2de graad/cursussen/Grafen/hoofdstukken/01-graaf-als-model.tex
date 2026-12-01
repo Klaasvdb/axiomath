@@ -37,7 +37,7 @@ Een kaart van een wegennet, een netwerk van vrienden, het schema van een metro e
 
 In de Verken telde je de wegen die in elk dorp vertrekken. Hoe lang een weg is, hoeveel bochten hij maakt of waar een dorp precies ligt, deed er daarvoor niet toe. Het enige wat telde, was welk dorp met welk dorp verbonden is. Daarom mag je de kaart vervangen door een eenvoudiger tekening: een stip per dorp en een lijn per weg.
 
-\figuren{\begin{tikzpicture}[font=\footnotesize]
+\figuren{\begin{tikzpicture}[font=\footnotesize,scale=.85]
   \coordinate (A) at (0,.6); \coordinate (B) at (1.8,1.6); \coordinate (C) at (1.9,0); \coordinate (D) at (3.6,1); \coordinate (E) at (3.8,-.6);
   \begin{scope}[black!28,line width=2.2pt]
     \draw (A) to[out=40,in=200] (B); \draw (A) to[out=-30,in=170] (C); \draw (B) to[out=-60,in=110] (C);
@@ -46,12 +46,12 @@ In de Verken telde je de wegen die in elk dorp vertrekken. Hoe lang een weg is, 
   \end{scope}
   \foreach \p in {A,B,C,D,E}{\fill[accent] ($(\p)+(-.11,-.11)$) rectangle ($(\p)+(.11,.11)$);}
   \node[above left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below left] at (C) {$C$}; \node[above right] at (D) {$D$}; \node[below right] at (E) {$E$};
-  \node[grijs] at (1.9,-1.3) {de kaart};
+  \node[grijs] at (1.9,-1.2) {de kaart};
 \end{tikzpicture}\qquad\qquad
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=.85]
   \knopen{A/0/.6, B/1.8/1.6, C/1.9/0, D/3.6/1, E/3.8/-.6}
   \bogen{A/B, A/C, B/C, B/D, C/D, D/E, C/E}
-  \node[grijs,font=\footnotesize] at (1.9,-1.3) {de graaf};
+  \node[grijs,font=\footnotesize] at (1.9,-1.2) {de graaf};
 \end{tikzpicture}}
 
 Zo'n tekening is een graaf. De stippen heten knopen, de lijnen bogen. In dit boek staat de naam van een knoop meestal in een cirkeltje.
@@ -74,7 +74,7 @@ molecule & atomen & bindingen \\ \hline
 
 \voorbeeld{}{Amir, Bo, Chloé, Dries en Emma zitten in een jeugdbeweging. Amir kent Bo en Chloé al van school. Bo kent ook Dries. Chloé kent Dries en Emma. Stel de situatie voor met een graaf. Wie kent de meeste anderen?\label{vb:h1-model}}{%
 \uitleg{De vraag gaat over wie wie kent. De personen worden dus de knopen, en elke keer dat twee personen elkaar kennen, tekenen we een boog. We noteren elke persoon met zijn beginletter.}
-\naast{\begin{stappenvrij}{3.2cm}{5.2cm}
+\naast{\begin{stappenvrij}{2.6cm}{8.2cm}
 A, B, C, D, E & Vijf personen: vijf knopen. \\
 AB,\ AC,\ BD & Amir kent Bo en Chloé, Bo kent Dries. \\
 CD,\ CE & Chloé kent Dries en Emma. \\
@@ -83,7 +83,7 @@ C & Chloé heeft drie buren, de anderen hoogstens twee.
   \knopen{A/0/1, B/1.6/1.6, C/1.2/0, D/2.8/.8, E/2.6/-.6}
   \bogen{A/B, A/C, B/D, C/D, C/E}
 \end{tikzpicture}}
-Chloé kent de meeste anderen: drie. Dat zie je in de graaf meteen, ook zonder de tekst nog eens te lezen.}
+Chloé kent de meeste anderen: drie. Dat zie je meteen in de graaf.}
 
 \begin{werkwijze}
 Beslis wat de knopen zijn en wanneer twee knopen verbonden zijn. Teken een knoop voor elk ding en een boog voor elke verbinding. Overloop de gegevens nog eens, zodat je geen verbinding vergeet.
@@ -129,21 +129,32 @@ Schrijf bij elke tekening de lijst van de bogen, met de namen van de knopen. Zij
 
 Tussen twee dorpen lopen soms twee wegen, en tussen twee oevers van een rivier soms meer dan één brug. Wil je weten welke wegen of bruggen er zijn, dan teken je ze allemaal. Er komen dan meerdere bogen tussen dezelfde twee knopen. Een weg die een rondje maakt en terugkomt in hetzelfde dorp, zoals een ringweg, wordt een boog van een knoop naar zichzelf.
 
-\figuren{\begin{tikzpicture}
-  \knopen{P/0/0, Q/2.2/0, R/4/.8}
-  \draw[boog] (P) to[bend left=25] (Q);
-  \draw[boog] (P) to[bend right=25] (Q);
-  \bogen{Q/R}
-  \draw[boog] (R) to[out=20,in=-20,looseness=12] (R);
-  \node[grijs,font=\footnotesize,align=center] at (1.1,-.85) {twee bogen tussen $P$ en $Q$};
-  \node[grijs,font=\footnotesize] at (4.4,-.3) {een lus};
+\voorbeeld{}{In een bos lopen twee paden van de parking $P$ naar de vijver $V$. Van de vijver loopt een pad naar de uitkijktoren $T$ en een naar de hut $H$, en tussen $T$ en $H$ ligt ook een pad. Een pad rond het water begint en eindigt bij de vijver. Stel de paden voor met een graaf.\label{vb:h1-lus}}{%
+\uitleg{De plaatsen worden de knopen en elk pad wordt een boog. Twee paden tussen dezelfde plaatsen worden twee bogen.}
+\naast{\begin{stappenvrij}{2.6cm}{8.2cm}
+P, V, T, H & Vier plaatsen: vier knopen. \\
+PV,\ PV & Twee paden tussen $P$ en $V$: twee bogen. \\
+VT,\ VH,\ TH & Drie gewone paden. \\
+VV & Het pad rond de vijver: een boog van $V$ naar $V$.
+\end{stappenvrij}}{\begin{tikzpicture}
+  \knopen{P/0/0, V/1.6/0, T/3/.7, H/3/-.7}
+  \draw[boog] (P) to[bend left=25] (V);
+  \draw[boog] (P) to[bend right=25] (V);
+  \bogen{V/T, V/H, T/H}
+  \draw[boog] (V) to[out=60,in=120,looseness=10] (V);
 \end{tikzpicture}}
+Wil je alleen weten of je van de parking tot aan de toren kunt wandelen, dan volstaat één boog $PV$, en mag de boog rond de vijver weg. Hoe je modelleert, hangt af van de vraag.}
 
 \begin{theorie}
 Twee of meer bogen tussen dezelfde twee knopen heten \textbf{\textcolor{accent}{meervoudige bogen}}. Een boog die een knoop met zichzelf verbindt, heet een \textbf{\textcolor{accent}{lus}}. Een graaf zonder meervoudige bogen en zonder lussen heet \textbf{\textcolor{accent}{enkelvoudig}}.
 \end{theorie}
 
-Bij een sociaal netwerk ben je met iemand bevriend of niet, en ben je niet met jezelf bevriend: zo'n graaf is altijd enkelvoudig. Bij de bruggen van een stad heb je wel meervoudige bogen nodig. Een graaf mag in dit boek meervoudige bogen en lussen hebben, tenzij er uitdrukkelijk \textit{enkelvoudig} staat.
+De graaf van de bospaden is dus niet enkelvoudig: hij heeft meervoudige bogen tussen $P$ en $V$, en een lus in $V$. Een sociaal netwerk is altijd enkelvoudig: je bent met iemand bevriend of niet, en niet met jezelf. In dit boek mag een graaf meervoudige bogen en lussen hebben, tenzij er uitdrukkelijk \textit{enkelvoudig} staat.
+
+\begin{oefeningen}
+\needspace{7\baselineskip}
+\oef{h1-lus}
+\end{oefeningen}
 
 %========================================================================================
 \section{De graad van een knoop}
@@ -200,7 +211,7 @@ Waarom die naam? Denk aan een feest waar mensen elkaar de hand geven. Vraag je e
 
 \voorbeeld{}{De hoekpunten en ribben van een kubus vormen een graaf. Elk van de 8 hoekpunten ligt op 3 ribben. Hoeveel ribben heeft een kubus?\label{vb:h1-hand}}{%
 \uitleg{De knopen zijn de hoekpunten en de bogen de ribben. We kennen alle graden, dus de handdrukstelling geeft het aantal bogen, zonder dat we ze een voor een tellen.}
-\naast{\begin{stappenvrij}{3.6cm}{4.4cm}
+\naast{\begin{stappenvrij}{2.8cm}{8.4cm}
 8 \cdot 3 = 24 & De som van de graden: 8 knopen met graad 3. \\
 2b = 24 & De handdrukstelling. \\
 b = 12 & De kubus heeft 12 ribben.
@@ -224,7 +235,9 @@ Bestaat er een graaf met drie knopen die allemaal graad 3 hebben? Probeer je hem
 In elke graaf is het aantal knopen met een oneven graad even.
 \end{stelling}
 \begin{bewijs}
-Volgens de handdrukstelling is de som van alle graden $2b$, een even getal. Splits die som in twee delen: de som van de even graden en de som van de oneven graden. De som van even getallen is even. Dus is ook de som van de oneven graden even, want even min even is even. Neem de oneven graden twee aan twee samen: elk paar geeft een even som. Blijft er één oneven graad over, dan is de totale som oneven. Een som van oneven getallen is dus alleen even als er een even aantal termen is. Er zijn dus een even aantal knopen met een oneven graad.
+Volgens de handdrukstelling is de som van alle graden $2b$, een even getal. Splits die som in twee delen:
+\bewijsregel{(\text{som van de even graden}) + (\text{som van de oneven graden}) = 2b .}
+De som van even getallen is even, dus is ook de som van de oneven graden even: even min even is even. Neem de oneven graden twee aan twee samen: elk paar geeft een even som. Is hun aantal oneven, dan blijft er één oneven graad over, en is hun som oneven. Het aantal knopen met een oneven graad is dus even.
 \end{bewijs}
 \end{theorie}
 
@@ -248,25 +261,36 @@ Let op: een even aantal oneven graden is nodig, maar het volstaat niet altijd. W
 \oef{h1-oneven}
 \end{oefeningen}
 
-\subsection{Terug naar het probleem}
-
-\voorbeeld{}{Terug naar het probleem. Op een sociaal netwerk is vriendschap wederzijds. Een leerkracht zegt over haar klas van 25 leerlingen: \textit{Elke leerling is op het netwerk bevriend met precies drie klasgenoten.} Kan dat kloppen? En als de klas 24 leerlingen telt?\label{vb:h1-terug}}{%
-\uitleg{We hoeven geen netwerk van 25 leerlingen te tekenen. We maken een graaf: de leerlingen zijn de knopen, en elke vriendschap is een boog. Elke knoop heeft dan graad 3. We tellen de som van de graden.}
-\naast{\begin{stappenvrij}{3.8cm}{4.6cm}
-25 \cdot 3 = 75 & De som van de graden bij 25 leerlingen. \\
-75 = 2b\ ? & Kan niet: 75 is oneven. \\
-24 \cdot 3 = 72 = 2 \cdot 36 & Bij 24 leerlingen: 36 vriendschappen.
-\end{stappenvrij}}{\begin{tikzpicture}
-  \foreach \i in {1,...,4}{\node[punt] (v\i) at ({45+90*\i}:.8) {};}
-  \foreach \a/\b in {1/2, 2/3, 3/4, 4/1, 1/3, 2/4}{\draw[boog] (v\a) -- (v\b);}
-  \foreach \i in {1,...,4}{\node[punt] at (v\i) {};}
-  \node[grijs,font=\footnotesize] at (0,-1.05) {een groepje van 4};
-\end{tikzpicture}}
-Bij 25 leerlingen klopt de uitspraak niet: de som van de graden zou oneven zijn. Bij 24 leerlingen kan het wel. De leerkracht kan de klas bijvoorbeeld verdelen in zes groepjes van vier vrienden. In een groepje is iedereen met de drie anderen bevriend, zoals in de figuur. Zo heeft iedereen precies drie vrienden. Met 24 is het dus mogelijk; dat het in een echte klas ook zo is, zegt de berekening niet.}
-
 \subsection{Iedereen met iedereen}
 
-In een competitie met 6 ploegen speelt elke ploeg één keer tegen elke andere ploeg. Hoeveel wedstrijden zijn dat? Als graaf: de ploegen zijn de knopen, en tussen elke twee knopen ligt een boog. Zo'n graaf komt zo vaak voor dat hij een eigen naam heeft.
+In een competitie met 6 ploegen speelt elke ploeg één keer tegen elke andere ploeg. Hoeveel wedstrijden zijn dat? Als graaf: de ploegen zijn de knopen, en tussen elke twee knopen ligt een boog. Begin met minder ploegen, en tel de bogen.
+
+\figuren{\begin{tikzpicture}[baseline=0]
+  \foreach \i in {1,2}{\node[punt] (a\i) at ({90+180*\i}:.7) {};}
+  \draw[boog] (a1) -- (a2);
+  \foreach \i in {1,2}{\node[punt] at (a\i) {};}
+  \node[grijs,font=\footnotesize] at (0,-1.15) {2 ploegen: 1};
+\end{tikzpicture}\qquad\quad
+\begin{tikzpicture}[baseline=0]
+  \foreach \i in {1,...,3}{\node[punt] (b\i) at ({90+120*\i}:.7) {};}
+  \foreach \i in {1,...,3}{\foreach \j in {1,...,3}{\ifnum\i<\j \draw[boog] (b\i) -- (b\j);\fi}}
+  \foreach \i in {1,...,3}{\node[punt] at (b\i) {};}
+  \node[grijs,font=\footnotesize] at (0,-1.15) {3 ploegen: 3};
+\end{tikzpicture}\qquad\quad
+\begin{tikzpicture}[baseline=0]
+  \foreach \i in {1,...,4}{\node[punt] (c\i) at ({45+90*\i}:.7) {};}
+  \foreach \i in {1,...,4}{\foreach \j in {1,...,4}{\ifnum\i<\j \draw[boog] (c\i) -- (c\j);\fi}}
+  \foreach \i in {1,...,4}{\node[punt] at (c\i) {};}
+  \node[grijs,font=\footnotesize] at (0,-1.15) {4 ploegen: 6};
+\end{tikzpicture}\qquad\quad
+\begin{tikzpicture}[baseline=0]
+  \foreach \i in {1,...,5}{\node[punt] (d\i) at ({90+72*\i}:.7) {};}
+  \foreach \i in {1,...,5}{\foreach \j in {1,...,5}{\ifnum\i<\j \draw[boog] (d\i) -- (d\j);\fi}}
+  \foreach \i in {1,...,5}{\node[punt] at (d\i) {};}
+  \node[grijs,font=\footnotesize] at (0,-1.15) {5 ploegen: 10};
+\end{tikzpicture}}
+
+Elke knoop is met alle andere verbonden. Zo'n graaf komt zo vaak voor dat hij een eigen naam heeft. Bij 5 ploegen speelt elke ploeg 4 wedstrijden, samen $5 \cdot 4 = 20$, maar zo is elke wedstrijd twee keer geteld: één keer bij elke ploeg. Dat geeft $10$.
 
 \begin{theorie}
 Een \textbf{\textcolor{accent}{volledige graaf}} is een enkelvoudige graaf waarin elke twee knopen buren zijn.
@@ -284,7 +308,7 @@ In woorden: elke ploeg speelt $n - 1$ wedstrijden, maar zo tel je elke wedstrijd
 
 \voorbeeld{}{In een competitie met 6 ploegen speelt elke ploeg één keer tegen elke andere ploeg. Hoeveel wedstrijden zijn er?\label{vb:h1-volledig}}{%
 \uitleg{De graaf van de wedstrijden is de volledige graaf met 6 knopen.}
-\naast{\begin{stappenvrij}{3.4cm}{4.8cm}
+\naast{\begin{stappenvrij}{2.8cm}{8.4cm}
 6 - 1 = 5 & Elke ploeg speelt 5 wedstrijden. \\
 \dfrac{6 \cdot 5}{2} = 15 & Elke wedstrijd is twee keer geteld.
 \end{stappenvrij}}{\begin{tikzpicture}
@@ -297,6 +321,23 @@ Er zijn 15 wedstrijden. Tel ze na in de figuur: 6 zijden van de zeshoek, 6 korte
 \begin{oefeningen}
 \oef{h1-volledig}
 \end{oefeningen}
+
+\subsection{Terug naar het probleem}
+
+\voorbeeld{}{Terug naar het probleem. Op een sociaal netwerk is vriendschap wederzijds. Een leerkracht zegt over haar klas van 25 leerlingen: \textit{Elke leerling is op het netwerk bevriend met precies drie klasgenoten.} Kan dat kloppen? En als de klas 24 leerlingen telt?\label{vb:h1-terug}}{%
+\uitleg{We hoeven geen netwerk van 25 leerlingen te tekenen. We maken een graaf: de leerlingen zijn de knopen, en elke vriendschap is een boog. Elke knoop heeft dan graad 3. We tellen de som van de graden.}
+\naast{\begin{stappenvrij}{3.8cm}{7.6cm}
+25 \cdot 3 = 75 & De som van de graden bij 25 leerlingen. \\
+75 = 2b\ ? & Kan niet: 75 is oneven. \\
+24 \cdot 3 = 72 = 2 \cdot 36 & Bij 24 leerlingen: 36 vriendschappen.
+\end{stappenvrij}}{\begin{tikzpicture}
+  \foreach \i in {1,...,4}{\node[punt] (v\i) at ({45+90*\i}:.8) {};}
+  \foreach \a/\b in {1/2, 2/3, 3/4, 4/1, 1/3, 2/4}{\draw[boog] (v\a) -- (v\b);}
+  \foreach \i in {1,...,4}{\node[punt] at (v\i) {};}
+  \node[grijs,font=\footnotesize] at (0,-1.05) {een groepje van 4};
+\end{tikzpicture}}
+Bij 25 leerlingen klopt de uitspraak niet: de som van de graden zou oneven zijn. Bij 24 leerlingen kan het wel. De leerkracht kan de klas bijvoorbeeld verdelen in zes groepjes van vier vrienden. In een groepje is iedereen met de drie anderen bevriend: elk groepje is een volledige graaf met 4 knopen, zoals in de figuur. Zo heeft iedereen precies drie vrienden. Met 24 is het dus mogelijk; dat het in een echte klas ook zo is, zegt de berekening niet.}
+
 
 %========================================================================================
 \section{Gerichte en gewogen grafen}
@@ -379,9 +420,9 @@ Een fietser die van $A$ naar $E$ wil, vraagt zich niet af welke dorpen verbonden
 In een \textbf{\textcolor{accent}{gewogen graaf}} staat bij elke boog een getal: het \textbf{\textcolor{accent}{gewicht}} van de boog. De \textbf{\textcolor{accent}{lengte}} van een route is de som van de gewichten van de bogen die je volgt.
 \end{theorie}
 
-\voorbeeld{}{De graaf toont de fietspaden tussen vijf dorpen, met de lengte in km. Hoe lang is de route $A, C, E$? En de route $A, B, C, D, E$? Welke is de kortste?\label{vb:h1-gewogen}
+\voorbeeld{}{De graaf toont de fietspaden tussen vijf dorpen, met de lengte in km.
 
-\figuren{\begin{tikzpicture}
+\naast{Hoe lang is de route $A, C, E$? En de route $A, B, C, D, E$? Welke is de kortste?\label{vb:h1-gewogen}}{\begin{tikzpicture}[scale=.9]
   \knopen{A/0/0, B/1.8/1.3, C/2.2/-.5, D/4/1, E/4.6/-.8}
   \gbogen{A/B/4, A/C/7, B/C/2, B/D/6, C/D/3, C/E/8, D/E/4}
 \end{tikzpicture}}}{%
@@ -430,18 +471,18 @@ Is $A, B, C, D, E$ de kortste route van allemaal? Hier kun je alle routes nog pr
 
 \oef{h1-o9}
 
-\oef{h1-o10}
-
-\oef{h1-o11}
-
-\oef{h1-o12}
-
 \needspace{12\baselineskip}
 \oef{h1-o13}
 
+\oef{h1-o10}
+
 \oef{h1-o14}
 
+\oef{h1-o12}
+
 \oef{h1-o15}
+
+\oef{h1-o11}
 
 \oef{h1-o16}
 

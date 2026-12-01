@@ -113,6 +113,10 @@ S,\ T,\ U & Die drie knopen hangen samen, maar los van $P$, $Q$, $R$. \\
 \end{stappen}
 De graaf bestaat uit twee losse stukken: hij is niet samenhangend. Met één extra boog, bijvoorbeeld tussen $R$ en $U$, wordt hij samenhangend.}
 
+\begin{werkwijze}
+Vertrek in een knoop en duid alle knopen aan die je langs bogen bereikt: dat is één stuk. Blijven er knopen over, begin dan opnieuw in een knoop die nog niet aangeduid is. Is er maar één stuk, dan is de graaf samenhangend. Bij meer stukken verbind je ze met een boog per keer: bij $k$ stukken volstaan $k - 1$ bogen.
+\end{werkwijze}
+
 \begin{oefeningen}
 \oef{h2-samenhang}
 \end{oefeningen}
@@ -126,7 +130,7 @@ Wil je over elke brug van een stad precies één keer wandelen, dan doet het er 
 
 \voorbeeld{}{Door een stad stroomt een rivier met twee eilanden $E$ en $F$. Tussen de noordoever $N$ en het eiland $E$ liggen twee bruggen, tussen $F$ en de zuidoever $Z$ ook twee. Verder is er één brug tussen $E$ en $F$, één tussen $N$ en $F$, en één tussen $E$ en $Z$. Stel de stadsdelen en de bruggen voor met een graaf. Bepaal de graad van elke knoop.\label{vb:h2-bruggen}}{%
 \uitleg{De vier stadsdelen worden vier knopen. Tussen $N$ en $E$ liggen twee bruggen, dus twee bogen: een graaf met meervoudige bogen.}
-\naast{\begin{stappenvrij}{5.2cm}{3.6cm}
+\naast{\begin{stappenvrij}{3.6cm}{7.2cm}
 NE,\ NE,\ FZ,\ FZ & Twee bruggen tussen $N$ en $E$ en tussen $F$ en $Z$. \\
 EF,\ NF,\ EZ & De andere drie bruggen. \\
 \gr{E} = \gr{F} = 4 & Elk eiland ligt aan vier bruggen. \\
@@ -232,9 +236,9 @@ Omgekeerd: stel dat $U$ en $V$ de enige knopen met een oneven graad zijn. Voeg e
 \end{bewijs}
 \end{theorie}
 
-\voorbeeld{}{Waar moet een eulerspoor in deze graaf beginnen? Zoek er een.\label{vb:h2-pad}
+\voorbeeld{}{Waar moet een eulerspoor in deze graaf beginnen?\label{vb:h2-pad}
 
-\figuren{\begin{tikzpicture}
+\naast{Zoek er een. Kan een eulerspoor ook beginnen in een knoop met een even graad, zoals $B$?}{\begin{tikzpicture}[scale=.85]
   \knopen{A/0/0, B/2/0, C/4/0, D/0/2, E/2/2, F/4/2}
   \bogen{A/B, B/C, D/E, E/F, A/D, B/E, C/F, A/E, B/F}
 \end{tikzpicture}}}{%
@@ -244,7 +248,7 @@ Omgekeerd: stel dat $U$ en $V$ de enige knopen met een oneven graad zijn. Voeg e
 \gr{B} = \gr{E} = 4,\ \gr{C} = \gr{D} = 2 & De andere graden zijn even. \\
 A, D, E, A, B, E, F, B, C, F & Begin in $A$ en gebruik geen boog twee keer: alle 9 bogen.
 \end{stappen}
-Begin je in een knoop met een even graad, zoals $B$, dan lukt het nooit: je eindigt dan in een knoop waar nog bogen vrij zijn, of je raakt vast met bogen die je niet meer bereikt. Probeer het maar.}
+Vanuit $B$ lukt het nooit: een eulerspoor dat niet sluit, begint en eindigt in de twee knopen met een oneven graad. Probeer het maar: je raakt telkens vast terwijl er nog bogen vrij zijn.}
 
 Samengevat beslist het aantal knopen met een oneven graad. Volgens hoofdstuk 1 is dat aantal altijd even: 0, 2, 4, \ldots
 
@@ -277,7 +281,7 @@ Controleer of de graaf samenhangend is, en tel de knopen met een oneven graad. Z
   \node at (1.8,0) {$A$}; \node at (3,1.35) {$B$}; \node at (3,-1.35) {$C$}; \node at (5.7,0) {$D$};
 \end{tikzpicture}}}{%
 \uitleg{We hoeven geen enkele wandeling te proberen. We maken van elk stadsdeel een knoop en van elke brug een boog, en tellen de knopen met een oneven graad.}
-\naast{\begin{stappenvrij}{5.2cm}{3.6cm}
+\naast{\begin{stappenvrij}{4.8cm}{6cm}
 AB,\ AB,\ AC,\ AC & Twee bruggen naar elke oever. \\
 AD,\ BD,\ CD & Drie bruggen naar $D$. \\
 \gr{A} = 5 & Het eiland ligt aan vijf bruggen. \\
@@ -292,7 +296,7 @@ AD,\ BD,\ CD & Drie bruggen naar $D$. \\
 \end{tikzpicture}}
 Zo'n wandeling bestaat niet: niet met terugkeren, en ook niet zonder. Elk stadsdeel dat geen begin of einde is, moet aan een even aantal bruggen liggen, en in Königsberg liggen ze alle vier aan een oneven aantal. Dat bewijst dat het niet kan, hoe lang je ook zoekt.}
 
-Wat moet er veranderen opdat het wel kan? Bouw een achtste brug tussen $B$ en $C$, en dan hebben alleen $A$ en $D$ nog een oneven graad: er is een eulerspoor van $A$ naar $D$. Probeer het in de opdrachten.
+Wat moet er veranderen opdat het wel kan? Met een achtste brug tussen $B$ en $C$ hebben alleen $A$ en $D$ nog een oneven graad: dan is er een eulerspoor van $A$ naar $D$. Meer in opdracht~\ref{oef:h2-o9}.
 
 %========================================================================================
 \section{Het kortste pad}
@@ -316,15 +320,13 @@ Waarom een pad, en niet gewoon een wandeling? Als alle gewichten positief zijn, 
 
 De Nederlandse informaticus Edsger Dijkstra vond in 1956 een methode die altijd werkt, als alle gewichten positief zijn. Het idee: werk vanuit het vertrekpunt naar buiten. Elke knoop krijgt een \textit{voorlopige} afstand: de kortste route die je tot nu toe kent. De knoop met de kleinste voorlopige afstand is zeker al goed, want elke andere route moet eerst langs een knoop die verder ligt. Die knoop wordt \textit{definitief}, en vanuit hem verbeter je de voorlopige afstanden van zijn buren. Zo een methode in vaste stappen heet een \textit{algoritme}.
 
-\voorbeeld{}{De graaf toont de reistijden in minuten tussen zes plaatsen. Zoek de kortste route van $A$ naar $F$ met het algoritme van Dijkstra.\label{vb:h2-dijkstra}
+\voorbeeld{}{De graaf toont de reistijden in minuten tussen zes plaatsen.
 
-\figuren{\begin{tikzpicture}
+\naast{Zoek de kortste route van $A$ naar $F$ met het algoritme van Dijkstra.\label{vb:h2-dijkstra}}{\begin{tikzpicture}[scale=.75]
   \knopen{A/0/0, B/1.8/1.2, C/1.8/-1.2, D/3.8/1.2, E/3.8/-1.2, F/5.6/0}
   \gbogen{A/B/4, A/C/2, B/C/1, B/D/5, C/D/8, C/E/10, D/E/2, D/F/6, E/F/3}
 \end{tikzpicture}}}{%
-\uitleg{We houden een tabel bij met de voorlopige afstand van elke knoop, en tussen haakjes de knoop waarlangs je er komt. In elke rij maken we de kleinste voorlopige afstand definitief, en verbeteren we via die knoop de afstanden van zijn buren. Het teken $\infty$ betekent: nog geen route bekend. Een streepje betekent: al definitief.}
-
-{\centering\renewcommand{\arraystretch}{1.2}\small\begin{tabular}{|c|c|c|c|c|c|}
+\naast{\uitleg{We houden een tabel bij met de voorlopige afstand van elke knoop, en tussen haakjes de knoop waarlangs je er komt. In elke rij maken we de kleinste voorlopige afstand definitief, en verbeteren we via die knoop de afstanden van zijn buren. Het teken $\infty$ betekent: nog geen route bekend. Een streepje betekent: al definitief.}}{\renewcommand{\arraystretch}{1.2}\small\begin{tabular}{|c|c|c|c|c|c|}
 \hline
 \textbf{definitief} & $B$ & $C$ & $D$ & $E$ & $F$ \\ \hline
 $A$: 0 & 4 ($A$) & \textbf{2 ($A$)} & $\infty$ & $\infty$ & $\infty$ \\ \hline
@@ -333,9 +335,8 @@ $B$: 3 & -- & -- & \textbf{8 ($B$)} & 12 ($C$) & $\infty$ \\ \hline
 $D$: 8 & -- & -- & -- & \textbf{10 ($D$)} & 14 ($D$) \\ \hline
 $E$: 10 & -- & -- & -- & -- & \textbf{13 ($E$)} \\ \hline
 $F$: 13 & -- & -- & -- & -- & -- \\ \hline
-\end{tabular}\par}
-\vspace{1mm}
-\begin{stappenvrij}{5.6cm}{9cm}
+\end{tabular}}
+\begin{stappenvrij}{5.2cm}{9.6cm}
 \text{rij } A & Vanuit $A$: $B$ op 4, $C$ op 2. Nog geen route naar $D$, $E$, $F$. \\
 \text{rij } C & $C$ is de kleinste (vet): definitief. Via $C$ is $B$ op $2 + 1 = 3$, beter dan 4. \\
 \text{rij } B & $B$ wordt definitief. Via $B$ is $D$ op $3 + 5 = 8$, beter dan 10. \\
@@ -349,7 +350,7 @@ De kortste route is $A, C, B, D, E, F$, met een reistijd van 13 minuten. Merk op
 Geef het vertrekpunt afstand 0. Herhaal: maak de knoop met de kleinste voorlopige afstand definitief. Bereken voor elke buur die nog niet definitief is de afstand via die knoop; is ze kleiner dan zijn voorlopige afstand, vervang die dan, en noteer waarlangs. Stop als het eindpunt definitief is. Lees de route achterstevoren af.
 \end{werkwijze}
 
-Het algoritme vindt in één keer de afstand van het vertrekpunt tot elke knoop. In het voorbeeld weet je dus ook dat $D$ op 8 minuten van $A$ ligt. Een routeplanner werkt met een verbeterde versie van dit idee.
+Het algoritme vindt meteen de afstand tot elke knoop: in het voorbeeld ligt $D$ op 8 minuten van $A$. Een routeplanner werkt met een verbeterde versie.
 
 \begin{oefeningen}
 \oef{h2-dijkstra}
@@ -372,10 +373,10 @@ Het algoritme vindt in één keer de afstand van het vertrekpunt tot elke knoop.
 \oef{h2-o3}
 
 \needspace{12\baselineskip}
-\oef{h2-o4}
+\oef{h2-o5}
 
 \needspace{12\baselineskip}
-\oef{h2-o5}
+\oef{h2-o4}
 
 \needspace{14\baselineskip}
 \oef{h2-o6}
@@ -388,10 +389,10 @@ Het algoritme vindt in één keer de afstand van het vertrekpunt tot elke knoop.
 \oef{h2-o8}
 
 \needspace{14\baselineskip}
-\oef{h2-o9}
+\oef{h2-o10}
 
 \needspace{14\baselineskip}
-\oef{h2-o10}
+\oef{h2-o9}
 
 \needspace{12\baselineskip}
 \oef{h2-o11}
@@ -402,10 +403,10 @@ Het algoritme vindt in één keer de afstand van het vertrekpunt tot elke knoop.
 \needspace{12\baselineskip}
 \oef{h2-o13}
 
+\oef{h2-o15}
+
 \needspace{12\baselineskip}
 \oef{h2-o14}
-
-\oef{h2-o15}
 
 \needspace{14\baselineskip}
 \oef{h2-o16}
@@ -439,7 +440,7 @@ Het algoritme vindt in één keer de afstand van het vertrekpunt tot elke knoop.
 \needspace{12\baselineskip}
 \oef{h2-t2}
 
-\needspace{14\baselineskip}
+\needspace{12\baselineskip}
 \oef{h2-t3}
 
 \needspace{12\baselineskip}
