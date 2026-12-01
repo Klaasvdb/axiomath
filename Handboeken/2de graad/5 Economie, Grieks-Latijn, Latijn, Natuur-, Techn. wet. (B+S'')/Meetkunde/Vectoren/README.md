@@ -6,8 +6,12 @@ Handboek voor pakket 5 (B+S'') van de 2de graad, leerplan II-WisS''-d (KOV, vers
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Vectoren tekenen | `hoofdstukken/01-som-en-veelvoud.tex` | LPD 13, haakjes en bewijzen LPD 14 (en B1) | getoetst aan het leerplan, nog na te lezen |
-| 2. Rekenen met vectoren | `hoofdstukken/02-componenten.tex` | LPD 14 | getoetst aan het leerplan, nog na te lezen |
+| 1. Vectoren tekenen | `hoofdstukken/01-som-en-veelvoud.tex` | LPD 13, haakjes en bewijzen LPD 14 (en B1) | tweede versie |
+| 2. Rekenen met vectoren | `hoofdstukken/02-componenten.tex` | LPD 14 | tweede versie |
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](../../../cursussen/Vectoren/README.md). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -30,4 +34,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De afgeronde uitkomsten zijn nagerekend met Python. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De afgeronde uitkomsten zijn nagerekend met Python, en op 1 december 2026 alle antwoorden opnieuw met Python en SymPy (488 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
