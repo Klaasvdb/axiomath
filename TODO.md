@@ -20,7 +20,7 @@ Alle 18 onderwerpen hebben een eerste versie sinds 17 nov 2026 (72 handboeken, P
 | 3 | Data en onzekerheid/Statistiek | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 3 | Data en onzekerheid/Spreidingsdiagrammen | 2-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 4 | Analyse/Tweedegraadsfuncties | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
-| 4 | Algebra/Veeltermen | 5 (ook GO!-optiepakket, POV-uitbreiding) | eerste versie, getoetst aan het leerplan **[Ingmar]** |
+| 4 | Algebra/Veeltermen | 5 (ook GO!-optiepakket, POV-uitbreiding) | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 4 | Meetkunde/Goniometrie | 4-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 4 | Meetkunde/Ruimtemeetkunde | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 4 | Meetkunde/Vectoren | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
