@@ -10,7 +10,7 @@ Alle 18 onderwerpen hebben een eerste versie sinds 17 nov 2026 (72 handboeken, P
 
 | Jaar | Handboek | Pakketten | |
 |---|---|---|---|
-| 3 | Algebra/Reële getallen | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
+| 3 | Algebra/Reële getallen | 1-5 | tweede versie (1 dec 2026: ontwerpregels, figuren, oefeningen nagerekend); nog na te lezen door een leerkracht **[Ingmar]** |
 | 3 | Algebra/Eerstegraadsvergelijkingen | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 3 | Analyse/Functies | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 3 | Algebra/Stelsels | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
