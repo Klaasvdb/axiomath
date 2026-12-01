@@ -2,6 +2,10 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 2 dec 2026
+
+- **Analytische meetkunde (2de graad, pakket 5): tweede versie.** Elk hoofdstuk nagelopen tegen de ontwerpregels, het handboek gebouwd (KOV en GO!) en elke pagina van de handboekversie bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Fout in een figuur: bij de vectorvergelijking (H1) lag de getekende rechte een halve eenheid naast de punten met $r = -1, 0, 1, 2$ en $P$. Testvraag `h1-t6` was dezelfde opgave als korte oefening `h1-ligging` a: nu andere rechten. Nieuwe figuren: twee parameters $r$ en $s$ bij dezelfde rechte (vult de bijna lege laatste pagina van 1.1), het trapje bij *richtingsvector en rico*, de loodlijn tussen evenwijdige rechten (H2). Sectie 2.2 begint met een vraag; opdrachten herschikt (twee keer *snijpunt* naast elkaar in H1, vier driehoeken na elkaar in H2). H3: de noot voor de leerkracht met `\doelen{B3, B4 en B5}` (bij GO! OP2\_WI.03-05); het kader gaf de formules voor middelpunt en straal terwijl de tekst zei *die hoef je niet te kennen* (rechtgezet), en een oefening alleen op een pagina is weg (boek 60 pagina's, was 61). Labels op getallen of rechten verplaatst in tien figuren. 237 controles met SymPy (alle antwoorden, uitwerkingen, voorbeelden en figuurcoördinaten): geen rekenfout in de antwoorden. Logs zonder fouten of Overfull boven 2 pt. Feedback van leerkrachten niet opgehaald (geen sleutel). Wat na te kijken blijft, staat in de README van de bron.
+
 ## 1 dec 2026
 
 - **B+S'' in de noten** stond als B+S” (twee apostrofs worden in TeX een aanhalingsteken). Nu met twee apostrofs: `\pakketnaam` en de naam in `\doelen` (via `\doelenlabel` in `gen/doelen.tex`), en de letterlijke B+S'' in 11 bronnen als `B+S'{}'`.
