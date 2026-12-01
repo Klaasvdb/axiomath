@@ -6,10 +6,14 @@ Handboek voor pakket 3 (B+S') van de 2de graad, leerplan II-WisS'-d (KOV, versie
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Onderlinge ligging van twee rechten | `hoofdstukken/01-twee-rechten.tex` | LPD 12 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Onderlinge ligging van vlakken | `hoofdstukken/02-vlakken.tex` | LPD 12 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Onderlinge ligging van twee rechten | `hoofdstukken/01-twee-rechten.tex` | LPD 12 | tweede versie |
+| 2. Onderlinge ligging van vlakken | `hoofdstukken/02-vlakken.tex` | LPD 12 | tweede versie |
 
 De verdeling van de leerplandoelen over de hoofdstukken is getoetst aan het leerplan (24 november 2026): beide hoofdstukken horen bij LPD 12.
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde en wat na te kijken blijft, staat onder *Tweede versie* en *Na te kijken* in de [README van de bron](<../../../cursussen/Ruimtemeetkunde/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -32,4 +36,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De liggingen, snijpunten, doorsneden, loodrechte standen en hoeken zijn nagerekend met coördinaten in Python (SymPy). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De liggingen, snijpunten, doorsneden, loodrechte standen en hoeken zijn nagerekend met coördinaten in Python (SymPy), opnieuw op 1 december 2026 (348 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
