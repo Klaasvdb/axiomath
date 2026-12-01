@@ -38,6 +38,7 @@ Kleine handboeken, zodat een school modulair kan werken. Hoofdstukken die op elk
 | 3 | Discrete wiskunde/Logica | 26 | 30 | 32 | 36 | 36, B1 |
 | 3 | Data en onzekerheid/Statistiek | 27-29 | 31-33 | 33-35 | 37-39 | 37-39 |
 | 3 | Data en onzekerheid/Spreidingsdiagrammen | – | 34 | 36 | 40 | 40 |
+| 3 | Kernvaardigheden 3de jaar (herhaling, drill) | herhaling | herhaling | herhaling | herhaling | herhaling |
 | 4 | Analyse/Tweedegraadsfuncties | 24 | 24-28, K2 | 25-30 | 29-34 | 29-34 |
 | 4 | Algebra/Veeltermen | – | – | – | – | B6, B1 |
 | 4 | Meetkunde/Goniometrie | – | – | – | 15-17 | 15-17 |
@@ -48,7 +49,7 @@ Kleine handboeken, zodat een school modulair kan werken. Hoofdstukken die op elk
 | 4 | Discrete wiskunde/Telproblemen | 25 | 29 | 31 | 35 | 35 |
 | 4 | Discrete wiskunde/Grafen (keuze) | – | – | – | K2-K3 | K2-K3 |
 | 4 | Kernvaardigheden 4de jaar (herhaling, drill) | herhaling | herhaling | herhaling | herhaling | herhaling |
-| | **Aantal handboeken** | 13 | 14 | 14 | 17 | 19 |
+| | **Aantal handboeken** | 14 | 15 | 15 | 18 | 20 |
 
 Wat apart blijft en waarom:
 
@@ -105,6 +106,8 @@ Een voorstel van hoofdstukken. Tussen haakjes de pakketten waarin een hoofdstuk 
 
 **Discrete wiskunde/Grafen** (keuze, pakket 4-5). 1 Een graaf als model. 2 Problemen oplossen met grafen.
 
+**Kernvaardigheden 3de jaar** (herhaling, drill; pakket 1-7). 1 Breuken en negatieve getallen. 2 Machten en wetenschappelijke notatie. 3 Vierkantswortels. 4 Rekenen met letters (en merkwaardige producten). 5 Vergelijkingen en formules. 6 Verhoudingen en gelijkvormigheid. 7 Pythagoras en driehoeksmeting (pakket 1-5). 8 Stelsels (pakket 1-5). Eén bron voor alle pakketten, met alleen wat elk pakket in zijn handboeken van het 3de jaar of in de 1ste graad ziet: D/A heeft hoofdstuk 1-6 (Stelsels en Driehoeksmeting vallen daar in het 4de jaar) en in hoofdstuk 6 alleen schaal en de factor $k$ (LPD 8); de toegevoegde, derdemachtswortels en letters in de exponent alleen in pakket 5, de parameter en $\sqrt{a^2} = \lvert a\rvert$ in 4-5. Wat elk pakket krijgt en waarom, staat in [de README van de bron](<cursussen/Kernvaardigheden 3de jaar/README.md>).
+
 **Kernvaardigheden 4de jaar** (herhaling, drill; pakket 1-7). 1 Machten en wortels. 2 Merkwaardige producten. 3 Ontbinden in factoren. 4 Breuken. 5 Vergelijkingen. 6 Goniometrische getallen. 7 Stelsels. Eén bron voor alle pakketten: pakket 5 is de volle bundel, de andere pakketten drillen alleen wat ze zelf zien (geen Horner en groeperen buiten pakket 5, de goniometrische cirkel alleen in 4-5, geen tweedegraadsvergelijkingen in pakket 1 en D/A). Wat elk pakket krijgt en waarom, staat in [de README van de bron](<cursussen/Kernvaardigheden 4de jaar/README.md>).
 
 ## Voorkant
@@ -128,7 +131,7 @@ Bordeaux (`8C1D40`) met goud (`FFC857`) in plaats van petrol, met frissere en li
 | De cirkel | Robert Delaunay, *Cirkelvormen, maan nr. 1*, 1913 | Cirkels in volle kleur | Middelpuntshoek 120°, omtrekshoek 60° |
 | Telproblemen | Pieter Bruegel de Oude, *De volkstelling te Bethlehem*, 1566 | Een volkstelling, en kale wintertakken | Een boomdiagram: 2 · 2 · 2 = 8 |
 | Grafen | Paul Klee, *Hoofdweg en zijwegen*, 1929 | Een netwerk van paden | De bruggen van Königsberg, met de graad van elke knoop |
-| Kernvaardigheden | Edgar Degas, *De dansles*, 1871-1874 | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes: een dubbel product, een wortel, een goniometrisch getal |
+| Kernvaardigheden | Edgar Degas, *De dansles*, 1871-1874 | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes. 3de jaar: breuken met een negatief getal, een macht van een negatief getal, een wortel; 4de jaar: een dubbel product, een wortel, een goniometrisch getal |
 
 Alle werken staan op Wikimedia Commons als publiek domein (nagekeken met `maak-omslagen.py`). Taeuber-Arp (1931) is publiek domein in de EU; in de VS pas vanaf 2027.
 
@@ -136,7 +139,7 @@ De kleur zit in `Ontwerp/voorkanten/maak-voorkanten.py` (`KLEUR_2`), de handboek
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog geen cursus geschreven. Sinds 1 december 2026 is er wel de bundel Kernvaardigheden 4de jaar (pakket 6 en 7), uit dezelfde bron als de doorstroom. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
+Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog geen cursus geschreven. Sinds 1 december 2026 zijn er wel de bundels Kernvaardigheden 3de jaar en 4de jaar (pakket 6 en 7), uit dezelfde bron als de doorstroom. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
 
 | Pakket | Leerplan | Richtingen | Graaduren |
 |---|---|---|---|
@@ -152,13 +155,14 @@ De leerstof is die van de doorstroom Basis zonder logica, tweedegraadsfuncties e
 | 3 | Analyse/Functies | 14-18 | 15-19, 22 (c/x) |
 | 3 | Meetkunde/Gelijkvormigheid | 8 | 8 |
 | 3 | Data en onzekerheid/Statistiek | 22-24 | 24-26 |
+| 3 | Kernvaardigheden 3de jaar (herhaling, drill) | herhaling | herhaling |
 | 4 | Algebra/Stelsels | 19-20 | 20-21 |
 | 4 | Meetkunde/Driehoeksmeting | 9-10 | 9-10 |
 | 4 | Meetkunde/Ruimtemeetkunde | 11 | 11 |
 | 4 | Meetkunde/Vectoren | – | 12 |
 | 4 | Discrete wiskunde/Telproblemen | 21 | 23 |
 | 4 | Kernvaardigheden 4de jaar (herhaling, drill) | herhaling | herhaling |
-| | **Aantal handboeken** | 10 | 11 |
+| | **Aantal handboeken** | 11 | 12 |
 
 Het voorgestelde jaar verschilt van de doorstroom: zonder tweedegraadsfuncties in het 4de jaar schuiven Stelsels en Driehoeksmeting naar het 4de jaar (`JAAR_VOORSTEL_FIN` in `maak-voorkanten.py`).
 

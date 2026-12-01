@@ -170,6 +170,7 @@ MODULES_2 = [
     ("Discrete wiskunde/Telproblemen", "g2-tellen", "12345"),
     ("Discrete wiskunde/Grafen", "g2-grafen", "45"),
     # bundels kernvaardigheden, een per jaar (ontwerpregels, deel Kernvaardigheden)
+    ("Kernvaardigheden 3de jaar", "g2-kernvaardigheden-3", "12345"),
     ("Kernvaardigheden 4de jaar", "g2-kernvaardigheden", "12345"),
 ]
 HANDBOEKEN_2 = [(pakket, m, n, None) for pakket in PAKKETTEN_2 for m, n, in_ in MODULES_2 if pakket.split()[0] in in_]
@@ -244,7 +245,8 @@ PAKKETTEN_DA2 = {
 # 2de graad D/A: dezelfde handboeken als de doorstroom (MODULES_2), met een eigen voorstel van leerjaar (JAAR_VOORSTEL).
 MODULES_DA2 = {"6": ["Algebra/Reële getallen", "Algebra/Eerstegraadsvergelijkingen", "Analyse/Functies", "Algebra/Stelsels",
                      "Meetkunde/Gelijkvormigheid", "Meetkunde/Driehoeksmeting", "Data en onzekerheid/Statistiek",
-                     "Meetkunde/Ruimtemeetkunde", "Discrete wiskunde/Telproblemen", "Kernvaardigheden 4de jaar"]}
+                     "Meetkunde/Ruimtemeetkunde", "Discrete wiskunde/Telproblemen", "Kernvaardigheden 3de jaar",
+                     "Kernvaardigheden 4de jaar"]}
 MODULES_DA2["7"] = MODULES_DA2["6"][:8] + ["Meetkunde/Vectoren"] + MODULES_DA2["6"][8:]
 MOTIEF_2 = {m: n for m, n, _ in MODULES_2}
 HANDBOEKEN_DA2 = [(p, m, MOTIEF_2[m], None) for p in PAKKETTEN_DA2 for m in MODULES_DA2[p.split()[0]]]
@@ -280,6 +282,7 @@ TITELS = {
     "Analytische meetkunde": (r"Analytische\\meetkunde", 46),
     "Functies en verandering": (r"Functies en\\verandering", 46),
     "Wiskunde in de praktijk": (r"Wiskunde in\\de praktijk", 46),
+    "Kernvaardigheden 3de jaar": (r"Kernvaardigheden\\3de jaar", 46),
     "Kernvaardigheden 4de jaar": (r"Kernvaardigheden\\4de jaar", 46),
     "Differentiaalvergelijkingen": (r"Differentiaal-\\vergelijkingen", 46),
     "Numerieke methodes": (r"Numerieke\\methodes", 46),
@@ -401,7 +404,8 @@ JAAR_VOORSTEL = {
         "Discrete wiskunde/Telproblemen": "6de jaar", "Discrete wiskunde/Logica en bewijzen": "6de jaar", "Discrete wiskunde/Predicatenlogica": "6de jaar", "Discrete wiskunde/Iteraties en fractalen": "6de jaar",
         "Data en onzekerheid/Kansrekenen": "6de jaar", "Data en onzekerheid/Statistiek": "6de jaar",
         "Data en onzekerheid/Kansverdelingen": "6de jaar", "Data en onzekerheid/Lineaire regressie": "6de jaar", "Data en onzekerheid/Multivariate statistiek": "6de jaar"},
-    2: {m: ("3de jaar" if i < 9 else "4de jaar") for i, (m, _, _) in enumerate(MODULES_2)},
+    2: {**{m: ("3de jaar" if i < 9 else "4de jaar") for i, (m, _, _) in enumerate(MODULES_2)},
+        "Kernvaardigheden 3de jaar": "3de jaar"},
 }
 # Per finaliteit een eigen voorstel waar het verschilt. 2de graad D/A heeft geen tweedegraadsfuncties in het 4de jaar:
 # Stelsels en Driehoeksmeting schuiven daarom naar het 4de jaar.
