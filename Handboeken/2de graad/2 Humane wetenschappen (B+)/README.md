@@ -20,3 +20,4 @@ De indeling en de inhoud per handboek staan in [de README van de 2de graad](../R
 | Meetkunde/Ruimtemeetkunde | 4de | LPD 12 | eerste versie |
 | Meetkunde/Vectoren | 4de | LPD 13 | eerste versie |
 | Discrete wiskunde/Telproblemen | 4de | LPD 29 | eerste versie |
+| Kernvaardigheden 4de jaar | 4de | herhaling (drill) | eerste versie |

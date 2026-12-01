@@ -18,3 +18,4 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Meetkunde/Driehoeksmeting | 4de | LPD 9-10 | gepland |
 | Meetkunde/Ruimtemeetkunde | 4de | LPD 11 | gepland |
 | Discrete wiskunde/Telproblemen | 4de | LPD 21 | gepland |
+| Kernvaardigheden 4de jaar | 4de | herhaling (drill) | eerste versie |

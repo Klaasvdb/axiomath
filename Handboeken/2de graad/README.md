@@ -47,8 +47,8 @@ Kleine handboeken, zodat een school modulair kan werken. Hoofdstukken die op elk
 | 4 | Meetkunde/De cirkel (keuze) | – | – | – | K1 | K1 |
 | 4 | Discrete wiskunde/Telproblemen | 25 | 29 | 31 | 35 | 35 |
 | 4 | Discrete wiskunde/Grafen (keuze) | – | – | – | K2-K3 | K2-K3 |
-| 4 | Kernvaardigheden 4de jaar (herhaling, drill) | – | – | – | – | herhaling |
-| | **Aantal handboeken** | 12 | 13 | 13 | 16 | 19 |
+| 4 | Kernvaardigheden 4de jaar (herhaling, drill) | herhaling | herhaling | herhaling | herhaling | herhaling |
+| | **Aantal handboeken** | 13 | 14 | 14 | 17 | 19 |
 
 Wat apart blijft en waarom:
 
@@ -105,6 +105,8 @@ Een voorstel van hoofdstukken. Tussen haakjes de pakketten waarin een hoofdstuk 
 
 **Discrete wiskunde/Grafen** (keuze, pakket 4-5). 1 Een graaf als model. 2 Problemen oplossen met grafen.
 
+**Kernvaardigheden 4de jaar** (herhaling, drill; pakket 1-7). 1 Machten en wortels. 2 Merkwaardige producten. 3 Ontbinden in factoren. 4 Breuken. 5 Vergelijkingen. 6 Goniometrische getallen. 7 Stelsels. Eén bron voor alle pakketten: pakket 5 is de volle bundel, de andere pakketten drillen alleen wat ze zelf zien (geen Horner en groeperen buiten pakket 5, de goniometrische cirkel alleen in 4-5, geen tweedegraadsvergelijkingen in pakket 1 en D/A). Wat elk pakket krijgt en waarom, staat in [de README van de bron](<cursussen/Kernvaardigheden 4de jaar/README.md>).
+
 ## Voorkant
 
 Bordeaux (`8C1D40`) met goud (`FFC857`) in plaats van petrol, met frissere en lichtere kunstwerken dan in de 3de graad (goedgekeurd op 13 november 2026). Een reeks verwante handboeken deelt een kunstwerk, elk handboek heeft zijn eigen motief. Alle voorkanten samen: [voorstellen-2de-graad.png](../../Ontwerp/voorkanten/voorstellen-2de-graad.png) (pakket 5, 18 handboeken).
@@ -134,7 +136,7 @@ De kleur zit in `Ontwerp/voorkanten/maak-voorkanten.py` (`KLEUR_2`), de handboek
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog geen cursus geschreven. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
+Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog geen cursus geschreven. Sinds 1 december 2026 is er wel de bundel Kernvaardigheden 4de jaar (pakket 6 en 7), uit dezelfde bron als de doorstroom. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
 
 | Pakket | Leerplan | Richtingen | Graaduren |
 |---|---|---|---|
@@ -155,7 +157,8 @@ De leerstof is die van de doorstroom Basis zonder logica, tweedegraadsfuncties e
 | 4 | Meetkunde/Ruimtemeetkunde | 11 | 11 |
 | 4 | Meetkunde/Vectoren | – | 12 |
 | 4 | Discrete wiskunde/Telproblemen | 21 | 23 |
-| | **Aantal handboeken** | 9 | 10 |
+| 4 | Kernvaardigheden 4de jaar (herhaling, drill) | herhaling | herhaling |
+| | **Aantal handboeken** | 10 | 11 |
 
 Het voorgestelde jaar verschilt van de doorstroom: zonder tweedegraadsfuncties in het 4de jaar schuiven Stelsels en Driehoeksmeting naar het 4de jaar (`JAAR_VOORSTEL_FIN` in `maak-voorkanten.py`).
 

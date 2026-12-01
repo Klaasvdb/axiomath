@@ -170,7 +170,7 @@ MODULES_2 = [
     ("Discrete wiskunde/Telproblemen", "g2-tellen", "12345"),
     ("Discrete wiskunde/Grafen", "g2-grafen", "45"),
     # bundels kernvaardigheden, een per jaar (ontwerpregels, deel Kernvaardigheden)
-    ("Kernvaardigheden 4de jaar", "g2-kernvaardigheden", "5"),
+    ("Kernvaardigheden 4de jaar", "g2-kernvaardigheden", "12345"),
 ]
 HANDBOEKEN_2 = [(pakket, m, n, None) for pakket in PAKKETTEN_2 for m, n, in_ in MODULES_2 if pakket.split()[0] in in_]
 
@@ -244,7 +244,7 @@ PAKKETTEN_DA2 = {
 # 2de graad D/A: dezelfde handboeken als de doorstroom (MODULES_2), met een eigen voorstel van leerjaar (JAAR_VOORSTEL).
 MODULES_DA2 = {"6": ["Algebra/Reële getallen", "Algebra/Eerstegraadsvergelijkingen", "Analyse/Functies", "Algebra/Stelsels",
                      "Meetkunde/Gelijkvormigheid", "Meetkunde/Driehoeksmeting", "Data en onzekerheid/Statistiek",
-                     "Meetkunde/Ruimtemeetkunde", "Discrete wiskunde/Telproblemen"]}
+                     "Meetkunde/Ruimtemeetkunde", "Discrete wiskunde/Telproblemen", "Kernvaardigheden 4de jaar"]}
 MODULES_DA2["7"] = MODULES_DA2["6"][:8] + ["Meetkunde/Vectoren"] + MODULES_DA2["6"][8:]
 MOTIEF_2 = {m: n for m, n, _ in MODULES_2}
 HANDBOEKEN_DA2 = [(p, m, MOTIEF_2[m], None) for p in PAKKETTEN_DA2 for m in MODULES_DA2[p.split()[0]]]
@@ -409,7 +409,8 @@ JAAR_VOORSTEL_FIN = {
     (3, "DA"): {m: j for m, _, _, j in MODULES_DA3},
     (2, "DA"): {**{m: "3de jaar" for m in MODULES_DA2["7"]},
                 **{m: "4de jaar" for m in ["Algebra/Stelsels", "Meetkunde/Driehoeksmeting", "Meetkunde/Ruimtemeetkunde",
-                                           "Meetkunde/Vectoren", "Discrete wiskunde/Telproblemen"]}},
+                                           "Meetkunde/Vectoren", "Discrete wiskunde/Telproblemen",
+                                           "Kernvaardigheden 4de jaar"]}},
     (2, "A"): {},
 }
 
