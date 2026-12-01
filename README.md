@@ -525,6 +525,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Handboeken/](Handboeken/) | De cursussen, per leerplanpakket, per rubriek, per cursus |
 | [Opmaak/](Opmaak/) | De opmaak en de bouwscripts, gedeeld door alle cursussen |
 | [Ontwerp/](Ontwerp/) | [Ontwerpregels](Ontwerp/ontwerpregels.md), logo, voorkanten en de schilderijen voor de voorkaft |
+| [Studiewijzers/](Studiewijzers/) | Per richting en koepel een graadoverzicht (kalender met vier semesters) en per hoofdstuk een studiewijzer, les per les |
 | [Website/](Website/) | Voorbeeld van de online versie (Integralen, hoofdstuk 1) |
 | `.claude/skills/` | Een skill voor wie met Claude Code een hoofdstuk schrijft |
 

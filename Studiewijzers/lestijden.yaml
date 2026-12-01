@@ -1,0 +1,354 @@
+# Gegevens voor de studiewijzers (Studiewijzers/maak-studiewijzers.py). Een leerkracht mag alles hier aanpassen en
+# daarna het script opnieuw draaien. De uitleg bij de keuzes staat in Studiewijzers/README.md.
+#
+# HOE DE LESTIJDEN GESCHAT ZIJN (onderaan, `lestijden:`)
+# 1. Per hoofdstuk, in het handboek van het pakket: de bladzijden theorie P (van de hoofdstukpagina tot de Opdrachten,
+#    uit handboek.aux), de uitgewerkte voorbeelden V en de Opdrachten O (uit de bron, zoals het pakket ze ziet).
+#    Ruw gewicht = P / 2 + V / 3 + O / 15: twee bladzijden uitleg, drie voorbeelden of vijftien opdrachten wegen
+#    elk ongeveer één les. De bladzijden vangen de lengte van de uitleg en de figuren, de voorbeelden de tijd die
+#    een uitgewerkt voorbeeld in de klas vraagt, de opdrachten de oefentijd.
+# 2. Per pakket wordt dat gewicht omgerekend naar lessen met één factor f: theorielessen = max(1, afgerond(f x gewicht)),
+#    plus 1 les voor Test jezelf en Fout? Herhaal. f is zo gekozen dat de verplichte hoofdstukken van de KOV-richting van
+#    het pakket, samen met de toetsen (zie `toets_na`), de beschikbare lestijden van de twee jaren van de graad vullen
+#    (zie `uren` en `marge`). Zo verdeelt het pakket zijn tijd naar verhouding van de inhoud.
+# 3. Daarna is per jaar nagekeken dat de som past (het script controleert dat bij elke run, voor elke richting).
+#    Een richting met minder uren dan de KOV-richting van haar pakket krijgt per hoofdstuk minder theorielessen
+#    (naar verhouding, minstens één); een richting met meer uren krijgt meer leerstof (GO!-doelen) of meer marge.
+# Pas je een getal aan, dan volgt de studiewijzer: het script verdeelt de delen opnieuw over de lessen.
+# `python Studiewijzers/maak-studiewijzers.py --schat` schat alles opnieuw (en overschrijft je aanpassingen).
+
+# Marge voor snipperruimte (verloren lessen: studiedagen, feestdagen, uitstappen) en herhalingstoetsen:
+# beschikbaar = naar beneden afgerond op `afronden` van (lesweken x uren per week x (1 - marge)).
+marge: 0.15
+afronden: 5
+
+# Een toets (een les) na een hoofdstuk als er sinds de vorige toets minstens `toets_na` lestijden waren, en na het
+# laatste hoofdstuk van een handboek als dat er minstens `toets_minstens` waren (anders telt het mee voor de volgende
+# toets). De toetsen tellen mee in de planning; herhalingstoetsen zitten in de marge.
+toets_na: 14
+toets_minstens: 6
+
+# Een gewoon Vlaams schooljaar (de kalender sinds 2023-2024), zonder bepaald jaar: de herfst-, kerst-, krokus- en
+# paasvakantie duren twee weken, het schooljaar loopt van 1 september tot 30 juni. Examens in december (twee weken)
+# en juni (drie weken). Dat geeft 30 lesweken. Een school zonder examens in december wint twee lesweken.
+# Per semester de weken in volgorde: {maand, les: aantal lesweken} of {vakantie|examens: naam, weken}.
+kalender:
+  - semester: 1
+    weken:
+      - {maand: sep, les: 4}
+      - {maand: okt, les: 4}
+      - {vakantie: herfst, weken: 2}
+      - {maand: nov, les: 3}
+      - {maand: dec, les: 1}
+      - {examens: examens, weken: 2}
+      - {vakantie: kerst, weken: 2}
+  - semester: 2
+    weken:
+      - {maand: jan, les: 4}
+      - {maand: feb, les: 2}
+      - {vakantie: krokus, weken: 2}
+      - {maand: maa, les: 4}
+      - {maand: apr, les: 1}
+      - {vakantie: pasen, weken: 2}
+      - {maand: apr, les: 2}
+      - {maand: mei, les: 4}
+      - {maand: jun, les: 1}
+      - {examens: examens, weken: 3}
+
+# Uren wiskunde per week in het eerste en het tweede jaar van de graad, per profiel van Handboeken/koepels.yaml.
+# KOV: de uren van het pakket op de voorkant (Ontwerp/voorkanten/maak-voorkanten.py), per profiel gelezen.
+# GO!: zonder regel hier de graaduren van koepels.yaml gedeeld door twee, in beide jaren (13 graaduren: 6,5 uur).
+uren:
+  2:
+    KOV:
+      gevorderd: [5, 5]        # B+S'' (II-WisS''-d)
+      sterk: [4, 4]            # B+S; wie B+S'' volgt, kiest het profiel gevorderd
+      wetenschappen: [4, 4]
+      economie: [4, 3]         # B+S': 7 graaduren
+      humane: [4, 4]           # B+
+      freinet: [4, 4]
+      basis: [3, 3]
+  3:
+    KOV:
+      gevorderd: [6, 6]
+      wetenschappen: [4, 4]
+      economie: [3, 4]
+      statistiek: [3, 4]       # Basis (5 graaduren) + Statistiek (2 graaduren): 4 uur in het 6de jaar (W&S)
+      pakket-statistiek: [3, 3]  # Basis + Statistiek' (1 graaduur)
+      klassiek: [3, 2]         # Basis: 5 graaduren (125 lestijden), zoals Moderne talen
+      talen: [3, 2]
+      kunst: [3, 2]
+
+# Het voorgestelde leerjaar komt uit maak-voorkanten.py (JAAR_VOORSTEL, zoals op de site). Afwijkingen, met de reden
+# (ook in de README): {graad: {sleutel: {cursus: jaar}}}, jaar 1 = 3de of 5de jaar, 2 = 4de of 6de jaar. De sleutel is
+# een pakket ("2g4"), een koepel en pakket ("GO:4") of een koepel, pakket en profiel ("GO:1:kunst"); de meest
+# specifieke wint, "*" geldt voor alle pakketten.
+# Waarom: op de site staan in de 2de graad 9 van de 14 tot 20 handboeken in het 3de jaar, en in pakket 2 en 3 van de
+# 3de graad passen de handboeken van het 5de jaar niet in de uren. Wat verschuift, bouwt niet voort op iets van
+# hetzelfde jaar dat erna komt, en wat erop steunt, schuift mee of komt later (zie steunt_op).
+jaar:
+  2:
+    "2g1":                    # zoals in D/A (JAAR_VOORSTEL_FIN): Stelsels en Driehoeksmeting in het 4de jaar,
+      Stelsels: 2             # want Tweedegraadsfuncties is in pakket 1 maar één hoofdstuk
+      Driehoeksmeting: 2      # vlak voor Vectoren en Ruimtemeetkunde, die erop steunen
+      Logica: 2               # bouwt in pakket 1 nergens op voort
+    "2g2":
+      Stelsels: 2             # zoals in D/A, bij het begin van het 4de jaar
+      Driehoeksmeting: 2      # het 4de jaar wordt het meetkundejaar: Driehoeksmeting, Vectoren, Ruimtemeetkunde
+      Spreidingsdiagrammen: 2 # na Statistiek (3de jaar) en Functies
+    "2g3":                    # 3 uur in het 4de jaar: alleen de data schuift op, na Tweedegraadsfuncties
+      Statistiek: 2
+      Spreidingsdiagrammen: 2
+    "2g4":                    # zoals in D/A: Stelsels en Driehoeksmeting in het 4de jaar
+      Stelsels: 2
+      Driehoeksmeting: 2      # vlak voor Goniometrie, Vectoren en Ruimtemeetkunde
+    "2g5":
+      Driehoeksmeting: 2      # vlak voor Goniometrie, Vectoren en Analytische meetkunde (Logica blijft in het 3de jaar: B1)
+  3:
+    "*":
+      Onderzoekscompetentie: 2   # geen voorstel op de site: een onderzoeksopdracht aan het eind van de graad
+    "2":
+      Matrices: 2             # 3 uur in het 5de jaar: Matrices bouwt niet voort op de functies van het 5de jaar
+    "3":
+      Matrices: 2             # zo zijn beide jaren even zwaar; de analyse blijft één lijn in het 5de jaar
+    "GO:2":
+      Matrices: 1             # GO! heeft 4 uur in het 5de jaar, en meer leerstof in het 6de (Telproblemen, Kansrekenen)
+    "GO:4":                   # GO! heeft meer leerstof in het 6de jaar (Kegelsneden, Getaltheorie, Statistiek H4)
+      Groepen: 1              # sluit aan op Matrices en Complexe getallen
+      Telproblemen: 1         # steunt op niets van het 6de jaar; Kansrekenen bouwt erop voort
+    "GO:1:kunst":             # 2,5 uur in beide jaren (KOV: 3 en 2)
+      Afgeleiden: 2
+
+# Volgorde binnen een jaar: eerst wat andere leerstof nodig heeft (steunt_op). Cursussen die niet in de lijst staan,
+# komen achteraan.
+volgorde:
+  2: [Reële getallen, Eerstegraadsvergelijkingen, Functies, Stelsels, Gelijkvormigheid, Logica, Tweedegraadsfuncties,
+      Veeltermen, Driehoeksmeting, Goniometrie, Vectoren, Analytische meetkunde, Ruimtemeetkunde, De cirkel, Statistiek,
+      Spreidingsdiagrammen, Telproblemen, Grafen]
+  3: [Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies,
+      Afgeleiden, Limieten en afgeleiden, Matrices, Complexe getallen, Integralen, Rijen, Logica en bewijzen,
+      Ruimtemeetkunde, Kegelsneden, Telproblemen, Kansrekenen, Statistiek, Groepen, Getaltheorie, Onderzoekscompetentie]
+
+# Wat steunt op wat (cursus: cursussen die eerst moeten komen, als ze in de planning staan). Het script controleert
+# dat de planning dit volgt, en gebruikt het voor "past na" bij keuze- en uitbreidingshandboeken.
+steunt_op:
+  2:
+    Functies: [Eerstegraadsvergelijkingen]
+    Stelsels: [Eerstegraadsvergelijkingen, Functies]
+    Driehoeksmeting: [Reële getallen, Gelijkvormigheid]
+    Spreidingsdiagrammen: [Functies, Statistiek]
+    Tweedegraadsfuncties: [Reële getallen, Functies]
+    Veeltermen: [Tweedegraadsfuncties]
+    Goniometrie: [Driehoeksmeting]
+    Ruimtemeetkunde: [Driehoeksmeting]
+    Vectoren: [Driehoeksmeting]
+    Analytische meetkunde: [Functies, Stelsels, Vectoren]
+    De cirkel: [Gelijkvormigheid]
+  3:
+    Exponentiële en logaritmische functies: [Algemene functies]
+    Goniometrische functies: [Algemene functies]
+    Rationale functies: [Algemene functies]
+    Afgeleiden: [Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies]
+    Limieten en afgeleiden: [Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies,
+                             Rationale functies]
+    Integralen: [Afgeleiden, Limieten en afgeleiden]
+    Complexe getallen: [Goniometrische functies]
+    Groepen: [Matrices, Complexe getallen]
+    Rijen: [Exponentiële en logaritmische functies]
+    Logica en bewijzen: [Rijen]
+    Kegelsneden: [Ruimtemeetkunde]
+    Kansrekenen: [Telproblemen]
+    Statistiek: [Kansrekenen]
+    Getaltheorie: [Logica en bewijzen]
+    Onderzoekscompetentie: [Exponentiële en logaritmische functies, Statistiek]
+
+# Hoofdstukken die in het handboek van het pakket staan, maar niet voor elke richting leerstof zijn. Per koepel:
+# true (altijd ingepland), false (nooit: vermeld als keuze of uitbreiding) of noot (standaard): alleen als koepels.yaml
+# het hoofdstuk bij de richting noemt (bv. "Statistiek, hoofdstuk 3 en 4").
+niet_standaard:
+  "1/Data en onzekerheid/Statistiek":
+    3: {reden: "keuzedoel K5 (hypothesetoetsen)", soort: keuze}
+    4: {reden: "uitbreiding: geen doel in III-Wis-d", soort: uitbreiding}
+  "1/Analyse/Exponentiële en logaritmische functies":
+    3: {reden: "keuzedoel K1 (logaritmische functies)", soort: keuze}
+  "2/Data en onzekerheid/Statistiek":
+    4: {reden: "betrouwbaarheidsintervallen: geen doel van III-WisS-d", soort: uitbreiding, KOV: false}
+  "3/Data en onzekerheid/Statistiek":
+    4: {reden: "betrouwbaarheidsintervallen: geen doel van III-WisS'-d", soort: uitbreiding, KOV: false}
+  "4/Data en onzekerheid/Statistiek":
+    4: {reden: "keuzedoel K1 (betrouwbaarheidsintervallen); bij GO! verplicht", soort: keuze, KOV: false, GO: true}
+  "2g2/Analyse/Functies":
+    4: {reden: "keuzedoel K1 (de functie c/x)", soort: keuze}
+  "2g2/Analyse/Tweedegraadsfuncties":
+    4: {reden: "keuzedoel K2 (tweedegraadsongelijkheden)", soort: keuze}
+  "2g4/Meetkunde/Gelijkvormigheid":
+    3: {reden: "constructies: GO!-doel, KOV vraagt ze niet", soort: uitbreiding, KOV: false}
+  "2g5/Meetkunde/Gelijkvormigheid":
+    3: {reden: "constructies: GO!-doel, KOV vraagt ze niet", soort: uitbreiding, KOV: false}
+
+# --- lestijden (geschat met --schat; daarna mag je ze aanpassen) -------------------------------------------------
+# Per graad, cursus (de bron in cursussen/) en pakket: {hoofdstuk: lestijden}, inclusief de les voor Test jezelf.
+# Factor f per pakket bij de schatting: 1 0.58, 2 0.40, 2g1 0.35, 2g2 0.43, 2g3 0.34, 2g4 0.34, 2g5 0.35, 3 0.37, 4 0.32
+lestijden:
+  2de graad:
+    Analytische meetkunde:
+      "2g5": {1: 6, 2: 6, 3: 5}   # samen 17
+    De cirkel:
+      "2g4": {1: 5, 2: 4}   # samen 9
+      "2g5": {1: 5, 2: 5}   # samen 10
+    Driehoeksmeting:
+      "2g1": {1: 6, 2: 7}   # samen 13
+      "2g2": {1: 7, 2: 8}   # samen 15
+      "2g3": {1: 6, 2: 6}   # samen 12
+      "2g4": {1: 6, 2: 7}   # samen 13
+      "2g5": {1: 6, 2: 7}   # samen 13
+    Eerstegraadsvergelijkingen:
+      "2g1": {1: 6, 2: 4, 3: 4}   # samen 14
+      "2g2": {1: 7, 2: 5, 3: 5}   # samen 17
+      "2g3": {1: 6, 2: 4, 3: 4}   # samen 14
+      "2g4": {1: 6, 2: 5, 3: 4}   # samen 15
+      "2g5": {1: 6, 2: 5, 3: 5}   # samen 16
+    Functies:
+      "2g1": {1: 5, 2: 5, 3: 6}   # samen 16
+      "2g2": {1: 6, 2: 6, 3: 7, 4: 5}   # samen 24
+      "2g3": {1: 5, 2: 5, 3: 5, 4: 5}   # samen 20
+      "2g4": {1: 5, 2: 5, 3: 5, 4: 5}   # samen 20
+      "2g5": {1: 5, 2: 5, 3: 6, 4: 5}   # samen 21
+    Gelijkvormigheid:
+      "2g1": {1: 6, 2: 5}   # samen 11
+      "2g2": {1: 7, 2: 6}   # samen 13
+      "2g3": {1: 6, 2: 5}   # samen 11
+      "2g4": {1: 6, 2: 5, 3: 8}   # samen 19
+      "2g5": {1: 6, 2: 7, 3: 7}   # samen 20
+    Goniometrie:
+      "2g4": {1: 7, 2: 5}   # samen 12
+      "2g5": {1: 7, 2: 6}   # samen 13
+    Grafen:
+      "2g4": {1: 5, 2: 4}   # samen 9
+      "2g5": {1: 5, 2: 5}   # samen 10
+    Logica:
+      "2g1": {1: 5, 2: 5}   # samen 10
+      "2g2": {1: 7, 2: 6}   # samen 13
+      "2g3": {1: 5, 2: 5}   # samen 10
+      "2g4": {1: 5, 2: 5}   # samen 10
+      "2g5": {1: 6, 2: 5, 3: 5}   # samen 16
+    Reële getallen:
+      "2g1": {1: 5, 2: 5, 3: 5}   # samen 15
+      "2g2": {1: 6, 2: 6, 3: 6}   # samen 18
+      "2g3": {1: 5, 2: 5, 3: 5}   # samen 15
+      "2g4": {1: 5, 2: 5, 3: 5}   # samen 15
+      "2g5": {1: 5, 2: 5, 3: 6}   # samen 16
+    Ruimtemeetkunde:
+      "2g1": {1: 6, 2: 5}   # samen 11
+      "2g2": {1: 7, 2: 5}   # samen 12
+      "2g3": {1: 6, 2: 5}   # samen 11
+      "2g4": {1: 6, 2: 5}   # samen 11
+      "2g5": {1: 6, 2: 6}   # samen 12
+    Spreidingsdiagrammen:
+      "2g2": {1: 5, 2: 5}   # samen 10
+      "2g3": {1: 4, 2: 4}   # samen 8
+      "2g4": {1: 4, 2: 4}   # samen 8
+      "2g5": {1: 5, 2: 4}   # samen 9
+    Statistiek:
+      "2g1": {1: 5, 2: 4, 3: 5}   # samen 14
+      "2g2": {1: 7, 2: 5, 3: 5}   # samen 17
+      "2g3": {1: 6, 2: 4, 3: 5}   # samen 15
+      "2g4": {1: 6, 2: 4, 3: 5}   # samen 15
+      "2g5": {1: 6, 2: 5, 3: 5}   # samen 16
+    Stelsels:
+      "2g1": {1: 5, 2: 5, 3: 4}   # samen 14
+      "2g2": {1: 6, 2: 6, 3: 5}   # samen 17
+      "2g3": {1: 5, 2: 5, 3: 4}   # samen 14
+      "2g4": {1: 5, 2: 5, 3: 4}   # samen 14
+      "2g5": {1: 5, 2: 5, 3: 4}   # samen 14
+    Telproblemen:
+      "2g1": {1: 4, 2: 5}   # samen 9
+      "2g2": {1: 4, 2: 5}   # samen 9
+      "2g3": {1: 4, 2: 4}   # samen 8
+      "2g4": {1: 5, 2: 5}   # samen 10
+      "2g5": {1: 5, 2: 5}   # samen 10
+    Tweedegraadsfuncties:
+      "2g1": {1: 5}   # samen 5
+      "2g2": {1: 7, 2: 5, 3: 6, 4: 5}   # samen 23
+      "2g3": {1: 5, 2: 4, 3: 5, 4: 4}   # samen 18
+      "2g4": {1: 5, 2: 4, 3: 5, 4: 5}   # samen 19
+      "2g5": {1: 6, 2: 4, 3: 6, 4: 5}   # samen 21
+    Vectoren:
+      "2g1": {1: 7}   # samen 7
+      "2g2": {1: 8}   # samen 8
+      "2g3": {1: 6}   # samen 6
+      "2g4": {1: 7, 2: 6}   # samen 13
+      "2g5": {1: 7, 2: 7}   # samen 14
+    Veeltermen:
+      "2g5": {1: 5, 2: 5, 3: 3}   # samen 13
+  3de graad:
+    Afgeleiden:
+      "1": {1: 6, 2: 6}   # samen 12
+      "2": {1: 7, 2: 5, 3: 6}   # samen 18
+      "3": {1: 7, 2: 6, 3: 6}   # samen 19
+    Algemene functies:
+      "1": {1: 8, 2: 8, 3: 4}   # samen 20
+      "2": {1: 7, 2: 6, 3: 5}   # samen 18
+      "3": {1: 8, 2: 5, 3: 5}   # samen 18
+      "4": {1: 6, 2: 5, 3: 4}   # samen 15
+    Complexe getallen:
+      "3": {1: 7, 2: 5, 3: 5}   # samen 17
+      "4": {1: 6, 2: 6, 3: 5, 4: 4}   # samen 21
+    Exponentiële en logaritmische functies:
+      "1": {1: 9, 2: 9, 3: 3}   # samen 21
+      "2": {1: 9, 2: 7, 3: 3}   # samen 19
+      "3": {1: 8, 2: 7, 3: 3}   # samen 18
+      "4": {1: 7, 2: 6, 3: 5}   # samen 18
+    Getaltheorie:
+      "4": {1: 5, 2: 5, 3: 4, 4: 4}   # samen 18
+    Goniometrische functies:
+      "1": {1: 7, 2: 8, 3: 4}   # samen 19
+      "2": {1: 5, 2: 6, 3: 3}   # samen 14
+      "3": {1: 6, 2: 4, 3: 6, 4: 5}   # samen 21
+      "4": {1: 6, 2: 5, 3: 5, 4: 5}   # samen 21
+    Groepen:
+      "4": {1: 4, 2: 4, 3: 4}   # samen 12
+    Integralen:
+      "2": {1: 7, 2: 6, 3: 5}   # samen 18
+      "3": {1: 7, 2: 5, 3: 6, 4: 5}   # samen 23
+      "4": {1: 6, 2: 5, 3: 6, 4: 6}   # samen 23
+    Kansrekenen:
+      "1": {1: 8, 2: 7}   # samen 15
+      "2": {1: 6, 2: 5}   # samen 11
+      "3": {1: 5, 2: 5}   # samen 10
+      "4": {1: 5, 2: 4, 3: 4, 4: 4}   # samen 17
+    Kegelsneden:
+      "4": {1: 4, 2: 4, 3: 4, 4: 3, 5: 4}   # samen 19
+    Limieten en afgeleiden:
+      "4": {1: 7, 2: 6, 3: 6, 4: 5}   # samen 24
+    Logica en bewijzen:
+      "4": {1: 5, 2: 4, 3: 3}   # samen 12
+    Matrices:
+      "1": {1: 9, 2: 7}   # samen 16
+      "2": {1: 9, 2: 4, 3: 5}   # samen 18
+      "3": {1: 8, 2: 4, 3: 5}   # samen 17
+      "4": {1: 8, 2: 4, 3: 6, 4: 4}   # samen 22
+    Onderzoekscompetentie:
+      "2": {1: 5, 2: 6, 3: 5}   # samen 16
+      "3": {1: 4, 2: 6, 3: 5}   # samen 15
+      "4": {1: 4, 2: 6, 3: 4}   # samen 14
+    Rationale functies:
+      "2": {1: 7, 2: 7}   # samen 14
+      "3": {1: 6, 2: 7}   # samen 13
+      "4": {1: 5, 2: 5, 3: 4}   # samen 14
+    Rijen:
+      "1": {1: 6, 2: 7, 3: 5}   # samen 18
+      "2": {1: 5, 2: 6, 3: 5}   # samen 16
+      "3": {1: 5, 2: 5, 3: 5}   # samen 15
+      "4": {1: 5, 2: 6, 3: 5, 4: 5}   # samen 21
+    Ruimtemeetkunde:
+      "4": {1: 5, 2: 5, 3: 4, 4: 5}   # samen 19
+    Statistiek:
+      "1": {1: 7, 2: 8, 3: 7, 4: 6}   # samen 28
+      "2": {1: 5, 2: 6, 3: 5, 4: 4}   # samen 20
+      "3": {1: 5, 2: 5, 3: 5, 4: 4}   # samen 19
+      "4": {1: 4, 2: 5, 3: 5, 4: 4}   # samen 18
+    Telproblemen:
+      "2": {1: 5, 2: 5, 3: 4}   # samen 14
+      "3": {1: 5, 2: 5, 3: 4}   # samen 14
+      "4": {1: 5, 2: 5, 3: 4}   # samen 14

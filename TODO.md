@@ -76,7 +76,15 @@ Zie [Ontwerp/koepels.md](Ontwerp/koepels.md) en [Handboeken/koepels.yaml](Handbo
 
 ## Studiewijzers
 
-- Maak voor elke richting een zeer gedetailleerde studiewijzer. Dit houdt in dat les per les wordt gezegd welke theorie er wordt gezien en welke oefeningen er worden gemaakt. Hou hierbij rekening met het voorziene aantal lesuren per hoofdstuk. Onderverdeel eerst per jaar (hierin ga jij een weloverwogen keuze moeten maken welk jaar het meest geschikte is voor welke leerstof. Hou daarbij ook rekening met welke leerstof voortbouwt op andere leerstof). Bekijk hoeveel jaaruren een richting gemiddeld heeft (rond eerder naar onder af voor snipperruimte en herhalingstoetsen). Je bezorgt dus per richting twee soorten documenten: een graadoverzicht met de volgorde van de hoofdstukken, ingepland in een visuele kalender met in totaal 4 semesters, en per hoofdstuk een studiewijzer. Per koepel: de richtingen, de handboeken en de uren staan nu in `Handboeken/koepels.yaml`.
+Gemaakt op 1 dec 2026 (zie DONE.md en [Studiewijzers/README.md](Studiewijzers/README.md)): voor elke richting van de doorstroom (2de en 3de graad, KOV en GO!) een PDF met een graadoverzicht in een kalender met vier semesters en per hoofdstuk een studiewijzer les per les, met de nummers uit het handboek van het pakket. `python Studiewijzers/maak-studiewijzers.py`; de lestijden, uren, kalender, marge en jaarverdeling staan in `Studiewijzers/lestijden.yaml`. Na te kijken:
+
+- **De lestijden per hoofdstuk** zijn geschat uit de inhoud (bladzijden, voorbeelden, opdrachten) en geijkt op de uren van het pakket: na te lezen door leerkrachten.
+- **De jaarverdeling wijkt af van de site** waar de uren dat vragen (2de graad: Stelsels, Driehoeksmeting of de data naar het 4de jaar; 3de graad pakket 2 en 3: Matrices naar het 6de jaar). Beslissen of de site (`JAAR_VOORSTEL`) en de bundels kernvaardigheden meegaan.
+- **GO!** vraagt in de 2de graad (De cirkel, Grafen, constructies) en in GO! Basis meer dan de uren toelaten: de theorielessen zijn er tot een kwart korter dan bij KOV. Moet daar iets uit?
+- **De uren van KOV pakket 1** in de 3de graad (3 en 2, Humane wetenschappen 3 en 4) zijn gelezen uit de voorkant: na te gaan in de lessentabellen.
+- **De koppeling van de Opdrachten aan de lessen** is automatisch (op woorden): na te kijken per hoofdstuk.
+- **Complexe getallen H3** (pakket 3 en 4): twee voorbeelden hebben hetzelfde label `vb:h3-terug`; *Fout? Herhaal* bij testvraag 3 wijst naar voorbeeld 13. Kijk na welk voorbeeld bedoeld is.
+- **Dubbele finaliteit:** zodra die handboeken bestaan, `"DA"` toevoegen aan `FINALITEITEN` in het script en de uren in `lestijden.yaml`.
 
 ## Ontwerp: nog open
 
