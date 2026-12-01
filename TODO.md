@@ -29,7 +29,7 @@ Alle 18 onderwerpen hebben een eerste versie sinds 17 nov 2026 (72 handboeken, P
 | 4 | Discrete wiskunde/Telproblemen | 1-5 | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 | 4 | Discrete wiskunde/Grafen (keuze) | 4-5 (ook GO!-optiepakket) | eerste versie, getoetst aan het leerplan **[Ingmar]** |
 
-- **Voor GO!:** de homothetie staat in Gelijkvormigheid (hoofdstuk 1, alle pakketten), de constructies met passer en liniaal in hoofdstuk 3 (pakket 4 en 5). KOV vraagt die constructies niet (alleen als wenk bij keuzedoel K1, De cirkel). Na te kijken: welke constructies GO! precies vraagt (GO!-tekst niet in de repo).
+- **Voor GO!:** de homothetie staat in Gelijkvormigheid (hoofdstuk 1, alle pakketten), de constructies met passer en liniaal in hoofdstuk 3 (pakket 4 en 5). KOV vraagt die constructies niet (alleen als wenk bij keuzedoel K1, De cirkel). Nagegaan op 1 dec 2026 (zie `Ontwerp/koepels.md`): GO! vraagt in WD2_06.04.06 constructies met de cirkel, afstand, raaklijnen en de bijzondere lijnen in een driehoek, en in WD2_06.04.02 de stelling van Thales met projectie. Te doen: hoofdstuk 3 van Gelijkvormigheid daarop afstemmen (nu vooral verdelen en evenredigheden), en Thales met projectie ook in pakket 4 (zie "Wat open blijft" in de README van `cursussen/Gelijkvormigheid/`).
 - **Afspraken tussen de handboeken van de 2de graad:** beslist op 24 nov 2026 (PR #52): het bewijs dat √2 irrationaal is staat alleen in Reële getallen (Logica verwijst ernaar); de standaardafwijking deelt door n (wenk in het leerplan; de 3de graad volgt, PR #51); de rico heet m en een rechte ax + by = c in Functies, Stelsels en Analytische meetkunde. Open: W/O (Logica, 2de graad) tegenover W/V (Logica en bewijzen, 3de graad), en de methode voor kwartielen (mediaan van elke helft; het leerplan kiest niet).
 
 ### Dubbele finaliteit (D/A): 45 handboeken (14 onderwerpen) **[Ingmar]**
@@ -39,7 +39,7 @@ Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's 
 - **3de graad (pakket 5-8, 26 handboeken):** Functies en verandering, Exponentiële en logaritmische functies, Tweedegraadsfuncties, Vectoren, Goniometrische functies, Kansrekenen, Statistiek. Waar de leerstof overeenkomt met de doorstroom: dezelfde bron in `cursussen/`, met `\alleenvoor{5,6,7,8}`. **[Ingmar]**
 - **2de graad (pakket 6-7, 19 handboeken):** dezelfde onderwerpen als de doorstroom; schrijf ze mee in de bron van de 2de graad, met `\alleenvoor{6,7}` voor de lichtere opbouw en de contexten. **[Ingmar]**
 - Een ontwerpregel voor D/A: meer contexten uit de richting, minder formele opbouw. Eerst samen bespreken.
-- GO! D/A per richting nagaan (eigen doelen, uren); nu alleen Bouwtechnieken nagekeken.
+- GO! D/A per richting: nagegaan op 1 dec 2026 (eigen doelen en uren in `Ontwerp/koepels.md`, uren in `koepels.yaml`). Gevolg voor de handboeken: de GO!-STEM-richtingen van de 3de graad (pakket 6) vragen ook het spreidingsdiagram, telproblemen zonder herhaling en kansen uit een kruistabel (WD 06.03), sin(ax + b) = c en tweedegraadsvergelijkingen met de discriminant; GO! Bedrijfsorganisatie (pakket 5) vraagt interest en annuïteiten (WD3_06.12). Mee te nemen bij het schrijven van pakket 5-8.
 
 ### Arbeidsmarktfinaliteit (A): één handboek, op aanvraag
 
@@ -50,8 +50,9 @@ Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's 
 - **Kegelsneden**: nagelezen en aangevuld op 18 nov 2026 (PR #49): fouten verbeterd, 7 korte oefeningen en 6 testvragen per hoofdstuk, prenten (zie DONE.md). Nog: nalezen door een leerkracht.
 - **Vertrekken vanuit een probleem:** sinds 18 nov 2026 begint elk hoofdstuk van de 3de graad met een blok Probleem (PR #47). Sinds 25 nov 2026 komt het probleem niet meer tussendoor terug, maar één keer volledig geformuleerd waar het opgelost wordt (PR #54). Na te kijken: de twijfelgevallen in PR #54 (tussenvoorbeelden die nog met de gegevens van het probleem rekenen, hoofdstukken met twee keer "Terug naar het probleem"). Na te lezen: de keuze van de problemen en de schattingen (zie de PR).
 - **Grote datasets met statistische software** (cluster 06.01: GO! en KOV Statistiek). Eerst samen bespreken wat en hoe (welke software, hoofdstuk of eigen cursus), daarna pas maken. Kandidaten: Marimo (Python in de browser, zonder installatie; zie DONE.md), een rekenblad, GeoGebra of JASP.
-- **Telproblemen voor pakket 2 en 3** (voor GO!): lichtere versie sinds 18 nov 2026, uit dezelfde bron met `\alleenvoor`. Na te kijken: de afbakening tegenover de GO!-doelen (zie de README van `cursussen/Telproblemen/`).
-- **Modules voor KOV Complementair:** alle modules van het menu (LPD 1-54) hebben sinds 23 nov 2026 een eerste versie, elk als eigen handboek in pakket 4 (PR #50, zie DONE.md). Nog te doen: nalezen door een leerkracht, en de punten onder "Na te kijken" in de README van elk handboek en in de PR (feiten en jaartallen uit het geheugen, Belgische wetgeving in Financiële algebra, ICT-commando's). Na te gaan: welke modules ook bij GO! passen (bv. modulorekenen in Getaltheorie, WD 06.08) en of `Ontwerp/koepels.md` ze moet noemen; de lestijden per module (het leerplan noemt er geen). **[Ingmar]**
+- **Telproblemen voor pakket 2 en 3** (voor GO!): lichtere versie sinds 18 nov 2026, uit dezelfde bron met `\alleenvoor`. De afbakening is op 1 dec 2026 nagegaan tegenover de GO!-doelen (README van `cursussen/Telproblemen/`): met en zonder herhaling hoort erbij; het binomium alleen bij 06.04 (pakket 3). Open: de binomiale verdeling, die GO! vraagt maar Kansrekenen van pakket 2 en 3 niet meer heeft.
+- **Modules voor KOV Complementair:** alle modules van het menu (LPD 1-54) hebben sinds 23 nov 2026 een eerste versie, elk als eigen handboek in pakket 4 (PR #50, zie DONE.md). Nog te doen: nalezen door een leerkracht, en de punten onder "Na te kijken" in de README van elk handboek en in de PR (feiten en jaartallen uit het geheugen, Belgische wetgeving in Financiële algebra, ICT-commando's). Nagegaan op 1 dec 2026 (`Ontwerp/koepels.md`): alleen Getaltheorie (hoofdstuk 1-3) is ook GO!-leerstof (WD3_06.08.01); Financiële algebra past bij GO! D/A Bedrijfsorganisatie. Getaltheorie staat op de site nog bij Extra voor GO! (de lijst `UITBREIDEND` in `maak-voorkanten.py` geldt voor alle koepels). Nog na te gaan: de lestijden per module (het leerplan noemt er geen). **[Ingmar]**
+- **De regel van de l'Hôpital** ontbreekt in pakket 4: GO! vraagt hem bij 06.08 (WD3_06.08.28), KOV B+S'' als extra en in het servicedocument voor 6 uur. Kandidaat: Limieten en afgeleiden.
 
 ## Handboeken afwerken (3de graad)
 
@@ -69,10 +70,9 @@ Zie [Ontwerp/koepels.md](Ontwerp/koepels.md) en [Handboeken/koepels.yaml](Handbo
   3. per koepel een leerkrachtenversie, of de nummers als laag op de website.
 - **POV:** een eigen indeling en voorkant pas als iemand erom vraagt. De site legt het uit bij "OVSG of POV?".
 - **Na te gaan:**
-  - Is er een nieuwere versie van de KOV-leerplannen? De gebruikte dragen "versie oktober 2024" (Complementair: september 2025).
-  - Waar realiseert KOV de cluster 06.11 (Toegepaste ruimtemeetkunde)?
-  - De POV-doelenpakketten voor Grieks-Latijn, Grieks-Wiskunde, Latijn-Wetenschappen, Moderne talen en Freinetpedagogie (2de graad).
-  - GO! D/A per richting (zie hierboven).
+  - Opgelost op 1 dec 2026: geen nieuwere KOV-versies; 06.11 zit bij KOV in het vakleerplan van de richting; POV heeft geen doelenpakket voor Grieks-Latijn, Grieks-Wiskunde, Latijn-Wetenschappen en Freinetpedagogie; GO! D/A per richting met de uren (zie DONE.md).
+  - Het servicedocument voor 6 uur van KOV (III-WisS''-d, "Wiskundeplan", mei 2024) naast pakket 4 leggen.
+  - GO! D/A: tien leerplannen van de 3de graad geven nu een 404 (gelezen via het Internet Archive); kijk na of er nieuwe versies komen. Richtingen die alleen GO! heeft (Elektronicatechnieken, Binnenvaart- en Maritieme technieken) staan nog niet in `koepels.yaml`. Zie "Nog na te gaan" in `Ontwerp/koepels.md`.
 - **Leerplanverwijzing per pakket:** sinds de omzetting naar één bron per cursus (16 nov 2026) staan de nummers in `\lkr` als `Leerplan \pakketnaam: LPD \alleenvoor{4}{31}\alleenvoor{3}{23}…`. De macro `\doelen{…}` hierboven kan die vervangen.
 
 ## Studiewijzers
@@ -121,7 +121,10 @@ Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (kl
 - Scopes: `userinfo` (een vaste id over de platformen heen, platform, voornaam, naam, gebruikersnaam) en `groupinfo` (klassen en groepen) volstaan. `fulluserinfo` (e-mail, telefoon, geslacht, geboortedatum) vragen we niet. `exerciseresults` (naar het puntenboek) kan alleen op aanvraag: pas bij trap 3.
 - Centraal adres `oauth.smartschool.be` voor alle scholen. Een access token werkt een uur, een refresh token drie jaar. De leerling kan de koppeling zelf verbreken in zijn profiel.
 - De SOAP-webservices met een sleutel per school (de hele leerlingenlijst) vragen we niet: dat is meer dan we nodig hebben.
-- Nog na te kijken: de voorbeeldantwoorden voor een leerling en een leerkracht (staat de rol erin?), en of het kost.
+- Nagekeken op 1 dec 2026 ([smartschool.be/oauth](https://www.smartschool.be/oauth/), voorbeeldantwoorden in `smartschool.be/docs/`, [voorwaarden](https://www.smartschool.be/developers/voorwaarden/) en [beleid](https://www.smartschool.be/developers/beleid/) voor ontwikkelaars, versie 1.0, van kracht sinds 5 nov 2026):
+  - **De rol staat niet in `userinfo`** (alleen id, naam, gebruikersnaam, platform en of het een co-account is, zoals een ouder). Alleen `fulluserinfo` geeft de basisrol (`basisrol`, bv. Leerling), maar dan ook adres, geboortedatum, e-mail en telefoon. `groupinfo` geeft de klassen en hun bovenliggende groepen; een groep "Leerlingen" kiest elke school zelf, dus daar kunnen we niet op rekenen. Oplossing: de rol bij ons laten kiezen (een leerkracht maakt de klas, een leerling komt binnen via de klas), of bij Smartschool een scope met alleen de rol vragen.
+  - **Kosteloos**, tenzij bijzondere voorwaarden een vergoeding bepalen (art. 24.11 van de voorwaarden); er is geen prijslijst. Smartschool keurt elke aanvraag goed aan de hand van het beleid (o.a. minimale gegevens, onderwijsrelevantie, geen minimumaantal scholen, geen reclame of AI-training met de gegevens, TLS 1.2, een veiligheidscontact, eventueel de Intentieverklaring Privacy in Digitale Onderwijsmiddelen). Niets wijst erop dat de school betaalt.
+  - Let op: de voorbeeldapp van Smartschool (oktober 2026) stuurt token en userinfo naar het platform van de school zelf, niet naar `oauth.smartschool.be`. Vraag bij de aanvraag welke van de twee voor ons geldt.
 
 **Wat we moeten opstellen**
 
@@ -153,7 +156,7 @@ Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (kl
 
 - Mag een klaslink de uitgewerkte oplossingen tonen, die nu alleen voor accounts zijn?
 - Scholen zonder Smartschool: aanmelden met het schoolaccount van Microsoft of Google als alternatief?
-- LeerID van de Vlaamse overheid (toegang voor leerlingen tot digitale leermiddelen): nog uit te zoeken of we er als aanbieder bij kunnen. De brontekst kon ik niet openen.
+- **LeerID** (nagekeken op 1 dec 2026, [vlaanderen.be/…/leerid](https://www.vlaanderen.be/onderwijsprofessionals/organisatie-en-administratie/digitale-organisatie-op-je-school/leerid) en [informatie voor leveranciers](https://www.vlaanderen.be/informatie-voor-leveranciers-van-educatieve-diensten)): de single sign-on van het Departement Onderwijs en Vorming voor leerlingen van het leerplichtonderwijs, op het toegangsbeheer van de Vlaamse overheid (ACM/IDM) met de gegevens uit Discimus; live sinds 2022-2023, met 42 aangesloten toepassingen. Een aanbieder krijgt naam, voornaam en een vaste pseudonieme sleutel per leerling (soms ook school en klasgroep). **Gratis** voor scholen en aanbieders (alleen eigen ontwikkelwerk), en ook vzw's en gratis aanbieders zijn aangesloten (Dwengo, meemoo, Bednet). Werkwijze: aanvraagformulier, beoordeling door het departement, een protocol voor gegevensdeling (met advies van de DPO's van beide kanten, een register van verwerkingen, bewaring hooguit 3 jaar na de laatste aanmelding), daarna een aansluiting van enkele weken via ACM/IDM (OpenID Connect of SAML). Vooraf nodig: een rechtspersoon met een DPO (zie "wie Axiomath juridisch is"). Open: de bestaande protocollen zeggen dat de aanbieder samenwerkt met de school; hoe dat past bij een gratis site zonder contract met de school, en de technische gids (niet openbaar).
 
 ## Oefeningenbundels per handboek voorzien. 
 Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofdstuk, maar zet ze door elkaar in elk hoofdstuk. Eindig elke bundel met een mengeling van alle hoofdstukken door elkaar.

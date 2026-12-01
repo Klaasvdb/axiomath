@@ -29,7 +29,11 @@ Aantallen in het boek (Start, korte oefeningen, opdrachten, Koppel, test):
 
 ## Na te kijken
 
-- **Afbakening voor pakket 2 en 3.** Er is geen leerplantekst van GO! in de repo. De afbakening volgt [Ontwerp/koepels.md](<../../../../Ontwerp/koepels.md>): "telproblemen met het binomium van Newton" (06.04) en "telproblemen" in de cluster 06.01 Statistiek (pakket 2). Of het sommatieteken, combinaties met herhaling, permutaties met herhaling en het benaderen met het binomium bij GO! horen, is niet nagekeken. Ze staan erin omdat ze kort zijn en het probleem van hoofdstuk 2 en 3 dragen.
+- **Afbakening voor pakket 2 en 3** (nagegaan op 1 dec 2026 in de GO!-leerplannen 3de graad, versie 31/01/2025, zie [Ontwerp/koepels.md](<../../../../Ontwerp/koepels.md>)):
+  - *06.04, pakket 3* (WD3_06.04.23, bv. Latijn-wetenschappen): telproblemen met en zonder herhaling, met en zonder volgorde, met het binomium van Newton en de driehoek van Pascal. Het boek van pakket 3 past.
+  - *06.01, pakket 2* (WD3_06.01.01, bv. Bedrijfswetenschappen, ook Grieks-Latijn en Humane wetenschappen): dezelfde telproblemen met en zonder herhaling, maar zonder binomium en driehoek van Pascal. Hoofdstuk 3 (Binomium) gaat daar dus verder dan GO!; het bereidt wel de binomiale verdeling voor (WD3_06.01.04). Te beslissen: hoofdstuk 3 in pakket 2 als uitbreiding aanduiden in de leerkrachtentip.
+  - *06.02* (WD3_06.02.01, talenrichtingen, Welzijnswetenschappen): alleen combinaties zonder herhaling. Hoofdstuk 1 en 2 volstaan ruim.
+  - Combinaties en permutaties met herhaling horen er bij GO! dus bij ("met en zonder herhaling"). Het sommatieteken en het benaderen met het binomium noemt GO! niet; ze mogen blijven als hulpmiddel.
 - **Pakket 1.** De GO!-talenrichtingen en Welzijnswetenschappen ("combinaties") en KOV/POV Statistiek bij Humane wetenschappen verwijzen in `Handboeken/koepels.yaml` nu naar dit boek van pakket 2, het lichtste. Combinaties (hoofdstuk 2) steunen op hoofdstuk 1; de tekst van KOV III-Sta-d is niet nagekeken.
 - **Binomiale verdeling bij GO!** Hoofdstuk 3 bereidt de binomiale verdeling voor (GO! WD 06.01 en een GO!-doel bij 06.04), maar Kansrekenen van pakket 2 en 3 heeft ze sinds de afstemming op KOV niet meer: zie "Na te kijken" in de README's van pakket 2 en 3.
 - **Opdracht `h3-o10`** (machten van 11) vraagt bijna hetzelfde als het voorbeeld "Terug naar het probleem" van hoofdstuk 3, in alle pakketten.
