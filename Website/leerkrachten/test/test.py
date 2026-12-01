@@ -62,7 +62,7 @@ def statisch():
         for js in ["app.js", "plannen.js", "sw.js"]:
             r = subprocess.run([node, "--check", str(SERVER / "public_html" / js)], capture_output=True, text=True)
             meld(f"node --check {js}", r.returncode == 0, r.stderr)
-    for naam in ["boeken.json", "laatste.json"]:
+    for naam in ["boeken.json", "laatste.json", "zoek.sqlite"]:
         meld(f"app/{naam} bestaat (maak.py)", (SERVER / "app" / naam).is_file())
     # de app op het beginscherm: het manifest en zijn iconen (maak.py), de service worker en de link in index.html
     try:
@@ -318,6 +318,7 @@ def api_tests(url):
     an = next((g for g in d["gebruikers"] if g["email"] == "an@voorbeeld.be"), None) if s == 200 else None
     meld("beheer: accounts en open codes", bool(an) and len(d["codes"]) == 1, d)
     werkplan_tests(b, l)
+    zoek_tests(url, gast)
     profiel_tests(b, l, x, bks)
     sleutel_tests(url, b, l, f1, f2)
     s, d = b("POST", f"beheer/herstel/{an['id']}")
@@ -337,6 +338,50 @@ def api_tests(url):
         x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "fout"})
     s, d = x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "geheim-wachtwoord"})
     meld("snelheidsrem na 10 mislukte aanmeldingen", s == 429, d)
+
+
+def zoek_tests(url, gast):
+    """Zoeken in de tekst van alle handboeken (GET zoek, app/zoek.sqlite van maak.py), zonder account. Een eigen klant:
+    de rem op het einde mag de rest niet hinderen."""
+    z = Klant(url)
+    q = lambda vraag, extra="": z("GET", f"zoek?q={urllib.parse.quote(vraag)}{extra}")
+    handboek = {bk["sleutel"]: e["hash"] for bk in gast["boeken"] for e in bk["edities"] if e["editie"] == "handboek"}
+    s, d = z("GET", "zoek/index")
+    meld("zoeken: de bron van de index", s == 200 and len(d.get("bron", "")) == 20 and int(d["paginas"]) > 0, d)
+    s, d = q("pr")
+    meld("zoeken: te kort geweigerd", s == 400 and "3" in d.get("fout", ""), d)
+    s, d = q("x" * 201)
+    meld("zoeken: te lang geweigerd", s == 400, d)
+    s, par = q("parabool")
+    ok = s == 200 and par["boeken"] and par["termen"] == ["parabool"]
+    treffers = [t for bk in par["boeken"] for t in bk["treffers"]] if ok else []
+    meld("zoeken: parabool, per handboek de treffers met pagina, sectie en fragment", ok and all(
+        bk["versie"] == handboek.get(bk["sleutel"]) and bk["titel"] and 1 <= len(bk["treffers"]) <= par["per_boek"] <= 5
+        and bk["aantal"] >= len(bk["treffers"]) for bk in par["boeken"]) and all(
+        isinstance(t["pagina"], int) and t["pagina"] > 0 and "parabool" in (t["fragment"] or "").lower() and len(t["fragment"]) < 260
+        for t in treffers) and any(t["hoofdstuk"] for t in treffers), par if s != 200 else treffers[:3])
+    meld("zoeken: de meeste treffers eerst, hoogstens 200", ok and [bk["aantal"] for bk in par["boeken"]] == sorted(
+        (bk["aantal"] for bk in par["boeken"]), reverse=True) and par["getoond"] == len(treffers) <= 200, par.get("getoond"))
+    s, en = q("Parabool  TOP")
+    meld("zoeken: twee woorden, allebei op de pagina (AND)", s == 200 and en["termen"] == ["parabool", "top"]
+         and 0 < en["paginas"] <= par["paginas"] and all(bk["sleutel"] in {b["sleutel"] for b in par["boeken"]} for bk in en["boeken"]), en)
+    s, d = q("parabool xyzzyqw")
+    meld("zoeken: een woord dat nergens staat, dan geen enkele pagina", s == 200 and d["boeken"] == [] and d["paginas"] == 0, d)
+    s, a = q("coëfficiënt")
+    s2, b = q("COEFFICIENT")
+    frag = [t["fragment"] for bk in a["boeken"] for t in bk["treffers"]] if s == 200 else []
+    meld("zoeken: zonder accenten en hoofdletters, het fragment met accenten", s == s2 == 200 and a["paginas"] > 0
+         and a["paginas"] == b["paginas"] and a["termen"] == ["coefficient"] and any("coëfficiënt" in f for f in frag), (a, b) if s != 200 else frag[:2])
+    s, d = q("xyzzyqwv")
+    meld("zoeken: niets gevonden", s == 200 and d["boeken"] == [] and d["paginas"] == 0, d)
+    s, d = q("50%_")
+    meld("zoeken: % en _ zijn gewone tekens", s == 200 and d["paginas"] == 0, d)
+    if ok:
+        een = par["boeken"][-1]["sleutel"]
+        s, d = q("parabool", "&in=" + urllib.parse.quote(een + "|bestaat/niet"))
+        meld("zoeken: alleen in de gekozen handboeken", s == 200 and [bk["sleutel"] for bk in d["boeken"]] == [een], d)
+    codes = [q("parabool")[0] for _ in range(40)]
+    meld("zoeken: rem na 30 zoekvragen per minuut", 429 in codes and codes.index(429) <= 30, codes)
 
 
 def werkplan_tests(b, l):

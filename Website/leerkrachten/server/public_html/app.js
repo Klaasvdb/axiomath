@@ -1,5 +1,6 @@
 /* Axiomath voor leerkrachten. Eén pagina, routering via de hash:
      #/                 boekenkast          #/boek/<sleutel>     één handboek
+     #/?zoek=<tekst>    de boekenkast met de resultaten van zoeken in de tekst van de handboeken
      #/lees/<versie>?p=&f=   lezer          #/mijn               mijn feedback
      #/algemeen         algemene feedback   #/beheer/<tab>       voor het team
      #/aanmelden        aanmelden, uitnodiging, herstelcode     #/over   de visie, voor iedereen
@@ -656,7 +657,7 @@ async function toonProfiel(q) {
 }
 
 // --- boekenkast --------------------------------------------------------------------------------
-async function toonKast() {
+async function toonKast(q) {
   const d = await boeken(true);
   // De keuze: een koepel, een graad ("alle", "2", "3"), een pakket (id of "alle") of een studierichting ("<graad>|<naam>").
   // Ze blijft bewaard voor de volgende keer (per bezoeker, in de browser).
@@ -676,7 +677,7 @@ async function toonKast() {
   if (keuze.pakket !== "alle" && !d.pakketten.some((p) => p.id === keuze.pakket)) keuze.pakket = "alle";
   if (keuze.fin !== "alle" && !finaliteitenVan(keuze.graad).includes(keuze.fin)) keuze.fin = "alle";
   let zoek = "";
-  const kies = (nieuw) => { keuze = { ...keuze, ...nieuw }; opslag.zet("kast", JSON.stringify(keuze)); tekenKeuzes(); teken(); };
+  const kies = (nieuw) => { keuze = { ...keuze, ...nieuw }; opslag.zet("kast", JSON.stringify(keuze)); tekenKeuzes(); teken(); if (tekst) zoekTekst(tekst); };
   const zichtbaar = (p) => (keuze.graad === "alle" || String(p.graad) === keuze.graad) && (keuze.fin === "alle" || finaliteit(p) === keuze.fin)
     && (keuze.pakket === "alle" || p.id === keuze.pakket);
   const past = (b) => !zoek || `${b.titel} ${b.rubriek}`.toLowerCase().includes(zoek.toLowerCase());
@@ -746,6 +747,79 @@ async function toonKast() {
     if (!eerst && !x.opmerking) kasten.append(h("p", { class: "leeg" }, "Geen handboek gevonden."));
   };
 
+  /* Zoeken in de tekst van de handboeken (GET zoek in lib.php). Alleen in de handboeken van de keuze (graad, finaliteit,
+     pakket of richting; niet het filter op de titel), of met "Zoek in alle handboeken" overal. De resultaten komen in de
+     plaats van de kast; de zoekvraag staat in de adresbalk (#/?zoek=…), zodat Terug vanuit de lezer ze weer toont. */
+  let tekst = (q?.get("zoek") || "").trim(), overal = false, zoekNr = 0;
+  const resultaten = h("div", { class: "zoek-resultaten", "aria-live": "polite" });
+  const tekstVeld = h("input", { type: "search", value: tekst, placeholder: "Zoek in de tekst van de boeken", enterkeyhint: "search",
+    "aria-label": "Zoek in de tekst van de handboeken", oninput: (e) => { if (!e.target.value.trim() && tekst) zoekTekst(""); } });
+  const inKeuze = () => {  // de sleutels van de handboeken van de keuze; null = alle
+    if (keuze.richting) {
+      const x = richtingen.get(keuze.richting) || {};
+      return new Set(["verplicht", "keuze", "uitbreiding", "extra"].flatMap((k) => (x[k] || []).map((i) => i.sleutel).filter(Boolean)));
+    }
+    if (keuze.graad === "alle" && keuze.fin === "alle" && keuze.pakket === "alle") return null;
+    return new Set(d.boeken.filter((b) => zichtbaar(d.pakketten.find((p) => p.id === b.pakketid) || {})).map((b) => b.sleutel));
+  };
+  const keuzeNaam = () => {
+    if (keuze.richting) return `${keuze.richting.split("|")[1]} (${koepelKort()})`;
+    const p = d.pakketten.find((x) => x.id === keuze.pakket);
+    if (p) return `pakket ${p.nr} · ${p.kort || kortNaam(p)}, ${graadFin(p)}`;
+    return [keuze.graad !== "alle" ? `${keuze.graad}de graad` : "", keuze.fin !== "alle" ? FINALITEITEN[keuze.fin] : ""].filter(Boolean).join(", ");
+  };
+  const zoekTekst = async (vraag, alles = false) => {
+    tekst = vraag.trim(); overal = alles;
+    tekstVeld.value = tekst;
+    if (tekst || location.hash.includes("zoek=")) history.replaceState(null, "", tekst ? `#/?zoek=${encodeURIComponent(tekst)}` : "#/");
+    kasten.hidden = !!tekst; resultaten.hidden = !tekst;
+    if (!tekst) return resultaten.replaceChildren();
+    const nr = ++zoekNr;
+    const sluit = h("button", { type: "button", class: "knop-tekst", onclick: () => zoekTekst("") }, "Terug naar de boekenkast");
+    const kopje = (...inhoud) => h("div", { class: "zoek-kop" }, h("div", {}, ...inhoud), sluit);
+    resultaten.replaceChildren(kopje(h("p", { class: "zacht" }, `Zoeken naar “${tekst}” …`)));
+    const set = overal ? null : inKeuze();
+    const sleutels = set && d.boeken.filter((b) => set.has(b.sleutel) && b.edities.length).map((b) => b.sleutel);
+    if (sleutels && !sleutels.length) return resultaten.replaceChildren(kopje(h("p", { class: "leeg" }, "Je keuze heeft nog geen handboek om in te zoeken.")));
+    let r;
+    try {
+      r = await api("GET", `zoek?q=${encodeURIComponent(tekst)}` + (sleutels ? `&in=${encodeURIComponent(sleutels.join("|"))}` : ""));
+    } catch (e) {
+      if (nr === zoekNr) resultaten.replaceChildren(kopje(h("p", { class: "leeg" }, e.message)));
+      return;
+    }
+    if (nr !== zoekNr) return;  // intussen een nieuwe zoekvraag
+    const waar = sleutels ? h("span", {}, ` in de handboeken van je keuze (${keuzeNaam()}). `,
+      h("button", { type: "button", class: "knop-tekst", onclick: () => zoekTekst(tekst, true) }, "Zoek in alle handboeken")) : " in alle handboeken.";
+    const n = r.boeken.length;
+    resultaten.replaceChildren(kopje(
+      h("h2", {}, n ? `“${tekst}” staat in ${n} ${n === 1 ? "handboek" : "handboeken"}` : `Niets gevonden voor “${tekst}”`),
+      h("p", { class: "zacht klein" }, n ? `Op ${r.paginas} ${r.paginas === 1 ? "pagina" : "pagina's"}` : "Gezocht", waar,
+        r.termen.length > 1 ? " Alle woorden staan op de pagina." : "")),
+      ...r.boeken.map((x) => zoekBoek(x, r.termen)),
+      ...(r.getoond < r.boeken.reduce((s, x) => s + Math.min(x.aantal, r.per_boek), 0)  // replaceChildren maakt van null de tekst "null"
+        ? [h("p", { class: "zacht klein" }, `We tonen hoogstens ${r.max} pagina's. Zoek op meer woorden om het af te bakenen.`)] : []));
+  };
+  /* Eén handboek in de resultaten: de voorkant, de titel en het pakket, en per treffer de pagina, de plaats en het fragment. */
+  const zoekBoek = (x, termen) => {
+    const b = d.boeken.find((y) => y.sleutel === x.sleutel) || { titel: x.titel, sleutel: x.sleutel };
+    const p = d.pakketten.find((y) => y.id === b.pakketid);
+    const src = omslagVan(b);
+    return h("article", { class: `zoek-boek ${rubriekKlasse(b)}` },
+      h("a", { class: "zoek-omslag", href: `#/boek/${sleutelUrl(x.sleutel)}`, tabindex: "-1", "aria-hidden": "true" }, src ? h("img", { src, alt: "", loading: "lazy" }) : null),
+      h("div", { class: "zoek-inhoud" },
+        b.rubriek ? h("div", { class: "rubriek" }, b.rubriek) : null,
+        h("h3", {}, h("a", { href: `#/boek/${sleutelUrl(x.sleutel)}` }, b.titel)),
+        p ? h("p", { class: "zacht klein" }, `Pakket ${p.nr} · ${p.kort || kortNaam(p)} · ${graadFin(p)}`) : null,
+        h("ol", { class: "treffers" }, x.treffers.map((t) => h("li", {},
+          h("a", { href: `#/lees/${x.versie}?p=${t.pagina}` },
+            h("span", { class: "treffer-plek" }, h("b", {}, `p. ${t.pagina}`), [t.hoofdstuk, t.sectie].filter(Boolean).map((w) => [" · ", w])),
+            t.fragment ? h("span", { class: "fragment" }, markeerTermen(t.fragment, termen)) : null)))),
+        x.aantal > x.treffers.length ? h("p", { class: "zacht klein" }, x.treffers.length
+          ? `En nog ${x.aantal - x.treffers.length} ${x.aantal - x.treffers.length === 1 ? "pagina" : "pagina's"} in dit handboek.`
+          : `Op ${x.aantal} ${x.aantal === 1 ? "pagina" : "pagina's"}.`) : null));
+  };
+
   // rij 1: koepel; rij 2: graad, studierichting en zoeken; rij 3: de finaliteit en de pakketten van de gekozen graad
   const chip = (label, actief, opKlik) => h("button", { type: "button", class: "chip zonder-stip", "aria-pressed": String(actief), onclick: opKlik }, label);
   const koepelKeuze = h("div", { class: "chips koepel-rij" });
@@ -797,11 +871,36 @@ async function toonKast() {
     h("div", { class: "keuze" },
       koepelKeuze,
       h("div", { class: "balk" }, graadKeuze, richtingKeuze,
-        h("input", { type: "search", placeholder: "Zoek een handboek", "aria-label": "Zoek een handboek", oninput: (e) => { zoek = e.target.value; teken(); } })),
+        h("input", { type: "search", placeholder: "Zoek een handboek", "aria-label": "Zoek een handboek", oninput: (e) => { zoek = e.target.value; teken(); } }),
+        h("form", { class: "tekst-zoek", role: "search", onsubmit: (e) => { e.preventDefault(); zoekTekst(tekstVeld.value); } },
+          tekstVeld, h("button", { type: "submit", class: "knop klein" }, "Zoek"))),
       finKeuze, pakketRij, uitleg),
-    kasten);
+    resultaten, kasten);
   tekenKeuzes();
   teken();
+  zoekTekst(tekst);
+}
+
+/* Het fragment van een treffer, met elk zoekwoord gemarkeerd. Zoals zoek_norm() in lib.php en normaliseer() in maak.py:
+   teken per teken zonder accent en in kleine letters, zodat een plek in de genormaliseerde tekst dezelfde plek is in de echte. */
+function markeerTermen(tekst, termen) {
+  const tekens = Array.from(tekst);
+  const norm = tekens.map((c) => { const n = c.normalize("NFKD").replace(/\p{Mn}/gu, "").toLowerCase(); return Array.from(n).length === 1 ? n : c.toLowerCase(); });
+  const begin = []; let ns = "";
+  for (const n of norm) { begin.push(ns.length); ns += n; }
+  const aan = new Array(tekens.length).fill(false);
+  for (const t of termen) {
+    for (let o = ns.indexOf(t); o >= 0; o = ns.indexOf(t, o + t.length)) {
+      begin.forEach((b, i) => { if (b >= o && b < o + t.length) aan[i] = true; });
+    }
+  }
+  const uit = []; let stuk = "", gemarkeerd = false;
+  tekens.forEach((c, i) => {
+    if (aan[i] !== gemarkeerd) { if (stuk) uit.push(gemarkeerd ? h("mark", {}, stuk) : stuk); stuk = ""; gemarkeerd = aan[i]; }
+    stuk += c;
+  });
+  if (stuk) uit.push(gemarkeerd ? h("mark", {}, stuk) : stuk);
+  return uit;
 }
 
 function boekKaart(b, noot) {
@@ -1594,7 +1693,7 @@ async function toonOver() {
 // --- privacy: de privacyverklaring (#/privacy), voor iedereen --------------------------------------
 /* Wat hier staat, moet kloppen met lib.php: pas de tekst aan als de server iets anders gaat bewaren. De naam van de
    verantwoordelijke en het adres komen uit config.php op de server ('verantwoordelijke', 'contact'), niet uit de repo. */
-const PRIVACY_VERSIE = "26 november 2026";
+const PRIVACY_VERSIE = "1 december 2026";
 function toonPrivacy() {
   const wie = S.menu?.verantwoordelijke || "het Axiomath-team";
   const adres = S.menu?.contact;
@@ -1613,6 +1712,7 @@ function toonPrivacy() {
     sectie("Zonder account", md(`
 - Je leest de handboeken zonder dat we iets over jou bewaren.
 - We tellen bezoekers per dag. Daarvoor maakt de server een onomkeerbare code van je IP-adres en je browser. Die code wissen we de volgende dag; we houden alleen het aantal bezoekers per dag en per handboek bij.
+- Zoek je in de tekst van de handboeken, dan bewaren we niet wat je zoekt. Tegen misbruik telt de server een minuut lang hoeveel zoekvragen er komen van een onomkeerbare code van je IP-adres; daarna wist hij die code.
 - Om te tellen gebruiken we geen koekjes. Je voorkeuren (thema, koepel, zoom en dergelijke) staan alleen in je eigen browser en komen niet bij ons.
 - Zoals elke webserver houdt de hosting technische logbestanden bij, met IP-adressen, voor de beveiliging en bij storingen.
 `)),
@@ -1632,7 +1732,7 @@ function toonPrivacy() {
     sectie("Waarom we dit mogen", md(`
 - **Je account, je feedback en de mail met een herstellink**: nodig voor de dienst waarvoor je een account maakte.
 - **Mijn lesopdracht**: je toestemming. Je kan het leeg laten, en het later aanpassen of laten wissen.
-- **De bezoekersteller, de logbestanden en de rem op aanmeldpogingen**: ons gerechtvaardigd belang om de site veilig en bruikbaar te houden.
+- **De bezoekersteller, de logbestanden en de rem op aanmeldpogingen en zoekvragen**: ons gerechtvaardigd belang om de site veilig en bruikbaar te houden.
 `)),
 
     sectie("Wie er nog bij betrokken is", md(`
@@ -1651,6 +1751,7 @@ Zet daarom geen persoonsgegevens van anderen, zoals namen van leerlingen, in je 
 | Je feedback | blijft bij de handboeken; wis je je account, dan halen we je naam eraf |
 | De code van de bezoekersteller | tot de volgende dag |
 | Mislukte aanmeldpogingen (IP-adres) | een kwartier |
+| Het aantal zoekvragen (een onomkeerbare code van je IP-adres, niet wat je zoekt) | een minuut |
 | Een link om je wachtwoord te herstellen | werkt een uur |
 | Reservekopieën van de databank | 30 dagen; wat gewist is, verdwijnt dus na 30 dagen ook uit de kopieën |
 | Logbestanden van de hosting | volgens de termijnen van Vimexx |
@@ -2394,7 +2495,7 @@ async function route() {
     else if (delen[0] === "plannen") toonPlannen();
     else if (delen[0] === "privacy") toonPrivacy();
     else if (delen[0] === "beheer" && S.ik.rol === "beheerder") await toonBeheer(delen[1]);
-    else await toonKast();
+    else await toonKast(q);
   } catch (e) {
     if (!e.welkom) scherm("", h("p", { class: "leeg" }, e.message, " ", h("a", { href: "#/" }, "Naar de handboeken")));
   }
