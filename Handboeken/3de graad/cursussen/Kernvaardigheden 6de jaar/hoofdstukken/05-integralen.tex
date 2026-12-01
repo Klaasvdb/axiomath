@@ -1,0 +1,180 @@
+%----------------------------------------------------------------------------------------
+% PRIMITIEVEN EN INTEGRALEN. Alle opgaven zijn eigen werk.
+%
+% Een hoofdstuk kernvaardigheden (ontwerpregels, deel Kernvaardigheden): beknopte theorie, daarna drill.
+% Labels van dit hoofdstuk beginnen met h5-.
+% Pakketten (zie de README van de bron): Integralen staat in pakket 2-4 in het 6de jaar, niet in Basis (dus niet in
+% handboek.tex van pakket 1). B+S rekent alleen met veeltermen en machten van ax + b (hoofdstuk 1, 2 en 4 van
+% Integralen). De tabel van basisprimitieven met wortels, 1/x, e^x, a^x, sinus en cosinus, splitsen, substitutie en
+% partiële integratie (h5-o5 tot h5-o9, h5-t6, h5-t7) zijn voor 3-4 (hoofdstuk 3 van Integralen; partiële integratie is
+% in B+S' een extra), de volle tabel (variant van h5-o5) en oneigenlijke integralen (h5-o14, h5-t8) alleen voor 4.
+%----------------------------------------------------------------------------------------
+
+\mychapter{5}{Primitieven en integralen}
+
+\lkr{Herhaling van Integralen: de bepaalde integraal en de rekenregels (hoofdstuk 1), de hoofdstelling en primitieven (hoofdstuk 2)\alleenvoor{3,4}{, de integratiemethoden (hoofdstuk 3)} en de toepassingen (hoofdstuk \alleenvoor{2}{3}\alleenvoor{3,4}{4}).\alleenvoor{2}{ In \pakketnaam{} alleen met veeltermen, zoals in het handboek.}\alleenvoor{3}{ Partiële integratie is in \pakketnaam{} een extra: bundel \ref{oef:h5-o9} en testvraag \ref{oef:h5-t7} zijn voor wie ze zag.} De laatste bundel is uitdagend. Laat leerlingen kiezen: wie een bundel vlot maakt, springt naar de volgende.}
+
+\section{Wat je moet kennen}
+
+\begin{theorie}
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\textbf{\textcolor{accent}{Primitieve}} \ $F$ is een primitieve van $f$ als $F' = f$. \ $\formule{\int f(x)\dx = F(x) + C}$
+
+\vspace{1mm}
+$\formule{\int x^n\dx = \dfrac{x^{n+1}}{n + 1} + C}$ \ ($n \neq -1$)
+
+\vspace{1mm}
+$\formule{\int (ax + b)^n\dx = \dfrac{(ax + b)^{n+1}}{a(n + 1)} + C}$
+
+\vspace{1mm}
+Lineariteit: zoek een primitieve per term, een constante factor blijft staan.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Hoofdstelling}} \ $\formule{\int_a^b f(x)\dx = \Bigl[F(x)\Bigr]_a^b = F(b) - F(a)}$
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\textbf{\textcolor{accent}{Oppervlakte}} \ Waar $f(x) < 0$, is de integraal negatief: splits in de nulwaarden en tel de absolute waarden op. Tussen twee grafieken: $\formule{\int_a^b \bigl(\text{boven} - \text{onder}\bigr)\dx}$, met als grenzen de snijpunten.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Toepassingen}} \ gemiddelde waarde $\formule{\dfrac{1}{b - a}\int_a^b f(x)\dx}$; verplaatsing $\int_a^b v(t)\dt$; volume bij wentelen om de $x$-as $\formule{\pi\int_a^b f(x)^2\dx}$.\alleenvoor{4}{
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Oneigenlijk}} \ $\formule{\int_a^{+\infty} f(x)\dx = \lim_{b \to +\infty} \int_a^b f(x)\dx}$}
+\end{minipage}
+\begin{alleenvoor}{3,4}
+
+\vspace{2mm}
+\textbf{\textcolor{accent}{Basisprimitieven}} \ $\formule{\int \dfrac1x\dx = \ln\lvert x\rvert + C}$ \quad $\formule{\int \e^x\dx = \e^x + C}$ \quad $\formule{\int a^x\dx = \dfrac{a^x}{\ln a} + C}$ \quad $\formule{\int \sin x\dx = -\cos x + C}$ \quad $\formule{\int \cos x\dx = \sin x + C}$\alleenvoor{4}{
+
+\vspace{1mm}
+$\formule{\int \dfrac{1}{\cos^2 x}\dx = \tan x + C}$ \quad $\formule{\int \dfrac{1}{\sin^2 x}\dx = -\cot x + C}$ \quad $\formule{\int \dfrac{1}{1 + x^2}\dx = \bgtan x + C}$ \quad $\formule{\int \dfrac{1}{\sqrt{1 - x^2}}\dx = \bgsin x + C}$}
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Substitutie}} \ $\formule{\int f\bigl(g(x)\bigr)\,g'(x)\dx = F\bigl(g(x)\bigr) + C}$: stel $u = g(x)$, $\mathrm{d}u = g'(x)\dx$. \qquad \textbf{\textcolor{accent}{Partieel}} \ $\formule{\int f\,g'\dx = f\,g - \int f'\,g\dx}$
+\end{alleenvoor}
+\end{theorie}
+
+\textbf{Klassieke fouten.} Een primitieve is geen afgeleide: $\int x^3\dx = \frac{x^4}{4} + C$, niet $3x^2$. Zet de ingevulde ondergrens tussen haakjes: het minteken staat voor alle termen. Een integraal is geen oppervlakte als de grafiek onder de as komt. Voor een product of een quotiënt is er geen regel: werk eerst uit\alleenvoor{3,4}{, splits, of substitueer}.
+
+\voorbeeld{}{Bereken $\int_0^1 (2x + 1)^3\dx$.\label{vb:h5-macht}}{%
+\begin{stappen}
+\int_0^1 (2x + 1)^3\dx = \Bigl[\tfrac{(2x + 1)^4}{2 \cdot 4}\Bigr]_0^1 & Macht van $ax + b$ met $a = 2$, $n = 3$: deel door $a(n + 1) = 8$. \\
+= \tfrac{81}{8} - \tfrac{1}{8} = 10 & Bovengrens min ondergrens.
+\end{stappen}}
+
+\voorbeeld{}{Bereken de oppervlakte tussen de grafiek van $f(x) = x^2 - 4$ en de $x$-as op $[0, 3]$.\label{vb:h5-opp}}{%
+\begin{stappen}
+\int_0^2 (x^2 - 4)\dx = \tfrac83 - 8 = -\tfrac{16}{3} & $f$ is negatief op $[0, 2[$: de nulwaarde $2$ splitst. \\
+\int_2^3 (x^2 - 4)\dx = (9 - 12) - \bigl(\tfrac83 - 8\bigr) = \tfrac73 & Positief op $]2, 3]$. \\
+A = \tfrac{16}{3} + \tfrac73 = \tfrac{23}{3} & Tel de absolute waarden op.
+\end{stappen}}
+
+\begin{alleenvoor}{3,4}
+\voorbeeld{}{Bereken $\int x\,(x^2 + 1)^4\dx$.\label{vb:h5-subst}}{%
+\begin{stappen}
+u = x^2 + 1, \quad \mathrm{d}u = 2x\dx & De afgeleide van $x^2 + 1$ staat op een factor $2$ na als factor. \\
+\int x\,(x^2 + 1)^4\dx = \tfrac12 \int u^4\du = \tfrac{u^5}{10} + C & $x\dx = \frac12\,\mathrm{d}u$. \\
+= \tfrac{(x^2 + 1)^5}{10} + C & Terug naar $x$. Controle: afleiden geeft $\frac{5 \cdot 2x\,(x^2 + 1)^4}{10}$.
+\end{stappen}}
+\end{alleenvoor}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\needspace{10\baselineskip}
+\oef{h5-o1}
+
+\needspace{10\baselineskip}
+\oef{h5-o2}
+
+\needspace{8\baselineskip}
+\oef{h5-o3}
+
+\needspace{8\baselineskip}
+\oef{h5-o4}
+
+\needspace{8\baselineskip}
+\oef{h5-o17}
+
+\needspace{10\baselineskip}
+\oef{h5-o5}
+
+\needspace{8\baselineskip}
+\oef{h5-o6}
+
+\needspace{8\baselineskip}
+\oef{h5-o7}
+
+\needspace{10\baselineskip}
+\oef{h5-o8}
+
+\needspace{8\baselineskip}
+\oef{h5-o9}
+
+\needspace{8\baselineskip}
+\oef{h5-o10}
+
+\needspace{8\baselineskip}
+\oef{h5-o11}
+
+\needspace{8\baselineskip}
+\oef{h5-o19}
+
+\needspace{10\baselineskip}
+\oef{h5-o12}
+
+\needspace{8\baselineskip}
+\oef{h5-o18}
+
+\needspace{10\baselineskip}
+\oef{h5-o13}
+
+\needspace{8\baselineskip}
+\oef{h5-o14}
+
+\needspace{10\baselineskip}
+\oef{h5-o15}
+
+\needspace{8\baselineskip}
+\oef{h5-o16}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h5-t1}
+
+\oef{h5-t2}
+
+\oef{h5-t3}
+
+\oef{h5-t4}
+
+\oef{h5-t5}
+
+\oef{h5-t6}
+
+\oef{h5-t7}
+
+\oef{h5-t8}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fzv{oef:h5-t1}{oef:h5-o1}%
+  \fzv{oef:h5-t2}{oef:h5-o2}%
+  \fv{oef:h5-t3}{vb:h5-macht}{oef:h5-o4}%
+  \fv{oef:h5-t4}{vb:h5-opp}{oef:h5-o10}%
+  \fzv{oef:h5-t5}{oef:h5-o11}%
+  \alleenvoor{3,4}{\fv{oef:h5-t6}{vb:h5-subst}{oef:h5-o8}%
+  \fzv{oef:h5-t7}{oef:h5-o9}}%
+  \alleenvoor{4}{\fzv{oef:h5-t8}{oef:h5-o14}}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: wat een primitieve is, de primitieve van $x^n$ en van $(ax + b)^n$,\alleenvoor{3,4}{ de tabel van basisprimitieven, substitutie en partiële integratie,} de hoofdstelling, hoe je een oppervlakte berekent als de grafiek onder de as komt, en drie klassieke fouten. Vergelijk daarna met het kader.
+\fi

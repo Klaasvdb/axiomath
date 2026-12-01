@@ -1,0 +1,179 @@
+%----------------------------------------------------------------------------------------
+% KANSEN BEREKENEN. Alle opgaven zijn eigen werk.
+%
+% Een hoofdstuk kernvaardigheden (ontwerpregels, deel Kernvaardigheden): beknopte theorie, daarna drill.
+% Labels van dit hoofdstuk beginnen met h3-.
+% Pakketten (zie de README van de bron): Kansrekenen staat in elk pakket in het 6de jaar. Pakket 1-3 hebben
+% hoofdstuk 1-2 (Laplace zonder combinaties, rekenregels, kruistabellen, boomdiagrammen, onafhankelijkheid, totale kans
+% en Bayes als werkwijze). Pakket 4 heeft ook de formules, Laplace met combinaties, toevalsvariabelen en de binomiale
+% verdeling (h3-o9 tot h3-o12, de variant van h3-t6, h3-t7). Combinaties zelf drillen staat in hoofdstuk 6.
+%----------------------------------------------------------------------------------------
+
+\mychapter{3}{Kansen berekenen}
+
+\lkr{Herhaling van Kansrekenen: de wet van Laplace en de rekenregels (hoofdstuk 1), kruistabellen, boomdiagrammen en voorwaardelijke kans (hoofdstuk 2)\alleenvoor{4}{, toevalsvariabelen (hoofdstuk 3) en de binomiale verdeling (hoofdstuk 4)}.\alleenvoor{1,2,3}{ Zoals in het handboek zonder combinaties en zonder de formules voor totale kans en Bayes: die zijn een werkwijze in het boomdiagram.}\alleenvoor{4}{ Laplace met combinaties steunt op Telproblemen (hoofdstuk 6 van deze bundel).} De laatste bundel is uitdagend. Laat leerlingen kiezen: wie een bundel vlot maakt, springt naar de volgende.}
+
+\section{Wat je moet kennen}
+
+\begin{theorie}
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\textbf{\textcolor{accent}{Laplace}} \ Zijn alle uitkomsten even waarschijnlijk, dan is
+\[\formule{P(A) = \dfrac{\#A}{\#\Omega} = \dfrac{\text{aantal gunstige}}{\text{aantal mogelijke}}}\]
+
+\vspace{-1mm}
+\textbf{\textcolor{accent}{Rekenregels}} \ $\formule{0 \leqslant P(A) \leqslant 1}$
+
+\vspace{1mm}
+$\formule{P(\compl{A}) = 1 - P(A)}$
+
+\vspace{1mm}
+$\formule{P(A \cup B) = P(A) + P(B) - P(A \cap B)}$
+
+\vspace{1mm}
+Onverenigbaar: $A \cap B = \emptyset$, dan $P(A \cup B) = P(A) + P(B)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\textbf{\textcolor{accent}{Voorwaardelijke kans}} \alleenvoor{1,2,3}{In een kruistabel:
+\[\formule{P(A \gegeven B) = \dfrac{\text{aantal met } A \text{ en } B}{\text{aantal met } B}}\]}\alleenvoor{4}{
+\[\formule{P(A \gegeven B) = \dfrac{P(A \cap B)}{P(B)}}\]}
+
+\vspace{-1mm}
+\textbf{\textcolor{accent}{Productregel}} \ $\formule{P(A \cap B) = P(A) \cdot P(B \gegeven A)}$: vermenigvuldig langs een pad van het boomdiagram.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Onafhankelijk}} \ $\formule{P(A \gegeven B) = P(A)}$, \ of \ $\formule{P(A \cap B) = P(A) \cdot P(B)}$.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Totale kans en Bayes}} \ $P(B)$ is de som van alle paden die in $B$ eindigen; $P(A \gegeven B)$ is het pad door $A$ en $B$, gedeeld door die som.
+\end{minipage}
+\begin{alleenvoor}{4}
+
+\vspace{2mm}
+\textbf{\textcolor{accent}{Toevalsvariabele}} \ $\formule{\E(X) = \sum_i x_i \, P(X = x_i)}$, \ $\formule{\Var(X) = \sum_i (x_i - \mu)^2 \, P(X = x_i)}$, \ $\formule{\sigma = \sqrt{\Var(X)}}$
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Binomiaal}} \ $X \sim B(n, p)$: \ $\formule{P(X = k) = \tbinom{n}{k} p^k (1 - p)^{n - k}}$, \ $\formule{\E(X) = np}$, \ $\formule{\sigma = \sqrt{np(1 - p)}}$
+\end{alleenvoor}
+\end{theorie}
+
+\textbf{Klassieke fouten.} Laplace geldt alleen als de uitkomsten even waarschijnlijk zijn: de sommen van twee dobbelstenen zijn dat niet. $P(A \gegeven B)$ is niet hetzelfde als $P(B \gegeven A)$: kijk door welk totaal je deelt. Onverenigbaar is niet hetzelfde als onafhankelijk. Bij \textit{minstens één} reken je met het tegendeel.
+
+\voorbeeld{}{Een vaas bevat $4$ rode en $6$ blauwe knikkers. Je trekt er twee zonder terugleggen. Bereken de kans op twee knikkers van dezelfde kleur.\label{vb:h3-boom}}{%
+\begin{stappen}
+P(\text{rr}) = \tfrac{4}{10} \cdot \tfrac{3}{9} = \tfrac{2}{15} & Productregel: na een rode zijn er nog $3$ rode van $9$. \\
+P(\text{bb}) = \tfrac{6}{10} \cdot \tfrac{5}{9} = \tfrac{1}{3} & Tweede pad. \\
+P(\text{rr}) + P(\text{bb}) = \tfrac{2}{15} + \tfrac{5}{15} = \tfrac{7}{15} & De twee paden sluiten elkaar uit: tel op.
+\end{stappen}}
+
+\voorbeeld{}{Een ziekte komt voor bij $2\,\%$ van de bevolking. Een test is positief bij $95\,\%$ van de zieken en bij $10\,\%$ van de gezonden. Iemand test positief. Hoe groot is de kans dat hij ziek is?\label{vb:h3-bayes}}{%
+\begin{stappen}
+\text{$200$ zieken, $190$ positief} & Neem $10\,000$ personen: $2\,\%$ is ziek, $95\,\%$ daarvan test positief. \\
+\text{$9800$ gezonden, $980$ positief} & $10\,\%$ van de gezonden test ook positief. \\
+P(\text{ziek} \gegeven \text{positief}) = \tfrac{190}{190 + 980} \approx 0{,}162 & Deel door alle positieven. Met kansen: $0{,}019$ gedeeld door $0{,}019 + 0{,}098$.
+\end{stappen}}
+
+\begin{alleenvoor}{4}
+\voorbeeld{}{$X \sim B(10;\, 0{,}3)$. Bereken $P(X = 3)$ en $P(X \geqslant 2)$.\label{vb:h3-binom}}{%
+\begin{stappen}
+P(X = 3) = \tbinom{10}{3} \cdot 0{,}3^3 \cdot 0{,}7^7 \approx 0{,}2668 & $\binom{10}{3} = 120$ paden met $3$ successen. \\
+P(X \geqslant 2) = 1 - P(X = 0) - P(X = 1) \approx 0{,}8507 & Het tegendeel: $0{,}7^{10} + 10 \cdot 0{,}3 \cdot 0{,}7^9$.
+\end{stappen}}
+\end{alleenvoor}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\needspace{10\baselineskip}
+\oef{h3-o1}
+
+\needspace{10\baselineskip}
+\oef{h3-o2}
+
+\needspace{10\baselineskip}
+\oef{h3-o3}
+
+\needspace{16\baselineskip}
+\oef{h3-o4}
+
+\needspace{8\baselineskip}
+\oef{h3-o19}
+
+\needspace{8\baselineskip}
+\oef{h3-o15}
+
+\needspace{8\baselineskip}
+\oef{h3-o5}
+
+\needspace{8\baselineskip}
+\oef{h3-o16}
+
+\needspace{10\baselineskip}
+\oef{h3-o18}
+
+\needspace{8\baselineskip}
+\oef{h3-o6}
+
+\needspace{10\baselineskip}
+\oef{h3-o7}
+
+\needspace{10\baselineskip}
+\oef{h3-o8}
+
+\needspace{10\baselineskip}
+\oef{h3-o9}
+
+\needspace{10\baselineskip}
+\oef{h3-o10}
+
+\needspace{8\baselineskip}
+\oef{h3-o11}
+
+\needspace{8\baselineskip}
+\oef{h3-o12}
+
+\needspace{10\baselineskip}
+\oef{h3-o17}
+
+\needspace{10\baselineskip}
+\oef{h3-o13}
+
+\needspace{8\baselineskip}
+\oef{h3-o14}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h3-t1}
+
+\oef{h3-t2}
+
+\oef{h3-t3}
+
+\oef{h3-t4}
+
+\oef{h3-t5}
+
+\oef{h3-t6}
+
+\oef{h3-t7}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fzv{oef:h3-t1}{oef:h3-o2}%
+  \fzv{oef:h3-t2}{oef:h3-o3}%
+  \fzv{oef:h3-t3}{oef:h3-o4}%
+  \fv{oef:h3-t4}{vb:h3-boom}{oef:h3-o5}%
+  \fv{oef:h3-t5}{vb:h3-bayes}{oef:h3-o7}%
+  \alleenvoor{1,2,3}{\fzv{oef:h3-t6}{oef:h3-o8}}\alleenvoor{4}{\fzv{oef:h3-t6}{oef:h3-o9}%
+  \fv{oef:h3-t7}{vb:h3-binom}{oef:h3-o11}}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: de wet van Laplace en wanneer ze geldt, de complementregel en de somregel, wat een voorwaardelijke kans is, de productregel, wanneer gebeurtenissen onafhankelijk zijn, hoe je met een boomdiagram de totale kans en de wet van Bayes gebruikt,\alleenvoor{4}{ de verwachtingswaarde en de binomiale verdeling,} en drie klassieke fouten. Vergelijk daarna met het kader.
+\fi

@@ -19,3 +19,4 @@ Leerplan: B+S' (Katholiek Onderwijs Vlaanderen). Doelen volgens de tabel met lee
 | [Data en onzekerheid/Statistiek](Data%20en%20onzekerheid/Statistiek) | LPD 36-40 | 4 hoofdstukken, eerste versie (afgeleid van pakket 4), nog na te lezen |
 | [Onderzoekscompetentie](Onderzoekscompetentie) | LPD 41 | 3 hoofdstukken, eerste versie (afgeleid van pakket 4), nog na te lezen |
 | [Kernvaardigheden 5de jaar](Kernvaardigheden%205de%20jaar) | herhaling (drill), geen eigen leerplandoelen; bij Extra op de site | 8 hoofdstukken, eerste versie, nog na te lezen |
+| [Kernvaardigheden 6de jaar](Kernvaardigheden%206de%20jaar) | herhaling (drill), geen eigen leerplandoelen; bij Extra op de site | 6 hoofdstukken, eerste versie, nog na te lezen |

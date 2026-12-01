@@ -57,7 +57,9 @@ Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog ge
 
 Per jaar een bundel kernvaardigheden: herhaling en vooral drill van de rekenvaardigheden van dat jaar (ontwerpregels, deel Kernvaardigheden). Ze is geen eigen leerstof en staat op de site bij Extra.
 
-**Kernvaardigheden 5de jaar** (doorstroom, pakket 1-4). 1 Rekenen met functievoorschriften. 2 Machten en logaritmen. 3 Tekenschema's en ongelijkheden. 4 Goniometrie. 5 Afgeleiden. 6 Rekenen met matrices. 7 Veeltermen en rationale vormen (pakket 2-4). 8 Complexe getallen (pakket 3-4). Eén bron voor alle pakketten, met alleen wat elk pakket in zijn handboeken van het 5de jaar ziet; voor pakket 1-3 volgt het jaar het voorstel van de site (zoals pakket 4: Analyse en Algebra in het 5de jaar). Voor D/A bestaat de bundel nog niet: hoe ze aansluit, staat met wat elk pakket krijgt in [de README van de bron](<cursussen/Kernvaardigheden 5de jaar/README.md>). De bundel van het 6de jaar is nog te maken.
+**Kernvaardigheden 5de jaar** (doorstroom, pakket 1-4). 1 Rekenen met functievoorschriften. 2 Machten en logaritmen. 3 Tekenschema's en ongelijkheden. 4 Goniometrie. 5 Afgeleiden. 6 Rekenen met matrices. 7 Veeltermen en rationale vormen (pakket 2-4). 8 Complexe getallen (pakket 3-4). Eén bron voor alle pakketten, met alleen wat elk pakket in zijn handboeken van het 5de jaar ziet; voor pakket 1-3 volgt het jaar het voorstel van de site (zoals pakket 4: Analyse en Algebra in het 5de jaar). Voor D/A bestaat de bundel nog niet: hoe ze aansluit, staat met wat elk pakket krijgt in [de README van de bron](<cursussen/Kernvaardigheden 5de jaar/README.md>).
+
+**Kernvaardigheden 6de jaar** (doorstroom, pakket 1-4). 1 Goniometrische vergelijkingen. 2 Rijen. 3 Kansen berekenen. 4 Kengetallen en normale verdeling. 5 Primitieven en integralen (pakket 2-4). 6 Telproblemen en combinaties (pakket 2-4; in 2-3 alleen voor GO!). 7 Limieten (pakket 4). Eén bron voor alle pakketten, met alleen wat elk pakket in zijn handboeken van het 6de jaar ziet, en de goniometrische vergelijkingen en limieten die de bundel van het 5de jaar naar dit jaar schoof. De uitbreidende handboeken van pakket 4 (KOV Complementair) horen er niet bij. Voor D/A bestaat de bundel nog niet: hoe ze aansluit, staat met wat elk pakket krijgt in [de README van de bron](<cursussen/Kernvaardigheden 6de jaar/README.md>).
 
 ## Mappenstructuur
 
@@ -149,4 +151,8 @@ Een nieuwe cursus begint met een kopie van de cursus [Integralen](<4 Economie-, 
 | Kernvaardigheden 5de jaar | [Pakket 2](<2 Economie-Moderne talen (B+S)/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
 | Kernvaardigheden 5de jaar | [Pakket 3](<3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
 | Kernvaardigheden 5de jaar | [Pakket 4](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 1](<1 Grieks-Latijn, Humane, Latijn-Moderne, Moderne talen (Basis)/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 2](<2 Economie-Moderne talen (B+S)/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 3](<3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 4](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
 | alle overige | per pakket | nog te maken |

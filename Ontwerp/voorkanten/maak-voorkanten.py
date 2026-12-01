@@ -56,7 +56,7 @@ P1, P2, P3, P4 = PAKKETTEN
 # (pakket, map, motief, leerjaar)
 HANDBOEKEN_LIJST = []
 # De bundels kernvaardigheden van de 3de graad, een per jaar (ontwerpregels, deel Kernvaardigheden); bij Extra op de site.
-KERN_3 = [("Kernvaardigheden 5de jaar", "kernvaardigheden-5")]
+KERN_3 = [("Kernvaardigheden 5de jaar", "kernvaardigheden-5"), ("Kernvaardigheden 6de jaar", "kernvaardigheden-6")]
 GEMEEN = [
     ("Analyse/Algemene functies", "algemene-functies"),
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch"),
@@ -287,6 +287,7 @@ TITELS = {
     "Kernvaardigheden 3de jaar": (r"Kernvaardigheden\\3de jaar", 46),
     "Kernvaardigheden 4de jaar": (r"Kernvaardigheden\\4de jaar", 46),
     "Kernvaardigheden 5de jaar": (r"Kernvaardigheden\\5de jaar", 46),
+    "Kernvaardigheden 6de jaar": (r"Kernvaardigheden\\6de jaar", 46),
     "Differentiaalvergelijkingen": (r"Differentiaal-\\vergelijkingen", 46),
     "Numerieke methodes": (r"Numerieke\\methodes", 46),
     "Integratiemethodes": (r"Integratie-\\methodes", 52),
@@ -407,7 +408,7 @@ JAAR_VOORSTEL = {
         "Discrete wiskunde/Telproblemen": "6de jaar", "Discrete wiskunde/Logica en bewijzen": "6de jaar", "Discrete wiskunde/Predicatenlogica": "6de jaar", "Discrete wiskunde/Iteraties en fractalen": "6de jaar",
         "Data en onzekerheid/Kansrekenen": "6de jaar", "Data en onzekerheid/Statistiek": "6de jaar",
         "Data en onzekerheid/Kansverdelingen": "6de jaar", "Data en onzekerheid/Lineaire regressie": "6de jaar", "Data en onzekerheid/Multivariate statistiek": "6de jaar",
-        "Kernvaardigheden 5de jaar": "5de jaar"},
+        "Kernvaardigheden 5de jaar": "5de jaar", "Kernvaardigheden 6de jaar": "6de jaar"},
     2: {**{m: ("3de jaar" if i < 9 else "4de jaar") for i, (m, _, _) in enumerate(MODULES_2)},
         "Kernvaardigheden 3de jaar": "3de jaar"},
 }

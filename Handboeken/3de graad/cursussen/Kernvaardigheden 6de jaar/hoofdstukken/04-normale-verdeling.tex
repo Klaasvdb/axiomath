@@ -1,0 +1,160 @@
+%----------------------------------------------------------------------------------------
+% KENGETALLEN EN DE NORMALE VERDELING. Alle opgaven zijn eigen werk.
+%
+% Een hoofdstuk kernvaardigheden (ontwerpregels, deel Kernvaardigheden): beknopte theorie, daarna drill.
+% Labels van dit hoofdstuk beginnen met h4-.
+% Pakketten (zie de README van de bron): Statistiek staat in elk pakket in het 6de jaar, met dezelfde vier hoofdstukken.
+% Het gemiddelde en de standaardafwijking komen uit de 2de graad (deling door n). De toets voor een proportie rekent in
+% pakket 1-3 met de normale benadering van p-hoed, in pakket 4 exact met de binomiale verdeling (varianten van h4-o10),
+% zoals in Statistiek. Hypothesetoetsen zijn in Basis keuzedoel K5, betrouwbaarheidsintervallen in pakket 4 keuzedoel K1
+% en in pakket 1-3 een uitbreiding (zie de lkr).
+%----------------------------------------------------------------------------------------
+
+\mychapter{4}{Kengetallen en normale verdeling}
+
+\lkr{Herhaling van de kengetallen uit de 2de graad en van Statistiek: de normale verdeling (hoofdstuk 2), de steekproevenverdeling en hypothesetoetsen (hoofdstuk 3) en betrouwbaarheidsintervallen (hoofdstuk 4).\alleenvoor{1}{ In Basis zijn hypothesetoetsen keuzedoel K5 en betrouwbaarheidsintervallen een uitbreiding: wie ze niet zag, slaat bundel \ref{oef:h4-o9} tot \ref{oef:h4-o11} en testvraag \ref{oef:h4-t6} en \ref{oef:h4-t7} over.}\alleenvoor{2,3}{ Betrouwbaarheidsintervallen zijn in \pakketnaam{} een uitbreiding (onder meer voor GO!): wie ze niet zag, slaat bundel \ref{oef:h4-o11} en testvraag \ref{oef:h4-t7} over. Toetsen zelf opstellen is een extra bij het leerplandoel.}\alleenvoor{4}{ Betrouwbaarheidsintervallen zijn keuzedoel K1: wie ze niet zag, slaat bundel \ref{oef:h4-o11} en testvraag \ref{oef:h4-t7} over.} De laatste bundel is uitdagend. Laat leerlingen kiezen: wie een bundel vlot maakt, springt naar de volgende.}
+
+\section{Wat je moet kennen}
+
+\begin{theorie}
+\begin{minipage}[t]{.49\linewidth}
+\vspace{0pt}
+\textbf{\textcolor{accent}{Kengetallen}} \ van $x_1, \ldots, x_n$:
+
+\vspace{1mm}
+$\formule{\xbar = \dfrac{x_1 + \cdots + x_n}{n}}$ \quad $\formule{s = \sqrt{\dfrac{(x_1 - \xbar)^2 + \cdots + (x_n - \xbar)^2}{n}}}$
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{$z$-score}} \ $\formule{z = \dfrac{x - \mu}{\sigma}}$ \ en \ $\formule{x = \mu + z\sigma}$
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Normale verdeling}} $X \sim N(\mu, \sigma)$: binnen $1$, $2$, $3$ standaardafwijkingen van $\mu$ ligt ongeveer $68\,\%$, $95\,\%$, $99{,}7\,\%$. De kromme is symmetrisch om $\mu$, en $P(X = a) = 0$.
+
+\vspace{1mm}
+Rekentoestel: $P(a < X < b) = \texttt{normalcdf}(a, b, \mu, \sigma)$; de grens met oppervlakte $q$ \textit{links} ervan is $\texttt{invNorm}(q, \mu, \sigma)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+\vspace{0pt}
+\textbf{\textcolor{accent}{Steekproevenverdeling}} \ bij aselecte steekproeven van grootte $n$:
+
+\vspace{1mm}
+$\formule{\sigma(\hat{p}) = \sqrt{\dfrac{p(1 - p)}{n}}}$ \qquad $\formule{\sigma(\overline{X}) = \dfrac{\sigma}{\sqrt n}}$
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Toets}} \ De p-waarde is de kans op een resultaat minstens zo extreem als het gevonden, als $H_0$ waar is. Is p-waarde $\leqslant \alpha$, dan verwerp je $H_0$.\alleenvoor{4}{ Een proportie toets je exact met $X \sim B(n, p_0)$.}
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Betrouwbaarheidsinterval}} ($95\,\%$)
+
+\vspace{1mm}
+$[\hat{p} - E,\ \hat{p} + E]$ \ met \ $\formule{E = 1{,}96\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}}$
+
+\vspace{1mm}
+$[\xbar - E,\ \xbar + E]$ \ met \ $\formule{E = 1{,}96\,\dfrac{\sigma}{\sqrt n}}$
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Gestratificeerd}} \ $\formule{n_i = \dfrac{N_i}{N} \cdot n}$ uit een groep met $N_i$ van de $N$.
+\end{minipage}
+\end{theorie}
+
+\textbf{Klassieke fouten.} De standaardafwijking van dit boek deelt door $n$: op je rekentoestel $\sigma x$, niet $Sx$. \texttt{invNorm} vraagt de oppervlakte \textit{links}: voor $P(X > a) = 0{,}10$ geef je $0{,}90$ in. Een vier keer grotere steekproef halveert $\sigma(\overline{X})$. De p-waarde is niet de kans dat $H_0$ waar is.
+
+\voorbeeld{}{$X \sim N(160, 6)$. Bereken $P(X > 172)$, en bepaal $a$ zodat $P(X < a) = 0{,}80$.\label{vb:h4-normaal}}{%
+\begin{stappen}
+P(X > 172) \approx 0{,}023 & \texttt{normalcdf(172,1E99,160,6)}. Controle: $172$ ligt $2\sigma$ boven $\mu$, de vuistregel geeft $2{,}5\,\%$. \\
+a \approx 165{,}05 & \texttt{invNorm(0.80,160,6)}: de oppervlakte links van $a$ is $0{,}80$.
+\end{stappen}}
+
+\voorbeeld{}{Een machine vult zakken met gemiddeld $250$~g, met $\sigma = 3$~g. Een steekproef van $16$ zakken weegt gemiddeld $251{,}5$~g. Vult de machine te veel? Toets bij $\alpha = 0{,}05$.\label{vb:h4-toets}}{%
+\begin{stappen}
+H_0\colon \mu = 250, \quad H_1\colon \mu > 250 & Je vermoedt te veel: rechtszijdig. \\
+\overline{X} \sim N\bigl(250;\, \tfrac{3}{4}\bigr) \ \text{onder } H_0 & $\sigma(\overline{X}) = \tfrac{3}{\sqrt{16}} = 0{,}75$. \\
+\text{p-waarde} = P(\overline{X} \geqslant 251{,}5) \approx 0{,}023 & $\leqslant 0{,}05$: verwerp $H_0$. De machine vult waarschijnlijk te veel.
+\end{stappen}}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\needspace{10\baselineskip}
+\oef{h4-o1}
+
+\needspace{10\baselineskip}
+\oef{h4-o2}
+
+\needspace{10\baselineskip}
+\oef{h4-o3}
+
+\needspace{10\baselineskip}
+\oef{h4-o4}
+
+\needspace{8\baselineskip}
+\oef{h4-o16}
+
+\needspace{10\baselineskip}
+\oef{h4-o5}
+
+\needspace{8\baselineskip}
+\oef{h4-o6}
+
+\needspace{10\baselineskip}
+\oef{h4-o7}
+
+\needspace{8\baselineskip}
+\oef{h4-o8}
+
+\needspace{10\baselineskip}
+\oef{h4-o9}
+
+\needspace{10\baselineskip}
+\oef{h4-o10}
+
+\needspace{10\baselineskip}
+\oef{h4-o11}
+
+\needspace{8\baselineskip}
+\oef{h4-o12}
+
+\needspace{10\baselineskip}
+\oef{h4-o13}
+
+\needspace{10\baselineskip}
+\oef{h4-o14}
+
+\needspace{8\baselineskip}
+\oef{h4-o15}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h4-t1}
+
+\oef{h4-t2}
+
+\oef{h4-t3}
+
+\oef{h4-t4}
+
+\oef{h4-t5}
+
+\oef{h4-t6}
+
+\oef{h4-t7}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fzv{oef:h4-t1}{oef:h4-o1}%
+  \fzv{oef:h4-t2}{oef:h4-o3}%
+  \fv{oef:h4-t3}{vb:h4-normaal}{oef:h4-o4}%
+  \fv{oef:h4-t4}{vb:h4-normaal}{oef:h4-o5}%
+  \fzv{oef:h4-t5}{oef:h4-o7}%
+  \fv{oef:h4-t6}{vb:h4-toets}{oef:h4-o9}%
+  \fzv{oef:h4-t7}{oef:h4-o11}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: de formules voor $\xbar$, $s$ en de $z$-score, de vuistregels van de normale verdeling, hoe je \texttt{normalcdf} en \texttt{invNorm} gebruikt, $\sigma(\hat{p})$ en $\sigma(\overline{X})$, wat een p-waarde is en wanneer je $H_0$ verwerpt, de foutenmarge, en drie klassieke fouten. Vergelijk daarna met het kader.
+\fi
