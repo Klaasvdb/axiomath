@@ -11,7 +11,7 @@ geldt, krijgt een voorwaarde met de nummers van die pakketten:
 
     \\pakketnaam                    de naam van het pakket, tussen haakjes in de naam van zijn map
                                    (3de graad: Basis, B+S, B+S', B+S''; dubbele finaliteit: D/A Basis, ...,
-                                   in de map "(D-A Basis)"), bv. \\lkr{Leerplan \\pakketnaam: LPD ...}
+                                   in de map "(D-A Basis)"); voor leerplandoelen: \\doelen{...} (doelen.py)
 
 maak-pdf.py past dit toe vóór de oefeningen en de figuren, en schrijft het resultaat in gen/. LaTeX
 ziet \\alleenvoor dus nooit. Een oefening die maar in sommige pakketten staat, krijgt in de YAML een

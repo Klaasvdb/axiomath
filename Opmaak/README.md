@@ -10,6 +10,7 @@ Alles wat alle cursussen gemeen hebben, staat hier, op één plaats. **Pas het a
 | `maak-pdf.py` | Bouwt een cursus: figuren, oefeningen uit de bank, alle PDF's |
 | `oefeningenbank.py` | Leest `oefeningen/*.yaml` en maakt er LaTeX van. De velden van een oefening staan bovenaan dit bestand |
 | `pakketten.py` | Eén bron voor alle pakketten: houdt van een hoofdstuk alleen wat voor één pakket is (`\alleenvoor`, `\pakketnaam`) |
+| `doelen.py` | De leerplandoelen per koepel: zet `\doelen{...}` om naar de nummers van KOV of GO! (gegevens in `Ontwerp/doelen/`) |
 
 De voorkant, de motieven, de schilderijen en het logo staan in [Ontwerp/](../Ontwerp/). De opmaak leest ze rechtstreeks.
 
@@ -36,7 +37,7 @@ Handboeken/<graad>/<pakket>/<rubriek>/<cursus>/   per pakket
 Het pakket is het nummer vooraan de map van het pakket, de naam van het pakket staat er tussen haakjes. Wat maar voor sommige pakketten geldt, krijgt in de bron een voorwaarde (zie `pakketten.py`):
 
 ```latex
-\lkr{Leerplan \pakketnaam: LPD \alleenvoor{4}{31}\alleenvoor{2,3}{22}, ...}   % binnen een regel
+\lkr{\doelen{\alleenvoor{4}{31}\alleenvoor{2,3}{22}}, ...}                   % binnen een regel
 
 \begin{alleenvoor}{4}                                                         % een blok regels
 \subsection{Oneigenlijke integralen}
@@ -58,6 +59,27 @@ Een oefening die niet in alle pakketten staat, krijgt in de YAML een veld `pakke
 ```
 
 `\hoofdmap` is het pad van de map van het pakket naar de hoofdmap van de repo. Cursussen staan vijf mappen diep (`Handboeken/<graad>/<pakket>/<rubriek>/<cursus>`), Onderzoekscompetentie vier. Heeft een cursus (nog) geen map in `cursussen/`, dan leest `maak-pdf.py` `hoofdstukken/`, `oefeningen/` en `notatie.tex` uit de map van het pakket zelf.
+
+## Leerplandoelen per koepel
+
+Een noot voor de leerkracht verwijst naar het leerplan met `\doelen`, met de nummers van het KOV-leerplan:
+
+```latex
+\lkr{\doelen{31} (dit hoofdstuk: ...)}                         % het KOV-leerplan van het pakket
+\lkr{\doelen{\alleenvoor{4}{31}\alleenvoor{3}{23}}, ...}          % per pakket een ander nummer
+\lkr{\doelen[Complementair (III-WiCo-d)]{24}, ...}              % een ander leerplan: naam of code
+```
+
+De nummers mogen een lijst zijn: `26-30`, `20 en 21`, `24, 25, 26`, `B1`. Schrijf er de omschrijving van het doel in eigen woorden achter, zoals vroeger.
+
+| Koepel | Bouwen | De noot begint met |
+|---|---|---|
+| KOV (standaard) | `python Opmaak/maak-pdf.py 4/Analyse/Integralen` | Leerplan B+S'': LPD 31 |
+| GO! | `python Opmaak/maak-pdf.py 4/Analyse/Integralen --koepel GO` | Leerplan GO!: WD3_06.08.30; KOV B+S'': LPD 31 |
+
+Met `--koepel GO` maakt het script alleen de leerkrachtenversie, in `leerkracht-GO.pdf`: de andere versies tonen geen leerplandoelen. `--hoofdstuk 2 --versie leerkracht --koepel GO` kan ook. De weg van KOV naar GO! gaat over de doelen van de overheid (MD, SMD, CD, DD): `Ontwerp/doelen/kov.yaml` (de concordantietabellen van KOV) en `Ontwerp/doelen/go.yaml` (de nummers in de leerplannen van GO!), allebei gemaakt door `Ontwerp/doelen/lees-leerplannen.py`. `maak-pdf.py` zet per `\doelen{...}` de tekst voor GO! in `gen/doelen.tex`, en meldt wat het niet kan koppelen; in de PDF staat dan "geen GO!-doel gevonden" met de KOV-nummers. Een KOV-doel zonder doel van de overheid (een doel met +, een keuzedoel, Complementair) heeft bij GO! geen tegenhanger, tenzij in het deel `rechtstreeks` van `go.yaml`.
+
+De rest van de noot (de wenken, andere LPD-nummers in de tekst) blijft over het KOV-leerplan gaan. `Ontwerp/doelen/zet-om.py` zette op 1 dec 2026 de oude vorm `Leerplan \pakketnaam: LPD ...` om en somt op wat nog met de hand moet.
 
 ## Een PDF bouwen
 

@@ -68,6 +68,15 @@ Gewone tekst                          % uitleg: al de rest, zonder kader
 \herhaalschema{\fzv{oef:t1}{oef:y} \fv{oef:t2}{vb:x}{oef:z}}   % test, (voorbeeld,) oefening
 ```
 
+**Leerplandoelen.** Na het probleem komt een noot voor de leerkracht die zegt bij welke leerplandoelen het hoofdstuk hoort. Begin ze met `\doelen{...}` en de nummers van het KOV-leerplan van het pakket (nooit de tekst van het leerplan), daarna in eigen woorden wat het hoofdstuk ervan doet:
+
+```latex
+\lkr{\doelen{\alleenvoor{4}{31}\alleenvoor{3}{23}\alleenvoor{2}{22}}, de bepaalde integraal als limiet van een som ...}
+\lkr{\doelen[Complementair (III-WiCo-d)]{24}, het deel over ...}     % een ander leerplan dan dat van het pakket
+```
+
+Schrijf nooit meer `Leerplan \pakketnaam: LPD ...` met de hand: `\doelen` toont in de KOV-versie hetzelfde, en `maak-pdf.py --koepel GO` zet er de nummers van GO! van (zie "Leerplandoelen per koepel" in `Opmaak/README.md`). Meldt het script bij `--koepel GO` dat het een doel niet kan koppelen, kijk dan na of het nummer klopt.
+
 Elke oefening heeft een kort antwoord en een uitwerking. Labels moeten uniek zijn binnen de cursus: begin ze met een afkorting van het hoofdstuk zodra er meerdere hoofdstukken zijn.
 
 ## Oefeningenbank

@@ -278,6 +278,19 @@
     {\bfseries Voor de leerkracht.} #1
   \end{tcolorbox}\fi}
 
+% Leerplandoelen in een noot voor de leerkracht, met de nummers van het KOV-leerplan:
+%   \doelen{31}                              het leerplan van het pakket: "Leerplan B+S'': LPD 31"
+%   \doelen[Complementair (III-WiCo-d)]{24}  een ander leerplan (naam of code tussen haakjes)
+% maak-pdf.py --koepel GO zet \doelenkoepel op GO: dan komen de nummers van GO! uit gen/doelen.tex
+% (Opmaak/doelen.py, met de gegevens in Ontwerp/doelen/). Zonder koppeling: de KOV-nummers met een vermelding.
+\providecommand{\doelenkoepel}{KOV}
+\providecommand{\doelenpakket}{}
+\newcommand{\doelengo}[3]{\expandafter\def\csname doelen@#1@#2\endcsname{#3}}
+\newcommand{\doelen}[2][\doelenpakket]{%
+  \ifdefstring{\doelenkoepel}{KOV}{Leerplan #1: LPD #2}{%
+    \ifcsname doelen@#1@#2\endcsname\csname doelen@#1@#2\endcsname
+    \else Leerplan \ifdefstring{\doelenkoepel}{GO}{GO!}{\doelenkoepel}: geen koppeling bekend; KOV #1: LPD #2\fi}}
+
 % Alleen in de zelfstudieversie: uitleg in lopende tekst
 \newcommand{\thuis}[1]{\ifzelfstudie\par #1\par\fi}
 
