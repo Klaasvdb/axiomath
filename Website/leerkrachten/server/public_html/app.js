@@ -7,6 +7,9 @@
      #/voortgang        de voortgang per pakket en per handboek, voor iedereen
      #/privacy          de privacyverklaring, voor iedereen
      #/plannen          toekomstige plannen, met een voorproefje van elk (plannen.js), voor iedereen
+     #/klassen          mijn klassen (met account)   #/klassen/<id>, #/klassen/nieuw   een klas maken of bewerken
+     #/klas/<token>     een klaslink: het rek van de klas, voor leerlingen zonder account
+     #/klas/<token>/lees/<versie>?p=   de lezer via een klaslink (alleen wat de klas open heeft, geen feedback)
    Zonder account (S.ik = null) zie je de boekenkast en lees je de editie 'handboek', zonder feedback.
    Alle tekst komt via textContent op de pagina (functie h), nooit via innerHTML, behalve de vaste iconen. */
 "use strict";
@@ -48,6 +51,8 @@ const ICONEN = {
   breed: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
   kopie: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>',
   kruis: '<path d="M6 6l12 12M18 6L6 18"/>',
+  slot: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  op: '<path d="M6 15l6-6 6 6"/>', neer: '<path d="M6 9l6 6 6-6"/>',
   greep: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
 };
 const icoon = (naam) => h("span", { "aria-hidden": "true", style: { display: "inline-grid" },
@@ -444,10 +449,14 @@ function toonWelkom() {
 }
 
 // --- kop ---------------------------------------------------------------------------------------
-function kop(actief) {
+function themaKnop() {
   const thema = h("button", { class: "knop-icoon", type: "button", "aria-label": "Licht of donker", onclick: () => {
     const t = isDonker() ? "light" : "dark"; zetThema(t); opslag.zet("thema", t); thema.replaceChildren(icoon(isDonker() ? "zon" : "maan"));
   } }, icoon(isDonker() ? "zon" : "maan"));
+  return thema;
+}
+function kop(actief) {
+  const thema = themaKnop();
   if (!S.ik) {
     return h("header", { class: "kop" },
       h("a", { class: "merk", href: "#/" }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" })),
@@ -462,6 +471,7 @@ function kop(actief) {
     h("div", { class: "kopje" }, h("b", {}, S.ik.naam), h("div", { class: "zacht klein" }, S.ik.email)),
     h("div", { class: "menu-nav", style: { display: "none" } }, links.map(([href, l]) => h("a", { href }, l))),
     h("a", { href: "#/profiel", onclick: () => { menu.hidden = true; } }, "Mijn lesopdracht"),
+    h("a", { href: "#/klassen", onclick: () => { menu.hidden = true; } }, "Mijn klassen"),
     h("button", { type: "button", onclick: () => { menu.hidden = true; wachtwoordWijzigen(); } }, "Wachtwoord wijzigen"),
     h("button", { type: "button", onclick: poging(async () => { await api("POST", "afmelden"); S.ik = null; S.boeken = null; history.replaceState(null, "", "#/"); route(); }) }, "Afmelden"));
   const knop = h("button", { type: "button", "aria-haspopup": "true", "aria-label": "Account", onclick: (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; } },
@@ -534,13 +544,14 @@ async function downloadMetVoorkant(b, editie, label, k = koepel()) {
   const voorkant = b.koepelomslag?.[k]?.pdf?.[editie];
   const ed = (b.edities || []).find((e) => e.editie === editie);
   if (!ed) return;
-  if (!voorkant) { window.open(apiUrl(`pdf/${ed.hash}`), "_blank", "noopener"); return; }
+  const pdfUrl = ed.pdf || apiUrl(`pdf/${ed.hash}`);  // ed.pdf: via een klaslink
+  if (!voorkant) { window.open(pdfUrl, "_blank", "noopener"); return; }
   const pop = h("div", { class: "samenstellen", role: "status" }, h("span", { class: "draaier", "aria-hidden": "true" }),
     `Je handboek wordt samengesteld, met de voorkant voor ${koepelNaam(k)} …`);
   document.body.append(pop);
   try {
     const haal = async (url) => { const r = await fetch(url, { credentials: "same-origin" }); if (!r.ok) throw new Error("De PDF kon niet geladen worden."); return r.arrayBuffer(); };
-    const [lib, basis, vk] = await Promise.all([laadPdflib(), haal(apiUrl(`pdf/${ed.hash}`)), haal(voorkant)]);
+    const [lib, basis, vk] = await Promise.all([laadPdflib(), haal(pdfUrl), haal(voorkant)]);
     // de laag (band, titel en gegevens van de koepel, zonder kunstwerk) komt over de eerste pagina
     const doc = await lib.PDFDocument.load(basis);
     const [laag] = await doc.embedPdf(vk, [0]);
@@ -556,11 +567,13 @@ async function downloadMetVoorkant(b, editie, label, k = koepel()) {
     pop.remove();
   }
 }
-/* De knop of link "PDF" van een editie: rechtstreeks bij KOV, samengesteld bij een andere koepel. */
+/* De knop of link "PDF" van een editie: rechtstreeks bij KOV, samengesteld bij een andere koepel. Via een klaslink
+   (b.klasKoepel, e.pdf) de koepel die de leerkracht voor de klas koos. */
 function pdfKnop(b, e, attrs, ...inhoud) {
-  if (koepel() === "KOV" || !b.koepelomslag?.[koepel()]?.pdf?.[e.editie])
-    return h("a", { ...attrs, href: apiUrl(`pdf/${e.hash}`), target: "_blank", rel: "noopener" }, ...inhoud);
-  return h("button", { ...attrs, type: "button", title: `Met de voorkant voor ${koepelNaam()}`, onclick: () => downloadMetVoorkant(b, e.editie, e.label) }, ...inhoud);
+  const k = b.klasKoepel || koepel();
+  if (k === "KOV" || !b.koepelomslag?.[k]?.pdf?.[e.editie])
+    return h("a", { ...attrs, href: e.pdf || apiUrl(`pdf/${e.hash}`), target: "_blank", rel: "noopener" }, ...inhoud);
+  return h("button", { ...attrs, type: "button", title: `Met de voorkant voor ${koepelNaam(k)}`, onclick: () => downloadMetVoorkant(b, e.editie, e.label, k) }, ...inhoud);
 }
 
 // --- lesopdracht -------------------------------------------------------------------------------
@@ -1049,14 +1062,18 @@ async function toonBoek(sleutel) {
 }
 
 // --- lezer -------------------------------------------------------------------------------------
-async function toonLezer(hash, q) {
-  const gast = !S.ik;  // zonder account: lezen, geen opmerkingen
-  const [v, d, alle0, pdfjs] = await Promise.all([api("GET", `versie/${hash}`), boeken(), gast ? [] : api("GET", `feedback?versie=${hash}`), laadPdfjs()]);
-  const docBelofte = pdfjs.getDocument({ url: apiUrl(`pdf/${hash}`), disableRange: true, disableStream: true, isEvalSupported: false }).promise;
+/* klas: via een klaslink (klasData): de versie en de PDF komen via de klas, de keuze van de editie toont alleen wat de klas
+   open heeft, en zoals zonder account: geen markeerstift, geen feedback, geen kaders Verwerkt. */
+async function toonLezer(hash, q, klas = null) {
+  const gast = !S.ik || !!klas;  // zonder account of via een klaslink: lezen, geen opmerkingen
+  const via = klas ? `klas/${klas.token}/` : "";
+  const leesLink = (hh, p) => `#/${klas ? `klas/${klas.token}/` : ""}lees/${hh}${p ? `?p=${p}` : ""}`;
+  const [v, d, alle0, pdfjs] = await Promise.all([api("GET", `${via}versie/${hash}`), klas || boeken(), gast ? [] : api("GET", `feedback?versie=${hash}`), laadPdfjs()]);
+  const docBelofte = pdfjs.getDocument({ url: apiUrl(`${via}pdf/${hash}`), disableRange: true, disableStream: true, isEvalSupported: false }).promise;
   docBelofte.catch(() => melding("Deze PDF kon niet laden.", true));
   let alle = alle0;
   const b = d.boeken.find((x) => x.sleutel === v.sleutel);
-  api("POST", "bezoek/lees", { versie: hash }).catch(() => {});  // bezoekersteller, zie lib.php
+  api("POST", "bezoek/lees", { versie: hash, klas: klas?.token }).catch(() => {});  // bezoekersteller, zie lib.php: nooit per klas
   document.body.classList.add("lezend");
 
   let zoom = parseFloat(opslag.lees("zoom")) || 1;     // 1 = paginabreedte past in het venster (max. 900 px)
@@ -1075,14 +1092,15 @@ async function toonLezer(hash, q) {
   const paginaInput = h("input", { type: "text", inputmode: "numeric", value: "1", "aria-label": "Pagina", onchange: () => naarPagina(parseInt(paginaInput.value) || 1) });
   const markeerKnop = h("button", { class: "markeer", type: "button", "aria-pressed": String(markeren), title: "Markeerstift (M): trek een kader of klik op een plek",
     onclick: () => zetMarkeren(!markeren) }, icoon("pen"), h("span", {}, "Markeer"));
-  const editieKeuze = h("select", { "aria-label": "Editie", onchange: () => { location.hash = `#/lees/${editieKeuze.value}?p=${huidige}`; } },
+  const editieKeuze = h("select", { "aria-label": "Editie", onchange: () => { location.hash = leesLink(editieKeuze.value, huidige); } },
     b.edities.map((e) => h("option", { value: e.hash, selected: e.hash === hash || (e.editie === v.editie && v.jongste !== hash && false) }, e.label)));
   if (!b.edities.some((e) => e.hash === hash)) editieKeuze.prepend(h("option", { value: hash, selected: true }, `${v.label} (oudere versie)`));
   const paneelKnop = h("button", { class: "knop-icoon", type: "button", "aria-label": gast ? "Paneel met de inhoud" : "Paneel met opmerkingen", "aria-pressed": "true", onclick: () => {
     lezer.classList.toggle("zonder-paneel"); paneelKnop.setAttribute("aria-pressed", String(paneelOpen())); requestAnimationFrame(() => schaal(true));
   } }, icoon("paneel"));
   const balk = h("div", { class: "lezer-balk" },
-    h("a", { class: "knop-icoon", href: `#/boek/${sleutelUrl(v.sleutel)}`, "aria-label": "Terug naar het handboek" }, icoon("terug")),
+    klas ? h("a", { class: "knop-icoon", href: `#/klas/${klas.token}`, "aria-label": "Terug naar de klas" }, icoon("terug"))
+      : h("a", { class: "knop-icoon", href: `#/boek/${sleutelUrl(v.sleutel)}`, "aria-label": "Terug naar het handboek" }, icoon("terug")),
     h("div", { class: "titel" }, h("b", {}, b.titel), editieKeuze),
     h("span", { class: "ruimte" }),
     h("div", { class: "paginanr" }, paginaInput, h("span", { class: "zacht" }, `/ ${v.paginas}`)),
@@ -1095,15 +1113,15 @@ async function toonLezer(hash, q) {
     verwerktKnop,
     (() => { const b = d.boeken.find((x) => x.sleutel === v.sleutel); const e = b?.edities.find((x) => x.hash === hash);
       return b && e ? pdfKnop(b, e, { class: "knop-icoon verberg-smal", "aria-label": "Download de PDF" }, icoon("download"))
-        : h("a", { class: "knop-icoon verberg-smal", href: apiUrl(`pdf/${hash}`), target: "_blank", rel: "noopener", "aria-label": "Download de PDF" }, icoon("download")); })(),
+        : h("a", { class: "knop-icoon verberg-smal", href: apiUrl(`${via}pdf/${hash}`), target: "_blank", rel: "noopener", "aria-label": "Download de PDF" }, icoon("download")); })(),
     paneelKnop);
 
   // bladen
   const bladen = h("div", { class: "bladen" });
   const vel = h("div", { class: "vel" + (markeren ? " markeren" : "") });
   if (v.jongste && v.jongste !== hash) {
-    vel.append(h("div", { class: "oud-bericht" }, h("span", {}, "Je bekijkt een oudere versie van dit boek. Open opmerkingen verhuizen mee naar de nieuwste versie; verwerkte en afgekeurde blijven hier."),
-      h("a", { class: "knop klein", href: `#/lees/${v.jongste}` }, "Naar de nieuwste")));
+    vel.append(h("div", { class: "oud-bericht" }, h("span", {}, klas ? "Je bekijkt een oudere versie van dit boek." : "Je bekijkt een oudere versie van dit boek. Open opmerkingen verhuizen mee naar de nieuwste versie; verwerkte en afgekeurde blijven hier."),
+      h("a", { class: "knop klein", href: leesLink(v.jongste) }, "Naar de nieuwste")));
   }
   vel.append(bladen);
   const blad = v.maten.map(([w, hh], i) => {
@@ -1704,7 +1722,7 @@ function toonPrivacy() {
     h("p", { class: "bovenkop" }, "Privacy"),
     h("h1", {}, "Wat Axiomath over je bewaart"),
     h("p", { class: "lead" }, "Zo weinig mogelijk. Geen advertenties, geen trackers van anderen, geen verkoop van gegevens. Hier staat wat we wel bewaren, waarom, wie het ziet en hoe lang."),
-    h("p", { class: "zacht klein" }, `Versie van ${PRIVACY_VERSIE}. De site is voor leerkrachten: we vragen geen gegevens van leerlingen.`),
+    h("p", { class: "zacht klein" }, `Versie van ${PRIVACY_VERSIE}. De site is voor leerkrachten: we vragen geen gegevens van leerlingen. Leerlingen die een klaslink openen, laten niets achter.`),
 
     sectie("Wie is verantwoordelijk",
       h("p", {}, `Axiomath is een vrij, niet-commercieel project voor het wiskundeonderwijs. Verantwoordelijk voor je gegevens is ${wie}. Met een vraag of een verzoek over je gegevens kan je terecht bij `, mail, ".")),
@@ -1726,13 +1744,22 @@ function toonPrivacy() {
 | Rol, datum van aanmaak en van je laatste bezoek | het beheer van de accounts | het team |
 | Mijn lesopdracht: koepel, finaliteiten, leerjaren, richtingen, opmerking (vrijwillig) | zien voor welke richtingen we nog nalezers zoeken | het team; in het overzicht alleen als totalen, zonder namen |
 | Je feedback, antwoorden en steun, met een logboek van wat ermee gebeurde | de handboeken beter maken | aangemelde leerkrachten (met je naam) en het team |
+| Je klassen: de naam die je kiest, de koepel, de handboeken en hun volgorde, de edities met hun datums, de klaslink | je leerlingen de handboeken laten lezen | op de site alleen jij; wie de klaslink heeft, ziet de naam van de klas en de handboeken, niet jouw naam |
 | Een aanmeldkoekje | aangemeld blijven, 30 dagen | alleen je browser en de server |
 `)),
 
+    sectie("Klassen en klaslinks", md(`
+- Met *Mijn klassen* maak je een klas en deel je een geheime klaslink. We bewaren alleen wat je zelf invult (zie de tabel hierboven), bij je account. Zet er geen persoonsgegevens in: een naam als "5B wiskunde" volstaat, zonder namen van leerlingen of van je school.
+- **Leerlingen laten niets achter.** Ze hebben geen account, we vragen geen naam en zetten geen koekjes. We weten niet wie een klaslink opent, en we tellen niet per klas of per leerling. Ook hen telt de bezoekersteller zoals elke bezoeker: per dag, per handboek en per editie, met een code die we de volgende dag wissen (zie hierboven). Hun voorkeuren (thema, zoom) blijven in hun eigen browser.
+- Opent iemand een ongeldige klaslink, dan telt de server een kwartier lang een onomkeerbare code van het IP-adres, tegen wie links probeert te raden.
+- Wie de link heeft, leest wat in de klas open is: deel hem alleen met je klas. Raakt hij verder, maak dan een nieuwe link: de oude werkt meteen niet meer. Je kan een klas ook uitzetten of wissen.
+- De leerkrachtenversie is nooit te lezen via een klaslink.
+`)),
+
     sectie("Waarom we dit mogen", md(`
-- **Je account, je feedback en de mail met een herstellink**: nodig voor de dienst waarvoor je een account maakte.
+- **Je account, je feedback, je klassen en de mail met een herstellink**: nodig voor de dienst waarvoor je een account maakte.
 - **Mijn lesopdracht**: je toestemming. Je kan het leeg laten, en het later aanpassen of laten wissen.
-- **De bezoekersteller, de logbestanden en de rem op aanmeldpogingen en zoekvragen**: ons gerechtvaardigd belang om de site veilig en bruikbaar te houden.
+- **De bezoekersteller, de logbestanden en de rem op aanmeldpogingen, zoekvragen en ongeldige klaslinks**: ons gerechtvaardigd belang om de site veilig en bruikbaar te houden.
 `)),
 
     sectie("Wie er nog bij betrokken is", md(`
@@ -1749,9 +1776,11 @@ Zet daarom geen persoonsgegevens van anderen, zoals namen van leerlingen, in je 
 | --- | --- |
 | Je account en je lesopdracht | tot je vraagt om ze te wissen |
 | Je feedback | blijft bij de handboeken; wis je je account, dan halen we je naam eraf |
+| Een klas | tot je ze wist. Ze is actief tot 1 september na het schooljaar (gemaakt in juli of augustus: het volgende schooljaar); daarna werkt de link niet meer tot je ze opnieuw activeert. Een klas die een vol schooljaar niet meer actief was, wissen we. Wis je je account, dan wissen we ook je klassen |
 | De code van de bezoekersteller | tot de volgende dag |
 | Mislukte aanmeldpogingen (IP-adres) | een kwartier |
 | Het aantal zoekvragen (een onomkeerbare code van je IP-adres, niet wat je zoekt) | een minuut |
+| Ongeldige klaslinks (een onomkeerbare code van het IP-adres) | een kwartier |
 | Een link om je wachtwoord te herstellen | werkt een uur |
 | Reservekopieën van de databank | 30 dagen; wat gewist is, verdwijnt dus na 30 dagen ook uit de kopieën |
 | Logbestanden van de hosting | volgens de termijnen van Vimexx |
@@ -1773,7 +1802,7 @@ Ben je het niet eens met hoe we met je gegevens omgaan, dan kan je klacht indien
 `), h("p", {}, "Contact: ", mail, ".")),
 
     sectie("Als dit verandert",
-      h("p", {}, "Een nieuwe versie staat altijd hier, met de datum bovenaan. Gaan we iets nieuws bewaren, zoals gegevens van leerlingen in een klasomgeving, dan passen we deze verklaring eerst aan."))));
+      h("p", {}, "Een nieuwe versie staat altijd hier, met de datum bovenaan. Gaan we iets nieuws bewaren, zoals accounts of resultaten van leerlingen, dan passen we deze verklaring eerst aan."))));
 }
 
 // --- bereik: hoeveel leerlingen een handboek hebben (bereik.json, uit bereik.py) ----------------------
@@ -2475,6 +2504,194 @@ async function beheerPdf(d) {
         Object.keys(S.menu.edities).map((e) => { const x = b.edities.find((y) => y.editie === e); return h("td", { class: "zacht" }, x ? `${datum(x.gebouwd)} · ${x.paginas} p.` : "–"); }))))))];
 }
 
+// --- klassen: Mijn klassen (leerkracht) en de klaslink (leerlingen, zonder account) ----------------
+/* Trap 1 van de klasomgeving (TODO.md): een klas is een naam, een koepel en een rek (handboeken in volgorde, met per
+   handboek de edities voor leerlingen en eventueel een datum waarop ze opengaan). Leerlingen openen de geheime klaslink
+   (#/klas/<token>) zonder account; de server geeft alleen wat open is, en nooit de leerkrachtenversie (klassen in lib.php). */
+const KLAS_EDITIES = () => S.menu?.klas_edities || ["handboek", "zelfstudie", "oplossingen", "uitwerkingen"];
+const dagTekst = (ymd) => new Date(`${ymd}T12:00:00`).toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" });
+const vandaagYmd = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const geenPersoonsgegevens = () => h("p", { class: "klas-let" }, h("b", {}, "Geen persoonsgegevens. "),
+  "Geef een klas een naam als “5B wiskunde”: geen namen van leerlingen, en je school hoeft er niet in. Over je leerlingen bewaren we niets: ze hebben geen account nodig.");
+
+async function toonKlassen() {
+  const d = await boeken();
+  let klassen = await api("GET", "klassen");
+  const lijst = h("div", { class: "klassen" });
+  const doe = (methode, pad, body, tekst) => poging(async () => {
+    const r = await api(methode, `klassen/${pad}`, body);
+    if (Array.isArray(r)) klassen = r;
+    else klassen = klassen.some((k) => k.id === r.id) ? klassen.map((k) => k.id === r.id ? r : k) : [...klassen, r].sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
+    teken(); if (tekst) melding(tekst);
+  })();
+  const titel = (sl) => d.boeken.find((b) => b.sleutel === sl)?.titel || sl;
+  const kaart = (k) => {
+    const actief = k.status === "actief";
+    const link = h("input", { type: "text", readonly: true, value: k.link, "aria-label": `Klaslink van ${k.naam}`, onfocus: (e) => e.target.select() });
+    const kopieer = h("button", { class: "knop klein", type: "button", disabled: !actief, onclick: poging(async () => {
+      try { await navigator.clipboard.writeText(k.link); } catch { link.select(); document.execCommand("copy"); }
+      melding("Klaslink gekopieerd.");
+    }) }, icoon("kopie"), "Kopieer");
+    const status = actief ? h("span", { class: "pil stip klas-aan" }, `Actief tot ${datum(k.actief_tot)}`)
+      : h("span", { class: "pil stip klas-uit" }, k.status === "uit" ? "Uitgezet" : "Schooljaar voorbij");
+    const boekjes = k.rek.map((x) => titel(x.sleutel));
+    return h("article", { class: "kaart klas-kaart", "data-id": k.id },
+      h("div", { class: "klas-kaart-kop" }, h("h2", {}, k.naam), status),
+      h("p", { class: "zacht klein" }, boekjes.length ? `${boekjes.length} ${boekjes.length === 1 ? "handboek" : "handboeken"}: ${boekjes.join(", ")}` : "Nog geen handboeken in het rek."),
+      h("div", { class: "klas-link" + (actief ? "" : " uit") }, link, kopieer,
+        actief && h("a", { class: "knop klein licht", href: k.link, target: "_blank", rel: "noopener" }, "Bekijk als leerling")),
+      !actief && h("p", { class: "zacht klein" }, "De link werkt niet zolang de klas niet actief is. ",
+        `Activeer je ze niet opnieuw, dan wissen we ze op ${datum(k.gewist_op)}.`),
+      h("div", { class: "klas-acties" },
+        h("a", { class: "knop klein", href: `#/klassen/${k.id}` }, icoon("pen"), "Bewerk"),
+        h("button", { class: "knop-tekst klein", type: "button", onclick: () => doe("POST", `${k.id}/kopie`, undefined, "Klas gekopieerd, met een eigen link.") }, "Kopieer de klas"),
+        h("button", { class: "knop-tekst klein", type: "button", onclick: () => confirm("Een nieuwe link maken? De oude link werkt dan meteen niet meer: geef je leerlingen de nieuwe.")
+          && doe("POST", `${k.id}/link`, undefined, "Nieuwe link gemaakt. De oude werkt niet meer.") }, "Nieuwe link"),
+        actief ? h("button", { class: "knop-tekst klein", type: "button", onclick: () => doe("POST", `${k.id}/actief`, { actief: false }, "Klas uitgezet: de link werkt niet meer.") }, "Zet uit")
+          : h("button", { class: "knop-tekst klein", type: "button", onclick: () => doe("POST", `${k.id}/actief`, { actief: true }, "Klas weer actief, tot 1 september.") }, "Activeer"),
+        h("button", { class: "knop-tekst klein gevaar-tekst", type: "button", onclick: () => confirm(`"${k.naam}" wissen? De link werkt dan niet meer.`)
+          && doe("DELETE", `${k.id}`, undefined, "Klas gewist.") }, "Wis")));
+  };
+  const teken = () => lijst.replaceChildren(...(klassen.length ? klassen.map(kaart)
+    : [h("p", { class: "leeg" }, "Nog geen klassen. Maak er een, kies de handboeken en deel de klaslink met je leerlingen.")]));
+  teken();
+  scherm("klassen",
+    h("div", { class: "paginakop" }, h("div", {}, h("h1", {}, "Mijn klassen"),
+      h("p", {}, "Maak een klas, kies de handboeken in de volgorde van het schooljaar en wat je leerlingen ervan zien. Deel daarna de geheime klaslink: leerlingen lezen zonder account.")),
+      h("a", { class: "knop", href: "#/klassen/nieuw" }, icoon("plus"), "Nieuwe klas")),
+    geenPersoonsgegevens(),
+    lijst,
+    h("p", { class: "zacht klein", style: { marginTop: "24px" } }, "Een klas is actief tot 1 september na het schooljaar; daarna werkt de link niet meer tot je ze opnieuw activeert. Een klas die een vol schooljaar niet meer actief was, wissen we. Wie de link heeft, leest wat open is: deel hem alleen met je klas, en maak een nieuwe als hij verder raakt. Meer in de ",
+      h("a", { href: "#/privacy" }, "privacyverklaring"), "."));
+}
+
+async function toonKlasBewerk(id) {
+  const d = await boeken();
+  const nieuw = id === "nieuw";
+  const k = nieuw ? { naam: "", koepel: koepel(), rek: [] } : await api("GET", `klassen/${encodeURIComponent(id)}`);
+  const naam = h("input", { type: "text", maxlength: 80, value: k.naam, placeholder: "bv. 5B wiskunde", required: true });
+  const kp = h("select", {}, koepelLijst().map((x) => h("option", { value: x.id, selected: x.id === k.koepel }, x.naam)));
+  const lijst = h("ol", { class: "rek-lijst" });
+  const boekVan = (sl) => d.boeken.find((b) => b.sleutel === sl);
+  const label = (e) => S.menu.edities[e] || e;
+
+  /* Een handboek in het rek: de greep (slepen of pijltjes), pijltjes omhoog en omlaag, de edities met een datum. */
+  function rij(sl, edities) {
+    const b = boekVan(sl);
+    const er = new Set((b?.edities || []).map((e) => e.editie));
+    const keuzes = KLAS_EDITIES().filter((e) => er.has(e) || e in edities || (!er.size && e === "handboek")).map((e) => {
+      const aan = h("input", { type: "checkbox", checked: e in edities, "data-editie": e });
+      const dag = h("input", { type: "date", value: edities[e] || "", "aria-label": `${label(e)}: open vanaf`, hidden: !(e in edities) });
+      const hulp = h("span", { class: "zacht klein", hidden: !(e in edities) }, "open vanaf");
+      aan.addEventListener("change", () => { dag.hidden = hulp.hidden = !aan.checked; });
+      return h("div", { class: "rek-editie" }, h("label", { class: "chip-vink" }, aan, label(e)), h("span", { class: "rek-datum" }, hulp, dag),
+        !er.has(e) && h("span", { class: "zacht klein" }, "(nog geen PDF)"));
+    });
+    const li = h("li", { "data-sleutel": sl },
+      h("button", { type: "button", class: "greep", title: "Sleep, of gebruik de pijltjes", "aria-label": `Verplaats: ${b?.titel || sl} (pijltje omhoog of omlaag)` }, icoon("greep")),
+      h("div", { class: "rek-inhoud" },
+        h("div", { class: "rek-kop" }, h("div", { class: "rek-titel" }, h("b", {}, b?.titel || sl), b && h("span", { class: "zacht klein" }, `${graadFin(b)} · pakket ${b.pakketnr}`)),
+          h("div", { class: "rek-knoppen" }, h("button", { class: "knop-icoon", type: "button", "aria-label": "Hoger in het rek", onclick: () => li.previousElementSibling && lijst.insertBefore(li, li.previousElementSibling) }, icoon("op")),
+          h("button", { class: "knop-icoon", type: "button", "aria-label": "Lager in het rek", onclick: () => li.nextElementSibling && lijst.insertBefore(li.nextElementSibling, li) }, icoon("neer")),
+          h("button", { class: "knop-icoon", type: "button", "aria-label": `${b?.titel || sl} uit het rek halen`, onclick: () => { li.remove(); tekenKeuze(); } }, icoon("kruis")))),
+        h("div", { class: "rek-edities" }, keuzes)));
+    return li;
+  }
+  k.rek.forEach((x) => lijst.append(rij(x.sleutel, x.edities || {})));
+  sleepbaar(lijst, () => {});
+
+  // een handboek toevoegen: per graad, finaliteit en pakket
+  const keuze = h("select", { "aria-label": "Handboek" });
+  const tekenKeuze = () => {
+    const in_rek = new Set([...lijst.children].map((li) => li.dataset.sleutel));
+    keuze.replaceChildren(h("option", { value: "" }, "Kies een handboek …"), ...d.pakketten.map((p) => {
+      const bs = d.boeken.filter((b) => b.pakketid === p.id && !in_rek.has(b.sleutel));
+      return bs.length ? h("optgroup", { label: `${graadFin(p)} · ${p.nr} ${p.kort || p.naam}` }, bs.map((b) => h("option", { value: b.sleutel }, b.titel))) : null;
+    }));
+  };
+  tekenKeuze();
+  const voegToe = () => {
+    if (!keuze.value) return keuze.focus();
+    lijst.append(rij(keuze.value, { handboek: null }));  // standaard alleen het handboek; de rest kies je zelf
+    tekenKeuze();
+  };
+
+  const rek = () => [...lijst.children].map((li) => ({ sleutel: li.dataset.sleutel, edities: Object.fromEntries(
+    [...li.querySelectorAll("input[data-editie]")].filter((x) => x.checked).map((x) => [x.dataset.editie, x.closest(".rek-editie").querySelector("input[type=date]").value || null])) }));
+  const form = h("form", { class: "formulier klas-form", onsubmit: poging(async (e) => {
+    e.preventDefault();
+    if (!naam.value.trim()) return naam.focus();
+    const body = { naam: naam.value, koepel: kp.value, rek: rek() };
+    if (nieuw) await api("POST", "klassen", body); else await api("PATCH", `klassen/${k.id}`, body);
+    melding(nieuw ? "Klas gemaakt. Deel de klaslink met je leerlingen." : "Klas bewaard.");
+    location.hash = "#/klassen";
+  }) },
+    h("label", { class: "veld" }, "Naam van de klas", naam, h("span", { class: "hulp" }, "Bv. “5B wiskunde”. Geen namen van leerlingen; je school hoeft er niet in.")),
+    h("label", { class: "veld" }, "Koepel", kp, h("span", { class: "hulp" }, "Bepaalt de voorkant die je leerlingen zien en downloaden.")),
+    h("section", {}, h("h2", { class: "sectie-kop" }, "Het rek"),
+      h("p", { class: "zacht", style: { marginBottom: "12px" } }, "De handboeken in de volgorde van het schooljaar: sleep ze aan de greep of gebruik de pijltjes. Kies per handboek wat je leerlingen zien. Met een datum gaat een editie pas die dag open, bv. de oplossingen na de toets. De leerkrachtenversie is nooit voor leerlingen."),
+      lijst,
+      h("div", { class: "balk rek-toevoegen" }, keuze, h("button", { class: "knop klein licht", type: "button", onclick: voegToe }, icoon("plus"), "Voeg toe"))),
+    h("div", { class: "knoppen" }, h("button", { class: "knop" }, nieuw ? "Maak de klas" : "Bewaar"), h("a", { class: "knop licht", href: "#/klassen" }, "Annuleer")));
+  scherm("klassen",
+    h("p", { style: { marginBottom: "18px" } }, h("a", { href: "#/klassen", class: "knop-tekst", style: { paddingLeft: 0 } }, "← Mijn klassen")),
+    h("div", { class: "paginakop" }, h("h1", {}, nieuw ? "Nieuwe klas" : k.naam)),
+    geenPersoonsgegevens(), form);
+}
+
+/* De klaslink, voor leerlingen: het rek van de klas, of de lezer (via de klas). Een eigen, eenvoudige kop zonder menu. */
+async function klasData(token) {
+  const d = await api("GET", `klas/${encodeURIComponent(token)}`);
+  d.token = token;
+  for (const b of d.boeken) {
+    b.klasKoepel = d.koepel;
+    for (const e of b.edities) e.pdf = apiUrl(`klas/${token}/pdf/${e.hash}`);
+  }
+  return d;
+}
+function klasScherm(token, ...inhoud) {
+  document.body.classList.remove("lezend");
+  $app.replaceChildren(
+    h("header", { class: "kop klas-kop" },
+      h("a", { class: "merk", href: `#/klas/${token}` }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" })),
+      h("div", { class: "rechts" }, themaKnop())),
+    h("main", { class: "pagina klas-pagina" }, inhoud,
+      h("footer", { class: "klas-voet zacht klein" }, "Axiomath: vrije handboeken wiskunde, gratis en zonder reclame. Via deze link bewaren we niets over jou: geen account, geen koekjes. ",
+        h("a", { href: "#/privacy" }, "Privacy"), ".")));
+  window.scrollTo(0, 0);
+}
+async function toonKlas(token, lees, q) {
+  let d;
+  try { d = await klasData(token); } catch (e) {
+    return klasScherm(token, h("div", { class: "leeg klas-weg" }, h("b", {}, "Deze klas is niet te openen."), h("p", {}, e.message)));
+  }
+  if (lees) {
+    try { return await toonLezer(lees, q, d); } catch (e) {
+      return klasScherm(token, h("div", { class: "leeg" }, e.message, " ", h("a", { href: `#/klas/${token}` }, "Terug naar de klas")));
+    }
+  }
+  const kaart = (b, i) => {
+    const src = omslagVan(b, d.koepel);
+    const eerste = b.edities[0];
+    const beeld = src ? h("img", { src, alt: "", loading: i < 4 ? "eager" : "lazy" }) : h("span", { class: "geen" }, b.titel);
+    return h("li", { class: `kaart klas-boek ${rubriekKlasse(b)}` },
+      eerste ? h("a", { class: "klas-omslag", href: `#/klas/${token}/lees/${eerste.hash}`, tabindex: "-1", "aria-hidden": "true" }, beeld) : h("div", { class: "klas-omslag" }, beeld),
+      h("div", { class: "klas-info" },
+        b.rubriek && h("div", { class: "rubriek" }, b.rubriek),
+        h("h2", {}, b.titel),
+        h("ul", { class: "klas-edities" },
+          b.edities.map((e) => h("li", { class: "editie" }, h("b", {}, e.label), h("span", { class: "zacht verberg-smal" }, `${e.paginas} p.`),
+            h("a", { class: "knop klein", href: `#/klas/${token}/lees/${e.hash}` }, "Lees"),
+            pdfKnop(b, e, { class: "knop-icoon", "aria-label": `Download ${e.label} als PDF`, title: "Download de PDF" }, icoon("download")))),
+          b.straks.map((e) => h("li", { class: "editie dicht" }, h("b", {}, e.label), h("span", { class: "zacht" }, icoon("slot"), `opent op ${dagTekst(e.vanaf)}`))),
+          !b.edities.length && !b.straks.length && h("li", { class: "zacht klein" }, "Nog niets om te lezen."))));
+  };
+  klasScherm(token,
+    h("div", { class: "klas-kop-tekst" }, h("p", { class: "bovenkop" }, "Klas"), h("h1", {}, d.naam),
+      h("p", { class: "zacht" }, d.boeken.length ? "De handboeken van je klas, in de volgorde van je leerkracht. Lees ze hier of download de PDF." : "Je leerkracht zette nog geen handboeken klaar.")),
+    h("ol", { class: "klas-rek" }, d.boeken.map(kaart)));
+}
+
 // --- router ------------------------------------------------------------------------------------
 async function route() {
   if (!S.menu) return;  // start() is nog bezig
@@ -2483,7 +2700,10 @@ async function route() {
   const q = new URLSearchParams(query || "");
   const delen = pad.split("/").filter(Boolean);
   try {
-    if (delen[0] === "aanmelden" || (!S.ik && ["mijn", "algemeen", "beheer"].includes(delen[0]))) toonWelkom();
+    if (delen[0] === "aanmelden" || (!S.ik && ["mijn", "algemeen", "beheer", "klassen"].includes(delen[0]))) toonWelkom();
+    else if (delen[0] === "klas" && delen[1]) await toonKlas(delen[1], delen[2] === "lees" ? delen[3] : null, q);
+    else if (delen[0] === "klassen" && delen[1]) await toonKlasBewerk(delen[1]);
+    else if (delen[0] === "klassen") await toonKlassen();
     else if (delen[0] === "boek" && delen[1]) await toonBoek(decodeURIComponent(delen.slice(1).join("/")));
     else if (delen[0] === "lees" && delen[1]) await toonLezer(delen[1], q);
     else if (delen[0] === "mijn") await toonMijn();
@@ -2510,7 +2730,7 @@ async function start() {
   if (S.ik && (location.hash.includes("code=") || location.hash.startsWith("#/aanmelden"))) history.replaceState(null, "", "#/");
   await route();
   // wie de lesopdracht nog niet invulde (en ze niet uitstelde), krijgt de vraag één keer per bezoek
-  if (S.ik?.profiel === "nodig" && !location.hash.startsWith("#/profiel") && !S.profielGevraagd) { S.profielGevraagd = true; vraagProfiel(); }
+  if (S.ik?.profiel === "nodig" && !location.hash.startsWith("#/profiel") && !location.hash.startsWith("#/klas/") && !S.profielGevraagd) { S.profielGevraagd = true; vraagProfiel(); }
 }
 addEventListener("hashchange", route);
 $app.append(h("p", { class: "laden" }, "Laden …"));

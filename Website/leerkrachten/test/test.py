@@ -84,6 +84,7 @@ def vrije_poort():
 
 
 MAILMAP = [None]
+DBPAD = [None]  # de databank van de lopende testserver (om een klas te laten verlopen)
 
 
 def mails():
@@ -128,6 +129,7 @@ def start_server():
     config = tmp / "config.php"
     (tmp / "mail").mkdir()  # de mails van de server komen hier als bestand (mailmap), zie mails()
     MAILMAP[0] = tmp / "mail"
+    DBPAD[0] = tmp / "test.sqlite"
     config.write_text("<?php\nreturn ['databank' => __DIR__ . '/test.sqlite', 'startcode' => '" + STARTCODE + "', 'mailmap' => __DIR__ . '/mail'];\n",
                       encoding="utf-8")
     poort = vrije_poort()
@@ -322,6 +324,7 @@ def api_tests(url):
     profiel_tests(b, l, x, bks)
     sleutel_tests(url, b, l, f1, f2)
     claim_tests(url, b, l, f1)
+    klas_token = klas_tests(url, b, l, x, bks)
     s, d = b("POST", f"beheer/herstel/{an['id']}")
     herstel = d.get("code") if s == 200 else None
     meld("herstelcode", bool(herstel), d)
@@ -335,10 +338,133 @@ def api_tests(url):
     s, d = b("PATCH", f"beheer/gebruiker/{an['id']}", {"actief": False})
     s2, d2 = l("GET", "ik")
     meld("geblokkeerd account is afgemeld", s == 200 and d2 is None, d2)
+    if klas_token:
+        s, d = x("GET", f"klas/{klas_token}")
+        meld("klas: de klaslink van een geblokkeerd account werkt niet meer", s == 404, d)
     for _ in range(10):
         x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "fout"})
     s, d = x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "geheim-wachtwoord"})
     meld("snelheidsrem na 10 mislukte aanmeldingen", s == 429, d)
+
+
+def klas_tests(url, b, l, x, bks):
+    """Mijn klassen en de klaslink (trap 1 van de klasomgeving): l is de leerkracht, b een andere leerkracht (hier de
+    beheerder), x een leerling zonder account. Geeft het token van een klas die blijft bestaan (voor de test met een
+    geblokkeerd account)."""
+    import datetime
+    import re
+    import sqlite3
+    vol = [bk for bk in bks["boeken"] if {e["editie"] for e in bk["edities"]} >= {"handboek", "leerkracht", "zelfstudie", "oplossingen", "uitwerkingen"}]
+    if len(vol) < 3:
+        meld("klas: drie handboeken met alle edities (maak.py)", False, len(vol))
+        return None
+    A, B, C = vol[0], vol[1], vol[2]
+    ed = lambda bk: {e["editie"]: e["hash"] for e in bk["edities"]}
+    eA, eB, eC = ed(A), ed(B), ed(C)
+    s, d = x("GET", "klassen")
+    meld("klas: Mijn klassen alleen met een account", s == 401, d)
+    rek = [{"sleutel": A["sleutel"], "edities": {"handboek": None, "oplossingen": "2099-01-01", "uitwerkingen": "2020-01-01"}},
+           {"sleutel": B["sleutel"], "edities": {"handboek": None}}]
+    s, k = l("POST", "klassen", {"naam": "5B wiskunde", "koepel": "KOV", "rek": rek})
+    nu = datetime.date.today()
+    einde = f"{nu.year + (1 if nu.month >= 7 else 0)}-09-01"
+    meld("klas: maken, met een lange willekeurige link en actief tot 1 september", s == 200 and re.fullmatch(r"[0-9a-f]{32}", k.get("token", ""))
+         and k["link"].endswith("/#/klas/" + k["token"]) and k["status"] == "actief" and k["actief_tot"].startswith(einde), k)
+    if s != 200:
+        return None
+    meld("klas: rek in volgorde, met edities en datums", [r["sleutel"] for r in k["rek"]] == [A["sleutel"], B["sleutel"]]
+         and k["rek"][0]["edities"] == {"handboek": None, "oplossingen": "2099-01-01", "uitwerkingen": "2020-01-01"}, k["rek"])
+    for naam, slecht in [("de leerkrachtenversie", {"leerkracht": None}), ("een onbekende editie", {"x": None}), ("een ongeldige datum", {"handboek": "2027-02-30"})]:
+        s, d = l("POST", "klassen", {"naam": "Fout", "rek": [{"sleutel": A["sleutel"], "edities": slecht}]})
+        meld(f"klas: {naam} geweigerd bij het maken", s == 400, d)
+    s, d = l("PATCH", f"klassen/{k['id']}", {"rek": [{"sleutel": A["sleutel"], "edities": ["handboek", "leerkracht"]}]})
+    meld("klas: de leerkrachtenversie geweigerd bij het bewerken", s == 400, d)
+    s, d = l("POST", "klassen", {"naam": "Fout", "rek": [{"sleutel": "bestaat/niet", "edities": {}}]})
+    meld("klas: onbekend handboek geweigerd", s == 400, d)
+    s, d = l("POST", "klassen", {"naam": " ", "rek": []})
+    meld("klas: naam verplicht", s == 400, d)
+    s, k = l("PATCH", f"klassen/{k['id']}", {"rek": list(reversed(rek))})
+    meld("klas: volgorde wijzigen", s == 200 and [r["sleutel"] for r in k["rek"]] == [B["sleutel"], A["sleutel"]], k)
+    t = k["token"]
+
+    # de leerling, zonder account
+    s, d = x("GET", f"klas/{t}")
+    boeken = d.get("boeken", []) if s == 200 else []
+    meld("klaslink: de leerling ziet het rek in de volgorde van de leerkracht", s == 200 and d["naam"] == "5B wiskunde"
+         and [bk["sleutel"] for bk in boeken] == [B["sleutel"], A["sleutel"]], d)
+    tekst = json.dumps(d, ensure_ascii=False)
+    meld("klaslink: geen naam of e-mailadres van de leerkracht", "An Leerkracht" not in tekst and "voorbeeld.be" not in tekst and "token" not in d, d)
+    a = boeken[1] if len(boeken) == 2 else {}
+    meld("klaslink: alleen de gekozen edities die open zijn, de rest met een datum", [e["editie"] for e in a.get("edities", [])] == ["handboek", "uitwerkingen"]
+         and a.get("straks") == [{"editie": "oplossingen", "label": "Oplossingen", "vanaf": "2099-01-01"}]
+         and all(e["editie"] != "leerkracht" for bk in boeken for e in bk["edities"]), a)
+    req = urllib.request.Request(f"{url}/api/index.php?r=klas/{t}", headers={"User-Agent": "Mozilla/5.0 (test)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        meld("klaslink: geen koekjes voor leerlingen", r.headers.get("Set-Cookie") is None, r.headers.get("Set-Cookie"))
+    s, v = x("GET", f"klas/{t}/versie/{eA['uitwerkingen']}")
+    meld("klaslink: de uitgewerkte oplossingen lezen (de leerkracht koos ze)", s == 200 and v["editie"] == "uitwerkingen" and v["verwerkt"] == [], v)
+    s, pdf = x("GET", f"klas/{t}/pdf/{eA['uitwerkingen']}", ruw=True)
+    meld("klaslink: PDF van een open editie", s == 200 and pdf[:4] == b"%PDF", pdf[:40])
+    s, pdf = x("GET", f"pdf/{eA['uitwerkingen']}", ruw=True)
+    meld("klaslink: zonder de klas blijft dezelfde PDF dicht", s == 401)
+    for naam, pad in [("de leerkrachtenversie (PDF)", f"pdf/{eA['leerkracht']}"), ("de leerkrachtenversie (versie)", f"versie/{eA['leerkracht']}"),
+                      ("een editie die nog niet open is", f"pdf/{eA['oplossingen']}"), ("een editie die de leerkracht niet koos", f"pdf/{eA['zelfstudie']}"),
+                      ("een handboek buiten het rek", f"pdf/{eC['handboek']}")]:
+        s, d = x("GET", f"klas/{t}/{pad}", ruw=True)
+        meld(f"klaslink: {naam} geweigerd", s == 403, d[:80] if isinstance(d, bytes) else d)
+    s, d = x("POST", "bezoek/lees", {"versie": eA["uitwerkingen"], "klas": t})
+    s2, d2 = x("POST", "bezoek/lees", {"versie": eA["leerkracht"], "klas": t})
+    meld("klaslink: de bezoekersteller telt een open editie, niet de leerkrachtenversie", s == 200 and s2 == 403, (d, d2))
+    s, d = x("GET", "klas/abc")
+    s2, d2 = x("GET", f"klas/{'0' * 32}")
+    meld("klaslink: onbekende link", s == 404 and s2 == 404 and "werkt niet" in d2.get("fout", ""), (d, d2))
+
+    # een andere leerkracht ziet en wijzigt de klas niet
+    s, d = b("GET", "klassen")
+    meld("klas: een andere leerkracht ziet ze niet", s == 200 and all(x2["id"] != k["id"] for x2 in d), d)
+    for m, pad, body in [("GET", "", None), ("PATCH", "", {"naam": "Van mij"}), ("POST", "/link", None), ("POST", "/actief", {"actief": False}),
+                         ("POST", "/kopie", None), ("DELETE", "", None)]:
+        s, d = b(m, f"klassen/{k['id']}{pad}", body)
+        meld(f"klas: een andere leerkracht kan niet {m} klassen/<id>{pad}", s == 404, d)
+    s, d = x("GET", f"klas/{t}")
+    meld("klas: na de pogingen van een ander ongewijzigd", s == 200 and d["naam"] == "5B wiskunde", d)
+
+    # nieuwe link, uitzetten, verlopen, kopiëren, wissen
+    s, k2 = l("POST", f"klassen/{k['id']}/link")
+    s1, d1 = x("GET", f"klas/{t}")
+    s2, d2 = x("GET", f"klas/{k2.get('token')}")
+    meld("klas: een nieuwe link maakt de oude ongeldig", s == 200 and k2["token"] != t and s1 == 404 and s2 == 200, (k2, d1))
+    s1, d1 = x("GET", f"klas/{t}/pdf/{eB['handboek']}", ruw=True)
+    meld("klas: ook de PDF via de oude link is dicht", s1 == 404)
+    t = k2["token"]
+    s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": False})
+    s2, d2 = x("GET", f"klas/{t}")
+    meld("klas: uitgezet, de link werkt niet", s == 200 and d["status"] == "uit" and s2 == 404, (d, d2))
+    s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": True})
+    s2, _ = x("GET", f"klas/{t}")
+    meld("klas: weer actief", s == 200 and d["status"] == "actief" and s2 == 200, d)
+    with sqlite3.connect(DBPAD[0]) as db:
+        db.execute("UPDATE klassen SET actief_tot = ? WHERE id = ?", (int(time.time()) - 60, k["id"]))
+    s, d = l("GET", f"klassen/{k['id']}")
+    s2, _ = x("GET", f"klas/{t}")
+    meld("klas: na 1 september inactief (schooljaar voorbij)", s == 200 and d["status"] == "verlopen" and s2 == 404, d)
+    s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": True})
+    s2, _ = x("GET", f"klas/{t}")
+    meld("klas: opnieuw activeren, tot de volgende 1 september", s == 200 and d["status"] == "actief" and d["actief_tot"].startswith(einde) and s2 == 200, d)
+    s, kk = l("POST", f"klassen/{k['id']}/kopie")
+    meld("klas: kopiëren, met hetzelfde rek en een eigen link", s == 200 and kk["id"] != k["id"] and kk["token"] != t
+         and kk["rek"] == d["rek"] and kk["naam"] == "5B wiskunde (kopie)", kk)
+    with sqlite3.connect(DBPAD[0]) as db:
+        db.execute("UPDATE klassen SET actief_tot = ? WHERE id = ?", (int(time.time()) - 366 * 86400, kk["id"]))
+    s, d = l("GET", "klassen")
+    meld("klas: een vol schooljaar inactief wordt gewist", s == 200 and [x2["id"] for x2 in d] == [k["id"]], d)
+    s, k3 = l("POST", "klassen", {"naam": "Weg", "koepel": "KOV", "rek": []})
+    s, d = l("DELETE", f"klassen/{k3['id']}")
+    s2, _ = x("GET", f"klas/{k3['token']}")
+    meld("klas: wissen", s == 200 and all(x2["id"] != k3["id"] for x2 in d) and s2 == 404, d)
+    s, d = l("POST", "klassen", {"naam": "Fout", "koepel": "XYZ", "rek": []})
+    meld("klas: onbekende koepel geweigerd", s == 400, d)
+    return t
 
 
 def zoek_tests(url, gast):

@@ -86,7 +86,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 label.veld { display: grid; gap: .3em; font-weight: 600; font-size: .95rem; }
 label.veld > span.hulp { font-weight: 400; color: var(--zacht); font-size: .85rem; }
-input[type=text], input[type=email], input[type=password], input[type=search], input[type=number], select, textarea {
+input[type=text], input[type=email], input[type=password], input[type=search], input[type=number], input[type=date], select, textarea {
   width: 100%; border: 1.5px solid var(--lijn); border-radius: 7px; background: var(--papier); padding: .5em .7em; font-weight: 400;
   transition: border-color .15s ease; min-width: 0; }
 input:focus, select:focus, textarea:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 20%, transparent); }
@@ -974,3 +974,74 @@ tr.leeg-rij td:first-child { color: var(--zacht); }
   .bb-naam { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .bb-balk i { transform: none; transition: none; } }
+
+/* --- klassen: Mijn klassen (leerkracht) en de klaslink (leerlingen) --- */
+.klas-let { border: 1px solid color-mix(in srgb, var(--let) 40%, var(--lijn)); background: color-mix(in srgb, var(--let) 8%, var(--papier));
+  border-radius: 10px; padding: 10px 14px; font-size: .93rem; margin-bottom: 22px; max-width: 760px; }
+.klassen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+.klas-kaart { display: grid; gap: 10px; align-content: start; }
+.klas-kaart-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.klas-kaart-kop h2 { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+.pil.klas-aan { --c: var(--goed); color: var(--goed); } .pil.klas-uit { --c: var(--zacht); color: var(--zacht); }
+.klas-link { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.klas-link input { flex: 1 1 220px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; color: var(--zacht); }
+.klas-link.uit input { text-decoration: line-through; opacity: .7; }
+.klas-acties { display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--lijn2); padding-top: 10px; }
+.knop-tekst.gevaar-tekst:hover { color: var(--fout); }
+.klas-form { max-width: 860px; }
+.rek-lijst { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; counter-reset: rek; }
+.rek-lijst > li { counter-increment: rek; display: grid; grid-template-columns: auto 1.6em minmax(0, 1fr); gap: 0 6px; align-items: start;
+  background: var(--papier); border: 1px solid var(--lijn); border-radius: 10px; padding: 10px 10px 12px 6px; transition: box-shadow .15s ease; touch-action: pan-y; }
+.rek-lijst > li::before { content: counter(rek); grid-column: 2; grid-row: 1; font-weight: 700; color: var(--acc); text-align: right; padding-top: 5px; }
+.rek-lijst > li.sleept { position: relative; z-index: 5; box-shadow: var(--schaduw2); border-color: var(--acc); }
+.rek-lijst .greep { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 32px; height: 34px; border: 0; background: none; border-radius: 6px;
+  color: var(--zacht); cursor: grab; touch-action: none; }
+.rek-lijst .greep svg { width: 20px; height: 20px; }
+.rek-lijst .greep:hover { background: var(--tint); color: var(--acc); }
+.rek-lijst li.sleept .greep { cursor: grabbing; background: var(--tint2); color: var(--acc); }
+.rek-inhoud { grid-column: 3; min-width: 0; display: grid; gap: 8px; }
+.rek-kop { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.rek-titel { display: flex; align-items: baseline; gap: 0 8px; flex-wrap: wrap; padding-top: 4px; min-width: 0; }
+.rek-knoppen { display: flex; }
+.rek-kop .knop-icoon { width: 32px; height: 32px; }
+.rek-kop .knop-icoon svg { width: 18px; height: 18px; }
+.rek-edities { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.rek-editie { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rek-datum { display: inline-flex; align-items: center; gap: 6px; }
+.rek-datum:has(input[hidden]) { display: none; }
+.rek-editie input[type=date] { width: auto; padding: .25em .5em; font-size: .9rem; }
+.rek-toevoegen select { flex: 1 1 260px; max-width: 520px; width: auto; }
+
+.klas-kop { justify-content: space-between; }
+main.klas-pagina { max-width: 1100px; }
+.klas-kop-tekst { margin-bottom: 26px; }
+.klas-kop-tekst .bovenkop { color: var(--acc); font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .3em; }
+.klas-kop-tekst h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; overflow-wrap: anywhere; }
+.klas-kop-tekst p.zacht { margin-top: .35em; }
+.klas-rek { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 16px; }
+.klas-boek { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 14px; align-items: start; }
+.klas-omslag { display: block; aspect-ratio: 210 / 297; border-radius: 3px 6px 6px 3px; overflow: hidden; background: var(--tint); box-shadow: var(--schaduw);
+  transition: transform .2s var(--ease-out); }
+a.klas-omslag:hover { transform: translateY(-3px) rotate(-.6deg); }
+.klas-omslag img { width: 100%; height: 100%; object-fit: cover; }
+.klas-omslag .geen { display: grid; place-items: end start; height: 100%; padding: 10px; font-weight: 700; font-size: .85rem; line-height: 1.15; }
+.klas-info { display: grid; gap: 8px; min-width: 0; }
+.klas-info .rubriek { color: var(--r, var(--r-andere)); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.klas-info h2 { font-size: 1.2rem; font-weight: 700; overflow-wrap: break-word; hyphens: auto; }
+.klas-edities { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.klas-edities .editie { padding: 6px 6px 6px 12px; gap: 8px; }
+.klas-edities .editie b { font-weight: 600; font-size: .95rem; }
+.klas-edities .editie .knop-icoon { width: 34px; height: 34px; }
+.klas-edities .editie.dicht { background: transparent; border-style: dashed; padding: 8px 12px; }
+.klas-edities .editie.dicht b { color: var(--zacht); }
+.klas-edities .editie.dicht .zacht { display: inline-flex; align-items: center; gap: 5px; font-size: .85rem; }
+.klas-edities .editie.dicht svg { width: 14px; height: 14px; }
+.klas-voet { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--lijn); max-width: 760px; }
+.klas-weg { display: grid; gap: 8px; max-width: 560px; margin: 40px auto; }
+@media (max-width: 560px) {
+  .klas-boek { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .klas-edities .verberg-smal { display: none; }
+  .rek-lijst > li { grid-template-columns: auto minmax(0, 1fr); }
+  .rek-lijst > li::before { display: none; }
+  .rek-inhoud { grid-column: 2; }
+}

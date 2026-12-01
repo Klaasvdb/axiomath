@@ -116,11 +116,18 @@ Een leerkracht maakt een klas, kiest de handboeken, hun volgorde en welke editie
 
 | Trap | Wat de leerling doet | Wat we bewaren | Wat we eerst moeten regelen |
 | --- | --- | --- | --- |
-| 1. Klaslink | opent een geheime link van de klas, zonder account | niets over leerlingen | niets bij de school; wel beslissen welke edities een link mag tonen |
+| 1. Klaslink | opent een geheime link van de klas, zonder account | niets over leerlingen | niets bij de school; welke edities een link mag tonen is beslist (zie hieronder) |
 | 2. Aanmelden met Smartschool | meldt aan met zijn Smartschool-account, de klas komt mee | id, voornaam, naam, klas | goedkeuring door Smartschool, verwerkersovereenkomst per school, privacyverklaring voor leerlingen |
 | 3. Oefenen en toetsen | maakt oefeningen, punten naar het puntenboek | ook resultaten | alles van trap 2, en daarbovenop een DPIA en de scope voor resultaten |
 
 Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (klassen, rek, volgorde, edities, datums) zonder één persoonsgegeven van een leerling. Leerlingaccounts pas als we iets per leerling moeten onthouden.
+
+**Trap 1 is gebouwd (1 dec 2026), nog niet uitgerold.** *Mijn klassen* en de klaslink `#/klas/<token>` staan in `Website/leerkrachten/` (README, deel "Klassen"; tabel `klassen` en de functies `klassen()`, `klas_leerling()` in `lib.php`; 43 tests in `test.py`). Beslist: een klaslink toont wat de leerkracht kiest uit handboek, zelfstudie, oplossingen en uitgewerkte oplossingen (de uitgewerkte oplossingen standaard uit, eventueel met een datum); de leerkrachtenversie nooit, de server weigert ze. Een klas is actief tot 1 september na het schooljaar en wordt een jaar later gewist als ze niet opnieuw geactiveerd werd. Nog te doen:
+
+- Uitrollen (`maak.py`, `uitrol.py`; de tabel komt er vanzelf bij) en op axiomath.be nakijken: een klas maken, de link op een gsm openen, een PDF met de GO!-voorkant downloaden via een klaslink (lokaal waren er geen GO!-lagen, dus niet getest).
+- Een paar leerkrachten laten proberen en vragen wat ontbreekt (bv. een klas delen met een collega, of één editie per hoofdstuk openzetten in plaats van per boek).
+- `test/browser.py` (de doorloop in Edge) kent de klassen nog niet; de schermen zijn met een losse Playwright-doorloop bekeken.
+- Het register van verwerkingen (zie hieronder) aanvullen met de tabel `klassen`.
 
 **Smartschool** ([OAuth voor ontwikkelaars](https://smartschool.be/OAuth))
 
@@ -154,7 +161,7 @@ Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (kl
 
 - Privacyverklaring voor de huidige accounts van leerkrachten.
 - Beslissen wie Axiomath juridisch is (een vzw of een feitelijke vereniging?): die tekent de overeenkomsten met de scholen.
-- Trap 1 bouwen: klassen, klaslink, rek, volgorde, edities, datums.
+- ~~Trap 1 bouwen: klassen, klaslink, rek, volgorde, edities, datums.~~ Gebouwd op 1 dec 2026, nog uit te rollen (zie hierboven).
 - Model van verwerkersovereenkomst opstellen en laten nalezen.
 - Bij Smartschool het ontwikkelaarsformulier indienen en een sandbox vragen.
 - Trap 2 testen met één testschool, daarna openstellen.
@@ -162,7 +169,6 @@ Voorstel: trap 1 eerst bouwen. Dat dekt bijna alles wat de leerkracht vraagt (kl
 
 **Open vragen**
 
-- Mag een klaslink de uitgewerkte oplossingen tonen, die nu alleen voor accounts zijn?
 - Scholen zonder Smartschool: aanmelden met het schoolaccount van Microsoft of Google als alternatief?
 - **LeerID** (nagekeken op 1 dec 2026, [vlaanderen.be/…/leerid](https://www.vlaanderen.be/onderwijsprofessionals/organisatie-en-administratie/digitale-organisatie-op-je-school/leerid) en [informatie voor leveranciers](https://www.vlaanderen.be/informatie-voor-leveranciers-van-educatieve-diensten)): de single sign-on van het Departement Onderwijs en Vorming voor leerlingen van het leerplichtonderwijs, op het toegangsbeheer van de Vlaamse overheid (ACM/IDM) met de gegevens uit Discimus; live sinds 2022-2023, met 42 aangesloten toepassingen. Een aanbieder krijgt naam, voornaam en een vaste pseudonieme sleutel per leerling (soms ook school en klasgroep). **Gratis** voor scholen en aanbieders (alleen eigen ontwikkelwerk), en ook vzw's en gratis aanbieders zijn aangesloten (Dwengo, meemoo, Bednet). Werkwijze: aanvraagformulier, beoordeling door het departement, een protocol voor gegevensdeling (met advies van de DPO's van beide kanten, een register van verwerkingen, bewaring hooguit 3 jaar na de laatste aanmelding), daarna een aansluiting van enkele weken via ACM/IDM (OpenID Connect of SAML). Vooraf nodig: een rechtspersoon met een DPO (zie "wie Axiomath juridisch is"). Open: de bestaande protocollen zeggen dat de aanbieder samenwerkt met de school; hoe dat past bij een gratis site zonder contract met de school, en de technische gids (niet openbaar).
 
