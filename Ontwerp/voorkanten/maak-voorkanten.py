@@ -515,9 +515,12 @@ def koepeltabel():
                 # een hele cursus als keuze (bv. Matrices in KOV Basis) is niet verplicht; een hoofdstuk als keuze wel
                 hele = {i["sleutel"] for i in rec["keuze"] if "sleutel" in i and not i.get("noot", "").startswith("hoofdstuk")}
                 rec["verplicht"] = [i for i in rec["verplicht"] if i.get("sleutel") not in hele]
-                # de bundels kernvaardigheden zitten in een pakket, maar zijn geen leerstof: op de site bij Extra
-                rec["extra"] = [i for i in rec["verplicht"] if is_extra(i.get("sleutel"))]
-                rec["verplicht"] = [i for i in rec["verplicht"] if not is_extra(i.get("sleutel"))]
+                # de bundels kernvaardigheden en de uitbreidende handboeken zitten in een pakket, maar zijn geen leerstof:
+                # op de site bij Extra. Behalve als de koepel ze zelf bij `extra` vraagt (bv. Getaltheorie bij GO! 06.08).
+                gevraagd = {item(r).get("sleutel") for r in e.get("extra", [])}
+                bij_extra = lambda i: is_extra(i.get("sleutel")) and i.get("sleutel") not in gevraagd
+                rec["extra"] = [i for i in rec["verplicht"] if bij_extra(i)]
+                rec["verplicht"] = [i for i in rec["verplicht"] if not bij_extra(i)]
                 # wat al bij Extra staat, niet nog eens bij uitbreiding
                 rec["uitbreiding"] = [item(r) for r in e.get("uitbreiding", []) if not is_extra(item(r).get("sleutel"))]
                 for r in e.get("niet", []):
