@@ -176,6 +176,7 @@ Ruim bouwbestanden op met `latexmk -c <bestand>.tex`. Commit niet zonder toestem
 ## Valkuilen in LaTeX
 
 - Gebruik `{-3}` bij een minteken in een rijtje (`$-3,\ {-3}$`), anders behandelt `icomma` het als aftrekking.
+- `icomma` maakt van een komma met een cijfer erachter een decimale komma: `$(2,0)$` wordt het getal 2,0. Schrijf koppels, rijtjes, verzamelingen en intervallen met een spatie na de komma (`$(2, 0)$`, `$\{1, 2, 3\}$`), en met een puntkomma zodra er een decimaal getal in staat (`$(1,5;\ 2)$`). In TikZ-coördinaten buiten `$…$` speelt het niet.
 - `reeks` is alleen voor korte rijtjes; volzinnen gaan in `enumerate`.
 - Een nieuw commando dat TikZ gebruikt in een sectiekop moet robuust zijn (`\DeclareRobustCommand`).
 - Noem een nieuwe omgeving niet naar een bestaand TeX-commando zoals `kern`.
