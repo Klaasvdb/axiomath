@@ -6,10 +6,27 @@ Cursus voor pakket 4 (B+S''), leerplandoelen 31-33, volgens de [ontwerpregels](.
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De bepaalde integraal | `hoofdstukken/01-bepaalde-integraal.tex` | LPD 31 | eerste versie, nog na te lezen |
-| 2. Hoofdstelling en primitieve functies | `hoofdstukken/02-hoofdstelling.tex` | LPD 32 | eerste versie, nog na te lezen |
-| 3. Integratiemethoden | `hoofdstukken/03-integratiemethoden.tex` | LPD 33 | eerste versie, nog na te lezen |
-| 4. Toepassingen van integralen | `hoofdstukken/04-toepassingen.tex` | wenken bij LPD 31 en 33 | eerste versie, nog na te lezen |
+| 1. De bepaalde integraal | `hoofdstukken/01-bepaalde-integraal.tex` | LPD 31 | tweede versie, nog na te lezen |
+| 2. Hoofdstelling en primitieve functies | `hoofdstukken/02-hoofdstelling.tex` | LPD 32 | tweede versie, nog na te lezen |
+| 3. Integratiemethoden | `hoofdstukken/03-integratiemethoden.tex` | LPD 33 | tweede versie, nog na te lezen |
+| 4. Toepassingen van integralen | `hoofdstukken/04-toepassingen.tex` | wenken bij LPD 31 en 33 | tweede versie, nog na te lezen |
+
+## Tweede versie (2 dec 2026)
+
+Herwerkt na een eerste controle, voor pakket 2, 3 en 4 samen in de bron (`cursussen/Integralen/`), zonder iets van de verwerkte feedback (`verwerkt.yaml`) ongedaan te maken:
+
+- **Ontwerpregels:** tien secties beginnen nu met een vraag (1.1-1.3, 2.2-2.4, 3.1, 3.2, 3.4, 4.3). Nieuwe voorbeelden en oefeningen waar een onderdeel er een miste: een figuur bij het voorbeeld dat een limiet van een som als integraal herkent (de bovensom van $x^3$ op $[2, 3]$), in hoofdstuk Integratiemethoden een voorbeeld voor een oneven macht ($\int \cos^5 x\dx$, de werkwijze *Welke methode?* noemde die aanpak zonder voorbeeld), en in Toepassingen twee korte oefeningen (`h4-weg`, `h4-energie`): *Verplaatsing en afgelegde weg* en *Energie* hadden er geen. De noten voor de leerkracht van hoofdstuk 2 noemen in pakket 2 en 3 beide doelen in `\doelen{…}` (`23 en 24`, `24 en 25`), zodat ook de GO!-versie beide toont.
+- **Nagerekend:** elk antwoord en elke uitwerking van de 4 hoofdstukken (alle pakketten): 359 integralen en primitieven automatisch met SymPy (waarde, of afgeleide van het antwoord), 521 tussenstappen ($a = b = c$) numeriek, de rest (contexten, figuren, afgeronde getallen, ongeveer 450 deelvragen) met een eigen berekening. Geen fout antwoord. Verbeterd: de rechthoek bij de middelwaardestelling had hoogte 2,26 in plaats van de echte gemiddelde waarde 2,34; in pakket 2 vroegen `h4-vert` en testvraag `h4-t4` een primitieve van $y^{2/3}$ (geen veelterm: pakket 2 krijgt nu $y = 2x^2$, de test is voor alle pakketten $y = x^2 + 1$, die ook niet meer dezelfde kromme is als `h4-vert`); in pakket 3 sprak een uitwerking van `h3-d6` nog van *Carnot*; `h2-o10` herhaalde letterlijk de integraal uit de tekst (nu $\int_{-1}^{2}$).
+- **Bladspiegel en figuren:** alle pagina's van de drie handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Geen pagina meer met één oefening (pakket 4: hoofdstuk 2 en 4, pakket 3: hoofdstuk 3), geen opgave los van haar deelvragen, geen formule die over twee regels breekt (`h2-t2`, `h2-d1` in pakket 2, `h3-o23`, `h3-o27`), geen `\needspace` meer van een oefening die pakket 2 niet heeft (dat gaf een lege halve pagina). Bij de buis staan het rotatiepijltje en de 3 niet meer op de as en de ring. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt (vijf zijn er weggewerkt). Wat nog half leeg is, staat aan het einde van een sectie, die op een nieuwe pagina begint.
+- Feedback van leerkrachten kon niet opgehaald worden (geen sleutel): open opmerkingen op axiomath.be zijn dus niet meegenomen.
+
+## Na te kijken
+
+- **Oneigenlijke integralen** (`je kan` in het leerplan) en de exacte booglengtes blijven volledig; de Koppel-oefeningen over Telproblemen, Statistiek en Rijen steunen erop.
+- **Twee oefeningen bij één figuur:** `h1-ol` en `h1-ograf1` (feedback #26) lijken sterk op elkaar (een lijnstuk van $(2, 2)$ naar beneden); te bekijken of één ervan een andere grafiek moet krijgen.
+- **Nieuw voorbeeld voor een oneven macht** ($\cos^5 x$) en de korte oefeningen `h4-weg` en `h4-energie`: eigen keuze, na te lezen.
+- **Halve pagina's** aan het einde van sectie 1.1 en 1.2 (een sectie begint op een nieuwe pagina).
+- Nog niet nagelezen door een leerkracht; open feedback op axiomath.be is niet opgehaald.
 
 ## PDF's
 
@@ -36,7 +53,7 @@ Het script bewaart de grafieken per hoofdstuk in `figuren-cache/`, en maakt ze a
 
 ## Oefeningen
 
-De 178 oefeningen staan in `oefeningen/*.yaml`, per hoofdstuk: de bron voor de PDF's en voor de online versie. Een hoofdstuk bevat alleen `\oef{id}` op de plaats waar de oefening komt, en `maak-pdf.py` vult daar de LaTeX in. Pas een opgave, antwoord of uitwerking dus aan in de YAML. De velden staan bovenaan `oefeningenbank.py`. Het `id` blijft altijd hetzelfde, ook als een oefening verhuist: de online voortgang en het label `oef:id` hangen eraan.
+De oefeningen (190 in het handboek van dit pakket) staan in `oefeningen/*.yaml`, per hoofdstuk: de bron voor de PDF's en voor de online versie. Een hoofdstuk bevat alleen `\oef{id}` op de plaats waar de oefening komt, en `maak-pdf.py` vult daar de LaTeX in. Pas een opgave, antwoord of uitwerking dus aan in de YAML. De velden staan bovenaan `oefeningenbank.py`. Het `id` blijft altijd hetzelfde, ook als een oefening verhuist: de online voortgang en het label `oef:id` hangen eraan.
 
 ## Afbakening
 
