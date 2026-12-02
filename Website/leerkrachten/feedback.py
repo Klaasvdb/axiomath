@@ -7,6 +7,11 @@
     py -3.13 -P feedback.py logboek [Integralen]        het logboek van alle stappen naar feedback/logboek.md
     py -3.13 -P feedback.py bezig                       wie verwerkt nu welk handboek
     py -3.13 -P feedback.py vrij Integralen             het handboek vrijgeven als je klaar bent
+    py -3.13 -P feedback.py werkplan                    het Werkplan van de site, in de volgorde van het team
+
+'werkplan' schrijft feedback/werkplan.md (elke TODO met de tekst en de reacties van het team) en toont de lijst. Met
+--start (de hook SessionStart in .claude/settings.json) geeft het een korte versie voor de context van Claude en stopt
+het nooit met een fout: zonder sleutel of verbinding zegt het alleen dat de volgorde ontbreekt.
 
 Met een handboek legt 'haal' dat handboek 4 uur vast (--uren), zodat twee medewerkers niet tegelijk dezelfde
 feedback verwerken. Is het al vastgelegd door een andere sleutel, dan stopt 'haal' en zegt het door wie en tot wanneer.
@@ -52,7 +57,7 @@ def sleutel():
     return s
 
 
-def api(methode, pad, params=None, body=None):
+def api(methode, pad, params=None, body=None, timeout=60):
     url = os.environ.get("AXIOMATH_URL", "https://axiomath.be").rstrip("/")
     q = urllib.parse.urlencode({"r": pad, **{k: v for k, v in (params or {}).items() if v}})
     h = {"X-Axiomath-Sleutel": sleutel(), "X-Axiomath": "1", "User-Agent": "axiomath-feedback"}
@@ -64,7 +69,7 @@ def api(methode, pad, params=None, body=None):
         h["Content-Type"] = "application/json"
     req = urllib.request.Request(f"{url}/api/index.php?{q}", data=data, headers=h, method="GET" if methode == "GET" else "POST")
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             inhoud = r.read().decode("utf-8")
             return json.loads(inhoud) if "json" in r.headers.get("Content-Type", "") else inhoud
     except urllib.error.HTTPError as e:
@@ -126,6 +131,68 @@ def vrij(a):
     print("Vrijgegeven: " + ", ".join(vrijgegeven) if vrijgegeven else "Niets vrijgegeven (geen claim van deze sleutel).")
 
 
+def ben_ingmar():
+    """Werkt deze checkout voor Ingmar? Volgens de naam en het e-mailadres van git (de TODO's met [Ingmar] zijn voor hem,
+    de andere voor Klaas)."""
+    import subprocess
+    wie = ""
+    for veld in ("user.name", "user.email"):
+        try:
+            wie += subprocess.run(["git", "config", veld], cwd=HIER, capture_output=True, text=True, timeout=5).stdout.lower()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return "ingmar" in wie or "ingdas" in wie
+
+
+def werkplan(a):
+    if a.start:
+        try:
+            d = api("GET", "werkplan", timeout=10)
+        except SystemExit as e:  # geen sleutel of geen verbinding: de sessie mag niet blokkeren
+            print(f"Werkplan: de volgorde van het team kon niet opgehaald worden ({e}). Lees ze op axiomath.be "
+                  "(Beheer > Werkplan) of vraag ze, voor je aan een TODO begint. Volg niet zomaar de volgorde van TODO.md.")
+            return
+    else:
+        d = api("GET", "werkplan")
+    items = d["items"]
+    ingmar = ben_ingmar()
+    voor_mij = [it for it in items if bool(it["ingmar"]) == ingmar]
+
+    def kop(i, it):
+        merk = (" [Ingmar]" if it["ingmar"] else "") + (" (alleen op de site)" if it["eigen"] else "") + (" (nieuw)" if it["nieuw"] else "")
+        return f"{i}. {it['titel']}{merk}" + (f"  ({it['groep']})" if it.get("groep") else "")
+
+    md = ["# Werkplan van axiomath.be", "", "In de volgorde die het team koos (Beheer > Werkplan). Bovenaan = eerst.", ""]
+    for i, it in enumerate(items, 1):
+        md += [f"## {kop(i, it)}", "", (it["tekst"] or "").strip() or "_(geen tekst)_", ""]
+        for r in it["reacties"]:
+            md.append(f"> **{r['naam']}** ({r['tijd'][:10]}): {r['tekst']}")
+        if it["reacties"]:
+            md.append("")
+    UIT.mkdir(exist_ok=True)
+    (UIT / "werkplan.md").write_text("\n".join(md), encoding="utf-8")
+
+    wie = "Ingmar" if ingmar else "Klaas"
+    if a.start:
+        print(f"WERKPLAN van axiomath.be (Beheer > Werkplan): de volgorde die het team koos. Deze checkout werkt voor {wie} "
+              f"(volgens git). Bij 'werk verder' of een vraag zonder duidelijke taak: neem het BOVENSTE punt voor {wie}, "
+              "niet de volgorde van TODO.md. Punten 'alleen op de site' staan niet in TODO.md. Nieuwe functies die niet op "
+              "het werkplan staan: eerst voorstellen, niet bouwen. Alles met tekst en reacties: "
+              f"py -3.13 -P Website/leerkrachten/feedback.py werkplan (schrijft {UIT.relative_to(HIER.parent.parent).as_posix()}/werkplan.md).")
+    print(f"Voor {wie}, in volgorde:")
+    for it in voor_mij:
+        print("  " + kop(items.index(it) + 1, it))
+    if voor_mij:
+        eerste = voor_mij[0]
+        print(f"\nBovenaan voor {wie}: {eerste['titel']}")
+        tekst = (eerste["tekst"] or "").strip()
+        print(tekst[:1500] + (" …" if len(tekst) > 1500 else "") if tekst else "(geen tekst)")
+        for r in eerste["reacties"]:
+            print(f"  Reactie van {r['naam']} ({r['tijd'][:10]}): {r['tekst']}")
+    if not a.start:
+        print(f"\nAlles (ook voor de anderen), met tekst en reacties: {UIT / 'werkplan.md'}")
+
+
 def logboek(a):
     UIT.mkdir(exist_ok=True)
     md = api("GET", "logboek", {"max": "5000", "formaat": "md"})
@@ -181,8 +248,10 @@ def main():
     sub.add_parser("bezig", help="wie verwerkt nu welk handboek")
     v = sub.add_parser("vrij", help="een handboek vrijgeven na het verwerken")
     v.add_argument("handboek", help="deel van de titel of de map van een handboek")
+    w = sub.add_parser("werkplan", help="het Werkplan van de site, in de volgorde van het team")
+    w.add_argument("--start", action="store_true", help="kort, voor de hook SessionStart; stopt nooit met een fout")
     a = p.parse_args()
-    {"haal": haal, "zet": zet, "logboek": logboek, "bezig": bezig, "vrij": vrij}[a.actie](a)
+    {"haal": haal, "zet": zet, "logboek": logboek, "bezig": bezig, "vrij": vrij, "werkplan": werkplan}[a.actie](a)
 
 
 if __name__ == "__main__":

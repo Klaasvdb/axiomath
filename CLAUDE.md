@@ -9,6 +9,7 @@ Vrije, niet-commerciële handboeken wiskunde voor de 2de en 3de graad secundair 
 - Alles is vrij en niet-commercieel (`LICENSE.md`): inhoud CC BY-NC-SA 4.0, code PolyForm Noncommercial. Afbeeldingen alleen publiek domein, met de bron erbij.
 - Geen persoonsgegevens, schoolnamen of lokale paden in de repo.
 - Commit en push alleen met toestemming van de gebruiker.
+- **De volgorde van het werk staat op de site, niet in `TODO.md`.** Het team ordent de TODO's op axiomath.be (Beheer → Werkplan), met wat voor Ingmar is en TODO's die alleen op de site staan. De hook bij de start van een sessie (`.claude/settings.json`) zet die volgorde in je context; anders: `py -3.13 -P Website/leerkrachten/feedback.py werkplan` (met een sleutel voor Claude). Bij "werk verder" of een vraag zonder duidelijke taak: neem het **bovenste** punt voor jou (Ingmar: de punten met [Ingmar]), werk het af voor je aan het volgende begint, en zeg welk punt je neemt. Een nieuwe functie die niet op het werkplan staat, stel je eerst voor: niet zelf bouwen.
 
 ## Indeling
 

@@ -9,7 +9,6 @@ Schrijft:
   - server/app/boeken.json en server/app/laatste.json;
   - server/app/verwerkt.json: per versie wat uit de feedback verwerkt is (verwerkt.yaml van de cursus), met de plek;
   - server/app/werkplan.json: de grote TODO's uit TODO.md (Beheer → Werkplan);
-  - server/app/zoek.sqlite: de tekst van elke pagina van de editie handboek, om op inhoud te zoeken (GET zoek);
   - server/app/versies/<h>.pdf en <h>.json: elke nieuwe PDF als vaste versie (h = begin van de SHA-256);
   - server/public_html/omslagen/<h>.webp: de voorkant (pagina 1 van het handboek);
   - server/public_html/fonts/, logo.svg, icoon.svg, kunst.jpg (het schilderij op de aanmeldpagina) en de iconen
@@ -21,13 +20,8 @@ Bestaande versies blijven staan: een opmerking hoort bij de versie waarop ze gem
 import hashlib
 import importlib.util
 import json
-import re
 import shutil
-import sqlite3
 import sys
-import time
-import unicodedata
-import zlib
 from pathlib import Path
 
 import pymupdf
@@ -164,84 +158,6 @@ def verwerkt(boeken, laatste):
             if i not in gevonden:
                 print(f"  verwerkt: niet gevonden in een PDF: {item['zoek']!r} ({bron.parent.name})")
     schrijf_json(pad, uit)
-
-
-ZOEKINDEX_VERSIE = 1  # verhoog bij een andere opbouw van zoek.sqlite: dan bouwt maak.py hem opnieuw
-
-
-def _norm_teken(c, _cache={}):
-    """Eén teken genormaliseerd, zoals zoek_norm() in lib.php: zonder accent (NFKD zonder de tekens Mn), in kleine letters.
-    Geeft dat geen precies één teken (een ligatuur, ½), dan blijft het teken staan (in kleine letters als dat kan)."""
-    if c not in _cache:
-        d = "".join(x for x in unicodedata.normalize("NFKD", c) if unicodedata.category(x) != "Mn").lower()
-        _cache[c] = d if len(d) == 1 else (c.lower() if len(c.lower()) == 1 else c)
-    return _cache[c]
-
-
-def normaliseer(tekst):
-    """Kleine letters, zonder accenten, teken per teken: de uitkomst is even lang als de tekst (de witruimte is al
-    samengevoegd), zodat lib.php het fragment rond een treffer in de genormaliseerde tekst vindt en uit de echte knipt."""
-    return "".join(_norm_teken(c) for c in tekst)
-
-
-def zoekindex(laatste):
-    """app/zoek.sqlite: de tekst van elke pagina van de editie handboek (de publieke editie), om op inhoud te zoeken over
-    alle handboeken heen (GET zoek in lib.php). Per pagina: sleutel, editie, versie, pagina, hoofdstuk en sectie (uit de
-    inhoudstafel, zoals plaats_in_boek() in lib.php), de tekst (witruimte samengevoegd, afbrekingen hersteld, ligaturen
-    als gewone letters; met zlib gecomprimeerd, want ze dient alleen voor het fragment) en dezelfde tekst genormaliseerd
-    (normaliseer) om met LIKE op te zoeken. Geen FTS5: de hosting heeft het misschien niet, en een volle scan van een
-    paar duizend pagina's is snel genoeg (enkele milliseconden).
-    Alleen opnieuw gebouwd als de versies van de editie handboek veranderden (de rest van laatste.json doet er niet toe)."""
-    pad = APP / "zoek.sqlite"
-    boeken = sorted((s, ed["handboek"]["hash"]) for s, ed in laatste.items() if "handboek" in ed)
-    bron = hashlib.sha256(json.dumps([ZOEKINDEX_VERSIE, boeken]).encode()).hexdigest()[:20]
-    if pad.exists():
-        try:
-            db = sqlite3.connect(pad)
-            try:
-                if db.execute("SELECT v FROM meta WHERE k = 'bron'").fetchone() == (bron,):
-                    return
-            finally:
-                db.close()  # anders kan Windows het bestand straks niet vervangen
-        except sqlite3.Error:
-            pass  # kapot of oud: opnieuw bouwen
-    begin = time.time()
-    tmp = pad.with_suffix(".sqlite.tmp")
-    tmp.unlink(missing_ok=True)
-    db = sqlite3.connect(tmp)
-    db.executescript("""
-        PRAGMA page_size = 65536;  -- een pagina tekst is ~2 kB: in blokken van 4 kB bleef bijna de helft leeg
-        CREATE TABLE meta(k TEXT PRIMARY KEY, v TEXT);
-        CREATE TABLE paginas(id INTEGER PRIMARY KEY, sleutel TEXT NOT NULL, editie TEXT NOT NULL, versie TEXT NOT NULL,
-          pagina INTEGER NOT NULL, hoofdstuk TEXT, sectie TEXT, tekst BLOB NOT NULL, norm TEXT NOT NULL);
-    """)
-    n = 0
-    for sleutel, h in boeken:
-        inhoud = json.loads((APP / "versies" / f"{h}.json").read_text(encoding="utf-8"))["inhoud"]
-        rijen = []
-        with pymupdf.open(APP / "versies" / f"{h}.pdf") as doc:
-            for p in doc:
-                tekst = " ".join(re.sub(r"(?:\s*\.){3,}", " … ", p.get_text("text", flags=ZOEK)).split())  # puntjeslijnen (inhoudstafel)
-                if not tekst:
-                    continue
-                hfst = sectie = None
-                for niveau, titel, pg in inhoud:
-                    if pg > p.number + 1:
-                        break
-                    if niveau == 1:
-                        hfst, sectie = titel, None
-                    elif niveau == 2:
-                        sectie = titel
-                rijen.append((sleutel, "handboek", h, p.number + 1, hfst, sectie, zlib.compress(tekst.encode("utf-8"), 9), normaliseer(tekst)))
-        db.executemany("INSERT INTO paginas(sleutel, editie, versie, pagina, hoofdstuk, sectie, tekst, norm) VALUES (?,?,?,?,?,?,?,?)", rijen)
-        n += len(rijen)
-    db.executemany("INSERT INTO meta(k, v) VALUES (?, ?)", [("bron", bron), ("gebouwd", str(int(time.time()))),
-                                                             ("boeken", str(len(boeken))), ("paginas", str(n))])
-    db.commit()
-    db.execute("VACUUM")
-    db.close()
-    tmp.replace(pad)
-    print(f"  zoekindex: {n} pagina's uit {len(boeken)} handboeken, {pad.stat().st_size / 1e6:.1f} MB, {time.time() - begin:.0f} s")
 
 
 def werkplan():
@@ -448,7 +364,6 @@ def main(argv=()):
                                        "koepels": koepels(graden or GRADEN_OP_SITE)})
     schrijf_json(APP / "laatste.json", laatste)
     verwerkt(boeken, laatste)
-    zoekindex(laatste)
     werkplan()
     vaste_bestanden()
     voorbeeldcursus()

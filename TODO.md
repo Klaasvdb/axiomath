@@ -103,8 +103,6 @@ De plannen staan op [axiomath.be/#/plannen](https://axiomath.be/#/plannen), elk 
 - het handboek als webpagina;
 - een open oefeningenbank.
 
-**Zoeken op inhoud** over alle handboeken heen (feedback #21), bijvoorbeeld "in welke boeken staat iets over priemgetallen?": gebouwd op 1 dec 2026 (zie DONE.md), nog uit te rollen: `maak.py` en `uitrol.py` (zet `app/zoek.sqlite` mee online), daarna op axiomath.be nakijken of de hosting de index leest. Later eventueel: zoeken in de andere edities voor wie aangemeld is, en het zoekwoord markeren in de lezer.
-
 ## Klasomgeving en leerlinggegevens (plan, 26 nov 2026)
 
 Een leerkracht maakt een klas, kiest de handboeken, hun volgorde en welke edities de leerlingen zien (nooit de leerkrachtenversie), eventueel met een datum waarop iets openkomt, zoals de oplossingen na de toets. Zodra er leerlingen op de site komen, verwerken we gegevens van minderjarigen. Daarom bouwen we in trappen, en regelen we per trap eerst de afspraken.

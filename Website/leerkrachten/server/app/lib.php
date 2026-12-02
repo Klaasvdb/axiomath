@@ -272,130 +272,6 @@ function nette_citaat($t) {
   return function_exists('mb_substr') ? mb_substr($t, 0, 600) : substr($t, 0, 600);
 }
 
-// --- zoeken in de tekst --------------------------------------------------------------------------
-
-/* Zoeken op inhoud over alle handboeken heen: GET zoek?q=priemgetal (ook zonder account). maak.py zet de tekst van elke
-   pagina van de editie handboek in app/zoek.sqlite (tabel paginas), met een genormaliseerde kolom norm: kleine letters,
-   zonder accenten, witruimte samengevoegd, teken per teken even lang als de tekst. Elk woord van de vraag moet op de pagina
-   staan (LIKE op norm; geen FTS5, dat heeft de hosting misschien niet). Optioneel in=<sleutel>|<sleutel>: alleen in die
-   handboeken (de keuze in de boekenkast). De zoekvraag wordt nergens bewaard; de rem telt een minuut lang per hash van
-   het IP-adres. GET zoek/index geeft de bron van de index (uitrol.py vergelijkt ze, om hem alleen te uploaden als hij
-   veranderde). */
-const ZOEK_MAX = 200;       // treffers (pagina's) in het antwoord, over alle handboeken samen
-const ZOEK_PER_BOEK = 5;    // treffers per handboek; het totaal per handboek staat erbij
-const ZOEK_REM = 30;        // zoekvragen per minuut per IP-adres
-const ZOEK_RAND = 80;       // tekens context links en rechts van het eerste woord in een fragment
-const ZOEK_ZONDER_ACCENT = ['à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a', 'ç' => 'c', 'è' => 'e', 'é' => 'e',
-  'ê' => 'e', 'ë' => 'e', 'ì' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'ñ' => 'n', 'ò' => 'o', 'ó' => 'o', 'ô' => 'o', 'õ' => 'o',
-  'ö' => 'o', 'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u', 'ý' => 'y', 'ÿ' => 'y', '²' => '2', '³' => '3'];
-
-/* Zoals normaliseer() in maak.py: zonder accenten (NFKD zonder de tekens Mn), kleine letters, witruimte samengevoegd.
-   Zonder intl (Normalizer) een vaste lijst met de gewone accenten. */
-function zoek_norm($s) {
-  if (class_exists('Normalizer')) {
-    $s = preg_replace('/\p{Mn}+/u', '', Normalizer::normalize($s, Normalizer::FORM_KD) ?: $s);
-    $s = function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
-  } else {
-    $s = strtr(function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s), ZOEK_ZONDER_ACCENT);
-  }
-  return trim(preg_replace('/\s+/u', ' ', $s) ?? '');
-}
-
-function zoekdb() {
-  $pad = __DIR__ . '/zoek.sqlite';
-  if (!is_file($pad)) fout('Zoeken in de tekst kan nog niet: de zoekindex staat niet op de server.', 503);
-  // alleen lezen (PHP 8.4 en later: de constanten van Pdo\Sqlite)
-  $nieuw = defined('Pdo\Sqlite::ATTR_OPEN_FLAGS');
-  return new PDO('sqlite:' . $pad, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ($nieuw ? constant('Pdo\Sqlite::ATTR_OPEN_FLAGS') : PDO::SQLITE_ATTR_OPEN_FLAGS) => ($nieuw ? constant('Pdo\Sqlite::OPEN_READONLY') : PDO::SQLITE_OPEN_READONLY)]);
-}
-
-/* Hoogstens ZOEK_REM zoekvragen per minuut per IP-adres. Bewaard: alleen een hash van het IP-adres (met het zout) en een
-   teller, en na een minuut gewist. Niet wat er gezocht werd. */
-function zoek_rem() {
-  $nu = time();
-  $sl = 'zoek:' . substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '?') . '|' . zout()), 0, 32);
-  q("DELETE FROM pogingen WHERE sleutel LIKE 'zoek:%' AND tot < ?", [$nu]);
-  q('INSERT INTO pogingen(sleutel, n, tot) VALUES (?, 1, ?) ON CONFLICT(sleutel) DO UPDATE SET n = n + 1', [$sl, $nu + 60]);
-  if ((int)rij('SELECT n FROM pogingen WHERE sleutel = ?', [$sl])['n'] > ZOEK_REM) fout('Te veel zoekvragen na elkaar. Probeer het over een minuut opnieuw.', 429);
-}
-
-/* Een stukje tekst rond de eerste plek van $term (genormaliseerd) in $norm, uit de echte tekst geknipt (norm en tekst zijn
-   teken per teken even lang). Afgebroken op een spatie, met … waar er tekst wegviel. */
-function zoek_fragment($tekst, $norm, $term) {
-  if (!function_exists('mb_strpos')) return null;
-  $n = mb_strlen($tekst, 'UTF-8');
-  if (mb_strlen($norm, 'UTF-8') !== $n) $tekst = $norm;  // zou niet mogen: dan maar zonder hoofdletters en accenten
-  $pos = mb_strpos($norm, $term, 0, 'UTF-8');
-  if ($pos === false) $pos = 0;
-  $eind = $pos + mb_strlen($term, 'UTF-8');
-  $van = max(0, $pos - ZOEK_RAND);
-  $tot = min($n, $eind + ZOEK_RAND);
-  if ($van > 0) {  // niet midden in een woord beginnen
-    $spatie = mb_strpos($tekst, ' ', $van, 'UTF-8');
-    if ($spatie !== false && $spatie < $pos) $van = $spatie + 1;
-  }
-  if ($tot < $n) {
-    $spatie = mb_strrpos(mb_substr($tekst, 0, $tot, 'UTF-8'), ' ', 0, 'UTF-8');
-    if ($spatie !== false && $spatie >= $eind) $tot = $spatie;
-  }
-  return ($van > 0 ? '… ' : '') . mb_substr($tekst, $van, $tot - $van, 'UTF-8') . ($tot < $n ? ' …' : '');
-}
-
-function zoek($delen) {
-  if (count($delen) > 2 || (isset($delen[1]) && $delen[1] !== 'index')) fout('Onbekende vraag.', 404);
-  $zdb = zoekdb();
-  if (isset($delen[1])) antwoord(array_column($zdb->query('SELECT k, v FROM meta')->fetchAll(), 'v', 'k'));
-  $q = is_string($_GET['q'] ?? null) ? $_GET['q'] : '';
-  if (strlen($q) > 200) fout('Zoek op hoogstens 200 tekens.');
-  $termen = [];
-  foreach (explode(' ', zoek_norm($q)) as $t) if (lengte($t) >= 2 && !in_array($t, $termen, true)) $termen[] = $t;
-  $termen = array_slice($termen, 0, 8);
-  if (!$termen || max(array_map('lengte', $termen)) < 3) fout('Zoek op minstens 3 letters.');
-  zoek_rem();
-  $waar = [];
-  $params = [];
-  foreach ($termen as $t) { $waar[] = "norm LIKE ? ESCAPE '\\'"; $params[] = '%' . addcslashes($t, '%_\\') . '%'; }
-  $in = is_string($_GET['in'] ?? null) && $_GET['in'] !== '' ? array_slice(array_unique(explode('|', $_GET['in'])), 0, 400) : null;
-  if ($in) { $waar[] = 'sleutel IN (' . implode(',', array_fill(0, count($in), '?')) . ')'; array_push($params, ...$in); }
-  $s = $zdb->prepare('SELECT id, sleutel FROM paginas WHERE ' . implode(' AND ', $waar) . ' ORDER BY id');
-  $s->execute($params);
-  $per = [];  // sleutel => [aantal, eerste ids]; de volgorde van de index (boek per boek, pagina per pagina)
-  foreach ($s as $r) {
-    $per[$r['sleutel']] ??= ['aantal' => 0, 'ids' => []];
-    $per[$r['sleutel']]['aantal']++;
-    if (count($per[$r['sleutel']]['ids']) < ZOEK_PER_BOEK) $per[$r['sleutel']]['ids'][] = (int)$r['id'];
-  }
-  $per = array_filter($per, fn($x, $sl) => boek($sl) !== null, ARRAY_FILTER_USE_BOTH);  // niet (meer) op de site
-  uasort($per, fn($a, $b) => $b['aantal'] <=> $a['aantal']);  // de meeste treffers eerst (stabiel: verder de volgorde van de index)
-  $ids = [];
-  foreach ($per as $sl => $x) {
-    $per[$sl]['ids'] = array_slice($x['ids'], 0, max(0, ZOEK_MAX - count($ids)));
-    array_push($ids, ...$per[$sl]['ids']);
-  }
-  $rijen = [];
-  if ($ids) {
-    $s = $zdb->prepare('SELECT id, versie, pagina, hoofdstuk, sectie, tekst, norm FROM paginas WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')');
-    $s->execute($ids);
-    foreach ($s as $r) $rijen[(int)$r['id']] = $r;
-  }
-  $boeken = [];
-  foreach ($per as $sl => $x) {
-    $b = boek($sl);
-    $treffers = array_map(function ($id) use ($rijen, $termen) {
-      $r = $rijen[$id];
-      return ['pagina' => (int)$r['pagina'], 'hoofdstuk' => $r['hoofdstuk'], 'sectie' => $r['sectie'],
-              'fragment' => zoek_fragment(gzuncompress($r['tekst']) ?: '', $r['norm'], $termen[0])];
-    }, $x['ids']);
-    $boeken[] = ['sleutel' => $sl, 'titel' => $b['titel'], 'pakket' => $b['pakket'], 'graad' => $b['graad'],
-                 'versie' => laatste()[$sl]['handboek']['hash'] ?? ($rijen[$x['ids'][0] ?? 0]['versie'] ?? null),
-                 'aantal' => $x['aantal'], 'treffers' => $treffers];
-  }
-  antwoord(['termen' => $termen, 'boeken' => $boeken, 'paginas' => array_sum(array_column($per, 'aantal')),
-            'getoond' => count($ids), 'max' => ZOEK_MAX, 'per_boek' => ZOEK_PER_BOEK],
-           200, 'application/json; charset=utf-8', ['Cache-Control' => 'private, max-age=300']);
-}
-
 // --- feedback ------------------------------------------------------------------------------------
 
 /* Het team: de beheerders, en wie met een sleutel werkt (zie met_sleutel). */
@@ -622,7 +498,6 @@ function route() {
   if ("$m $pad" === 'POST registreer') registreer();
   if ("$m $pad" === 'POST herstel') herstel();
   if ("$m $pad" === 'POST herstel/vraag') herstel_vraag();
-  if ($m === 'GET' && $delen[0] === 'zoek') zoek($delen);  // zoeken in de tekst van alle handboeken, ook zonder account
   if ($m === 'GET' && $delen[0] === 'klas') klas_leerling($delen);  // een klaslink: voor leerlingen, zonder account (zie klassen)
   $sl = $_SERVER['HTTP_X_AXIOMATH_SLEUTEL'] ?? '';
   if (is_string($sl) && $sl !== '') met_sleutel($sl, $m, $pad, $delen);
@@ -1074,7 +949,7 @@ function meelezers() {
    browser en een geheim zout bijgehouden om unieke bezoekers te tellen; die hashes worden de volgende dag gewist.
    Blijvend bewaard: alleen aantallen per dag, en per dag en handboek hoeveel lezers en weergaven. Beheerders en
    robots tellen niet mee. */
-/* Een geheim zout, één keer gemaakt: zo is een hash van een IP-adres niet terug te rekenen (bezoekersteller, zoekrem). */
+/* Een geheim zout, één keer gemaakt: zo is een hash van een IP-adres niet terug te rekenen (bezoekersteller, klaslinkrem). */
 function zout() {
   $zout = rij("SELECT v FROM instellingen WHERE k = 'zout'")['v'] ?? null;
   if (!$zout) {
@@ -1090,7 +965,6 @@ function tel_start($extra = '') {
   $zout = zout();
   $dag = date('Y-m-d');
   q('DELETE FROM bezoeken WHERE dag < ?', [$dag]);
-  q("DELETE FROM pogingen WHERE sleutel LIKE 'zoek:%' AND tot < ?", [time()]);  // de zoekrem (zoek_rem): na een minuut weg
   $id = hash('sha256', "$dag|" . ($_SERVER['REMOTE_ADDR'] ?? '?') . "|$ua|$zout|$extra");
   return [$dag, q('INSERT OR IGNORE INTO bezoeken(dag, id) VALUES (?,?)', [$dag, $id])->rowCount()];
 }
@@ -1245,7 +1119,7 @@ function klassen($ik, $m, $delen) {
 }
 
 /* De klas achter een klaslink, alleen als ze actief is en de leerkracht niet geblokkeerd. Ongeldige links remmen per
-   onomkeerbare code van het IP-adres (zoals zoek_rem): geen IP-adressen van leerlingen in de databank. */
+   onomkeerbare code van het IP-adres (met zout()): geen IP-adressen van leerlingen in de databank. */
 function klas_van_token($token) {
   klassen_opruimen();
   $rem = 'klas:' . substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '?') . '|' . zout()), 0, 32);

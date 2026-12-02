@@ -9,7 +9,6 @@ Wat er gebeurt:
   app/boeken.json, app/laatste.json   de handboeken en de jongste versie van elke editie
   app/verwerkt.json                   wat uit de feedback verwerkt is, per versie (de kaders Verwerkt in de lezer)
   app/werkplan.json                   de grote TODO's uit TODO.md (Beheer → Werkplan)
-  app/zoek.sqlite                     de zoekindex (zoeken in de tekst), alleen als hij online een andere bron heeft
   app/versies/<h>.pdf en <h>.json     alleen de versies die nog niet online staan (een versie verandert nooit)
   app/config.php                      alleen de eerste keer, of met --config
   public_html/                        de app (index.html, app.js, plannen.js, app.css), lettertypes, logo, hand.webp (Over), voorkanten, api/index.php
@@ -183,26 +182,6 @@ def config_maken():
     return config
 
 
-def zoekindex_nodig():
-    """Moet app/zoek.sqlite online? Ja als de bron (de versies van de editie handboek, zie zoekindex() in maak.py) online
-    anders is dan hier, of als de server er nog geen heeft. Zo gaan de ~10 MB alleen online als de handboeken veranderden."""
-    import sqlite3
-    pad = SERVER / "app" / "zoek.sqlite"
-    if not pad.exists():
-        print("  LET OP: app/zoek.sqlite ontbreekt (maak.py): zoeken in de tekst werkt online niet")
-        return False
-    db = sqlite3.connect(pad)  # alleen een SELECT: het bestand verandert niet
-    try:
-        bron = db.execute("SELECT v FROM meta WHERE k = 'bron'").fetchone()[0]
-    finally:
-        db.close()
-    try:
-        r = urllib.request.urlopen(f"https://{SITE}/api/index.php?r=zoek/index", timeout=30)
-        return json.loads(r.read()).get("bron") != bron
-    except (urllib.error.URLError, ValueError):
-        return True  # nog geen index online (503), of geen antwoord: uploaden
-
-
 def main():
     if "--opruimen" in sys.argv:
         opruimen("--droog" in sys.argv)
@@ -262,10 +241,6 @@ def main():
 
     print("site")
     upload(SERVER / "app" / "boeken.json", "app")
-    if zoekindex_nodig():
-        upload(SERVER / "app" / "zoek.sqlite", "app")  # vóór laatste.json: de index verwijst naar de nieuwe versies
-    else:
-        print("  -- app/zoek.sqlite staat er al (dezelfde handboeken)")
     upload(SERVER / "app" / "laatste.json", "app")  # pas na de versies: leerkrachten zien de nieuwe edities nu
     if (SERVER / "app" / "verwerkt.json").exists():
         upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
