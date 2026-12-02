@@ -10,9 +10,9 @@ Cursus voor pakket 2 (B+S), volgens de [ontwerpregels](../../../../../Ontwerp/on
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De afgeleide | `hoofdstukken/02-afgeleide.tex` | LPD 18, 19, begin van LPD 20 | afgestemd, na te lezen |
-| 2. De kettingregel | `hoofdstukken/03-kettingregel.tex` | LPD 20 | afgestemd, na te lezen |
-| 3. Toepassingen van afgeleiden | `hoofdstukken/04-toepassingen.tex` | LPD 21, met LPD 19 en de wenk bij LPD 17 | afgestemd, na te lezen |
+| 1. De afgeleide | `hoofdstukken/02-afgeleide.tex` | LPD 18, 19, begin van LPD 20 | tweede versie, na te lezen |
+| 2. De kettingregel | `hoofdstukken/03-kettingregel.tex` | LPD 20 | tweede versie, na te lezen |
+| 3. Toepassingen van afgeleiden | `hoofdstukken/04-toepassingen.tex` | LPD 21, met LPD 19 en de wenk bij LPD 17 | tweede versie, na te lezen |
 
 Weggelaten in `handboek.tex`: `01-limieten` (limieten met $\varepsilon$ en $\delta$, rekenregels voor limieten, asymptoten als limiet, continuïteit, tussenwaardestelling): een informeel limietbegrip volstaat (wenk bij LPD 18). Geen andere cursus van pakket 2 verwijst naar dat hoofdstuk, maar de leerkrachtennota van Rationale functies (hoofdstuk 2) zegt nog dat limieten in Afgeleiden komen. `Handboeken/koepels.yaml` hoeft niet te veranderen.
 
@@ -35,10 +35,23 @@ Aantallen in pakket 2 (voorbeelden, Start, korte oefeningen, opdrachten met nive
 | De kettingregel | 16, 2, 15, 28 (10/12/6), 3, 8 | 11, 2, 10, 22 (8/9/5), 2, 7 |
 | Toepassingen van afgeleiden | 11, 2, 11, 28 (9/13/6), 3, 7 | 12, 2, 12, 28 (9/13/6), 3, 7 |
 
-Het handboek telt nu 60 pagina's (was 91), de leerkrachtenversie 65 (was 99), de zelfstudieversie 67 (was 101).
+Het handboek telde na het afstemmen 60 pagina's (was 91), de leerkrachtenversie 65 (was 99), de zelfstudieversie 67 (was 101).
 
-### Na te kijken
+## Tweede versie
 
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 1, 2 en 3 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De drie schetsen bij de tekenwissel van $f'$ (1 dec 2026) zijn behouden. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Leerplannoot:** H1 begint met `\doelen{18-20}` (was *Leerplan B+S: LPD …* met de hand), met per doel de omschrijving; de GO!-versie koppelt nu ook die doelen.
+- **Secties beginnen met een vraag:** 1.2, 1.3 (Rekenregels), 2.2 (Exponentiële en logaritmische functies), 3.2 (Holheid en buigpunten) en 3.3 (Optimaliseren).
+- **Pakket 2 zonder bewijzen:** bij de negatieve exponenten stond nog "de regel bewijzen" en "die al bewezen is"; nu "afleiden" en "die we al kennen".
+- **Elasticiteit:** het voorbeeld met de concerttickets krijgt de grafiek van de ontvangst $p \cdot q(p)$, met de top bij $40$ euro waar $E = -1$ (grafisch bij de bewering dat de ontvangst nog stijgt).
+- **Nagerekend:** 179 afgeleiden in de drillopgaven en korte oefeningen automatisch met SymPy (afgeleide van de opgave tegen het antwoord, ook de tweede afgeleiden), 146 afgeronde getallen in leerstof, tabellen, antwoorden en uitwerkingen met een script, en de overige antwoorden (raaklijnen, extrema, buigpunten, contexten, optimalisering) met de hand. Fouten: in de leerstof van H1 stond dat de gemiddelde snelheden van het plantje naar $0{,}25$ gaan in plaats van $0{,}5$; in testvraag `h2-t9` twee tabelwaarden ($0{,}9142$ en $0{,}9105$ werden $0{,}9141$ en $0{,}9104$), en in `h2-o30` (pakket 1) een tabelwaarde.
+- **Figuren:** acht krommen liepen buiten hun rooster (de grafiek van $f'$ in de uitwerking van `h2-t10`, de grafiek van $f'$ naast $x^3/3 - x$, de Verken van H3, de schets van $x^3$ bij de extrema, $x^3 - 3x^2 + 3x + 1$, de grafiek bij `h4-vanafgeleide`, de grafiek van $f'$ bij `h4-o2`, de sinus hyperbolicus bij `h3-o25`); nieuw: de grafiek van $A(r)$ bij het zuinigste blik en die van de ontvangst bij de elasticiteit.
+- **Bladspiegel:** koppen die alleen onderaan een pagina stonden of zonder hun kader of voorbeeld (1.2.5 *Machten met een natuurlijke exponent*, 2.1 *Bij een wortel*, het overzicht in 2.3, 3.1.4 en 3.1.5); de Koppel van H3 hoeft niet meer met 20 lege regels te beginnen, zodat test en *Fout? Herhaal* samen staan; de klokkromme in `h4-koppel-1` staat in de regel. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*. Het handboek telt 59 pagina's (was 60).
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
 - **Het getal $\e$ en $\ln$.** Afgeleiden voert $\e$ nu zelf in (hoofdstuk 2, wenk bij LPD 20) en definieert $\ln$ als $\log_\e$; het steunt uit Exponentiële en logaritmische functies alleen nog op $a^x$, $\log_a x$, de rekenregels voor logaritmen en $a^{\log_a x} = x$. Exponentiële en logaritmische functies heeft in pakket 2 nog sectie 1.4 (het getal $\e$, continue groei) en de natuurlijke logaritme, met in de leerkrachtennota de opmerking dat Afgeleiden die als voorkennis gebruikt. Die opmerking klopt niet meer: daar kunnen sectie 1.4 en $\ln$ weg (zie de README van die cursus). Kijk dan wel na of Integralen en Statistiek $\e$ of $\ln$ gebruiken vóór Afgeleiden.
 - **Wortelfuncties.** LPD 20 noemt veelterm-, rationale, exponentiële en logaritmische functies, geen wortels. De regel $(x^r)' = r\,x^{r - 1}$ en de opgaven met $\sqrt x$ bleven, omdat het probleem van het glas ($h = 3\sqrt[3]{t}$) erop steunt.
 - **De korte bewijzen in hoofdstuk 2** ($(a^x)'$, $(\ln x)'$, $(\log_a x)'$) staan nog als bewijs in het theoriekader. Ze kunnen ook uitleg worden, zoals in hoofdstuk 1.

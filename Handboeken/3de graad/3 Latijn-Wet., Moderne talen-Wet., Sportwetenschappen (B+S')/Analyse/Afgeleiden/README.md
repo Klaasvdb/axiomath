@@ -10,9 +10,9 @@ Cursus voor pakket 3 (B+S'), volgens de [ontwerpregels](../../../../../Ontwerp/o
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De afgeleide | `hoofdstukken/02-afgeleide.tex` | LPD 19, 20, begin van LPD 21 | afgestemd, na te lezen |
-| 2. De kettingregel | `hoofdstukken/03-kettingregel.tex` | LPD 21 | afgestemd, na te lezen |
-| 3. Toepassingen van afgeleiden | `hoofdstukken/04-toepassingen.tex` | LPD 22, met LPD 20 en de wenk bij LPD 18 | afgestemd, na te lezen |
+| 1. De afgeleide | `hoofdstukken/02-afgeleide.tex` | LPD 19, 20, begin van LPD 21 | tweede versie, na te lezen |
+| 2. De kettingregel | `hoofdstukken/03-kettingregel.tex` | LPD 21 | tweede versie, na te lezen |
+| 3. Toepassingen van afgeleiden | `hoofdstukken/04-toepassingen.tex` | LPD 22, met LPD 20 en de wenk bij LPD 18 | tweede versie, na te lezen |
 
 Weggelaten in `handboek.tex`: `01-limieten` (limieten met $\varepsilon$ en $\delta$, rekenregels voor limieten, asymptoten als limiet, continuïteit, tussenwaardestelling): een informeel limietbegrip volstaat (wenk bij LPD 19). Geen andere cursus van pakket 3 verwijst naar dat hoofdstuk, maar de leerkrachtennota van Rationale functies (hoofdstuk 2) zegt nog dat limieten in Afgeleiden komen. `Handboeken/koepels.yaml` hoeft niet te veranderen.
 
@@ -35,10 +35,22 @@ Aantallen in pakket 3 (voorbeelden, Start, korte oefeningen, opdrachten met nive
 | De kettingregel | 16, 2, 15, 28 (10/12/6), 3, 8 | 14, 2, 14, 27 (10/12/5), 3, 8 |
 | Toepassingen van afgeleiden | 11, 2, 11, 28 (9/13/6), 3, 7 | 12, 2, 12, 28 (9/13/6), 3, 7 |
 
-Het handboek telt nu 63 pagina's (was 91), de leerkrachtenversie 69 (was 99), de zelfstudieversie 70 (was 101).
+Het handboek telde na het afstemmen 63 pagina's (was 91), de leerkrachtenversie 69 (was 99), de zelfstudieversie 70 (was 101).
 
-### Na te kijken
+## Tweede versie
 
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 1, 2 en 3 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De drie schetsen bij de tekenwissel van $f'$ (1 dec 2026) zijn behouden. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Leerplannoot:** H1 begint met `\doelen{19-21}` (was *Leerplan B+S': LPD …* met de hand), met per doel de omschrijving; de GO!-versie koppelt nu ook die doelen.
+- **Secties beginnen met een vraag:** 1.2, 1.3 (Rekenregels), 2.2 (Goniometrische functies), 2.3 (Exponentiële en logaritmische functies), 3.2 (Holheid en buigpunten) en 3.3 (Optimaliseren).
+- **Grafisch:** de voorbeelden $\cos 3x$ en $\sin^2 x$ in H2 krijgen een grafiek ($\cos 3x$ naast $\cos x$, $\sin^2 x$ met haar afgeleide $\sin 2x$); bij de grafiek van sinus en cosinus staan de getallen op de assen niet meer op de krommen.
+- **Nagerekend:** 179 afgeleiden in de drillopgaven en korte oefeningen automatisch met SymPy (afgeleide van de opgave tegen het antwoord, ook de tweede afgeleiden), 146 afgeronde getallen in leerstof, tabellen, antwoorden en uitwerkingen met een script, en de overige antwoorden (raaklijnen, extrema, buigpunten, contexten, optimalisering) met de hand. Fouten: in de leerstof van H1 stond dat de gemiddelde snelheden van het plantje naar $0{,}25$ gaan in plaats van $0{,}5$; in testvraag `h2-t9` twee tabelwaarden ($0{,}9142$ en $0{,}9105$ werden $0{,}9141$ en $0{,}9104$), en in `h2-o30` (pakket 1) een tabelwaarde.
+- **Figuren:** acht krommen liepen buiten hun rooster (de grafiek van $f'$ in de uitwerking van `h2-t10`, de grafiek van $f'$ naast $x^3/3 - x$, de Verken van H3, de schets van $x^3$ bij de extrema, $x^3 - 3x^2 + 3x + 1$, de grafiek bij `h4-vanafgeleide`, de grafiek van $f'$ bij `h4-o2`, de sinus hyperbolicus bij `h3-o25`); nieuw: de grafiek van $A(r)$ bij het zuinigste blik.
+- **Bladspiegel:** koppen die alleen onderaan een pagina stonden of zonder hun kader of voorbeeld (1.2.5, 2.1 *Bij een wortel*, 2.2.4, het overzicht in 2.3, 3.1.4 en 3.1.5); in H2 staat geen opgave meer alleen op een pagina; de Koppel van H3 hoeft niet meer met 20 lege regels te beginnen, zodat test en *Fout? Herhaal* samen staan; de klokkromme in `h4-koppel-1` en de somformule in `h3-cosbewijs` staan in de regel. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*. Het handboek telt 65 pagina's, zoals voor de tweede versie.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
 - **Het getal $\e$ en $\ln$.** Afgeleiden voert $\e$ nu zelf in (hoofdstuk 2, wenk bij LPD 21) en definieert $\ln$ als $\log_\e$; het steunt uit Exponentiële en logaritmische functies alleen nog op $a^x$, $\log_a x$, de rekenregels voor logaritmen en $a^{\log_a x} = x$. Daar kunnen sectie 1.4 (het getal $\e$) en $\ln$ in pakket 3 weg, en de leerkrachtennota's die zeggen dat Afgeleiden ze als voorkennis gebruikt, kloppen niet meer. Kijk dan na of Integralen en Statistiek $\e$ of $\ln$ gebruiken vóór Afgeleiden.
 - **Goniometrische functies, buiten deze map:** de leerkrachtennota bij hoofdstuk 1 zegt in pakket 3 dat Afgeleiden de tangens gebruikt. Afgeleiden gebruikt nu alleen nog $\tan$ als getal (de hoek uit een richtingscoëfficiënt in h4-o18, en $-\tan x$ als antwoord in h3-o1), niet de tangensfunctie. De somformule voor $\sin(x + h)$ en de verdubbelingsformule ($\sin^2 x$) blijven nodig.
 - **De limiet $\frac{\sin h}{h} \to 1$** wordt niet meer bewezen. Wil een school het bewijs toch, dan moet de sectoroppervlakte terug in Goniometrische functies.
@@ -47,6 +59,7 @@ Het handboek telt nu 63 pagina's (was 91), de leerkrachtenversie 69 (was 99), de
 - **Opdrachten van niveau 3** zoals h3-o25 ($\cosh$ en $\sinh$) en h3-o26 (afgeleide van een inverse) bleven als uitdaging.
 - **ICT-instructies** (TI-84 `nDeriv`, `TBLSET`, GeoGebra `f'(x)`) zoals in pakket 1.
 - Buiten deze map: de leerkrachtennota in Rationale functies (hoofdstuk 2) zegt dat limieten in Afgeleiden komen; dat is in pakket 3 niet meer zo. Het bestand `cursussen/Afgeleiden/hoofdstukken/01-limieten.tex` (en zijn oefeningen) gebruikt nu geen enkel pakket meer.
+- **Witruimte die blijft:** onderaan de pagina met het kader *Tekenwissel van de afgeleide* (H3) blijft een kwart leeg, omdat voorbeeld 2 met zijn figuur niet meer past (zie ook `TODO.md`, grafisch vóór algebraïsch).
 
 ## PDF's
 
