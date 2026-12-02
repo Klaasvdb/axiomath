@@ -26,7 +26,7 @@ Een percentage hoort bij een status: ⚪ **gepland** (0 %): nog niet begonnen, �
 
 **Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **36 %** van 76 handboeken
 
-🔴 20 eerste versie · 🟠 56 tweede versie
+🔴 19 eerste versie · 🟠 57 tweede versie
 
 #### Per richting
 
@@ -42,10 +42,10 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Latijn-Wetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
 | Moderne talen-Wetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
 | Sportwetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
-| Economie-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
-| Grieks-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
-| Latijn-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
-| Wetenschappen-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
+| Economie-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  35 % |
+| Grieks-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  35 % |
+| Latijn-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  35 % |
+| Wetenschappen-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  35 % |
 
 #### Per handboek
 
@@ -109,7 +109,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Kernvaardigheden 5de jaar](<Handboeken/3de graad/3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 5de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 6de jaar](<Handboeken/3de graad/3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 6de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 4 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 34 %
+##### Pakket 4 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 35 %
 
 <sub>Economie-Wiskunde, Grieks-Wiskunde, Latijn-Wiskunde, Wetenschappen-Wiskunde</sub>
 
@@ -137,7 +137,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Ruimtemeetkunde](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Kegelsneden](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Kegelsneden/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Krommen en meetkundige plaatsen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Krommen en meetkundige plaatsen/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [Oppervlakken](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Oppervlakken/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [Oppervlakken](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Oppervlakken/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Affiene en projectieve meetkunde](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Affiene en projectieve meetkunde/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Rijen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Discrete wiskunde/Rijen/README.md>) | Discrete wiskunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Telproblemen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Discrete wiskunde/Telproblemen/README.md>) | Discrete wiskunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
