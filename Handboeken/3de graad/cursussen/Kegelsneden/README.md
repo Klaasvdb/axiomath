@@ -29,6 +29,6 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 ## Na te kijken
 
 - **Nalezen door een leerkracht**, vooral het nieuwe onderdeel over de normaal en de vier nieuwe opdrachten; open feedback op axiomath.be eerst bekijken met de skill `feedback-verwerken`.
-- **GO!-koppeling.** Complementair heeft bij GO! geen doel: de GO!-versie toont "geen GO!-doel gevonden", en de noot noemt daarna zelf WD3_06.08.11. Een regel in het deel `rechtstreeks` van `Ontwerp/doelen/go.yaml` (III-WiCo-d LPD 4-7 naar WD3_06.08.11) zou dat rechtzetten; dat gedeelde bestand is bij de tweede versie niet aangeraakt.
+- **GO!-koppeling.** Sinds 2 dec 2026 koppelt `Ontwerp/doelen/go.yaml` (deel `rechtstreeks`) III-WiCo-d LPD 4-7 aan WD3_06.08.11: de GO!-versie toont dat nummer; de noten noemen daarna de subdoelen.
 - **Pagina's met veel wit** zijn alleen nog het einde van een sectie (handboek pagina 7, 28, 37) of een Koppel en een test die elk op een eigen pagina staan (bv. 17-18, 31-33, 46-47, 59-60, 72-73), omdat elke sectie op een nieuwe pagina begint.
 - **De normaal** staat voor de ellips en de hyperbool alleen in de opdrachten; te beslissen of ze ook in de leerstof van H3 en H4 moet.

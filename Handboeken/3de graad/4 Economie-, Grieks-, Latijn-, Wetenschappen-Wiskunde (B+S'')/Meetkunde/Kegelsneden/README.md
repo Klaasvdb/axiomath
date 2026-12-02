@@ -54,5 +54,5 @@ Herwerkt na een eerste controle (ontwerpregels, figuren, oefeningen nagerekend);
 ## Na te kijken
 
 - Nalezen door een leerkracht, vooral de normaal en de nieuwe opdrachten (`h2-normaal`, `h2-o18` d, `h3-o22`, `h3-o23`, `h4-o21`); open feedback op axiomath.be is bij de tweede versie niet opgehaald (geen sleutel).
-- De GO!-versie zegt "geen GO!-doel gevonden" (Complementair heeft bij GO! geen doel) en noemt daarna in de noot zelf WD3_06.08.11; zie de README van de bron.
+- **GO!-koppeling.** Sinds 2 dec 2026 koppelt `Ontwerp/doelen/go.yaml` (deel `rechtstreeks`) III-WiCo-d LPD 4-7 aan WD3_06.08.11: de GO!-versie toont dat nummer; de noten noemen daarna de subdoelen.
 - Pagina's met veel wit zijn alleen nog het einde van een sectie of een Koppel en een test op een eigen pagina.
