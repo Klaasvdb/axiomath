@@ -26,7 +26,7 @@ Een percentage hoort bij een status: ⚪ **gepland** (0 %): nog niet begonnen, �
 
 **Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **35 %** van 76 handboeken
 
-🔴 25 eerste versie · 🟠 51 tweede versie
+🔴 24 eerste versie · 🟠 52 tweede versie
 
 #### Per richting
 
@@ -42,10 +42,10 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Latijn-Wetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
 | Moderne talen-Wetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
 | Sportwetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
-| Economie-Wiskunde | 4 (B+S'') | `██████░░░░░░░░░░░░░░` |  32 % |
-| Grieks-Wiskunde | 4 (B+S'') | `██████░░░░░░░░░░░░░░` |  32 % |
-| Latijn-Wiskunde | 4 (B+S'') | `██████░░░░░░░░░░░░░░` |  32 % |
-| Wetenschappen-Wiskunde | 4 (B+S'') | `██████░░░░░░░░░░░░░░` |  32 % |
+| Economie-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
+| Grieks-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
+| Latijn-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
+| Wetenschappen-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
 
 #### Per handboek
 
@@ -109,7 +109,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Kernvaardigheden 5de jaar](<Handboeken/3de graad/3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 5de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 6de jaar](<Handboeken/3de graad/3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 6de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 4 · B+S'' &nbsp; `██████░░░░░░░░░░░░░░` 32 %
+##### Pakket 4 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 33 %
 
 <sub>Economie-Wiskunde, Grieks-Wiskunde, Latijn-Wiskunde, Wetenschappen-Wiskunde</sub>
 
@@ -129,7 +129,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Complexe getallen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Complexe getallen/README.md>) | Algebra | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Groepen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Groepen/README.md>) | Algebra | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Groepentheorie](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Groepentheorie/README.md>) | Algebra | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| [Getaltheorie](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Getaltheorie/README.md>) | Algebra | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [Getaltheorie](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Getaltheorie/README.md>) | Algebra | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Lineair programmeren](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Lineair programmeren/README.md>) | Algebra | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Vectorruimten](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Vectorruimten/README.md>) | Algebra | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Eigenwaarden en eigenvectoren](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Eigenwaarden en eigenvectoren/README.md>) | Algebra | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
