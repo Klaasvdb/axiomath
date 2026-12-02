@@ -51,11 +51,15 @@
   \draw[black!14,very thin,xstep=#2,ystep=#5] (#1,#4) grid (#3,#6);
   \draw[->,grijs] (#1,0) -- ({#3+.4*#2},0) node[right,text=black] {$x$};
   \draw[->,grijs] (0,#4) -- (0,{#6+.4*#5}) node[above,text=black] {$y$};}
+% De getallen staan op een witte achtergrond in de voorgrond, zodat een kromme die erdoor loopt ze niet doorkruist.
+\pgfdeclarelayer{voorgrond}\pgfsetlayers{main,voorgrond}
 \newcommand{\rooster}[6]{%
   \roosterleeg{#1}{#2}{#3}{#4}{#5}{#6}
   \pgfmathtruncatemacro{\rtweex}{#1+#2}\pgfmathtruncatemacro{\rtweey}{#4+#5}
-  \foreach \t in {#1,\rtweex,...,#3}{\ifnum\t=0\else\node[below,inner sep=1.5pt,text=black] at (\t,0) {$\t$};\fi}
-  \foreach \t in {#4,\rtweey,...,#6}{\ifnum\t=0\else\node[left,inner sep=1.5pt,text=black] at (0,\t) {$\t$};\fi}}
+  \begin{pgfonlayer}{voorgrond}
+  \foreach \t in {#1,\rtweex,...,#3}{\ifnum\t=0\else\node[below=1.5pt,fill=white,inner sep=.6pt,text=black] at (\t,0) {$\t$};\fi}
+  \foreach \t in {#4,\rtweey,...,#6}{\ifnum\t=0\else\node[left=1.5pt,fill=white,inner sep=.6pt,text=black] at (0,\t) {$\t$};\fi}
+  \end{pgfonlayer}}
 % Assen zonder rooster: \assen{xmin}{xmax}{ymin}{ymax}, en een grafiek: \kromme[opties]{van}{tot}{voorschrift in \x}
 \newcommand{\assen}[4]{%
   \draw[->,lijngrijs] (#1,0) -- (#2,0) node[right,text=black] {$x$};
