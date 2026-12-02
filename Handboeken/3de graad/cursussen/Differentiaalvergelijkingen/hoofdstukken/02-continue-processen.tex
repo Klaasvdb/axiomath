@@ -21,7 +21,7 @@
 \end{tikzpicture}}
 \end{probleem}
 
-\lkr{\doelen[Complementair]{22} (continue veranderingsprocessen beschrijven) en de begrippen van LPD 23 (algemene en particuliere oplossing, richtingsveld, methode van Euler). Voorkennis uit pakket 4: afgeleiden, de exponentiële functie met $(\e^{kt})' = k\,\e^{kt}$, logaritmen, primitieven (cursus Integralen) en de eigenschap dat een functie met afgeleide 0 op een interval constant is. De contexten komen uit de wenk bij LPD 22: radioactief verval, absorptie van licht, de afkoelingswet van Newton en de parachutist. De logistische groei en de kogel volgen in hoofdstuk 3, het prooi-roofdiermodel staat als opdracht in hoofdstuk 4. Richtingsvelden tekenen gaat thuis het best met ICT (GeoGebra: \textit{Richtingsveld}); in de les volstaat een veld op papier.}
+\lkr{\doelen[Complementair (III-WiCo-d)]{22 en 23}: LPD 22 (continue veranderingsprocessen beschrijven), en van LPD 23 de begrippen (algemene en particuliere oplossing, richtingsveld, methode van Euler). Voorkennis uit pakket 4: afgeleiden, de exponentiële functie met $(\e^{kt})' = k\,\e^{kt}$, logaritmen, primitieven (cursus Integralen) en de eigenschap dat een functie met afgeleide 0 op een interval constant is. De contexten komen uit de wenk bij LPD 22: radioactief verval, absorptie van licht, de afkoelingswet van Newton en de parachutist. De logistische groei en de kogel volgen in hoofdstuk 3, het prooi-roofdiermodel staat als opdracht in hoofdstuk 4. Richtingsvelden tekenen gaat thuis het best met ICT (GeoGebra: \textit{Richtingsveld}); in de les volstaat een veld op papier.}
 
 In hoofdstuk 1 keken we naar een proces met vaste tussenpozen, en aan het einde maakten we de stappen oneindig klein. Dan verandert een differentievergelijking in een differentiaalvergelijking: een verband tussen een functie en haar afgeleide. Veel natuurwetten hebben die vorm, omdat ze zeggen hoe snel iets verandert, niet waar het uitkomt. In dit hoofdstuk leer je zulke vergelijkingen opstellen en de eenvoudigste oplossen, en zie je hoe je zonder formule kunt voorspellen wat een oplossing doet: met een richtingsveld en met de methode van Euler.
 
@@ -252,15 +252,15 @@ Volgens de vorige stelling is dat zo als $z = C\,\e^{kt}$, dus $y = A + C\,\e^{k
 
 De constante functie $y = A$ is een oplossing, met $C = 0$: het \textit{evenwicht}, waar $y' = 0$. Is $k < 0$, zoals bij de afkoeling, dan gaat $\e^{kt}$ naar 0 en gaat elke oplossing naar $A$: een stabiel evenwicht, zoals bij $|a| < 1$ in hoofdstuk 1. Is $k > 0$, dan loopt elke oplossing behalve $y = A$ ervan weg. De vergelijking schrijf je ook vaak als $y' = ay + b$: dan is $A = -\tfrac{b}{a}$, de waarde waar $y'$ nul wordt.
 
-\voorbeeld{}{Een patiënt krijgt via een infuus 20 mg per uur van een geneesmiddel toegediend. Het lichaam breekt per uur 10\,\% af van wat er aanwezig is. Bij de start is er niets. Stel een differentiaalvergelijking op, los ze op, en bepaal wanneer er 90\,\% van het evenwicht aanwezig is.\label{vb:h2-infuus}}{%
-\uitleg{De verandering per uur is wat erbij komt min wat afgebroken wordt. We brengen de vergelijking in de vorm $y' = k(y - A)$.}
+\voorbeeld{}{Een infuus geeft een patiënt 20 mg per uur van een geneesmiddel. Het lichaam breekt per uur 10\,\% af van wat er is. Bij de start is er niets. Stel een differentiaalvergelijking op, los ze op, en bepaal wanneer er 90\,\% van het evenwicht is.\label{vb:h2-infuus}}{%
+\uitleg{De verandering per uur is wat erbij komt min wat afgebroken wordt, in de vorm $y' = k(y - A)$.}
 \begin{stappen}
 y' = 20 - 0{,}1\,y = -0{,}1\,(y - 200) & Het evenwicht is $A = 200$ mg. \\
 y = 200 + C\,\e^{-0{,}1t} & De algemene oplossing. \\
 y = 200\,(1 - \e^{-0{,}1t}) & Uit $y(0) = 0$: $C = -200$. \\
 \e^{-0{,}1t} = 0{,}1 \ \Rightarrow \ t = 10 \ln 10 \approx 23{,}0 & 90\,\% van 200 is 180 mg, en $200 - 180 = 200\,\e^{-0{,}1t}$.
 \end{stappen}
-\naast{Na ongeveer 23 uur is er 90\,\% van het evenwicht. In hoofdstuk 1 kwam het geneesmiddel in porties binnen, en schommelde de hoeveelheid tussen twee innames. Hier stroomt het voortdurend binnen, en stijgt de hoeveelheid zonder schokken naar 200 mg. Ze haalt die waarde nooit helemaal: dat zegt de horizontale asymptoot.}{\begin{tikzpicture}[x=.12cm,y=.0115cm,font=\scriptsize]
+\naast{Na ongeveer 23 uur is er 90\,\% van het evenwicht. In hoofdstuk 1 kwam het geneesmiddel in porties binnen, en schommelde de hoeveelheid tussen twee innames. Hier stroomt het voortdurend binnen, en stijgt de hoeveelheid zonder schokken naar 200 mg, de horizontale asymptoot.}{\begin{tikzpicture}[x=.12cm,y=.0115cm,font=\scriptsize]
   \draw[black!14,very thin,xstep=10,ystep=50] (0,0) grid (40,210);
   \draw[->,grijs] (0,0) -- (42,0) node[right,text=black] {$t$};
   \draw[->,grijs] (0,0) -- (0,225) node[above,text=black] {$y$};
@@ -388,7 +388,7 @@ Een richtingsveld toont ook evenwichten zonder te rekenen. Bij $y' = y\,(2 - y)$
 
 \subsection{De methode van Euler}
 
-Kun je de lijnstukjes ook volgen met een rekenmachine in plaats van een potlood? Vertrek in $(t_0, y_0)$, en ga een stapje $h$ vooruit langs het lijnstukje. Je komt uit bij $t_1 = t_0 + h$ en $y_1 = y_0 + h\,f(t_0, y_0)$, want de helling is $f(t_0, y_0)$. Daar neem je de nieuwe helling, en zo verder. De Zwitserse wiskundige Leonhard Euler beschreef dat in 1768.
+Kun je de lijnstukjes ook volgen met een rekenmachine in plaats van een potlood? Vertrek in $(t_0, y_0)$, en ga een stapje $h$ vooruit langs het lijnstukje, met helling $f(t_0, y_0)$: je komt uit bij $t_1 = t_0 + h$ en $y_1 = y_0 + h\,f(t_0, y_0)$. Daar neem je de nieuwe helling, en zo verder. Euler beschreef dat in 1768.
 
 \begin{theorie}
 De \textbf{\textcolor{accent}{methode van Euler}} met stap $h$ benadert de oplossing van $y' = f(t, y)$ met $y(t_0) = y_0$ door
@@ -397,21 +397,18 @@ De \textbf{\textcolor{accent}{methode van Euler}} met stap $h$ benadert de oplos
 \]
 \end{theorie}
 
-Het is een recursievergelijking: de discrete wereld van hoofdstuk 1 komt terug. De benadering vervangt de kromme door een gebroken lijn die telkens de raaklijn volgt. Omdat een kromme afwijkt van haar raaklijn, stapelen de fouten zich op. Maar met een kleinere stap is de fout kleiner.
+Het is een recursievergelijking: de discrete wereld van hoofdstuk 1 komt terug. De benadering vervangt de kromme door een gebroken lijn die telkens de raaklijn volgt. Een kromme wijkt af van haar raaklijn, dus de fouten stapelen zich op.
 
 \voorbeeld{}{Benader $y(2)$ voor $y' = t - y$ met $y(0) = 1$, met de methode van Euler en $h = 0{,}5$. Vergelijk met de exacte oplossing $y = t - 1 + 2\,\e^{-t}$.\label{vb:h2-euler}}{%
 \uitleg{Vier stappen van 0,5. Bij elke stap rekenen we eerst de helling uit in het punt waar we staan.}
-\naast{{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}cccc@{}}
+\naast{{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}cccc@{}}
 $n$ & $t_n$ & $y_n$ & helling $t_n - y_n$ \\ \hline
 0 & 0 & 1 & $-1$ \\
 1 & 0,5 & $1 + 0{,}5 \cdot (-1) = 0{,}5$ & 0 \\
 2 & 1 & $0{,}5 + 0 = 0{,}5$ & 0,5 \\
 3 & 1,5 & $0{,}5 + 0{,}25 = 0{,}75$ & 0,75 \\
 4 & 2 & $0{,}75 + 0{,}375 = 1{,}125$ &
-\end{tabular}}
-
-\vspace{1ex}
-De exacte waarde is $y(2) = 1 + 2\,\e^{-2} \approx 1{,}271$: de fout is ongeveer 0,15. Met $h = 0{,}25$ is de benadering 1,200 (fout 0,07), en met $h = 0{,}1$ is ze 1,243 (fout 0,03). Halveer je de stap, dan halveert de fout ongeveer.}{\begin{tikzpicture}[x=1.5cm,y=1.5cm,font=\scriptsize]
+\end{tabular}}}{\begin{tikzpicture}[x=1.5cm,y=1.5cm,font=\scriptsize]
   \draw[black!14,very thin,step=.5] (0,0) grid (2,1.5);
   \draw[->,grijs] (0,0) -- (2.2,0) node[right,text=black] {$t$};
   \draw[->,grijs] (0,0) -- (0,1.65) node[above,text=black] {$y$};
@@ -420,10 +417,11 @@ De exacte waarde is $y(2) = 1 + 2\,\e^{-2} \approx 1{,}271$: de fout is ongeveer
   \draw[accent!60,thick] plot[domain=0:2,samples=50,smooth] (\x,{\x-1+2*exp(-\x)});
   \draw[grijs,thick] (0,1) -- (.5,.5) -- (1,.5) -- (1.5,.75) -- (2,1.125);
   \foreach \x/\y in {0/1,.5/.5,1/.5,1.5/.75,2/1.125}{\fill (\x,\y) circle (1.5pt);}
-\end{tikzpicture}}}
+\end{tikzpicture}}
+De exacte waarde is $y(2) = 1 + 2\,\e^{-2} \approx 1{,}271$: de fout is ongeveer 0,15. Met $h = 0{,}25$ is de benadering 1,200 (fout 0,07), en met $h = 0{,}1$ is ze 1,243 (fout 0,03). Halveer je de stap, dan halveert de fout ongeveer. Veel kleine stappen reken je met een rekenblad.}
 
 \begin{werkwijze}
-Maak een tabel met $t_n$, $y_n$ en de helling $f(t_n, y_n)$. Bereken telkens $y_{n+1} = y_n + h \cdot \text{helling}$. Een kleinere stap geeft een betere benadering, maar vraagt meer stappen: gebruik een rekenblad of een programma.
+Bereken in een tabel telkens de helling $f(t_n, y_n)$ en $y_{n+1} = y_n + h \cdot \text{helling}$.
 \end{werkwijze}
 
 \nujij{Benader $y(1)$ voor $y' = y$ met $y(0) = 1$, met $h = 0{,}5$. Vergelijk met de exacte waarde.}{$y_1 = 1{,}5$ en $y_2 = 2{,}25$; de exacte waarde is $\e \approx 2{,}718$.}

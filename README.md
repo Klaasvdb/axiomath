@@ -24,9 +24,9 @@ Een percentage hoort bij een status: ⚪ **gepland** (0 %): nog niet begonnen, �
 
 ### 3de graad doorstroomfinaliteit
 
-**Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **35 %** van 76 handboeken
+**Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **36 %** van 76 handboeken
 
-🔴 23 eerste versie · 🟠 53 tweede versie
+🔴 22 eerste versie · 🟠 54 tweede versie
 
 #### Per richting
 
@@ -42,10 +42,10 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Latijn-Wetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
 | Moderne talen-Wetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
 | Sportwetenschappen | 3 (B+S') | `████████░░░░░░░░░░░░` |  38 % |
-| Economie-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
-| Grieks-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
-| Latijn-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
-| Wetenschappen-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  33 % |
+| Economie-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
+| Grieks-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
+| Latijn-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
+| Wetenschappen-Wiskunde | 4 (B+S'') | `███████░░░░░░░░░░░░░` |  34 % |
 
 #### Per handboek
 
@@ -109,7 +109,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Kernvaardigheden 5de jaar](<Handboeken/3de graad/3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 5de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 6de jaar](<Handboeken/3de graad/3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 6de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 4 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 33 %
+##### Pakket 4 · B+S'' &nbsp; `███████░░░░░░░░░░░░░` 34 %
 
 <sub>Economie-Wiskunde, Grieks-Wiskunde, Latijn-Wiskunde, Wetenschappen-Wiskunde</sub>
 
@@ -121,7 +121,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Rationale functies](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Rationale functies/README.md>) | Analyse | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Limieten en afgeleiden](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Limieten en afgeleiden/README.md>) | Analyse | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Integralen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Integralen/README.md>) | Analyse | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [Differentiaalvergelijkingen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Differentiaalvergelijkingen/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [Differentiaalvergelijkingen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Differentiaalvergelijkingen/README.md>) | Analyse | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Reeksen](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Reeksen/README.md>) | Analyse | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Numerieke methodes](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Numerieke methodes/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Integratiemethodes](<Handboeken/3de graad/4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Integratiemethodes/README.md>) | Analyse | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
