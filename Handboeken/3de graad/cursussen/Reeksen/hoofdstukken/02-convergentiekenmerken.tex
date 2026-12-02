@@ -8,7 +8,7 @@
 \mychapter{2}{Convergentiekenmerken}
 
 \begin{probleem}
-\vspace{-1mm}\naast{In 1644 vroeg de Italiaanse wiskundige Pietro Mengoli hoeveel $1 + \tfrac14 + \tfrac19 + \tfrac1{16} + \cdots$ is, de som van de omgekeerden van de kwadraten. Niemand kon het zeggen, ook Mengoli zelf niet. Bestaat die som wel? De harmonische reeks divergeert, en de termen hier zijn kleiner, maar is dat genoeg? En als de som bestaat: hoeveel termen moet je optellen om ze tot op $0{,}001$ nauwkeurig te kennen?}{\begin{tikzpicture}[x=.42cm,y=1.05cm,font=\scriptsize]
+\vspace{-1mm}\naast{In 1650 vroeg de Italiaanse wiskundige Pietro Mengoli hoeveel $1 + \tfrac14 + \tfrac19 + \tfrac1{16} + \cdots$ is, de som van de omgekeerden van de kwadraten. Niemand kon het zeggen, ook Mengoli zelf niet. Bestaat die som wel? De harmonische reeks divergeert, en de termen hier zijn kleiner, maar is dat genoeg? En als de som bestaat: hoeveel termen moet je optellen om ze tot op $0{,}001$ nauwkeurig te kennen?}{\begin{tikzpicture}[x=.42cm,y=1.05cm,font=\scriptsize]
   \draw[->,lijngrijs] (0,0) -- (10.8,0) node[right,text=black] {$n$};
   \draw[->,lijngrijs] (0,0) -- (0,3.2) node[above,text=black] {$s_n$};
   \foreach \y in {1,2,3} \draw[lijngrijs] (0,\y) ++(1.2pt,0) -- ++(-2.4pt,0) node[left=-1pt,text=grijs] {\y};
@@ -32,7 +32,7 @@ In hoofdstuk 1 kon je de som van een reeks uitrekenen omdat je een formule voor 
 \oef{h2-verken}
 \end{oefeningen}
 
-\lkr{Laat oefening \ref{oef:h2-verken} maken vóór de uitleg. De leerlingen vinden zelf dat de partieelsommen van $\sum \tfrac1{n^2}$ onder 2 blijven, door elke term te vergelijken met een telescoperende reeks. Dat is het idee van het vergelijkingskenmerk.}
+\lkr{Laat oefening \ref{oef:h2-verken} maken vóór de uitleg. De leerlingen vinden zelf dat de partieelsommen van $\sum \tfrac{1}{2^n - 1}$ onder 2 blijven, door elke term te vergelijken met een meetkundige reeks. Dat is het idee van het vergelijkingskenmerk. De reeks van het probleem komt pas terug in voorbeeld \ref{vb:h2-terug}, als ook de tweede vraag beantwoord kan worden.}
 
 %========================================================================================
 \section{Reeksen met positieve termen}
@@ -57,6 +57,8 @@ Omdat $s_{n+1} = s_n + u_{n+1} \geqslant s_n$, stijgen de partieelsommen (of bli
 Zo'n plafond vind je meestal door te vergelijken met een reeks die je kent, zoals in de Verken.
 
 \subsection{Het vergelijkingskenmerk}
+
+Werkt het idee van de Verken altijd? Liggen de termen van een reeks onder die van een convergente reeks, dan liggen ook de partieelsommen eronder, en dan hebben ze een plafond. Omgekeerd duwt een divergente reeks met kleinere termen de partieelsommen boven elke grens.
 
 \begin{theorie}
 \begin{stelling}{Vergelijkingskenmerk}
@@ -84,7 +86,7 @@ In woorden: \textit{kleiner dan een convergente reeks is convergent, groter dan 
 \sominf{n=1} \frac{1}{n \cdot 2^n} \leqslant 1 & Volgens het vergelijkingskenmerk convergeert de reeks, en haar partieelsommen blijven onder 1.
 \end{stappen}}
 
-Zo ging je ook te werk in de Verken: daar vergeleek je $\tfrac1{n^2}$ met de telescoperende reeks $\sum \tfrac{1}{n(n-1)}$. Zo weten we al dat $\sum \tfrac1{n^2}$ convergeert, en dat de som tussen $s_{10} \approx 1{,}55$ en 2 ligt. Om ze nauwkeuriger te kennen, hebben we in sectie 2 een betere vergelijking nodig.
+Zo ging je ook te werk in de Verken: daar vergeleek je $\tfrac{1}{2^n - 1}$ met $\tfrac{1}{2^{n-1}}$, de termen van een convergente meetkundige reeks. Met de tweede regel van het kenmerk toon je divergentie aan.
 
 \voorbeeld{}{Toon aan dat $\displaystyle\sominf{n=1} \frac{1}{\sqrt n}$ divergeert.\label{vb:h2-verg2}}{%
 \uitleg{De termen gaan naar 0, dus de test met de termen zegt niets. Maar ze zijn groter dan die van de harmonische reeks, en die divergeert.}
@@ -101,46 +103,6 @@ Vermoed eerst of de reeks convergeert. Zoek dan een gekende reeks om mee te verg
 
 \begin{oefeningen}
 \oef{h2-verg}
-\end{oefeningen}
-
-\subsection{Vergelijken met een limiet}
-
-Neem $\sominf{n=1} \dfrac{n + 3}{2n^3 + 1}$. Voor grote $n$ is de term ongeveer $\dfrac{n}{2n^3} = \dfrac{1}{2n^2}$, dus je vermoedt dat de reeks convergeert. Maar een ongelijkheid vinden die voor elke $n$ klopt, is lastig: de term is groter dan $\tfrac{1}{2n^2}$. Gelukkig volstaat het dat de termen ongeveer evenredig zijn.
-
-\begin{theorie}
-\begin{stelling}{Limietvergelijkingskenmerk}
-Als $u_n > 0$, $w_n > 0$ en
-
-\vspace{1mm}
-\qquad $\formule{\lim_{n\to+\infty} \frac{u_n}{w_n} = L \quad \text{met } 0 < L < +\infty}$
-
-\vspace{1mm}
-dan convergeren $\sum u_n$ en $\sum w_n$ allebei, of divergeren ze allebei.
-\end{stelling}
-
-\begin{bewijs}
-Omdat $\tfrac{u_n}{w_n} \to L$, is vanaf een zekere $n$
-\bewijsregel{\frac L2 < \frac{u_n}{w_n} < 2L, \quad\text{dus}\quad u_n < 2L \cdot w_n \quad\text{en}\quad w_n < \frac2L \cdot u_n .}
-Convergeert $\sum w_n$, dan ook $\sum 2L\,w_n$, en volgens het vergelijkingskenmerk $\sum u_n$. Convergeert $\sum u_n$, dan op dezelfde manier $\sum w_n$.
-\end{bewijs}
-\end{theorie}
-
-\voorbeeld{}{Convergeert $\displaystyle\sominf{n=1} \frac{n + 3}{2n^3 + 1}$?\label{vb:h2-limverg}}{%
-\uitleg{We houden in teller en noemer alleen de hoogste macht: dat geeft $\tfrac{1}{2n^2}$. We vergelijken met $w_n = \tfrac{1}{n^2}$, een reeks waarvan we weten dat ze convergeert.}
-\begin{stappen}
-\frac{u_n}{w_n} = \frac{n + 3}{2n^3 + 1} \cdot n^2 = \frac{n^3 + 3n^2}{2n^3 + 1} & Delen door $\tfrac1{n^2}$ is vermenigvuldigen met $n^2$. \\[2.5ex]
-\lim_{n\to+\infty} \frac{u_n}{w_n} = \frac12 & Zelfde graad: $0 < \tfrac12 < +\infty$. \\[2ex]
-\text{convergent} & $\sum \tfrac1{n^2}$ convergeert, dus ook de gegeven reeks.
-\end{stappen}}
-
-\begin{werkwijze}
-Is de term een breuk met machten van $n$, houd dan in teller en noemer alleen de hoogste macht. Dat geeft een vermoeden $w_n = \tfrac{1}{n^p}$. Controleer dat $\lim \tfrac{u_n}{w_n}$ een strikt positief getal is.
-\end{werkwijze}
-
-\nujij{Convergeert $\displaystyle\sominf{n=1} \frac{2n}{n^2 + 7}$?}{Nee: vergelijk met $\tfrac1n$, de limiet van het quotiënt is 2.}
-
-\begin{oefeningen}
-\oef{h2-limverg}
 \end{oefeningen}
 
 %========================================================================================
@@ -250,9 +212,49 @@ p = \tfrac43 > 1 & De reeks is hyperharmonisch en convergeert.
 \oef{h2-hyper}
 \end{oefeningen}
 
+\subsection{Vergelijken met een limiet}
+
+Met de hyperharmonische reeksen heb je een hele familie reeksen om mee te vergelijken. Maar hoe doe je dat bij $\sominf{n=1} \dfrac{n + 3}{2n^3 + 1}$? Voor grote $n$ is de term ongeveer $\dfrac{n}{2n^3} = \dfrac{1}{2n^2}$, dus je vermoedt dat de reeks convergeert. Maar een ongelijkheid vinden die voor elke $n$ klopt, is lastig: de term is groter dan $\tfrac{1}{2n^2}$. Gelukkig volstaat het dat de termen ongeveer evenredig zijn.
+
+\begin{theorie}
+\begin{stelling}{Limietvergelijkingskenmerk}
+Als $u_n > 0$, $w_n > 0$ en
+
+\vspace{1mm}
+\qquad $\formule{\lim_{n\to+\infty} \frac{u_n}{w_n} = L \quad \text{met } 0 < L < +\infty}$
+
+\vspace{1mm}
+dan convergeren $\sum u_n$ en $\sum w_n$ allebei, of divergeren ze allebei.
+\end{stelling}
+
+\begin{bewijs}
+Omdat $\tfrac{u_n}{w_n} \to L$, is vanaf een zekere $n$
+\bewijsregel{\frac L2 < \frac{u_n}{w_n} < 2L, \quad\text{dus}\quad u_n < 2L \cdot w_n \quad\text{en}\quad w_n < \frac2L \cdot u_n .}
+Convergeert $\sum w_n$, dan ook $\sum 2L\,w_n$, en volgens het vergelijkingskenmerk $\sum u_n$. Convergeert $\sum u_n$, dan op dezelfde manier $\sum w_n$.
+\end{bewijs}
+\end{theorie}
+
+\voorbeeld{}{Convergeert $\displaystyle\sominf{n=1} \frac{n + 3}{2n^3 + 1}$?\label{vb:h2-limverg}}{%
+\uitleg{We houden in teller en noemer alleen de hoogste macht: dat geeft $\tfrac{1}{2n^2}$. We vergelijken met $w_n = \tfrac{1}{n^2}$, een hyperharmonische reeks met $p = 2$.}
+\begin{stappen}
+\frac{u_n}{w_n} = \frac{n + 3}{2n^3 + 1} \cdot n^2 = \frac{n^3 + 3n^2}{2n^3 + 1} & Delen door $\tfrac1{n^2}$ is vermenigvuldigen met $n^2$. \\[2.5ex]
+\lim_{n\to+\infty} \frac{u_n}{w_n} = \frac12 & Zelfde graad: $0 < \tfrac12 < +\infty$. \\[2ex]
+\text{convergent} & Hyperharmonisch met $p = 2 > 1$: $\sum w_n$ convergeert, dus ook de gegeven reeks.
+\end{stappen}}
+
+\begin{werkwijze}
+Is de term een breuk met machten van $n$, houd dan in teller en noemer alleen de hoogste macht. Dat geeft een vermoeden $w_n = \tfrac{1}{n^p}$, een hyperharmonische reeks waarvan je weet of ze convergeert. Controleer dat $\lim \tfrac{u_n}{w_n}$ een strikt positief getal is.
+\end{werkwijze}
+
+\nujij{Convergeert $\displaystyle\sominf{n=1} \frac{2n}{n^2 + 7}$?}{Nee: vergelijk met $\tfrac1n$, de limiet van het quotiënt is 2.}
+
+\begin{oefeningen}
+\oef{h2-limverg}
+\end{oefeningen}
+
 \subsection{De rest afschatten}
 
-Convergeert de reeks, dan is de fout die je maakt als je stopt na $N$ termen, de \textit{rest} $R_N = S - s_N = u_{N+1} + u_{N+2} + \cdots$ Dezelfde rechthoekjes als in het integraalkenmerk, nu vanaf $N$, zetten die rest tussen twee integralen.
+Hoe ver ligt een partieelsom nog van de som? Convergeert de reeks, dan is de fout die je maakt als je stopt na $N$ termen, de \textit{rest} $R_N = S - s_N = u_{N+1} + u_{N+2} + \cdots$ Dezelfde rechthoekjes als in het integraalkenmerk, nu vanaf $N$, zetten die rest tussen twee integralen.
 
 \begin{theorie}
 \begin{stelling}{Afschatting van de rest}
@@ -269,7 +271,7 @@ Het midden is $s_M - s_N$. Neem de limiet voor $M \to +\infty$.
 \end{bewijs}
 \end{theorie}
 
-\voorbeeld{}{Terug naar het probleem. In 1644 vroeg de Italiaanse wiskundige Pietro Mengoli hoeveel $1 + \tfrac14 + \tfrac19 + \tfrac1{16} + \cdots$ is, de som van de omgekeerden van de kwadraten. Niemand kon het zeggen, ook Mengoli zelf niet. Bestaat die som wel? De harmonische reeks divergeert, en de termen hier zijn kleiner, maar is dat genoeg? En als de som bestaat: hoeveel termen moet je optellen om ze tot op $0{,}001$ nauwkeurig te kennen?\label{vb:h2-terug}}{%
+\voorbeeld{}{Terug naar het probleem. In 1650 vroeg de Italiaanse wiskundige Pietro Mengoli hoeveel $1 + \tfrac14 + \tfrac19 + \tfrac1{16} + \cdots$ is, de som van de omgekeerden van de kwadraten. Niemand kon het zeggen, ook Mengoli zelf niet. Bestaat die som wel? De harmonische reeks divergeert, en de termen hier zijn kleiner, maar is dat genoeg? En als de som bestaat: hoeveel termen moet je optellen om ze tot op $0{,}001$ nauwkeurig te kennen?\label{vb:h2-terug}}{%
 \uitleg{Dat de termen kleiner zijn dan die van de harmonische reeks, zegt op zich niets: kleiner dan een divergente reeks kan alles. Maar de reeks is hyperharmonisch met $p = 2 > 1$, dus ze convergeert: de som bestaat. Met $f(x) = \tfrac{1}{x^2}$ schatten we de rest af.}
 \begin{stappen}
 \int_N^{+\infty} \frac{1}{x^2}\dx = \lim_{b\to+\infty} \Bigl(\frac1N - \frac1b\Bigr) = \frac1N & Dus $\tfrac{1}{N+1} \leqslant S - s_N \leqslant \tfrac1N$. \\[2.5ex]
@@ -342,7 +344,7 @@ Bereken $\dfrac{u_{n+1}}{u_n}$ en vereenvoudig: schrijf $\tfrac{a^{n+1}}{a^n} = 
 
 \subsection{Het wortelkenmerk van Cauchy}
 
-Bij $\sominf{n=1} \Bigl(\dfrac{n}{2n+1}\Bigr)^n$ is de term zelf een $n$-de macht. Het quotiënt van twee termen is dan een rommelige uitdrukking, maar de $n$-de wortel is eenvoudig: $\sqrt[n]{u_n} = \tfrac{n}{2n+1}$. Is die wortel kleiner dan een getal $r < 1$, dan is $u_n < r^n$, en dan vergelijk je weer met een meetkundige reeks. Augustin-Louis Cauchy maakte daar in 1821 een kenmerk van.
+Wat doe je als de term zelf een $n$-de macht is, zoals bij $\sominf{n=1} \Bigl(\dfrac{n}{2n+1}\Bigr)^n$? Het quotiënt van twee termen is dan een rommelige uitdrukking, maar de $n$-de wortel is eenvoudig: $\sqrt[n]{u_n} = \tfrac{n}{2n+1}$. Is die wortel kleiner dan een getal $r < 1$, dan is $u_n < r^n$, en dan vergelijk je weer met een meetkundige reeks. Augustin-Louis Cauchy maakte daar in 1821 een kenmerk van.
 
 \begin{theorie}
 \begin{stelling}{Wortelkenmerk van Cauchy}
@@ -418,7 +420,7 @@ Elke even partieelsom ligt onder $S$, elke oneven erboven. Dus ligt $S$ tussen t
 \end{bewijs}
 \end{theorie}
 
-Het kenmerk werd in 1682 gevonden door Gottfried Wilhelm Leibniz, die ook de afgeleide uitvond. De foutafschatting is opvallend eenvoudig: \textit{de fout is hoogstens de eerste term die je weglaat}.
+Gottfried Wilhelm Leibniz, die ook de afgeleide uitvond, beschreef het kenmerk al in 1676, in een werk dat pas veel later gedrukt werd. De foutafschatting is opvallend eenvoudig: \textit{de fout is hoogstens de eerste term die je weglaat}.
 
 \voorbeeld{}{Toon aan dat $1 - \tfrac12 + \tfrac13 - \tfrac14 + \cdots$ convergeert. Hoeveel termen heb je nodig voor een fout kleiner dan $0{,}01$?\label{vb:h2-leib}}{%
 \uitleg{De reeks is alternerend met $u_n = \tfrac1n$. We gaan de drie voorwaarden van Leibniz na, en gebruiken daarna de foutafschatting.}
@@ -440,7 +442,7 @@ Herken de wisselende tekens, en schrijf de term als $(-1)^{n+1} u_n$ of $(-1)^n 
 
 \subsection{Absolute convergentie}
 
-De alternerende harmonische reeks convergeert, maar de reeks van haar absolute waarden, de harmonische reeks, niet. Ze convergeert dus alleen dankzij de tekens. Bij $1 - \tfrac14 + \tfrac19 - \cdots$ is het anders: die convergeert ook zonder de mintekens. Dat verschil krijgt een naam.
+Convergeert een reeks ook zonder de hulp van haar tekens? De alternerende harmonische reeks convergeert, maar de reeks van haar absolute waarden, de harmonische reeks, niet. Ze convergeert dus alleen dankzij de tekens. Bij $1 - \tfrac14 + \tfrac19 - \cdots$ is het anders: die convergeert ook zonder de mintekens. Dat verschil krijgt een naam.
 
 \begin{theorie}
 Een reeks $\sum u_n$ is \emph{absoluut convergent} als $\formule{\sum |u_n|}$ convergeert. Een reeks die convergeert maar niet absoluut, is \emph{voorwaardelijk convergent}.
