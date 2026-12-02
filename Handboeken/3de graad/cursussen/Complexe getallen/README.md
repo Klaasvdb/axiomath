@@ -1,0 +1,36 @@
+# Complexe getallen: bron voor alle pakketten
+
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`), `notatie.tex` en de afbeeldingen van de cursus Complexe getallen, voor pakket 3 en 4 van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor één pakket geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026), nog na te lezen door een leerkracht.
+
+| Hoofdstuk | Bestand | Pakket 3 | Pakket 4 |
+|---|---|---|---|
+| Rekenen met complexe getallen | `hoofdstukken/01-rekenen-met-complexe-getallen.tex` | hoofdstuk 1 (LPD 29, 30) | hoofdstuk 1 (LPD 38, 39) |
+| Vierkantswortels en vergelijkingen | `hoofdstukken/02-vierkantswortels-en-vergelijkingen.tex` | hoofdstuk 2, zonder de rekenregels voor de toegevoegde en de vierkantswortels van een niet-reëel getal (LPD 31) | hoofdstuk 2 (LPD 40, wenk bij LPD 39) |
+| De goniometrische vorm | `hoofdstukken/03-goniometrische-vorm.tex` | hoofdstuk 3, met de boogtangens en de somformules herhaald (LPD 32, 33) | hoofdstuk 3 (LPD 41, 42) |
+| Machten en wortels | `hoofdstukken/04-machten-en-wortels.tex` | niet | hoofdstuk 4 (LPD 42) |
+
+De afstemming op de leerplannen en de verschillen per pakket staan in de README van elk pakket:
+
+- [pakket 3 (B+S')](<../../3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Algebra/Complexe getallen/README.md>), met de tabel van de verschillen met pakket 4;
+- [pakket 4 (B+S'')](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Algebra/Complexe getallen/README.md>), met de afbakening per hoofdstuk.
+
+Eigen macro's in `notatie.tex`: `\C`, `\R`, `\Re`, `\Im`, `\conj`, `\bgtan`; het vlak van Gauss met `\gauss`, `\gaussstap` en `\gaussleeg`, een punt met `\cpunt`, de TikZ-stijlen `vector` en `hulplijn`; en uit Integralen `\naast`, `\figuren`, `metgrafiek`, `stappenbreed` en `stappenvrij`. De enige prent is `afbeeldingen/prenten/veer.png` (zie de README daar).
+
+## Tweede versie (2 dec 2026)
+
+Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 3 en 4 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van beide handboeken bekeken (hoofdstuk 1 is in beide pakketten pixel voor pixel gelijk), met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel).
+
+- **Leerplannoten.** Alle noten beginnen nu met `\doelen{…}`: hoofdstuk 1 `\doelen{38 en 39}` / `\doelen{29 en 30}` en hoofdstuk 3 `\doelen{41 en 42}` / `\doelen{32 en 33}` (het tweede doel stond met de hand in de tekst, zodat de GO!-versie het niet koppelde), hoofdstuk 4 `\doelen{42}` (stond nog als `Leerplan B+S'': het tweede deel van LPD 42`), en in het blok voor pakket 4 van hoofdstuk 2 geen overbodige `\alleenvoor{3}` meer. De GO!-versie koppelt nu alle doelen (geen "geen GO!-doel gevonden").
+- **Verwijzingen.** De noten bij het probleem van hoofdstuk 3 verwezen in beide pakketten naar voorbeeld `vb:h3-terug` (omzetten van goniometrisch naar cartesisch) in plaats van naar het voorbeeld met het windpark (`vb:h3-windpark`); *Fout? Herhaal* bij testvraag 3 wijst wel juist naar `vb:h3-terug` (het TODO-punt van de studiewijzers). In de uitwerking van `h1-o25` stond "hoofdstuk 1, machten van $i$" in hoofdstuk 1 zelf: nu een verwijzing naar *Vermenigvuldigen met $i$*.
+- **Vraag vooraan.** Negen secties of onderdelen beginnen nu met een vraag: *Het vlak van Gauss*, *De som*, *Het product* en *De toegevoegde* (H1), *De discriminant* en *Toegevoegde oplossingen* (H2, in pakket 3 en 4; in pakket 4 staat de inleiding nu vóór de eerste subsectie), *Van cartesisch naar goniometrisch* en *Het product* (H3), *De $n$-de machtswortels* (H4).
+- **Inhoud.** In H4 gaf de tekst bij *Machten op een spiraal* het antwoord op korte oefening `h4-spiraal` a ($1 + i$: acht stappen): die zin is weg. "De rekentoestel" werd "het rekentoestel". `|{-8} - 6i|` en `|{-1} + i\sqrt3|` zonder minteken als bewerking.
+- **Figuren.** Bij de modulus van $4 - 2i$ (H1) liep de cirkelboog voorbij de reële as tot $20^\circ$: hij stopt nu op de as. De spiraal van de machten van $1{,}15(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6})$ (H4) liep tot $-3{,}52\,i$, onder het einde van de imaginaire as, terwijl die as tot $3{,}6\,i$ doorliep boven een lege ruimte: de assen volgen nu de spiraal. Bij het draaien van $2\sqrt3 + 2i$ (H3) stond het label $4i$ van het beeld op het getal $4i$ van de as (nu getallen om de 3). In `h1-o23` staat het label $C$ niet meer tegen het getal $2i$ van de as. Alle punten en labels van de figuren nagerekend tegen de tekst (o.a. de 7 punten van `h1-o23`, de 6 van `h3-o15`, de achthoek van `h4-o18`, de parabolen van `h2-o20`, het windpark).
+- **Nagerekend** (scripts in de scratchpad, niet in de repo): een eigen LaTeX-naar-SymPy-lezer met $i$ als imaginaire eenheid controleerde 1420 gelijkheden in ketens ($a = b = c$ en $\approx$ met de afronding) in alle uitwerkingen, voorbeelden, bewijzen en de theorie, en 197 antwoorden automatisch uit opgave en antwoord (bewerkingen, toegevoegde, modulus, omgekeerde, argument, vierkantswortels, goniometrische vorm met de afronding van modulus en argument, vergelijkingen door in te vullen en het aantal oplossingen te tellen). De overige 369 deelvragen (contexten, figuren, waar of vals, vergelijkingen van hogere graad, machtswortels, eenheidswortels, rijen) met een eigen berekening per opgave, en de bewijzen nagelezen. Geen fout antwoord gevonden; de 18 "ongelijke" ketens zijn bewust foute uitspraken in opgaven over klassieke fouten of tussenstappen die al afgerond zijn.
+- **Bladspiegel.** Geen pagina meer met alleen één korte oefening aan het einde van een sectie: H2 (`h2-hoger3`: `h2-hoger2` in twee kolommen), H3 (`h3-terug`: kortere redenen in de voorbeelden en een werkwijze van één regel) en H4 (`h4-spiraal`). Geen formule meer die over twee regels breekt in voorbeeld 1, de Opwarmers van H2 en H3, de Koppel van H3 en `h4-o12`; het bewijs voor de toegevoegde van een macht staat met `\bewijsregel`. Pakket 4 telt nu 78 pagina's (was 81), pakket 3 59 zoals voorheen. Logs zonder `!`, ongedefinieerde verwijzingen of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*.
+
+## Na te kijken
+
+- **Nalezen door een leerkracht**, en de open feedback op axiomath.be (niet opgehaald bij deze versie): bekijk die eerst met de skill `feedback-verwerken`.
+- **Halve pagina's die blijven:** pagina 12 (alleen de korte oefening `h1-vectoren` aan het einde van sectie 1.3; ruimte winnen lukte niet zonder voorbeelden te schrappen), pagina 27 (de laatste testvraag van H1 met *Fout? Herhaal*) en *Fout? Herhaal* van H3 alleen op een pagina (pakket 3 pagina 59, pakket 4 pagina 64). Verder alleen het einde van een sectie, want elke sectie begint op een nieuwe pagina.
+- **Klassieke fout bij delen:** de tekst van H1 toont $\frac{10 + 4i}{2 + 2i}$, opdracht `h1-o26` $\frac{6 + 4i}{2 + 2i}$: dezelfde fout met dezelfde noemer. Bewust (eerst zien, dan zelf doen), maar een andere noemer in de opdracht kan.
+- De punten onder "Na te kijken" in de README's van de pakketten blijven open.
