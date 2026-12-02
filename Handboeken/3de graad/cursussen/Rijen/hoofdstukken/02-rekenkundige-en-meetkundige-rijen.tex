@@ -29,7 +29,7 @@ In hoofdstuk 1 zag je dat een rij allerlei vormen kan aannemen. Twee soorten kom
 
 \subsection{Definitie en voorschriften}
 
-In de verkenning werd de stapel bij elke stoel 5 cm hoger. De hoogtes $80,\ 85,\ 90,\ \ldots$ vormen een rij waarin er telkens hetzelfde getal bijkomt. Ook in een spaarpot met \eur 20, waar je elke week \eur 5 bij stopt, komt er telkens hetzelfde bij: $20,\ 25,\ 30,\ \ldots$ Je kunt zo week per week verder tellen, maar voor een heel jaar wil je een snellere weg. Zo'n rij heeft een eenvoudig recursief voorschrift, en daaruit volgt meteen een expliciet voorschrift.
+In de verkenning werd de stapel bij elke stoel 5 cm hoger. De hoogtes $80,\ 85,\ 90,\ \ldots$ vormen een rij waarin er telkens hetzelfde getal bijkomt. Ook in een spaarpot met \eur 20, waar je elke week \eur 5 bij stopt, komt er telkens hetzelfde bij: $20,\ 25,\ 30,\ \ldots$ Hoeveel zit er na een jaar in? Je kunt week per week verder tellen, maar kan het sneller? Zo'n rij heeft een eenvoudig recursief voorschrift, en daaruit volgt meteen een expliciet voorschrift.
 
 \needspace{20\baselineskip}
 \begin{theorie}
@@ -292,6 +292,7 @@ Los $u_n = x$ op: maak de macht alleen, en bepaal de exponent, zo nodig met een 
 \end{oefeningen}
 
 \begin{alleenvoor}{2,3,4}
+\needspace{13\baselineskip}
 \subsection{De rij vinden uit twee termen}
 
 Ken je twee termen, dan tel je weer de sprongen ertussen. Alleen wordt elke sprong nu een factor $q$.
@@ -359,7 +360,15 @@ Het voorschrift $u_n = u_1 \cdot q^{\,n-1}$ lijkt op dat van een exponentiële f
 
 \figuren{\minigrafiek{$q = 2$}{-2}{34}{10,20,30}{1/1,2/2,3/4,4/8,5/16,6/32}\qquad
 \minigrafiek{$q = \tfrac12$}{-2}{34}{10,20,30}{1/32,2/16,3/8,4/4,5/2,6/1}\qquad
-\minigrafiek{$q = -\tfrac12$}{-10}{18}{-8,8,16}{1/16,2/-8,3/4,4/-2,5/1,6/-.5}}
+\begin{tikzpicture}[x=.38cm,y=.0821cm,font=\scriptsize]% zoals \minigrafiek, maar de even volgnummers boven de as: daar liggen de punten eronder
+  \draw[->,lijngrijs] (-.2,0) -- (6.8,0) node[right,text=black] {$n$};
+  \draw[->,lijngrijs] (0,-10) -- (0,18) node[above,text=black] {$u_n$};
+  \foreach \x in {1,3,5} \draw[lijngrijs] (\x,0) ++(0,1.2pt) -- ++(0,-2.4pt) node[below=-1pt,text=grijs] {\x};
+  \foreach \x in {2,4,6} \draw[lijngrijs] (\x,0) ++(0,-1.2pt) -- ++(0,2.4pt) node[above=-1pt,text=grijs] {\x};
+  \foreach \y in {-8,8,16} \draw[lijngrijs] (0,\y) ++(1.2pt,0) -- ++(-2.4pt,0) node[left=-1pt,text=grijs] {$\y$};
+  \foreach \x/\y in {1/16,2/-8,3/4,4/-2,5/1,6/-.5} \fill[accent] (\x,\y) circle (1.6pt);
+  \node[anchor=south,font=\sffamily\bfseries\footnotesize] at (3.4,18) {$q = -\tfrac12$};
+\end{tikzpicture}}
 
 \subsection{Exponentiële groei}
 
@@ -421,16 +430,17 @@ u_4 = 800 \cdot 0{,}7^{4} \approx 192{,}08 & Na 4 jaar is de smartphone nog onge
 %========================================================================================
 \section{Enkelvoudige en samengestelde intrest}
 
-Op een spaarrekening krijg je intrest: een percentage van je kapitaal. Er zijn twee manieren om die te berekenen. Bij \textit{enkelvoudige intrest} krijg je elk jaar intrest op het beginkapitaal alleen, dus elk jaar hetzelfde bedrag: dat is lineaire groei. Bij \textit{samengestelde intrest} komt de intrest bij het kapitaal, en krijg je het jaar daarna ook intrest op die intrest: dat is exponentiële groei.
+Op een spaarrekening krijg je intrest: een percentage van je kapitaal. Krijg je dan elk jaar hetzelfde bedrag, of elk jaar meer? Dat hangt af van hoe de bank de intrest berekent, en daarvoor zijn er twee manieren. Bij \textit{enkelvoudige intrest} krijg je elk jaar intrest op het beginkapitaal alleen, dus elk jaar hetzelfde bedrag: dat is lineaire groei. Bij \textit{samengestelde intrest} komt de intrest bij het kapitaal, en krijg je het jaar daarna ook intrest op die intrest: dat is exponentiële groei.
 
 \begin{theorie}
 Je belegt een kapitaal $K_0$ aan $p\,\%$ per jaar. $K_n$ is het kapitaal na $n$ jaar.
 
 \vspace{1mm}
-{\renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{6.9cm}>{\RaggedRight\arraybackslash}p{6.9cm}@{}}
-\textbf{Enkelvoudige intrest} & \textbf{Samengestelde intrest} \\
-$\formule{K_n = K_0 \left(1 + n \cdot \dfrac{p}{100}\right)}$ & $\formule{K_n = K_0 \left(1 + \dfrac{p}{100}\right)^{n}}$
+{\renewcommand{\arraystretch}{1.5}%
+\begin{tabular}{|>{\centering\arraybackslash}p{6.6cm}|>{\centering\arraybackslash}p{6.6cm}|}
+\hline
+\textbf{Enkelvoudige intrest} & \textbf{Samengestelde intrest} \\ \hline
+\rule[-2.4ex]{0pt}{6.4ex}$\formule{K_n = K_0 \left(1 + n \cdot \dfrac{p}{100}\right)}$ & $\formule{K_n = K_0 \left(1 + \dfrac{p}{100}\right)^{n}}$ \\ \hline
 \end{tabular}}
 \end{theorie}
 
@@ -553,9 +563,9 @@ A_{20} = 3600, \quad B_{20} \approx 3612{,}22 & Na 20 jaar heeft bank B \eur 12,
 
 \oef{h2-o22}
 
-\oef{h2-o23}
-
 \oef{h2-o24}
+
+\oef{h2-o23}
 
 \oef{h2-o25}
 
@@ -646,7 +656,6 @@ A_{20} = 3600, \quad B_{20} \approx 3612{,}22 & Na 20 jaar heeft bank B \eur 12,
 \oef{h2-koppel-4}
 \end{alleenvoor}
 
-\needspace{14\baselineskip}% figuur en deelvragen bij de opgave houden
 \oef{h2-koppel-5}
 
 \oef{h2-koppel-6}

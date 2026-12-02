@@ -10,9 +10,9 @@ Cursus voor pakket 3 (B+S'), LPD 34, volgens de [ontwerpregels](../../../../../O
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rijen: begrippen | `hoofdstukken/01-rijen-begrippen.tex` | LPD 34 | afgestemd, nog na te lezen |
-| 2. Rekenkundige en meetkundige rijen | `hoofdstukken/02-rekenkundige-en-meetkundige-rijen.tex` | LPD 34 | afgestemd, nog na te lezen |
-| 3. Somformules | `hoofdstukken/03-somformules.tex` | LPD 34, LPD 4 | afgestemd, nog na te lezen |
+| 1. Rijen: begrippen | `hoofdstukken/01-rijen-begrippen.tex` | LPD 34 | tweede versie, na te lezen |
+| 2. Rekenkundige en meetkundige rijen | `hoofdstukken/02-rekenkundige-en-meetkundige-rijen.tex` | LPD 34 | tweede versie, na te lezen |
+| 3. Somformules | `hoofdstukken/03-somformules.tex` | LPD 34, LPD 4 | tweede versie, na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -35,14 +35,25 @@ De LPD-nummers in de leerkrachtennota's (LPD 34) klopten al.
 
 Aantallen in pakket 3 (voorbeelden, start, korte oefeningen, opdrachten, Koppel, testvragen), voor en na; bij start zijn de Verken-opgaven in de leerstof meegeteld: hoofdstuk 1: 11, 2, 10, 26, 3, 9 werd 10, 2, 9, 25, 3, 8; hoofdstuk 2: 13, 3, 11, 41, 6, 9 werd 11, 3, 9, 37, 6, 9; hoofdstuk 3: 10, 3, 8, 27, 4, 9 werd 9, 3, 7, 26, 4, 8. Het handboek telt 48 pagina's (was 52).
 
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, de vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en de pagina's van dit handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Alle antwoorden nagerekend, geen fout gevonden. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Rijen/README.md>); voor dit pakket vooral:
+
+- **Hoofdstuk 1:** de Verken gebruikt geen trappen meer (die waren het probleem, half opgelost vóór *Terug naar het probleem*) maar rechthoeken met tegels; opdracht `h1-o14` gaat over een bos in plaats van een zwembad.
+- **Secties beginnen met een vraag**, leerplannoten met `\doelen`, de intrestformules in een tabel met raster, de grafiek $q = -\tfrac12$ zonder punten op de getallen van de as, opgaven met dezelfde vraag niet meer naast elkaar.
+- **Pakket 3:** het handboek telt 48 pagina's (was 49). Het schema *Fout? Herhaal* van hoofdstuk 2 staat alleen op een pagina (p. 34): er ontbreekt ongeveer 1 cm onder de test.
+
+**Lestijden (nagekeken op 2 dec 2026).** Volgens `Studiewijzers/lestijden.yaml` (geschat uit de bladzijden, voorbeelden en opdrachten) krijgt Rijen in pakket 3 **15 lestijden** (5, 5 en 5, telkens met een les voor Test jezelf); pakket 1 krijgt er 18, pakket 2 16 en pakket 4 21. Pakket 3 heeft meer opdrachten (bewijzen) dan pakket 2 en krijgt toch minder: de factor per pakket in de schatting verschilt (2: 0,40; 3: 0,37). Zie de README van pakket 1.
+
 ## Na te kijken
 
-- **Lestijden.** Het leerplan geeft er geen. B+S' is gericht op 8 graaduren (ongeveer 200 lestijden per graad, tegenover 125 in Basis), maar heeft ook meer doelen. Wie minder tijd heeft, laat het somteken weg (dan moet Integralen het zelf invoeren) of volgt pakket 1.
+- **Tweede versie:** nog na te lezen door een leerkracht, met de feedback op axiomath.be erbij (niet opgehaald).
+- **Lestijden.** Het leerplan geeft er geen; de studiewijzer geeft 15 (zie *Tweede versie*). B+S' is gericht op 8 graaduren (ongeveer 200 lestijden per graad, tegenover 125 in Basis), maar heeft ook meer doelen. Wie minder tijd heeft, laat het somteken weg (dan moet Integralen het zelf invoeren) of volgt pakket 1.
 - **Somteken en Integralen.** Volgens de README van het pakket komt Rijen na Analyse 3, dus na Integralen. Integralen hoofdstuk 1 gebruikt $\Sigma$ en de rekenregels zonder ze uit te leggen. Ofwel voert Integralen het somteken zelf in (dan kan het hier weg), ofwel komt dit deel van Rijen eerst. Af te stemmen met Integralen.
 - **Wetenschappelijke toepassingen.** B+S' vraagt voor rijen geen eigen contexten. Er zijn er al: medicijn in het bloed (`h2-o31`), stuiterende bal (`h2-o27`, `h3-o14`), algen (`h2-o19`), halvering (`h2-o48`). Radioactief verval staat bij de exponentiële functies (LPD 10).
 - **Meetkundige rij uit twee termen** blijft, anders dan in pakket 1; schrappen kan zoals daar.
 - **Sparen met vaste stortingen** is een uitbreiding (de nota voor de leerkracht zegt dat je het kunt overslaan, met `h3-k8`, `h3-sparen` en testvraag `h3-t9`).
-- **Halflege pagina's** door de opmaak (elke sectie op een nieuwe pagina): na Expliciet of recursief? (p. 10), na de meetkundige rijen (p. 26) en na Het somteken (p. 42).
+- **Halflege pagina's** door de opmaak (elke sectie op een nieuwe pagina): na de meetkundige rijen (p. 26) en na Het somteken (p. 42). Die na *Expliciet of recursief?* is weg sinds de tweede versie. Het schema *Fout? Herhaal* van hoofdstuk 2 staat alleen op p. 34.
 
 ## PDF's
 

@@ -40,35 +40,36 @@
 - id: h1-verken
   soort: start
   opgave: |-
-    \blokkop{Verken}\quad Met blokjes bouw je trappen. Trap 1 telt 1 blokje, trap 2 telt 3 blokjes, trap 3 telt 6 blokjes.
+    \blokkop{Verken}\quad Met tegels leg je rechthoeken. Figuur 1 is 1 tegel hoog en 2 tegels breed. Elke volgende figuur is een tegel hoger en een tegel breder.
 
     \begin{tikzpicture}[x=3.1mm,y=3.1mm]
       \foreach \n/\s in {1/0,2/3,3/7,4/12}{
         \foreach \k in {1,...,\n}{
-          \foreach \h in {1,...,\k}{
-            \draw[accent,fill=accent!15] (\s+\k-1,\h-1) rectangle ++(1,1);}}
-        \node[below,font=\scriptsize\sffamily] at (\s+\n/2,0) {trap \n};}
+          \pgfmathtruncatemacro{\b}{\n+1}
+          \foreach \j in {1,...,\b}{
+            \draw[accent,fill=accent!15] (\s+\j-1,\k-1) rectangle ++(1,1);}}
+        \node[below,font=\scriptsize\sffamily] at (\s+\n/2+.5,0) {figuur \n};}
     \end{tikzpicture}
   lijst: enumerate
   delen:
   - opgave: |-
-      Hoeveel blokjes telt trap 4? En trap 5?
+      Hoeveel tegels telt figuur 4? En figuur 5?
     antwoord: |-
-      10 en 15
+      20 en 30
     uitwerking: |-
-      Er komt telkens een kolom bij: $6+4=10$ en $10+5=15$.
+      Figuur 4 is 4 tegels hoog en 5 breed: $4\cdot 5=20$. Figuur 5 is 5 hoog en 6 breed: $5\cdot 6=30$.
   - opgave: |-
-      Trap 9 telt 45 blokjes. Hoeveel blokjes telt trap 10? Hoe zie je dat zonder te tekenen?
+      Figuur 9 telt 90 tegels. Hoeveel tegels telt figuur 10? Hoe zie je dat uit figuur 9, zonder figuur 10 te tellen?
     antwoord: |-
-      55
+      110
     uitwerking: |-
-      Trap 10 is trap 9 plus een kolom van 10 blokjes: $45+10=55$.
+      Figuur 10 is figuur 9 met een kolom van 9 tegels en een rij van 11 tegels erbij: $90+9+11=110$.
   - opgave: |-
-      Leg twee gelijke trappen tegen elkaar, één ervan omgekeerd. Welke rechthoek krijg je met twee keer trap 4? Hoeveel blokjes telt trap 100 dan?
+      Hoeveel tegels telt figuur 100? Hoe zie je dat zonder alle figuren te tekenen?
     antwoord: |-
-      4 op 5; 5050
+      10\,100
     uitwerking: |-
-      Twee keer trap 4 geeft een rechthoek van 4 op 5, dus trap 4 telt $\dfrac{4\cdot 5}{2}=10$ blokjes. Zo telt trap 100 er $\dfrac{100\cdot 101}{2}=5050$.
+      Figuur 100 is 100 tegels hoog en 101 breed: $100\cdot 101=10\,100$. Je hebt figuur 99 daarvoor niet nodig.
 
 - id: h1-k1
   soort: kort
@@ -697,11 +698,11 @@
     uitwerking: |-
       Elke term is 2 meer dan een kwadraat.
   - opgave: |-
-      $2,\ 6,\ 12,\ 20,\ \ldots$
+      $3,\ 8,\ 15,\ 24,\ \ldots$
     antwoord: |-
-      $u_n=n(n+1)$
+      $u_n=n(n+2)$
     uitwerking: |-
-      $1\cdot 2$, $2\cdot 3$, $3\cdot 4$, $4\cdot 5$: dus $n(n+1)$.
+      $1\cdot 3$, $2\cdot 4$, $3\cdot 5$, $4\cdot 6$: dus $n(n+2)$. Ook goed: elke term is 1 minder dan een kwadraat, $u_n=(n+1)^2-1$.
   - opgave: |-
       $4,\ 0,\ 4,\ 0,\ \ldots$
     antwoord: |-
@@ -959,27 +960,27 @@
   thema: |-
     context: recursief
   opgave: |-
-    Een zwembad bevat op een maandag 400 g chloor. Elke nacht verdwijnt 20\% van het chloor. Elke ochtend voegt de beheerder 50 g toe. $u_n$ is de hoeveelheid chloor na $n$ dagen.
+    Een bos telt 4000 bomen. Elk jaar wordt 10\% van de bomen gekapt, en daarna plant de boswachter 300 jonge bomen. $u_n$ is het aantal bomen na $n$ jaar.
   lijst: enumerate
   delen:
   - opgave: |-
-      Waarom is $u_n = 0{,}8\,u_{n-1} + 50$? Wat is $u_0$?
+      Waarom is $u_n = 0{,}9\,u_{n-1} + 300$? Wat is $u_0$?
     antwoord: |-
-      $u_0=400$
+      $u_0=4000$
     uitwerking: |-
-      Na het verlies blijft 80\% over, dat is $0{,}8\,u_{n-1}$. Daarna komt er 50 g bij. De beginwaarde is $u_0=400$.
+      Na het kappen blijft 90\% over, dat is $0{,}9\,u_{n-1}$. Daarna komen er 300 bomen bij. De beginwaarde is $u_0=4000$.
   - opgave: |-
       Bereken $u_1$, $u_2$ en $u_3$.
     antwoord: |-
-      370; 346; 326,8 g
+      3900; 3810; 3729
     uitwerking: |-
-      $u_1=320+50=370$, $u_2=296+50=346$, $u_3=276{,}8+50=326{,}8$.
+      $u_1=3600+300=3900$, $u_2=3510+300=3810$, $u_3=3429+300=3729$.
   - opgave: |-
-      Bij welke hoeveelheid chloor verandert er niets meer?
+      Bij welk aantal bomen verandert er niets meer?
     antwoord: |-
-      250 g
+      3000
     uitwerking: |-
-      Er verandert niets als $x=0{,}8\,x+50$, dus $0{,}2\,x=50$ en $x=250$.
+      Er verandert niets als $x=0{,}9\,x+300$, dus $0{,}1\,x=300$ en $x=3000$.
 
 - id: h1-o15
   pakketten: [1, 4]
