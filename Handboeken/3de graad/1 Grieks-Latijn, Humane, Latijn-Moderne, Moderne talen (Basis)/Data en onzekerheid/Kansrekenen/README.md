@@ -8,8 +8,8 @@ Cursus voor pakket 1 (Basis), LPD 17, volgens de [ontwerpregels](../../../../../
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 17 | afgestemd op Basis, nog na te lezen |
-| 2. Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | LPD 17 | afgestemd op Basis, nog na te lezen |
+| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 17 | tweede versie, nog na te lezen |
+| 2. Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | LPD 17 | tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -32,7 +32,7 @@ Alles staat in de gedeelde bron met `\alleenvoor` of `pakketten:` in de YAML; pa
 | 2, oefeningen | eigen versie van `h2-onafhankelijk` (a met een kruistabel), `h2-product` (zonder verwijzing naar combinaties), `h2-o18` (zonder a); weg: `h2-formule`, `h2-onverenigbaar`, o7, o12, o15, o25 | formules zonder context, bewijzen |
 | 2, Test jezelf | vraag 3 met een kruistabel; vraag 7 (onafhankelijk en onverenigbaar) weg | idem |
 
-Aantallen in pakket 1 (pakket 4 tussen haakjes): hoofdstuk 1 heeft 11 (12) voorbeelden, 14 (14) korte oefeningen, 21 (27) opdrachten, 1 (2) Koppel en 7 (7) testvragen; hoofdstuk 2 heeft 10 (11) voorbeelden, 11 (11) korte oefeningen, 22 (26) opdrachten, 1 (2) Koppel en 6 (7) testvragen. Het handboek telt 38 pagina's (was 71 met vier hoofdstukken).
+Aantallen in pakket 1 (pakket 4 tussen haakjes): hoofdstuk 1 heeft 11 (12) voorbeelden, 14 (14) korte oefeningen, 21 (27) opdrachten, 1 (2) Koppel en 7 (7) testvragen; hoofdstuk 2 heeft 10 (11) voorbeelden, 11 (11) korte oefeningen, 22 (26) opdrachten, 1 (2) Koppel en 6 (7) testvragen. Het handboek telt 37 pagina's (38 vóór de tweede versie, 71 met vier hoofdstukken).
 
 ## Na te kijken
 
@@ -43,7 +43,8 @@ Aantallen in pakket 1 (pakket 4 tussen haakjes): hoofdstuk 1 heeft 11 (12) voorb
 - **Moeilijke opdrachten** die blijven: `h1-o10` (drie dobbelstenen, tellen met volgordes), `h2-o9` (drie deuren), `h2-o11`, `h2-o20` (eenheidsvierkant), `h2-o26` (valse munt). Misschien schrappen voor Basis.
 - **Rekenblad**: de functienamen zijn die van een Nederlandstalige Excel (ASELECTTUSSEN, AANTAL.ALS, ALS, ASELECT, met puntkomma's). In andere programma's of talen verschillen ze.
 - **Sterftetafel** (`h1-o29`): vereenvoudigde cijfers, niet uit een echte tafel. Eventueel vervangen door cijfers van Statbel.
-- **Bestaand, ook in pakket 2-4**: in hoofdstuk 1 staat op pagina 7 alleen één korte oefening (de volgende kop springt naar de volgende pagina).
+
+- **Tweede versie (2 dec 2026)**: wat er veranderde en wat nog na te kijken is voor alle pakketten (o.a. *Terug naar het probleem* aan het begin van sectie 2.4, de laatste testvraag van H1 met *Fout? Herhaal* op een eigen pagina), staat in de README van de [bron](<../../../cursussen/Kansrekenen/README.md>). De feedback van leerkrachten op axiomath.be is niet opgehaald.
 
 ## PDF's
 
@@ -63,4 +64,4 @@ python Opmaak/maak-pdf.py "1/Data en onzekerheid/Kansrekenen"
 
 ## Controle
 
-De wiskunde is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy); de nieuwe opgaven voor pakket 1 zijn met de hand en in Python nagerekend. Na het afstemmen op Basis gebouwd zonder ongedefinieerde verwijzingen en zonder ?? in de PDF's; de `gen/`-bestanden van pakket 2, 3 en 4 zijn ongewijzigd. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Tweede versie (2 dec 2026): alle antwoorden opnieuw nagerekend, exact met breuken en waar het kan door alle uitkomsten op te sommen of te simuleren (zie de README van de bron); elke pagina van het handboek bekeken. Na het afstemmen op Basis gebouwd zonder ongedefinieerde verwijzingen en zonder ?? in de PDF's; de `gen/`-bestanden van pakket 2, 3 en 4 zijn ongewijzigd. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
