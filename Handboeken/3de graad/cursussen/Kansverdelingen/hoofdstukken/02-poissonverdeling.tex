@@ -138,7 +138,7 @@ Wat betekenen de factoren van de limiet? Voor grote $n$ is $\binom{n}{k} \approx
 
 \subsection{Definitie}
 
-De limiet hangt alleen nog van $\lambda$ af, niet meer van de stukjes. Ze krijgt de naam van de Franse wiskundige Siméon Denis Poisson, die ze in 1837 beschreef in een boek over de kansen bij rechtszaken.
+Welke verdeling hoort bij die limietkansen, en zijn ze samen wel 1? De limiet hangt alleen nog van $\lambda$ af, niet meer van de stukjes. Ze krijgt de naam van de Franse wiskundige Siméon Denis Poisson, die ze in 1837 beschreef in een boek over de kansen bij rechtszaken.
 
 \begin{theorie}
 Een toevalsvariabele $X$ met waarden $0, 1, 2, \ldots$ heeft een \textbf{\textcolor{accent}{Poissonverdeling}} met parameter $\lambda > 0$ als
@@ -161,7 +161,7 @@ De Maclaurinreeks van $\e^x$ convergeert voor elke $x$, met som $\e^x$. Met $x =
 
 Een Poissonvariabele heeft oneindig veel mogelijke waarden. Dat is geen probleem: de kansen worden zo snel klein dat een grote waarde praktisch nooit voorkomt. Bij $\lambda = 3$ is de kans op 12 of meer bestellingen in één uur kleiner dan $0{,}0001$. De som van de kansen is dan een reeks, en die is 1, zoals het hoort. Hoe de verdeling eruitziet, hangt van $\lambda$ af: bij een kleine $\lambda$ is 0 het vaakst, bij een grotere schuift de top naar rechts en wordt de verdeling breder en symmetrischer.
 
-\figuren{\begin{tikzpicture}[x=.36cm,y=5.2cm,font=\scriptsize]
+\figuren{\begin{tikzpicture}[x=.31cm,y=5.2cm,font=\scriptsize]
   \draw[black!14,very thin] (-.5,0) grid[xstep=20,ystep=.1] (12.5,.6);
   \foreach \k/\h in {0/.5488,1/.3293,2/.0988,3/.0198,4/.003,5/.0004}{\staaf{\k}{\h}{.6}}
   \kansassen{-.5}{13}{.64}{$k$}
@@ -169,14 +169,14 @@ Een Poissonvariabele heeft oneindig veel mogelijke waarden. Dat is geen probleem
   \foreach \t/\l in {.2/{0,2},.4/{0,4},.6/{0,6}}{\node[left] at (-.5,\t) {\l};}
   \node[anchor=north east] at (12.5,.62) {$\lambda = 0{,}6$};
 \end{tikzpicture}\quad
-\begin{tikzpicture}[x=.36cm,y=5.2cm,font=\scriptsize]
+\begin{tikzpicture}[x=.31cm,y=5.2cm,font=\scriptsize]
   \draw[black!14,very thin] (-.5,0) grid[xstep=20,ystep=.1] (12.5,.6);
   \foreach \k/\h in {0/.0498,1/.1494,2/.224,3/.224,4/.168,5/.1008,6/.0504,7/.0216,8/.0081,9/.0027,10/.0008}{\staaf{\k}{\h}{.6}}
   \kansassen{-.5}{13}{.64}{$k$}
   \foreach \k in {0,2,...,12}{\node[below] at (\k,0) {\k};}
   \node[anchor=north east] at (12.5,.62) {$\lambda = 3$};
 \end{tikzpicture}\quad
-\begin{tikzpicture}[x=.36cm,y=5.2cm,font=\scriptsize]
+\begin{tikzpicture}[x=.31cm,y=5.2cm,font=\scriptsize]
   \draw[black!14,very thin] (-.5,0) grid[xstep=20,ystep=.1] (12.5,.6);
   \foreach \k/\h in {0/.0025,1/.0149,2/.0446,3/.0892,4/.1339,5/.1606,6/.1606,7/.1377,8/.1033,9/.0688,10/.0413,11/.0225,12/.0113}{\staaf{\k}{\h}{.6}}
   \kansassen{-.5}{13}{.64}{$k$}
@@ -201,14 +201,14 @@ In ongeveer 22~\% van de maanden gebeurt er geen ongeval.}
 \needspace{16\baselineskip}
 \subsection{Cumulatieve kansen}
 
-Vraag je naar \textit{hoogstens} of \textit{minstens}, dan tel je Poissonkansen op, net als bij de binomiale verdeling. Het rekentoestel geeft $P(X \leqslant k)$ meteen met \texttt{poissoncdf($\lambda$,k)}. \textit{Minstens} berekenen we altijd met het complement: er zijn oneindig veel waarden boven $k$, maar maar eindig veel eronder.
+Hoe groot is de kans op hoogstens 2 voorvallen, of op minstens 3? Vraag je naar \textit{hoogstens} of \textit{minstens}, dan tel je Poissonkansen op, net als bij de binomiale verdeling. Het rekentoestel geeft $P(X \leqslant k)$ meteen met \texttt{poissoncdf($\lambda$,k)}. \textit{Minstens} berekenen we altijd met het complement: er zijn oneindig veel waarden boven $k$, maar maar eindig veel eronder.
 
 \voorbeeld{}{Bij de kruising van het vorige voorbeeld: wat is de kans op hoogstens 2 ongevallen in een maand? Op minstens 3? En op 2, 3 of 4?\label{vb:h2-cumulatief}}{%
 \uitleg{\textit{Hoogstens 2} is een cumulatieve kans. \textit{Minstens 3} is er het complement van. Voor de kans tussen twee grenzen trekken we twee cumulatieve kansen af.}
 \begin{stappenbreed}
 P(X \leqslant 2) = \e^{-1{,}5}\Bigl(1 + 1{,}5 + \frac{1{,}5^2}{2}\Bigr) \approx 0{,}8088 & Drie termen, of \texttt{poissoncdf(1.5,2)}. \\[2ex]
 P(X \geqslant 3) = 1 - P(X \leqslant 2) \approx 0{,}1912 & Het complement. \\[1ex]
-P(2 \leqslant X \leqslant 4) = P(X \leqslant 4) - P(X \leqslant 1) \approx 0{,}9814 - 0{,}5578 = 0{,}4236 & Van \textit{hoogstens 4} trekken we \textit{hoogstens 1} af, zodat 2 erbij blijft.
+P(2 \leqslant X \leqslant 4) \approx 0{,}9814 - 0{,}5578 = 0{,}4236 & $P(X \leqslant 4) - P(X \leqslant 1)$: van \textit{hoogstens 4} trekken we \textit{hoogstens 1} af, zodat 2 erbij blijft.
 \end{stappenbreed}}
 
 \begin{werkwijze}
@@ -224,7 +224,7 @@ Bepaal $\lambda$: het gemiddelde aantal voorvallen in het gevraagde interval. Vo
 
 \subsection{De formules}
 
-Bij de binomiale verdeling $B\bigl(n, \frac{\lambda}{n}\bigr)$ is het gemiddelde $\lambda$ en de variantie $n \cdot \frac{\lambda}{n}\bigl(1 - \frac{\lambda}{n}\bigr) = \lambda\bigl(1 - \frac{\lambda}{n}\bigr)$. Als $n$ groeit, gaat die variantie naar $\lambda$. Je verwacht dus dat een Poissonverdeling gemiddelde $\lambda$ en variantie $\lambda$ heeft. Dat klopt, maar we bewijzen het rechtstreeks. Omdat $X$ oneindig veel waarden heeft, is de verwachtingswaarde nu een reeks: $\E(X) = \sominf{k=0} k \, P(X = k)$, en ook de rekenformule $\Var(X) = \E(X^2) - \mu^2$ blijft gelden.
+Hoeveel voorvallen verwacht je gemiddeld, en hoe sterk schommelen ze rond dat gemiddelde? Bij de binomiale verdeling $B\bigl(n, \frac{\lambda}{n}\bigr)$ is het gemiddelde $\lambda$ en de variantie $n \cdot \frac{\lambda}{n}\bigl(1 - \frac{\lambda}{n}\bigr) = \lambda\bigl(1 - \frac{\lambda}{n}\bigr)$. Als $n$ groeit, gaat die variantie naar $\lambda$. Je verwacht dus dat een Poissonverdeling gemiddelde $\lambda$ en variantie $\lambda$ heeft. Dat klopt, maar we bewijzen het rechtstreeks. Omdat $X$ oneindig veel waarden heeft, is de verwachtingswaarde nu een reeks: $\E(X) = \sominf{k=0} k \, P(X = k)$, en ook de rekenformule $\Var(X) = \E(X^2) - \mu^2$ blijft gelden.
 
 \begin{theorie}
 \begin{stelling}{Verwachtingswaarde van de Poissonverdeling}
@@ -288,11 +288,11 @@ Een verklaring voor de tweede dienst: de oproepen zijn niet onafhankelijk. Bij e
 
 Wanneer mag je een Poissonverdeling gebruiken? In 2.1 verdeelden we het uur in kleine stukjes. Dat werkte omdat de bestellingen één voor één binnenkomen, onafhankelijk van elkaar, en omdat het tempo het hele uur hetzelfde is. De figuur toont zo'n uur: de tijdstippen liggen willekeurig, soms dicht bij elkaar en soms ver uit elkaar.
 
-\figuren{\begin{tikzpicture}[x=2.2cm,y=1cm,font=\scriptsize]
+\figuren{\begin{tikzpicture}[x=2cm,y=1cm,font=\scriptsize]
   \foreach \u in {0,...,6}{\draw[grijs] (\u,-.08) -- (\u,.08); \node[below] at (\u,-.08) {\pgfmathparse{int(10*\u)}\pgfmathresult\,min};}
   \draw[->,grijs] (0,0) -- (6.3,0);
-  \foreach \t in {.47,1.61,1.8,4.35,5.29,5.4}{\fill[accent] (\t,.22) circle (2.2pt);}
-  \node[anchor=west] at (6.35,.22) {6 bestellingen};
+  \foreach \t in {.47,1.61,1.8,5.29}{\fill[accent] (\t,.22) circle (2.2pt);}
+  \node[anchor=west] at (6.35,.22) {4 bestellingen};
 \end{tikzpicture}}
 
 \vspace{-1mm}
@@ -362,7 +362,7 @@ De stelling is een gevolg van de limiet in 2.1, en heeft dus geen apart bewijs. 
 \needspace{16\baselineskip}
 \subsection{Een klassieker: de paardentrappen}
 
-Kloppen Poissonkansen met wat je in werkelijkheid telt? Een beroemd voorbeeld komt van de Russisch-Duitse statisticus Ladislaus von Bortkiewicz. In 1898 bestudeerde hij hoeveel soldaten van het Pruisische leger stierven door de trap van een paard. Hij had de gegevens van 10 legerkorpsen gedurende 20 jaar (1875-1894): 200 \textit{korpsjaren}. Een dodelijke trap was zeldzaam en kwam onverwacht, en elk korps had ongeveer evenveel paarden en ruiters. Dat zijn de voorwaarden voor een Poissonmodel.
+Kloppen Poissonkansen met wat je in werkelijkheid telt? Een beroemd voorbeeld komt van Ladislaus von Bortkiewicz, een Russische statisticus van Poolse afkomst die in Duitsland werkte. In 1898 bestudeerde hij hoeveel soldaten van het Pruisische leger stierven door de trap van een paard. Hij gebruikte de gegevens van 10 legerkorpsen gedurende 20 jaar (1875-1894): 200 \textit{korpsjaren}. (Vier andere korpsen, die anders samengesteld waren, liet hij weg.) Een dodelijke trap was zeldzaam en kwam onverwacht, en elk korps had ongeveer evenveel paarden en ruiters. Dat zijn de voorwaarden voor een Poissonmodel.
 
 \voorbeeld{}{In 109 korpsjaren stierf niemand door een paardentrap, in 65 één soldaat, in 22 twee, in 3 drie en in 1 korpsjaar vier. Bereken het gemiddelde aantal doden per korpsjaar, en vergelijk de waargenomen aantallen met die van een Poissonmodel met dat gemiddelde.\label{vb:h2-bortkiewicz}}{%
 \uitleg{We schatten $\lambda$ met het gemiddelde van de data. Daarna berekenen we het verwachte aantal korpsjaren met $k$ doden: 200 keer de Poissonkans.}
