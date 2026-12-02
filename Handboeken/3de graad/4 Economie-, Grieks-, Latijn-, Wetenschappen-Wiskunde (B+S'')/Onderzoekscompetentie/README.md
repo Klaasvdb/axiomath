@@ -6,11 +6,11 @@ Cursus voor pakket 4 (B+S''), leerplandoel 55, volgens de [ontwerpregels](../../
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Van vraag tot onderzoek | `hoofdstukken/01-onderzoeksvraag.tex` | LPD 55 | eerste versie, nog na te lezen |
-| 2. Modelleren met data | `hoofdstukken/02-modelleren.tex` | LPD 55 | eerste versie, nog na te lezen |
-| 3. Rapporteren | `hoofdstukken/03-rapporteren.tex` | LPD 55 | eerste versie, nog na te lezen |
+| 1. Van vraag tot onderzoek | `hoofdstukken/01-onderzoeksvraag.tex` | LPD 55 | tweede versie, nog na te lezen |
+| 2. Modelleren met data | `hoofdstukken/02-modelleren.tex` | LPD 55 | tweede versie, nog na te lezen |
+| 3. Rapporteren | `hoofdstukken/03-rapporteren.tex` | LPD 55 | tweede versie, nog na te lezen |
 
-Deze cursus staat niet in een rubriekmap (zoals in `maak-voorkanten.py`); `\hoofdmap` is daarom `../../../`. Wat de school precies verwacht van een onderzoeksopdracht (product, proces, evaluatie), staat niet in dit boek: kijk de leerplantekst en de schoolafspraken na.
+Deze cursus staat niet in een rubriekmap (zoals in `maak-voorkanten.py`); `\hoofdmap` is daarom `../../../../` (vier niveaus, één minder dan bij een cursus met rubriek). Wat de school precies verwacht van een onderzoeksopdracht (product, proces, evaluatie), staat niet in dit boek: kijk de leerplantekst en de schoolafspraken na.
 
 ## PDF's
 
@@ -41,4 +41,10 @@ Zoals in Algemene functies (`\R`, `\kromme`, `\rooster`, ...); daarnaast `\xbar`
 
 ## Controle
 
-Alle regressies, correlaties, tellingen en tegenvoorbeelden zijn nagerekend met Python (NumPy, SymPy). Open opdrachten hebben een voorbeeldantwoord in de uitwerking. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Alle regressies, correlaties, tellingen en tegenvoorbeelden zijn nagerekend met Python (NumPy, SymPy), en opnieuw bij de tweede versie (2 dec 2026): twee kleine fouten verbeterd (zie de README van de bron). Handboek 54 pagina's (was 57), leerkrachtenversie 58, zelfstudieversie 60. Open opdrachten hebben een voorbeeldantwoord in de uitwerking. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+
+## Na te kijken
+
+- **Nalezen door een leerkracht.** Tweede versie op 2 dec 2026: ontwerpregels, figuren en alle getallen nagekeken, opdracht `h2-o19` over de manen van Jupiter; zie de [README van de bron](<../../cursussen/Onderzoekscompetentie/README.md>). De feedback op axiomath.be is daarbij niet opgehaald.
+- **Fout? Herhaal van hoofdstuk 1** staat alleen op een pagina: de Koppel heeft in dit pakket drie oefeningen, en de test past er net niet meer bij.
+- **De verwachtingen van de school** (product, proces, evaluatie) en de keuze van het vak waarin het doel gerealiseerd wordt, staan niet in dit boek.

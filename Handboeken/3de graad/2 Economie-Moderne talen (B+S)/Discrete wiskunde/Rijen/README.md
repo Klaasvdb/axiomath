@@ -10,9 +10,9 @@ Cursus voor pakket 2 (B+S), LPD 28, volgens de [ontwerpregels](../../../../../On
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rijen: begrippen | `hoofdstukken/01-rijen-begrippen.tex` | LPD 28 | afgestemd, nog na te lezen |
-| 2. Rekenkundige en meetkundige rijen | `hoofdstukken/02-rekenkundige-en-meetkundige-rijen.tex` | LPD 28 | afgestemd, nog na te lezen |
-| 3. Somformules | `hoofdstukken/03-somformules.tex` | LPD 28 | afgestemd, nog na te lezen |
+| 1. Rijen: begrippen | `hoofdstukken/01-rijen-begrippen.tex` | LPD 28 | tweede versie, na te lezen |
+| 2. Rekenkundige en meetkundige rijen | `hoofdstukken/02-rekenkundige-en-meetkundige-rijen.tex` | LPD 28 | tweede versie, na te lezen |
+| 3. Somformules | `hoofdstukken/03-somformules.tex` | LPD 28 | tweede versie, na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -36,14 +36,25 @@ De LPD-nummers in de leerkrachtennota's (LPD 28) klopten al.
 
 Aantallen in pakket 2 (voorbeelden, start, korte oefeningen, opdrachten, Koppel, testvragen), voor en na; bij start zijn de Verken-opgaven in de leerstof meegeteld: hoofdstuk 1: 11, 2, 10, 26, 3, 9 werd 10, 2, 9, 24, 3, 8; hoofdstuk 2: 13, 3, 11, 41, 5, 9 werd 11, 3, 9, 35, 5, 9; hoofdstuk 3: 10, 3, 8, 28, 3, 9 werd 9, 3, 7, 26, 3, 8. Het handboek telt 47 pagina's (was 52).
 
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, de vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en de pagina's van dit handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Alle antwoorden nagerekend, geen fout gevonden. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Rijen/README.md>); voor dit pakket vooral:
+
+- **Hoofdstuk 1:** de Verken gebruikt geen trappen meer (die waren het probleem, half opgelost vóór *Terug naar het probleem*) maar rechthoeken met tegels; opdracht `h1-o14` gaat over een bos in plaats van een zwembad.
+- **Secties beginnen met een vraag**, leerplannoten met `\doelen`, de intrestformules in een tabel met raster, de grafiek $q = -\tfrac12$ zonder punten op de getallen van de as, opgaven met dezelfde vraag niet meer naast elkaar.
+- **Pakket 2:** het handboek telt 47 pagina's (was 48). Het schema *Fout? Herhaal* van hoofdstuk 3 staat alleen op de laatste pagina.
+
+**Lestijden (nagekeken op 2 dec 2026).** Volgens `Studiewijzers/lestijden.yaml` (geschat uit de bladzijden, voorbeelden en opdrachten) krijgt Rijen in pakket 2 **16 lestijden** (5, 6 en 5, telkens met een les voor Test jezelf); pakket 1 krijgt er 18, pakket 3 15 en pakket 4 21. Dat pakket 1 met het kortste handboek het meest krijgt, komt door de factor per pakket in de schatting; zie de README van pakket 1.
+
 ## Na te kijken
 
-- **Lestijden.** Het leerplan geeft er geen. Pakket 2 houdt meer dan pakket 1 (de meetkundige rij uit twee termen, het somteken, meer opdrachten); B+S is gericht op 7 graaduren (ongeveer 175 lestijden per graad, tegenover 125 in Basis), maar heeft ook meer doelen. Wie minder tijd heeft, laat het somteken weg (dan moet Integralen het zelf invoeren) of volgt pakket 1.
+- **Tweede versie:** nog na te lezen door een leerkracht, met de feedback op axiomath.be erbij (niet opgehaald).
+- **Lestijden.** Het leerplan geeft er geen; de studiewijzer geeft 16 (zie *Tweede versie*). Pakket 2 houdt meer dan pakket 1 (de meetkundige rij uit twee termen, het somteken, meer opdrachten); B+S is gericht op 7 graaduren (ongeveer 175 lestijden per graad, tegenover 125 in Basis), maar heeft ook meer doelen. Wie minder tijd heeft, laat het somteken weg (dan moet Integralen het zelf invoeren) of volgt pakket 1.
 - **Somteken en Integralen.** Volgens de README van het pakket komt Rijen na Analyse 3, dus na Integralen. Integralen hoofdstuk 1 gebruikt $\Sigma$ en de rekenregels zonder ze uit te leggen. Ofwel voert Integralen het somteken zelf in (dan kan het hier weg), ofwel komt dit deel van Rijen eerst. Af te stemmen met Integralen.
 - **Meetkundige rij uit twee termen** blijft, anders dan in pakket 1. Met een even aantal sprongen geeft ze twee oplossingen; schrappen kan zoals in pakket 1 (`\alleenvoor` rond de subsectie en `h2-k8`, `h2-mtwee`, `h2-o21`, `h2-t5`).
 - **Sparen met vaste stortingen en de lening** (`h3-o21`, niveau 3) gaan verder dan de wenk (alleen intrest). Ze blijven als context voor Economie-Moderne talen en de andere economische richtingen.
 - **Bewijzen.** De bewijzen in de leerstof blijven als verklaring (zoals in pakket 1); de bewijsopdrachten `h1-o18`, `h2-o52`, `h2-o54` vallen weg. Wie ze als extra wil, vindt ze in pakket 3 of 4.
-- **Halflege pagina's** door de opmaak (elke sectie op een nieuwe pagina): na Expliciet of recursief? (p. 10), na de meetkundige rijen (p. 26) en na Het somteken (p. 41).
+- **Halflege pagina's** door de opmaak (elke sectie op een nieuwe pagina): na de meetkundige rijen (p. 26) en na Het somteken (p. 41). Die na *Expliciet of recursief?* is weg sinds de tweede versie. Het schema *Fout? Herhaal* van hoofdstuk 3 staat alleen op de laatste pagina.
 
 ## PDF's
 

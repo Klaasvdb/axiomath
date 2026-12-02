@@ -10,8 +10,8 @@ Cursus voor pakket 3 (B+S'), LPD 35, volgens de [ontwerpregels](../../../../../O
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 35 | afgestemd, nog na te lezen |
-| 2. Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | LPD 35 | afgestemd, nog na te lezen |
+| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 35 | tweede versie, nog na te lezen |
+| 2. Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | LPD 35 | tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -33,7 +33,7 @@ Cursus voor pakket 3 (B+S'), LPD 35, volgens de [ontwerpregels](../../../../../O
 | 2, Test jezelf | vraag 3 met een kruistabel; vraag 7 (onafhankelijk en onverenigbaar) weg | idem |
 | Leerkrachtennota's | de nota's van pakket 1, met de naam en het LPD-nummer van dit pakket, en dat de rekenregels bewezen worden (LPD 4) | het leerplan; de oude nota "kijk na of het leerplan meer telwerk vraagt" is beantwoord (nee) |
 
-Aantallen in pakket 3 (voorbeelden, start, korte oefeningen, opdrachten, Koppel, testvragen), voor en na: hoofdstuk 1: 12, 2, 14, 27, 1, 7 werd 11, 2, 14, 23, 1, 7; hoofdstuk 2: 11, 2, 11, 26, 1, 7 werd 10, 2, 11, 22, 1, 6; hoofdstuk 3 (9, 2, 9, 26, 2, 6) en hoofdstuk 4 (8, 2, 9, 25, 1, 6) vallen weg. Het handboek telt 38 pagina's (was 71).
+Aantallen in pakket 3 (voorbeelden, start, korte oefeningen, opdrachten, Koppel, testvragen), voor en na: hoofdstuk 1: 12, 2, 14, 27, 1, 7 werd 11, 2, 14, 23, 1, 7; hoofdstuk 2: 11, 2, 11, 26, 1, 7 werd 10, 2, 11, 22, 1, 6; hoofdstuk 3 (9, 2, 9, 26, 2, 6) en hoofdstuk 4 (8, 2, 9, 25, 1, 6) vallen weg. Het handboek telt 37 pagina's (38 vóór de tweede versie, 71 met vier hoofdstukken).
 
 ## Wat Kansrekenen veronderstelt van Telproblemen
 
@@ -50,6 +50,8 @@ Niets meer. Vóór de afstemming gebruikten hoofdstuk 1 (Tellen met combinaties,
 - **Rekenblad**: de functienamen zijn die van een Nederlandstalige Excel (ASELECTTUSSEN, AANTAL.ALS, met puntkomma's).
 - **Sterftetafel** (`h1-o29`): vereenvoudigde cijfers, niet uit een echte tafel.
 - De bestanden `gen/03-*.tex` en `gen/04-*.tex` van vroegere bouwbeurten blijven in `gen/` staan; ze worden niet meer gebruikt.
+
+- **Tweede versie (2 dec 2026)**: wat er veranderde en wat nog na te kijken is voor alle pakketten, staat in de README van de [bron](<../../../cursussen/Kansrekenen/README.md>). De feedback van leerkrachten op axiomath.be is niet opgehaald.
 
 ## PDF's
 
@@ -69,4 +71,4 @@ python Opmaak/maak-pdf.py "3/Data en onzekerheid/Kansrekenen"
 
 ## Controle
 
-De wiskunde is dezelfde als in pakket 1 en 4 en daar nagerekend (SymPy, NumPy); er zijn geen nieuwe opgaven. Na het afstemmen gebouwd zonder ongedefinieerde verwijzingen, zonder ?? in de PDF's en zonder overvolle regels; de `gen/`-bestanden van pakket 1 en 4 zijn ongewijzigd. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Tweede versie (2 dec 2026): alle antwoorden opnieuw nagerekend, exact met breuken en waar het kan door alle uitkomsten op te sommen of te simuleren (zie de README van de bron); elke pagina van het handboek bekeken. Na het afstemmen gebouwd zonder ongedefinieerde verwijzingen, zonder ?? in de PDF's en zonder overvolle regels; de `gen/`-bestanden van pakket 1 en 4 zijn ongewijzigd. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

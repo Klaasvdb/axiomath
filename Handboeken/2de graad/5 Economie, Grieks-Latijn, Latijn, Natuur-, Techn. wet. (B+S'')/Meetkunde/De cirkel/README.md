@@ -6,8 +6,8 @@ Keuzehandboek voor pakket 5 (B+S'') van de 2de graad, keuzedoel K1 van het leerp
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Hoeken in een cirkel | `hoofdstukken/01-hoeken-in-een-cirkel.tex` | LPD K1 (middelpuntshoeken en omtrekshoeken, macht van een punt); bewijzen LPD B1 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Koorden en raaklijnen | `hoofdstukken/02-koorden-en-raaklijnen.tex` | LPD K1 (cirkel door drie punten, apothema, raaklijn, raaklijnen uit een punt, constructies, regelmatige veelhoeken); bewijzen LPD B1 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Hoeken in een cirkel | `hoofdstukken/01-hoeken-in-een-cirkel.tex` | LPD K1 (middelpuntshoeken en omtrekshoeken, macht van een punt); bewijzen LPD B1 | tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht |
+| 2. Koorden en raaklijnen | `hoofdstukken/02-koorden-en-raaklijnen.tex` | LPD K1 (cirkel door drie punten, apothema, raaklijn, raaklijnen uit een punt, constructies, regelmatige veelhoeken); bewijzen LPD B1 | tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht |
 
 Aantallen: hoofdstuk 1 heeft 25 opdrachten, 9 korte oefeningen en 7 testvragen; hoofdstuk 2 27 opdrachten, 9 korte oefeningen en 8 testvragen. De vergelijkingen van een cirkel en van raaklijnen (extra's bij LPD B3-B5, verplicht voor 5 uur) horen bij Analytische meetkunde, niet hier.
 
@@ -32,4 +32,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De afgeronde uitkomsten zijn nagerekend met Python. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle berekenbare antwoorden en de figuren zijn nagerekend met SymPy en Python (tweede versie, 2 dec 2026); wat een leerkracht nog moet nakijken, staat onder "Wat open blijft" in de README van de bron. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

@@ -6,12 +6,16 @@ Handboek voor pakket 2 (B+) van de 2de graad, leerplan II-Wis'-d (KOV, versie ok
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Wat is een functie? | `hoofdstukken/01-functies.tex` | LPD 17 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Eerstegraadsfuncties | `hoofdstukken/02-eerstegraadsfuncties.tex` | LPD 18, 19 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 3. Kenmerken en grafisch oplossen | `hoofdstukken/03-kenmerken.tex` | LPD 20, 21 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 4. De functie $f(x) = \frac{c}{x}$ | `hoofdstukken/04-omgekeerd-evenredig.tex` | K1 (keuze) | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Wat is een functie? | `hoofdstukken/01-functies.tex` | LPD 17 | tweede versie |
+| 2. Eerstegraadsfuncties | `hoofdstukken/02-eerstegraadsfuncties.tex` | LPD 18, 19 | tweede versie |
+| 3. Kenmerken en grafisch oplossen | `hoofdstukken/03-kenmerken.tex` | LPD 20, 21 | tweede versie |
+| 4. De functie $f(x) = \frac{c}{x}$ | `hoofdstukken/04-omgekeerd-evenredig.tex` | K1 (keuze) | tweede versie |
 
 De verdeling van de leerplandoelen over de hoofdstukken is getoetst aan het leerplan (24 november 2026).
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Functies/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -34,4 +38,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De uitkomsten zijn nagerekend met Python en SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De uitkomsten zijn nagerekend met Python en SymPy (opnieuw op 1 december 2026, 351 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

@@ -62,7 +62,7 @@ def statisch():
         for js in ["app.js", "plannen.js", "sw.js"]:
             r = subprocess.run([node, "--check", str(SERVER / "public_html" / js)], capture_output=True, text=True)
             meld(f"node --check {js}", r.returncode == 0, r.stderr)
-    for naam in ["boeken.json", "laatste.json"]:
+    for naam in ["boeken.json", "laatste.json", "zoek.sqlite"]:
         meld(f"app/{naam} bestaat (maak.py)", (SERVER / "app" / naam).is_file())
     # de app op het beginscherm: het manifest en zijn iconen (maak.py), de service worker en de link in index.html
     try:
@@ -84,6 +84,7 @@ def vrije_poort():
 
 
 MAILMAP = [None]
+DBPAD = [None]  # de databank van de lopende testserver (om een klas te laten verlopen)
 
 
 def mails():
@@ -128,6 +129,7 @@ def start_server():
     config = tmp / "config.php"
     (tmp / "mail").mkdir()  # de mails van de server komen hier als bestand (mailmap), zie mails()
     MAILMAP[0] = tmp / "mail"
+    DBPAD[0] = tmp / "test.sqlite"
     config.write_text("<?php\nreturn ['databank' => __DIR__ . '/test.sqlite', 'startcode' => '" + STARTCODE + "', 'mailmap' => __DIR__ . '/mail'];\n",
                       encoding="utf-8")
     poort = vrije_poort()
@@ -183,8 +185,9 @@ def api_tests(url):
     s, d = x("GET", "ik")
     meld("niet aangemeld: ik = null", s == 200 and d is None, d)
     s, gast = x("GET", "boeken")
-    meld("zonder account: boekenkast met alleen de editie handboek",
-         s == 200 and all(e["editie"] == "handboek" for bk in gast["boeken"] for e in bk["edities"])
+    publiek = {"handboek", "oefenbundel", "oefenbundel-gesorteerd"}
+    meld("zonder account: boekenkast met alleen de publieke edities (handboek en oefenbundel)",
+         s == 200 and all(e["editie"] in publiek for bk in gast["boeken"] for e in bk["edities"])
          and any(bk["edities"] for bk in gast["boeken"]), gast if s != 200 else "")
     meld("zonder account: geen feedbacktellingen", s == 200 and all(bk["feedback"] is None for bk in gast["boeken"]))
     s, d = x("GET", "feedback?niveau=algemeen")
@@ -225,12 +228,26 @@ def api_tests(url):
     meld("zonder account: PDF van het handboek", s == 200 and pdf[:4] == b"%PDF", pdf[:40])
     s, v0 = x("GET", f"versie/{ed['handboek']}")
     meld("zonder account: versie van het handboek", s == 200 and v0["editie"] == "handboek", v0)
-    andere = next((hh for e, hh in ed.items() if e != "handboek"), None)
+    andere = next((hh for e, hh in ed.items() if e not in ("handboek", "oefenbundel", "oefenbundel-gesorteerd")), None)
     if andere:
         s, _ = x("GET", f"pdf/{andere}", ruw=True)
         meld("zonder account: geen PDF van de andere edities", s == 401)
         s, _ = x("GET", f"versie/{andere}")
         meld("zonder account: geen versie van de andere edities", s == 401)
+    # de oefenbundel: beide versies publiek, de antwoorden alleen met account
+    bundel = next((bk for bk in gast["boeken"] if any(e["editie"] == "oefenbundel" for e in bk["edities"])), None)
+    if meld("zonder account: een handboek met een oefenbundel (maak.py)", bundel is not None,
+            "bouw eerst een oefenbundel, bv. python Opmaak/maak-pdf.py 4/Analyse/Integralen --versie oefenbundel"):
+        gast_ed = {e["editie"] for e in bundel["edities"]}
+        s, pdf = x("GET", f"pdf/{next(e['hash'] for e in bundel['edities'] if e['editie'] == 'oefenbundel')}", ruw=True)
+        meld("zonder account: PDF van de oefenbundel", s == 200 and pdf[:4] == b"%PDF" and "oefenbundel-gesorteerd" in gast_ed, pdf[:40])
+        s, d = l("GET", "boeken")
+        mee = next(bk for bk in d["boeken"] if bk["sleutel"] == bundel["sleutel"])
+        ant = next((e["hash"] for e in mee["edities"] if e["editie"] == "oefenbundel-antwoorden"), None)
+        meld("met account: de antwoorden van de oefenbundel", ant is not None and "oefenbundel-antwoorden" not in gast_ed, mee["edities"])
+        if ant:
+            s, _ = x("GET", f"pdf/{ant}", ruw=True)
+            meld("zonder account: geen PDF van de antwoorden van de oefenbundel", s == 401)
     s, _ = l("GET", "versie/../../app/config")
     meld("ongeldige versie geweigerd", s == 404)
     s, f1 = l("POST", "feedback", {"niveau": "plek", "versie": h, "pagina": min(5, v["paginas"]), "rect": [0.1, 0.2, 0.6, 0.3],
@@ -318,8 +335,11 @@ def api_tests(url):
     an = next((g for g in d["gebruikers"] if g["email"] == "an@voorbeeld.be"), None) if s == 200 else None
     meld("beheer: accounts en open codes", bool(an) and len(d["codes"]) == 1, d)
     werkplan_tests(b, l)
+    zoek_tests(url, gast)
     profiel_tests(b, l, x, bks)
     sleutel_tests(url, b, l, f1, f2)
+    claim_tests(url, b, l, f1)
+    klas_token = klas_tests(url, b, l, x, bks)
     s, d = b("POST", f"beheer/herstel/{an['id']}")
     herstel = d.get("code") if s == 200 else None
     meld("herstelcode", bool(herstel), d)
@@ -333,10 +353,177 @@ def api_tests(url):
     s, d = b("PATCH", f"beheer/gebruiker/{an['id']}", {"actief": False})
     s2, d2 = l("GET", "ik")
     meld("geblokkeerd account is afgemeld", s == 200 and d2 is None, d2)
+    if klas_token:
+        s, d = x("GET", f"klas/{klas_token}")
+        meld("klas: de klaslink van een geblokkeerd account werkt niet meer", s == 404, d)
     for _ in range(10):
         x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "fout"})
     s, d = x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "geheim-wachtwoord"})
     meld("snelheidsrem na 10 mislukte aanmeldingen", s == 429, d)
+
+
+def klas_tests(url, b, l, x, bks):
+    """Mijn klassen en de klaslink (trap 1 van de klasomgeving): l is de leerkracht, b een andere leerkracht (hier de
+    beheerder), x een leerling zonder account. Geeft het token van een klas die blijft bestaan (voor de test met een
+    geblokkeerd account)."""
+    import datetime
+    import re
+    import sqlite3
+    vol = [bk for bk in bks["boeken"] if {e["editie"] for e in bk["edities"]} >= {"handboek", "leerkracht", "zelfstudie", "oplossingen", "uitwerkingen"}]
+    if len(vol) < 3:
+        meld("klas: drie handboeken met alle edities (maak.py)", False, len(vol))
+        return None
+    A, B, C = vol[0], vol[1], vol[2]
+    ed = lambda bk: {e["editie"]: e["hash"] for e in bk["edities"]}
+    eA, eB, eC = ed(A), ed(B), ed(C)
+    s, d = x("GET", "klassen")
+    meld("klas: Mijn klassen alleen met een account", s == 401, d)
+    rek = [{"sleutel": A["sleutel"], "edities": {"handboek": None, "oplossingen": "2099-01-01", "uitwerkingen": "2020-01-01"}},
+           {"sleutel": B["sleutel"], "edities": {"handboek": None}}]
+    s, k = l("POST", "klassen", {"naam": "5B wiskunde", "koepel": "KOV", "rek": rek})
+    nu = datetime.date.today()
+    einde = f"{nu.year + (1 if nu.month >= 7 else 0)}-09-01"
+    meld("klas: maken, met een lange willekeurige link en actief tot 1 september", s == 200 and re.fullmatch(r"[0-9a-f]{32}", k.get("token", ""))
+         and k["link"].endswith("/#/klas/" + k["token"]) and k["status"] == "actief" and k["actief_tot"].startswith(einde), k)
+    if s != 200:
+        return None
+    meld("klas: rek in volgorde, met edities en datums", [r["sleutel"] for r in k["rek"]] == [A["sleutel"], B["sleutel"]]
+         and k["rek"][0]["edities"] == {"handboek": None, "oplossingen": "2099-01-01", "uitwerkingen": "2020-01-01"}, k["rek"])
+    for naam, slecht in [("de leerkrachtenversie", {"leerkracht": None}), ("een onbekende editie", {"x": None}), ("een ongeldige datum", {"handboek": "2027-02-30"})]:
+        s, d = l("POST", "klassen", {"naam": "Fout", "rek": [{"sleutel": A["sleutel"], "edities": slecht}]})
+        meld(f"klas: {naam} geweigerd bij het maken", s == 400, d)
+    s, d = l("PATCH", f"klassen/{k['id']}", {"rek": [{"sleutel": A["sleutel"], "edities": ["handboek", "leerkracht"]}]})
+    meld("klas: de leerkrachtenversie geweigerd bij het bewerken", s == 400, d)
+    s, d = l("POST", "klassen", {"naam": "Fout", "rek": [{"sleutel": "bestaat/niet", "edities": {}}]})
+    meld("klas: onbekend handboek geweigerd", s == 400, d)
+    s, d = l("POST", "klassen", {"naam": " ", "rek": []})
+    meld("klas: naam verplicht", s == 400, d)
+    s, k = l("PATCH", f"klassen/{k['id']}", {"rek": list(reversed(rek))})
+    meld("klas: volgorde wijzigen", s == 200 and [r["sleutel"] for r in k["rek"]] == [B["sleutel"], A["sleutel"]], k)
+    t = k["token"]
+
+    # de leerling, zonder account
+    s, d = x("GET", f"klas/{t}")
+    boeken = d.get("boeken", []) if s == 200 else []
+    meld("klaslink: de leerling ziet het rek in de volgorde van de leerkracht", s == 200 and d["naam"] == "5B wiskunde"
+         and [bk["sleutel"] for bk in boeken] == [B["sleutel"], A["sleutel"]], d)
+    tekst = json.dumps(d, ensure_ascii=False)
+    meld("klaslink: geen naam of e-mailadres van de leerkracht", "An Leerkracht" not in tekst and "voorbeeld.be" not in tekst and "token" not in d, d)
+    a = boeken[1] if len(boeken) == 2 else {}
+    meld("klaslink: alleen de gekozen edities die open zijn, de rest met een datum", [e["editie"] for e in a.get("edities", [])] == ["handboek", "uitwerkingen"]
+         and a.get("straks") == [{"editie": "oplossingen", "label": "Oplossingen", "vanaf": "2099-01-01"}]
+         and all(e["editie"] != "leerkracht" for bk in boeken for e in bk["edities"]), a)
+    req = urllib.request.Request(f"{url}/api/index.php?r=klas/{t}", headers={"User-Agent": "Mozilla/5.0 (test)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        meld("klaslink: geen koekjes voor leerlingen", r.headers.get("Set-Cookie") is None, r.headers.get("Set-Cookie"))
+    s, v = x("GET", f"klas/{t}/versie/{eA['uitwerkingen']}")
+    meld("klaslink: de uitgewerkte oplossingen lezen (de leerkracht koos ze)", s == 200 and v["editie"] == "uitwerkingen" and v["verwerkt"] == [], v)
+    s, pdf = x("GET", f"klas/{t}/pdf/{eA['uitwerkingen']}", ruw=True)
+    meld("klaslink: PDF van een open editie", s == 200 and pdf[:4] == b"%PDF", pdf[:40])
+    s, pdf = x("GET", f"pdf/{eA['uitwerkingen']}", ruw=True)
+    meld("klaslink: zonder de klas blijft dezelfde PDF dicht", s == 401)
+    for naam, pad in [("de leerkrachtenversie (PDF)", f"pdf/{eA['leerkracht']}"), ("de leerkrachtenversie (versie)", f"versie/{eA['leerkracht']}"),
+                      ("een editie die nog niet open is", f"pdf/{eA['oplossingen']}"), ("een editie die de leerkracht niet koos", f"pdf/{eA['zelfstudie']}"),
+                      ("een handboek buiten het rek", f"pdf/{eC['handboek']}")]:
+        s, d = x("GET", f"klas/{t}/{pad}", ruw=True)
+        meld(f"klaslink: {naam} geweigerd", s == 403, d[:80] if isinstance(d, bytes) else d)
+    s, d = x("POST", "bezoek/lees", {"versie": eA["uitwerkingen"], "klas": t})
+    s2, d2 = x("POST", "bezoek/lees", {"versie": eA["leerkracht"], "klas": t})
+    meld("klaslink: de bezoekersteller telt een open editie, niet de leerkrachtenversie", s == 200 and s2 == 403, (d, d2))
+    s, d = x("GET", "klas/abc")
+    s2, d2 = x("GET", f"klas/{'0' * 32}")
+    meld("klaslink: onbekende link", s == 404 and s2 == 404 and "werkt niet" in d2.get("fout", ""), (d, d2))
+
+    # een andere leerkracht ziet en wijzigt de klas niet
+    s, d = b("GET", "klassen")
+    meld("klas: een andere leerkracht ziet ze niet", s == 200 and all(x2["id"] != k["id"] for x2 in d), d)
+    for m, pad, body in [("GET", "", None), ("PATCH", "", {"naam": "Van mij"}), ("POST", "/link", None), ("POST", "/actief", {"actief": False}),
+                         ("POST", "/kopie", None), ("DELETE", "", None)]:
+        s, d = b(m, f"klassen/{k['id']}{pad}", body)
+        meld(f"klas: een andere leerkracht kan niet {m} klassen/<id>{pad}", s == 404, d)
+    s, d = x("GET", f"klas/{t}")
+    meld("klas: na de pogingen van een ander ongewijzigd", s == 200 and d["naam"] == "5B wiskunde", d)
+
+    # nieuwe link, uitzetten, verlopen, kopiëren, wissen
+    s, k2 = l("POST", f"klassen/{k['id']}/link")
+    s1, d1 = x("GET", f"klas/{t}")
+    s2, d2 = x("GET", f"klas/{k2.get('token')}")
+    meld("klas: een nieuwe link maakt de oude ongeldig", s == 200 and k2["token"] != t and s1 == 404 and s2 == 200, (k2, d1))
+    s1, d1 = x("GET", f"klas/{t}/pdf/{eB['handboek']}", ruw=True)
+    meld("klas: ook de PDF via de oude link is dicht", s1 == 404)
+    t = k2["token"]
+    s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": False})
+    s2, d2 = x("GET", f"klas/{t}")
+    meld("klas: uitgezet, de link werkt niet", s == 200 and d["status"] == "uit" and s2 == 404, (d, d2))
+    s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": True})
+    s2, _ = x("GET", f"klas/{t}")
+    meld("klas: weer actief", s == 200 and d["status"] == "actief" and s2 == 200, d)
+    with sqlite3.connect(DBPAD[0]) as db:
+        db.execute("UPDATE klassen SET actief_tot = ? WHERE id = ?", (int(time.time()) - 60, k["id"]))
+    s, d = l("GET", f"klassen/{k['id']}")
+    s2, _ = x("GET", f"klas/{t}")
+    meld("klas: na 1 september inactief (schooljaar voorbij)", s == 200 and d["status"] == "verlopen" and s2 == 404, d)
+    s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": True})
+    s2, _ = x("GET", f"klas/{t}")
+    meld("klas: opnieuw activeren, tot de volgende 1 september", s == 200 and d["status"] == "actief" and d["actief_tot"].startswith(einde) and s2 == 200, d)
+    s, kk = l("POST", f"klassen/{k['id']}/kopie")
+    meld("klas: kopiëren, met hetzelfde rek en een eigen link", s == 200 and kk["id"] != k["id"] and kk["token"] != t
+         and kk["rek"] == d["rek"] and kk["naam"] == "5B wiskunde (kopie)", kk)
+    with sqlite3.connect(DBPAD[0]) as db:
+        db.execute("UPDATE klassen SET actief_tot = ? WHERE id = ?", (int(time.time()) - 366 * 86400, kk["id"]))
+    s, d = l("GET", "klassen")
+    meld("klas: een vol schooljaar inactief wordt gewist", s == 200 and [x2["id"] for x2 in d] == [k["id"]], d)
+    s, k3 = l("POST", "klassen", {"naam": "Weg", "koepel": "KOV", "rek": []})
+    s, d = l("DELETE", f"klassen/{k3['id']}")
+    s2, _ = x("GET", f"klas/{k3['token']}")
+    meld("klas: wissen", s == 200 and all(x2["id"] != k3["id"] for x2 in d) and s2 == 404, d)
+    s, d = l("POST", "klassen", {"naam": "Fout", "koepel": "XYZ", "rek": []})
+    meld("klas: onbekende koepel geweigerd", s == 400, d)
+    return t
+
+
+def zoek_tests(url, gast):
+    """Zoeken in de tekst van alle handboeken (GET zoek, app/zoek.sqlite van maak.py), zonder account. Een eigen klant:
+    de rem op het einde mag de rest niet hinderen."""
+    z = Klant(url)
+    q = lambda vraag, extra="": z("GET", f"zoek?q={urllib.parse.quote(vraag)}{extra}")
+    handboek = {bk["sleutel"]: e["hash"] for bk in gast["boeken"] for e in bk["edities"] if e["editie"] == "handboek"}
+    s, d = z("GET", "zoek/index")
+    meld("zoeken: de bron van de index", s == 200 and len(d.get("bron", "")) == 20 and int(d["paginas"]) > 0, d)
+    s, d = q("pr")
+    meld("zoeken: te kort geweigerd", s == 400 and "3" in d.get("fout", ""), d)
+    s, d = q("x" * 201)
+    meld("zoeken: te lang geweigerd", s == 400, d)
+    s, par = q("parabool")
+    ok = s == 200 and par["boeken"] and par["termen"] == ["parabool"]
+    treffers = [t for bk in par["boeken"] for t in bk["treffers"]] if ok else []
+    meld("zoeken: parabool, per handboek de treffers met pagina, sectie en fragment", ok and all(
+        bk["versie"] == handboek.get(bk["sleutel"]) and bk["titel"] and 1 <= len(bk["treffers"]) <= par["per_boek"] <= 5
+        and bk["aantal"] >= len(bk["treffers"]) for bk in par["boeken"]) and all(
+        isinstance(t["pagina"], int) and t["pagina"] > 0 and "parabool" in (t["fragment"] or "").lower() and len(t["fragment"]) < 260
+        for t in treffers) and any(t["hoofdstuk"] for t in treffers), par if s != 200 else treffers[:3])
+    meld("zoeken: de meeste treffers eerst, hoogstens 200", ok and [bk["aantal"] for bk in par["boeken"]] == sorted(
+        (bk["aantal"] for bk in par["boeken"]), reverse=True) and par["getoond"] == len(treffers) <= 200, par.get("getoond"))
+    s, en = q("Parabool  TOP")
+    meld("zoeken: twee woorden, allebei op de pagina (AND)", s == 200 and en["termen"] == ["parabool", "top"]
+         and 0 < en["paginas"] <= par["paginas"] and all(bk["sleutel"] in {b["sleutel"] for b in par["boeken"]} for bk in en["boeken"]), en)
+    s, d = q("parabool xyzzyqw")
+    meld("zoeken: een woord dat nergens staat, dan geen enkele pagina", s == 200 and d["boeken"] == [] and d["paginas"] == 0, d)
+    s, a = q("coëfficiënt")
+    s2, b = q("COEFFICIENT")
+    frag = [t["fragment"] for bk in a["boeken"] for t in bk["treffers"]] if s == 200 else []
+    meld("zoeken: zonder accenten en hoofdletters, het fragment met accenten", s == s2 == 200 and a["paginas"] > 0
+         and a["paginas"] == b["paginas"] and a["termen"] == ["coefficient"] and any("coëfficiënt" in f for f in frag), (a, b) if s != 200 else frag[:2])
+    s, d = q("xyzzyqwv")
+    meld("zoeken: niets gevonden", s == 200 and d["boeken"] == [] and d["paginas"] == 0, d)
+    s, d = q("50%_")
+    meld("zoeken: % en _ zijn gewone tekens", s == 200 and d["paginas"] == 0, d)
+    if ok:
+        een = par["boeken"][-1]["sleutel"]
+        s, d = q("parabool", "&in=" + urllib.parse.quote(een + "|bestaat/niet"))
+        meld("zoeken: alleen in de gekozen handboeken", s == 200 and [bk["sleutel"] for bk in d["boeken"]] == [een], d)
+    codes = [q("parabool")[0] for _ in range(40)]
+    meld("zoeken: rem na 30 zoekvragen per minuut", 429 in codes and codes.index(429) <= 30, codes)
 
 
 def werkplan_tests(b, l):
@@ -445,6 +632,54 @@ def herplaats_tests(k, l, f1):
     meld("herplaatsen: een leerkracht kan niet verplaatsen", s >= 400, d)
     s, d = k("GET", "logboek")
     meld("herplaatsen: in het logboek", s == 200 and any(x["actie"] == "verplaatst" and x["feedback"] == f1["id"] for x in d), d[:3] if s == 200 else d)
+
+
+def claim_tests(url, b, l, f1):
+    """Twee medewerkers met elk een sleutel: wie een handboek verwerkt, legt het vast (claims)."""
+    sl1 = b("POST", "beheer/sleutel", {"naam": "Eerste"})[1].get("sleutel")
+    sl2 = b("POST", "beheer/sleutel", {"naam": "Tweede"})[1].get("sleutel")
+    k1, k2, boek = Klant(url, sl1), Klant(url, sl2), f1["sleutel"]
+    b("POST", "feedback", {"niveau": "handboek", "sleutel": boek, "soort": "didactiek", "ernst": "klein",
+                           "tekst": "Een opmerking van het team, meteen goedgekeurd."})
+    s, d = k1("POST", "claim", {"boek": boek})
+    meld("claim: een handboek vastleggen", s == 200 and [c["boek"] for c in d] == [boek] and d[0]["naam"] == "Eerste", d)
+    s, d = k1("POST", "claim", {"boek": boek, "uren": 2})
+    meld("claim: dezelfde sleutel mag verlengen", s == 200 and len(d) == 1, d)
+    s, d = k2("POST", "claim", {"boek": boek})
+    meld("claim: een andere sleutel botst, met wie en tot wanneer", s == 409 and "Eerste" in (d or {}).get("fout", ""), d)
+    s, d = k2("POST", "claim", {"boek": "bestaat/niet"})
+    meld("claim: onbekend handboek", s == 404, d)
+    s, d = b("GET", "beheer/claims")
+    meld("claim: de beheerder ziet wie bezig is", s == 200 and [c["naam"] for c in d] == ["Eerste"], d)
+    s, d = l("GET", "beheer/claims")
+    meld("claim: een leerkracht niet", s == 403, d)
+    s, d = k2("DELETE", "claim", {"boek": boek})
+    meld("claim: een ander kan niet vrijgeven", s == 200 and len(d) == 1, d)
+    # feedback.py: haal <handboek> legt vast, en stopt als een ander bezig is; vrij geeft vrij
+    uit = Path(tempfile.mkdtemp(prefix="axiomath-claim-"))
+    script = [sys.executable, "-P", str(HIER.parent / "feedback.py")]
+    env2 = dict(os.environ, AXIOMATH_URL=url, AXIOMATH_SLEUTEL=sl2, AXIOMATH_UIT=str(uit), PYTHONIOENCODING="utf-8")
+    titel = (boek_van(b, boek) or {}).get("titel") or boek
+    r = subprocess.run(script + ["haal", titel], env=env2, capture_output=True, text=True, encoding="utf-8")
+    meld("feedback.py haal: stopt als een ander het handboek verwerkt", r.returncode != 0 and "Eerste" in r.stderr
+         and not (uit / "open.json").exists(), r.stdout + r.stderr)
+    env1 = dict(env2, AXIOMATH_SLEUTEL=sl1)
+    r = subprocess.run(script + ["vrij", titel], env=env1, capture_output=True, text=True, encoding="utf-8")
+    s, d = k2("GET", "claims")
+    meld("feedback.py vrij", r.returncode == 0 and s == 200 and d == [], r.stdout + r.stderr)
+    r = subprocess.run(script + ["haal", titel], env=env2, capture_output=True, text=True, encoding="utf-8")
+    s, d = k1("GET", "claims")
+    meld("feedback.py haal <handboek>: legt vast", r.returncode == 0 and s == 200 and [c["naam"] for c in d] == ["Tweede"], r.stdout + r.stderr)
+    r = subprocess.run(script + ["bezig"], env=env1, capture_output=True, text=True, encoding="utf-8")
+    meld("feedback.py bezig", r.returncode == 0 and "Tweede" in r.stdout, r.stdout + r.stderr)
+    shutil.rmtree(uit, ignore_errors=True)
+    for x in b("GET", "beheer/gebruikers")[1].get("sleutels", []):
+        b("DELETE", f"beheer/sleutel/{x['id']}")
+
+
+def boek_van(b, sleutel):
+    s, d = b("GET", "boeken")
+    return next((x for x in d.get("boeken", []) if x["sleutel"] == sleutel), None) if s == 200 else None
 
 
 def sleutel_tests(url, b, l, f1, f2):

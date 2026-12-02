@@ -26,7 +26,7 @@ aantal keer & 14 & 17 & 22 & 16 & 20 & 31 \\\hline
 \end{tikzpicture}}
 \end{probleem}
 
-\lkr{Leerplan Complementair (III-WiCo-d): LPD 50 (de chi-kwadraatverdeling gebruiken), met de wenk over de twee toetsen: past een experiment bij een veronderstelde verdeling (is een dobbelsteen zuiver?), en zijn twee categorische variabelen onafhankelijk? Voorkennis uit pakket 4: hypothesetoetsen met nulhypothese, p-waarde en significantieniveau, en de toets voor een proportie (Statistiek, hoofdstuk 3), de normale verdeling en standaardiseren (Statistiek, hoofdstuk 2), kruistabellen en onafhankelijke gebeurtenissen (Kansrekenen, hoofdstuk 2). Extra's buiten de wenken: de stelling $X^2 = z^2$ bij twee categorieën, de vrijheidsgraad die je verliest door een parameter te schatten (de Poissonfit van de paardentrappen uit hoofdstuk 2), en Fishers kritiek op de erwten van Mendel (opdracht). Dat $X^2$ bij benadering chi-kwadraatverdeeld is, bewijzen we niet: dat vraagt kansrekenen met meerdere variabelen tegelijk. Op de TI-84: \texttt{$\chi^2$cdf(a,b,vg)} in DISTR, \texttt{$\chi^2$GOF-Test} en \texttt{$\chi^2$-Test} in STAT, TESTS. Oudere toestellen (OS voor 2.30) hebben geen \texttt{$\chi^2$GOF-Test}: dan bereken je $X^2$ met lijsten, \texttt{sum((L1-L2)\^{}2/L2)}.}
+\lkr{\doelen[Complementair (III-WiCo-d)]{50} (de chi-kwadraatverdeling gebruiken), met de wenk over de twee toetsen: past een experiment bij een veronderstelde verdeling (is een dobbelsteen zuiver?), en zijn twee categorische variabelen onafhankelijk? Voorkennis uit pakket 4: hypothesetoetsen met nulhypothese, p-waarde en significantieniveau, en de toets voor een proportie (Statistiek, hoofdstuk 3), de normale verdeling en standaardiseren (Statistiek, hoofdstuk 2), kruistabellen en onafhankelijke gebeurtenissen (Kansrekenen, hoofdstuk 2). Extra's buiten de wenken: de stelling $X^2 = z^2$ bij twee categorieën, de vrijheidsgraad die je verliest door een parameter te schatten (de Poissonfit van de paardentrappen uit hoofdstuk 2), en Fishers kritiek op de erwten van Mendel (opdracht). Dat $X^2$ bij benadering chi-kwadraatverdeeld is, bewijzen we niet: dat vraagt kansrekenen met meerdere variabelen tegelijk. Op de TI-84: \texttt{$\chi^2$cdf(a,b,vg)} in DISTR, \texttt{$\chi^2$GOF-Test} en \texttt{$\chi^2$-Test} in STAT, TESTS. Oudere toestellen (OS voor 2.30) hebben geen \texttt{$\chi^2$GOF-Test}: dan bereken je $X^2$ met lijsten, \texttt{sum((L1-L2)\^{}2/L2)}.}
 
 Met een hypothesetoets uit de cursus Statistiek toets je één getal: een proportie of een gemiddelde. Maar een dobbelsteen heeft zes kansen, en een kruistabel heeft een vakje voor elke combinatie van twee kenmerken. Om zulke data in één keer te beoordelen, vat je alle afwijkingen samen in één getal, $X^2$. In dit hoofdstuk leer je hoe je dat getal maakt, welke kansverdeling het volgt als het model klopt, en hoe je er twee belangrijke toetsen mee uitvoert. Op het einde van de aanpassingstoets weet je of Lotte haar dobbelsteen mag weggooien.
 
@@ -43,11 +43,11 @@ Met een hypothesetoets uit de cursus Statistiek toets je één getal: een propor
 
 \subsection{Zes toetsen zijn er te veel}
 
-Waarom toets je niet gewoon elke zijde apart, zoals je met de binomiale verdeling leerde? Omdat je dan zes keer de kans neemt op een vals alarm. Bij een toets op niveau $\alpha = 0{,}05$ verwerp je een juiste nulhypothese in 5~\% van de gevallen. Doe je zes zulke toetsen, dan is de kans dat er minstens één alarm slaat, ongeveer $1 - 0{,}95^6 \approx 0{,}26$: bij een zuivere dobbelsteen dus in ongeveer een kwart van de proeven. (De zes toetsen zijn niet helemaal onafhankelijk, want de aantallen tellen samen op tot 120, maar de orde van grootte klopt.) Wat je nodig hebt, is één toets voor alle zijden samen, met één getal dat zegt hoe ver de hele tabel van het model afligt.
+Waarom toets je niet gewoon elke zijde apart, zoals je met de binomiale verdeling leerde? Omdat je dan zes keer de kans neemt op een vals alarm. Bij een toets op niveau $\alpha = 0{,}05$ verwerp je een juiste nulhypothese in 5~\% van de gevallen. Doe je zes zulke toetsen, dan is de kans dat er minstens één alarm slaat, ongeveer $1 - 0{,}95^6 \approx 0{,}26$, bij een zuivere dobbelsteen. (De zes toetsen zijn niet onafhankelijk, want de aantallen tellen op tot 120, maar de orde van grootte klopt.) Je hebt één toets nodig voor alle zijden samen: één getal dat zegt hoe ver de hele tabel van het model afligt.
 
 \subsection{De grootheid $X^2$}
 
-In de Verken probeerde je een paar maten. De som van de afwijkingen $O - E$ is altijd 0: de te grote en te kleine aantallen heffen elkaar op. Daarom neem je de kwadraten, zoals bij de variantie. En je deelt elk kwadraat door het verwachte aantal, omdat een afwijking van 6 meer zegt als je er maar 10 verwacht dan als je er 100 verwacht.
+Welke maat kies je? In de Verken was de som van de afwijkingen $O - E$ altijd 0: de te grote en te kleine aantallen heffen elkaar op. Daarom neem je de kwadraten, zoals bij de variantie. En je deelt elk kwadraat door het verwachte aantal: een afwijking van 6 zegt meer als je er 10 verwacht dan als je er 100 verwacht.
 
 \begin{theorie}
 Een experiment wordt $n$ keer herhaald, en elke uitkomst valt in één van $k$ \emph{categorieën}. In categorie $i$ is $O_i$ het \emph{waargenomen aantal} en $E_i$ het \emph{verwachte aantal} volgens het model. Heeft categorie $i$ in het model kans $p_i$, dan is $\formule{E_i = n\,p_i}$. De \emph{chi-kwadraatgrootheid} is
@@ -64,8 +64,7 @@ $X^2$ is 0 als elk aantal precies klopt, en groeit met elke afwijking, naar bove
 \begin{tabular}{|l|*{6}{c|}c|}\hline
 ogen & 1 & 2 & 3 & 4 & 5 & 6 & som \\\hline
 $O$ & 7 & 12 & 9 & 15 & 8 & 9 & 60 \\\hline
-$E$ & 10 & 10 & 10 & 10 & 10 & 10 & 60 \\\hline
-$O - E$ & $-3$ & $2$ & $-1$ & $5$ & $-2$ & $-1$ & $0$ \\\hline
+$O - E$ \ (met $E = 10$) & $-3$ & $2$ & $-1$ & $5$ & $-2$ & $-1$ & $0$ \\\hline
 $\frac{(O - E)^2}{E}$ & $0{,}9$ & $0{,}4$ & $0{,}1$ & $2{,}5$ & $0{,}4$ & $0{,}1$ & $4{,}4$ \\\hline
 \end{tabular}
 \end{center}
@@ -78,13 +77,12 @@ Dus $X^2 = 4{,}4$. De vier draagt het meest bij: $2{,}5$ van de $4{,}4$. Of $4{,
 \needspace{14\baselineskip}
 \subsection{Waarom delen door $E$?}
 
-Vergelijk twee situaties. In de eerste verwacht je 20 keer zes, en tel je er 30. In de tweede verwacht je 1000 keer zes bij 6000 worpen, en tel je er 1010. Beide keren is $O - E = 10$. Toch is de eerste afwijking opvallend en de tweede niet. Een binomiaal aantal met kleine kans $p$ heeft een standaardafwijking $\sqrt{np(1 - p)} \approx \sqrt{np} = \sqrt{E}$: ongeveer 4,5 in de eerste situatie en ongeveer 32 in de tweede. Een afwijking meet je dus in eenheden $\sqrt{E}$, en het kwadraat daarvan is $\frac{(O - E)^2}{E}$. Bij twee categorieën klopt dat zelfs exact.
+Vergelijk twee situaties. Je verwacht 20 zessen en telt er 30, of je verwacht 1000 zessen bij 6000 worpen en telt er 1010. Beide keren is $O - E = 10$, maar alleen de eerste afwijking is opvallend. Een binomiaal aantal met kleine kans $p$ heeft standaardafwijking $\sqrt{np(1 - p)} \approx \sqrt{np} = \sqrt{E}$: ongeveer 4,5 in de eerste situatie, 32 in de tweede. Een afwijking meet je dus in eenheden $\sqrt{E}$, en het kwadraat daarvan is $\frac{(O - E)^2}{E}$. Bij twee categorieën klopt dat zelfs exact.
 
 \begin{theorie}
 \begin{stelling}{Twee categorieën}
 Bij twee categorieën, succes met kans $p$ en mislukking met kans $1 - p$, en $X$ successen bij $n$ herhalingen, is
 
-\vspace{1mm}
 \qquad $\formule{X^2 = z^2}$ \quad met \quad $\formule{z = \dfrac{X - np}{\sqrt{np(1 - p)}}}$
 \end{stelling}
 
@@ -94,14 +92,13 @@ Er zijn $O_1 = X$ successen en $O_2 = n - X$ mislukkingen, met $E_1 = np$ en $E_
 \end{bewijs}
 \end{theorie}
 
-De $z$ is de z-score van het aantal successen, die je kent van de toets voor een proportie: hoeveel standaardafwijkingen $X$ van $np$ ligt. $X^2$ is dus een veralgemeend kwadraat van een z-score. De deling door $E$ is geen willekeurige keuze: ze maakt van elke afwijking een soort gestandaardiseerde afwijking.
+$X^2$ is dus het kwadraat van de z-score uit de toets voor een proportie: de deling door $E$ standaardiseert elke afwijking.
 
 \voorbeeld{}{Een munt valt 60 keer op kop bij 100 worpen. Bereken $X^2$ en $z$ voor het model van een eerlijke munt, en ga na dat $X^2 = z^2$.\label{vb:h4-z2}}{%
-\uitleg{Twee categorieën, kop en munt, met verwacht 50 en 50. Voor $z$ gebruiken we $\mu = np = 50$ en $\sigma = \sqrt{100 \cdot 0{,}5 \cdot 0{,}5} = 5$.}
+\uitleg{Verwacht: 50 keer kop en 50 keer munt. Voor $z$ is $\mu = np = 50$ en $\sigma = \sqrt{100 \cdot 0{,}5 \cdot 0{,}5} = 5$.}
 \begin{stappen}
-X^2 = \frac{(60 - 50)^2}{50} + \frac{(40 - 50)^2}{50} = 2 + 2 = 4 & Kop en munt dragen evenveel bij. \\[2.5ex]
-z = \frac{60 - 50}{5} = 2 & 60 ligt twee standaardafwijkingen boven 50. \\[2ex]
-z^2 = 4 = X^2 & Zoals de stelling zegt.
+X^2 = \frac{(60 - 50)^2}{50} + \frac{(40 - 50)^2}{50} = 2 + 2 = 4 & Kop en munt dragen evenveel bij. \\[1.5ex]
+z = \frac{60 - 50}{5} = 2, \quad z^2 = 4 = X^2 & Twee standaardafwijkingen boven 50, en $z^2 = X^2$.
 \end{stappen}}
 
 \begin{oefeningen}

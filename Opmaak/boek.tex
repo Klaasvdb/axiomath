@@ -21,12 +21,24 @@
 \newif\ifkernvaardigheden
 \def\soortkern{kernvaardigheden}\ifdefined\cursussoort\ifx\cursussoort\soortkern\kernvaardighedentrue\fi\fi
 \ifkernvaardigheden\def\opdrachtennaam{Oefenbundels}\fi
+% De oefenbundel (maak-pdf.py, Opmaak/oefenbundel.py): \oefenbundel is door, gesorteerd of antwoorden.
+% De hoofdstukken komen dan uit gen/oefenbundel-<versie>/, met achteraan Gemengd.
+\newif\ifbundel
+\ifdefined\oefenbundel\bundeltrue\def\opdrachtennaam{Oefenbundel}\fi
 
 \input{\hoofdmap Opmaak/opmaak}
 \input{gen/notatie} % maak-pdf.py zet notatie.tex van de bron in gen/
+\InputIfFileExists{gen/doelen}{}{} % \doelen per koepel (Opmaak/doelen.py)
 
 \ifleerkracht\renewcommand{\cursusondertitel}{Leerkrachtenversie}\fi
 \ifzelfstudie\renewcommand{\cursusondertitel}{Zelfstudie voor thuis}\fi
+\ifbundel
+  \ifdefstring{\oefenbundel}{gesorteerd}{\renewcommand{\cursusondertitel}{Oefenbundel, gesorteerd}}{\renewcommand{\cursusondertitel}{Oefenbundel}}
+  % Elk hoofdstuk van de bundel is één groot opdrachtendeel: felle tab en nummers. In de versie door elkaar
+  % geen balkjes: de moeilijkheid stijgt wel, maar de leerling ziet geen indeling.
+  \newcommand{\bundelhoofdstuk}{\global\opdrachtdeeltrue}
+  \ifdefstring{\oefenbundel}{door}{\renewcommand{\niveau}[1]{}}{}
+\fi
 
 \providecommand{\uitvoer}{cursus}
 \newif\ifcursus
@@ -35,32 +47,42 @@
 % Zie maak-pdf.py: gen/ bevat de hoofdstukken met de oefeningen uit de bank en de bewaarde
 % grafieken. Draai dat script dus eerst. \enkelhoofdstuk bouwt maar één hoofdstuk.
 \providecommand{\hoofdstukmap}{gen}
+\ifbundel\edef\hoofdstukmap{gen/oefenbundel-\oefenbundel}\fi
 \newcommand{\hoofdstuk}[2]{%
   \ifcsname enkelhoofdstuk\endcsname
-    \ifnum#1=\enkelhoofdstuk\relax\setcounter{chapter}{\numexpr#1-1\relax}\input{\hoofdstukmap/#2}\fi
+    \ifnum#1=\enkelhoofdstuk\relax\setcounter{chapter}{\numexpr#1-1\relax}\hoofdstukbestand{\hoofdstukmap/#2}\fi
   \else
-    \input{\hoofdstukmap/#2}%
+    \hoofdstukbestand{\hoofdstukmap/#2}%
   \fi}
+% Een hoofdstuk zonder oefeningen in de bundel heeft geen bestand: dat valt dan weg
+\newcommand{\hoofdstukbestand}[1]{\ifbundel\InputIfFileExists{#1}{}{}\else\input{#1}\fi}
 
 \begin{document}
 
 \ifcursus
+\ifbundel % eigen bestanden in gen/: de antwoorden van de bundel bouwen beide versies samen
+\Opensolutionfile{oplossingen}[gen/oefenbundel-\oefenbundel-oplossingen]
+\Opensolutionfile{uitgewerkteoplossingen}[gen/oefenbundel-\oefenbundel-uitwerkingen]
+\else
 \Opensolutionfile{oplossingen}
 \Opensolutionfile{uitgewerkteoplossingen}
+\fi
 \fi
 
 \ifcursus\else
 \renewcommand{\cursusondertitel}{\ifdefstring{\uitvoer}{numeriek}{Numerieke oplossingen}{Uitgewerkte oplossingen}}
+\ifbundel\renewcommand{\cursusondertitel}{Oefenbundel: antwoorden}\fi
 \fi
 \maakomslag
 
 \ifcursus
 
 \inhoudstafel
-\input{\hoofdmap Opmaak/zo-werk-je}
+\ifbundel\input{\hoofdmap Opmaak/zo-werk-je-bundel}\else\input{\hoofdmap Opmaak/zo-werk-je}\fi
 \clearpage % voor de teller van het hoofdstuk verandert: deze pagina krijgt geen tab
 
 \cursushoofdstukken
+\ifbundel\ifcsname enkelhoofdstuk\endcsname\else\InputIfFileExists{\hoofdstukmap/gemengd}{}{}\fi\fi
 
 \Closesolutionfile{oplossingen}
 \Closesolutionfile{uitgewerkteoplossingen}
@@ -77,6 +99,20 @@
 
 \else
 
+\ifbundel
+% De antwoorden van beide versies van de oefenbundel, elk met hun eigen nummers
+\chapter*{Antwoorden: door elkaar}
+\noindent{\small De nummers van \textit{Oefenbundel}, met de opgaven door elkaar.}
+\begin{multicols}{2}
+\input{gen/oefenbundel-door-oplossingen}
+\end{multicols}
+\clearpage
+\chapter*{Antwoorden: gesorteerd}
+\noindent{\small De nummers van \textit{Oefenbundel, gesorteerd}, met de opgaven per soort.}
+\begin{multicols}{2}
+\input{gen/oefenbundel-gesorteerd-oplossingen}
+\end{multicols}
+\else
 \ifdefstring{\uitvoer}{numeriek}{%
 \chapter*{Numerieke oplossingen}
 \begin{multicols}{2}
@@ -86,6 +122,7 @@
 \chapter*{Uitgewerkte oplossingen}
 \input{uitgewerkteoplossingen}
 }
+\fi
 
 \fi
 

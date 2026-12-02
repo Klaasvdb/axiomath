@@ -1,17 +1,17 @@
 # Getaltheorie: handboek
 
-Cursus voor pakket 4 (B+S''), als uitbreiding: bij KOV hoort ze bij het leerplan Complementair (III-WiCo-d, rubriek 4.4.4, LPD 35) voor richtingen met meer dan 6 uur wiskunde. Volgens de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md). Alle opgaven zijn eigen werk. De omslag is *De ambassadeurs* van Hans Holbein de Jonge (1533, publiek domein): op de onderste plank ligt een rekenboek voor kooplieden van Peter Apian, opengeslagen bij het delen. De voorkant komt uit `Ontwerp/voorkanten/` (motief `getaltheorie`: het algoritme van Euclides voor 91 en 35 als rechthoek vol vierkanten).
+Cursus voor pakket 4 (B+S''), als uitbreiding: bij KOV hoort ze bij het leerplan Complementair (III-WiCo-d, rubriek 4.4.4, LPD 35) voor richtingen met meer dan 6 uur wiskunde. Bij GO! zijn hoofdstuk 1-3 verplichte leerstof (WD3_06.08.01: deelbaarheid, Euclidische deling, modulorekenen, priemfactoren); hoofdstuk 4 is daar uitbreiding. Volgens de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md). Alle opgaven zijn eigen werk. De omslag is *De ambassadeurs* van Hans Holbein de Jonge (1533, publiek domein): op de onderste plank ligt een rekenboek voor kooplieden van Peter Apian, opengeslagen bij het delen. De voorkant komt uit `Ontwerp/voorkanten/` (motief `getaltheorie`: het algoritme van Euclides voor 91 en 35 als rechthoek vol vierkanten).
 
-**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan één keer voor alle pakketten in [cursussen/Getaltheorie/](<../../../cursussen/Getaltheorie/>). Wat maar voor sommige pakketten geldt, staat daar in `\alleenvoor` (zie [Opmaak/pakketten.py](<../../../../../Opmaak/pakketten.py>)). Deze map kiest de hoofdstukken in `handboek.tex`.
+**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan één keer voor alle pakketten in [cursussen/Getaltheorie/](<../../../cursussen/Getaltheorie/>). De README daar beschrijft de tweede versie (2 dec 2026) in detail. Wat maar voor sommige pakketten geldt, staat daar in `\alleenvoor` (zie [Opmaak/pakketten.py](<../../../../../Opmaak/pakketten.py>)). Deze map kiest de hoofdstukken in `handboek.tex`.
 
 Elk hoofdstuk begint met een blok Probleem; de theorie ontstaat uit dat probleem, en een voorbeeld "Terug naar het probleem" lost het op.
 
 | Hoofdstuk | Bestand | Probleem | Leerplan | Status |
 |---|---|---|---|---|
-| 1. Deelbaarheid | `hoofdstukken/01-deelbaarheid.tex` | met maatbekers van 91 ml en 35 ml: kun je 7 ml afmeten, en 10 ml? | LPD 35: Euclides, Bachet-Bézout | eerste versie, leerkracht moet nalezen |
-| 2. Priemgetallen | `hoofdstukken/02-priemgetallen.tex` | waarom zou een cyclus van 17 jaar cicaden beschermen tegen roofdieren? | LPD 35: oneindig veel priemgetallen, unieke factorisatie | eerste versie, leerkracht moet nalezen |
-| 3. Modulorekenen | `hoofdstukken/03-modulorekenen.tex` | klopt het controlegetal van een rekeningnummer, welke fouten ziet het, en vind je een onleesbaar cijfer terug? | LPD 35: modulorekenen, Chinese reststelling | eerste versie, leerkracht moet nalezen |
-| 4. Fermat, Wilson en RSA | `hoofdstukken/04-fermat-wilson-rsa.tex` | hoe ontcijfert Tom een getal dat met een openbare sleutel versleuteld is, en waarom kan een ander dat niet? | LPD 35: kleine stelling van Fermat, Wilson, RSA | eerste versie, leerkracht moet nalezen |
+| 1. Deelbaarheid | `hoofdstukken/01-deelbaarheid.tex` | met maatbekers van 91 ml en 35 ml: kun je 7 ml afmeten, en 10 ml? | LPD 35: Euclides, Bachet-Bézout | tweede versie, leerkracht moet nalezen |
+| 2. Priemgetallen | `hoofdstukken/02-priemgetallen.tex` | waarom zou een cyclus van 17 jaar cicaden beschermen tegen roofdieren? | LPD 35: oneindig veel priemgetallen, unieke factorisatie | tweede versie, leerkracht moet nalezen |
+| 3. Modulorekenen | `hoofdstukken/03-modulorekenen.tex` | klopt het controlegetal van een rekeningnummer, welke fouten ziet het, en vind je een onleesbaar cijfer terug? | LPD 35: modulorekenen, Chinese reststelling | tweede versie, leerkracht moet nalezen |
+| 4. Fermat, Wilson en RSA | `hoofdstukken/04-fermat-wilson-rsa.tex` | hoe ontcijfert Tom een getal dat met een openbare sleutel versleuteld is, en waarom kan een ander dat niet? | LPD 35: kleine stelling van Fermat, Wilson, RSA | tweede versie, leerkracht moet nalezen |
 
 ## Inhoud
 
@@ -43,4 +43,10 @@ py -3.13 -P Opmaak/maak-pdf.py 4/Algebra/Getaltheorie --hoofdstuk 3
 
 ## Controle
 
-Op 23 nov 2026 gebouwd (alle versies, zonder fouten, `??` of Overfull boven 2 pt) en steekproefsgewijs bekeken. De voorbeelden en de antwoorden van de oefeningen zijn nagerekend met Python/SymPy (resten, inversen, Chinese reststelling, RSA-sleutels en machten, ontbindingen, delers). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. De leerkracht moet de opgaven nog nalezen.
+Op 23 nov 2026 gebouwd en steekproefsgewijs bekeken (eerste versie). Op 2 dec 2026 de tweede versie: elk hoofdstuk nagelopen tegen de ontwerpregels, alle versies gebouwd (ook de leerkrachtenversie voor GO!), zonder `!`, `undefined`, `??` of Overfull boven 2 pt, en elke pagina van het handboek bekeken, met steekproeven van de andere versies. Handboek 71 pagina's, leerkrachtenversie 77, zelfstudie 80. Alle antwoorden, voorbeelden en getallen in de theorie zijn nagerekend met Python/SymPy (231 inhoudelijke controles, 1029 gelijkheden en 268 congruenties uit de LaTeX); drie fouten verbeterd (voorbeeld 10 van H1 had twee oplossingen, een *Nu jij* van H1, een congruentie in opdracht 14 van H4). Zie de [README van de bron](<../../../cursussen/Getaltheorie/README.md>). Feedback van leerkrachten op axiomath.be niet opgehaald (geen sleutel). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+
+## Na te kijken
+
+- **Nalezen door een leerkracht**, met eerst de open feedback op axiomath.be (skill `feedback-verwerken`).
+- **Feiten en jaartallen uit het geheugen** die niet online nagekeken zijn: de lijst staat in de README van de bron.
+- **Pagina's met veel wit** zijn alleen nog het einde van een sectie (handboek pagina 9, 16, 27, 32, 44, 62).

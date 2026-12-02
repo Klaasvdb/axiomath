@@ -1,0 +1,158 @@
+%----------------------------------------------------------------------------------------
+% REKENEN MET MATRICES. Alle opgaven zijn eigen werk.
+%
+% Een hoofdstuk kernvaardigheden (ontwerpregels, deel Kernvaardigheden): beknopte theorie, daarna drill.
+% Labels van dit hoofdstuk beginnen met h6-.
+% Pakketten (zie de README van de bron): Matrices staat in elk pakket in het 5de jaar (in Basis als keuzedoel K3).
+% Optellen, met een getal vermenigvuldigen, transponeren, het product en machten in elk pakket. Stelsels met
+% Gauss-Jordan (h6-o6, h6-o7, h6-t4) voor 2-4 (hoofdstuk 2 van Matrices), determinant, inverse en
+% matrixvergelijkingen (h6-o8 tot h6-o10, h6-t5) alleen voor 4 (hoofdstuk 3).
+% Het voorstel in de TODO had hier "vectoren en coördinaten": geen handboek van het 5de jaar van pakket 1-4 heeft
+% vectoren (Ruimtemeetkunde is pakket 4, 6de jaar). Rekenen met matrices staat wel in elk pakket in het 5de jaar.
+%----------------------------------------------------------------------------------------
+
+\mychapter{6}{Rekenen met matrices}
+
+\lkr{Herhaling van Matrices: rekenen met matrices (hoofdstuk 1)\alleenvoor{2,3,4}{ en stelsels met de methode van Gauss-Jordan (hoofdstuk 2)}\alleenvoor{4}{, de inverse en de determinant (hoofdstuk 3)}.\alleenvoor{1}{ In Basis is Matrices keuzedoel K3: wie het niet kiest, slaat dit hoofdstuk over.} De laatste bundel is uitdagend. Laat leerlingen kiezen: wie een bundel vlot maakt, springt naar de volgende.}
+
+\section{Wat je moet kennen}
+
+\begin{theorie}
+\begin{minipage}[t]{.5\linewidth}
+\vspace{0pt}
+Een $m \times n$-matrix heeft $m$ rijen en $n$ kolommen.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Som}} en \textbf{\textcolor{accent}{veelvoud}}: element per element, alleen bij dezelfde dimensie.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Getransponeerde}} $A\tr$: de rijen van $A$ worden de kolommen.
+
+\vspace{1mm}
+\textbf{\textcolor{accent}{Product}}: een $m \times n$-matrix maal een $n \times p$-matrix is een $m \times p$-matrix. Het element op rij $i$, kolom $j$ van $AB$ is rij $i$ van $A$ maal kolom $j$ van $B$:
+
+\vspace{1mm}
+\qquad $\formule{(AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj}}$
+
+\vspace{1mm}
+$\formule{A^2 = A \cdot A}$ \ ($A$ vierkant) \qquad $\formule{IA = AI = A}$ \qquad $\formule{(AB)\tr = B\tr A\tr}$
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}
+\vspace{0pt}
+\begin{alleenvoor}{2,3,4}
+\textbf{\textcolor{accent}{Gauss-Jordan.}} Breng de uitgebreide matrix met rijbewerkingen ($R_i \leftrightarrow R_j$, \ $R_i \to kR_i$ met $k \neq 0$, \ $R_i \to R_i + kR_j$) in rijgereduceerde vorm. Een rij $\um{ccc|c}{0 & 0 & 0 & c}$ met $c \neq 0$: strijdig. Minder spillen dan onbekenden (en niet strijdig): onbepaald.
+\end{alleenvoor}
+\begin{alleenvoor}{4}
+
+\vspace{1.5mm}
+$\formule{\det \km{a & b \\ c & d} = ad - bc}$
+
+\vspace{1mm}
+$\formule{\km{a & b \\ c & d}^{-1} = \dfrac{1}{ad - bc}\km{d & -b \\ -c & a}}$\\ (als $ad - bc \neq 0$)
+
+\vspace{1mm}
+$AX = B \iff X = \inv{A}B$\\ $XA = B \iff X = B\inv{A}$
+\end{alleenvoor}
+\begin{alleenvoor}{1}
+\textbf{\textcolor{accent}{De volgorde telt.}} In het algemeen is $AB \neq BA$, en soms bestaat maar één van beide.
+
+\vspace{1mm}
+De eenheidsmatrix $I$ heeft enen op de hoofddiagonaal en verder nullen.
+\end{alleenvoor}
+\end{minipage}
+\end{theorie}
+
+\textbf{Klassieke fouten.} Een product bereken je niet element per element: $(AB)_{12}$ is niet $a_{12}b_{12}$. De volgorde telt: $AB$ is meestal niet $BA$, en dus is $(A + B)^2 = A^2 + AB + BA + B^2$. Een product kan nul zijn zonder dat een factor nul is.
+
+\voorbeeld{}{Bereken $\km{2 & 0 & -1 \\ 1 & 3 & 2} \cdot \km{1 & 4 \\ -2 & 0 \\ 3 & 1}$.\label{vb:h6-product}}{%
+\begin{stappenbreed}
+2 \times 3 \text{ maal } 3 \times 2 \text{ geeft } 2 \times 2 & Het product bestaat: 3 kolommen, 3 rijen. \\
+\text{rij 1: } 2 \cdot 1 + 0 \cdot (-2) + (-1) \cdot 3 = -1, \quad 2 \cdot 4 + 0 \cdot 0 + (-1) \cdot 1 = 7 & Rij 1 maal kolom 1 en kolom 2. \\
+\text{rij 2: } 1 - 6 + 6 = 1, \quad 4 + 0 + 2 = 6 & Rij 2 maal kolom 1 en kolom 2. \\
+\km{-1 & 7 \\ 1 & 6}
+\end{stappenbreed}}
+
+\begin{alleenvoor}{2,3,4}
+\voorbeeld{}{Los op met de methode van Gauss-Jordan: \ $\stelsel{x + 2y &= 4}{3x - y &= 5}$\label{vb:h6-gauss}}{%
+\begin{stappenbreed}
+\um{cc|c}{1 & 2 & 4 \\ 3 & -1 & 5} \to \um{cc|c}{1 & 2 & 4 \\ 0 & -7 & -7} & $R_2 \to R_2 - 3R_1$: een nul onder de eerste spil. \\[3mm]
+\to \um{cc|c}{1 & 2 & 4 \\ 0 & 1 & 1} \to \um{cc|c}{1 & 0 & 2 \\ 0 & 1 & 1} & $R_2 \to -\tfrac17 R_2$, dan $R_1 \to R_1 - 2R_2$. \\[3mm]
+(x, y) = (2, 1) & Aflezen.
+\end{stappenbreed}}
+\end{alleenvoor}
+\begin{alleenvoor}{1}
+\voorbeeld{}{Bereken $A^2$ voor $A = \km{1 & 1 \\ -1 & 2}$.\label{vb:h6-macht}}{%
+\begin{stappenbreed}
+A^2 = \km{1 & 1 \\ -1 & 2} \cdot \km{1 & 1 \\ -1 & 2} & Een macht is een product: kwadrateer niet element per element. \\[3mm]
+= \km{1 - 1 & 1 + 2 \\ -1 - 2 & -1 + 4} = \km{0 & 3 \\ -3 & 3} & Rij maal kolom.
+\end{stappenbreed}}
+\end{alleenvoor}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\needspace{10\baselineskip}
+\oef{h6-o1}
+
+\needspace{8\baselineskip}
+\oef{h6-o2}
+
+\needspace{10\baselineskip}
+\oef{h6-o3}
+
+\needspace{10\baselineskip}
+\oef{h6-o4}
+
+\needspace{8\baselineskip}
+\oef{h6-o5}
+
+\needspace{10\baselineskip}
+\oef{h6-o6}
+
+\needspace{8\baselineskip}
+\oef{h6-o7}
+
+\needspace{8\baselineskip}
+\oef{h6-o8}
+
+\needspace{8\baselineskip}
+\oef{h6-o9}
+
+\needspace{8\baselineskip}
+\oef{h6-o10}
+
+\needspace{10\baselineskip}
+\oef{h6-o11}
+
+\needspace{12\baselineskip}
+\oef{h6-o12}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\needspace{14\baselineskip}
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h6-t1}
+
+\oef{h6-t2}
+
+\oef{h6-t3}
+
+\oef{h6-t4}
+
+\oef{h6-t5}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fzv{oef:h6-t1}{oef:h6-o1}%
+  \fv{oef:h6-t2}{vb:h6-product}{oef:h6-o3}%
+  \alleenvoor{1}{\fv{oef:h6-t3}{vb:h6-macht}{oef:h6-o4}}\alleenvoor{2,3,4}{\fzv{oef:h6-t3}{oef:h6-o4}}%
+  \alleenvoor{2,3,4}{\fv{oef:h6-t4}{vb:h6-gauss}{oef:h6-o6}}%
+  \alleenvoor{4}{\fzv{oef:h6-t5}{oef:h6-o9}}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: wanneer je matrices mag optellen en vermenigvuldigen, hoe je een element van $AB$ berekent, wat $A\tr$ en $I$ zijn,\alleenvoor{2,3,4}{ de drie rijbewerkingen en hoe je aan de rijgereduceerde vorm ziet of een stelsel bepaald, onbepaald of strijdig is,}\alleenvoor{4}{ de determinant en de inverse van een $2 \times 2$-matrix,} en drie klassieke fouten. Vergelijk daarna met het kader.
+\fi

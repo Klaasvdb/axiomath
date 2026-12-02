@@ -14,8 +14,10 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Analyse/Functies | 3de | LPD 15-19, 22 | gepland |
 | Meetkunde/Gelijkvormigheid | 3de | LPD 8 | gepland |
 | Data en onzekerheid/Statistiek | 3de | LPD 24-26 | gepland |
+| Kernvaardigheden 3de jaar | 3de | herhaling (drill) | eerste versie |
 | Algebra/Stelsels | 4de | LPD 20-21 | gepland |
 | Meetkunde/Driehoeksmeting | 4de | LPD 9-10 | gepland |
 | Meetkunde/Ruimtemeetkunde | 4de | LPD 11 | gepland |
 | Meetkunde/Vectoren | 4de | LPD 12 | gepland |
 | Discrete wiskunde/Telproblemen | 4de | LPD 23 | gepland |
+| Kernvaardigheden 4de jaar | 4de | herhaling (drill) | eerste versie |

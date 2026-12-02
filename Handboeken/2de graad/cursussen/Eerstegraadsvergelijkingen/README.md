@@ -1,6 +1,6 @@
 # Eerstegraadsvergelijkingen: bron
 
-Bron van het handboek Algebra/Eerstegraadsvergelijkingen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: eerste versie, getoetst aan het leerplan (24 november 2026), nog na te lezen.
+Bron van het handboek Algebra/Eerstegraadsvergelijkingen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
@@ -62,7 +62,21 @@ Pakket 1, 2 en 3 hebben dezelfde inhoud.
 
 Voor alle pakketten (sinds de toetsing): in H3 het voorbeeld met de bewegingsenergie (bij "Een kwadraat"; vroeger alleen pakket 4-5), de opdracht over bewegingsenergie, en een opdracht met de stelling van Pythagoras (formule gegeven in de opgave). Reden: de samenhang met formules uit de fysica en de wenk over Pythagoras. Het schema Fout? Herhaal kiest de testvragen per pakket met `\alleenvoor`.
 
+## Tweede versie (1 dec 2026)
+
+Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, alle vijf pakketten gebouwd en elke pagina van de handboeken van pakket 1, 4 en 5 bekeken (pakket 2 en 3 zijn op de voorkant na tekst voor tekst gelijk aan pakket 1), met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies.
+
+- **Hoofdstuk 1.** De opdrachten met "Los op" (nu 18 en 20 in pakket 1) stonden naast elkaar: `h1-o9` (zwembad) staat er nu tussen. Sectie 4 begint met een vraag. In opdracht `h1-o16` b (gelijkbenige driehoek) leken de labels $2x - 10$ onder de basis zijlengtes, terwijl het hoeken zijn: nu met boogjes en een gradenteken. Een paar zinnen zijn ingekort (onder meer in 1.1.3, 1.3.1 en voorbeeld *moestuin*) en de korte oefening `h1-aantal` staat in drie kolommen, zodat er geen bijna lege pagina's meer zijn na sectie 1 en 3 en voorbeeld *moestuin* niet meer een halve pagina openlaat.
+- **Hoofdstuk 2.** De rekenregels "Vermenigvuldig of deel je beide leden ... door" werden "Vermenigvuldig je beide leden ... met ..., of deel je ze erdoor". De figuur bij het stelsel van twee ongelijkheden (pakket 5) toonde alleen de uitkomst: nu de twee oplossingen boven elkaar en hun doorsnede op de as. De opdrachten van niveau 2 staan beter door elkaar (de zes vraagstukken stonden na elkaar, twee keer "Los op" naast elkaar). Sectie 1 begint met een vraag. In `h2-o12` en `h2-o13` stond een afgeronde grens ($x \geqslant 17{,}3$, $x \geqslant 71{,}7$; nu $17{,}33\ldots$ en $71{,}66\ldots$), in de antwoorden van `h2-o14` en `h2-t7` "vanaf meer dan" (nu "bij meer dan").
+- **Hoofdstuk 3.** Het theoriekader bij *omvormen* bevatte ook hoe je het doet (rekenregels, niet delen door 0): dat staat nu als uitleg onder het kader, dat alleen de definitie houdt. Op niveau 1 stonden vijf opdrachten "Vorm om naar de letter tussen haakjes" na elkaar: ze zijn samengevoegd tot twee gemengde bundels van 15 deelvragen, `h3-o1` (één of twee stappen, met de delen van `h3-o2`) en `h3-o4` (breuken, letter in de noemer, kwadraat, met de delen van `h3-o5` en `h3-o6`), met de context `h3-o3` ertussen; de ids `h3-o2`, `h3-o5` en `h3-o6` bestaan niet meer. Sectie 1 begint met een vraag. In het trapezium staat $h$ niet meer tegen de schuine zijde. Breuken in lopende tekst (`h3-o11`, `h3-o16`, `h3-o24`) met `\tfrac`: in `h3-o16` raakte de noemer de regel eronder.
+- **Nagerekend:** 458 controles met SymPy en Python (scratchpad, niet in de repo): 231 deelvragen automatisch uit de LaTeX van opgave en antwoord (vergelijkingen, ongelijkheden, dubbele ongelijkheden en stelsels als interval, omgevormde formules door ze in te vullen in de opgave), de rest met een eigen berekening per oefening (vraagstukken, parameters voor 25 waarden van de parameter, afrondingen, contexten), en de getallen in de voorbeelden, de tabellen en de figuren (balansen, grafiek van de fitnesszalen en van Celsius-Fahrenheit, de hoeken van de driehoek in `h1-o16`). Alle antwoorden en uitwerkingen klopten; alleen de twee afgeronde grenzen hierboven waren onnauwkeurig. Het bewijs in `h2-o24` is nagelezen.
+- De noten voor de leerkracht gebruikten al `\doelen{…}`. Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt.
+
 ## Na te kijken
+
+- **Nalezen door een leerkracht:** de tekst en de opgaven, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is bij deze tweede versie niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
+- **Nummers van de opdrachten** zijn veranderd (herschikt en in hoofdstuk 3 samengevoegd); de ids blijven, behalve de drie samengevoegde.
+- **Pagina's met witruimte die blijft:** het einde van een sectie (de volgende begint op een nieuwe pagina), vooral na sectie 2.2 en 3.2 (in pakket 1-3 en 4 een halve pagina), en in pakket 4 staat het schema *Fout? Herhaal* van hoofdstuk 2 alleen bovenaan een pagina. In de bundel `h3-o4` liggen de rijen met breuken dicht op elkaar (drie kolommen).
 
 Beslist door het leerplan (24 november 2026):
 
@@ -86,4 +100,4 @@ Open (het leerplan beslist het niet):
 
 ## Controle
 
-Alle vergelijkingen, ongelijkheden en omvormingen zijn nagerekend met SymPy, de afgeronde getallen met Python. Bewijzen, uitlegvragen en zelf te bedenken vergelijkingen zijn niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle vergelijkingen, ongelijkheden en omvormingen zijn twee keer nagerekend: bij de eerste versie, en op 1 december 2026 opnieuw (zie *Tweede versie*). Bewijzen, uitlegvragen en zelf te bedenken vergelijkingen zijn niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

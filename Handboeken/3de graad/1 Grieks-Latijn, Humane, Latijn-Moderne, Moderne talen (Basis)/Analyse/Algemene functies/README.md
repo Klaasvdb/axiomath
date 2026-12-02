@@ -8,9 +8,9 @@ Cursus voor pakket 1 (Basis), LPD 5-6 (met de transformaties voor LPD 9 en 12, e
 
 | Hoofdstuk | Bestand | Leerplan Basis | Status |
 |---|---|---|---|
-| 1. Functies en hun eigenschappen | `hoofdstukken/01-eigenschappen.tex` | LPD 5, 6 (en 4) | eerste versie, afgestemd op Basis, nog na te lezen |
-| 2. Transformaties van grafieken | `hoofdstukken/02-transformaties.tex` | voorbereiding op LPD 9 en 12 | eerste versie, afgestemd op Basis, nog na te lezen |
-| 3. Inverse functies | `hoofdstukken/03-samenstellen-inverse.tex` | voorbereiding op keuzedoel K1 | eerste versie, afgestemd op Basis, nog na te lezen |
+| 1. Functies en hun eigenschappen | `hoofdstukken/01-eigenschappen.tex` | LPD 5, 6 (en 4) | tweede versie |
+| 2. Transformaties van grafieken | `hoofdstukken/02-transformaties.tex` | voorbereiding op LPD 9 en 12 | tweede versie |
+| 3. Inverse functies | `hoofdstukken/03-samenstellen-inverse.tex` | voorbereiding op keuzedoel K1 | tweede versie |
 
 ## Leerplan
 
@@ -28,13 +28,25 @@ Cursus voor pakket 1 (Basis), LPD 5-6 (met de transformaties voor LPD 9 en 12, e
 
 Aantallen in pakket 1 (korte oefeningen, opdrachten, Koppel, Test jezelf): hoofdstuk 1: 11, 19, 1, 8; hoofdstuk 2: 12, 20, 2, 6; hoofdstuk 3: 6, 11, 2, 5. In pakket 4: 14, 26, 3, 7; 12, 24, 3, 7; 11, 24, 3, 7. Het handboek telt 49 pagina's (voorheen 60).
 
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels, alle vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. *Grafisch vóór algebraïsch* (1 dec 2026) is behouden. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Leerplannoten:** de noot voor de leerkracht van H1, H2 en H3 begint met `\doelen{…}` in plaats van *Leerplan … LPD …* met de hand (pakket 1, H3: `\doelen{K1}`, het keuzedoel, zonder GO!-doel).
+- **H1:** sectie 1.5 (even en oneven) begint met een vraag; *vóór* $t = 0$ (stond *voor*); *zodat je ze kunt aantonen* alleen nog in pakket 3 en 4 (met de definitie); het antwoord van de Nu jij bij het verloop noemde *absoluut* vóór dat begrip en vergat het minimum op de rand; de werkwijze en het voorbeeld bij het bereik berekenen korter, zodat in pakket 4 geen pagina met één oefening overblijft (59 pagina's, was 60); in opdracht *een functie ontwerpen* verwees d naar een opdracht die pakket 2 niet heeft; tekenreeks $-2, 0, 2$ met een gewoon minteken.
+- **H2:** sectie 2.1 begint met een vraag; de tabel met de basisfuncties heeft een raster; twee deelvragen van de drill *transformatie herkennen* waren hetzelfde als een voorbeeld of een korte oefening (nu $\frac1x - 4$ en $\sqrt{x - 5} + 1$).
+- **H3:** de korte oefening *heeft de functie een inverse?* stond onderaan een pagina zonder haar figuren; het antwoord van *injectief bewijzen* c verwees naar *de vorige opdracht*.
+- **Figuren:** krommen die boven of onder het rooster uitliepen (voorbeeld $f(2x)$ en voorbeeld *voorschrift* in H2, de opgave met $\frac14x^4 - 2x^2$, een verschoven $x^3$, de uitwerking van *absolute waarde buiten en binnen*), en de getallen op de tijdas die op de kromme stonden (Verken H1, Probleem H2).
+- **Nagerekend:** 257 controles met SymPy (domeinen, bereiken, nulwaarden, tekentabellen, extrema, inverses, samenstellingen, kwadraat afsplitsen, de getallen in voorbeelden en contexten) en 10 numerieke (de ICT-opgaven): geen rekenfout in de antwoorden. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
+
 ## Na te kijken
 
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel).
 - **Algebra uit de 2de graad die blijft:** de tekentabel van een ontbonden veelterm van graad 3 (voorbeeld 2, korte oefening, test), de top van een parabool met $-\frac{b}{2a}$, kwadraat afsplitsen in hoofdstuk 2 (Opwarmer, opdracht 25) en even en oneven aantonen met $f(-x)$ (sectie 1.5, met de veeltermen, opdrachten en test). Het leerplan Basis vraagt die kenmerken vooral op de grafiek; of de voorkennis uit het basisleerplan van de 2de graad (II-Wis-d) volstaat, is niet nagekeken.
 - **Basisfuncties $\sqrt{x}$, $|x|$ en $\frac1x$** (hoofdstuk 2 en 3) blijven als voorbeeld voor de transformaties en de inverse. Basis gebruikt de transformaties alleen bij $a^x$ en $\sin x$; een school kan zich daar ook tot parabolen beperken.
 - **Hoofdstuk 3 blijft vrij algebraïsch** (inverse van $\sqrt{x - 1}$, $3 - \frac1x$, domein beperken). K1 vraagt alleen de logaritmische functie als inverse van $a^x$. Een kortere versie (alleen terugdraaien, de spiegeling om $y = x$ en de grafiek) is mogelijk.
 - **ICT:** de werkwijzen noemen de TI-84 en GeoGebra; de schuifbalken bestaan alleen in GeoGebra (of een andere app). Niet getest op een toestel.
-- **Pagina 7** (einde van sectie 1.1) bevat maar één korte oefening, omdat elke sectie op een nieuwe pagina begint; in pakket 4 komt zo'n bijna lege pagina ook voor.
+- **Bijna lege pagina's** voor een nieuwe sectie (elke sectie begint op een nieuwe pagina), en in H3 voor *Terug naar het probleem* (een voorbeeld breekt niet): na te kijken of de leerkracht dat aanvaardt.
 
 ## PDF's
 
@@ -54,4 +66,4 @@ python Opmaak/maak-pdf.py "1/Analyse/Algemene functies"
 
 ## Controle
 
-De wiskunde van de bronversie is daar nagerekend (SymPy, NumPy). De nieuwe getallen voor pakket 1 (snijpunten en maxima bij de planten, de thee, het medicijn, de korte oefening en test met ICT, de temperatuur uit de Verken, de inverse van $x^3 + x$) zijn op 18 nov 2026 nagerekend in Python. Na het aanpassen gebouwd zonder ongedefinieerde verwijzingen en zonder `??` in de PDF's; de `gen/`-bestanden van pakket 2, 3 en 4 zijn identiek aan die van voor de aanpassing. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+De wiskunde van de bronversie is daar nagerekend (SymPy, NumPy). De nieuwe getallen voor pakket 1 (snijpunten en maxima bij de planten, de thee, het medicijn, de korte oefening en test met ICT, de temperatuur uit de Verken, de inverse van $x^3 + x$) zijn op 18 nov 2026 nagerekend in Python. Na het aanpassen gebouwd zonder ongedefinieerde verwijzingen en zonder `??` in de PDF's; de `gen/`-bestanden van pakket 2, 3 en 4 zijn identiek aan die van voor de aanpassing. Op 2 december 2026 alle antwoorden opnieuw nagerekend (257 controles met SymPy, 10 numerieke). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

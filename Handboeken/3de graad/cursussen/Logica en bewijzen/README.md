@@ -1,0 +1,37 @@
+# Logica en bewijzen: bron
+
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Logica en bewijzen, voor pakket 4 (B+S'') van de 3de graad, LPD 4 (wiskundige redeneringen beargumenteren en uitspraken bewijzen), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Alleen pakket 4 heeft dit handboek, dus er staat geen `\alleenvoor` in en geen `pakketten:`. Alle opgaven, contexten en figuren zijn eigen werk; er zijn geen prenten. Status: tweede versie (2 december 2026), nog na te lezen door een leerkracht.
+
+| Hoofdstuk | Bestand | Inhoud |
+|---|---|---|
+| 1. Uitspraken en kwantoren | `hoofdstukken/01-uitspraken.tex` | connectieven, De Morgan, implicatie met omgekeerde en contrapositie, nodig en voldoende, equivalentie, kwantoren en hun ontkenning |
+| 2. Bewijstechnieken | `hoofdstukken/02-bewijstechnieken.tex` | bewijzen lezen met zelfuitleg, rechtstreeks, gevallen, contrapositie, uit het ongerijmde ($\sqrt2$, oneindig veel priemgetallen), tegenvoorbeeld |
+| 3. Volledige inductie | `hoofdstukken/03-inductie.tex` | het principe, somformules, deelbaarheid, ongelijkheden, de toren van Hanoi |
+
+De afstemming op het leerplan staat in de [README van pakket 4](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Discrete wiskunde/Logica en bewijzen/README.md>).
+
+Eigen macro's in `notatie.tex`: `\N`, `\Z`, `\Q`, `\R`, de connectieven `\en`, `\of`, `\niet`, `\dan`, `\asa`, `\deelt`; de TikZ-stijl `verz` (eulerdiagram); `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij`.
+
+**Waarheidswaarden:** de cursus schrijft overal W (waar) en V (vals), met de rijen in de volgorde WW, WV, VW, VV. Logica in de 2de graad schrijft W en O (onwaar); welke afspraak voor beide graden geldt, is nog open (`TODO.md`).
+
+## Tweede versie (2 dec 2026)
+
+Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, het handboek gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboekversie bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel).
+
+- **Het probleem niet tussendoor (hoofdstuk 1 en 3).** In 1.1.1 stond *ook de belofte van de fietsenwinkel is zo'n bewering*: weg. Hoofdstuk 3 begon sectie 1 met *Terug naar het probleem* (lukt de toren van Hanoi met elk aantal schijven?) en haalde het principe uit het probleem. Nu vertrekt 3.1 van de eigen Verken (het patroon van de oneven getallen doorgeven), volgt het kader met het bewijs en de dominostenen, en daarna pas *Terug naar het probleem* als toepassing, met basisstap, inductiestap en besluit.
+- **Secties beginnen met een vraag:** 1.1, 1.3, 2.1.2, 2.5, 3.1, 3.2 en 3.3.
+- **De werkwijze na het voorbeeld (2.1.2).** De vier vragen van de zelfuitleg stonden als werkwijze vóór het voorbeeld; nu stelt het voorbeeld de vragen zelf, en vat de werkwijze ze daarna samen.
+- **Notatie:** voorbeeld 8 van hoofdstuk 1 schreef $4 \mid n$, terwijl *deelt* pas in hoofdstuk 2 gedefinieerd wordt (en in de 2de graad niet voorkomt): nu in woorden.
+- **Leerplannoot:** hoofdstuk 3 begint met `\doelen[B+S'']{4}` (er stond *Leerplan B+S'': … bij LPD 4* met de hand). De GO!-versie koppelt nu ook hoofdstuk 3.
+- **Opdrachten door elkaar:** opgaven met dezelfde vraag stonden naast elkaar en zijn van plaats gewisseld (ids ongewijzigd): `h2-o26`/`h2-o8` (twee keer *bewijs uit het ongerijmde*) en `h3-o28`/`h3-o7` (twee keer *deelbaar door*). In hoofdstuk 1 schoof `h1-o6` naar voren (zie bladspiegel).
+- **Nagerekend** (scripts in de scratchpad, niet in de repo): 286 controles van waarheidstabellen en waarheidswaarden door alle gevallen op te sommen (elke tabel in de hoofdstukken en de oefeningenbank: rijvolgorde en elke kolom; de antwoorden W, V, …; gelijkwaardigheden, De Morgan, contrapositie, het principe van het ongerijmde; de raadsels met ridders en leugenaars; de open zinnen), en 147 controles met SymPy en Python: elke somformule voor $n$ tot 24 én symbolisch (de som met `summation` en de inductiestap), elke deelbaarheid voor $n$ tot 59 en de algebra van elke inductiestap, de ongelijkheden tot een grens (met de plaats waar ze beginnen te gelden), de getallen van hoofdstuk 2 (deelbaarheid, priemgetallen, de kring met 26 spelers, de kalender, de driehoeksgetallen), de toren van Hanoi (585 miljard jaar) en de hoeken van de dominostenen. Geen fout antwoord gevonden; de bewijzen zijn met de hand nagelezen.
+- **Figuren:** de stippen bij *som van twee oneven getallen* (de stippellijn rond de twee losse stippen liep door andere stippen; nu liggen de losse stippen naast elkaar), de legende bij `h3-o11` (stond tegen de getallen van de $y$-as).
+- **Bladspiegel:** *Fout? Herhaal* van hoofdstuk 1 stond alleen op een pagina; nu staat het onder de test (Koppel een pagina eerder, `h1-t6` als rijtje). Het handboek telt 50 pagina's (was 51).
+- **Logs** zonder `!`, `undefined` of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de bewijzen, de oefeningen en het gebruik in de klas), met de feedback op axiomath.be erbij (niet opgehaald).
+- **W/V of W/O:** zie hierboven; niet beslist.
+- **Halflege pagina's:** omdat elke sectie op een nieuwe pagina begint, blijven p. 24, 26, 30, 41 en 43 voor de helft of meer leeg (en p. 32 vóór de Opdrachten van hoofdstuk 2).
+- **3.1:** de toren van Hanoi staat nu ná het principe, als eerste toepassing: na te lezen of dat in de les werkt (de noot raadt aan het spel eerst te spelen).

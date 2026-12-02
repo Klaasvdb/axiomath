@@ -8,9 +8,11 @@ Cursus voor pakket 1 (Basis), LPD 11-13 en K2, volgens de [ontwerpregels](../../
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 11 | afgestemd op Basis, nog na te lezen |
-| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 11-13 | afgestemd op Basis, nog na te lezen |
-| 3. Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | K2, LPD 13 (en LPD 6) | afgestemd op Basis, nog na te lezen |
+| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 11 | tweede versie, nog na te lezen |
+| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 11-13 | tweede versie, nog na te lezen |
+| 3. Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | K2, LPD 13 (en LPD 6) | tweede versie, nog na te lezen |
+
+**Tweede versie** (2 december 2026): ontwerpregels, figuren en oefeningen nagerekend, voor alle pakketten samen. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Goniometrische functies/README.md>).
 
 ## Verschillen met pakket 4
 
@@ -41,7 +43,7 @@ Alles staat in de gedeelde bron met `\alleenvoor` of `pakketten:` in de YAML; pa
 | 3, Nulwaarden van een sinusfunctie (nieuw) | voorbeeld `vb:h4-nulwaarden`, korte oefening `h4-nulwaarden` | wenk K2: vergelijkingen die herleidbaar zijn tot $\sin(ax + b) = c$, nulwaarden van een algemene sinusfunctie |
 | 3, Controleren met ICT (nieuw) | de nulwaarden uit het voorbeeld op de grafiek | ICT als controle |
 | 3, herleidbare vergelijkingen | weg (substitutie, ontbinden, samenvoegen) | niet in Basis |
-| 3, Terug naar het probleem | grafisch opgelost met ICT, met een werkwijze; het model met de cosinus blijft | wenk LPD 13: een vergelijking in een context los je met ICT grafisch op |
+| 3, Terug naar het probleem | grafisch opgelost met ICT; de stappen met ICT staan in de werkwijze na het voorbeeld; het model met de cosinus blijft | wenk LPD 13: een vergelijking in een context los je met ICT grafisch op |
 | 3, korte oefeningen | eigen versie: `h4-veelvoud`; weg: `h4-bg`, `h4-bgcos-k`, `h4-cos-k`, `h4-tan-k`, `h4-elementair`, `h4-kwadr`, `h4-ontbind`, `h4-samen`, `h4-herleidbaar` | idem |
 | 3, opdrachten | eigen versie (alleen sinus of met ICT): o1, o2, o3, o7, o11, o13, o17, o18, o21; weg: o4, o5, o6, o8, o9, o10, o12, o14, o15, o16, o19, o20, o22, o24, o25, o26, o27; nieuw: `h4-o28` (vergelijkingen die alleen met ICT lukken), `h4-o29` (getij, algebraïsch en met ICT) | idem |
 | 3, Test jezelf | test 1 (boogsinus) en 2 ($\sin x = a$) in eigen versie; 4, 6 en 7 weg; nieuw: `h4-t8` (nulwaarden) | idem |
@@ -55,7 +57,7 @@ Aantallen in pakket 1 (pakket 4 tussen haakjes):
 | 2. Goniometrische functies | 11 (11) | 16 (14) | 20 (27) | 1 (3) | 8 (7) |
 | 3. Goniometrische vergelijkingen | 5 (12) | 6 (14) | 12 (27) | 1 (3) | 5 (7) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 46 pagina's (was 84 met vier hoofdstukken), de leerkrachtenversie 49 en de zelfstudieversie 53.
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 48 pagina's (pakket 4: 86 met vier hoofdstukken), de leerkrachtenversie 51 en de zelfstudieversie 55.
 
 ## Na te kijken
 
@@ -70,7 +72,8 @@ Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Star
 - **Moeilijke opdrachten** die blijven: `h1-o8` (aardbol), `h3-o29` (model uit meetwaarden), `h3-o23` d (maan, cosinus als sinus schrijven). Misschien schrappen.
 - **Koppel**: `h1-koppel-3` (rotatiematrix) veronderstelt het keuzedeel Matrices (K3, K4); `h3-koppel-1` ($\frac{\sin h}{h}$) Afgeleiden.
 - **Getij in `h4-o29`**: een vereenvoudigde periode van 12 uur (echt ongeveer 12 uur 25 minuten).
-- **Pagina's met veel wit**: pagina 23 (einde van sectie 2.1, de volgende sectie begint op een nieuwe pagina) en pagina 32 (zoals in pakket 4). De nieuwe stukken in hoofdstuk 1 (Met ICT) en 3 (Controleren met ICT) vullen ook pagina's die door het wegvallen van leerstof half leeg werden; ze blijven ook inhoudelijk nuttig, maar het is een keuze.
+- **Tweede versie:** nog na te lezen door een leerkracht; de feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel).
+- **Pagina's met veel wit** (een sectie begint altijd op een nieuwe pagina, een voorbeeld breekt niet): pagina 7, 12 en 24 (einde van een sectie), 33 en 45 (alleen de laatste korte oefening voor de Opdrachten), 19 (de laatste testvraag met *Fout? Herhaal*). De stukken Met ICT (hoofdstuk 1) en Controleren met ICT (hoofdstuk 3) vullen ook pagina's die door het wegvallen van leerstof half leeg werden; ze blijven ook inhoudelijk nuttig, maar het is een keuze.
 
 ## PDF's
 
@@ -90,4 +93,4 @@ python Opmaak/maak-pdf.py "1/Analyse/Goniometrische functies"
 
 ## Controle
 
-De wiskunde van de gedeelde stukken is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy). De nieuwe en herschreven opgaven voor pakket 1 zijn nagerekend met een kort script (de afgeronde waarden van de vergelijkingen, de snijpunten met ICT, de daglengte en de London Eye). Gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Niet getest: de afdruk op de schoolkopieerder, de instructies in GeoGebra en het gebruik in de klas. Geen prenten.
+De wiskunde van de gedeelde stukken is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy). De nieuwe en herschreven opgaven voor pakket 1 zijn nagerekend met een kort script (de afgeronde waarden van de vergelijkingen, de snijpunten met ICT, de daglengte en de London Eye). Gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Op 2 december 2026 alles opnieuw nagerekend en elke pagina bekeken (zie de tweede versie in de [README van de bron](<../../../cursussen/Goniometrische functies/README.md>)). Niet getest: de afdruk op de schoolkopieerder, de instructies in GeoGebra en het gebruik in de klas. Geen prenten.

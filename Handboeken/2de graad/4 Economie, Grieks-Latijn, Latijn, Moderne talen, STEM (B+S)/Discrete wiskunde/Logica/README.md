@@ -6,8 +6,12 @@ Handboek voor pakket 4 (B+S) van de 2de graad, leerplan II-WisS-d, versie oktobe
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Uitspraken en waarheidstabellen | `hoofdstukken/01-uitspraken.tex` | LPD 36 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Implicatie en equivalentie | `hoofdstukken/02-implicatie-en-equivalentie.tex` | LPD 36, LPD 4 (tegenvoorbeeld) | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Uitspraken en waarheidstabellen | `hoofdstukken/01-uitspraken.tex` | LPD 36 | tweede versie |
+| 2. Implicatie en equivalentie | `hoofdstukken/02-implicatie-en-equivalentie.tex` | LPD 36, LPD 4 (tegenvoorbeeld) | tweede versie |
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Logica/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -30,4 +34,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De waarheidstabellen zijn met een script berekend en nagekeken. Bewijzen en uitlegvragen zijn niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De waarheidstabellen zijn met een script berekend en nagekeken, opnieuw op 1 december 2026 (1193 controles over alle pakketten, ook de raadsels, de redeneringen en de getallen). Uitlegvragen zijn niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

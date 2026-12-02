@@ -5,6 +5,12 @@
     py -3.13 -P feedback.py haal --pakket 4 --soort fout --status nieuw   (om te bekijken; niet om te verwerken)
     py -3.13 -P feedback.py zet 12 verwerkt --antwoord "Aangepast, dank je!" --notitie "commit abc123"
     py -3.13 -P feedback.py logboek [Integralen]        het logboek van alle stappen naar feedback/logboek.md
+    py -3.13 -P feedback.py bezig                       wie verwerkt nu welk handboek
+    py -3.13 -P feedback.py vrij Integralen             het handboek vrijgeven als je klaar bent
+
+Met een handboek legt 'haal' dat handboek 4 uur vast (--uren), zodat twee medewerkers niet tegelijk dezelfde
+feedback verwerken. Is het al vastgelegd door een andere sleutel, dan stopt 'haal' en zegt het door wie en tot wanneer.
+Geef het vrij met 'vrij' zodra je klaar bent; anders vervalt het vanzelf.
 
 Het team (Klaas of Ingmar) keurt op de site elke opmerking goed of af. Claude verwerkt ALLEEN goedgekeurde opmerkingen en
 zet ze daarna op verwerkt: met een sleutel kan je niet goed- of afkeuren. Zo maakt de feedback van de ene leerkracht
@@ -80,6 +86,12 @@ def haal(a):
         z = a.handboek.lower()
         rijen = [r for r in rijen if z in (r["handboek"] or "").lower() or z in (r["map"] or "").lower()
                  or z in (r["sleutel"] or "").lower()]
+    if a.handboek and a.status == "goedgekeurd":  # verwerken: eerst de handboeken vastleggen (niet bij bekijken)
+        boeken = sorted({r["sleutel"] for r in rijen if r["sleutel"]})
+        for s in boeken:
+            api("POST", "claim", body={"boek": s, "uren": a.uren})  # stopt met een duidelijke fout als iemand anders bezig is
+        if boeken:
+            print(f"Vastgelegd voor {a.uren:g} uur: " + ", ".join(boeken) + " (vrijgeven: feedback.py vrij)")
     UIT.mkdir(exist_ok=True)
     (UIT / "open.json").write_text(json.dumps(rijen, ensure_ascii=False, indent=1), encoding="utf-8")
     # De Markdown komt van de server, in dezelfde volgorde als de export in Beheer. Met een filter op het
@@ -94,6 +106,24 @@ def haal(a):
     print(f"{len(rijen)} opmerking(en) in {UIT / 'open.md'} en {UIT / 'open.json'}")
     for titel, n in sorted(per.items(), key=lambda x: -x[1]):
         print(f"  {n:3}  {titel}")
+
+
+def bezig(a):
+    rijen = api("GET", "claims")
+    if not rijen:
+        print("Niemand verwerkt nu een handboek.")
+    for r in rijen:
+        print(f"  {r['titel'] or r['boek']}: {r['naam']}, tot {r['tot'][:16].replace('T', ' ')}")
+
+
+def vrij(a):
+    z = a.handboek.lower()
+    mijn = [r for r in api("GET", "claims") if z in r["boek"].lower() or z in (r["titel"] or "").lower()]
+    for r in mijn:
+        api("DELETE", "claim", body={"boek": r["boek"]})
+    over = {r["boek"] for r in api("GET", "claims")}
+    vrijgegeven = [r["boek"] for r in mijn if r["boek"] not in over]
+    print("Vrijgegeven: " + ", ".join(vrijgegeven) if vrijgegeven else "Niets vrijgegeven (geen claim van deze sleutel).")
 
 
 def logboek(a):
@@ -140,6 +170,7 @@ def main():
     h.add_argument("--soort", help="fout, taal, oefening, uitleg, figuur, leerplan, didactiek, pluim, vraag, andere, premisse, website")
     h.add_argument("--ernst", choices=["klein", "belangrijk", "dringend"])
     h.add_argument("--niveau", choices=["plek", "handboek", "algemeen"])
+    h.add_argument("--uren", type=float, default=4, help="hoe lang het handboek vastgelegd blijft (standaard 4)")
     z = sub.add_parser("zet", help="status, antwoord aan de leerkracht of interne notitie")
     z.add_argument("id", type=int)
     z.add_argument("status", nargs="?", choices=["verwerkt", "goedgekeurd"], help="verwerkt; goedgekeurd alleen voor feedback van het team zelf")
@@ -147,8 +178,11 @@ def main():
     z.add_argument("--notitie", help="interne notitie, alleen voor het team")
     lg = sub.add_parser("logboek", help="het logboek van alle stappen ophalen")
     lg.add_argument("handboek", nargs="?", help="deel van de titel van een handboek")
+    sub.add_parser("bezig", help="wie verwerkt nu welk handboek")
+    v = sub.add_parser("vrij", help="een handboek vrijgeven na het verwerken")
+    v.add_argument("handboek", help="deel van de titel of de map van een handboek")
     a = p.parse_args()
-    {"haal": haal, "zet": zet, "logboek": logboek}[a.actie](a)
+    {"haal": haal, "zet": zet, "logboek": logboek, "bezig": bezig, "vrij": vrij}[a.actie](a)
 
 
 if __name__ == "__main__":

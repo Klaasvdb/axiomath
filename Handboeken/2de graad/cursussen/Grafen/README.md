@@ -1,6 +1,6 @@
 # Grafen: bron
 
-Bron van het keuzehandboek Discrete wiskunde/Grafen van de 2de graad, voor pakket 4 (B+S) en pakket 5 (B+S''), keuzedoelen K2-K3, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: eerste versie, getoetst aan het leerplan (november 2026), nog na te lezen.
+Bron van het keuzehandboek Discrete wiskunde/Grafen van de 2de graad, voor pakket 4 (B+S) en pakket 5 (B+S''), keuzedoelen K2-K3, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
@@ -11,8 +11,8 @@ De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de 
 
 ## Inhoud
 
-1. **Een graaf als model.** Probleem: kan in een klas van 25 leerlingen iedereen met precies drie klasgenoten bevriend zijn? Knopen, bogen en buren; een situatie modelleren; dezelfde graaf in een andere tekening; meervoudige bogen en lussen; de graad; de handdrukstelling (met bewijs); het aantal knopen met een oneven graad is even (met bewijs); de volledige graaf en zijn aantal bogen; gerichte grafen met ingraad en uitgraad; schema's (een volgorde van taken); gewogen grafen en de lengte van een route.
-2. **Problemen oplossen met grafen.** Probleem: de bruggen van Königsberg. Wandeling, spoor, circuit, pad en cykel; samenhangend; eulerspoor, eulercircuit en eulergraaf met de stellingen van Euler (bewijs van de nodige voorwaarde, en het eulerspoor via een extra boog); een eulercircuit vinden door circuits in te lassen; het kortste pad met het algoritme van Dijkstra.
+1. **Een graaf als model.** Probleem: kan in een klas van 25 leerlingen iedereen met precies drie klasgenoten bevriend zijn? Knopen, bogen en buren; een situatie modelleren; dezelfde graaf in een andere tekening; meervoudige bogen en lussen (eerst het voorbeeld met de bospaden, dan de definitie); de graad; de handdrukstelling (met bewijs); het aantal knopen met een oneven graad is even (met bewijs); de volledige graaf en zijn aantal bogen (eerst geteld voor 2 tot 5 ploegen); terug naar het probleem; gerichte grafen met ingraad en uitgraad; schema's (een volgorde van taken); gewogen grafen en de lengte van een route.
+2. **Problemen oplossen met grafen.** Probleem: de bruggen van Königsberg. Wandeling, spoor, circuit, pad en cykel; samenhangend (met een werkwijze); eulerspoor, eulercircuit en eulergraaf met de stellingen van Euler (bewijs van de nodige voorwaarde, en het eulerspoor via een extra boog); een eulercircuit vinden door circuits in te lassen; het kortste pad met het algoritme van Dijkstra.
 
 ## Leerplan
 
@@ -45,8 +45,8 @@ LPD K2-K3 zijn in pakket 4 en 5 dezelfde. De verschillen volgen uit de bewijzen:
 
 | | Start | korte oefeningen | opdrachten (deelvragen) | testvragen |
 |---|---|---|---|---|
-| Hoofdstuk 1, pakket 4 | 2 | 9 | 22 (76) | 8 |
-| Hoofdstuk 1, pakket 5 | 2 | 9 | 24 (78) | 8 |
+| Hoofdstuk 1, pakket 4 | 2 | 10 | 22 (76) | 8 |
+| Hoofdstuk 1, pakket 5 | 2 | 10 | 24 (78) | 8 |
 | Hoofdstuk 2, pakket 4 | 2 | 8 | 22 (62) | 7 |
 | Hoofdstuk 2, pakket 5 | 2 | 8 | 24 (64) | 7 |
 
@@ -59,13 +59,23 @@ LPD K2-K3 zijn in pakket 4 en 5 dezelfde. De verschillen volgen uit de bewijzen:
 - **Contexten.** De wenk bij K2 noemt stambomen: opdracht `h1-o24` (niveau 1, pakket 4 en 5) maakt van een stamboom een graaf en vraagt naar de betekenis van graad, ingraad en uitgraad.
 - **LPD per hoofdstuk.** De `\lkr`-kaders zeiden "K2-K3, na te kijken"; ze noemen nu per hoofdstuk wat uit K2 en wat uit K3 komt, de rubriek (4.5.3) en het doel van de bewijzen (LPD 4 in pakket 4, LPD B1 in pakket 5).
 
+## Tweede versie (2 dec 2026)
+
+- **Ontwerpregels.** H1: *Meervoudige bogen en lussen* had geen voorbeeld en geen korte oefening; nu begint het met een voorbeeld (de bospaden: twee paden tussen dezelfde plaatsen en een pad rond de vijver), daarna de definitie, en korte oefening `h1-lus` (enkelvoudig of niet). *Iedereen met iedereen* telt eerst de wedstrijden bij 2, 3, 4 en 5 ploegen (vier figuren) vóór het kader, zoals de 2de graad vraagt (eerst gevallen, dan de regel). *Terug naar het probleem* staat nu aan het einde van sectie 1.2, na de volledige graaf, en noemt de groepjes van vier volledige grafen. Het bewijs dat het aantal oneven graden even is, heeft de som op een eigen regel. H2: *Samenhangend* kreeg een werkwijze (ook: bij $k$ stukken volstaan $k - 1$ bogen, wat de korte oefening en de test vragen); de uitleg waarom een eulerspoor niet in $B$ kan beginnen, steunt nu op de stelling; de alinea na Königsberg verwijst naar opdracht `h2-o9`. Opdrachten herschikt zodat geen twee opgaven met dezelfde vraag naast elkaar staan (H1: drie keer de handdrukstelling na elkaar, `h1-o9` tot `h1-o11`; H2: Dijkstra in `h2-o10`/`h2-o11` en `h2-o13`/`h2-o14`); de niveaus blijven oplopend, de id's zijn ongewijzigd.
+- **Nagerekend:** 283 controles met een Python-script met networkx (alle grafen uit de hoofdstukken en de oefeningenbank: graden, aantallen bogen, de soort van elke rij knopen, samenhang, eulersporen en eulercircuits met hun begin en einde, de gegeven sporen en circuits, kortste paden met Dijkstra en met brute force over alle paden, de volgordes bij schema's en hun aantal, het kritieke pad, de cijfers van de digitale klok, de deuren van het museum, de dominostenen, de kleuring, bestaan van graden met en zonder meervoudige bogen, de bewijsopdrachten `h1-o22` en `h1-o23` met brute force voor kleine grafen). Geen rekenfout gevonden.
+- **Figuren:** de figuur bij korte oefening `h2-kring` (het achtvlak) was dubbelzinnig: $F$ en $E$ lagen bijna op de bogen $CA$ en $CB$, zodat je niet zag welke bogen er waren. Nu een grote buitendriehoek met een kleine omgekeerde binnendriehoek. Kolommen van de uitleg naast figuren breder (minder afgebroken regels).
+- **Pagina's:** alle pagina's van beide handboeken bekeken. Weggewerkt: een pagina met alleen de laatste korte oefening (eind van 1.3 en van 2.3), een bijna lege pagina na de meervoudige bogen (1.1), en *Fout? Herhaal* alleen op de laatste pagina (pakket 4). Daarvoor staan enkele figuren naast de opgave (voorbeelden bij de gewogen graaf, Dijkstra en het eulerspoor, korte oefeningen `h1-schema` en `h1-gewogen`) en zijn enkele figuren kleiner. Pakket 4 telt 38 pagina's (was 42), pakket 5 39.
+- **Leerplannoten** stonden al met `\doelen{K2-K3}` (GO!: OP2\_WI.07); de verwijzing naar LPD 4 en B1 voor de bewijzen blijft tekst.
+- **Feedback van leerkrachten** kon niet opgehaald worden (geen sleutel): nog na te gaan vóór de uitrol.
+
 ## Wat open blijft (het leerplan beslist het niet)
 
 - **Notatie.** $\mathrm{gr}(A)$ voor de graad (het leerplan noemt het woord graad, geen notatie). Een graaf mag meervoudige bogen en lussen hebben, tenzij er *enkelvoudig* staat; een lus telt voor 2 in de graad. *Eulerspoor* en *eulercircuit* met een kleine letter, zoals *eulerpad* eerder; het leerplan schrijft *Eulerspoor*.
 - **Gerichte grafen en schema's.** Het leerplan noemt ze niet; ze staan er als model bij K2 (en de gerichte grafen sluiten aan bij Matrices van de 3de graad). De volgorde van taken (topologisch sorteren) en de opdracht met tijden (kritiek pad, niveau 3) zijn een eigen invulling.
 - **Geschiedenis.** Euler loste het probleem op in 1736, Dijkstra publiceerde zijn algoritme in 1959 (bedacht in 1956; de tekst zegt 1956). De schets van Königsberg is schematisch en eigen werk, niet op schaal.
-- **Contexten.** De buurlanden van België in testvraag 2 van hoofdstuk 1 zijn echt; de reistijden, afstanden, buslijnen, de stamboom en het museum zijn verzonnen. De alkanen ($C_nH_{2n+2}$) gebruiken alleen enkelvoudige bindingen.
+- **Contexten.** De buurlanden van België in testvraag 2 van hoofdstuk 1 zijn echt; de reistijden, afstanden, buslijnen, de stamboom, de bospaden en het museum zijn verzonnen. De alkanen ($C_nH_{2n+2}$) gebruiken alleen enkelvoudige bindingen.
+- **Lege plaatsen op de pagina's.** Waar een sectie eindigt, blijft soms een derde tot de helft van een pagina leeg, omdat een sectie op een nieuwe pagina begint en een voorbeeld niet breekt: na *Terug naar het probleem* in H1 (beide pakketten), na 2.1 en voor het voorbeeld met Dijkstra (2.3). Na te kijken of dat stoort.
 
 ## Controle
 
-De antwoorden zijn nagerekend met een Python-script: graden, aantallen bogen, routes en volgordes in schema's, de soort van elke rij knopen (wandeling, spoor, circuit, pad, cykel), en met brute force alle eulersporen (bestaan, begin en einde, de gegeven sporen en circuits) en alle kortste paden (alle paden zonder herhaalde knoop vergeleken met het algoritme van Dijkstra). Bewijzen en uitlegvragen zijn niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Tweede versie (2 dec 2026): alle berekenbare antwoorden, uitwerkingen, voorbeelden en figuren zijn nagerekend met een Python-script met networkx (283 controles; zie *Tweede versie*). Bewijzen en uitlegvragen zijn nagelezen, niet automatisch gecontroleerd. Beide pakketten bouwen zonder fouten (geen `undefined`, geen Overfull groter dan 2pt, geen "??" in de PDF's), ook de leerkrachtenversie voor GO!. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

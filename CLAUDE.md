@@ -18,6 +18,7 @@ Vrije, niet-commerciële handboeken wiskunde voor de 2de en 3de graad secundair 
 - **Eén bron per cursus:** `Handboeken/<graad>/cursussen/<cursus>/` bevat de hoofdstukken (`hoofdstukken/`), de oefeningen (`oefeningen/*.yaml`), de eigen macro's (`notatie.tex`) en de afbeeldingen, voor alle pakketten. Wat per pakket verschilt, staat erin met `\alleenvoor{…}` en `pakketten:` (zie `Opmaak/pakketten.py`). **Maak nooit een kopie per pakket.** De map per pakket (`<pakket>/<rubriek>/<cursus>/`) heeft alleen `handboek.tex` (titel en keuze van de hoofdstukken), de voorkant, de README, Feedback en de PDF's. Het voorbeeld is Integralen: `cursussen/Integralen/` en `4 .../Analyse/Integralen/`.
 - `Ontwerp/`: ontwerpregels, `logo/`, `voorkanten/` (gedeeld door alle handboeken) en `omslagen/` (schilderijen).
 - `Website/`: voorbeeld van de online versie; `maak-site.py` leest de oefeningenbank van Integralen.
+- `Studiewijzers/`: per richting en koepel een graadoverzicht (kalender met vier semesters) en per hoofdstuk een studiewijzer les per les, uit `koepels.yaml`, de handboeken (`handboek.aux`) en `lestijden.yaml`. `python Studiewijzers/maak-studiewijzers.py`; de PDF's horen niet in git. Zie de README daar.
 - `Website/leerkrachten/`: de leerkrachtensite op axiomath.be (PHP en SQLite op Vimexx, zoals Puntmuts): lezen en feedback geven. `maak.py`, `test/test.py`, `uitrol.py`; zie de README daar. Uitrollen alleen met toestemming van de gebruiker.
 
 ## Bouwen

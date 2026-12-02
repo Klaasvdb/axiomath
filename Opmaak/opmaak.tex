@@ -278,6 +278,23 @@
     {\bfseries Voor de leerkracht.} #1
   \end{tcolorbox}\fi}
 
+% Leerplandoelen in een noot voor de leerkracht, met de nummers van het KOV-leerplan:
+%   \doelen{31}                              het leerplan van het pakket: "Leerplan B+S'': LPD 31"
+%   \doelen[Complementair (III-WiCo-d)]{24}  een ander leerplan (naam of code tussen haakjes)
+% maak-pdf.py --koepel GO zet \doelenkoepel op GO: dan komen de nummers van GO! uit gen/doelen.tex
+% (Opmaak/doelen.py, met de gegevens in Ontwerp/doelen/). Zonder koppeling: de KOV-nummers met een vermelding.
+\providecommand{\doelenkoepel}{KOV}
+\providecommand{\doelenpakket}{}
+\newcommand{\doelengo}[3]{\expandafter\def\csname doelen@#1@#2\endcsname{#3}}
+% \doelennaam zet de naam van het leerplan zoals gen/doelen.tex hem geeft (\doelenlabel): B+S'' met twee
+% apostrofs, want '' na elkaar zou in TeX een aanhalingsteken worden.
+\newcommand{\doelenlabel}[2]{\expandafter\def\csname doelennaam@#1\endcsname{#2}}
+\newcommand{\doelennaam}[1]{\ifcsname doelennaam@#1\endcsname\csname doelennaam@#1\endcsname\else #1\fi}
+\newcommand{\doelen}[2][\doelenpakket]{%
+  \ifdefstring{\doelenkoepel}{KOV}{Leerplan \doelennaam{#1}: LPD #2}{%
+    \ifcsname doelen@#1@#2\endcsname\csname doelen@#1@#2\endcsname
+    \else Leerplan \ifdefstring{\doelenkoepel}{GO}{GO!}{\doelenkoepel}: geen koppeling bekend; KOV \doelennaam{#1}: LPD #2\fi}}
+
 % Alleen in de zelfstudieversie: uitleg in lopende tekst
 \newcommand{\thuis}[1]{\ifzelfstudie\par #1\par\fi}
 

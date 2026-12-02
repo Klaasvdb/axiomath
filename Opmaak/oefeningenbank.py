@@ -7,7 +7,8 @@ komt. maak-pdf.py vervangt die regel door de LaTeX uit de bank. Velden van een o
     pakketten   de pakketten waarin de oefening staat, bv. [2, 3]; ontbreekt als ze in alle pakketten staat.
                 Twee oefeningen mogen hetzelfde id hebben als hun pakketten niet overlappen: zo
                 verschilt een oefening per pakket, met hetzelfde id. In een ander pakket valt \\oef{id} weg.
-    soort       start, kort, opdracht, koppel of test (informatie voor de website, niet voor LaTeX)
+    soort       start, kort, opdracht, koppel, test of bundel (informatie voor de website, niet voor LaTeX);
+                bundel: een oefening van de oefenbundel (oefenbundel/*.yaml, zie oefenbundel.py)
     niveau      1, 2 of 3 (de balkjes); ontbreekt bij Start en bij de korte oefeningen
     thema       onderwerp, alleen zichtbaar in de leerkrachtenversie
     koppel      rubriek en onderwerp van het label naar andere leerstof

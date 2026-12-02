@@ -115,17 +115,17 @@
   soort: kort
   opgave: |-
     Welke twee tekeningen stellen dezelfde graaf voor?
-    \figuren{\begin{tikzpicture}[scale=.85]
+    \figuren{\begin{tikzpicture}[scale=.75]
       \knopen{A/0/1.5, B/1.4/2.3, C/2.5/1.3, D/1.9/0, E/.5/0}
       \bogen{A/B, B/C, C/D, D/E, E/A}
       \node[grijs,font=\footnotesize] at (1.25,-.7) {tekening 1};
     \end{tikzpicture}\qquad
-    \begin{tikzpicture}[scale=.85]
+    \begin{tikzpicture}[scale=.75]
       \knopen{A/0/1.5, B/1.4/2.3, C/2.5/1.3, D/1.9/0, E/.5/0}
       \bogen{A/B, B/C, C/A, C/D, D/E}
       \node[grijs,font=\footnotesize] at (1.25,-.7) {tekening 2};
     \end{tikzpicture}\qquad
-    \begin{tikzpicture}[scale=.85]
+    \begin{tikzpicture}[scale=.75]
       \knopen{A/0/1.3, B/1.8/0, C/0/0, D/1.8/1.3, E/.9/2.3}
       \bogen{A/B, B/C, C/D, D/E, E/A}
       \node[grijs,font=\footnotesize] at (.9,-.7) {tekening 3};
@@ -134,6 +134,44 @@
     tekening 1 en tekening 3
   uitwerking: |-
     Tekening 1: $AB$, $BC$, $CD$, $DE$, $EA$. Tekening 2: $AB$, $BC$, $CA$, $CD$, $DE$. Tekening 3: $AB$, $BC$, $CD$, $DE$, $EA$. De lijsten van tekening 1 en 3 zijn gelijk. In tekening 3 snijden $AB$ en $CD$ elkaar, maar dat snijpunt is geen knoop. Tekening 2 is een andere graaf: daar heeft $C$ graad 3.
+
+- id: h1-lus
+  soort: kort
+  opgave: |-
+    Is de graaf enkelvoudig? Zo niet: welke bogen laat je weg om hem enkelvoudig te maken?
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        \begin{tikzpicture}[baseline=0,scale=.7]
+          \knopen{A/0/0, B/1.6/0, C/.8/1.2}
+          \draw[boog] (A) to[bend left=20] (B);
+          \draw[boog] (A) to[bend right=20] (B);
+          \bogen{B/C, C/A}
+        \end{tikzpicture}
+      antwoord: |-
+        nee; een van de twee bogen $AB$
+      uitwerking: |-
+        Tussen $A$ en $B$ liggen twee bogen: meervoudige bogen. Laat er een weg.
+    - opgave: |-
+        \begin{tikzpicture}[baseline=0,scale=.7]
+          \knopen{A/0/0, B/1.4/0, C/1.4/1.4, D/0/1.4}
+          \bogen{A/B, B/C, C/D, D/A, A/C, B/D}
+        \end{tikzpicture}
+      antwoord: |-
+        ja
+      uitwerking: |-
+        Geen lussen, en tussen elke twee knopen hoogstens één boog. De diagonalen snijden elkaar, maar dat snijpunt is geen knoop.
+    - opgave: |-
+        \begin{tikzpicture}[baseline=0,scale=.7]
+          \knopen{A/0/0, B/1.6/0, C/.8/1.2}
+          \bogen{A/B, B/C}
+          \draw[boog] (C) to[out=-30,in=30,looseness=10] (C);
+        \end{tikzpicture}
+      antwoord: |-
+        nee; de lus in $C$
+      uitwerking: |-
+        De boog van $C$ naar $C$ is een lus. Laat ze weg.
 
 - id: h1-graad
   soort: kort
@@ -296,10 +334,12 @@
   soort: kort
   opgave: |-
     Voor een spreekbeurt kies je een onderwerp ($O$), zoek je informatie ($I$), schrijf je de tekst ($T$), maak je dia's ($D$), oefen je ($R$) en geef je de spreekbeurt ($G$). Een pijl betekent: moet eerst.
-    \figuren{\begin{tikzpicture}
-      \knopen{O/0/0, I/1.5/0, T/3/.6, D/3/-.6, R/4.5/0, G/6/0}
-      \pijlen{O/I, I/T, I/D, T/R, D/R, R/G}
-    \end{tikzpicture}}
+  figuur:
+    code: |-
+      \begin{tikzpicture}
+        \knopen{O/0/0, I/1.2/0, T/2.4/.6, D/2.4/-.6, R/3.6/0, G/4.8/0}
+        \pijlen{O/I, I/T, I/D, T/R, D/R, R/G}
+      \end{tikzpicture}
   lijst: enumerate
   delen:
     - opgave: |-
@@ -319,10 +359,12 @@
   soort: kort
   opgave: |-
     De graaf toont de reistijden in minuten tussen vijf haltes.
-    \figuren{\begin{tikzpicture}
-      \knopen{K/0/0, L/1.6/1.4, M/1.8/-.6, N/3.6/1.2, O/4.2/-.5}
-      \gbogen{K/L/10, K/M/4, L/M/5, L/N/3, M/N/9, M/O/12, N/O/6}
-    \end{tikzpicture}}
+  figuur:
+    code: |-
+      \begin{tikzpicture}
+        \knopen{K/0/0, L/1.6/1.4, M/1.8/-.6, N/3.6/1.2, O/4.2/-.5}
+        \gbogen{K/L/10, K/M/4, L/M/5, L/N/3, M/N/9, M/O/12, N/O/6}
+      \end{tikzpicture}
   lijst: enumerate
   delen:
     - opgave: |-

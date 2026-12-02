@@ -1,6 +1,6 @@
 # Analytische meetkunde: bron
 
-Bron van het handboek Meetkunde/Analytische meetkunde van de 2de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Het handboek staat alleen in pakket 5 (B+S''); er is dus geen `\alleenvoor` nodig. Alle opgaven, teksten en figuren zijn eigen werk. Status: eerste versie, getoetst aan het leerplan (november 2026), nog na te lezen.
+Bron van het handboek Meetkunde/Analytische meetkunde van de 2de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Het handboek staat alleen in pakket 5 (B+S''); er is dus geen `\alleenvoor` nodig. Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (2 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten | Leerplan |
 |---|---|---|---|
@@ -30,7 +30,7 @@ De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de 
 | 2 | 25 (92) | 8/13/4 | 9 | 9 |
 | 3 | 21 (70) | 7/10/4 | 6 | 7 |
 
-Het handboek telt 61 pagina's (leerkrachtenversie 66, zelfstudie 68, numerieke oplossingen 5, uitgewerkte oplossingen 20); voor de toetsing aan het leerplan 44 (47, 48, 4, 14). Zonder hoofdstuk 3 blijft het rond 45.
+Het handboek telt 60 pagina's (leerkrachtenversie 66, zelfstudie 67, numerieke oplossingen 5, uitgewerkte oplossingen 20); voor de toetsing aan het leerplan 44 (47, 48, 4, 14). Zonder hoofdstuk 3 blijft het rond 45.
 
 ## Na te kijken
 
@@ -52,8 +52,24 @@ Wat open blijft (het leerplan beslist het niet):
 - **Overlap met de 3de graad.** Ruimtemeetkunde voert het scalair product in de ruimte opnieuw in, met hetzelfde bewijs via de cosinusregel. Dat is bewust: de 2de graad legt de basis in het vlak; normaalvector van een vlak, afstand tot een vlak en kruisende rechten blijven voor de 3de graad.
 - **Overlap met Stelsels en Driehoeksmeting.** De onderlinge ligging en het snijpunt van twee cartesiaanse vergelijkingen worden alleen kort herhaald. Driehoeksmeting heeft in pakket 4-5 een opdracht over de vergelijking van een cirkel; hoofdstuk 3 herhaalt die als leerstof.
 - **Contexten** zijn vereenvoudigd: boten varen met een vaste snelheid in een rechte lijn, zonder stroming; de steen van de slinger vliegt (van bovenaf gezien) langs de raaklijn.
-- **Aantallen.** Hoofdstuk 1 heeft 102 deelvragen bij de opdrachten, aan de bovenkant van de richtwaarde. Na te lezen door een leerkracht: alle nieuwe teksten en opgaven van hoofdstuk 2 en 3.
+- **Aantallen.** Hoofdstuk 1 heeft 102 deelvragen bij de opdrachten, aan de bovenkant van de richtwaarde.
+
+## Tweede versie (2 dec 2026)
+
+Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, het handboek gebouwd (KOV en GO!) en elke pagina van de handboekversie bekeken, met steekproeven van de leerkrachten- (ook GO!), zelfstudie- en oplossingenversies.
+
+- **Hoofdstuk 1.** De figuur bij de vectorvergelijking was fout: de getekende rechte $l$ ging niet door de punten met $r = -1, 0, 1, 2$ en $P$ (ze lag een halve eenheid te hoog); nu loopt ze door de oorsprong van de figuur. De opmerking *een rechte heeft veel vectorvergelijkingen* krijgt een figuur met de parameters $r$ (vanuit $A$, met $\vect{AB}$) en $s$ (vanuit $B$, met $\vc{6}{4}$) bij dezelfde punten: zo is sectie 1.1 niet langer bijna leeg op haar laatste pagina. Voorbeeld *richtingsvector en rico* kreeg een figuur met het trapje (*een grafiek is de standaard*). Testvraag `h1-t6` was op een parametervoorstelling na dezelfde opgave als korte oefening `h1-ligging` a (dezelfde rechte $l$, en $m$ dezelfde rechte): nu andere rechten, met dezelfde vraag. Opdrachten `h1-o8` en `h1-o9` (allebei het snijpunt van twee rechten) stonden naast elkaar: `h1-o9` staat nu na `h1-o11`. Labels die op een getal of een rechte stonden: $A$ in voorbeeld 1, $S$ in de twee voorbeelden met het snijpunt, $B$ in opdracht `h1-o24`, het getal $2$ op de stippellijn in voorbeeld *onderlinge ligging*.
+- **Hoofdstuk 2.** Sectie 2.2 begint nu met een vraag (*Hoe zie je aan twee vergelijkingen dat de rechten loodrecht staan?*). Voorbeeld *de afstand tussen evenwijdige rechten* kreeg een figuur met de loodlijn en het voetpunt $V(3{,}8;\ {-1{,}4})$. De opdrachten van niveau 2 zijn herschikt: vier opdrachten over een driehoek (hoeken, rechthoekig, hoogte, middelloodlijnen) stonden na elkaar. Labels in de figuren van de normaalvector, het voetpunt en de bissectrices los van de getallen en de rechten.
+- **Hoofdstuk 3.** De noot voor de leerkracht begint met `\doelen{B3, B4 en B5}` (stond met de hand als *Leerplan \pakketnaam: … LPD B3*); bij GO! wordt dat OP2\_WI.03-05. Het kader *Algemene vergelijking van een cirkel* gaf de formules voor middelpunt en straal, en de tekst eronder zei *de formules hoef je niet te kennen*: nu staat er dat kwadraatafsplitsen altijd werkt in plaats van de formules. Die tekst en de werkwijze zijn korter, zodat oefening `h3-algemeen` niet meer alleen op een pagina staat (het boek is een pagina korter). Labels $P$ in de figuren van de raaklijnen uit een punt en van *Terug naar het probleem* staan niet meer op een raaklijn; getallen op de assen weg waar een cirkel of rechte erdoor liep (voorbeeld *raaklijn*, opdrachten `h3-o7` en `h3-o16`).
+- **Nagerekend:** 237 controles met SymPy (scratchpad, niet in de repo), vaak met meerdere deelvragen per controle: elk antwoord en elke uitwerking van de korte oefeningen, opdrachten en testen (parametervoorstellingen, cartesiaanse vergelijkingen, liggingen, snijpunten, inproducten, hoeken, afstanden, voetpunten, bissectrices, cirkelvergelijkingen, raaklijnen, snijpunten met cirkels), alle getallen in de voorbeelden en de theorie, de afgeronde hoeken en afstanden, en de coördinaten in de figuren (punten op de getekende rechten en cirkels). Geen rekenfout in de antwoorden gevonden; wel de fout in de figuur van de vectorvergelijking hierboven. Bewijzen en uitlegvragen zijn nagelezen, niet nagerekend.
+- Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt.
+
+## Na te kijken (tweede versie)
+
+- **Nalezen door een leerkracht:** de tekst en de opgaven, vooral van hoofdstuk 2 en 3, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is bij deze tweede versie niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
+- **Pagina's met witruimte die blijft:** het einde van een sectie, omdat de volgende op een nieuwe pagina begint (sectie 1.3 en 2.2), en het einde van een hoofdstuk (*Fout? Herhaal* van hoofdstuk 1 en 2 staat bijna alleen op een pagina). Op de pagina met *Loodrechte rechten en rico* past voorbeeld 7 net niet meer.
+- **Voorkennis Goniometrie** en de andere punten onder *Wat open blijft* hierboven blijven open.
 
 ## Controle
 
-Alle uitkomsten zijn nagerekend met SymPy (86 controles in hoofdstuk 1, 58 in hoofdstuk 2, 56 voor hoofdstuk 3 en de nieuwe opgaven van hoofdstuk 2), de afgeronde hoeken en afstanden ook numeriek. Bewijzen en uitlegvragen zijn niet nagerekend. Het handboek bouwt zonder fouten (geen `!`, geen `undefined`, geen Overfull boven 2pt; de oplossingen zonder "??"). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle uitkomsten zijn nagerekend met SymPy (86 controles in hoofdstuk 1, 58 in hoofdstuk 2, 56 voor hoofdstuk 3 en de nieuwe opgaven van hoofdstuk 2), de afgeronde hoeken en afstanden ook numeriek; op 2 december 2026 alles opnieuw (237 controles, zie *Tweede versie*). Bewijzen en uitlegvragen zijn niet nagerekend. Het handboek bouwt zonder fouten (geen `!`, geen `undefined`, geen Overfull boven 2pt; de oplossingen zonder "??"). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

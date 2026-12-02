@@ -1,0 +1,100 @@
+# Kernvaardigheden 5de jaar: bron
+
+Bron van de bundel kernvaardigheden voor het 5de jaar van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (deel "Kernvaardigheden"). Eén bron voor de vier handboeken van de doorstroom (pakket 1-4). Wat per pakket verschilt, staat erin met `\alleenvoor` in de hoofdstukken en `pakketten:` in de oefeningen (zie "Eén bron per cursus" in `Opmaak/README.md`). Alle opgaven, teksten en figuren zijn eigen werk. Status: eerste versie, nog na te lezen.
+
+Een bundel kernvaardigheden is vooral drill: per hoofdstuk één pagina *Wat je moet kennen* (theoriekader, klassieke fouten, een of twee korte voorbeelden), daarna grote *Oefenbundels* (eerst per soort, dan gemengd, klassieke fouten en denkopgaven) en *Test jezelf* met *Fout? Herhaal*.
+
+## Welke handboeken in het 5de jaar
+
+Alleen in pakket 4 ligt het leerjaar vast (`HANDBOEKEN_LIJST` in `Ontwerp/voorkanten/maak-voorkanten.py`). Voor pakket 1-3 volgt de bundel het voorstel dat de site al gebruikt (`JAAR_VOORSTEL` in hetzelfde script): dezelfde verdeling als pakket 4. Analyse en Algebra in het 5de jaar, de rest in het 6de. Dat is verdedigbaar: de functies, de afgeleide en de matrices zijn de basis voor wat in het 6de jaar volgt (integralen, rijen, kansen en statistiek), en zo krijgen alle pakketten in hetzelfde jaar dezelfde soort leerstof.
+
+| Pakket | Handboeken in het 5de jaar |
+|---|---|
+| 1 Basis | Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies, Afgeleiden, Matrices (keuzedoel K3) |
+| 2 B+S | idem, en Rationale functies |
+| 3 B+S' | idem, en Complexe getallen |
+| 4 B+S'' | Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies, Limieten en afgeleiden, Matrices, Complexe getallen |
+
+Pakket 1 en 2 hebben in het 5de jaar 3 uur per week (en in het 6de jaar 4), pakket 3 4 uur, pakket 4 6 uur: zie de voorkant.
+
+## Hoofdstukindeling
+
+| Hoofdstuk | Bestand | Herhaalt | Pakketten |
+|---|---|---|---|
+| 1. Rekenen met functievoorschriften | `hoofdstukken/01-functievoorschriften.tex` | Algemene functies | 1-4 |
+| 2. Machten en logaritmen | `hoofdstukken/02-machten-en-logaritmen.tex` | Exponentiële en logaritmische functies | 1-4 |
+| 3. Tekenschema's en ongelijkheden | `hoofdstukken/03-tekenschemas.tex` | Algemene functies, Rationale functies, Afgeleiden (toepassingen) | 1-4 |
+| 4. Goniometrie | `hoofdstukken/04-goniometrie.tex` | Goniometrische functies | 1-4 |
+| 5. Afgeleiden | `hoofdstukken/05-afgeleiden.tex` | Afgeleiden, Limieten en afgeleiden | 1-4 |
+| 6. Rekenen met matrices | `hoofdstukken/06-matrices.tex` | Matrices | 1-4 |
+| 7. Veeltermen en rationale vormen | `hoofdstukken/07-rationale-vormen.tex` | Rationale functies | 2-4 |
+| 8. Complexe getallen | `hoofdstukken/08-complexe-getallen.tex` | Complexe getallen | 3-4 |
+
+De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de macro's in `notatie.tex` (die van Algemene functies, met `\tekentabel`, en wat de bundel gebruikt uit Exponentiële en logaritmische functies, Goniometrische functies, Matrices en Complexe getallen, plus `\stelsel` uit Stelsels van de 2de graad).
+
+**Afwijkingen van het voorstel in de TODO.**
+
+- **Vectoren en coördinaten** zijn vervangen door **Rekenen met matrices**. Geen handboek van het 5de jaar van pakket 1-4 heeft vectoren (Ruimtemeetkunde is pakket 4, 6de jaar), en de vectoren uit de 2de graad zijn geen leerstof van dit jaar. Matrices staat wel in elk pakket in het 5de jaar.
+- **Complexe getallen** zijn erbij gekomen voor pakket 3-4: het handboek valt in het 5de jaar. Het voorstel voor het 6de jaar in de TODO noemde ze; ze zijn daar geschrapt.
+- **Goniometrische vergelijkingen** en **limieten** blijven voor de bundel van het 6de jaar, zoals de TODO voorstelt (ook al staan ze in pakket 4 in het 5de jaar: Goniometrische functies hoofdstuk 4, Limieten en afgeleiden hoofdstuk 1).
+- **De volgorde.** Wat elk pakket ziet, staat vooraan; Rationale functies (2-4) en Complexe getallen (3-4) achteraan. Zo krijgt pakket 1 hoofdstuk 1-6 en pakket 2 hoofdstuk 1-7, met dezelfde nummers en kleuren, zonder hernummering. Tekenschema's van breuken staan in hoofdstuk 3, vóór de rationale vormen: ze steunen op Algemene functies, niet op hoofdstuk 7.
+- **Titels.** "Goniometrie" (het hoofdstuk heeft radialen, verwante hoeken, de sinusfunctie en de formules) en "Veeltermen en rationale vormen" (delen, Horner, rest- en factorstelling horen erbij), omdat langere titels niet op de hoofdstukband passen.
+
+## Per pakket
+
+Een bundel drilt alleen wat het pakket in zijn handboeken van het 5de jaar ziet. Afgetoetst aan `handboek.tex` (welke hoofdstukken) en aan `\alleenvoor` en `pakketten:` in de bronnen van Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies, Afgeleiden, Limieten en afgeleiden, Matrices en Complexe getallen. Verschilt een bundel, dan staat er in de bank een **variant met hetzelfde id** (bv. `h2-o3` met letters voor 2-4 en met getallen voor 1), zodat de voorbeelden en *Fout? Herhaal* in elk pakket naar een bestaande oefening wijzen. Een bundel die een pakket niet ziet, heeft `pakketten:` en valt daar weg.
+
+| Hoofdstuk | 1 Basis | 2 B+S | 3 B+S' | 4 B+S'' |
+|---|---|---|---|---|
+| 1. Functievoorschriften | zonder samenstellen en zonder domein met breuk en wortel samen | volledig | volledig | volledig |
+| 2. Machten en logaritmen | getallen, $\log$, geen letters en geen $\ln$ | met letters, $\e$ en $\ln$ | idem | ook logaritmische vergelijkingen |
+| 3. Tekenschema's | product van factoren, tweedegraads, verloop uit $f'$ | ook dubbele nulwaarden, breuken, domein met wortel | idem | ook alles naar één lid, domein met $\ln$, exponentiële en logaritmische ongelijkheden |
+| 4. Goniometrie | radialen, sinus en cosinus, tegengestelde en supplementaire hoeken, sinusfunctie | als 1 | ook tangens, alle verwante hoeken, grondformule, som- en verdubbelingsformules | ook sectoroppervlakte en formules met de tangens |
+| 5. Afgeleiden | differentiequotiënt, definitie, $(ax^2 + bx + c)'$, raaklijn | rekenregels, kettingregel, $\e^x$, $a^x$, $\ln x$, $\log_a x$ | ook sinus en cosinus | ook tangens |
+| 6. Matrices | rekenen, product, machten | ook Gauss-Jordan | idem | ook determinant, inverse, matrixvergelijkingen |
+| 7. Rationale vormen | – | delen, Horner, rest- en factorstelling, perforaties, asymptoten, breuken | idem | ook rationale vergelijkingen |
+| 8. Complexe getallen | – | – | cartesisch, vergelijkingen, goniometrische vorm | ook De Moivre en wortels |
+| **Opgaven** (deelvragen) | 560 | 784 | 923 | 1010 |
+| **Oefeningen**, waarvan test | 83, 25 | 117, 32 | 138, 37 | 156, 42 |
+| **Pagina's** handboek | 28 | 36 | 41 | 43 |
+
+Een opgave zonder deelvragen telt als één. Per hoofdstuk: pakket 1 111, 124, 74, 103, 77, 71; pakket 2 147, 149, 109, 103, 108, 86, 82; pakket 3 147, 149, 109, 143, 117, 86, 82, 90; pakket 4 147, 158, 130, 153, 121, 108, 91, 102. Pakket 1 zit onder de richtwaarde van 800-1000: zes hoofdstukken, zonder letters in de exponenten, met alleen tweedegraadsfuncties bij de afgeleiden (zoals het handboek), en 3 uur per week.
+
+### Waarom, per hoofdstuk
+
+1. **Functievoorschriften.** Algemene functies staat in elk pakket. Basis heeft daar het praktische domein en de domeinen van de basisfuncties (`h1-o3`), maar geen domein met een breuk en een wortel samen (`h1-o4`, 2-4) en geen samengestelde functies: het leerplan Basis vraagt geen kettingregel (`h1-o9`, `h1-o10`, `h1-o14`, testvraag `h1-t4` heeft een variant over even en oneven). De inverse staat in Basis in het handboek als voorbereiding op keuzedoel K1 (zie de lkr). Het invullen van $x + h$ (`h1-o2`) bereidt de afgeleide met de definitie voor.
+2. **Machten en logaritmen.** Exponentiële en logaritmische functies staat in elk pakket. Basis rekent er zonder letters en met $\log$ (de varianten `h2-k-product` enzovoort in de bron van het handboek): hier varianten van `h2-o2` en `h2-o3` (getallen) en `h2-o7` (gegeven $\log 2$ en $\log 3$), en testvragen `h2-t2` en `h2-t4`. Het getal $\e$ en $\ln$ (`h2-o5`, `h2-o12`) en vergelijkingen met de onbekende in twee exponenten of met substitutie (`h2-o10`) zijn voor 2-4. Logaritmische vergelijkingen (`h2-o13`, `h2-t6`) staan in hoofdstuk 3 van het handboek alleen voor pakket 4.
+3. **Tekenschema's en ongelijkheden.** De tekentabel van een product van factoren en het verloop uit de tekentabel van $f'$ staan in elk pakket (Algemene functies hoofdstuk 1, Afgeleiden toepassingen). In Basis zonder groeperen en Horner (variant van `h3-o3`). Een factor met een exponent, een breuk en het domein met een wortel (`h3-o5` tot `h3-o7`, `h3-o9`, `h3-o14`) staan in Algemene functies alleen voor 2-4. Alles naar één lid bij breuken (`h3-o8`) is Rationale functies hoofdstuk 3, het domein met een logaritme en de exponentiële en logaritmische ongelijkheden (`h3-o10`, `h3-o11`) zijn Exponentiële en logaritmische functies hoofdstuk 3: alleen pakket 4.
+4. **Goniometrie.** Radialen, booglengte, sinus en cosinus op de eenheidscirkel, de exacte waarden en de algemene sinusfunctie in elk pakket. Basis en B+S hebben alleen tegengestelde en supplementaire hoeken (en veelvouden van $2\pi$): variant van `h4-o8` en `h4-t4`, voorbeeld 2 over de sinusfunctie. De tangens, de grondformule en de formules (`h4-o6`, `h4-o9`, `h4-o10`, `h4-o12`, `h4-o16`, `h4-t6`) staan in Goniometrische functies alleen voor 3-4 (hoofdstuk 2 alleen in hun `handboek.tex`), de sectoroppervlakte en de formules met de tangens (`h4-o4`, `h4-o11`) alleen voor 4.
+5. **Afgeleiden.** Het differentiequotiënt, de afgeleide met de definitie en de raaklijn in elk pakket. Basis berekent alleen $(ax + b)'$ en $(ax^2 + bx + c)'$ (Afgeleiden, `\alleenvoor{1}`): varianten van `h5-o3`, `h5-o4`, `h5-o11`, `h5-t2` en `h5-t5`, en twee eigen bundels (`h5-o16`, `h5-o17`). De rekenregels, de kettingregel en de exponentiële en logaritmische functies (`h5-o5` tot `h5-o7`, `h5-o10`, `h5-o14`) zijn voor 2-4, sinus en cosinus (`h5-o8`, `h5-t6`) voor 3-4, de tangens (`h5-o9`) alleen voor 4.
+6. **Matrices.** Rekenen met matrices staat in elk pakket (in Basis keuzedoel K3: zie de lkr). Gauss-Jordan (`h6-o6`, `h6-o7`, `h6-t4`) is hoofdstuk 2 van Matrices, niet in pakket 1; determinant, inverse en matrixvergelijkingen (`h6-o8` tot `h6-o10`, `h6-t5`) zijn hoofdstuk 3, alleen pakket 4.
+7. **Veeltermen en rationale vormen.** Rationale functies staat niet in pakket 1. Delen, Horner, de rest- en factorstelling (hoofdstuk 1), domein, perforaties en asymptoten (hoofdstuk 2) in 2-4; rationale vergelijkingen (`h7-o9`, `h7-t5`) alleen in 4 (hoofdstuk 3). Breuken optellen staat niet als eigen leerstof in Rationale functies, maar is nodig bij het differentiequotiënt in Afgeleiden ("breng op één noemer") en bij de ongelijkheden: daarom `h7-o7`.
+8. **Complexe getallen.** Alleen pakket 3-4. Cartesische vorm, vergelijkingen en goniometrische vorm in beide; De Moivre en wortels (`h8-o9`, `h8-o10`, `h8-t4`) alleen in 4 (hoofdstuk 2 en 4 van Complexe getallen).
+
+## D/A later
+
+De handboeken van de dubbele finaliteit (pakket 5-8) bestaan nog niet; deze bundel registreert ze niet. Volgens de README van de graad liggen in het 5de jaar: Functies en verandering (5-8), Exponentiële en logaritmische functies (5-8), Tweedegraadsfuncties (6, 8) en Vectoren (6-8). Goniometrische functies, Kansrekenen en Statistiek vallen in het 6de jaar; D/A heeft geen Matrices, Rationale functies of Complexe getallen. Een D/A-bundel kan dezelfde bron gebruiken:
+
+- **`handboek.tex`** voor pakket 5-8 met hoofdstuk 1, 2 en 5, voor 6 en 8 ook hoofdstuk 3, en voor 6-8 een nieuw hoofdstuk `09-vectoren.tex` (vectoren in het vlak: som, veelvoud, norm, componenten, krachten en verplaatsingen). Een pakket mag een hoofdstuk anders nummeren: `\hoofdstuk{4}{05-afgeleiden}`, met `\alleenvoor{5,6,7,8}{\mychapter{4}{...}}` in het hoofdstuk zoals Matrixmodellen in Matrices doet. Hoofdstuk 4 (goniometrie) hoort bij een bundel van het 6de jaar.
+- **Hoofdstuk 1:** functiewaarden, invullen, het domein van de basisfuncties en de transformaties (`h1-o1`, `h1-o2`, `h1-o3`, `h1-o6`, `h1-o7`, `h1-o8`) hebben geen `pakketten:` en staan dus vanzelf ook in D/A. Wat D/A niet ziet, krijgt wel een veld: even en oneven (`h1-o5`), de inverse (`h1-o11`, `h1-o12`, `h1-o15`), de waar-of-fout-bundel (`h1-o13`) en testvraag 5 krijgen `pakketten: [1, 2, 3, 4]`, met een D/A-variant van `h1-t5` en `h1-t4` (dezelfde id). Samenstellen (`h1-o9`, `h1-o10`, `h1-o14`) heeft al `[2, 3, 4]`.
+- **Hoofdstuk 2:** de varianten van Basis (`h2-o2`, `h2-o3`, `h2-o7`, `h2-t2`, `h2-t4` met `pakketten: [1]`) worden `[1, 5, 6, 7, 8]`; de bundels zonder veld staan er vanzelf in. Met contexten uit de richting erbij (zoals de bundels van de 2de graad voor D/A).
+- **Let op:** een bundel zonder `pakketten:` staat in elk pakket, ook in D/A. Geef dus elke bundel van hoofdstuk 1, 2, 3 en 5 die D/A niet ziet eerst `pakketten: [1, 2, 3, 4]` (of een deel daarvan).
+- **Hoofdstuk 3:** alleen voor 6 en 8 (tweedegraadsfuncties): `h3-o1`, `h3-o2`, `h3-o4`, `h3-o16`; de bundels met $f'$ alleen als Functies en verandering de tekentabel van $f'$ heeft.
+- **Hoofdstuk 5:** het differentiequotiënt (`h5-o1`) voor 5-8; de afgeleide met de definitie en de raaklijn (`h5-o2`, `h5-o4` variant Basis) voor 6 en 8 (LPD 16-18: de afgeleide als limiet en als richting van de raaklijn). Geen rekenregels.
+
+## Na te kijken
+
+- **De verdeling over de jaren** voor pakket 1-3 is een voorstel (zie boven). Een school die bv. Matrices in het 6de jaar geeft, slaat hoofdstuk 6 over of geeft het later.
+- **De verdeling per pakket** volgt de bronnen van de handboeken, niet rechtstreeks het leerplan. Nog niet met een leerkracht besproken.
+- **Pakket 1** heeft 560 opgaven in zes hoofdstukken, minder dan de richtwaarde. Uitbreiden kan met contexten (groei, matrixmodellen) zonder nieuwe leerstof.
+- **Keuzedoelen in Basis:** de inverse (K1) en Matrices (K3). De lkr zegt wat een school overslaat die ze niet kiest.
+- **Ongelijkheden van de 2de graad.** Hoofdstuk 3 begint met tweedegraadsongelijkheden (2de graad) voor alle pakketten, omdat de tekentabel erop steunt.
+- **Breuken optellen in pakket 2-3** (`h7-o7`): geen eigen leerstof in Rationale functies, wel nodig bij het differentiequotiënt; na te kijken of het past.
+- **Notatie.** Intervallen in de Vlaamse notatie, oplossingen als "$x = 2$ of $3$", onbepaalde stelsels als "$x = 2 - z$, $y = z - 1$, $z$ vrij te kiezen", de goniometrische vorm als $r(\cos\theta + i\sin\theta)$. Afgeronde waarden op drie decimalen (logaritmen, hoeken in radialen) of op $0{,}01$ (lengtes).
+- **Contexten met eigen gekozen getallen:** taxi, temperatuur, kapitaal, medicijn, gemeente, pH, geluid, bacteriën (hoofdstuk 1-2); rechthoek (3); klok, fietswiel, aarde (4); vallende steen, bal, kosten (5); bakker, verhuizen tussen twee wijken (6).
+- **Uitwerkingen.** Elke deelvraag heeft een antwoord, maar alleen een uitwerking waar een stap niet vanzelf spreekt.
+- **Voorkant.** Eigen motief `kernvaardigheden-5` bij Degas, *De dansles* (de reeks Kernvaardigheden), met de kleuren van de 3de graad: $8^{\frac23} = 4$, $\log_2 32 = 5$, $\cos\frac{\pi}{3} = \frac12$, leerstof die elk pakket in het 5de jaar ziet.
+
+## Controle
+
+Alle antwoorden zijn met SymPy berekend of opgegeven en nagerekend, met een script per hoofdstuk (niet in de repo). De opgave wordt als LaTeX ingelezen en uitgerekend (waarde, uitwerken, afgeleide, domein met `continuous_domain`, ongelijkheid met `solve_univariate_inequality`, vergelijking met `solve`, stelsel met `linsolve`, matrices en complexe getallen exact); een antwoord dat met de hand in LaTeX staat, wordt opnieuw ingelezen en vergeleken (symbolisch, en anders numeriek in een tiental punten). Tekentabellen, perforaties, asymptoten en het verloop uit $f'$ zijn uit de functie berekend; bij logaritmische en rationale vergelijkingen zijn de valse oplossingen met de bestaansvoorwaarden bepaald. Afgeronde waarden zijn de rekenmachinewaarden (half naar boven afgerond). Het script vond één fout in een handgeschreven antwoord (`h7-o11` a), die is verbeterd. Met de hand nagekeken: de waar-of-fout-bundels en de uitlegvragen in de denkopgaven. Alle vier handboeken bouwen zonder fouten en zonder `??`; elk schema *Fout? Herhaal* wijst naar oefeningen en voorbeelden van dat pakket. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

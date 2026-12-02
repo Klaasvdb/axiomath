@@ -12,22 +12,22 @@
 
 \vspace{1mm}
 Het ondergedompelde deel is een bolkap met hoogte $h$. Uit de cursus Integralen ken je haar volume: $V = \tfrac13 \pi h^2 (3r - h)$.}{\begin{tikzpicture}[scale=.95,font=\scriptsize]
-  \fill[accent!14] (-2,-1.2) rectangle (2,.2268);
-  \draw[accent!70,thick] (-2,.2268) -- (2,.2268);
+  \fill[accent!14] (-2,-1.2) rectangle (2,.161);
+  \draw[accent!70,thick] (-2,.161) -- (2,.161);
   \draw[accent,thick,fill=white,fill opacity=.6] (0,0) circle (1.2);
   \begin{scope}
-    \clip (-1.3,-1.3) rectangle (1.3,.2268);
+    \clip (-1.3,-1.3) rectangle (1.3,.161);
     \fill[accent!30] (0,0) circle (1.2);
   \end{scope}
   \draw[accent,thick] (0,0) circle (1.2);
-  \draw[<->,grijs] (1.45,-1.2) -- (1.45,.2268) node[midway,right] {$h$};
+  \draw[<->,grijs] (1.45,-1.2) -- (1.45,.161) node[midway,right] {$h$};
   \draw[grijs,dashed] (0,-1.2) -- (1.45,-1.2);
   \draw[grijs] (0,0) -- (-.85,.85) node[midway,above right,inner sep=1pt] {10};
   \fill (0,0) circle (1pt);
 \end{tikzpicture}}
 \end{probleem}
 
-\lkr{Leerplan Complementair (III-WiCo-d): LPD 26, het deel over insluitmethodes, met de wenken over de methode van de intervalmiddens en de regula falsi, het vergelijken van de snelheid en de beperkingen van de methodes. De methode van de dekpunten en de methode van Newton volgen in hoofdstuk 2. Voorkennis uit pakket 4: de tussenwaardestelling en het verband tussen het teken van $f'$ en stijgen of dalen (Limieten en afgeleiden, hoofdstuk 1 en 4), het volume van een omwentelingslichaam (Integralen, hoofdstuk 4), logaritmen (Exponentiële en logaritmische functies) en meetkundige rijen (Rijen). In Limieten en afgeleiden zochten de leerlingen al eens een nulwaarde op één decimaal door te halveren; hier wordt dat een methode met een foutgrens. Het probleem is een klassieker die teruggaat op Archimedes. Een rekentoestel volstaat overal; een programma is alleen voor thuis.}
+\lkr{\doelen[Complementair (III-WiCo-d)]{26}, het deel over insluitmethodes, met de wenken over de methode van de intervalmiddens en de regula falsi, het vergelijken van de snelheid en de beperkingen van de methodes. De methode van de dekpunten en de methode van Newton volgen in hoofdstuk 2. Voorkennis uit pakket 4: de tussenwaardestelling en het verband tussen het teken van $f'$ en stijgen of dalen (Limieten en afgeleiden, hoofdstuk 1 en 4), het volume van een omwentelingslichaam (Integralen, hoofdstuk 4), logaritmen (Exponentiële en logaritmische functies) en meetkundige rijen (Rijen). In Limieten en afgeleiden zochten de leerlingen al eens een nulwaarde op één decimaal door te halveren; hier wordt dat een methode met een foutgrens. Het probleem is een klassieker die teruggaat op Archimedes. Een rekentoestel volstaat overal; een programma is alleen voor thuis.}
 
 Een vergelijking als $x^2 - 5x + 6 = 0$ los je op met een formule. Ook voor de derde en de vierde graad bestaan er formules, maar die zijn zo omslachtig dat niemand ze gebruikt. Vanaf de vijfde graad bestaat er zelfs bewijsbaar geen algemene formule meer, en een vergelijking als $\cos x = x$ of $2^x = 3x$ kun je met geen enkele formule exact oplossen. Toch heeft zo'n vergelijking een oplossing, en die wil je kennen: niet exact, maar wel zo nauwkeurig als nodig.
 
@@ -46,32 +46,32 @@ Daarvoor zijn er \textit{numerieke methodes}: rekenrecepten die stap voor stap e
 
 \subsection{Een startinterval}
 
-Neem de vergelijking
+Hoe los je een vergelijking op als geen enkele formule helpt? Neem
 \[
-h^3 - 30h^2 + 2400 = 0 .
+x^3 - 6x^2 + 4 = 0 .
 \]
-Een derdegraadsvergelijking. Een gehele oplossing is er niet tussen 0 en 20, en de formule van Cardano helpt hier niet: ze geeft de oplossingen alleen via vierkantswortels uit negatieve getallen. We gaan dus benaderen.
+Een derdegraadsvergelijking. Een gehele oplossing is er niet: de enige kandidaten, de delers $\pm 1$, $\pm 2$ en $\pm 4$ van 4, voldoen geen van alle. En de formule van Cardano helpt hier niet: ze geeft de oplossingen alleen via vierkantswortels uit negatieve getallen. We gaan dus benaderen.
 
 De eerste stap is altijd dezelfde: schrijf de vergelijking als $f(x) = 0$, en zoek een interval waarin precies één oplossing ligt. In de cursus Limieten en afgeleiden zag je daarvoor de \textit{tussenwaardestelling}: is $f$ continu op $[a, b]$ en hebben $f(a)$ en $f(b)$ een verschillend teken, dan heeft $f$ een nulwaarde in $\left]a, b\right[$. Dat noemen we een \emph{tekenwissel}. Er kunnen er wel meerdere zijn. Om er zeker van te zijn dat er maar één is, kijk je naar de afgeleide: is $f' > 0$ op het interval (of $f' < 0$), dan stijgt (of daalt) $f$ er strikt, en dan snijdt de grafiek de $x$-as hoogstens één keer.
 
-\voorbeeld{}{Toon aan dat $f(h) = h^3 - 30h^2 + 2400$ precies één nulwaarde heeft in $[0, 20]$, en dat ze in $[10, 20]$ ligt.\label{vb:h1-start}}{%
+\voorbeeld{}{Toon aan dat $f(x) = x^3 - 6x^2 + 4$ precies één nulwaarde heeft in $[0, 4]$, en dat ze in $[0, 1]$ ligt.\label{vb:h1-start}}{%
 \naast{\uitleg{We zoeken een tekenwissel met een paar functiewaarden, en tonen met de afgeleide aan dat er maar één nulwaarde is.}
 \begin{stappenvrij}{3.1cm}{4.2cm}
-f(0) = 2400 > 0 & De waarde in het linkereindpunt. \\
-f(10) = 400 > 0 & Nog geen tekenwissel tussen 0 en 10. \\
-f(20) = -1600 < 0 & Tekenwissel in $[10, 20]$. \\
-f'(h) = 3h(h - 20) & Negatief voor $0 < h < 20$: $f$ daalt strikt.
+f(0) = 4 > 0 & De waarde in het linkereindpunt. \\
+f(1) = -1 < 0 & Tekenwissel in $[0, 1]$. \\
+f(4) = -28 < 0 & De waarde in het rechtereindpunt. \\
+f'(x) = 3x(x - 4) & Negatief voor $0 < x < 4$: $f$ daalt strikt.
 \end{stappenvrij}
-Op $[0, 20]$ daalt $f$ van 2400 naar $-1600$: er is precies één nulwaarde, en ze ligt in $\left]10, 20\right[$. De twee andere oplossingen van de derdegraadsvergelijking liggen buiten $[0, 20]$.}{\begin{tikzpicture}[x=.13cm,y=.0009cm,font=\scriptsize]
-  \fill[accent!15] (0,-2000) rectangle (20,2500);
-  \draw[black!14,very thin,xstep=5,ystep=500] (-10,-2000) grid (30,2500);
-  \draw[->,grijs] (-10,0) -- (31.5,0) node[right,text=black] {$h$};
-  \draw[->,grijs] (0,-2000) -- (0,2800) node[above,text=black] {$y$};
-  \foreach \t in {-10,10,20,30}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
-  \foreach \t in {-2000,-1000,1000,2000}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
-  \kromme[samples=120]{-9.2}{28.6}{(\x)^2*(\x-30)+2400}
-  \fill[fel!80!black] (11.341,0) circle (2.2pt);
-  \foreach \r in {-7.952,26.611}{\fill[black] (\r,0) circle (1.6pt);}
+Op $[0, 4]$ daalt $f$ van 4 naar $-28$: er is precies één nulwaarde, en ze ligt in $\left]0, 1\right[$. De twee andere oplossingen van de derdegraadsvergelijking liggen buiten $[0, 4]$.}{\begin{tikzpicture}[x=.55cm,y=.1cm,font=\scriptsize]
+  \fill[accent!15] (0,-30) rectangle (4,10);
+  \draw[black!14,very thin,xstep=1,ystep=5] (-1.5,-30) grid (6.5,10);
+  \draw[->,grijs] (-1.5,0) -- (7,0) node[right,text=black] {$x$};
+  \draw[->,grijs] (0,-30) -- (0,12) node[above,text=black] {$y$};
+  \foreach \t in {2,4}{\node[below,inner sep=1.5pt,fill=white,fill opacity=.8,text opacity=1] at (\t,0) {$\t$};}
+  \foreach \t in {-30,-20,-10,10}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+  \kromme[samples=120]{-1.15}{6.3}{(\x)^2*(\x-6)+4}
+  \fill[fel!80!black] (0.8843,0) circle (2.2pt);
+  \foreach \r in {-0.7687,5.8845}{\fill[black] (\r,0) circle (1.6pt);}
 \end{tikzpicture}}}
 
 \begin{werkwijze}
@@ -86,7 +86,7 @@ Schrijf de vergelijking als $f(x) = 0$, met $f$ continu. Bereken $f$ in een paar
 
 \subsection{Halveren}
 
-Een tekenwissel in $[10, 20]$ zegt dat de nulwaarde tussen 10 en 20 ligt. Dat is nog vaag. Kies het midden, 15, en bereken $f(15)$. Is $f(15)$ negatief, dan ligt de tekenwissel in $[10, 15]$; is het positief, dan in $[15, 20]$. Zo weet je met één berekening de helft van het interval weg te gooien. Herhaal dat, en de oplossing zit gevangen in een interval dat bij elke stap half zo lang wordt. Dat is precies de beste strategie bij het raadspel uit oefening \ref{oef:h1-verken}.
+Een tekenwissel in $[0, 1]$ zegt dat de nulwaarde tussen 0 en 1 ligt. Dat is nog vaag. Hoe kom je dichterbij? Kies het midden, 0,5, en bereken $f(0{,}5)$. Is $f(0{,}5)$ negatief, dan ligt de tekenwissel in $[0;\ 0{,}5]$; is het positief, dan in $[0{,}5;\ 1]$. Zo weet je met één berekening de helft van het interval weg te gooien. Herhaal dat, en de oplossing zit gevangen in een interval dat bij elke stap half zo lang wordt. Dat is precies de beste strategie bij het raadspel uit oefening \ref{oef:h1-verken}.
 
 \begin{theorie}
 De \textbf{\textcolor{accent}{methode van de intervalmiddens}} (of \textit{bisectiemethode}) vertrekt van een continue functie $f$ met een tekenwissel in $[a_0, b_0]$. Bij elke stap bereken je het midden
@@ -102,25 +102,25 @@ Is $f(m_n) = 0$, dan heb je de nulwaarde exact gevonden.
 
 Elk interval $[a_n, b_n]$ heeft een tekenwissel, want dat geldt voor het eerste, en de methode houdt telkens de helft met de tekenwissel. Volgens de tussenwaardestelling bevat elk interval dus een nulwaarde. Het midden van het laatste interval is de beste schatting.
 
-\voorbeeld{}{Pas vijf stappen van de methode van de intervalmiddens toe op $f(h) = h^3 - 30h^2 + 2400$ op $[10, 20]$.\label{vb:h1-bisectie}}{%
+\voorbeeld{}{Pas vijf stappen van de methode van de intervalmiddens toe op $f(x) = x^3 - 6x^2 + 4$ op $[0, 1]$.\label{vb:h1-bisectie}}{%
 \uitleg{We houden een tabel bij met de grenzen, het midden en het teken van $f$ in het midden. Omdat $f(a_0) > 0$ en $f(b_0) < 0$, houden we $a$ altijd op een plaats met $f > 0$ en $b$ op een plaats met $f < 0$.}
 \naast{{\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}cccrc@{}}
 $n$ & $a_n$ & $b_n$ & $m_n$ \quad & $f(m_n)$ \\ \hline
-0 & 10 & 20 & 15 & $-975$ \\
-1 & 10 & 15 & 12,5 & $-334{,}4$ \\
-2 & 10 & 12,5 & 11,25 & $27{,}0$ \\
-3 & 11,25 & 12,5 & 11,875 & $-155{,}9$ \\
-4 & 11,25 & 11,875 & 11,5625 & $-64{,}9$ \\
-5 & 11,25 & 11,5625 & 11,40625 & \\
+0 & 0 & 1 & 0,5 & $2{,}625$ \\
+1 & 0,5 & 1 & 0,75 & $1{,}047$ \\
+2 & 0,75 & 1 & 0,875 & $0{,}076$ \\
+3 & 0,875 & 1 & 0,9375 & $-0{,}449$ \\
+4 & 0,875 & 0,9375 & 0,90625 & $-0{,}183$ \\
+5 & 0,875 & 0,90625 & 0,890625 & \\
 \end{tabular}}
 
 \vspace{1ex}
-Na vijf stappen ligt de nulwaarde in $[11{,}25;\ 11{,}5625]$, een interval met lengte $\tfrac{10}{2^5} = 0{,}3125$. Het midden $m_5 = 11{,}40625$ ligt hoogstens de helft daarvan, 0,156, van de nulwaarde.}{\begin{tikzpicture}[x=.52cm,font=\scriptsize]
-  \foreach \n/\a/\b in {0/10/20,1/10/15,2/10/12.5,3/11.25/12.5,4/11.25/11.875,5/11.25/11.5625}{%
+Na vijf stappen ligt de nulwaarde in $[0{,}875;\ 0{,}906\,25]$, een interval met lengte $\tfrac{1}{2^5} = 0{,}031\,25$. Het midden $m_5 = 0{,}890\,625$ ligt hoogstens de helft daarvan, 0,016, van de nulwaarde.}{\begin{tikzpicture}[x=5.2cm,font=\scriptsize]
+  \foreach \n/\a/\b in {0/0/1,1/0.5/1,2/0.75/1,3/0.875/1,4/0.875/0.9375,5/0.875/0.90625}{%
     \draw[accent,thick,|-|] (\a,-.55*\n) -- (\b,-.55*\n);
-    \node[left,text=grijs] at (9.7,-.55*\n) {$n = \n$};}
-  \draw[fel!80!black,dashed] (11.341,.3) -- (11.341,-3) node[below] {$c$};
-  \foreach \t in {10,15,20}{\node[above] at (\t,.05) {$\t$};}
+    \node[left,text=grijs] at (-.06,-.55*\n) {$n = \n$};}
+  \draw[fel!80!black,dashed] (0.8843,.3) -- (0.8843,-3) node[below] {$c$};
+  \foreach \t/\l in {0/0,0.5/{0{,}5},1/1}{\node[above] at (\t,.05) {$\l$};}
 \end{tikzpicture}}}
 
 \begin{werkwijze}
@@ -177,15 +177,15 @@ Volgens de vorige stelling volstaat $\frac{b - a}{2^{n+1}} \leqslant \varepsilon
 
 Op een rekentoestel bereken je $\log_2 y$ als $\frac{\log y}{\log 2}$ of $\frac{\ln y}{\ln 2}$.
 
-\voorbeeld{}{Hoeveel stappen van de methode van de intervalmiddens op $[10, 20]$ zijn nodig om de nulwaarde van $f(h) = h^3 - 30h^2 + 2400$ te kennen met een foutgrens van 0,1? Geef die benadering.\label{vb:h1-aantal}}{%
-\uitleg{De foutgrens is $\varepsilon = 0{,}1$. We vullen de formule voor het aantal stappen in en ronden af naar boven, want $n$ is een natuurlijk getal.}
+\voorbeeld{}{Hoeveel stappen van de methode van de intervalmiddens op $[0, 1]$ zijn nodig om de nulwaarde van $f(x) = x^3 - 6x^2 + 4$ te kennen met een foutgrens van 0,01? Geef die benadering.\label{vb:h1-aantal}}{%
+\uitleg{De foutgrens is $\varepsilon = 0{,}01$. We vullen de formule voor het aantal stappen in en ronden af naar boven, want $n$ is een natuurlijk getal.}
 \begin{stappen}
-n \geqslant \log_2 \frac{10}{0{,}1} - 1 = \log_2 100 - 1 \approx 5{,}64 & Met $\log_2 100 = \frac{\log 100}{\log 2} \approx 6{,}64$. \\[1ex]
+n \geqslant \log_2 \frac{1}{0{,}01} - 1 = \log_2 100 - 1 \approx 5{,}64 & Met $\log_2 100 = \frac{\log 100}{\log 2} \approx 6{,}64$. \\[1ex]
 n = 6 & Het kleinste natuurlijke getal dat voldoet. \\[1ex]
-[a_6, b_6] = [11{,}25;\ 11{,}40625] & Eén stap verder dan in voorbeeld \ref{vb:h1-bisectie}: $f(11{,}40625) \approx -19{,}1 < 0$. \\[1ex]
-m_6 = 11{,}328\ldots & Foutgrens $\frac{10}{2^7} \approx 0{,}078 \leqslant 0{,}1$.
+[a_6, b_6] = [0{,}875;\ 0{,}890\,625] & Eén stap verder dan in voorbeeld \ref{vb:h1-bisectie}: $f(0{,}890\,625) \approx -0{,}053 < 0$. \\[1ex]
+m_6 = 0{,}882\,812\,5 & Foutgrens $\frac{1}{2^7} \approx 0{,}0078 \leqslant 0{,}01$.
 \end{stappen}
-De nulwaarde is dus ongeveer 11,3, met een fout van hoogstens 0,08. De echte nulwaarde is $11{,}341\ldots$: de echte fout is maar 0,013. De foutgrens is een garantie, geen voorspelling.}
+De nulwaarde is dus ongeveer 0,88, met een fout van hoogstens 0,008. De echte nulwaarde is $0{,}884\,25\ldots$: de echte fout is maar 0,0014. De foutgrens is een garantie, geen voorspelling.}
 
 \begin{werkwijze}
 Bereken vooraf het aantal stappen met $n \geqslant \log_2 \frac{b - a}{\varepsilon} - 1$, en rond af naar boven. Na die stappen is het midden van het laatste interval de benadering, met foutgrens $\frac{b - a}{2^{n+1}}$.
@@ -205,10 +205,10 @@ De methode van de intervalmiddens werkt altijd als de voorwaarden kloppen: $f$ i
 
 \figuren{\begin{tikzpicture}[x=.7cm,y=.6cm,font=\scriptsize]
   \draw[->,grijs] (-.3,0) -- (4.3,0) node[right,text=black] {$x$};
-  \kromme{0}{4}{.6*(\x-2.5)^2*(\x-0.3)}
+  \kromme{0.15}{4}{.6*(\x-2.5)^2*(\x-0.3)}
   \fill[fel!80!black] (2.5,0) circle (2pt);
   \fill (0.3,0) circle (1.6pt);
-  \node[text width=3.6cm,align=center] at (2,-1.6) {Een dubbele nulwaarde in 2,5: geen tekenwissel, dus de methode vindt ze niet.};
+  \node[text width=3.6cm,align=center] at (2,-1.8) {Een dubbele nulwaarde in 2,5: geen tekenwissel, dus de methode vindt ze niet.};
 \end{tikzpicture}\hspace{5mm}
 \begin{tikzpicture}[x=.7cm,y=.6cm,font=\scriptsize]
   \draw[->,grijs] (-.3,0) -- (4.3,0) node[right,text=black] {$x$};
@@ -220,9 +220,9 @@ De methode van de intervalmiddens werkt altijd als de voorwaarden kloppen: $f$ i
 \end{tikzpicture}\hspace{5mm}
 \begin{tikzpicture}[x=.7cm,y=.6cm,font=\scriptsize]
   \draw[->,grijs] (-.3,0) -- (4.3,0) node[right,text=black] {$x$};
-  \kromme{0}{4}{.5*(\x-.5)*(\x-1.8)*(\x-3.3)}
+  \kromme{0.25}{4}{.5*(\x-.5)*(\x-1.8)*(\x-3.3)}
   \foreach \r in {.5,1.8,3.3}{\fill[fel!80!black] (\r,0) circle (2pt);}
-  \node[text width=3.6cm,align=center] at (2,-1.6) {Drie nulwaarden in $[0, 4]$: de methode vindt er maar één.};
+  \node[text width=3.6cm,align=center] at (2,-1.8) {Drie nulwaarden in $[0, 4]$: de methode vindt er maar één.};
 \end{tikzpicture}}
 
 Een numerieke methode vindt dus alleen wat je haar laat zoeken. Schets eerst de grafiek, of maak een tabel, zodat je weet hoeveel nulwaarden er zijn en waar ze ongeveer liggen. Zoek daarna elke nulwaarde in een eigen interval.
@@ -235,12 +235,12 @@ f(1{,}75) \approx -5{,}5 & Negatief: $[1{,}5;\ 1{,}75]$. \\
 f(1{,}625) \approx -18{,}4 & $[1{,}5;\ 1{,}625]$. \\
 f(1{,}5625) \approx 120{,}5 & $[1{,}5625;\ 1{,}625]$. \\
 \ldots & \\
-f(1{,}5703) \approx 2067 & De waarden worden steeds groter.
+f(1{,}570\,312\,5) \approx 2067 & De waarden worden steeds groter.
 \end{stappenvrij}
 De intervallen krimpen naar $\frac{\pi}{2} \approx 1{,}5708$. Maar daar is geen nulwaarde: $\tan x$ is daar niet gedefinieerd, en de functie is niet continu op $[1, 2]$. Dat de functiewaarden in de middens niet kleiner worden, is het alarmsignaal.}{\begin{tikzpicture}[x=1.6cm,y=.2cm,font=\scriptsize]
   \draw[black!14,very thin,xstep=.25,ystep=2] (1,-8) grid (2,8);
   \draw[->,grijs] (1,0) -- (2.15,0) node[right,text=black] {$x$};
-  \foreach \t in {1,1.5,2}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+  \foreach \t/\l in {1/1,1.5/{1{,}5},2/2}{\node[below left,inner sep=1.5pt] at (\t,0) {$\l$};}
   \foreach \t in {-8,-4,4,8}{\node[left,inner sep=1.5pt] at (1,\t) {$\t$};}
   \draw[grijs] (1,-8) -- (1,8.5);
   \kromme{1}{1.446}{tan(\x r)}
@@ -261,9 +261,9 @@ Controleer vooraf dat $f$ continu is op het interval, en schets de grafiek om te
 
 \subsection{Een koorde in plaats van een midden}
 
-De methode van de intervalmiddens kijkt alleen naar het teken van $f$. Dat is jammer. In voorbeeld \ref{vb:h1-bisectie} is $f(10) = 400$ en $f(20) = -1600$: de functiewaarde in 10 ligt veel dichter bij 0 dan die in 20, dus je verwacht de nulwaarde dichter bij 10 dan bij 20. Kun je die informatie gebruiken?
+De methode van de intervalmiddens kijkt alleen naar het teken van $f$. Dat is jammer. In voorbeeld \ref{vb:h1-bisectie} is $f(0) = 4$ en $f(1) = -1$: de functiewaarde in 1 ligt veel dichter bij 0 dan die in 0, dus je verwacht de nulwaarde dichter bij 1 dan bij 0. Kun je die informatie gebruiken?
 
-Het idee: vervang de grafiek tussen $(a, f(a))$ en $(b, f(b))$ door de rechte erdoor, de \textit{koorde}, en neem het snijpunt van die koorde met de $x$-as als nieuwe schatting. Is de grafiek bijna recht, dan ligt dat snijpunt dicht bij de nulwaarde. Daarna gaat het zoals bij de intervalmiddens: je houdt het deel met de tekenwissel. Omdat je de grafiek vervangt door een rechte die er niet echt is, heet de methode \textit{regula falsi}, Latijn voor \textit{regel van de valse positie}. Ze is heel oud: Chinese en Egyptische rekenaars gebruikten ze al om vergelijkingen op te lossen.
+Het idee: vervang de grafiek tussen $(a, f(a))$ en $(b, f(b))$ door de rechte erdoor, de \textit{koorde}, en neem het snijpunt van die koorde met de $x$-as als nieuwe schatting. Is de grafiek bijna recht, dan ligt dat snijpunt dicht bij de nulwaarde. Daarna gaat het zoals bij de intervalmiddens: je houdt het deel met de tekenwissel. Omdat je de grafiek vervangt door een rechte die er niet echt is, heet de methode \textit{regula falsi}, Latijn voor \textit{regel van de valse positie}. Het idee is heel oud: Egyptische rekenaars werkten al met één valse positie, en het Chinese boek \textit{Negen hoofdstukken over de rekenkunst} (rond het begin van onze jaartelling) rekent met twee, zoals hier.
 
 \naast{\begin{theorie}
 \begin{stelling}{Nulwaarde van de koorde}
@@ -306,15 +306,15 @@ De \textbf{\textcolor{accent}{regula falsi}} vertrekt van een continue functie $
 en houd je zoals bij de intervalmiddens het deel $[a_n, c_n]$ of $[c_n, b_n]$ met de tekenwissel.
 \end{theorie}
 
-\voorbeeld{}{Pas twee stappen van de regula falsi toe op $f(h) = h^3 - 30h^2 + 2400$ op $[10, 20]$.\label{vb:h1-regula}}{%
-\uitleg{De formule is dezelfde bij elke stap, alleen de grenzen veranderen. We rekenen de functiewaarden in de grenzen eerst uit, en houden daarna de helft met de tekenwissel.}
+\voorbeeld{}{Pas twee stappen van de regula falsi toe op $f(x) = x^3 - 6x^2 + 4$ op $[0, 1]$.\label{vb:h1-regula}}{%
+\uitleg{De formule is dezelfde bij elke stap, alleen de grenzen veranderen. We rekenen de functiewaarden in de grenzen eerst uit, en houden daarna het deel met de tekenwissel.}
 \begin{stappen}
-c_0 = 10 - 400 \cdot \frac{20 - 10}{-1600 - 400} = 12 & $f(10) = 400$ en $f(20) = -1600$: de koorde snijdt de as op een vijfde van het interval. \\[2ex]
-f(12) = -192 < 0 & Tekenwissel in $[10, 12]$. \\[1ex]
-c_1 = 10 - 400 \cdot \frac{12 - 10}{-192 - 400} \approx 11{,}3514 & De nieuwe koorde loopt van $(10, 400)$ naar $(12, -192)$. \\[2ex]
-f(11{,}3514) \approx -2{,}94 < 0 & Tekenwissel in $[10;\ 11{,}3514]$.
+c_0 = 0 - 4 \cdot \frac{1 - 0}{-1 - 4} = 0{,}8 & $f(0) = 4$ en $f(1) = -1$: de koorde snijdt de as op vier vijfde van het interval. \\[2ex]
+f(0{,}8) = 0{,}672 > 0 & Tekenwissel in $[0{,}8;\ 1]$. \\[1ex]
+c_1 = 0{,}8 - 0{,}672 \cdot \frac{1 - 0{,}8}{-1 - 0{,}672} \approx 0{,}8804 & De nieuwe koorde loopt van $(0{,}8;\ 0{,}672)$ naar $(1, -1)$. \\[2ex]
+f(0{,}8804) \approx 0{,}032 > 0 & Tekenwissel in $[0{,}8804;\ 1]$.
 \end{stappen}
-Na twee stappen is de schatting 11,3514, terwijl de methode van de intervalmiddens na twee stappen pas bij 11,25 stond. De echte nulwaarde is 11,3414.}
+Na twee stappen is de schatting 0,8804, terwijl de methode van de intervalmiddens na twee stappen pas bij 0,875 stond. De echte nulwaarde is 0,8843.}
 
 \begin{werkwijze}
 Maak een tabel met $a_n$, $b_n$, $f(a_n)$, $f(b_n)$, $c_n$ en $f(c_n)$. Bereken $c_n$ met de formule, en vervang de grens met hetzelfde teken als $f(c_n)$ door $c_n$. Bewaar de functiewaarden: je hebt ze bij de volgende stap opnieuw nodig.
@@ -345,7 +345,7 @@ Omdat $f(b)$ en $-f(a)$ hetzelfde teken hebben, liggen $w$ en $1 - w$ allebei st
 \end{bewijs}
 \end{theorie}
 
-De gewichten zeggen ook waar $c$ ligt: dicht bij het eindpunt waar $|f|$ klein is. Voor $f(h) = h^3 - 30h^2 + 2400$ op $[10, 20]$ is $w = \frac{-1600}{-2000} = 0{,}8$, dus $c = 0{,}8 \cdot 10 + 0{,}2 \cdot 20 = 12$. Zo blijft de nulwaarde altijd ingesloten, en net als bij de intervalmiddens geeft de regula falsi gegarandeerd een rij schattingen die naar een nulwaarde van $f$ gaat. Het bewijs daarvan laten we weg: het is lang en voegt weinig toe aan wat je nodig hebt.
+De gewichten zeggen ook waar $c$ ligt: dicht bij het eindpunt waar $|f|$ klein is. Voor $f(x) = x^3 - 6x^2 + 4$ op $[0, 1]$ is $w = \frac{-1}{-5} = 0{,}2$, dus $c = 0{,}2 \cdot 0 + 0{,}8 \cdot 1 = 0{,}8$. Zo blijft de nulwaarde altijd ingesloten, en net als bij de intervalmiddens geeft de regula falsi gegarandeerd een rij schattingen die naar een nulwaarde van $f$ gaat. Het bewijs daarvan laten we weg: het is lang en voegt weinig toe aan wat je nodig hebt.
 
 \begin{oefeningen}
 \oef{h1-insluiting}
@@ -353,7 +353,7 @@ De gewichten zeggen ook waar $c$ ligt: dicht bij het eindpunt waar $|f|$ klein i
 
 \subsection{Een eindpunt dat blijft staan}
 
-Is de regula falsi dan altijd sneller? Nee. Kijk naar de tabel van voorbeeld \ref{vb:h1-regula}: de linkergrens bleef 10, en alleen de rechtergrens schoof op. Dat gebeurt telkens als de grafiek op het hele interval hol of bol is. Dan ligt de koorde aan één kant van de grafiek, en valt elke nieuwe schatting aan dezelfde kant van de nulwaarde. Het interval $[a_n, b_n]$ wordt dan niet klein: één eindpunt blijft staan.
+Is de regula falsi dan altijd sneller? Nee. Kijk naar voorbeeld \ref{vb:h1-regula}: de rechtergrens bleef 1, en alleen de linkergrens schoof op. Dat gebeurt telkens als de grafiek op het hele interval hol of bol is. Dan ligt de koorde aan één kant van de grafiek, en valt elke nieuwe schatting aan dezelfde kant van de nulwaarde. Het interval $[a_n, b_n]$ wordt dan niet klein: één eindpunt blijft staan.
 
 \voorbeeld{}{Vergelijk vijf stappen van de regula falsi en van de methode van de intervalmiddens voor $x^2 - 2 = 0$ op $[0, 2]$.\label{vb:h1-vast}}{%
 \uitleg{De oplossing is $\sqrt 2 = 1{,}41421\ldots$, zodat we de echte fout kunnen berekenen. De grafiek is een dalparabool: overal hol.}
@@ -392,6 +392,26 @@ Stop met de regula falsi als $|c_n - c_{n-1}| < \varepsilon$. Controleer dan of 
 \oef{h1-vast}
 \end{oefeningen}
 
+Nu kunnen we het probleem van dit hoofdstuk oplossen: we hebben een startinterval, een snelle methode en een manier om het resultaat te controleren.
+
+\needspace{20\baselineskip}
+\voorbeeld{}{Terug naar het probleem. Een houten bal met een straal van 10 cm drijft in water. Het hout heeft een dichtheid van 0,6 g/cm³: de bal weegt dus 60\,\% van het water dat in een even grote bol past. Volgens Archimedes zinkt de bal tot hij precies zijn eigen massa aan water verplaatst. Het ondergedompelde deel is een bolkap met hoogte $h$ en volume $V = \tfrac13 \pi h^2 (3r - h)$. Hoe diep zinkt de bal, tot op een millimeter? Hoeveel steekt hij boven het water uit?\label{vb:h1-terug}}{%
+\uitleg{De massa van de bal is $0{,}6 \cdot \tfrac43 \pi \cdot 10^3 = 800\pi$ gram. Een kubieke centimeter water weegt 1 gram, dus de bolkap onder water moet een volume van $800\pi$ cm³ hebben. Dat geeft een vergelijking in $h$, met $0 \leqslant h \leqslant 20$. We zoeken een startinterval, lossen op met de regula falsi en controleren met een tekenwissel.}
+\begin{stappen}
+\tfrac13 \pi h^2 (30 - h) = 800 \pi & Het volume van de bolkap, met $r = 10$. \\[1ex]
+f(h) = h^3 - 30h^2 + 2400 = 0 & Vermenigvuldig met $\frac{3}{\pi}$ en breng alles naar links. \\[1ex]
+f(10) = 400 > 0, \quad f(20) = -1600 < 0 & Tekenwissel in $[10, 20]$. \\[1ex]
+f'(h) = 3h(h - 20) < 0 \text{ op } \left]0, 20\right[ & $f$ daalt strikt van $f(0) = 2400$ naar $-1600$: precies één nulwaarde. \\[1ex]
+c_0 = 10 - 400 \cdot \frac{20 - 10}{-1600 - 400} = 12 & $f(12) = -192 < 0$: tekenwissel in $[10, 12]$. \\[2ex]
+c_1 = 10 - 400 \cdot \frac{12 - 10}{-192 - 400} \approx 11{,}3514 & $f(11{,}3514) \approx -2{,}94 < 0$: tekenwissel in $[10;\ 11{,}3514]$. \\[2ex]
+c_2 = 10 - 400 \cdot \frac{11{,}3514 - 10}{-2{,}94 - 400} \approx 11{,}3415 & De linkergrens blijft 10. Nu is $|c_2 - c_1| \approx 0{,}01 < 0{,}1$. \\[2ex]
+f(11{,}2415) > 0, \ f(11{,}4415) < 0 & Tekenwissel in $[c_2 - 0{,}1;\ c_2 + 0{,}1]$: de foutgrens 0,1 is gegarandeerd.
+\end{stappen}
+Het teken van $f$ heeft hier een betekenis: $f(h) = \tfrac{3}{\pi}\bigl(800\pi - V(h)\bigr)$ is positief als het verplaatste water lichter is dan de bal, en dan zakt de bal verder. De bal zinkt $h \approx 11{,}34$ cm diep, met een fout van minder dan een millimeter, en steekt dus ongeveer $20 - 11{,}34 = 8{,}66$ cm boven het water uit. De methode van de intervalmiddens had op $[10, 20]$ voor dezelfde foutgrens $n \geqslant \log_2 \frac{10}{0{,}1} - 1 \approx 5{,}6$, dus zes stappen nodig gehad, in plaats van drie.}
+
+\lkr{Wie de tekenwissel strenger wil, neemt $\varepsilon = 0{,}005$: $f(11{,}3365) > 0$ en $f(11{,}3465) < 0$, dus $h = 11{,}34$ op een halve tiende millimeter. In opdracht \ref{oef:h1-o9} rekenen de leerlingen hetzelfde uit voor een bol van kurk en een bol van ijs.}
+
+
 %========================================================================================
 \section{Vergelijken en kiezen}
 
@@ -414,22 +434,6 @@ Beide methodes hebben een tekenwissel nodig, en daarom ook een startinterval. Ze
 \oef{h1-kiezen}
 \end{oefeningen}
 
-\needspace{20\baselineskip}
-\voorbeeld{}{Terug naar het probleem. Een houten bal met een straal van 10 cm drijft in water. Het hout heeft een dichtheid van 0,6 g/cm³: de bal weegt dus 60\,\% van het water dat in een even grote bol past. Volgens Archimedes zinkt de bal tot hij precies zijn eigen massa aan water verplaatst. Het ondergedompelde deel is een bolkap met hoogte $h$ en volume $V = \tfrac13 \pi h^2 (3r - h)$. Hoe diep zinkt de bal, tot op een millimeter? Hoeveel steekt hij boven het water uit?\label{vb:h1-terug}}{%
-\uitleg{De massa van de bal is $0{,}6 \cdot \tfrac43 \pi \cdot 10^3 = 800\pi$ gram. Een kubieke centimeter water weegt 1 gram, dus de bolkap onder water moet een volume van $800\pi$ cm³ hebben. Dat geeft een vergelijking in $h$, met $0 \leqslant h \leqslant 20$, de diameter. We lossen ze op met de regula falsi, die hier snel gaat, en controleren het resultaat met een tekenwissel zoals in de werkwijze.}
-\begin{stappen}
-\tfrac13 \pi h^2 (30 - h) = 800 \pi & Het volume van de bolkap, met $r = 10$. \\[1ex]
-h^3 - 30h^2 + 2400 = 0 & Vermenigvuldig met $\frac{3}{\pi}$ en breng alles naar links. \\[1ex]
-f(10) = 400 > 0, \quad f(20) = -1600 < 0 & Eén nulwaarde in $[10, 20]$ (voorbeeld \ref{vb:h1-start}). \\[1ex]
-c_0 = 12, \quad c_1 \approx 11{,}3514 & Twee stappen zoals in voorbeeld \ref{vb:h1-regula}. \\[1ex]
-c_2 = 10 - 400 \cdot \frac{11{,}3514 - 10}{-2{,}94 - 400} \approx 11{,}3415 & De linkergrens blijft 10. \\[2ex]
-|c_2 - c_1| \approx 0{,}01 < 0{,}1 & Twee schattingen verschillen minder dan een millimeter. \\[1ex]
-f(11{,}2415) \approx 29{,}5 > 0, \quad f(11{,}4415) \approx -29{,}5 < 0 & Tekenwissel in $[c_2 - 0{,}1;\ c_2 + 0{,}1]$: de foutgrens 0,1 is gegarandeerd.
-\end{stappen}
-Het teken van $f$ heeft hier een betekenis: $f(h) = \tfrac{3}{\pi}\bigl(800\pi - V(h)\bigr)$ is positief als het verplaatste water lichter is dan de bal, en dan zakt de bal verder. De bal zinkt $h \approx 11{,}34$ cm diep, met een fout van minder dan een millimeter, en steekt dus ongeveer $20 - 11{,}34 = 8{,}66$ cm boven het water uit. De methode van de intervalmiddens vond in voorbeeld \ref{vb:h1-aantal} hetzelfde, maar had er zes stappen voor nodig in plaats van drie.}
-
-\lkr{Wie de tekenwissel strenger wil, neemt $\varepsilon = 0{,}005$: $f(11{,}3365) > 0$ en $f(11{,}3465) < 0$, dus $h = 11{,}34$ op een halve tiende millimeter. In opdracht \ref{oef:h1-o9} rekenen de leerlingen hetzelfde uit voor andere houtsoorten.}
-
 \subsection{Met de computer}
 
 Met de hand worden twintig stappen saai, maar een computer doet ze in een oogwenk. Thuis kun je de methode van de intervalmiddens in een paar regels Python schrijven. De functie krijgt $f$, de grenzen en het aantal stappen, en geeft het laatste midden terug.
@@ -444,10 +448,10 @@ def intervalmiddens(f, a, b, n):
             a = m
     return (a + b) / 2
 
-print(intervalmiddens(lambda h: h**3 - 30*h**2 + 2400, 10, 20, 30))
+print(intervalmiddens(lambda x: x**3 - 6*x**2 + 4, 0, 1, 30))
 \end{python}
 
-Met 30 stappen is de foutgrens $\frac{10}{2^{31}} \approx 5 \cdot 10^{-9}$, en het programma geeft $11{,}341378\ldots$. Pas het programma zelf aan tot een regula falsi: alleen de regel met het midden verandert. Of maak in een rekenblad een tabel zoals in de voorbeelden, met een formule die het teken nagaat.
+Met 30 stappen is de foutgrens $\frac{1}{2^{31}} \approx 5 \cdot 10^{-10}$, en het programma geeft $0{,}884\,250\,6\ldots$. Pas het programma zelf aan tot een regula falsi: alleen de regel met het midden verandert. Of maak in een rekenblad een tabel zoals in de voorbeelden, met een formule die het teken nagaat.
 
 %========================================================================================
 \opdrachtenkop
@@ -505,11 +509,11 @@ Met 30 stappen is de foutgrens $\frac{10}{2^{31}} \approx 5 \cdot 10^{-9}$, en h
 \lkr{De oefening over rijen gebruikt dat een stijgende, naar boven begrensde rij convergeert (Rijen, hoofdstuk 4): ze bewijst eigenlijk de tussenwaardestelling. De oefening over de normale verdeling veronderstelt Statistiek (normalcdf op het rekentoestel).}
 
 \begin{oefeningen}
-\oef{h1-koppel-1}
-
 \oef{h1-koppel-2}
 
 \oef{h1-koppel-3}
+
+\oef{h1-koppel-1}
 \end{oefeningen}
 
 %----------------------------------------------------------------------------------------

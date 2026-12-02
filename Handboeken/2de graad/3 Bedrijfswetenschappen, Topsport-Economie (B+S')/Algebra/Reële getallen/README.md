@@ -6,11 +6,15 @@ Handboek voor pakket 3 (B+S') van de 2de graad, leerplan II-WisS'-d (versie juni
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Van rationale naar reële getallen | `hoofdstukken/01-reele-getallen.tex` | LPD 5, 6; LPD 4 (bewijs) | eerste versie, getoetst aan het leerplan |
-| 2. Machten met gehele exponenten | `hoofdstukken/02-machten.tex` | LPD 7 | eerste versie, getoetst aan het leerplan |
-| 3. Vierkantswortels | `hoofdstukken/03-vierkantswortels.tex` | LPD 7 | eerste versie, getoetst aan het leerplan |
+| 1. Van rationale naar reële getallen | `hoofdstukken/01-reele-getallen.tex` | LPD 5, 6; LPD 4 (bewijs) | tweede versie |
+| 2. Machten met gehele exponenten | `hoofdstukken/02-machten.tex` | LPD 7 | tweede versie |
+| 3. Vierkantswortels | `hoofdstukken/03-vierkantswortels.tex` | LPD 7 | tweede versie |
 
-De LPD-nummers zijn die van het leerplan van dit pakket en staan ook in de kaders voor de leerkracht. Nog na te lezen: de tekst en de oefeningen, en het gebruik in de klas.
+De LPD-nummers zijn die van het leerplan van dit pakket en staan ook in de kaders voor de leerkracht (`\doelen`, ook met de nummers van GO!).
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Reële getallen/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -33,4 +37,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De uitkomsten zijn nagerekend met Python en SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De uitkomsten zijn nagerekend met Python en SymPy (opnieuw op 1 december 2026, 502 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

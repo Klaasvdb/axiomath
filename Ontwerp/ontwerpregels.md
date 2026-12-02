@@ -18,6 +18,7 @@ Vastgelegd op 5 november 2026. Dit bestand is de enige plaats waar de regels sta
 | Leerkrachtenversie | voorbereiding en les | handboek + didactische tips, onderwerp bij elke opdracht, antwoorden |
 | Zelfstudie | thuis, bij inhalen of herhalen | handboek + extra uitleg, extra opgaven, antwoorden |
 | Numerieke en uitgewerkte oplossingen | apart | antwoorden, met dezelfde nummers |
+| Oefenbundel (door elkaar en gesorteerd) | thuis en in de les, extra oefenen | alleen opgaven, veel; antwoorden apart (zie Oefenbundel) |
 
 Oefeningen hebben in alle versies dezelfde nummers.
 
@@ -136,6 +137,15 @@ Toegevoegd op 5 november 2026, om dezelfde reden: de eerste versie tekende allee
 - **Deelvragen:** volzinnen onder elkaar; alleen korte rijtjes, zoals rijen getallen, naast elkaar en uitgelijnd.
 - **Leerkrachtenversie:** bij elke opdracht staat het onderwerp, omdat de opdrachten niet meer per onderwerp staan.
 
+## Oefenbundel
+
+Vastgelegd op 1 december 2026 (proef: Integralen). Naast het handboek een bundel met **irritant veel** extra opgaven: per hoofdstuk van het handboek een deel (richtwaarde 60 tot 100 deelvragen), en achteraan **Gemengd** met opgaven uit alle hoofdstukken door elkaar (30 tot 50).
+
+- **Twee versies met dezelfde opgaven.** *Door elkaar* (standaard): binnen een hoofdstuk zonder label en zonder balkjes, zodat de leerling zelf de methode moet herkennen; de moeilijkheid stijgt wel (eerst niveau 1, dan 2, dan 3). *Gesorteerd*: per soort onder een strook met een label, met de balkjes. De nummers verschillen tussen de twee.
+- **Gevarieerd:** rekenen (drill), inzicht, contexten, fouten zoeken, en waar of niet waar. Vooral niveau 1 en 2 (ongeveer evenveel), en ongeveer een tiende niveau 3.
+- **Antwoorden** in een aparte PDF, voor beide versies. Op de website zijn de twee versies publiek, de antwoorden alleen met een account.
+- Een pakket krijgt alleen opgaven over leerstof die het ziet (`pakketten:`, en `hoofdstukken:` in Gemengd). De werking staat in `Opmaak/README.md`.
+
 ## Koppel
 
 - Verbindt het hoofdstuk met **andere leerstof**, enkel waar het echt zinvol is. Dat maakt het een zeer kleine sectie (richtwaarde: een handvol oefeningen).
@@ -217,6 +227,8 @@ Toegevoegd op 6 november 2026: elke cursus erfde hetzelfde schilderij van Monet,
 | Groepentheorie | Jacopo de' Barbari (toegeschreven), *Portret van Luca Pacioli*, 1495 | Links hangt een glazen ruitkuboctaëder, rechts staat een regelmatig twaalfvlak: hun draaiingen vormen groepen (24 en 60 elementen), met de 12 draaiingen van de tetraëder (het probleem van hoofdstuk 2) als deelgroep | De stelling van Lagrange in (Z₁₂, +): de deelgroep {0, 4, 8} (fel) en haar drie nevenklassen zijn vier driehoeken die de 12 punten precies één keer bedekken, 12 = 4 · 3. De bovenrand heeft vier gelijke golven, zoals de vier nevenklassen |
 | Integratiemethodes | Francisco de Zurbarán, *Stilleven met vier vaten*, ca. 1650 | Vier vaten op een tafel, elk een omwentelingslichaam: hun inhoud en de oppervlakte van hun wand zijn integralen (hoofdstuk 3) | Een vaas als omwentelingslichaam rond een verticale as, met profiel r(z) = 0,75 + 0,55 sin(1,1 z + 0,3) + 0,08 z, parallelcirkels en één smalle band in fel: het stukje mantel 2π r Δs uit de formule voor de manteloppervlakte |
 | Affiene en projectieve meetkunde | Canaletto, *Het San Marcoplein in Venetië*, ca. 1723-1724 | De evenwijdige gevels en voegen van het plein lopen op het doek samen in één verdwijnpunt op de horizon: punten op oneindig (hoofdstuk 2) | Een tegelvloer in perspectief, echt berekend met oog op hoogte 1,5 en doek op afstand 2,4: de voegen in de diepte lopen naar het verdwijnpunt, de diagonalen (fel) naar het afstandspunt, beide op de horizon, het beeld van de rechte op oneindig van de vloer. De bovenrand van de band is recht, evenwijdig met de horizon |
+| Kernvaardigheden 5de jaar | Edgar Degas, *De dansles*, 1871-1874, het werk van de reeks Kernvaardigheden (deel Kernvaardigheden) | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes met leerstof die elk pakket in het 5de jaar ziet: 8^(2/3) = 4, log₂ 32 = 5 en cos(π/3) = 1/2 |
+| Kernvaardigheden 6de jaar | Edgar Degas, *De dansles*, 1871-1874, het werk van de reeks Kernvaardigheden (deel Kernvaardigheden) | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes met leerstof die elk pakket in het 6de jaar ziet: bgsin(1/2) = π/6, 1 + 2 + ⋯ + 100 = 5050 en P(Ā) = 1 − P(A) |
 
 Vul deze tabel aan bij elk nieuw onderwerp.
 
@@ -264,6 +276,20 @@ Vastgelegd op 13 november 2026. De handboeken van de 2de graad (`Handboeken/2de 
 - **Geen Koppel.** De handboeken zijn modules in een volgorde die de school kiest, dus een oefening die verbanden legt met andere leerstof veronderstelt iets wat niet vastligt. Verbanden die zeker gezien zijn (wat in het handboek zelf staat of in het leerplan als voorkennis), komen in de Opdrachten. De rest van de opbouw blijft: Start, leerstof, Opdrachten, Test jezelf.
 - **Voorkant:** bordeaux met goud (zie Voorkant), met frissere en lichtere kunstwerken dan in de 3de graad. Een reeks verwante handboeken (zoals Eerstegraadsvergelijkingen en Stelsels) deelt een kunstwerk; elk handboek heeft zijn eigen motief. De werken en motieven staan in de README van de 2de graad.
 
+## Dubbele finaliteit (D/A): voorstel
+
+**Voorstel van 1 dec 2026, nog samen te bespreken.** De handboeken D/A (3de graad pakket 5-8, 2de graad pakket 6-7) volgen de regels hierboven en de verschillen van de 2de graad, met daarbovenop:
+
+- **De richting als vertrekpunt.** Het Probleem en de meeste voorbeelden en opdrachten komen uit de praktijk van de richtingen van het pakket: bouw en hout, elektriciteit en mechanica, zorg en welzijn, horeca en voeding, handel en logistiek, media en vormgeving. Een handboek dient voor alle richtingen van een pakket, dus een hoofdstuk mengt contexten uit verschillende richtingen, zodat elke leerling er de zijne in herkent. Geen aparte versie per richting.
+- **Minder formele opbouw.** Eerst de situatie en een uitgewerkt voorbeeld, dan de regel in woorden en pas daarna in symbolen. Geen bewijzen; wel een korte verklaring waarom een regel klopt, als die past (een schets, een tabel, een rekenvoorbeeld). Een theoriekader is kort: de regel, de betekenis van de letters met hun eenheid, en één klein voorbeeld.
+- **Rekenen met eenheden en afronden.** Antwoorden in een context hebben een eenheid en een zinnige afronding; de werkwijze zegt hoe je afrondt en controleert (klopt de grootteorde?).
+- **ICT hoort erbij.** Rekenblad, grafische rekenmachine en GeoGebra staan in de werkwijze, met de stappen, zoals de leerplannen D/A vragen. Een berekening met de hand blijft waar ze het begrip draagt.
+- **Kortere hoofdstukken, meer oefening.** Meer uitgewerkte voorbeelden en korte oefeningen tussen de leerstof; in de Opdrachten vooral niveau 1 en 2, niveau 3 als uitdaging. Elk handboek eindigt met één **praktijkopdracht**: een groter probleem uit een richting, in stappen, dat de leerstof van het hele handboek gebruikt.
+- **Taal.** Korte zinnen en eenvoudige woorden; vaktaal (wiskundig en uit de richting) wordt uitgelegd bij het eerste gebruik.
+- **Geen Koppel**, zoals in de 2de graad: de handboeken zijn klein en de volgorde ligt niet vast.
+- **Eén bron waar het kan.** Waar de leerstof dezelfde is als in de doorstroom, gebruikt D/A dezelfde bron met `\alleenvoor{…}` (zie de README van de graad); de contexten en de lichtere opbouw staan dan in eigen secties of varianten met `pakketten:`.
+- **Leerkrachtenversie:** per hoofdstuk een nota over de link met de praktijkvakken van de richtingen en over differentiatie.
+
 ## Kernvaardigheden
 
 Vastgelegd op 20 november 2026 (eerste bundel: 4de jaar, pakket 5). Per jaar een bundel met de rekenvaardigheden die leerlingen vlot moeten beheersen: machten en wortels, merkwaardige producten, ontbinden, breuken, vergelijkingen, stelsels, goniometrische getallen. Een bundel is **vooral drill in bulk**; de theorie wordt alleen beknopt herhaald.
@@ -273,7 +299,7 @@ Vastgelegd op 20 november 2026 (eerste bundel: 4de jaar, pakket 5). Per jaar een
 - **Test jezelf** en *Fout? Herhaal* blijven, met een pijl naar het voorbeeld of de bundel.
 - **Antwoorden** bij elke deelvraag; een uitwerking alleen waar een stap niet vanzelf spreekt. Reken alle antwoorden na met SymPy.
 - In `handboek.tex`: `\def\cursussoort{kernvaardigheden}`. Dan heet het deel met de opdrachten *Oefenbundels* en past *Zo werk je met dit boek* zich aan (`Opmaak/boek.tex`, `Opmaak/zo-werk-je.tex`).
-- **Voorkant:** de reeks Kernvaardigheden deelt Degas, *De dansles*; de titel draagt het jaar (*Kernvaardigheden 4de jaar*).
+- **Voorkant:** de reeks Kernvaardigheden deelt Degas, *De dansles*, in beide graden (in de 3de graad met de kleuren van de 3de graad); de titel draagt het jaar (*Kernvaardigheden 4de jaar*), en elk jaar heeft een eigen motief.
 
 ## Nog open
 

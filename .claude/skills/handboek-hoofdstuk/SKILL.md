@@ -68,6 +68,15 @@ Gewone tekst                          % uitleg: al de rest, zonder kader
 \herhaalschema{\fzv{oef:t1}{oef:y} \fv{oef:t2}{vb:x}{oef:z}}   % test, (voorbeeld,) oefening
 ```
 
+**Leerplandoelen.** Na het probleem komt een noot voor de leerkracht die zegt bij welke leerplandoelen het hoofdstuk hoort. Begin ze met `\doelen{...}` en de nummers van het KOV-leerplan van het pakket (nooit de tekst van het leerplan), daarna in eigen woorden wat het hoofdstuk ervan doet:
+
+```latex
+\lkr{\doelen{\alleenvoor{4}{31}\alleenvoor{3}{23}\alleenvoor{2}{22}}, de bepaalde integraal als limiet van een som ...}
+\lkr{\doelen[Complementair (III-WiCo-d)]{24}, het deel over ...}     % een ander leerplan dan dat van het pakket
+```
+
+Schrijf nooit meer `Leerplan \pakketnaam: LPD ...` met de hand: `\doelen` toont in de KOV-versie hetzelfde, en `maak-pdf.py --koepel GO` zet er de nummers van GO! van (zie "Leerplandoelen per koepel" in `Opmaak/README.md`). Meldt het script bij `--koepel GO` dat het een doel niet kan koppelen, kijk dan na of het nummer klopt.
+
 Elke oefening heeft een kort antwoord en een uitwerking. Labels moeten uniek zijn binnen de cursus: begin ze met een afkorting van het hoofdstuk zodra er meerdere hoofdstukken zijn.
 
 ## Oefeningenbank
@@ -132,6 +141,19 @@ Zie de delen Bindtekst, Vertrekken vanuit een probleem en Grafieken in de ontwer
 - Voeg opgaven toe die het onderscheid tussen gelijkaardige leerstof oefenen en de klassieke fouten aanpakken, zoals `n` in plaats van `n-1`.
 - Schrijf alle opgaven zelf, want de cursussen worden publiek: neem nooit opgaven of teksten over uit bestaande handboeken, ook niet met andere getallen. De cursussen zijn publiek en niet-commercieel.
 
+## Oefenbundel schrijven
+
+Naast het handboek kan een cursus een **oefenbundel** hebben: veel extra opgaven, in `cursussen/<cursus>/oefenbundel/` (zie *De oefenbundel* in `Opmaak/README.md` en het deel Oefenbundel in de ontwerpregels). `maak-pdf.py` bouwt dan `oefenbundel.pdf` (door elkaar), `oefenbundel - gesorteerd.pdf` en `oefenbundel - antwoorden.pdf`. Het voorbeeld is Integralen.
+
+- **Bestanden:** `oefenbundel/<hoofdstuk>.yaml` met dezelfde naam als het hoofdstuk, en `oefenbundel/gemengd.yaml`. Het formaat is dat van de oefeningenbank, met `soort: bundel`, ids `b1-...`, `b2-...`, `bg-...` (het script weigert ids van het handboek), en verplicht `niveau` en `thema`. Het thema is het label in de gesorteerde versie: kies er per hoofdstuk een tiental, kort ("Substitutie", "Contexten", "Klassieke fouten"). Oefeningen over dezelfde soort voor verschillende pakketten krijgen hetzelfde thema, dan staan ze samen.
+- **Aantal:** richtwaarde 60 tot 100 deelvragen per hoofdstuk, voor elk pakket, en 30 tot 50 in Gemengd. Het script meldt het aantal per hoofdstuk. Verdeling: vooral niveau 1 en 2, ongeveer een tiende niveau 3.
+- **Door elkaar:** zet drill met dezelfde opdracht (bv. "Bereken.") in oefeningen met `meng: <sleutel>` (bv. `onbepaald`, `bepaald`): in de versie door elkaar gaan alle deelvragen met dezelfde sleutel en hetzelfde niveau samen door elkaar. Ze hebben dan dezelfde `opgave`, `lijst` en `antwoord_voor`, en een eigen thema per methode (dat label tonen ze in de gesorteerde versie). Kies `kolommen` zo dat elke formule op haar regel past: in een reeks breekt een formule in de bundel nooit, en een te brede staat dan in de log als `Overfull \hbox`.
+- **Gevarieerd:** naast drill ook inzicht (zonder te rekenen, rangschikken), contexten met eenheden, fouten zoeken, waar of niet waar, een onbekende grens of parameter, en denkopgaven van niveau 3.
+- **Per pakket:** alleen leerstof die het pakket ziet (lees de `\alleenvoor`-blokken van het hoofdstuk): `pakketten:` per oefening, en in `gemengd.yaml` `hoofdstukken: [02-..., 03-...]` met de hoofdstukken die een opgave nodig heeft. Controleer dat elk pakket aan de richtwaarde komt.
+- **Eigen werk**, zoals altijd: geen opgaven uit bestaande handboeken, en ook niet uit het eigen handboek overnemen (de bundel komt erbij).
+- **Antwoorden** bij elke deelvraag, kort (de bundel heeft geen uitgewerkte oplossingen); bij niveau 3 de kern van de redenering in het antwoord. **Reken alles na met SymPy** in een script buiten de repo (scratchpad): integralen en primitieven automatisch uit de LaTeX van opgave en antwoord (afgeleide van het antwoord = integrand, of de waarde vergelijken), de rest met een eigen berekening per opgave. Het script schrijft de YAML pas als alles klopt.
+- **Bouwen en kijken:** `python Opmaak/maak-pdf.py <cursus> --versie oefenbundel` voor elk pakket; geen `!`, `undefined` of `Overfull \hbox` in `oefenbundel*.log`; render de pagina's en kijk vooral naar reeksen die over twee pagina's breken en formules die niet passen.
+
 ## Kleine prenten
 
 Een prent mag bij een opdracht of Koppel-oefening over een concreet ding of dier, niet bij de leerstof, de korte oefeningen of de test. Houd het op een paar per hoofdstuk. Gebruik dezelfde prent niet twee keer.
@@ -176,6 +198,7 @@ Ruim bouwbestanden op met `latexmk -c <bestand>.tex`. Commit niet zonder toestem
 ## Valkuilen in LaTeX
 
 - Gebruik `{-3}` bij een minteken in een rijtje (`$-3,\ {-3}$`), anders behandelt `icomma` het als aftrekking.
+- `icomma` maakt van een komma met een cijfer erachter een decimale komma: `$(2,0)$` wordt het getal 2,0. Schrijf koppels, rijtjes, verzamelingen en intervallen met een spatie na de komma (`$(2, 0)$`, `$\{1, 2, 3\}$`), en met een puntkomma zodra er een decimaal getal in staat (`$(1,5;\ 2)$`). In TikZ-coördinaten buiten `$…$` speelt het niet.
 - `reeks` is alleen voor korte rijtjes; volzinnen gaan in `enumerate`.
 - Een nieuw commando dat TikZ gebruikt in een sectiekop moet robuust zijn (`\DeclareRobustCommand`).
 - Noem een nieuwe omgeving niet naar een bestaand TeX-commando zoals `kern`.

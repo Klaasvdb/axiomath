@@ -55,6 +55,8 @@ P1, P2, P3, P4 = PAKKETTEN
 # graadleerplannen: bij de andere pakketten is de verdeling over de jaren nog niet vastgelegd.
 # (pakket, map, motief, leerjaar)
 HANDBOEKEN_LIJST = []
+# De bundels kernvaardigheden van de 3de graad, een per jaar (ontwerpregels, deel Kernvaardigheden); bij Extra op de site.
+KERN_3 = [("Kernvaardigheden 5de jaar", "kernvaardigheden-5"), ("Kernvaardigheden 6de jaar", "kernvaardigheden-6")]
 GEMEEN = [
     ("Analyse/Algemene functies", "algemene-functies"),
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch"),
@@ -74,7 +76,7 @@ for pakket, extra in (
           ("Data en onzekerheid/Kansrekenen", "kansrekenen"),
           ("Data en onzekerheid/Statistiek", "statistiek"), ("Onderzoekscompetentie", "onderzoekscompetentie")]),
 ):
-    HANDBOEKEN_LIJST += [(pakket, m, n, None) for m, n in GEMEEN + extra]
+    HANDBOEKEN_LIJST += [(pakket, m, n, None) for m, n in GEMEEN + extra + KERN_3]
 HANDBOEKEN_LIJST += [(P4, m, n, jaar) for m, n, jaar in [
     ("Analyse/Algemene functies", "algemene-functies", "5de jaar"),
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch", "5de jaar"),
@@ -111,7 +113,7 @@ HANDBOEKEN_LIJST += [(P4, m, n, jaar) for m, n, jaar in [
     ("Data en onzekerheid/Lineaire regressie", "lineaire-regressie", "6de jaar"),
     ("Data en onzekerheid/Multivariate statistiek", "multivariate-statistiek", "6de jaar"),
     ("Onderzoekscompetentie", "onderzoekscompetentie", None),
-]]
+]] + [(P4, m, n, None) for m, n in KERN_3]
 
 # 2de graad: vijf pakketten naar de leerplannen wiskunde 2de graad D (zie Handboeken/2de graad/README.md).
 # Richtingen uit de leerplannen; de uren volgen uit de graaduren van het leerplan en verschillen per school.
@@ -170,7 +172,8 @@ MODULES_2 = [
     ("Discrete wiskunde/Telproblemen", "g2-tellen", "12345"),
     ("Discrete wiskunde/Grafen", "g2-grafen", "45"),
     # bundels kernvaardigheden, een per jaar (ontwerpregels, deel Kernvaardigheden)
-    ("Kernvaardigheden 4de jaar", "g2-kernvaardigheden", "5"),
+    ("Kernvaardigheden 3de jaar", "g2-kernvaardigheden-3", "12345"),
+    ("Kernvaardigheden 4de jaar", "g2-kernvaardigheden", "12345"),
 ]
 HANDBOEKEN_2 = [(pakket, m, n, None) for pakket in PAKKETTEN_2 for m, n, in_ in MODULES_2 if pakket.split()[0] in in_]
 
@@ -244,7 +247,8 @@ PAKKETTEN_DA2 = {
 # 2de graad D/A: dezelfde handboeken als de doorstroom (MODULES_2), met een eigen voorstel van leerjaar (JAAR_VOORSTEL).
 MODULES_DA2 = {"6": ["Algebra/Reële getallen", "Algebra/Eerstegraadsvergelijkingen", "Analyse/Functies", "Algebra/Stelsels",
                      "Meetkunde/Gelijkvormigheid", "Meetkunde/Driehoeksmeting", "Data en onzekerheid/Statistiek",
-                     "Meetkunde/Ruimtemeetkunde", "Discrete wiskunde/Telproblemen"]}
+                     "Meetkunde/Ruimtemeetkunde", "Discrete wiskunde/Telproblemen", "Kernvaardigheden 3de jaar",
+                     "Kernvaardigheden 4de jaar"]}
 MODULES_DA2["7"] = MODULES_DA2["6"][:8] + ["Meetkunde/Vectoren"] + MODULES_DA2["6"][8:]
 MOTIEF_2 = {m: n for m, n, _ in MODULES_2}
 HANDBOEKEN_DA2 = [(p, m, MOTIEF_2[m], None) for p in PAKKETTEN_DA2 for m in MODULES_DA2[p.split()[0]]]
@@ -280,7 +284,10 @@ TITELS = {
     "Analytische meetkunde": (r"Analytische\\meetkunde", 46),
     "Functies en verandering": (r"Functies en\\verandering", 46),
     "Wiskunde in de praktijk": (r"Wiskunde in\\de praktijk", 46),
+    "Kernvaardigheden 3de jaar": (r"Kernvaardigheden\\3de jaar", 46),
     "Kernvaardigheden 4de jaar": (r"Kernvaardigheden\\4de jaar", 46),
+    "Kernvaardigheden 5de jaar": (r"Kernvaardigheden\\5de jaar", 46),
+    "Kernvaardigheden 6de jaar": (r"Kernvaardigheden\\6de jaar", 46),
     "Differentiaalvergelijkingen": (r"Differentiaal-\\vergelijkingen", 46),
     "Numerieke methodes": (r"Numerieke\\methodes", 46),
     "Integratiemethodes": (r"Integratie-\\methodes", 52),
@@ -400,8 +407,10 @@ JAAR_VOORSTEL = {
         "Meetkunde/Ruimtemeetkunde": "6de jaar", "Meetkunde/Kegelsneden": "6de jaar", "Meetkunde/Krommen en meetkundige plaatsen": "6de jaar", "Meetkunde/Oppervlakken": "6de jaar", "Meetkunde/Affiene en projectieve meetkunde": "6de jaar", "Algebra/Getaltheorie": "6de jaar", "Algebra/Lineair programmeren": "6de jaar", "Algebra/Vectorruimten": "6de jaar", "Algebra/Eigenwaarden en eigenvectoren": "6de jaar", "Algebra/Groepentheorie": "6de jaar", "Algebra/Financiële algebra": "6de jaar", "Discrete wiskunde/Rijen": "6de jaar",
         "Discrete wiskunde/Telproblemen": "6de jaar", "Discrete wiskunde/Logica en bewijzen": "6de jaar", "Discrete wiskunde/Predicatenlogica": "6de jaar", "Discrete wiskunde/Iteraties en fractalen": "6de jaar",
         "Data en onzekerheid/Kansrekenen": "6de jaar", "Data en onzekerheid/Statistiek": "6de jaar",
-        "Data en onzekerheid/Kansverdelingen": "6de jaar", "Data en onzekerheid/Lineaire regressie": "6de jaar", "Data en onzekerheid/Multivariate statistiek": "6de jaar"},
-    2: {m: ("3de jaar" if i < 9 else "4de jaar") for i, (m, _, _) in enumerate(MODULES_2)},
+        "Data en onzekerheid/Kansverdelingen": "6de jaar", "Data en onzekerheid/Lineaire regressie": "6de jaar", "Data en onzekerheid/Multivariate statistiek": "6de jaar",
+        "Kernvaardigheden 5de jaar": "5de jaar", "Kernvaardigheden 6de jaar": "6de jaar"},
+    2: {**{m: ("3de jaar" if i < 9 else "4de jaar") for i, (m, _, _) in enumerate(MODULES_2)},
+        "Kernvaardigheden 3de jaar": "3de jaar"},
 }
 # Per finaliteit een eigen voorstel waar het verschilt. 2de graad D/A heeft geen tweedegraadsfuncties in het 4de jaar:
 # Stelsels en Driehoeksmeting schuiven daarom naar het 4de jaar.
@@ -409,7 +418,8 @@ JAAR_VOORSTEL_FIN = {
     (3, "DA"): {m: j for m, _, _, j in MODULES_DA3},
     (2, "DA"): {**{m: "3de jaar" for m in MODULES_DA2["7"]},
                 **{m: "4de jaar" for m in ["Algebra/Stelsels", "Meetkunde/Driehoeksmeting", "Meetkunde/Ruimtemeetkunde",
-                                           "Meetkunde/Vectoren", "Discrete wiskunde/Telproblemen"]}},
+                                           "Meetkunde/Vectoren", "Discrete wiskunde/Telproblemen",
+                                           "Kernvaardigheden 4de jaar"]}},
     (2, "A"): {},
 }
 
@@ -510,9 +520,12 @@ def koepeltabel():
                 # een hele cursus als keuze (bv. Matrices in KOV Basis) is niet verplicht; een hoofdstuk als keuze wel
                 hele = {i["sleutel"] for i in rec["keuze"] if "sleutel" in i and not i.get("noot", "").startswith("hoofdstuk")}
                 rec["verplicht"] = [i for i in rec["verplicht"] if i.get("sleutel") not in hele]
-                # de bundels kernvaardigheden zitten in een pakket, maar zijn geen leerstof: op de site bij Extra
-                rec["extra"] = [i for i in rec["verplicht"] if is_extra(i.get("sleutel"))]
-                rec["verplicht"] = [i for i in rec["verplicht"] if not is_extra(i.get("sleutel"))]
+                # de bundels kernvaardigheden en de uitbreidende handboeken zitten in een pakket, maar zijn geen leerstof:
+                # op de site bij Extra. Behalve als de koepel ze zelf bij `extra` vraagt (bv. Getaltheorie bij GO! 06.08).
+                gevraagd = {item(r).get("sleutel") for r in e.get("extra", [])}
+                bij_extra = lambda i: is_extra(i.get("sleutel")) and i.get("sleutel") not in gevraagd
+                rec["extra"] = [i for i in rec["verplicht"] if bij_extra(i)]
+                rec["verplicht"] = [i for i in rec["verplicht"] if not bij_extra(i)]
                 # wat al bij Extra staat, niet nog eens bij uitbreiding
                 rec["uitbreiding"] = [item(r) for r in e.get("uitbreiding", []) if not is_extra(item(r).get("sleutel"))]
                 for r in e.get("niet", []):
@@ -596,7 +609,9 @@ def bladwijzer(pakket, map_):
 
 # De ondertitel van elke editie (zoals in Opmaak/boek.tex), voor de voorkanten per koepel op de website.
 ONDERTITELS = {"handboek": "Handboek", "leerkracht": "Leerkrachtenversie", "zelfstudie": "Zelfstudie voor thuis",
-               "oplossingen": "Numerieke oplossingen", "uitwerkingen": "Uitgewerkte oplossingen"}
+               "oplossingen": "Numerieke oplossingen", "uitwerkingen": "Uitgewerkte oplossingen",
+               "oefenbundel": "Oefenbundel", "oefenbundel-gesorteerd": "Oefenbundel, gesorteerd",
+               "oefenbundel-antwoorden": "Oefenbundel: antwoorden"}
 
 
 def bouw_alles(koepel="KOV", lijst=None, naam=None, zonder_kunst=False):
