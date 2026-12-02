@@ -10,9 +10,9 @@ Cursus voor pakket 2 (B+S), volgens de [ontwerpregels](../../../../../Ontwerp/on
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 6-10 (sectie 1.4 buiten het leerplan, zie onder) | afgestemd, na te lezen |
-| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7, 11 | afgestemd, na te lezen |
-| 3. Logaritmische functies | `hoofdstukken/03-logaritmische-functies.tex` | LPD 12 | afgestemd, na te lezen |
+| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 6-10 (sectie 1.4 buiten het leerplan, zie onder) | tweede versie, na te lezen |
+| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7, 11 | tweede versie, na te lezen |
+| 3. Logaritmische functies | `hoofdstukken/03-logaritmische-functies.tex` | LPD 12 | tweede versie, na te lezen |
 
 ### Verschil met pakket 4
 
@@ -30,14 +30,27 @@ Aantallen in pakket 2 (start, kort, opdrachten, koppel, test), voor en na: hoofd
 - **Rekenen met letters** (extra bij LPD 7) en **logaritmische schalen** (extra bij LPD 7, met de wet van Weber-Fechner).
 - **Vergelijkingen met machten van een ander grondtal** ($4^{x + 1} = 8^x$, $2^{x + 1} = 3^x$): ze zijn met de rekenregels te herleiden tot $b \cdot a^x = c$ (LPD 11).
 
-### Na te kijken
+## Tweede versie
 
-- **Het getal $\e$ en $\ln$.** Sectie 1.4 (het getal $\e$, continue groei) en de natuurlijke logaritme staan niet in LPD 7-12: het leerplan voert $\e$ in bij de afgeleiden (wenk bij LPD 20). Ze blijven, omdat de cursus Afgeleiden in dit pakket $\e$ (als limiet van $\bigl(1 + \frac1n\bigr)^n$) en $\ln$ als voorkennis gebruikt. Voert Afgeleiden ze zelf in, dan kunnen sectie 1.4, h1-e, h1-k-e, h1-o8, h1-o23, h1-o24, h1-t6 en het rekenen met $\ln$ in hoofdstuk 2 hier weg (voor $\ln$ zijn er al varianten met $\log$, die van pakket 1).
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, alle vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Leerplannoten:** in pakket 1-3 staan alle nummers van H1 en H2 in `\doelen{…}` (`6-10`, `7 en 10`, `7 en 11`), met de omschrijving per doel erachter, zodat ook de GO!-versie alle doelen koppelt; H3 in pakket 1 begint met `\doelen{K1}` (keuzedoel, zonder GO!-doel) in plaats van *Leerplan …* met de hand.
+- **Secties beginnen met een vraag:** 2.2 (Rekenregels) en 2.3 (Exponentiële vergelijkingen), en in pakket 4 ook 3.2 (Logaritmische vergelijkingen) en 3.3 (Ongelijkheden).
+- **Nieuwe figuren:** de afkoelende soep bij *Uitrekken en verschuiven* (H1, pakket 1-3); de grafiek van de cafeïne bij het voorbeeld met de halveringstijd (H1); de grafieken van $2^{x + 1}$ en $3^x$ bij het voorbeeld $2^{x + 1} = 3^x$ (H2, grafisch vóór algebraïsch; in pakket 1 is dat nu een voorbeeld *grafisch oplossen met ICT*, waar eerst alleen een zin stond). In pakket 4 de grafiek van $2^x$ met de rechten $y = 5$ en $y = -4$ bij *het lukt niet altijd* (H1).
+- **Bladspiegel:** de Koppel begint niet meer verplicht op een nieuwe pagina (H1 in pakket 4, H3 in alle pakketten), zodat de test en *Fout? Herhaal* samen staan (pakket 4 had twee pagina's met alleen het schema); in pakket 1 staat geen korte oefening meer alleen op een pagina (H2). Pakket 2: 58 pagina's, zoals voordien.
+- **Nagerekend:** 1611 gelijkheden en benaderingen in de opgaven, antwoorden, uitwerkingen en de leerstof automatisch met SymPy (uit de LaTeX gelezen); 148 vergelijkingen ingevuld en op volledigheid gecontroleerd (alle nulpunten met een fijne numerieke scan, ook de valse oplossingen bij logaritmen); 741 antwoorden tegen hun uitwerking; 121 deelvragen met een eigen berekening (domeinen, grafieken, tabellen, contexten). Geen fout antwoord. Verbeterd: de controle bij testvraag `h2-t6` (er stond twee keer $38{,}6$: nu $2^{5{,}269} \approx 38{,}56$ en $5^{2{,}269} \approx 38{,}54$), en in `h2-o25` en `h2-o28` een gelijkheidsteken waar met afgeronde waarden gerekend werd.
+- Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
+- **Het getal $\e$ en $\ln$.** Sectie 1.4 (het getal $\e$, continue groei) en de natuurlijke logaritme staan niet in LPD 7-12: het leerplan voert $\e$ in bij de afgeleiden (wenk bij LPD 20). De cursus Afgeleiden voert $\e$ en $\ln$ nu zelf in (De kettingregel); de sectie blijft omdat Statistiek (het voorschrift van de normale verdeling) $\e$ gebruikt en het pakket de volgorde niet vastlegt (zo staat het ook in de noot voor de leerkracht). Geeft de school Afgeleiden vóór Statistiek, dan kunnen sectie 1.4, h1-e, h1-k-e, h1-o8, h1-o23, h1-o24, h1-t6 en het rekenen met $\ln$ in hoofdstuk 2 hier weg (voor $\ln$ zijn er al varianten met $\log$, die van pakket 1).
 - **Vergelijkingen met een ander grondtal in beide leden** (voorbeeld 13 en h1-k-tweekanten, voorbeeld $2^{x + 1} = 3^x$, h1-t2 en h2-t6) blijven als herleidbaar tot $b \cdot a^x = c$. Het leerplan noemt alleen die vorm; te bekijken of ze weg moeten zoals in pakket 1.
 - **Opdrachten van niveau 3** met substitutie ($4^x - 6 \cdot 2^x + 8 = 0$, h1-o26, h2-o8, h2-o27) gaan verder dan LPD 11. Ze bleven als uitdaging.
 - **Hoofdstuk 3 is kort** (3 korte oefeningen, 13 opdrachten, 4 testvragen), zoals in pakket 1. De logaritmische vergelijkingen en ongelijkheden vallen weg; ongelijkheden lossen leerlingen grafisch op (LPD 6, opdracht o19).
 - **ICT:** de tekst noemt de TI-84 (`intersect`), zoals in pakket 1.
-- De wiskunde van de gedeelde en de overgenomen stukken is nagerekend (in de bronversie en voor pakket 1). Nog niet nagelezen door een leerkracht.
+- **Testvraag over grondtal en inverse** (H3, `h3-t7`) verwijst in *Fout? Herhaal* alleen naar een opdracht: er is geen voorbeeld dat het grondtal uit een punt van de grafiek haalt.
+- **Witruimte die blijft:** aan het einde van een sectie, want de volgende begint op een nieuwe pagina (bv. na 1.2, 1.3 en 2.1).
 
 ## PDF's
 
@@ -57,4 +70,4 @@ python Opmaak/maak-pdf.py "2/Analyse/Exponentiële en logaritmische functies"
 
 ## Controle
 
-Gebouwd zonder ongedefinieerde verwijzingen of `??`; pakket 1 en 4 geven dezelfde `gen/`-bestanden als voor de aanpassing. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+De wiskunde is nagerekend in de bronversie en voor pakket 1, en op 2 december 2026 opnieuw voor alle pakketten (zie *Tweede versie*). Gebouwd zonder ongedefinieerde verwijzingen of `??`; pakket 1 en 4 geven dezelfde `gen/`-bestanden als voor de aanpassing. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
