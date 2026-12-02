@@ -22,11 +22,15 @@ Volgens [Handboeken/koepels.yaml](<../../../../koepels.yaml>) en [Ontwerp/koepel
 
 | Hoofdstuk | Bestand | Doel (GO!) | Status |
 |---|---|---|---|
-| 1. Tellen | `hoofdstukken/01-tellen.tex` | WD 06.04 (GO!-doel): telproblemen (met volgorde) | eerste versie, nog na te lezen |
-| 2. Combinaties | `hoofdstukken/02-combinaties.tex` | WD 06.04 (GO!-doel): telproblemen (zonder volgorde), driehoek van Pascal | eerste versie, nog na te lezen |
-| 3. Het binomium van Newton | `hoofdstukken/03-binomium.tex` | WD 06.04 (GO!-doel): binomium van Newton | eerste versie, nog na te lezen |
+| 1. Tellen | `hoofdstukken/01-tellen.tex` | WD 06.04 (GO!-doel): telproblemen (met volgorde) | tweede versie (2 dec 2026), nog na te lezen door een leerkracht |
+| 2. Combinaties | `hoofdstukken/02-combinaties.tex` | WD 06.04 (GO!-doel): telproblemen (zonder volgorde), driehoek van Pascal | tweede versie (2 dec 2026), nog na te lezen door een leerkracht |
+| 3. Het binomium van Newton | `hoofdstukken/03-binomium.tex` | WD 06.04 (GO!-doel): binomium van Newton | tweede versie (2 dec 2026), nog na te lezen door een leerkracht |
 
 **Leerkrachtennota's** (24 nov 2026, na de afstemming van Kansrekenen en Statistiek op KOV): hoofdstuk 1 zegt nu dat III-WisS'-d geen telproblemen heeft (overzicht van de leerplannen, wenk bij LPD 35), dat POV ze ook niet heeft, en dat het boek voor GO! (WD 06.04) is; hoofdstuk 2 en 3 noemen dat GO!-doel. De verwijzingen naar combinaties en de binomiale verdeling in Kansrekenen wijzen nu naar het handboek Kansrekenen van pakket 4, want dat van pakket 3 volgt KOV (LPD 35) en heeft die hoofdstukken niet meer. De Koppel-nota van hoofdstuk 2 spreekt van "de oefening": in dit pakket staat er maar één. De inhoud, de oefeningen en de aantallen zijn niet veranderd: 47 pagina's (handboek), 50 (leerkrachtenversie), zoals voordien.
+
+## Tweede versie (2 dec 2026)
+
+Herwerkt na een eerste controle (ontwerpregels, figuren, oefeningen nagerekend); wat er veranderde, staat in de [README van de bron](<../../../cursussen/Telproblemen/README.md>). Voor dit pakket: gebouwd (KOV en `--koepel GO`) en elke pagina van het handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies; 44 pagina's (handboek), 50 (leerkrachtenversie); was 47 en 50. *Fout? Herhaal* staat in elk hoofdstuk op de pagina van de test. Logs zonder fouten, `undefined` of Overfull boven 2 pt. Feedback van leerkrachten niet opgehaald (geen sleutel).
 
 ## Maken
 
@@ -36,6 +40,7 @@ python Opmaak/maak-pdf.py "3/Discrete wiskunde/Telproblemen"
 
 ## Na te kijken
 
+- Nalezen door een leerkracht (tweede versie van 2 dec 2026), ook de opgaven die voor de bladspiegel korter geformuleerd zijn (zie de README van de bron).
 - **De afbakening voor GO!**: er is geen leerplantekst van GO! in de repo. Of het GO!-doel bij WD 06.04 ook combinaties met herhaling, permutaties met herhaling en het sommatieteken vraagt, is niet nagekeken. Zie ook "Na te kijken" in de README van de bron.
 - **De binomiale verdeling** is bij GO! ook een GO!-doel bij WD 06.04. Het handboek Kansrekenen van pakket 3 heeft ze sinds de afstemming op KOV niet meer (alleen pakket 4, hoofdstuk 3 en 4). In `koepels.yaml` zou bij GO! (wetenschappen) "4/Data en onzekerheid/Kansrekenen, hoofdstuk 3 en 4" als extra moeten komen.
 - **De voorkant** is die van KOV (richtingen en uren van pakket 3), zoals bij alle handboeken, terwijl KOV dit boek niet gebruikt. De website zet er bij GO! de voorkant van GO! op.
