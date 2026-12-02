@@ -27,7 +27,7 @@ Hoe groot was de versnelling na 6 seconden? Hoeveel meter legde de auto af in di
 \end{tikzpicture}}
 \end{probleem}
 
-\lkr{\doelen[Complementair (III-WiCo-d)]{28} (numeriek afleiden, met de wenk over discrete data) en LPD 29 (numeriek integreren: middelpuntsregel, trapeziumregel en regel van Simpson). Voorkennis uit pakket 4: de afgeleide als limiet van het differentiequotiënt (Limieten en afgeleiden, hoofdstuk 2), Riemannsommen en de bepaalde integraal (Integralen, hoofdstuk 1 en 2). De methode van Euler voor differentiaalvergelijkingen staat in de cursus Differentiaalvergelijkingen (hoofdstuk 2); ze gebruikt dezelfde voorwaartse differentie als sectie 1 hier. Het probleem: de snelheden komen uit $v(t) = 30\,(1 - \e^{-t/6})$, afgerond op 0,1. De exacte versnelling na 6 s is $5\,\e^{-1} \approx 1{,}84$ m/s² en de exacte afstand $204{,}4$ m; dat mag je achteraf verklappen.}
+\lkr{\doelen[Complementair (III-WiCo-d)]{28 en 29}: numeriek afleiden (het eerste, met de wenk over discrete data) en numeriek integreren (het tweede: middelpuntsregel, trapeziumregel en regel van Simpson). Voorkennis uit pakket 4: de afgeleide als limiet van het differentiequotiënt (Limieten en afgeleiden, hoofdstuk 2), Riemannsommen en de bepaalde integraal (Integralen, hoofdstuk 1 en 2). De methode van Euler voor differentiaalvergelijkingen staat in de cursus Differentiaalvergelijkingen (hoofdstuk 2); ze gebruikt dezelfde voorwaartse differentie als sectie 1 hier. Het probleem: de snelheden komen uit $v(t) = 30\,(1 - \e^{-t/6})$, afgerond op 0,1. De exacte versnelling na 6 s is $5\,\e^{-1} \approx 1{,}84$ m/s² en de exacte afstand $204{,}4$ m; dat mag je achteraf verklappen.}
 
 Een afgeleide en een integraal zijn allebei limieten: van een differentiequotiënt en van een som. In de cursussen Limieten en afgeleiden en Integralen leerde je ze exact berekenen met rekenregels, als je een voorschrift hebt. Maar vaak heb je dat niet: je hebt meetwaarden, een tabel, of een functie waarvan geen primitieve bestaat in een formule, zoals $\e^{-x^2}$. Dan neem je de limiet niet, maar stop je net ervoor: een differentiequotiënt met een kleine $h$, een som met een klein $\Delta x$. In dit hoofdstuk leer je hoe je dat slim doet, zodat de fout zo klein mogelijk is, en hoe je die fout inschat.
 
@@ -44,7 +44,7 @@ Een afgeleide en een integraal zijn allebei limieten: van een differentiequotië
 
 \subsection{Het differentiequotiënt}
 
-In de cursus Limieten en afgeleiden zag je dat $f'(a)$ de limiet is voor $h \to 0$ van het differentiequotiënt $\tfrac{f(a + h) - f(a)}{h}$. Neem je $h$ klein maar niet 0, dan krijg je een benadering. De koorde door $(a, f(a))$ en $(a + h, f(a + h))$ is dan bijna de raaklijn. Je kunt ook naar links kijken, met $a - h$.
+Hoe benader je een afgeleide als je alleen functiewaarden kunt berekenen? In de cursus Limieten en afgeleiden zag je dat $f'(a)$ de limiet is voor $h \to 0$ van het differentiequotiënt $\tfrac{f(a + h) - f(a)}{h}$. Neem je $h$ klein maar niet 0, dan krijg je een benadering. De koorde door $(a, f(a))$ en $(a + h, f(a + h))$ is dan bijna de raaklijn. Je kunt ook naar links kijken, met $a - h$.
 
 \begin{theorie}
 Voor een functie $f$, een getal $a$ en een stap $h > 0$ is
@@ -77,7 +77,7 @@ Een tien keer kleinere stap geeft een tien keer kleinere fout: de fout is evenre
 
 \subsection{De centrale differentie}
 
-Bij een holle grafiek is de voorwaartse differentie te groot en de achterwaartse te klein. Neem dan het gemiddelde van de twee: de koorde door $(a - h, f(a - h))$ en $(a + h, f(a + h))$. De figuur toont dat die koorde bijna evenwijdig is met de raaklijn, ook als ze er niet dichtbij ligt.
+Kan het nauwkeuriger, met evenveel functiewaarden? Bij een holle grafiek is de voorwaartse differentie te groot en de achterwaartse te klein. Neem dan het gemiddelde van de twee: de koorde door $(a - h, f(a - h))$ en $(a + h, f(a + h))$. De figuur toont dat die koorde bijna evenwijdig is met de raaklijn, ook als ze er niet dichtbij ligt.
 
 \begin{theorie}
 De \textbf{\textcolor{accent}{centrale differentie}} van $f$ in $a$ met stap $h$ is
@@ -172,7 +172,7 @@ Kies $h$ niet kleiner dan nodig: op een rekentoestel ongeveer $10^{-3}$ voor de 
 
 \subsection{Uit meetwaarden}
 
-Bij meetwaarden kies je $h$ niet zelf: het is de tijd tussen twee metingen. In een punt binnenin de tabel gebruik je de centrale differentie met de buren links en rechts. Aan de rand heb je alleen de voorwaartse of de achterwaartse.
+En als je geen voorschrift hebt, maar alleen een tabel? Bij meetwaarden kies je $h$ niet zelf: het is de tijd tussen twee metingen. In een punt binnenin de tabel gebruik je de centrale differentie met de buren links en rechts. Aan de rand heb je alleen de voorwaartse of de achterwaartse.
 
 \voorbeeld{}{Terug naar het probleem (deel 1). Een elektrische auto trekt op aan een verkeerslicht. De app van de auto toont om de 2 seconden de snelheid $v$ (in m/s), zoals in de tabel. Hoe groot was de versnelling na 6 seconden? Schat ze met de drie differenties, en vergelijk.
 
@@ -199,7 +199,7 @@ Hoe nauwkeurig is dat? De snelheden zijn afgerond op 0,1 m/s, dus elk kan 0,05 a
 
 \subsection{De middelpuntsregel}
 
-Voor de afstand moet je de snelheid integreren: $\int_0^{12} v(t)\dt$. In de cursus Integralen benaderde je een integraal met rechthoeken: een Riemannsom. De hoogte kon je links, rechts of in het midden van elk deelinterval nemen. In het midden werkt het meestal het best, want wat links te veel is, compenseert rechts wat te weinig is.
+Hoe benader je een integraal als je geen primitieve kent, of alleen meetwaarden hebt? In de cursus Integralen benaderde je een integraal met rechthoeken: een Riemannsom. De hoogte kon je links, rechts of in het midden van elk deelinterval nemen. In het midden werkt het meestal het best, want wat links te veel is, compenseert rechts wat te weinig is.
 
 \begin{theorie}
 Verdeel $[a, b]$ in $n$ deelintervallen met breedte $h = \frac{b - a}{n}$, met middens $m_1, \ldots, m_n$. De \textbf{\textcolor{accent}{middelpuntsregel}} benadert de integraal door
@@ -224,7 +224,7 @@ Verdeel $[a, b]$ in $n$ deelintervallen met breedte $h = \frac{b - a}{n}$, met d
   \draw[->,grijs] (.9,0) -- (.9,1.15);
   \riemann{4}{1}{2}{1/\x}{.5}
   \kromme{1}{2}{1/\x}
-  \foreach \t in {1,1.5,2}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+  \foreach \t/\l in {1/1,1.5/{1{,}5},2/2}{\node[below,inner sep=1.5pt] at (\t,0) {$\l$};}
   \node at (1.5,-.35) {$M_4$};
 \end{tikzpicture}\hspace{10mm}
 \begin{tikzpicture}[x=1.6cm,y=1.6cm,font=\scriptsize]
@@ -232,7 +232,7 @@ Verdeel $[a, b]$ in $n$ deelintervallen met breedte $h = \frac{b - a}{n}$, met d
   \draw[->,grijs] (.9,0) -- (.9,1.15);
   \trapezia{4}{1}{2}{1/\x}
   \kromme{1}{2}{1/\x}
-  \foreach \t in {1,1.5,2}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+  \foreach \t/\l in {1/1,1.5/{1{,}5},2/2}{\node[below,inner sep=1.5pt] at (\t,0) {$\l$};}
   \node at (1.5,-.35) {$T_4$};
 \end{tikzpicture}}
 
@@ -308,11 +308,11 @@ De tabel voor $\int_1^2 \frac1x\dx$ bevestigt dat: bij een dubbel zo grote $n$ (
 
 \subsection{De regel van Simpson}
 
-Als de fout van $T$ ongeveer $-2$ keer die van $M$ is, dan heffen de fouten elkaar op in het gewogen gemiddelde $\frac{2M + T}{3}$: daar is de fout $\frac{2 \cdot E_M + (-2E_M)}{3} = 0$, tenminste bij een parabool. Neem je voor één interval $[x_0, x_2]$ met midden $x_1$ en $h = x_1 - x_0$, dan is $M_1 = 2h\,f(x_1)$ en $T_1 = 2h\,\frac{f(x_0) + f(x_2)}{2}$, en
+Kun je de fouten van $M$ en $T$ tegen elkaar laten wegvallen? Als de fout van $T$ ongeveer $-2$ keer die van $M$ is, dan heffen de fouten elkaar op in het gewogen gemiddelde $\frac{2M + T}{3}$: daar is de fout $\frac{2 \cdot E_M + (-2E_M)}{3} = 0$, tenminste bij een parabool. Neem je voor één interval $[x_0, x_2]$ met midden $x_1$ en $h = x_1 - x_0$, dan is $M_1 = 2h\,f(x_1)$ en $T_1 = 2h\,\frac{f(x_0) + f(x_2)}{2}$, en
 \[
 \frac{2M_1 + T_1}{3} = \frac{h}{3}\,\bigl(f(x_0) + 4f(x_1) + f(x_2)\bigr) .
 \]
-Dat is de oppervlakte onder de parabool door de drie punten. Pas je dat toe op elk paar deelintervallen, dan krijg je de regel die Thomas Simpson in 1743 publiceerde (al gebruikten Cavalieri en Kepler hem eerder voor de inhoud van wijnvaten).
+Dat is de oppervlakte onder de parabool door de drie punten. Pas je dat toe op elk paar deelintervallen, dan krijg je de regel die Thomas Simpson in 1743 publiceerde. Hij was niet de eerste: Johannes Kepler gebruikte dezelfde formule al in 1615 voor de inhoud van wijnvaten, en ook Cavalieri kende ze.
 
 \begin{theorie}
 Verdeel $[a, b]$ in een \textit{even} aantal $n$ deelintervallen met breedte $h = \frac{b - a}{n}$ en deelpunten $x_0, \ldots, x_n$. De \textbf{\textcolor{accent}{regel van Simpson}} benadert de integraal door
@@ -341,7 +341,7 @@ $S_4 = \frac{0{,}25}{3}\bigl(1 + \frac{4}{1{,}25} + \frac{2}{1{,}5} + \frac{4}{1
   \fill[accent!40] plot[domain=1.5:2,samples=30] (\x,{0.6666667-0.3809524*(\x-1.5)+0.1904762*(\x-1.5)*(\x-1.75)}) -- (2,0) -- (1.5,0) -- cycle;
   \kromme{1}{2}{1/\x}
   \foreach \x in {1,1.25,1.5,1.75,2}{\fill (\x,{1/\x}) circle (1.2pt); \draw[grijs,dashed] (\x,0) -- (\x,{1/\x});}
-  \foreach \t in {1,1.5,2}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+  \foreach \t/\l in {1/1,1.5/{1{,}5},2/2}{\node[below,inner sep=1.5pt] at (\t,0) {$\l$};}
 \end{tikzpicture}}
 
 \begin{werkwijze}
@@ -413,6 +413,7 @@ Het programma benadert $\int_0^1 \e^{-x^2}\dx$, een integraal zonder primitieve 
 
 \oef{h4-o6}
 
+\needspace{12\baselineskip}
 \oef{h4-o7}
 
 \oef{h4-o8}
