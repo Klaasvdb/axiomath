@@ -155,9 +155,9 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 ### 3de graad dubbele finaliteit
 
-**Totaal** &nbsp; `██░░░░░░░░░░░░░░░░░░` &nbsp; **8 %** van 25 handboeken
+**Totaal** &nbsp; `██░░░░░░░░░░░░░░░░░░` &nbsp; **10 %** van 25 handboeken
 
-⚪ 17 gepland · 🔴 8 eerste versie
+⚪ 15 gepland · 🔴 10 eerste versie
 
 #### Per richting
 
@@ -188,23 +188,23 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Topsport (dubbele finaliteit) | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
 | Tuinaanleg en -beheer | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
 | Wellness en schoonheid | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Applicatie- en databeheer | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Autotechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Bouwtechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Elektromechanische technieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Elektrotechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Houttechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Industriële ICT | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Koel- en warmtetechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Mechanische vormgevingstechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Podiumtechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
-| Vliegtuigtechnieken | 6 (D/A B+S) | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
+| Applicatie- en databeheer | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Autotechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Bouwtechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Elektromechanische technieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Elektrotechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Houttechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Industriële ICT | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Koel- en warmtetechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Mechanische vormgevingstechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Podiumtechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
+| Vliegtuigtechnieken | 6 (D/A B+S) | `██░░░░░░░░░░░░░░░░░░` |  11 % |
 | Crossmedia | 7 (D/A B+S') | `██░░░░░░░░░░░░░░░░░░` |   8 % |
 | Dentaaltechnieken | 7 (D/A B+S') | `██░░░░░░░░░░░░░░░░░░` |   8 % |
 | Grafimedia | 7 (D/A B+S') | `██░░░░░░░░░░░░░░░░░░` |   8 % |
 | Optiektechnieken | 7 (D/A B+S') | `██░░░░░░░░░░░░░░░░░░` |   8 % |
 | Orthopedietechnieken | 7 (D/A B+S') | `██░░░░░░░░░░░░░░░░░░` |   8 % |
-| Biotechnologische en chemische technieken | 8 (D/A B+S'') | `█░░░░░░░░░░░░░░░░░░░` |   7 % |
+| Biotechnologische en chemische technieken | 8 (D/A B+S'') | `██░░░░░░░░░░░░░░░░░░` |  11 % |
 
 #### Per handboek
 
@@ -220,7 +220,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Statistiek | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 
-##### Pakket 6 · D/A B+S &nbsp; `█░░░░░░░░░░░░░░░░░░░` 7 %
+##### Pakket 6 · D/A B+S &nbsp; `██░░░░░░░░░░░░░░░░░░` 11 %
 
 <sub>Autotechnieken, Bouwtechnieken, Elektromechanische technieken, Elektrotechnieken, Industriële ICT en andere</sub>
 
@@ -228,7 +228,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 |---|---|---|---|---:|
 | [Functies en verandering](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Functies en verandering/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Exponentiële en logaritmische functies](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Exponentiële en logaritmische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| Tweedegraadsfuncties | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Tweedegraadsfuncties](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Tweedegraadsfuncties/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | Vectoren | Meetkunde | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Goniometrische functies | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
@@ -247,7 +247,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Statistiek | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 
-##### Pakket 8 · D/A B+S'' &nbsp; `█░░░░░░░░░░░░░░░░░░░` 7 %
+##### Pakket 8 · D/A B+S'' &nbsp; `██░░░░░░░░░░░░░░░░░░` 11 %
 
 <sub>Biotechnologische en chemische technieken</sub>
 
@@ -255,7 +255,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 |---|---|---|---|---:|
 | [Functies en verandering](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Functies en verandering/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Exponentiële en logaritmische functies](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Exponentiële en logaritmische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| Tweedegraadsfuncties | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Tweedegraadsfuncties](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Tweedegraadsfuncties/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | Vectoren | Meetkunde | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Goniometrische functies | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
