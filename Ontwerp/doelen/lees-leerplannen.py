@@ -37,6 +37,10 @@ KOV = [
     ("III-Sta-d", "Statistiek", 3, "oktober 2024", "c8044ed1-1526-46b5-af57-b927632e4e3d/attachments/III-Sta-d_oktober_24.docx"),
     ("III-Sta'-d", "Statistiek'", 3, "januari 2024", "6b41aa0e-2622-468a-8b7c-ce739133ef9b/attachments/III-Sta'-d_januari_24.pdf"),
     ("III-WiCo-d", "Complementair", 3, "september 2025", "b6ef5b91-c39a-479b-954a-6d2b36e8da47/attachments/III-WiCo-d_september_25.pdf"),
+    ("III-Wis-da", "D/A Basis", 3, "januari 2024", "620f8fe1-cfd8-424e-9114-a483de7152f3/attachments/III-Wis-da_januari_24.pdf"),
+    ("III-WisS-da", "D/A B+S", 3, "oktober 2024", "5a6d1db8-04fd-4f71-9768-3fbee4b1d9eb/attachments/III-WisS-da_oktober_24.pdf"),
+    ("III-WisS'-da", "D/A B+S'", 3, "januari 2024", "76f9633c-750e-4d15-88d8-ed4b952b6d8c/attachments/III-WisS'-da_januari_24.pdf"),
+    ("III-WisS''-da", "D/A B+S''", 3, "oktober 2024", "aae6f015-39d0-4747-9e9d-5dcced240eab/attachments/III-WisS''-da_oktober_24.pdf"),
 ]
 
 # GO!: per graad de leerplannen waaruit we de nummers lezen (versie 31/01/2025), met wat ze opleveren
