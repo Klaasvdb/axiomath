@@ -155,9 +155,9 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 ### 3de graad dubbele finaliteit
 
-**Totaal** &nbsp; `███░░░░░░░░░░░░░░░░░` &nbsp; **13 %** van 25 handboeken
+**Totaal** &nbsp; `███░░░░░░░░░░░░░░░░░` &nbsp; **17 %** van 25 handboeken
 
-⚪ 12 gepland · 🔴 13 eerste versie
+⚪ 8 gepland · 🔴 17 eerste versie
 
 #### Per richting
 
@@ -165,50 +165,50 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 | Richting | Pakket | Voortgang | |
 |---|---|---|---:|
-| Agrotechnieken dier | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Agrotechnieken plant | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Architectuur en interieur | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Bakkerijtechnieken | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Bedrijfsorganisatie | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Beeldende kunst | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Commerciële organisatie | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Defensie en veiligheid | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Dierenverzorgingstechnieken | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Fotografie | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Gezondheidszorg | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Horeca | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Internationale handel en logistiek | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Mode | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Natuur- en groentechnieken | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Opvoeding en begeleiding | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Slagerij-Traiteurtechnieken | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Sportbegeleiding | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Taal en communicatie | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Toerisme | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Topsport (dubbele finaliteit) | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Tuinaanleg en -beheer | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Wellness en schoonheid | 5 (D/A Basis) | `██░░░░░░░░░░░░░░░░░░` |  10 % |
-| Applicatie- en databeheer | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Autotechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Bouwtechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Elektromechanische technieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Elektrotechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Houttechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Industriële ICT | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Koel- en warmtetechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Mechanische vormgevingstechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Podiumtechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Vliegtuigtechnieken | 6 (D/A B+S) | `███░░░░░░░░░░░░░░░░░` |  14 % |
-| Crossmedia | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  13 % |
-| Dentaaltechnieken | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  13 % |
-| Grafimedia | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  13 % |
-| Optiektechnieken | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  13 % |
-| Orthopedietechnieken | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  13 % |
-| Biotechnologische en chemische technieken | 8 (D/A B+S'') | `███░░░░░░░░░░░░░░░░░` |  14 % |
+| Agrotechnieken dier | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Agrotechnieken plant | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Architectuur en interieur | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Bakkerijtechnieken | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Bedrijfsorganisatie | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Beeldende kunst | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Commerciële organisatie | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Defensie en veiligheid | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Dierenverzorgingstechnieken | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Fotografie | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Gezondheidszorg | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Horeca | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Internationale handel en logistiek | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Mode | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Natuur- en groentechnieken | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Opvoeding en begeleiding | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Slagerij-Traiteurtechnieken | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Sportbegeleiding | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Taal en communicatie | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Toerisme | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Topsport (dubbele finaliteit) | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Tuinaanleg en -beheer | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Wellness en schoonheid | 5 (D/A Basis) | `███░░░░░░░░░░░░░░░░░` |  15 % |
+| Applicatie- en databeheer | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Autotechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Bouwtechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Elektromechanische technieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Elektrotechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Houttechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Industriële ICT | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Koel- en warmtetechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Mechanische vormgevingstechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Podiumtechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Vliegtuigtechnieken | 6 (D/A B+S) | `████░░░░░░░░░░░░░░░░` |  18 % |
+| Crossmedia | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  17 % |
+| Dentaaltechnieken | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  17 % |
+| Grafimedia | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  17 % |
+| Optiektechnieken | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  17 % |
+| Orthopedietechnieken | 7 (D/A B+S') | `███░░░░░░░░░░░░░░░░░` |  17 % |
+| Biotechnologische en chemische technieken | 8 (D/A B+S'') | `████░░░░░░░░░░░░░░░░` |  18 % |
 
 #### Per handboek
 
-##### Pakket 5 · D/A Basis &nbsp; `██░░░░░░░░░░░░░░░░░░` 10 %
+##### Pakket 5 · D/A Basis &nbsp; `███░░░░░░░░░░░░░░░░░` 15 %
 
 <sub>Bedrijfsorganisatie, Gezondheidszorg, Horeca, Opvoeding en begeleiding, Toerisme en andere</sub>
 
@@ -216,11 +216,11 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 |---|---|---|---|---:|
 | [Functies en verandering](<Handboeken/3de graad/5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Analyse/Functies en verandering/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Exponentiële en logaritmische functies](<Handboeken/3de graad/5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Analyse/Exponentiële en logaritmische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| Goniometrische functies | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Goniometrische functies](<Handboeken/3de graad/5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Analyse/Goniometrische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Statistiek | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 
-##### Pakket 6 · D/A B+S &nbsp; `███░░░░░░░░░░░░░░░░░` 14 %
+##### Pakket 6 · D/A B+S &nbsp; `████░░░░░░░░░░░░░░░░` 18 %
 
 <sub>Autotechnieken, Bouwtechnieken, Elektromechanische technieken, Elektrotechnieken, Industriële ICT en andere</sub>
 
@@ -230,11 +230,11 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Exponentiële en logaritmische functies](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Exponentiële en logaritmische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Tweedegraadsfuncties](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Tweedegraadsfuncties/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Vectoren](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Meetkunde/Vectoren/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| Goniometrische functies | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Goniometrische functies](<Handboeken/3de graad/6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Goniometrische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Statistiek | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 
-##### Pakket 7 · D/A B+S' &nbsp; `███░░░░░░░░░░░░░░░░░` 13 %
+##### Pakket 7 · D/A B+S' &nbsp; `███░░░░░░░░░░░░░░░░░` 17 %
 
 <sub>Crossmedia, Dentaaltechnieken, Grafimedia, Optiektechnieken, Orthopedietechnieken</sub>
 
@@ -243,11 +243,11 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Functies en verandering](<Handboeken/3de graad/7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Analyse/Functies en verandering/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Exponentiële en logaritmische functies](<Handboeken/3de graad/7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Analyse/Exponentiële en logaritmische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Vectoren](<Handboeken/3de graad/7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Meetkunde/Vectoren/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| Goniometrische functies | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Goniometrische functies](<Handboeken/3de graad/7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Analyse/Goniometrische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Statistiek | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 
-##### Pakket 8 · D/A B+S'' &nbsp; `███░░░░░░░░░░░░░░░░░` 14 %
+##### Pakket 8 · D/A B+S'' &nbsp; `████░░░░░░░░░░░░░░░░` 18 %
 
 <sub>Biotechnologische en chemische technieken</sub>
 
@@ -257,7 +257,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Exponentiële en logaritmische functies](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Exponentiële en logaritmische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Tweedegraadsfuncties](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Tweedegraadsfuncties/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Vectoren](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Meetkunde/Vectoren/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
-| Goniometrische functies | Analyse | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Goniometrische functies](<Handboeken/3de graad/8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Goniometrische functies/README.md>) | Analyse | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | Kansrekenen | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 | Statistiek | Data en onzekerheid | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
 

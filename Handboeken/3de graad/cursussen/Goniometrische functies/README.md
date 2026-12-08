@@ -1,20 +1,21 @@
 # Goniometrische functies: bron voor alle pakketten
 
-De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Goniometrische functies, voor pakket 1 tot 4 van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026), nog na te lezen door een leerkracht.
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Goniometrische functies, voor pakket 1 tot 4 (doorstroom) en 5 tot 8 (dubbele finaliteit, D/A) van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026) voor pakket 1-4 en eerste versie (8 december 2026) voor pakket 5-8, nog na te lezen door een leerkracht.
 
-| Hoofdstuk | Bestand | Pakket 1 en 2 | Pakket 3 | Pakket 4 |
-|---|---|---|---|---|
-| De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | hoofdstuk 1 | hoofdstuk 1 | hoofdstuk 1 |
-| Goniometrische formules | `hoofdstukken/02-formules.tex` | niet | hoofdstuk 2 | hoofdstuk 2 |
-| Goniometrische functies | `hoofdstukken/03-grafieken.tex` | hoofdstuk 2 | hoofdstuk 3 | hoofdstuk 3 |
-| Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | hoofdstuk 3 | hoofdstuk 4 | hoofdstuk 4 |
+| Hoofdstuk | Bestand | Pakket 1 en 2 | Pakket 3 | Pakket 4 | Pakket 5-8 (D/A) |
+|---|---|---|---|---|---|
+| De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | hoofdstuk 1 | hoofdstuk 1 | hoofdstuk 1 | hoofdstuk 1 |
+| Goniometrische formules | `hoofdstukken/02-formules.tex` | niet | hoofdstuk 2 | hoofdstuk 2 | niet |
+| Goniometrische functies | `hoofdstukken/03-grafieken.tex` | hoofdstuk 2 | hoofdstuk 3 | hoofdstuk 3 | hoofdstuk 2 |
+| Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | hoofdstuk 3 | hoofdstuk 4 | hoofdstuk 4 | hoofdstuk 3, *Werken met sinusmodellen* |
 
 De afstemming op de leerplannen en de verschillen per pakket staan in de README van elk pakket:
 
 - [pakket 1 (Basis)](<../../1 Grieks-Latijn, Humane, Latijn-Moderne, Moderne talen (Basis)/Analyse/Goniometrische functies/README.md>), met de tabel van alle verschillen met pakket 4;
 - [pakket 2 (B+S)](<../../2 Economie-Moderne talen (B+S)/Analyse/Goniometrische functies/README.md>): hetzelfde boek als pakket 1, op de leerkrachtennota's na;
 - [pakket 3 (B+S')](<../../3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Analyse/Goniometrische functies/README.md>);
-- [pakket 4 (B+S'')](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Goniometrische functies/README.md>).
+- [pakket 4 (B+S'')](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Goniometrische functies/README.md>);
+- [pakket 5 (D/A Basis)](<../../5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Analyse/Goniometrische functies/README.md>), [6 (D/A B+S)](<../../6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Goniometrische functies/README.md>), [7 (D/A B+S')](<../../7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Analyse/Goniometrische functies/README.md>) en [8 (D/A B+S'')](<../../8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Goniometrische functies/README.md>): de keuzes voor D/A staan hieronder, in *Dubbele finaliteit*.
 
 Eigen macro's in `notatie.tex`: `\rooster` en `\roosterleeg` (assenstelsel met rooster; de getallen van `\rooster` staan sinds de tweede versie op een witte achtergrond in een voorgrondlaag, zodat een kromme ze niet doorkruist), `\kromme`, `\vol`, `\open`, `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij`, `\tekentabel`, `\bgsin`, `\bgcos`, `\bgtan`, `\Z` en `\eenheidscirkel`.
 
@@ -38,3 +39,38 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Pagina's met veel wit**, telkens omdat elke sectie op een nieuwe pagina begint en een voorbeeld of kader niet breekt: de laatste korte oefening voor de Opdrachten staat alleen op een pagina (*Periodieke verschijnselen* en *Vergelijkingen in een context*, in alle pakketten; in pakket 4 ook de laatste korte oefening van *Een voorschrift uit de grafiek*), en *Fout? Herhaal* staat alleen op een pagina na de test van hoofdstuk 1 (pakket 4) en hoofdstuk 3 (pakket 3). Oplossen vraagt kortere voorbeelden of een andere volgorde; de pagina's staan per pakket in de README.
 - **Dubbele opgaven:** testvraag `h1-t3` ($\frac{3\pi}{4}$) overlapt met deel b van korte oefening `h1-waarden` (pakket 3 en 4), en `h2-t7` is voorbeeld `vb:h2-tansom` met andere getallen. Voor een test is dat aanvaardbaar, maar een leerkracht kan andere getallen willen.
 - De punten "Na te kijken" in de README's van de pakketten (cosinus in Basis, K2 als keuzedoel, GeoGebra-instructies niet in de software getest, moeilijke opdrachten, Afgeleiden en Integralen in pakket 3) blijven open.
+
+## Dubbele finaliteit (pakket 5-8)
+
+Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 11-12 in pakket 6, 7 en 8 (III-WisS-da, III-WisS'-da, III-WisS''-da); keuzedoelen K1-K2 in pakket 5 (III-Wis-da), waar het hele handboek een keuze is. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
+
+| Hoofdstuk | Secties | Voorbeelden | Oefeningen per pakket (start, kort, opdrachten, test) |
+|---|---|---|---|
+| 1. De eenheidscirkel | radialen (de radiaal, booglengte, toerental en snelheid); sinus en cosinus op de eenheidscirkel (georiënteerde hoeken, sinus en cosinus, bijzondere waarden, met ICT); verwante hoeken (tegengestelde en supplementaire hoeken, terug naar de windturbine) | 10 | 2, 9, 14, 7 (elk pakket) |
+| 2. Goniometrische functies | sinus en cosinus als functie; de algemene sinusfunctie (amplitude, periode, faseverschuiving, evenwichtslijn, schetsen, ontdekken met ICT, kenmerken, een voorschrift uit de grafiek); periodieke verschijnselen (ook een model toetsen aan meetgegevens met ICT) | 11 | 2, 16, 22, 8 (elk pakket) |
+| 3. Werken met sinusmodellen (bestand `04-vergelijkingen.tex`) | periode en frequentie; grafisch oplossen met ICT; vergelijkingen in een context; in pakket 6-8 de Extra $\sin(ax + b) = c$ zonder grafiek | 3 (pakket 5), 5 (6-8) | 2, 4, 8, 4 (pakket 5) of 2, 5, 9, 4 (6-8), en de praktijkopdracht |
+
+Elk hoofdstuk houdt het Probleem van pakket 1 (de windturbine, de daglengte in Brussel, het getij in een haven), met een Start, korte oefeningen, Opdrachten, Test jezelf met herhaalschema en, in de zelfstudieversie, een opdracht voor een eigen samenvatting. Geen Koppel. De leerkrachtenversie heeft per hoofdstuk de doelen (`\doelen` met `\alleenvoor` per pakket) en een noot over de link met de praktijkvakken en differentiatie. Handboek: 47 à 48 pagina's; leerkrachtenversie 51 (pakket 5) tot 54 (pakket 7).
+
+### Keuzes
+
+- **Eén bron met pakket 1-4.** D/A neemt over wat in pakket 1 (Basis) al zonder bewijzen staat: radialen en booglengte, georiënteerde hoeken, sinus en cosinus op de cirkel, verwante hoeken, de grafieken, de algemene sinusfunctie, periodieke verschijnselen en de contextsectie van het laatste hoofdstuk. Daarvoor werd `\alleenvoor{1,2}` of `{1,2,3}` op die plaatsen uitgebreid met 5-8, en `pakketten:` in de YAML ook. Wat D/A niet krijgt, staat nu in `\begin{alleenvoor}{1,2,3,4}`: de tabel van sinus en cosinus, een hoek herleiden, de Koppel, de cyclometrische functies en het algebraïsch oplossen van vergelijkingen (elementaire en herleidbare vergelijkingen). `02-formules.tex` (som- en verschilformules) staat niet in `handboek.tex` van 5-8.
+- **Eigen D/A-stukken** (in `\begin{alleenvoor}{5,6,7,8}`): toerental en snelheid ($\omega = \frac{2\pi n}{60}$, $v = r\omega$), bijzondere waarden als decimale getallen, de secties *Periode en frequentie* ($f = \frac1T$, $b = 2\pi f$) en *Grafisch oplossen met ICT* (GeoGebra *Snijpunt*, TI-84 *CALC 5:intersect*), en in *Terug naar het probleem* een uitwerking met ICT. Varianten van een oefening met hetzelfde `id` (Start, Verken, contextvoorbeelden, `h4-t5`) staan als aparte items met andere `pakketten:`.
+- **De sinus centraal, de cosinus als uitbreiding:** geen tangens als functie, geen som- en verschilformules, geen bewijzen, geen cyclometrische functies. De cosinus komt mee waar pakket 1 hem al had (de grafiek, een model met een cosinus); de noot voor de leerkracht zegt dat elk model ook met een sinus kan.
+- **Extra voor GO!** (sectie 3.4, `\begin{alleenvoor}{6,7,8}`): $\sin(ax + b) = c$ zonder grafiek, met $\sin^{-1}$ en de supplementaire hoek, met opdracht `h4-o2` en de korte oefening `h4-extra-k`. Het KOV-leerplan vraagt het niet, GO! wel (een eigen doel bij 06.09); de noot voor de leerkracht zegt dat de sectie en `h4-o2` over te slaan zijn. Ze staat in 6, 7 en 8, omdat die drie het GO!-doel hebben; pakket 5 (keuzedoel) krijgt ze niet.
+- **Contexten:** gemengd uit de richtingen van alle D/A-pakketten, met echte eenheden. Elk pakket heeft eigen opdrachten (`pakketten:` in de YAML): 5 draaiend restaurant, rolstoel, ademhaling, badplaats, zandbank, serre; 6 slijpschijf, autoband 205/55 R16, driefasennet, zuiger, glimlampje, spot boven een podium; 7 platenspeler, tandartsboor, toon van 440 Hz, logo in een animatie, clipping, logo en ondertitel; 8 centrifuge (RCF), schudplaat (twee keer), lichaamstemperatuur, kweekkast, verhoogde temperatuur.
+- **Praktijkopdracht:** één per handboek, `h4-praktijk` als laatste `\opdrachtsectie` van hoofdstuk 3 (vier items met elk één pakket). Pakket 5: een dag aan zee plannen met de getijtabel. Pakket 6: het driefasennet van 230/400 V. Pakket 7: een slinger animeren. Pakket 8: een kweekkamer programmeren.
+- **Pakket 1-4 ongewijzigd:** lege regels en commentaar staan binnen de `alleenvoor`-blokken, zodat `gen/` van pakket 1-4 byte voor byte gelijk blijft.
+
+### Na te kijken
+
+- **Tekst en niveau:** eerste versie, door een leerkracht D/A na te lezen, vooral het tempo van hoofdstuk 2 (het neemt de hele algemene sinusfunctie van Basis over) en of de cosinus daar mag blijven.
+- **ICT-instructies:** de stappen voor GeoGebra en TI-84 (snijpunt, rekenblad, STAT PLOT) zijn niet in de software getest.
+- **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de zuiger als zuivere sinus (de drijfstang is verwaarloosd, `h3-o43`); de slinger met $T = 2\pi\sqrt{L/g}$, alleen voor kleine hoeken (praktijkopdracht 7); de RCF van een centrifuge als $\frac{r\omega^2}{9{,}81}$ (`h1-o36`); het getij als zuivere sinus met een periode van 12,4 uur (`h4-praktijk` in 5); de bloeddruk als sinus (`h4-o32`); de lichaamstemperatuur en het dag-nachtritme (`h3-o46`, `h4-o47`); de slijpschijf (80 m/s, `h1-o32`) en de tandartsboor (300 000 toeren per minuut, `h1-o35`).
+- **Leerkrachtenversie met GO!:** voor D/A K2 en LPD 12 is er (nog) geen GO!-doel gekoppeld; de noot toont dan het KOV-doel (melding van `maak-pdf.py`).
+- **Bladspiegel:** halve pagina's aan het einde van een sectie (een sectie begint op een nieuwe pagina), vooral de laatste korte oefening voor *Verwante hoeken* en de pagina's voor *Vergelijkingen in een context* en de Extra. Eén Overfull van 0,6 pt op de titelpagina.
+- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. Geen oefenbundel.
+
+### Controle
+
+Elk getal in de nieuwe tekst, opgaven, antwoorden en uitwerkingen is nagerekend met eigen Python-scripts (de voorbeelden per hoofdstuk, per oefening de antwoorden en tussenstappen, de nulpunten van elke vergelijking met een numerieke zoektocht), en de grafieken komen uit hetzelfde voorschrift. Alle acht pakketten zijn gebouwd (handboek, numerieke en uitgewerkte oplossingen, leerkracht, zelfstudie, en voor pakket 5 en 6 de leerkrachtenversie met de doelen van GO!) zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt. `gen/` van pakket 1-4 is na het werk vergeleken met een kopie van ervoor: geen verschil. De pagina's zijn bekeken als PNG: alle pagina's van de leerkrachtenversie van pakket 6, steekproeven van 5, 7 en 8 (met hun eigen opdrachten en praktijkopdracht) en de antwoorden.
