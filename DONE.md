@@ -4,6 +4,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 ## 8 dec 2026
 
+- **Onderzoek naar de leerplandoelen van het tweedekansonderwijs (TKO)** (werkplan, alleen op de site): [Ontwerp/tko.md](Ontwerp/tko.md). De modules wiskunde van vandaag (ASO2, ASO3-B, pool wiskunde, AAV) met het handboek dat ze dekt; wat in 2027 verandert (voorontwerp van decreet: de opleidingen van de 3de graad krijgen de doelen van de doorstroom, dus onze pakketten 1-4); de vakfiches van de Examencommissie. Wat ontbreekt: Python, kans in de 2de graad, de D/A-leerstof voor VHO. Met een voorstel om te bespreken (TKO als keuze op de site, een pagina per vakfiche, contact met de projectgroep). Niets gebouwd.
 - **Onderzoek naar de leerplandoelen van de Europese Scholen** (werkplan, alleen op de site): [Ontwerp/europese-scholen.md](Ontwerp/europese-scholen.md). De vijf syllabi wiskunde van S4-S7 (4 en 6 lestijden in S4-S5; 3P, 5P en de verdiepingscursus in S6-S7), per onderwerp het handboek van Axiomath dat het dekt, wat ontbreekt (vooral kans in S4, programmeren in S5, vectorproduct en gemengd product, de exponentiële vorm van complexe getallen, en een paar stukken van de verdiepingscursus), het examen met en zonder grafische rekenmachine, de NL-afdelingen en hun handboeken. Met een voorstel om te bespreken: de Europese School als keuze op de site met bestaande handboeken, en een kenmerk met of zonder rekenmachine per oefening. Niets gebouwd.
 
 ## 2 dec 2026
