@@ -34,11 +34,11 @@ Alle 18 onderwerpen hebben een eerste versie sinds 17 nov 2026 (72 handboeken, P
 
 ### Dubbele finaliteit (D/A): 45 handboeken (14 onderwerpen) **[Ingmar]**
 
-Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's van [de 3de graad](<Handboeken/3de graad/README.md#dubbele-finaliteit-da>) en [de 2de graad](<Handboeken/2de graad/README.md#dubbele-finaliteit-da>). Nog geen cursus geschreven.
+Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's van [de 3de graad](<Handboeken/3de graad/README.md#dubbele-finaliteit-da>) en [de 2de graad](<Handboeken/2de graad/README.md#dubbele-finaliteit-da>). Sinds 8 dec 2026 staan de KOV-leerplannen D/A van de 3de graad in `Ontwerp/doelen/kov.yaml` en past *Zo werk je met dit boek* zich aan D/A aan (geen Koppel, geen bewijzen, wel een Praktijkopdracht).
 
-- **3de graad (pakket 5-8, 26 handboeken):** Functies en verandering, Exponentiële en logaritmische functies, Tweedegraadsfuncties, Vectoren, Goniometrische functies, Kansrekenen, Statistiek. Waar de leerstof overeenkomt met de doorstroom: dezelfde bron in `cursussen/`, met `\alleenvoor{5,6,7,8}`. **[Ingmar]**
+- **3de graad (pakket 5-8, 26 handboeken):** Functies en verandering, Exponentiële en logaritmische functies, Tweedegraadsfuncties, Vectoren, Goniometrische functies, Kansrekenen, Statistiek. Waar de leerstof overeenkomt met de doorstroom: dezelfde bron in `cursussen/`, met `\alleenvoor{5,6,7,8}`. Klaar (eerste versie): **Functies en verandering** (8 dec 2026, pakket 5-8; nog na te lezen, wat na te kijken is staat in de README van de bron). **[Ingmar]**
 - **2de graad (pakket 6-7, 19 handboeken):** dezelfde onderwerpen als de doorstroom; schrijf ze mee in de bron van de 2de graad, met `\alleenvoor{6,7}` voor de lichtere opbouw en de contexten. **[Ingmar]**
-- Een ontwerpregel voor D/A: meer contexten uit de richting, minder formele opbouw. Een voorstel staat sinds 1 dec 2026 in de ontwerpregels (deel "Dubbele finaliteit (D/A): voorstel"). Eerst samen bespreken, daarna de handboeken.
+- Een ontwerpregel voor D/A: meer contexten uit de richting, minder formele opbouw. Een voorstel staat sinds 1 dec 2026 in de ontwerpregels (deel "Dubbele finaliteit (D/A): voorstel"). Op 8 dec 2026 beslist dat de handboeken het al volgen; de regel zelf blijft te bespreken, met Functies en verandering als eerste voorbeeld.
 - GO! D/A per richting: nagegaan op 1 dec 2026 (eigen doelen en uren in `Ontwerp/koepels.md`, uren in `koepels.yaml`). Gevolg voor de handboeken: de GO!-STEM-richtingen van de 3de graad (pakket 6) vragen ook het spreidingsdiagram, telproblemen zonder herhaling en kansen uit een kruistabel (WD 06.03), sin(ax + b) = c en tweedegraadsvergelijkingen met de discriminant; GO! Bedrijfsorganisatie (pakket 5) vraagt interest en annuïteiten (WD3_06.12). Mee te nemen bij het schrijven van pakket 5-8.
 
 ### Arbeidsmarktfinaliteit (A): één handboek, op aanvraag
