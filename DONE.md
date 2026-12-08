@@ -2,6 +2,10 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 8 dec 2026
+
+- **Onderzoek naar de leerplandoelen van de Europese Scholen** (werkplan, alleen op de site): [Ontwerp/europese-scholen.md](Ontwerp/europese-scholen.md). De vijf syllabi wiskunde van S4-S7 (4 en 6 lestijden in S4-S5; 3P, 5P en de verdiepingscursus in S6-S7), per onderwerp het handboek van Axiomath dat het dekt, wat ontbreekt (vooral kans in S4, programmeren in S5, vectorproduct en gemengd product, de exponentiële vorm van complexe getallen, en een paar stukken van de verdiepingscursus), het examen met en zonder grafische rekenmachine, de NL-afdelingen en hun handboeken. Met een voorstel om te bespreken: de Europese School als keuze op de site met bestaande handboeken, en een kenmerk met of zonder rekenmachine per oefening. Niets gebouwd.
+
 ## 2 dec 2026
 
 - **Claude volgt het Werkplan van de site.** `feedback.py werkplan` haalt de volgorde van Beheer → Werkplan op (met de TODO's die alleen op de site staan en de reacties van het team) en schrijft `feedback/werkplan.md`. Een hook bij de start van elke sessie (`.claude/settings.json`) zet de volgorde in de context van Claude, voor Klaas of voor Ingmar volgens git; `CLAUDE.md` zegt dat "werk verder" het bovenste punt van het werkplan is en dat een nieuwe functie buiten het werkplan eerst voorgesteld wordt.
