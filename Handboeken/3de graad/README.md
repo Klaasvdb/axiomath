@@ -19,7 +19,7 @@ Deze tabel volgt KOV en noemt alleen de richtingen waarvoor de handboeken eerst 
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering heeft een eerste versie (pakket 5-8), de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
+Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering en Exponentiële en logaritmische functies hebben een eerste versie (pakket 5-8), de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
 
 | Pakket | Leerplan | Richtingen | Graaduren | Decreet |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en v
 **Inhoud (voorstel).**
 
 - **Functies en verandering.** 1 Een grafiek lezen in een situatie: stijgen en dalen, extrema, nulwaarden. 2 Gemiddelde verandering: het differentiequotiënt. 3 De afgeleide als limiet van het differentiequotiënt en als richting van de raaklijn, grafisch het verband tussen een functie en haar afgeleide (pakket 6 en 8).
-- **Exponentiële en logaritmische functies.** 1 Rekenen met machten met rationale exponent, wortels en logaritmen. 2 De functie *f(x) = b · aˣ*: groeifactor en beginwaarde, exponentiële groei als model. 3 De logaritmische schaal (pakket 6-8).
+- **Exponentiële en logaritmische functies.** 1 Rekenen met machten met rationale exponent, wortels en logaritmen. 2 De functie *f(x) = b · aˣ*: groeifactor en beginwaarde, exponentiële groei als model. 3 De logaritmische schaal (pakket 6 en 8; pakket 7 heeft ze niet in zijn leerplan).
 - **Tweedegraadsfuncties** (pakket 6 en 8). De parabool *y = a(x − p)² + q*: voorschrift en grafiek, kenmerken, de vergelijking *a(x − p)² + q = 0*.
 - **Vectoren** (pakket 6-8). Vectoren in het vlak: som, veelvoud, norm en componenten, in toepassingen (krachten, verplaatsingen).
 - **Goniometrische functies.** De sinusfunctie vanuit de goniometrische cirkel (radialen, verwante hoeken), de algemene sinusfunctie *a · sin[b(x − c)]*: periode, amplitude, faseverschuiving. Keuze in pakket 5.
