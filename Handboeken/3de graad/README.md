@@ -19,7 +19,7 @@ Deze tabel volgt KOV en noemt alleen de richtingen waarvoor de handboeken eerst 
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering en Exponentiële en logaritmische functies hebben een eerste versie (pakket 5-8), Tweedegraadsfuncties ook (pakket 6 en 8), de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
+Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering en Exponentiële en logaritmische functies hebben een eerste versie (pakket 5-8), Tweedegraadsfuncties ook (pakket 6 en 8), en Vectoren (pakket 6-8); de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
 
 | Pakket | Leerplan | Richtingen | Graaduren | Decreet |
 |---|---|---|---|---|

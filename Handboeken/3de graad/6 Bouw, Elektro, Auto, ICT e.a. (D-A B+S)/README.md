@@ -12,7 +12,7 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Analyse/Functies en verandering | 5de | LPD 6, 16-18 | eerste versie (8 dec 2026), nog na te lezen |
 | Analyse/Exponentiële en logaritmische functies | 5de | LPD 7-10 | eerste versie (8 dec 2026), nog na te lezen |
 | Analyse/Tweedegraadsfuncties | 5de | LPD 13-15 | eerste versie (8 dec 2026), nog na te lezen |
-| Meetkunde/Vectoren | 5de | LPD 5 | gepland |
+| Meetkunde/Vectoren | 5de | LPD 5 | eerste versie (8 dec 2026), nog na te lezen |
 | Analyse/Goniometrische functies | 6de | LPD 11-12 | gepland |
 | Data en onzekerheid/Kansrekenen | 6de | LPD 19 | gepland |
 | Data en onzekerheid/Statistiek | 6de | LPD 20-23 | gepland |

@@ -1,0 +1,1174 @@
+# Oefeningen van hoofdstuk 2. Zie Opmaak/oefeningenbank.py voor de velden.
+# Pakket 6, 7 en 8. Eigen opdrachten per pakket (pakketten:): 6 dakkeper, tui van een mast, zijwind bij de landing;
+# 7 elastiekje op een tand, rolstoel op een helling, bril op de neus; 8 centrifuge met vaste hoek,
+# staalnamefles in de stroming, vat op een oprijplaat. Praktijkopdracht per pakket: h2-praktijk-6 (hijsen met een
+# kettingsprong), h2-praktijk-7 (een bal in een 2D-game), h2-praktijk-8 (staalname op een rivier).
+# Getallen nagerekend met een script, met g = 9,81 N/kg. De rest staat in alle drie.
+
+- id: h2-start-1
+  soort: start
+  opgave: |-
+    \blokkop{Opwarmer}\quad Zet je rekenmachine in graden (DEG).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een rechthoekige driehoek heeft rechthoekszijden van 9 cm en 12 cm. Hoe lang is de schuine zijde?
+      antwoord: |-
+        15 cm
+      uitwerking: |-
+        Pythagoras: $\sqrt{9^2 + 12^2} = \sqrt{225} = 15$ cm.
+    - opgave: |-
+        In een rechthoekige driehoek is de schuine zijde 10 m en een scherpe hoek $30^\circ$. Bereken de overstaande en de aanliggende rechthoekszijde van die hoek.
+      antwoord: |-
+        5 m en ongeveer 8,66 m
+      uitwerking: |-
+        SOS: overstaand $= 10\sin 30^\circ = 5$ m. CAS: aanliggend $= 10\cos 30^\circ \approx 8{,}66$ m.
+    - opgave: |-
+        Voor een scherpe hoek $\alpha$ is $\tan\alpha = 0{,}75$. Bereken $\alpha$.
+      antwoord: |-
+        ongeveer $36{,}87^\circ$
+      uitwerking: |-
+        $\alpha = \tan^{-1} 0{,}75 \approx 36{,}87^\circ$.
+    - opgave: |-
+        Bereken het gewicht van een kist van 50 kg, met $g = 9{,}81$ N/kg.
+      antwoord: |-
+        490,5 N
+      uitwerking: |-
+        $F_z = m \cdot g = 50 \cdot 9{,}81 = 490{,}5$ N.
+
+- id: h2-verken
+  soort: start
+  opgave: |-
+    \blokkop{Verken}\quad De figuur toont een kracht $\vect{F}$ op een rooster. Eén hokje is 100 N.
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.42]
+        \ruitjes{0}{0}{5}{6}
+        \draw[vector] (1,1) -- (4,5) node[midway,left,label] {$\vect{F}$};
+      \end{tikzpicture}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de componenten van $\vect{F}$ in N.
+      antwoord: |-
+        $\vc{300}{400}$
+      uitwerking: |-
+        3 hokjes naar rechts en 4 omhoog: $\vc{300}{400}$.
+    - opgave: |-
+        Hoe lang is de pijl, in hokjes? Bereken het met de stelling van Pythagoras. Hoe groot is de kracht?
+      antwoord: |-
+        5 hokjes; 500 N
+      uitwerking: |-
+        De componenten zijn de rechthoekszijden: $\sqrt{3^2 + 4^2} = 5$ hokjes, dus 500 N.
+    - opgave: |-
+        Welke hoek maakt de pijl met de horizontale? Gebruik de tangens.
+      antwoord: |-
+        ongeveer $53{,}13^\circ$
+      uitwerking: |-
+        TOA: $\tan\alpha = \frac{4}{3}$, dus $\alpha = \tan^{-1}\frac43 \approx 53{,}13^\circ$.
+    - opgave: |-
+        Omgekeerd: je weet alleen dat de kracht 500 N is, onder een hoek van $53{,}13^\circ$ met de horizontale. Hoe vind je 300 N en 400 N terug?
+      antwoord: |-
+        met de cosinus en de sinus
+      uitwerking: |-
+        CAS: $500\cos 53{,}13^\circ \approx 300$. SOS: $500\sin 53{,}13^\circ \approx 400$.
+
+# --- Korte oefeningen ------------------------------------------------------------------
+
+- id: h2-norm
+  soort: kort
+  opgave: |-
+    Bereken de norm. Rond af op 0,01 als het nodig is.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $\vc{6}{8}$
+      antwoord: |-
+        $10$
+      uitwerking: |-
+        $\sqrt{36 + 64} = \sqrt{100} = 10$
+    - opgave: |-
+        $\vc{-12}{5}$
+      antwoord: |-
+        $13$
+      uitwerking: |-
+        $\sqrt{144 + 25} = \sqrt{169} = 13$
+    - opgave: |-
+        $\vc{3}{-3}$
+      antwoord: |-
+        $4{,}24$
+      uitwerking: |-
+        $\sqrt{9 + 9} = \sqrt{18} \approx 4{,}24$
+    - opgave: |-
+        $\vcd{-1{,}5}{-2}$
+      antwoord: |-
+        $2{,}5$
+      uitwerking: |-
+        $\sqrt{2{,}25 + 4} = \sqrt{6{,}25} = 2{,}5$
+
+- id: h2-afstand
+  soort: kort
+  opgave: |-
+    Bereken de vector en de afstand.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Van $A\vc{3}{12}$ naar $B\vc{18}{4}$.
+      antwoord: |-
+        $\vect{AB} = \vc{15}{-8}$; afstand 17
+      uitwerking: |-
+        $\vect{AB} = \vc{18 - 3}{4 - 12} = \vc{15}{-8}$, en $\sqrt{225 + 64} = \sqrt{289} = 17$.
+    - opgave: |-
+        In een game staat een vijand in $\vc{-150}{220}$ en de speler in $\vc{250}{-80}$ (in pixels). De vijand schiet als de speler op minder dan 450 pixels staat. Schiet hij?
+      antwoord: |-
+        nee: de afstand is 500 pixels
+      uitwerking: |-
+        De vector van de vijand naar de speler is $\vc{400}{-300}$, met norm $\sqrt{160\,000 + 90\,000} = 500$. Dat is meer dan 450.
+
+- id: h2-hoek
+  soort: kort
+  opgave: |-
+    Bereken de grootte en de richtingshoek. Maak eerst een schets.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $\vc{4}{3}$
+      antwoord: |-
+        $5$; $36{,}87^\circ$
+      uitwerking: |-
+        $\sqrt{16 + 9} = 5$. Rechts boven: $\alpha = \tan^{-1}\frac34 \approx 36{,}87^\circ$.
+    - opgave: |-
+        $\vc{-5}{12}$
+      antwoord: |-
+        $13$; $112{,}62^\circ$
+      uitwerking: |-
+        $\sqrt{25 + 144} = 13$. $\beta = \tan^{-1}\frac{12}{5} \approx 67{,}38^\circ$; links boven: $180^\circ - 67{,}38^\circ = 112{,}62^\circ$.
+    - opgave: |-
+        $\vc{-6}{-6}$
+      antwoord: |-
+        $8{,}49$; $225^\circ$
+      uitwerking: |-
+        $\sqrt{72} \approx 8{,}49$. $\beta = \tan^{-1} 1 = 45^\circ$; links onder: $180^\circ + 45^\circ = 225^\circ$.
+    - opgave: |-
+        $\vc{7}{-2}$
+      antwoord: |-
+        $7{,}28$; $344{,}05^\circ$
+      uitwerking: |-
+        $\sqrt{49 + 4} = \sqrt{53} \approx 7{,}28$. $\beta = \tan^{-1}\frac27 \approx 15{,}95^\circ$; rechts onder: $360^\circ - 15{,}95^\circ = 344{,}05^\circ$.
+
+- id: h2-ontbinden
+  soort: kort
+  opgave: |-
+    Bereken de componenten. Rond af op 0,01.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een kracht van 400 N, naar rechts boven, onder $25^\circ$ met de horizontale.
+      antwoord: |-
+        $\vcd{362{,}52}{169{,}05}$ (in N)
+      uitwerking: |-
+        $400\cos 25^\circ \approx 362{,}52$ en $400\sin 25^\circ \approx 169{,}05$, allebei positief.
+    - opgave: |-
+        Een snelheid van 60 m/s, naar links onder, onder $30^\circ$ met de horizontale.
+      antwoord: |-
+        $\vcd{-51{,}96}{-30}$ (in m/s)
+      uitwerking: |-
+        $60\cos 30^\circ \approx 51{,}96$ en $60\sin 30^\circ = 30$. Naar links en naar beneden: beide negatief.
+    - opgave: |-
+        Een kabel trekt met 1200 N naar rechts boven, onder $20^\circ$ met de \textit{verticale}.
+      antwoord: |-
+        $\vcd{410{,}42}{1127{,}63}$ (in N)
+      uitwerking: |-
+        De hoek ligt tegen de verticale: verticaal $1200\cos 20^\circ \approx 1127{,}63$, horizontaal $1200\sin 20^\circ \approx 410{,}42$.
+
+- id: h2-helling
+  soort: kort
+  opgave: |-
+    Neem $g = 9{,}81$ N/kg en verwaarloos de wrijving.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een pallet van 500 kg staat op een rollenbaan met een hellingshoek van $5^\circ$. Bereken de componenten van het gewicht langs en loodrecht op de rollenbaan.
+      antwoord: |-
+        ongeveer 427,50 N en 4886,34 N
+      uitwerking: |-
+        $F_z = 500 \cdot 9{,}81 = 4905$ N. Langs: $4905\sin 5^\circ \approx 427{,}50$ N. Loodrecht: $4905\cos 5^\circ \approx 4886{,}34$ N.
+    - opgave: |-
+        Een andere rollenbaan heeft een helling van 8\,\%. Bereken de hellingshoek, en de component langs de baan voor dezelfde pallet.
+      antwoord: |-
+        ongeveer $4{,}57^\circ$; ongeveer 391,15 N
+      uitwerking: |-
+        $\theta = \tan^{-1} 0{,}08 \approx 4{,}57^\circ$. Langs: $4905\sin 4{,}57^\circ \approx 391{,}15$ N (met de onafgeronde hoek).
+
+- id: h2-evenwicht
+  soort: kort
+  opgave: |-
+    Een uithangbord van 18 kg hangt aan het uiteinde van een horizontale arm. Een kabel loopt van dat uiteinde schuin omhoog naar de gevel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De kabel maakt een hoek van $40^\circ$ met de arm. Bereken de kracht in de kabel en de kracht in de arm.
+      antwoord: |-
+        kabel ongeveer 274,71 N, arm ongeveer 210,44 N
+      uitwerking: |-
+        $F_z = 18 \cdot 9{,}81 = 176{,}58$ N. Verticaal: $T\sin 40^\circ = 176{,}58$, dus $T \approx 274{,}71$ N. Horizontaal: $A = T\cos 40^\circ \approx 210{,}44$ N.
+    - opgave: |-
+        De kabel hangt lager, onder $25^\circ$ met de arm. Wat gebeurt er met de krachten?
+      antwoord: |-
+        groter: kabel ongeveer 417,82 N, arm ongeveer 378,68 N
+      uitwerking: |-
+        $T = 176{,}58 : \sin 25^\circ \approx 417{,}82$ N en $A = T\cos 25^\circ \approx 378{,}68$ N. Een vlakkere kabel trekt harder.
+
+- id: h2-wind
+  soort: kort
+  opgave: |-
+    Een rubberboot vaart met 20 km/h ten opzichte van het water. Hij steekt een rivier over, recht naar de overkant. De stroming is 5 km/h, evenwijdig met de oever.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De schipper stuurt recht naar de overkant en stuurt niet bij. Hoe snel vaart de boot over de bodem, en onder welke hoek wijkt hij af van zijn koers?
+      antwoord: |-
+        ongeveer 20,62 km/h; ongeveer $14{,}04^\circ$
+      uitwerking: |-
+        De snelheid is $\vc{5}{20}$ (stroming plus eigen snelheid): $\sqrt{25 + 400} \approx 20{,}62$ km/h. De afwijking: $\tan^{-1}\frac{5}{20} \approx 14{,}04^\circ$, stroomafwaarts.
+    - opgave: |-
+        Hoeveel graden moet hij stroomopwaarts sturen om recht naar de overkant te varen? Hoe snel gaat hij dan over de bodem?
+      antwoord: |-
+        ongeveer $14{,}48^\circ$; ongeveer 19,36 km/h
+      uitwerking: |-
+        $\sin\beta = \frac{5}{20}$, dus $\beta \approx 14{,}48^\circ$. Over de bodem: $\sqrt{20^2 - 5^2} \approx 19{,}36$ km/h.
+
+# --- Opdrachten: niveau 1 --------------------------------------------------------------
+
+- id: h2-o1
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    norm berekenen
+  opgave: |-
+    Bereken de norm. Rond af op 0,01 als het nodig is.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\vc{5}{12}$
+      antwoord: |-
+        $13$
+      uitwerking: |-
+        $\sqrt{25 + 144} = 13$
+    - opgave: |-
+        $\vc{-8}{15}$
+      antwoord: |-
+        $17$
+      uitwerking: |-
+        $\sqrt{64 + 225} = 17$
+    - opgave: |-
+        $\vc{2}{-3}$
+      antwoord: |-
+        $3{,}61$
+      uitwerking: |-
+        $\sqrt{4 + 9} = \sqrt{13} \approx 3{,}61$
+    - opgave: |-
+        $\vcd{-0{,}6}{-0{,}8}$
+      antwoord: |-
+        $1$
+      uitwerking: |-
+        $\sqrt{0{,}36 + 0{,}64} = 1$
+    - opgave: |-
+        $\vc{40}{-9}$
+      antwoord: |-
+        $41$
+      uitwerking: |-
+        $\sqrt{1600 + 81} = \sqrt{1681} = 41$
+    - opgave: |-
+        $\vc{7}{7}$
+      antwoord: |-
+        $9{,}90$
+      uitwerking: |-
+        $\sqrt{98} \approx 9{,}90$
+
+- id: h2-o2
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    componenten uit grootte en hoek met de horizontale
+  opgave: |-
+    Bereken de componenten. Rond af op 0,01. Maak eerst een schets.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        200 N, naar rechts boven, $30^\circ$ met de horizontale
+      antwoord: |-
+        $\vcd{173{,}21}{100}$
+      uitwerking: |-
+        $200\cos 30^\circ \approx 173{,}21$ en $200\sin 30^\circ = 100$.
+    - opgave: |-
+        15 m/s, naar rechts boven, $70^\circ$ met de horizontale
+      antwoord: |-
+        $\vcd{5{,}13}{14{,}10}$
+      uitwerking: |-
+        $15\cos 70^\circ \approx 5{,}13$ en $15\sin 70^\circ \approx 14{,}10$: bijna verticaal, dus een grote $y$-component.
+    - opgave: |-
+        650 N, naar links boven, $40^\circ$ met de horizontale
+      antwoord: |-
+        $\vcd{-497{,}93}{417{,}81}$
+      uitwerking: |-
+        $650\cos 40^\circ \approx 497{,}93$ (naar links: negatief) en $650\sin 40^\circ \approx 417{,}81$.
+    - opgave: |-
+        1,2 kN, naar rechts onder, $25^\circ$ met de horizontale
+      antwoord: |-
+        $\vcd{1{,}09}{-0{,}51}$ (in kN)
+      uitwerking: |-
+        $1{,}2\cos 25^\circ \approx 1{,}09$ en $1{,}2\sin 25^\circ \approx 0{,}51$ (naar beneden: negatief).
+
+- id: h2-o3
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    grootte en richtingshoek uit de componenten
+  opgave: |-
+    Bereken de grootte en de richtingshoek. Rond af op 0,01.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\vc{12}{5}$
+      antwoord: |-
+        $13$; $22{,}62^\circ$
+      uitwerking: |-
+        $\sqrt{169} = 13$; rechts boven: $\tan^{-1}\frac{5}{12} \approx 22{,}62^\circ$.
+    - opgave: |-
+        $\vc{-7}{24}$
+      antwoord: |-
+        $25$; $106{,}26^\circ$
+      uitwerking: |-
+        $\sqrt{625} = 25$; $\beta = \tan^{-1}\frac{24}{7} \approx 73{,}74^\circ$, links boven: $106{,}26^\circ$.
+    - opgave: |-
+        $\vc{-20}{-21}$
+      antwoord: |-
+        $29$; $226{,}40^\circ$
+      uitwerking: |-
+        $\sqrt{841} = 29$; $\beta = \tan^{-1}\frac{21}{20} \approx 46{,}40^\circ$, links onder: $226{,}40^\circ$.
+    - opgave: |-
+        $\vc{9}{-40}$
+      antwoord: |-
+        $41$; $282{,}68^\circ$
+      uitwerking: |-
+        $\sqrt{1681} = 41$; $\beta = \tan^{-1}\frac{40}{9} \approx 77{,}32^\circ$, rechts onder: $282{,}68^\circ$.
+    - opgave: |-
+        $\vc{0}{-3}$
+      antwoord: |-
+        $3$; $270^\circ$
+      uitwerking: |-
+        Recht naar beneden: grootte 3, richtingshoek $270^\circ$.
+    - opgave: |-
+        $\vc{-5}{0}$
+      antwoord: |-
+        $5$; $180^\circ$
+      uitwerking: |-
+        Recht naar links: grootte 5, richtingshoek $180^\circ$.
+
+- id: h2-o4
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    afstand tussen twee punten: boorgaten
+  opgave: |-
+    Op een technische tekening van een stalen plaat staan de middens van boorgaten (in mm). De CNC-boor rijdt in een rechte lijn van het ene gat naar het andere.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe ver rijdt de boor van $A\vc{12}{35}$ naar $B\vc{84}{5}$?
+      antwoord: |-
+        78 mm
+      uitwerking: |-
+        $\vect{AB} = \vc{72}{-30}$, en $\sqrt{72^2 + 30^2} = \sqrt{6084} = 78$ mm.
+    - opgave: |-
+        Hoe ver van $C\vcd{30}{-4{,}5}$ naar $D\vcd{-15}{22{,}5}$?
+      antwoord: |-
+        ongeveer 52,48 mm
+      uitwerking: |-
+        $\vect{CD} = \vc{-45}{27}$, en $\sqrt{2025 + 729} = \sqrt{2754} \approx 52{,}48$ mm.
+
+# --- Opdrachten: eigen opdrachten per pakket, niveau 2 ---------------------------------
+
+- id: h2-p6-keper
+  pakketten: [6]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    ontbinden langs en loodrecht op een schuine balk: een dakkeper
+  opgave: |-
+    Een keper van een dak draagt de pannen en de sneeuw. Op een stuk keper werkt een verticale last van 1,8 kN. De keper maakt een hoek van $35^\circ$ met de horizontale. Het deel van de last loodrecht op de keper doet hem doorbuigen; het deel langs de keper duwt naar de muurplaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de component loodrecht op de keper en de component langs de keper.
+      antwoord: |-
+        ongeveer 1,47 kN en 1,03 kN
+      uitwerking: |-
+        Zoals bij een helling: loodrecht $1{,}8\cos 35^\circ \approx 1{,}47$ kN, langs $1{,}8\sin 35^\circ \approx 1{,}03$ kN.
+    - opgave: |-
+        Een ander dak is steiler: $50^\circ$. Bereken dezelfde componenten.
+      antwoord: |-
+        ongeveer 1,16 kN en 1,38 kN
+      uitwerking: |-
+        Loodrecht $1{,}8\cos 50^\circ \approx 1{,}16$ kN, langs $1{,}8\sin 50^\circ \approx 1{,}38$ kN.
+    - opgave: |-
+        Bij welk dak buigt de keper het meest door? Waarom moet de muurplaat bij een steil dak goed vastzitten?
+      antwoord: |-
+        bij het vlakke dak; bij een steil dak duwt een groter deel langs de keper
+      uitwerking: |-
+        Bij $35^\circ$ is de component loodrecht het grootst: daar buigt de keper meer. Bij $50^\circ$ werkt meer dan de helft van de last langs de keper, en duwt de keper harder tegen de muurplaat.
+
+- id: h2-p7-elastiek
+  pakketten: [7]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    ontbinden: een elastiekje op een tand
+  opgave: |-
+    Een elastiekje trekt met 1,5 N aan een hoektand, onder een hoek van $25^\circ$ met de tandboog. De component langs de tandboog verschuift de tand; de component loodrecht erop trekt de tand uit het tandvlees.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken beide componenten.
+      antwoord: |-
+        ongeveer 1,36 N langs en 0,63 N loodrecht
+      uitwerking: |-
+        Langs: $1{,}5\cos 25^\circ \approx 1{,}36$ N. Loodrecht: $1{,}5\sin 25^\circ \approx 0{,}63$ N.
+    - opgave: |-
+        De orthodontist wil hoogstens 0,5 N loodrecht op de tandboog. Wat is de grootste hoek die het elastiekje mag maken?
+      antwoord: |-
+        ongeveer $19{,}47^\circ$
+      uitwerking: |-
+        $1{,}5\sin\alpha \leqslant 0{,}5$ geeft $\sin\alpha \leqslant \frac13$, dus $\alpha \leqslant \sin^{-1}\frac13 \approx 19{,}47^\circ$.
+
+- id: h2-p8-centrifuge
+  pakketten: [8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    ontbinden: een centrifuge met vaste hoek
+  opgave: |-
+    In een centrifuge met vaste hoek staan de buizen schuin: ze maken een vaste hoek met de draaias. Een deeltje in de buis voelt een kracht die horizontaal naar buiten wijst, 12\,000 keer zijn gewicht ($12\,000\,g$). Het deel langs de buis duwt het deeltje naar de bodem; het deel loodrecht op de buis duwt het tegen de wand.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De buis maakt $45^\circ$ met de verticale draaias. Bereken beide componenten, als een veelvoud van $g$.
+      antwoord: |-
+        ongeveer $8485\,g$ en $8485\,g$
+      uitwerking: |-
+        De kracht is horizontaal; de buis maakt $45^\circ$ met de verticale, dus ook $45^\circ$ met de horizontale. Langs en loodrecht: $12\,000\cos 45^\circ = 12\,000\sin 45^\circ \approx 8485$.
+    - opgave: |-
+        Bij een andere rotor maakt de buis $25^\circ$ met de draaias. Bereken de componenten.
+      antwoord: |-
+        langs ongeveer $5071\,g$, naar de wand ongeveer $10\,876\,g$
+      uitwerking: |-
+        De buis maakt dan $65^\circ$ met de horizontale. Langs de buis: $12\,000\cos 65^\circ = 12\,000\sin 25^\circ \approx 5071$. Naar de wand: $12\,000\sin 65^\circ \approx 10\,876$.
+    - opgave: |-
+        In welke rotor zakken de deeltjes het snelst naar de bodem? Waarom heeft een buis die schuin staat toch een voordeel?
+      antwoord: |-
+        de rotor van $45^\circ$; de deeltjes hoeven maar kort naar de wand
+      uitwerking: |-
+        Langs de buis is de component het grootst bij $45^\circ$. Maar de deeltjes komen snel tegen de wand, die dichtbij is, en glijden daarlangs naar beneden: daarom scheidt een rotor met vaste hoek sneller dan een buis die horizontaal uitzwaait.
+
+- id: h2-o5
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    helling in procent, ontbinden langs en loodrecht
+  opgave: |-
+    Een auto van 1350 kg staat stil op een helling van 15\,\%.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de hellingshoek.
+      antwoord: |-
+        ongeveer $8{,}53^\circ$
+      uitwerking: |-
+        $\tan\theta = \frac{15}{100}$, dus $\theta = \tan^{-1} 0{,}15 \approx 8{,}53^\circ$.
+    - opgave: |-
+        Bereken de componenten van het gewicht langs en loodrecht op de helling.
+      antwoord: |-
+        ongeveer 1965 N en 13\,097 N
+      uitwerking: |-
+        $F_z = 1350 \cdot 9{,}81 = 13\,243{,}5$ N. Langs: $13\,243{,}5\sin 8{,}53^\circ \approx 1965$ N. Loodrecht: $13\,243{,}5\cos 8{,}53^\circ \approx 13\,097$ N.
+    - opgave: |-
+        Iemand zegt: \textit{15\,\% helling, dus 15\,\% van het gewicht trekt de auto naar beneden.} Klopt dat?
+      antwoord: |-
+        bijna: ongeveer 14,8\,\%
+      uitwerking: |-
+        $1965 : 13\,243{,}5 \approx 0{,}148$: bijna 15\,\%, want bij een kleine hoek is $\sin\theta \approx \tan\theta$. Bij een steile helling klopt het niet meer.
+
+- id: h2-o6
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    resultante uit grootte en richting: twee sleepboten
+  opgave: |-
+    Twee sleepboten trekken een schip. In een assenstelsel met de $x$-as in de lengte van het schip trekt de ene met 60 kN onder $20^\circ$ naar links (bakboord), de andere met 45 kN onder $30^\circ$ naar rechts (stuurboord).
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.03cm,y=.03cm]
+        \draw[hulplijn] (-10,0) -- (110,0);
+        \draw[vector] (0,0) -- (56.38,20.52) node[above,label] {60 kN};
+        \draw[vectorb] (0,0) -- (38.97,-22.5) node[below,label] {45 kN};
+        \draw[accent,thin] (25,0) arc[start angle=0,end angle=20,radius=25];
+        \draw[accent,thin] (22,0) arc[start angle=0,end angle=-30,radius=22];
+        \node[accent,font=\scriptsize] at (36,6) {$20^\circ$};
+        \node[accent,font=\scriptsize] at (32,-9) {$30^\circ$};
+        \fill[inkt] (0,0) circle (2pt);
+      \end{tikzpicture}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de componenten van beide krachten.
+      antwoord: |-
+        $\vcd{56{,}38}{20{,}52}$ en $\vcd{38{,}97}{-22{,}5}$
+      uitwerking: |-
+        $60\cos 20^\circ \approx 56{,}38$ en $60\sin 20^\circ \approx 20{,}52$; $45\cos 30^\circ \approx 38{,}97$ en $45\sin 30^\circ = 22{,}5$, naar rechts dus negatief.
+    - opgave: |-
+        Bereken de resultante, haar grootte en haar hoek met de lengte van het schip.
+      antwoord: |-
+        $\vcd{95{,}35}{-1{,}98}$; ongeveer 95,37 kN; ongeveer $1{,}19^\circ$ naar stuurboord
+      uitwerking: |-
+        $\vcd{56{,}38 + 38{,}97}{20{,}52 - 22{,}5} = \vcd{95{,}35}{-1{,}98}$. Grootte $\sqrt{95{,}35^2 + 1{,}98^2} \approx 95{,}37$ kN. Hoek $\tan^{-1}\frac{1{,}98}{95{,}35} \approx 1{,}19^\circ$ naar rechts.
+    - opgave: |-
+        Waarom is de resultante kleiner dan $60 + 45 = 105$ kN?
+      antwoord: |-
+        de zijdelingse componenten gaan verloren
+      uitwerking: |-
+        De zijdelingse componenten heffen elkaar bijna op: ze dragen niet bij tot de beweging vooruit. Alleen $56{,}38 + 38{,}97$ kN trekt vooruit.
+
+- id: h2-o7
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    ontbinden, en de hoek uit een component
+  opgave: |-
+    Een blusmonitor van de brandweer spuit water met een snelheid van 30 m/s.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De straal vertrekt onder $40^\circ$ met de grond. Bereken de horizontale en de verticale component van de snelheid.
+      antwoord: |-
+        ongeveer 22,98 m/s en 19,28 m/s
+      uitwerking: |-
+        $30\cos 40^\circ \approx 22{,}98$ m/s en $30\sin 40^\circ \approx 19{,}28$ m/s.
+    - opgave: |-
+        Onder welke hoek moet de straal vertrekken, zodat de horizontale component 25 m/s is? Wat is dan de verticale component?
+      antwoord: |-
+        ongeveer $33{,}56^\circ$; ongeveer 16,58 m/s
+      uitwerking: |-
+        $30\cos\alpha = 25$ geeft $\cos\alpha = \frac56$ en $\alpha = \cos^{-1}\frac56 \approx 33{,}56^\circ$. Verticaal: $30\sin 33{,}56^\circ \approx 16{,}58$ m/s, of met Pythagoras $\sqrt{900 - 625} \approx 16{,}58$.
+
+- id: h2-p6-mast
+  pakketten: [6]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    evenwicht: de tui van een mast
+  opgave: |-
+    Aan de top van een verlichtingsmast hangt een kabel die horizontaal trekt met 1500 N. Aan de andere kant loopt een tui van de top naar de grond, onder een hoek van $55^\circ$ met de grond. De horizontale component van de tui moet de kabel opheffen.
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.3]
+        \fill[black!10] (-7,-.4) rectangle (4.5,0);
+        \draw[grijs] (-7,0) -- (4.5,0);
+        \draw[inkt,line width=2pt] (0,0) -- (0,8.57);
+        \draw[inkt,thick] (0,8.57) -- (-6,0);
+        \draw[vector] (0,8.57) -- (4,8.57) node[right,label] {1500 N};
+        \draw[accent,thin] (-4.4,0) arc[start angle=0,end angle=55,radius=1.6];
+        \node[accent,font=\scriptsize] at (-3.6,.75) {$55^\circ$};
+        \node[below,label] at (-3,-.4) {6 m};
+      \end{tikzpicture}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke kracht trekt de tui?
+      antwoord: |-
+        ongeveer 2615 N
+      uitwerking: |-
+        Horizontaal: $T\cos 55^\circ = 1500$, dus $T = 1500 : \cos 55^\circ \approx 2615$ N.
+    - opgave: |-
+        Met welke kracht duwt de tui de mast in de grond?
+      antwoord: |-
+        ongeveer 2142 N
+      uitwerking: |-
+        De verticale component: $T\sin 55^\circ \approx 2615{,}17 \cdot 0{,}819 \approx 2142$ N.
+    - opgave: |-
+        Het anker ligt 6 m van de voet van de mast. Op welke hoogte zit de tui aan de mast, en hoe lang is hij?
+      antwoord: |-
+        ongeveer 8,57 m; ongeveer 10,46 m
+      uitwerking: |-
+        Hoogte: $6\tan 55^\circ \approx 8{,}57$ m. Lengte: $6 : \cos 55^\circ \approx 10{,}46$ m, of met Pythagoras $\sqrt{6^2 + 8{,}57^2}$.
+
+- id: h2-p7-rolstoel
+  pakketten: [7]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    helling in procent: een rolstoel op een oprit
+  opgave: |-
+    Een rolstoel met de gebruiker weegt samen 95 kg. Hoe hard moet een begeleider duwen om hem een oprit op te krijgen (zonder wrijving)?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de hellingshoek en de nodige kracht bij een oprit van 6\,\%.
+      antwoord: |-
+        ongeveer $3{,}43^\circ$; ongeveer 55,82 N
+      uitwerking: |-
+        $\theta = \tan^{-1} 0{,}06 \approx 3{,}43^\circ$. $F_z = 95 \cdot 9{,}81 = 931{,}95$ N, en langs de helling $931{,}95\sin 3{,}43^\circ \approx 55{,}82$ N.
+    - opgave: |-
+        En bij een oprit van 12\,\%? Vergelijk.
+      antwoord: |-
+        ongeveer 111,04 N: bijna het dubbele
+      uitwerking: |-
+        $\theta = \tan^{-1} 0{,}12 \approx 6{,}84^\circ$, en $931{,}95\sin 6{,}84^\circ \approx 111{,}04$ N. Bij een kleine hoek is de kracht ongeveer evenredig met het percentage.
+    - opgave: |-
+        Een oprit van 6\,\% moet een drempel van 0,30 m overbruggen. Hoe lang is de oprit horizontaal, en hoe lang is de plank? Gebruik een vector.
+      antwoord: |-
+        5 m; ongeveer 5,01 m
+      uitwerking: |-
+        6 cm stijgen per meter: $0{,}30 : 0{,}06 = 5$ m horizontaal. De plank is de vector $\vcd{5}{0{,}3}$, met norm $\sqrt{25 + 0{,}09} \approx 5{,}01$ m.
+
+- id: h2-p8-fles
+  pakketten: [8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    evenwicht: een staalnamefles in de stroming
+  opgave: |-
+    Een laborant neemt een waterstaal uit een rivier met een verzwaarde fles aan een touw. Onder water trekt de fles 9 N naar beneden (haar gewicht min de opwaartse kracht van het water). De stroming duwt de fles met 4 N horizontaal mee. De fles hangt stil.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke kracht trekt het touw? Welke hoek maakt het touw met de verticale?
+      antwoord: |-
+        ongeveer 9,85 N; ongeveer $23{,}96^\circ$
+      uitwerking: |-
+        Het touw heft de twee andere krachten op: $\vc{-4}{9}$ (naar stroomopwaarts en omhoog). $\sqrt{16 + 81} = \sqrt{97} \approx 9{,}85$ N. Met de verticale: $\tan\beta = \frac49$, $\beta \approx 23{,}96^\circ$.
+    - opgave: |-
+        Bij hoogwater duwt de stroming met 8 N. Wat wordt de hoek en de kracht?
+      antwoord: |-
+        ongeveer $41{,}63^\circ$; ongeveer 12,04 N
+      uitwerking: |-
+        $\tan\beta = \frac89$, $\beta \approx 41{,}63^\circ$, en $\sqrt{64 + 81} = \sqrt{145} \approx 12{,}04$ N. De fles hangt veel schuiner, en minder diep.
+
+- id: h2-o8
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    de grootte uit een gekende component
+  opgave: |-
+    Om een kist over de vloer te slepen, is een horizontale kracht van minstens 250 N nodig. Je trekt aan een touw dat een hoek van $30^\circ$ maakt met de vloer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke kracht moet je minstens aan het touw trekken?
+      antwoord: |-
+        ongeveer 288,68 N
+      uitwerking: |-
+        De horizontale component is $F\cos 30^\circ$. $F\cos 30^\circ = 250$ geeft $F = 250 : \cos 30^\circ \approx 288{,}68$ N.
+    - opgave: |-
+        Met welke kracht til je de kist dan een beetje op?
+      antwoord: |-
+        ongeveer 144,34 N
+      uitwerking: |-
+        De verticale component: $288{,}68\sin 30^\circ \approx 144{,}34$ N.
+
+- id: h2-o9
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    waar of niet waar: klassieke fouten
+  opgave: |-
+    Waar of niet waar? Verbeter wat niet klopt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De norm van $\vc{-3}{-4}$ is $-5$.
+      antwoord: |-
+        niet waar: 5
+      uitwerking: |-
+        Een norm is een lengte, nooit negatief: $\sqrt{9 + 16} = 5$.
+    - opgave: |-
+        $\norm{2\,\vect{v}} = 2\,\norm{\vect{v}}$
+      antwoord: |-
+        waar
+      uitwerking: |-
+        Een veelvoud met 2 is twee keer zo lang.
+    - opgave: |-
+        $\norm{\vect{u} + \vect{v}} = \norm{\vect{u}} + \norm{\vect{v}}$, altijd.
+      antwoord: |-
+        niet waar
+      uitwerking: |-
+        Bv.\ $\vc{3}{0} + \vc{0}{4} = \vc{3}{4}$ heeft norm 5, niet $3 + 4 = 7$. Het klopt alleen als beide dezelfde richting en zin hebben.
+    - opgave: |-
+        De richtingshoek van $\vc{-1}{-1}$ is $45^\circ$.
+      antwoord: |-
+        niet waar: $225^\circ$
+      uitwerking: |-
+        De vector wijst naar links onder: $180^\circ + 45^\circ = 225^\circ$. $45^\circ$ is de hoek van $\vc{1}{1}$.
+    - opgave: |-
+        Maakt een kracht $F$ een hoek van $20^\circ$ met de verticale, dan is de verticale component $F\cos 20^\circ$.
+      antwoord: |-
+        waar
+      uitwerking: |-
+        De verticale component ligt tegen de hoek: aanliggend, dus cosinus.
+    - opgave: |-
+        Op een helling van $10^\circ$ is de component van het gewicht langs de helling groter dan die loodrecht erop.
+      antwoord: |-
+        niet waar
+      uitwerking: |-
+        $\sin 10^\circ \approx 0{,}17$ en $\cos 10^\circ \approx 0{,}98$: langs is veel kleiner. Pas vanaf $45^\circ$ is langs groter.
+
+- id: h2-o10
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    fouten zoeken: richtingshoek, sinus en cosinus, kwadraat
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Jonas zoekt de richtingshoek van $\vc{3}{-4}$. Zijn rekenmachine geeft $\tan^{-1}\frac{-4}{3} \approx -53{,}13^\circ$, en dat schrijft hij op.
+      antwoord: |-
+        $306{,}87^\circ$
+      uitwerking: |-
+        Een richtingshoek ligt tussen $0^\circ$ en $360^\circ$. De vector wijst naar rechts onder: $360^\circ - 53{,}13^\circ = 306{,}87^\circ$.
+    - opgave: |-
+        Langs een ladder werkt een kracht van 600 N. De ladder maakt $25^\circ$ met de muur (de verticale). Sara berekent de horizontale component als $600\cos 25^\circ \approx 543{,}78$ N.
+      antwoord: |-
+        $600\sin 25^\circ \approx 253{,}57$ N
+      uitwerking: |-
+        De hoek ligt tegen de verticale: de horizontale component is de overstaande zijde. Horizontaal $600\sin 25^\circ \approx 253{,}57$ N; Sara's getal is de verticale component.
+    - opgave: |-
+        Mehdi berekent $\norm{\vc{-6}{8}} = \sqrt{-36 + 64} = \sqrt{28}$.
+      antwoord: |-
+        $10$
+      uitwerking: |-
+        $(-6)^2 = 36$, niet $-36$. Juist: $\sqrt{36 + 64} = 10$. Typ op de rekenmachine $(-6)^2$ met haakjes.
+
+- id: h2-p6-zijwind
+  pakketten: [6]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    ontbinden: tegenwind en zijwind bij de landing
+  opgave: |-
+    Een piloot moet bij de landing weten hoeveel wind er langs de landingsbaan staat (tegenwind) en hoeveel dwars erop (zijwind). De toren meldt een wind van 25 knopen, die een hoek van $40^\circ$ maakt met de landingsbaan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de tegenwind en de zijwind.
+      antwoord: |-
+        ongeveer 19,15 kn en 16,07 kn
+      uitwerking: |-
+        Langs de baan: $25\cos 40^\circ \approx 19{,}15$ kn. Dwars: $25\sin 40^\circ \approx 16{,}07$ kn.
+    - opgave: |-
+        Hoeveel km/h is de zijwind? (1 knoop is 1,852 km/h.)
+      antwoord: |-
+        ongeveer 29,76 km/h
+      uitwerking: |-
+        $16{,}07 \cdot 1{,}852 \approx 29{,}76$ km/h (met de onafgeronde waarde).
+    - opgave: |-
+        Het vliegtuig mag landen met hoogstens 20 knopen zijwind. Vanaf welke hoek met de baan is een wind van 25 knopen te veel?
+      antwoord: |-
+        vanaf ongeveer $53{,}13^\circ$
+      uitwerking: |-
+        $25\sin\alpha = 20$ geeft $\sin\alpha = 0{,}8$ en $\alpha \approx 53{,}13^\circ$. Bij een grotere hoek is de zijwind meer dan 20 knopen.
+
+- id: h2-p7-bril
+  pakketten: [7]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    evenwicht met twee symmetrische krachten: een bril op de neus
+  opgave: |-
+    Een bril van 32 g rust op twee neuspads (we verwaarlozen de oren). Elke pad duwt loodrecht op de zijkant van de neus, en die kracht maakt een hoek van $30^\circ$ met de verticale. De twee pads zijn symmetrisch.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gewicht van de bril en de kracht van elke pad.
+      antwoord: |-
+        ongeveer 0,314 N; ongeveer 0,181 N
+      uitwerking: |-
+        $F_z = 0{,}032 \cdot 9{,}81 \approx 0{,}314$ N. Elke pad draagt verticaal de helft: $N\cos 30^\circ = 0{,}157$, dus $N \approx 0{,}181$ N.
+    - opgave: |-
+        Met welke horizontale kracht knijpt elke pad in de neus?
+      antwoord: |-
+        ongeveer 0,091 N
+      uitwerking: |-
+        $N\sin 30^\circ \approx 0{,}181 \cdot 0{,}5 \approx 0{,}091$ N. De twee horizontale componenten heffen elkaar op.
+    - opgave: |-
+        Bij een andere neus maakt de kracht van een pad een hoek van $20^\circ$ met de verticale. Wordt de kracht groter of kleiner?
+      antwoord: |-
+        kleiner: ongeveer 0,167 N
+      uitwerking: |-
+        $N = 0{,}157 : \cos 20^\circ \approx 0{,}167$ N. Hoe dichter bij de verticale, hoe kleiner de kracht.
+
+- id: h2-p8-vat
+  pakketten: [8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    helling: een vat op een oprijplaat
+  opgave: |-
+    Twee laboranten rollen een vat met 220 kg chemicaliën over een oprijplaat een vrachtwagen in. Elk kan veilig met ongeveer 250 N duwen. Verwaarloos de wrijving.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De plaat maakt een hoek van $18^\circ$ met de grond. Welke kracht is nodig langs de plaat? Volstaan twee laboranten?
+      antwoord: |-
+        ongeveer 666,92 N; nee, er zijn drie nodig
+      uitwerking: |-
+        $F_z = 220 \cdot 9{,}81 = 2158{,}2$ N, en $2158{,}2\sin 18^\circ \approx 666{,}92$ N. Twee laboranten halen samen 500 N: te weinig. $666{,}92 : 250 \approx 2{,}7$, dus drie.
+    - opgave: |-
+        Welke hoek mag de plaat hoogstens maken, zodat twee laboranten volstaan?
+      antwoord: |-
+        ongeveer $13{,}40^\circ$
+      uitwerking: |-
+        $2158{,}2\sin\theta \leqslant 500$ geeft $\sin\theta \leqslant 0{,}232$, dus $\theta \leqslant 13{,}40^\circ$.
+    - opgave: |-
+        De laadvloer ligt 1,10 m hoog. Hoe lang moet de plaat dan minstens zijn?
+      antwoord: |-
+        ongeveer 4,75 m
+      uitwerking: |-
+        De plaat is de schuine zijde: $1{,}10 : \sin 13{,}40^\circ \approx 4{,}75$ m.
+
+- id: h2-o11
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    evenwicht met twee symmetrische kabels
+  opgave: |-
+    Boven een straat van 12 m breed hangt een uithangbord van 30 kg in het midden van een kabel tussen twee gevels. In het midden hangt de kabel 0,5 m lager dan aan de gevels.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke hoek maakt elke helft van de kabel met de horizontale?
+      antwoord: |-
+        ongeveer $4{,}76^\circ$
+      uitwerking: |-
+        Elke helft overbrugt 6 m horizontaal en zakt 0,5 m: $\tan\alpha = \frac{0{,}5}{6}$, $\alpha \approx 4{,}76^\circ$.
+    - opgave: |-
+        Met welke kracht trekt de kabel aan elke gevel? Vergelijk met het gewicht.
+      antwoord: |-
+        ongeveer 1772 N: 6 keer het gewicht
+      uitwerking: |-
+        $F_z = 30 \cdot 9{,}81 = 294{,}3$ N. $2T\sin 4{,}76^\circ = 294{,}3$ geeft $T \approx 1772$ N, ongeveer 6 keer het gewicht.
+    - opgave: |-
+        Met hoeveel kracht zou de kabel trekken als hij in het midden 1,5 m doorhangt?
+      antwoord: |-
+        ongeveer 607 N
+      uitwerking: |-
+        $\tan\alpha = \frac{1{,}5}{6}$, $\alpha \approx 14{,}04^\circ$, en $T = 294{,}3 : (2\sin 14{,}04^\circ) \approx 607$ N. Meer doorhang, veel minder kracht.
+
+- id: h2-o12
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    snelheden samenstellen: grootte en richting
+  opgave: |-
+    Een weerballon stijgt met 5 m/s. De wind voert hem tegelijk horizontaal mee met 8 m/s.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe snel beweegt de ballon? Onder welke hoek met de grond stijgt hij?
+      antwoord: |-
+        ongeveer 9,43 m/s; ongeveer $32{,}01^\circ$
+      uitwerking: |-
+        De snelheid is $\vc{8}{5}$: $\sqrt{64 + 25} \approx 9{,}43$ m/s. Hoek: $\tan^{-1}\frac58 \approx 32{,}01^\circ$.
+    - opgave: |-
+        Hoe ver is hij na 2 minuten van het punt waar hij werd gelost?
+      antwoord: |-
+        ongeveer 1132 m
+      uitwerking: |-
+        $120 \cdot \vc{8}{5} = \vc{960}{600}$ (in m), en $\sqrt{960^2 + 600^2} \approx 1132$ m: 600 m hoog en 960 m verder.
+
+# --- Opdrachten: niveau 3 --------------------------------------------------------------
+
+- id: h2-o13
+  soort: opdracht
+  niveau: 3
+  thema: |-
+    evenwicht met twee kabels die niet symmetrisch zijn (stelsel)
+  opgave: |-
+    Een lamp van 40 kg hangt aan twee kabels. De linkerkabel maakt een hoek van $30^\circ$ met de horizontale, de rechterkabel $50^\circ$. Bereken de kracht in elke kabel.
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5]
+        \draw[hulplijn] (-2.6,0) -- (2.4,0);
+        \draw[vector] (0,0) -- (150:2.6) node[above,label] {$T_1$};
+        \draw[vector] (0,0) -- (50:2.4) node[above,label] {$T_2$};
+        \draw[vectorb] (0,0) -- (0,-2) node[below,label] {$F_z$};
+        \draw[accent,thin] (-1,0) arc[start angle=180,end angle=150,radius=1];
+        \draw[accent,thin] (.9,0) arc[start angle=0,end angle=50,radius=.9];
+        \node[accent,font=\scriptsize] at (-1.5,.3) {$30^\circ$};
+        \node[accent,font=\scriptsize] at (1.4,.45) {$50^\circ$};
+        \fill[inkt] (0,0) circle (2pt);
+      \end{tikzpicture}
+  antwoord: |-
+    links ongeveer 256,12 N, rechts ongeveer 345,07 N
+  uitwerking: |-
+    $F_z = 40 \cdot 9{,}81 = 392{,}4$ N. Horizontaal: $T_1\cos 30^\circ = T_2\cos 50^\circ$. Verticaal: $T_1\sin 30^\circ + T_2\sin 50^\circ = 392{,}4$.\par
+    Uit de eerste: $T_1 = T_2 \cdot \frac{\cos 50^\circ}{\cos 30^\circ} \approx 0{,}7422\,T_2$. Invullen: $0{,}3711\,T_2 + 0{,}7660\,T_2 = 392{,}4$, dus $T_2 \approx 345{,}07$ N en $T_1 \approx 256{,}12$ N.\par
+    De steilere kabel draagt het meest. Met GeoGebra kan het ook: los het stelsel op in het CAS-venster.
+
+- id: h2-o14
+  soort: opdracht
+  niveau: 3
+  thema: |-
+    de kleinste hoek zodat een kabel niet overbelast wordt
+  opgave: |-
+    Een last van 400 kg hangt aan een bridle: twee kabels die symmetrisch naar twee ophangpunten lopen. Elke kabel heeft een werklast van 300 kg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke hoek met de horizontale moet elke kabel minstens maken?
+      antwoord: |-
+        ongeveer $41{,}81^\circ$
+      uitwerking: |-
+        In kg gerekend: elke kabel draagt verticaal 200 kg, dus $300\sin\alpha \geqslant 200$, $\sin\alpha \geqslant \frac23$ en $\alpha \geqslant 41{,}81^\circ$. (Met $g$ rekenen geeft hetzelfde: $g$ valt weg.)
+    - opgave: |-
+        De ophangpunten liggen 6 m uit elkaar, de last hangt in het midden. Hoe diep onder de balk moet het knooppunt minstens hangen?
+      antwoord: |-
+        ongeveer 2,68 m
+      uitwerking: |-
+        Elke kabel overbrugt 3 m horizontaal. $\tan\alpha = \frac{h}{3}$, dus $h \geqslant 3\tan 41{,}81^\circ \approx 2{,}68$ m.
+
+# --- Test jezelf -----------------------------------------------------------------------
+
+- id: h2-t1
+  soort: test
+  niveau: 1
+  thema: |-
+    grootte en richtingshoek
+  opgave: |-
+    Bereken de grootte en de richtingshoek van $\vect{F} = \vc{-9}{12}$ (in N).
+  antwoord: |-
+    15 N; ongeveer $126{,}87^\circ$
+  uitwerking: |-
+    $\sqrt{81 + 144} = 15$ N. $\beta = \tan^{-1}\frac{12}{9} \approx 53{,}13^\circ$; links boven: $180^\circ - 53{,}13^\circ = 126{,}87^\circ$.
+
+- id: h2-t2
+  soort: test
+  niveau: 1
+  thema: |-
+    afstand tussen twee punten
+  opgave: |-
+    Bereken de afstand tussen $A\vc{-2}{5}$ en $B\vc{10}{0}$.
+  antwoord: |-
+    13
+  uitwerking: |-
+    $\vect{AB} = \vc{12}{-5}$, en $\sqrt{144 + 25} = 13$.
+
+- id: h2-t3
+  soort: test
+  niveau: 1
+  thema: |-
+    ontbinden in een horizontale en een verticale component
+  opgave: |-
+    Een kracht van 500 N wijst naar rechts boven, onder $35^\circ$ met de horizontale. Bereken de componenten, afgerond op 0,01 N.
+  antwoord: |-
+    $\vcd{409{,}58}{286{,}79}$
+  uitwerking: |-
+    $500\cos 35^\circ \approx 409{,}58$ N en $500\sin 35^\circ \approx 286{,}79$ N.
+
+- id: h2-t4
+  soort: test
+  niveau: 2
+  thema: |-
+    gewicht ontbinden op een helling
+  opgave: |-
+    Een kist van 80 kg staat op een helling van $12^\circ$. Bereken de componenten van het gewicht langs en loodrecht op de helling ($g = 9{,}81$ N/kg).
+  antwoord: |-
+    ongeveer 163,17 N en 767,65 N
+  uitwerking: |-
+    $F_z = 80 \cdot 9{,}81 = 784{,}8$ N. Langs: $784{,}8\sin 12^\circ \approx 163{,}17$ N. Loodrecht: $784{,}8\cos 12^\circ \approx 767{,}65$ N.
+
+- id: h2-t5
+  soort: test
+  niveau: 2
+  thema: |-
+    evenwicht met twee symmetrische kabels
+  opgave: |-
+    Een last van 60 kg hangt aan twee kabels die elk een hoek van $40^\circ$ met de horizontale maken. Met welke kracht trekt elke kabel?
+  antwoord: |-
+    ongeveer 457,85 N
+  uitwerking: |-
+    $F_z = 60 \cdot 9{,}81 = 588{,}6$ N. $2T\sin 40^\circ = 588{,}6$, dus $T \approx 457{,}85$ N.
+
+- id: h2-t6
+  soort: test
+  niveau: 2
+  thema: |-
+    bijsturen in de wind
+  opgave: |-
+    Een drone vliegt met 10 m/s ten opzichte van de lucht. Er staat een zijwind van 3 m/s, dwars op de route. Hoeveel graden moet de pilot tegen de wind in sturen om recht op de route te blijven? Hoe snel vliegt de drone dan over de grond?
+  antwoord: |-
+    ongeveer $17{,}46^\circ$; ongeveer 9,54 m/s
+  uitwerking: |-
+    $\sin\beta = \frac{3}{10}$, dus $\beta \approx 17{,}46^\circ$. Over de grond: $\sqrt{100 - 9} \approx 9{,}54$ m/s.
+
+# --- Praktijkopdrachten ----------------------------------------------------------------
+
+- id: h2-praktijk-6
+  pakketten: [6]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    praktijkopdracht: een hijsklus met een kettingsprong (hoofdstuk 1 en 2)
+  opgave: |-
+    Een torenkraan moet een betonnen latei van 2400 kg van een vrachtwagen op een muur zetten. De latei hangt aan een kettingsprong met twee parten, die samenkomen in de haak van de kraan. De twee hijsogen in de latei liggen 4,0 m uit elkaar. Elke part heeft een werklast van 1,6 ton, bij een rechte trek. Werk met $g = 9{,}81$ N/kg, en schrijf je advies op.
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5]
+        \filldraw[fill=black!15,draw=inkt] (-2.6,-.5) rectangle (2.6,0);
+        \node[font=\scriptsize] at (0,-.25) {2400 kg};
+        \draw[inkt,thick] (-2,0) -- (0,2.24) -- (2,0);
+        \fill[inkt] (-2,0) circle (2pt) (2,0) circle (2pt);
+        \draw[inkt,thick] (0,2.24) -- (0,3.2);
+        \draw[hulplijn] (0,0) -- (0,2.24);
+        \draw[<->,grijs] (-2,-.9) -- (2,-.9) node[midway,below,font=\scriptsize,text=black] {4,0 m};
+        \node[left,font=\scriptsize] at (-1,1.3) {$L$};
+      \end{tikzpicture}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{(De weg van de last)} In een zijaanzicht (in m) hijst de kraan de latei eerst 6 m op, rijdt dan 14 m opzij, en laat ze daarna 4,5 m zakken. Geef de drie verplaatsingen als vectoren. Over welke vector is de latei in totaal verplaatst, en hoe ver ligt het eindpunt van het beginpunt?
+      antwoord: |-
+        $\vc{0}{6}$, $\vc{14}{0}$, $\vcd{0}{-4{,}5}$; samen $\vcd{14}{1{,}5}$; ongeveer 14,08 m
+      uitwerking: |-
+        $\vc{0}{6} + \vc{14}{0} + \vcd{0}{-4{,}5} = \vcd{14}{1{,}5}$: de muur ligt 14 m verder en 1,5 m hoger dan de laadvloer. De afstand is $\sqrt{196 + 2{,}25} \approx 14{,}08$ m, al legt de latei zelf $6 + 14 + 4{,}5 = 24{,}5$ m af.
+    - opgave: |-
+        \textit{(Het gewicht)} Bereken het gewicht van de latei. Welke verticale kracht moet elke part dragen?
+      antwoord: |-
+        23\,544 N; 11\,772 N
+      uitwerking: |-
+        $2400 \cdot 9{,}81 = 23\,544$ N. Door de symmetrie draagt elke part verticaal de helft: 11\,772 N.
+    - opgave: |-
+        \textit{(De hoek)} De parten zijn elk $L = 3{,}0$ m lang. Welke hoek maakt een part met de verticale? Hoe hoog hangt de haak boven de hijsogen?
+      antwoord: |-
+        ongeveer $41{,}81^\circ$; ongeveer 2,24 m
+      uitwerking: |-
+        Een part, de helft van de afstand tussen de ogen (2 m) en de verticale vormen een rechthoekige driehoek: $\sin\beta = \frac{2}{3}$, $\beta \approx 41{,}81^\circ$. De hoogte is $\sqrt{3^2 - 2^2} = \sqrt5 \approx 2{,}24$ m.
+    - opgave: |-
+        \textit{(De kracht in een part)} Bereken de kracht in elke part, in N en in kg. Mag het met parten van 3,0 m?
+      antwoord: |-
+        ongeveer 15\,794 N, of 1610 kg; nee
+      uitwerking: |-
+        De verticale component van een part is $T\cos\beta$ (de hoek ligt tegen de verticale): $T\cos 41{,}81^\circ = 11\,772$, dus $T \approx 15\,794$ N. In kg: $15\,794 : 9{,}81 \approx 1610$ kg, net meer dan 1,6 ton. Dat mag niet.
+    - opgave: |-
+        \textit{(Langere parten)} Herbereken met parten van 3,5 m.
+      antwoord: |-
+        $\beta \approx 34{,}85^\circ$; ongeveer 14\,345 N of 1462 kg; dat mag
+      uitwerking: |-
+        $\sin\beta = \frac{2}{3{,}5}$, $\beta \approx 34{,}85^\circ$. $T = 11\,772 : \cos 34{,}85^\circ \approx 14\,345$ N, of ongeveer 1462 kg: onder de werklast.
+    - opgave: |-
+        \textit{(De kortste parten)} Hoe lang moeten de parten minstens zijn? Gebruik eventueel GeoGebra of een rekenblad met $T$ in functie van $L$.
+      antwoord: |-
+        ongeveer 3,03 m
+      uitwerking: |-
+        De werklast is $1600 \cdot 9{,}81 = 15\,696$ N. $11\,772 : \cos\beta \leqslant 15\,696$ geeft $\cos\beta \geqslant 0{,}75$, dus $\beta \leqslant 41{,}41^\circ$. Dan is $L \geqslant 2 : \sin 41{,}41^\circ \approx 3{,}02$ m, naar boven afgerond 3,03 m.
+    - opgave: |-
+        \textit{(Advies)} Welke parten raad je aan? Kijk ook naar de hoek tussen de twee parten: riggers houden die liefst onder $90^\circ$ en nooit boven $120^\circ$.
+      antwoord: |-
+        bv.\ parten van 3,5 m (of langer)
+      uitwerking: |-
+        Met 3,0 m zijn de parten net overbelast, en de hoek tussen de parten is $2 \cdot 41{,}81^\circ \approx 84^\circ$. Met 3,5 m is de kracht 1462 kg, ruim onder de werklast, en de hoek ongeveer $70^\circ$. Langere parten verlagen de kracht nog, maar de kraan moet de last dan hoger hijsen. Advies: parten van 3,5 m.
+
+- id: h2-praktijk-7
+  pakketten: [7]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    praktijkopdracht: de sprong van een bal in een 2D-game (hoofdstuk 1 en 2)
+  opgave: |-
+    Je programmeert een bal in een 2D-game, met 60 beelden per seconde. Posities zijn in pixels, met de $y$-as omhoog (in veel game-engines wijst de $y$-as naar beneden: dan draaien de tekens om). De bal start in $P_0\vc{80}{100}$ met een snelheid van 15 pixels per beeld, onder $50^\circ$ met de horizontale, naar rechts boven. De zwaartekracht verandert de snelheid bij elk beeld met $\vect{g} = \vcd{0}{-0{,}5}$.
+
+    Bij elk beeld $n$ doet de game twee dingen: de bal verschuift over zijn snelheid, $P_{n+1} = P_n + \vect{v}_n$, en daarna verandert de snelheid, $\vect{v}_{n+1} = \vect{v}_n + \vect{g}$. Werk met een rekenblad en rond af op 0,01.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{(De beginsnelheid)} Bereken de componenten van de beginsnelheid $\vect{v}_0$.
+      antwoord: |-
+        $\vcd{9{,}64}{11{,}49}$
+      uitwerking: |-
+        $15\cos 50^\circ \approx 9{,}64$ en $15\sin 50^\circ \approx 11{,}49$.
+    - opgave: |-
+        \textit{(Met de hand)} Bereken $P_1$, $\vect{v}_1$, $P_2$, $\vect{v}_2$ en $P_3$.
+      antwoord: |-
+        $P_1\vcd{89{,}64}{111{,}49}$, $\vect{v}_1 = \vcd{9{,}64}{10{,}99}$, $P_2\vcd{99{,}28}{122{,}48}$, $\vect{v}_2 = \vcd{9{,}64}{10{,}49}$, $P_3\vcd{108{,}93}{132{,}97}$
+      uitwerking: |-
+        $P_1 = P_0 + \vect{v}_0 = \vcd{89{,}64}{111{,}49}$ en $\vect{v}_1 = \vect{v}_0 + \vect{g} = \vcd{9{,}64}{10{,}99}$. $P_2 = P_1 + \vect{v}_1 = \vcd{99{,}28}{122{,}48}$, $\vect{v}_2 = \vcd{9{,}64}{10{,}49}$, en $P_3 = \vcd{108{,}93}{132{,}97}$. (Gerekend met de onafgeronde waarden.)
+    - opgave: |-
+        \textit{(De snelheid na $n$ beelden)} Leg uit waarom $\vect{v}_n = \vect{v}_0 + n\,\vect{g}$. Na hoeveel beelden is de bal op zijn hoogste punt?
+      antwoord: |-
+        na 23 beelden, op ongeveer $\vcd{301{,}76}{237{,}79}$
+      uitwerking: |-
+        Bij elk beeld komt er $\vect{g}$ bij: na $n$ beelden $n$ keer. De $x$-component blijft 9,64; de $y$-component is $11{,}49 - 0{,}5n$. Die is ongeveer 0 bij $n = 23$ ($11{,}49 - 11{,}5 = -0{,}01$): daar stopt de bal met stijgen. Het rekenblad geeft $P_{23} \approx \vcd{301{,}76}{237{,}79}$.
+    - opgave: |-
+        \textit{(De vloer)} De vloer ligt op $y = 40$. Na hoeveel beelden ligt de bal voor het eerst onder de vloer? Hoeveel seconden is dat?
+      antwoord: |-
+        na 52 beelden, in ongeveer $\vcd{581{,}37}{34{,}51}$; ongeveer 0,87 s
+      uitwerking: |-
+        In het rekenblad: $P_{51} \approx \vcd{571{,}73}{48{,}52}$ ligt nog boven de vloer, $P_{52} \approx \vcd{581{,}37}{34{,}51}$ eronder. $52 : 60 \approx 0{,}87$ s.
+    - opgave: |-
+        \textit{(De botsing)} Bereken $\vect{v}_{52}$, de grootte van die snelheid, en de hoek met de horizontale.
+      antwoord: |-
+        $\vcd{9{,}64}{-14{,}51}$; ongeveer 17,42 pixels per beeld; ongeveer $56{,}39^\circ$ naar beneden
+      uitwerking: |-
+        $\vect{v}_{52} = \vect{v}_0 + 52\,\vect{g} = \vcd{9{,}64}{11{,}49 - 26} = \vcd{9{,}64}{-14{,}51}$. Grootte $\sqrt{9{,}64^2 + 14{,}51^2} \approx 17{,}42$. Hoek $\tan^{-1}\frac{14{,}51}{9{,}64} \approx 56{,}39^\circ$ onder de horizontale (richtingshoek ongeveer $303{,}61^\circ$).
+    - opgave: |-
+        \textit{(De bots)} Bij de bots keert de $y$-component om en verliest hij 30\,\%; de $x$-component blijft. Bereken de nieuwe snelheid, haar grootte en haar hoek.
+      antwoord: |-
+        $\vcd{9{,}64}{10{,}16}$; ongeveer 14,00 pixels per beeld; ongeveer $46{,}49^\circ$
+      uitwerking: |-
+        $v_y = -0{,}7 \cdot (-14{,}51) \approx 10{,}16$. Grootte $\sqrt{9{,}64^2 + 10{,}16^2} \approx 14{,}00$, hoek $\tan^{-1}\frac{10{,}16}{9{,}64} \approx 46{,}49^\circ$ naar boven: de bal springt lager en vlakker terug.
+    - opgave: |-
+        \textit{(Ontwerp)} De ontwerper wil dat de bal na de bots minstens $45^\circ$ omhoog vertrekt. Lukt dat met 30\,\% verlies? Welk verlies mag hoogstens?
+      antwoord: |-
+        ja; ongeveer 33,5\,\%
+      uitwerking: |-
+        $46{,}49^\circ$ is meer dan $45^\circ$: het lukt. Bij $45^\circ$ is $v_y = v_x = 9{,}64$, dus de factor is hoogstens $9{,}64 : 14{,}51 \approx 0{,}665$: een verlies van hoogstens ongeveer 33,5\,\%.
+
+- id: h2-praktijk-8
+  pakketten: [8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    praktijkopdracht: staalname op een rivier met stroming (hoofdstuk 1 en 2)
+  opgave: |-
+    Een labo neemt waterstalen op een rivier van 240 m breed. Kies een assenstelsel met de $x$-as langs de oever, stroomafwaarts, en de $y$-as naar de overkant (in m en m/s). Het water stroomt met $\vcd{1{,}2}{0}$. De boot van het labo vaart met 3 m/s ten opzichte van het water. Hij moet een staal nemen recht tegenover de steiger, aan de overkant.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{(Zonder bijsturen)} De schipper stuurt recht naar de overkant: $\vc{0}{3}$ ten opzichte van het water. Wat is de snelheid over de bodem (grootte en hoek met de oever)? Hoelang duurt de oversteek, en hoever stroomafwaarts komt hij aan?
+      antwoord: |-
+        ongeveer 3,23 m/s onder $68{,}20^\circ$; 80 s; 96 m
+      uitwerking: |-
+        $\vc{0}{3} + \vcd{1{,}2}{0} = \vcd{1{,}2}{3}$. Grootte $\sqrt{1{,}44 + 9} \approx 3{,}23$ m/s, hoek $\tan^{-1}\frac{3}{1{,}2} \approx 68{,}20^\circ$. Naar de overkant gaat hij met 3 m/s: $240 : 3 = 80$ s. In die tijd: $80 \cdot 1{,}2 = 96$ m stroomafwaarts.
+    - opgave: |-
+        \textit{(Bijsturen)} Onder welke hoek met de loodlijn op de oever moet hij stroomopwaarts sturen om recht over te steken? Hoelang duurt de oversteek dan?
+      antwoord: |-
+        ongeveer $23{,}58^\circ$; ongeveer 87 s
+      uitwerking: |-
+        Zijn stroomopwaartse component moet de stroming opheffen: $3\sin\beta = 1{,}2$, $\beta \approx 23{,}58^\circ$. Zijn snelheid ten opzichte van het water is dan ongeveer $\vcd{-1{,}2}{2{,}75}$, en over de bodem $\vcd{0}{2{,}75}$: $\sqrt{9 - 1{,}44} \approx 2{,}75$ m/s. De oversteek duurt $240 : 2{,}75 \approx 87$ s.
+    - opgave: |-
+        \textit{(De meetboei)} Een meetboei slaat los. Ze drijft mee met de stroming, en de wind duwt haar met $\vcd{0{,}1}{0{,}3}$. Wat is haar snelheid? Waar is ze na 5 minuten, hoe ver van haar anker, en in welke richting?
+      antwoord: |-
+        $\vcd{1{,}3}{0{,}3}$; in $\vc{390}{90}$; ongeveer 400 m, onder ongeveer $12{,}99^\circ$ met de oever
+      uitwerking: |-
+        $\vcd{1{,}2}{0} + \vcd{0{,}1}{0{,}3} = \vcd{1{,}3}{0{,}3}$. Na 300 s: $300 \cdot \vcd{1{,}3}{0{,}3} = \vc{390}{90}$. Afstand $\sqrt{390^2 + 90^2} \approx 400{,}25$ m, hoek $\tan^{-1}\frac{90}{390} \approx 12{,}99^\circ$ met de oever, stroomafwaarts en naar de overkant.
+    - opgave: |-
+        \textit{(Advies)} Schrijf een kort advies voor de schipper: hoe vaart hij naar het meetpunt aan de overkant, en waar zoekt hij de boei na 5 minuten?
+      antwoord: |-
+        bv.\ $23{,}6^\circ$ stroomopwaarts sturen; de boei zoeken ongeveer 390 m stroomafwaarts, 90 m van de oever
+      uitwerking: |-
+        Stuur ongeveer $23{,}6^\circ$ stroomopwaarts; dan kom je na ongeveer 87 s recht tegenover de steiger aan (zonder bijsturen kom je 96 m te ver stroomafwaarts). De boei ligt na 5 minuten ongeveer 390 m stroomafwaarts en 90 m uit de oever van het anker, en drijft elke minuut nog ongeveer 80 m verder. Een vraag voor de praktijkles: hoe neemt de stroomsnelheid af dicht bij de oever?
