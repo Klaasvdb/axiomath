@@ -348,6 +348,7 @@
         Nu is $\mu$ bekend en $\sigma$ niet: $50 = 60 - 1{,}036\,\sigma$, dus $\sigma = \frac{10}{1{,}036} \approx 9{,}65$. Bij een grotere spreiding haalt meer dan 15~\% minder dan 50.
 
 - id: h2-scheef
+  pakketten: [1, 2, 3, 4]
   soort: kort
   opgave: |-
     De verkoopprijzen van 500 woningen in een regio hebben gemiddelde 280\,000~euro en standaardafwijking 150\,000~euro.
@@ -965,6 +966,7 @@
         Buiten $[-a, a]$ ligt 20~\%, in elke staart 10~\%. Links van $a$ ligt dus 90~\%: $a \approx 1{,}28$, net als in h.
 
 - id: h2-o18
+  pakketten: [1, 2, 3, 4]
   soort: opdracht
   niveau: 2
   thema: |-
@@ -1458,6 +1460,7 @@
         0: bij een continue variabele is de oppervlakte boven één punt 0.
 
 - id: h2-t7
+  pakketten: [1, 2, 3, 4]
   soort: test
   niveau: 1
   thema: |-
@@ -1499,3 +1502,875 @@
     $\mu \approx 40{,}1$ minuten
   uitwerking: |-
     Voor $N(0, 1)$ ligt 5~\% rechts van \texttt{invNorm(0.95,0,1)} $\approx 1{,}645$. Dus ligt 50 op $1{,}645\,\sigma$ boven $\mu$: $\mu = 50 - 1{,}645 \cdot 6 \approx 40{,}1$ minuten.
+
+# Varianten voor de dubbele finaliteit (pakket 5-8) van gedeelde oefeningen: zonder z-score en zonder het woord dichtheid.
+- id: h2-scheef
+  pakketten: [5, 6, 7, 8]
+  soort: kort
+  opgave: |-
+    De verkoopprijzen van 500 woningen in een regio hebben gemiddelde 280\,000~euro en standaardafwijking 150\,000~euro.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken met het model $N(280\,000;\ 150\,000)$ het percentage woningen met een negatieve prijs.
+      antwoord: |-
+        $\approx 3{,}1$~\%
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,0,280000,150000)} of \texttt{=NORM.VERD.N(0;280000;150000;WAAR)} $\approx 0{,}031$.
+    - opgave: |-
+        Is het normale model hier bruikbaar? Verklaar.
+      antwoord: |-
+        nee
+      uitwerking: |-
+        Nee. Een negatieve prijs bestaat niet, en toch geeft het model daar 3~\%. Woningprijzen zijn scheef, met een lange staart naar de dure woningen: de standaardafwijking is groot in vergelijking met het gemiddelde.
+
+- id: h2-o18
+  pakketten: [5, 6, 7, 8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    $\mu$ en $\sigma$ aflezen uit een Gausskromme
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.22cm,y=30cm,font=\scriptsize]
+        \draw[black!15] (26,0) grid[xstep=2,ystep=.02] (54,.11);
+        \draw[->,grijs] (26,0) -- (55,0) node[right,text=black] {$x$};
+        \foreach \t in {28,32,...,52}{\node[below] at (\t,0) {\t};}
+        \draw[accent,thick] plot[domain=26:54,samples=100,smooth] (\x,{gauss(\x,40,4)});
+        \fill[fel!80!black] (36,{gauss(36,40,4)}) circle (1.5pt) (44,{gauss(44,40,4)}) circle (1.5pt);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de Gausskromme van een normaal verdeelde $X$. De twee stippen zijn de buigpunten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $\mu$ en $\sigma$ af.
+      antwoord: |-
+        $\mu = 40$, $\sigma = 4$
+      uitwerking: |-
+        De top en de symmetrieas liggen bij $x = 40$, dus $\mu = 40$. De buigpunten liggen bij $\mu \pm \sigma = 36$ en $44$, dus $\sigma = 4$.
+    - opgave: |-
+        Schat ${P(32 < X < 48)}$ zonder rekentoestel.
+      antwoord: |-
+        $\approx 0{,}95$
+      uitwerking: |-
+        32 en 48 zijn $\mu \pm 2\sigma$: ongeveer 95~\%.
+    - opgave: |-
+        Bereken $P(X > 46)$ en kleur het gebied in een schets.
+      antwoord: |-
+        $\approx 0{,}067$
+      uitwerking: |-
+        \texttt{normalcdf(46,1E99,40,4)} $\approx 0{,}067$. Het gebied is de rechterstaart vanaf 46, anderhalve $\sigma$ rechts van de top.
+
+- id: h2-t7
+  pakketten: [5, 6, 7, 8]
+  soort: test
+  niveau: 1
+  thema: |-
+    een Gausskromme aflezen
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.12cm,y=32cm,font=\scriptsize]
+        \draw[black!15] (36,0) grid[xstep=4,ystep=.01] (84,.055);
+        \draw[->,grijs] (36,0) -- (86,0) node[right,text=black] {$x$};
+        \foreach \t in {36,44,...,84}{\node[below] at (\t,0) {\t};}
+        \draw[accent,thick] plot[domain=36:84,samples=100,smooth] (\x,{gauss(\x,60,8)});
+        \fill[fel!80!black] (52,{gauss(52,60,8)}) circle (1.5pt) (68,{gauss(68,60,8)}) circle (1.5pt);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de Gausskromme van $X \sim N(\mu, \sigma)$, met de buigpunten als stip.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $\mu$ en $\sigma$ af.
+      antwoord: |-
+        $\mu = 60$, $\sigma = 8$
+      uitwerking: |-
+        De top ligt bij 60. De buigpunten liggen bij 52 en 68, dus $\sigma = 8$.
+    - opgave: |-
+        Schat zonder rekentoestel $P(X > 76)$.
+      antwoord: |-
+        $\approx 0{,}025$
+      uitwerking: |-
+        $76 = \mu + 2\sigma$: rechts daarvan ligt de helft van 5~\%, dus ongeveer 0,025.
+
+# ---------------------------------------------------------------------------------------
+# Dubbele finaliteit (pakket 5-8): eigen Start, korte oefeningen, opdrachten, testvragen en
+# de praktijkopdracht van pakket 5, 6 en 7. Varianten van gedeelde oefeningen staan hierboven.
+# ---------------------------------------------------------------------------------------
+- id: h2-start-1
+  pakketten: [5, 6, 7, 8]
+  soort: start
+  opgave: |-
+    \blokkop{Opwarmer}
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde van 12, 15, 11, 14 en 13.
+      antwoord: |-
+        13
+      uitwerking: |-
+        $(12 + 15 + 11 + 14 + 13) : 5 = 65 : 5 = 13$.
+    - opgave: |-
+        Welke formule geeft in een rekenblad het gemiddelde van A2 tot A41?
+      antwoord: |-
+        \texttt{=GEMIDDELDE(A2:A41)}
+      uitwerking: |-
+        \texttt{=GEMIDDELDE(A2:A41)}; in een Engelstalig rekenblad \texttt{=AVERAGE(A2:A41)}.
+    - opgave: |-
+        Van 200 metingen liggen er 48 in één klasse. Welk percentage is dat?
+      antwoord: |-
+        24~\%
+      uitwerking: |-
+        $\frac{48}{200} = 0{,}24$, of 24~\%.
+    - opgave: |-
+        Bereken $70 + 2 \cdot 8$ en $70 - 2 \cdot 8$.
+      antwoord: |-
+        86 en 54
+      uitwerking: |-
+        $70 + 16 = 86$ en $70 - 16 = 54$.
+    - opgave: |-
+        Een figuur is symmetrisch om de rechte $x = 10$. Rechts van 10 ligt de helft van de oppervlakte. Welk deel ligt links?
+      antwoord: |-
+        de helft
+      uitwerking: |-
+        Door de symmetrie ook de helft, of 0,5.
+    - opgave: |-
+        Hoeveel is de helft van 5~\%? En 5~\% van 400?
+      antwoord: |-
+        2,5~\%; 20
+      uitwerking: |-
+        $5 : 2 = 2{,}5$~\%, en $0{,}05 \cdot 400 = 20$.
+
+- id: h2-ict
+  pakketten: [5, 6, 7, 8]
+  soort: kort
+  opgave: |-
+    Een slager weegt 20 voorverpakte steaks, in gram:
+    \figuren{\small 245 \ 247 \ 268 \ 246 \ 238 \ 252 \ 251 \ 256 \ 247 \ 262 \ 255 \ 271 \ 255 \ 252 \ 262 \ 257 \ 244 \ 257 \ 245 \ 260}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking met ICT.
+      antwoord: |-
+        $\xbar = 253{,}5$~g; $s \approx 8{,}3$~g
+      uitwerking: |-
+        \texttt{=GEMIDDELDE(A2:A21)} $= 253{,}5$ en \texttt{=STDEV.P(A2:A21)} $\approx 8{,}26$, of \texttt{Mean(L)} en \texttt{SD(L)} in GeoGebra. (Met $n - 1$: $8{,}48$.)
+    - opgave: |-
+        Hoeveel steaks liggen binnen één standaardafwijking van het gemiddelde? Welk percentage is dat?
+      antwoord: |-
+        12; 60~\%
+      uitwerking: |-
+        Van $253{,}5 - 8{,}3 = 245{,}2$ tot $253{,}5 + 8{,}3 = 261{,}8$~g: 247, 246, 252, 251, 256, 247, 255, 255, 252, 257, 257 en 260, dus 12 van de 20, of 60~\%.
+    - opgave: |-
+        Hoeveel steaks liggen binnen twee standaardafwijkingen van het gemiddelde?
+      antwoord: |-
+        19; 95~\%
+      uitwerking: |-
+        Van $236{,}9$ tot $270{,}0$~g: alleen 271~g ligt erbuiten. Dat is 19 van de 20, of 95~\%.
+
+- id: h2-kromme
+  pakketten: [5, 6, 7, 8]
+  soort: kort
+  opgave: |-
+    Een bakkerij weegt 200 broden, in klassen van 10~g: 20 broden wegen 790 tot 800~g, 60 wegen 800 tot 810~g, 80 wegen 810 tot 820~g en 40 wegen 820 tot 830~g.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken voor elke klasse de hoogte van de staaf als relatieve frequentie per gram.
+      antwoord: |-
+        $0{,}01$; $0{,}03$; $0{,}04$; $0{,}02$
+      uitwerking: |-
+        Bijvoorbeeld $\frac{20}{200} = 0{,}1$, en $0{,}1 : 10 = 0{,}01$ per gram. Zo ook $0{,}3 : 10 = 0{,}03$, $0{,}4 : 10 = 0{,}04$ en $0{,}2 : 10 = 0{,}02$.
+    - opgave: |-
+        Wat is de oppervlakte van de staaf van 800 tot 810~g, en wat betekent ze?
+      antwoord: |-
+        $0{,}3$: 30~\% weegt 800 tot 810~g
+      uitwerking: |-
+        $10 \cdot 0{,}03 = 0{,}3$: 30~\% van de broden weegt tussen 800 en 810~g.
+    - opgave: |-
+        Controleer dat de totale oppervlakte 1 is. Welk deel weegt tussen 800 en 820~g?
+      antwoord: |-
+        1; $0{,}7$
+      uitwerking: |-
+        $0{,}1 + 0{,}3 + 0{,}4 + 0{,}2 = 1$. Tussen 800 en 820~g: $0{,}3 + 0{,}4 = 0{,}7$, of 70~\%.
+    - opgave: |-
+        Beschrijf je de massa met een vloeiende kromme, wat is dan de kans dat een brood precies 812,000\ldots~g weegt?
+      antwoord: |-
+        0
+      uitwerking: |-
+        Boven één getal ligt geen oppervlakte, dus die kans is 0.
+
+- id: h2-proberen
+  pakketten: [5, 6, 7, 8]
+  soort: kort
+  opgave: |-
+    Een machine vult zakjes geraspte kaas van 250~g, met een standaardafwijking van 9~g. Hoogstens 2,5~\% van de zakjes mag minder dan 241~g wegen. Neem aan dat de massa normaal verdeeld is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk percentage weegt minder dan 241~g als de machine op 250~g staat?
+      antwoord: |-
+        $\approx 15{,}9$~\%
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,241,250,9)} of \texttt{=NORM.VERD.N(241;250;9;WAAR)} $\approx 0{,}159$. Dat kan ook met de vuistregel: 241 ligt één $\sigma$ onder $\mu$, dus ongeveer 16~\%.
+    - opgave: |-
+        Probeer met ICT gemiddelden van 255, 258 en 260~g. Op welk gemiddelde, op een hele gram, moet de machine minstens staan?
+      antwoord: |-
+        259~g
+      uitwerking: |-
+        Bij 255~g: $0{,}060$; bij 258~g: $0{,}029$; bij 260~g: $0{,}017$. Bij 259~g: $0{,}023$, en dat is het kleinste hele aantal gram onder 2,5~\%.
+    - opgave: |-
+        Controleer je antwoord met de vuistregel.
+      antwoord: |-
+        $241 = 259 - 2 \cdot 9$
+      uitwerking: |-
+        Bij $\mu = 259$ ligt 241 precies $2\sigma$ onder $\mu$. Onder $\mu - 2\sigma$ ligt ongeveer 2,5~\%.
+
+- id: h2-o30
+  pakketten: [5, 6, 7, 8]
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    een meetreeks met ICT
+  opgave: |-
+    Een drankenproducent meet de inhoud van 25 flesjes van 330~ml, in ml:
+    \figuren{\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{ccccccccccccc} 331,5 & 330,9 & 331,5 & 330,5 & 330,5 & 328,7 & 328,5 & 330,9 & 328,2 & 331,2 & 330,0 & 330,1 & 329,3 \\ 329,9 & 329,7 & 330,3 & 330,2 & 329,8 & 330,2 & 331,3 & 330,4 & 331,3 & 330,5 & 328,7 & 332,0 \end{tabular}}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking met ICT.
+      antwoord: |-
+        $\xbar \approx 330{,}24$~ml; $s \approx 0{,}98$~ml
+      uitwerking: |-
+        \texttt{=GEMIDDELDE(A2:A26)} $\approx 330{,}24$ en \texttt{=STDEV.P(A2:A26)} $\approx 0{,}98$ (met $n - 1$: $1{,}00$).
+    - opgave: |-
+        Maak een histogram met klassen van 1~ml, van 328 tot 333~ml. Is het ongeveer klokvormig?
+      antwoord: |-
+        4, 4, 11, 5, 1; ja, ongeveer
+      uitwerking: |-
+        Van 328 tot 329: 4 flesjes; 329 tot 330: 4; 330 tot 331: 11; 331 tot 332: 5; 332 tot 333: 1. Het histogram heeft één top in het midden en loopt naar beide kanten af: ongeveer klokvormig, met zo weinig gegevens niet perfect symmetrisch.
+    - opgave: |-
+        Welk percentage ligt binnen $\xbar \pm s$, en welk binnen $\xbar \pm 2s$? Past een normaal model?
+      antwoord: |-
+        64~\% en 96~\%; ja
+      uitwerking: |-
+        Tussen 329,26 en 331,22~ml liggen 16 van de 25 flesjes (64~\%); tussen 328,28 en 332,21~ml liggen er 24 (96~\%, alleen 328,2 ligt erbuiten). Dat ligt dicht bij 68~\% en 95~\%: een normaal model past.
+
+- id: h2-o31
+  pakketten: [5, 6, 7, 8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    lonen zijn niet normaal verdeeld
+  opgave: |-
+    In een bedrijf met 120 werknemers is het gemiddelde brutomaandloon 3400~euro en de standaardafwijking 1500~euro. De mediaan is 2900~euro, en 9 werknemers verdienen meer dan 6400~euro.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk percentage verdient volgens het model $N(3400, 1500)$ minder dan 0~euro? En meer dan 6400~euro?
+      antwoord: |-
+        $\approx 1{,}2$~\%; $\approx 2{,}3$~\%
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,0,3400,1500)} $\approx 0{,}012$. Meer dan 6400~euro: $6400 = 3400 + 2 \cdot 1500$, dus ongeveer 2,5~\% met de vuistregel, of $\approx 0{,}023$ met \texttt{normalcdf(6400,1E99,3400,1500)}.
+    - opgave: |-
+        Welk percentage verdient in werkelijkheid meer dan 6400~euro?
+      antwoord: |-
+        7,5~\%
+      uitwerking: |-
+        $\frac{9}{120} = 0{,}075$: drie keer zoveel als het model voorspelt.
+    - opgave: |-
+        Past een normaal model? Gebruik ook het verschil tussen gemiddelde en mediaan.
+      antwoord: |-
+        nee: scheef naar rechts
+      uitwerking: |-
+        Nee. Het gemiddelde ligt 500~euro boven de mediaan: een paar hoge lonen trekken het gemiddelde omhoog. De verdeling is scheef, met een lange staart naar rechts. Het model geeft een kans aan negatieve lonen en onderschat de hoge lonen.
+
+- id: h2-o32
+  pakketten: [5, 6, 7, 8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    bloeddruk
+  opgave: |-
+    In dit model is de bovendruk van gezonde volwassenen $N(120, 10)$, in mmHg. De bovendruk is de hoogste druk tijdens een hartslag.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk percentage heeft een bovendruk tussen 110 en 130? Gebruik een vuistregel.
+      antwoord: |-
+        68~\%
+      uitwerking: |-
+        110 en 130 zijn $\mu \pm \sigma$: ongeveer 68~\%.
+    - opgave: |-
+        Welk percentage heeft een bovendruk boven 140?
+      antwoord: |-
+        $\approx 2{,}5$~\%
+      uitwerking: |-
+        $140 = \mu + 2\sigma$: de helft van 5~\%, dus 2,5~\%. Met ICT: $0{,}023$.
+    - opgave: |-
+        Een verpleegkundige meet de bloeddruk van 400 gezonde volwassenen. Bij hoeveel verwacht ze een bovendruk boven 135?
+      antwoord: |-
+        ongeveer 27
+      uitwerking: |-
+        \texttt{normalcdf(135,1E99,120,10)} $\approx 0{,}067$, en $0{,}067 \cdot 400 \approx 27$.
+
+- id: h2-o33
+  pakketten: [5, 6, 7, 8]
+  soort: opdracht
+  niveau: 3
+  thema: |-
+    een machine instellen door te proberen
+  opgave: |-
+    Een bakker verkoopt broden van 800~g. Ze wegen gemiddeld minstens 800~g, en de bakker wil dat hoogstens 1~\% minder dan 780~g weegt. Met zijn oude deegverdeler is de standaardafwijking 12~g. Hij bakt 600 broden per dag, 300 dagen per jaar, en deeg kost hem 0,90~euro per kg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op welk gemiddelde, op een hele gram, moet hij de oude deegverdeler minstens instellen? Zoek het door te proberen met ICT.
+      antwoord: |-
+        808~g
+      uitwerking: |-
+        Bij 806~g: $P(X < 780) \approx 0{,}015$; bij 807~g: $\approx 0{,}012$; bij 808~g: $\approx 0{,}0098$. Het kleinste hele aantal gram met hoogstens 1~\% is 808~g.
+    - opgave: |-
+        Een nieuwe deegverdeler heeft een standaardafwijking van 6~g. Mag die op 800~g staan?
+      antwoord: |-
+        ja: $\approx 0{,}04$~\%
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,780,800,6)} $\approx 0{,}0004$: veel minder dan 1~\%. Het gemiddelde van 800~g is dan de grens.
+    - opgave: |-
+        Hoeveel deeg bespaart de nieuwe deegverdeler per dag, en hoeveel euro per jaar?
+      antwoord: |-
+        4,8~kg per dag; ongeveer 1300~euro per jaar
+      uitwerking: |-
+        Per brood $808 - 800 = 8$~g minder, dus $8 \cdot 600 = 4800$~g of 4,8~kg per dag. Dat is $4{,}8 \cdot 0{,}90 = 4{,}32$~euro per dag, en $4{,}32 \cdot 300 = 1296$~euro per jaar.
+
+- id: h2-o40
+  pakketten: [5]
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    melkgift van koeien
+  opgave: |-
+    De dagelijkse melkgift van de koeien op een melkveebedrijf is in dit model $N(28, 4)$, in liter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke waarden ligt de melkgift van 95~\% van de koeien?
+      antwoord: |-
+        20 en 36 liter
+      uitwerking: |-
+        $28 \pm 2 \cdot 4$: van 20 tot 36 liter.
+    - opgave: |-
+        Welk percentage van de koeien geeft meer dan 35 liter per dag?
+      antwoord: |-
+        $\approx 4{,}0$~\%
+      uitwerking: |-
+        \texttt{normalcdf(35,1E99,28,4)} of \texttt{=1-NORM.VERD.N(35;28;4;WAAR)} $\approx 0{,}040$.
+    - opgave: |-
+        Koeien die minder dan 22 liter geven, krijgen een controle van de veearts. Hoeveel van de 120 koeien zijn dat ongeveer?
+      antwoord: |-
+        ongeveer 8
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,22,28,4)} $\approx 0{,}067$, en $0{,}067 \cdot 120 \approx 8$ koeien.
+
+- id: h2-o41
+  pakketten: [5]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    porties bij een traiteur
+  opgave: |-
+    Een traiteur schept porties stoofvlees van 150~g. De massa van een portie is in dit model $N(152, 6)$, in gram.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk percentage van de porties weegt minder dan 140~g? Gebruik een vuistregel.
+      antwoord: |-
+        2,5~\%
+      uitwerking: |-
+        $140 = 152 - 2 \cdot 6$: onder $\mu - 2\sigma$ ligt ongeveer 2,5~\%.
+    - opgave: |-
+        Welk percentage weegt tussen 145 en 160~g?
+      antwoord: |-
+        $\approx 78{,}7$~\%
+      uitwerking: |-
+        \texttt{normalcdf(145,160,152,6)} $\approx 0{,}787$, of \texttt{=NORM.VERD.N(160;152;6;WAAR)-NORM.VERD.N(145;152;6;WAAR)}.
+    - opgave: |-
+        Voor een feest met 250 gasten maakt de traiteur 250 porties. Hoeveel porties onder 145~g verwacht hij? Wat zou je hem aanraden?
+      antwoord: |-
+        ongeveer 30
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,145,152,6)} $\approx 0{,}122$, en $0{,}122 \cdot 250 \approx 30$ porties. Een vaste schep of een weegschaal aan de toog maakt de porties gelijker: dan daalt $\sigma$, en zijn er minder te kleine porties.
+
+- id: h2-o42
+  pakketten: [5]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    lichaamstemperatuur
+  opgave: |-
+    De lichaamstemperatuur van gezonde volwassenen is in dit model $N(36{,}8;\ 0{,}35)$, in~°C.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke temperaturen ligt 95~\% van de gezonde volwassenen?
+      antwoord: |-
+        36,1 en 37,5~°C
+      uitwerking: |-
+        $36{,}8 \pm 2 \cdot 0{,}35 = 36{,}8 \pm 0{,}7$: van 36,1 tot 37,5~°C.
+    - opgave: |-
+        Welk percentage van de gezonde volwassenen heeft een temperatuur boven 37,2~°C?
+      antwoord: |-
+        $\approx 12{,}7$~\%
+      uitwerking: |-
+        \texttt{normalcdf(37.2,1E99,36.8,0.35)} $\approx 0{,}127$.
+    - opgave: |-
+        Vanaf 38,0~°C spreekt men van koorts. Welk deel van de gezonde volwassenen haalt dat volgens het model? Wat besluit je over een bewoner van een woonzorgcentrum met 38,2~°C?
+      antwoord: |-
+        $\approx 0{,}03$~\%; waarschijnlijk koorts
+      uitwerking: |-
+        \texttt{normalcdf(38,1E99,36.8,0.35)} $\approx 0{,}0003$: bijna geen enkele gezonde volwassene. Een temperatuur van 38,2~°C is dus heel uitzonderlijk bij een gezond iemand: waarschijnlijk koorts. Meet opnieuw en volg op.
+
+- id: h2-o43
+  pakketten: [6]
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    weerstanden met tolerantie
+  opgave: |-
+    Op een weerstand staat 470~$\Omega$ met een tolerantie van 5~\%. De weerstanden uit een productie zijn in dit model $N(472, 9)$, in $\Omega$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke waarden moet een weerstand liggen?
+      antwoord: |-
+        446,5 en 493,5~$\Omega$
+      uitwerking: |-
+        5~\% van 470 is 23,5. Dus van $470 - 23{,}5 = 446{,}5$ tot $470 + 23{,}5 = 493{,}5$~$\Omega$.
+    - opgave: |-
+        Welk percentage van de weerstanden ligt binnen de tolerantie?
+      antwoord: |-
+        $\approx 98{,}9$~\%
+      uitwerking: |-
+        \texttt{normalcdf(446.5,493.5,472,9)} $\approx 0{,}989$.
+    - opgave: |-
+        Hoeveel weerstanden van een productie van 10\,000 stuks liggen buiten de tolerantie? Liggen ze vooral te hoog of te laag?
+      antwoord: |-
+        ongeveer 108; vooral te hoog
+      uitwerking: |-
+        $(1 - 0{,}989) \cdot 10\,000 \approx 108$. Te hoog: $\approx 0{,}0084$, te laag: $\approx 0{,}0023$. Omdat het gemiddelde 2~$\Omega$ te hoog ligt, vallen er meer te hoog uit.
+
+- id: h2-o44
+  pakketten: [6]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    garantie op ledlampen
+  opgave: |-
+    De levensduur van een ledlamp is in dit model $N(25\,000;\ 2000)$, in branduren. De fabrikant geeft garantie tot 20\,000 branduren.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke levensduren ligt 95~\% van de lampen?
+      antwoord: |-
+        21\,000 en 29\,000 uur
+      uitwerking: |-
+        $25\,000 \pm 2 \cdot 2000$: van 21\,000 tot 29\,000 uur.
+    - opgave: |-
+        Welk percentage van de lampen gaat stuk tijdens de garantie?
+      antwoord: |-
+        $\approx 0{,}62$~\%
+      uitwerking: |-
+        \texttt{normalcdf(-1E99,20000,25000,2000)} $\approx 0{,}0062$.
+    - opgave: |-
+        De fabrikant verkoopt 50\,000 lampen per jaar. Hoeveel garantiegevallen verwacht hij? Is 20\,000 uur een goede keuze?
+      antwoord: |-
+        ongeveer 310
+      uitwerking: |-
+        $0{,}0062 \cdot 50\,000 \approx 310$ lampen. Dat is weinig: de garantie ligt ruim onder de levensduur van bijna alle lampen. Een langere garantie, bijvoorbeeld 22\,000 uur, zou duurder zijn, maar kan een verkoopargument zijn.
+
+- id: h2-o45
+  pakketten: [6]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    het verbruik van een wagen
+  opgave: |-
+    Een garagist noteert bij 20 tankbeurten van een bestelwagen het verbruik, in liter per 100~km:
+    \figuren{\small 5,8 \ 6,8 \ 6,0 \ 6,4 \ 6,5 \ 7,0 \ 6,4 \ 7,5 \ 6,4 \ 7,4 \ 6,8 \ 6,6 \ 5,5 \ 6,1 \ 6,6 \ 6,1 \ 5,9 \ 5,8 \ 6,7 \ 7,1}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking met ICT.
+      antwoord: |-
+        $\xbar = 6{,}47$; $s \approx 0{,}53$
+      uitwerking: |-
+        \texttt{=GEMIDDELDE(A2:A21)} $= 6{,}47$ en \texttt{=STDEV.P(A2:A21)} $\approx 0{,}53$ liter per 100~km (met $n - 1$: $0{,}54$).
+    - opgave: |-
+        Welk percentage van de tankbeurten ligt binnen $\xbar \pm s$?
+      antwoord: |-
+        60~\%
+      uitwerking: |-
+        Tussen 5,94 en 7,00: 12 van de 20 tankbeurten, of 60~\%. Dat ligt redelijk dicht bij 68~\%.
+    - opgave: |-
+        Welk percentage van de tankbeurten heeft volgens het model $N(6{,}47;\ 0{,}53)$ een verbruik boven 7,0? Vergelijk met de data.
+      antwoord: |-
+        $\approx 16$~\%; in de data 15~\%
+      uitwerking: |-
+        \texttt{normalcdf(7,1E99,6.47,0.53)} $\approx 0{,}159$. In de data: 7,5; 7,4 en 7,1, dus 3 van de 20 of 15~\%. Het model past goed.
+
+- id: h2-o46
+  pakketten: [7]
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    pupilafstand
+  opgave: |-
+    De pupilafstand van volwassenen (de afstand tussen het midden van de twee pupillen) is in dit model $N(63;\ 3{,}5)$, in mm. Een opticien meet ze bij elke klant die een bril bestelt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke waarden ligt de pupilafstand van 95~\% van de klanten?
+      antwoord: |-
+        56 en 70~mm
+      uitwerking: |-
+        $63 \pm 2 \cdot 3{,}5 = 63 \pm 7$: van 56 tot 70~mm.
+    - opgave: |-
+        Een montuur past bij pupilafstanden van 58 tot 68~mm. Welk percentage van de klanten past het?
+      antwoord: |-
+        $\approx 84{,}7$~\%
+      uitwerking: |-
+        \texttt{normalcdf(58,68,63,3.5)} $\approx 0{,}847$.
+    - opgave: |-
+        Hoeveel van 500 klanten passen het montuur niet?
+      antwoord: |-
+        ongeveer 77
+      uitwerking: |-
+        $(1 - 0{,}847) \cdot 500 \approx 77$ klanten.
+
+- id: h2-o47
+  pakketten: [7]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    de dikte van papier
+  opgave: |-
+    Een drukkerij koopt papier met een dikte van 0,100~mm. Volgens de fabrikant is de dikte $N(0{,}100;\ 0{,}003)$, in mm. De drukpers werkt goed bij een dikte van 0,095 tot 0,105~mm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk percentage van de vellen heeft een goede dikte?
+      antwoord: |-
+        $\approx 90{,}4$~\%
+      uitwerking: |-
+        \texttt{normalcdf(0.095,0.105,0.1,0.003)} $\approx 0{,}904$.
+    - opgave: |-
+        De drukker wil dat minstens 99~\% van de vellen een goede dikte heeft. Probeer met ICT: hoe klein moet de standaardafwijking zijn? Probeer 0,0025, 0,002 en 0,0019~mm.
+      antwoord: |-
+        hoogstens ongeveer 0,0019~mm
+      uitwerking: |-
+        Bij 0,0025: $0{,}954$; bij 0,002: $0{,}988$; bij 0,0019: $0{,}992$. De standaardafwijking moet dus hoogstens ongeveer 0,0019~mm zijn.
+    - opgave: |-
+        Waarom heeft de drukker liever papier met een kleine standaardafwijking dan papier dat gemiddeld net 0,100~mm dik is?
+      antwoord: |-
+        minder vellen buiten de grenzen
+      uitwerking: |-
+        Het gemiddelde is al 0,100~mm. Hoe kleiner de standaardafwijking, hoe smaller de klok, en hoe minder vellen te dun of te dik zijn en de pers doen vastlopen.
+
+- id: h2-o48
+  pakketten: [7]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    maten van prothesetanden
+  opgave: |-
+    Een tandtechnisch labo gebruikt kunsttanden in drie maten. De breedte van een bovenste middelste snijtand is in dit model $N(8{,}6;\ 0{,}5)$, in mm. Maat S is voor breedtes onder 8,2~mm, maat M van 8,2 tot 9,0~mm en maat L boven 9,0~mm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk percentage van de patiënten heeft maat S, M en L?
+      antwoord: |-
+        $\approx 21{,}2$~\%; $57{,}6$~\%; $21{,}2$~\%
+      uitwerking: |-
+        S: \texttt{normalcdf(-1E99,8.2,8.6,0.5)} $\approx 0{,}212$. M: \texttt{normalcdf(8.2,9,8.6,0.5)} $\approx 0{,}576$. L: door de symmetrie (9,0 ligt even ver boven 8,6 als 8,2 eronder) ook $0{,}212$.
+    - opgave: |-
+        Het labo bestelt 1200 tanden. Hoeveel van elke maat?
+      antwoord: |-
+        ongeveer 254, 692 en 254
+      uitwerking: |-
+        $0{,}212 \cdot 1200 \approx 254$, $0{,}576 \cdot 1200 \approx 692$ en weer 254. Samen 1200.
+    - opgave: |-
+        Waarom is het gevaarlijk om dit model te gebruiken voor kinderen?
+      antwoord: |-
+        andere populatie
+      uitwerking: |-
+        Het model is gemaakt met gegevens van volwassenen. Bij kinderen zijn de tanden kleiner: een ander gemiddelde, en misschien een andere standaardafwijking.
+
+- id: h2-o49
+  pakketten: [8]
+  soort: opdracht
+  niveau: 1
+  thema: |-
+    een volpipet controleren
+  opgave: |-
+    Een laborant controleert een volpipet van 10~ml door het afgemeten water telkens te wegen. De afgemeten volumes zijn in dit model $N(10{,}003;\ 0{,}006)$, in ml. De tolerantie van de pipet is $\pm 0{,}020$~ml.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke volumes ligt 95~\% van de metingen?
+      antwoord: |-
+        9,991 en 10,015~ml
+      uitwerking: |-
+        $10{,}003 \pm 2 \cdot 0{,}006 = 10{,}003 \pm 0{,}012$: van 9,991 tot 10,015~ml.
+    - opgave: |-
+        Welk percentage van de metingen valt buiten de tolerantie, dus buiten 9,980 tot 10,020~ml?
+      antwoord: |-
+        $\approx 0{,}24$~\%
+      uitwerking: |-
+        $1 - {}$\texttt{normalcdf(9.98,10.02,10.003,0.006)} $\approx 0{,}0024$.
+    - opgave: |-
+        Een tweede pipet geeft $N(9{,}992;\ 0{,}009)$. Welk percentage valt buiten de tolerantie? Welke pipet keur je af?
+      antwoord: |-
+        $\approx 9{,}2$~\%; de tweede
+      uitwerking: |-
+        Te weinig: \texttt{normalcdf(-1E99,9.98,9.992,0.009)} $\approx 0{,}091$; te veel: $\approx 0{,}0009$. Samen $\approx 0{,}092$. De tweede pipet meet te weinig af en spreidt meer: afkeuren of kalibreren.
+
+- id: h2-o50
+  pakketten: [8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    het gehalte van tabletten
+  opgave: |-
+    Een tablet moet 500~mg werkzame stof bevatten; de norm aanvaardt 95 tot 105~\% daarvan. Het gehalte is in dit model $N(500, 8)$, in mg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke gehaltes moet een tablet liggen? Welk percentage valt erbuiten?
+      antwoord: |-
+        475 en 525~mg; $\approx 0{,}18$~\%
+      uitwerking: |-
+        95~\% en 105~\% van 500 zijn 475 en 525~mg. $1 - {}$\texttt{normalcdf(475,525,500,8)} $\approx 0{,}0018$.
+    - opgave: |-
+        Hoeveel tabletten van een batch van 200\,000 vallen buiten de norm?
+      antwoord: |-
+        ongeveer 360
+      uitwerking: |-
+        $0{,}0018 \cdot 200\,000 \approx 356$, dus ongeveer 360 tabletten.
+    - opgave: |-
+        Door een fout in de menging stijgt het gemiddelde naar 508~mg. Welk percentage valt nu buiten de norm?
+      antwoord: |-
+        $\approx 1{,}7$~\%
+      uitwerking: |-
+        Te veel: \texttt{normalcdf(525,1E99,508,8)} $\approx 0{,}017$. Te weinig is nu bijna onmogelijk. Samen ongeveer 1,7~\%, bijna tien keer zoveel als in a.
+
+- id: h2-o51
+  pakketten: [8]
+  soort: opdracht
+  niveau: 2
+  thema: |-
+    herhaalde titraties
+  opgave: |-
+    Een laborant titreert dezelfde oplossing 12 keer. Het verbruikte volume (in ml) is:
+    \figuren{\small 12,42 \ 12,38 \ 12,45 \ 12,40 \ 12,36 \ 12,44 \ 12,41 \ 12,39 \ 12,47 \ 12,43 \ 12,40 \ 12,37}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking met ICT.
+      antwoord: |-
+        $\xbar = 12{,}41$~ml; $s \approx 0{,}032$~ml
+      uitwerking: |-
+        \texttt{=GEMIDDELDE(A2:A13)} $= 12{,}41$ en \texttt{=STDEV.P(A2:A13)} $\approx 0{,}032$ (met $n - 1$: $0{,}033$; in het labo gebruikt men meestal die laatste).
+    - opgave: |-
+        Neem het model $N(12{,}41;\ 0{,}032)$. Tussen welke volumes ligt 95~\% van de titraties?
+      antwoord: |-
+        12,35 en 12,47~ml
+      uitwerking: |-
+        $12{,}41 \pm 2 \cdot 0{,}032 = 12{,}41 \pm 0{,}064$: van ongeveer 12,35 tot 12,47~ml.
+    - opgave: |-
+        Een collega vindt 12,52~ml. Is dat een gewone schommeling?
+      antwoord: |-
+        nee, uitzonderlijk
+      uitwerking: |-
+        12,52 ligt ver buiten 12,35 tot 12,47. Volgens het model is \texttt{normalcdf(12.52,1E99,12.41,0.032)} $\approx 0{,}0003$. Waarschijnlijk is er iets misgegaan (een luchtbel, het omslagpunt gemist): herhaal de titratie.
+
+- id: h2-t9
+  pakketten: [5, 6, 7, 8]
+  soort: test
+  niveau: 1
+  thema: |-
+    gemiddelde en standaardafwijking met ICT
+  opgave: |-
+    Een kartbaan meet de rondetijd van 8 rondjes, in seconden: 21,8; 22,1; 21,7; 21,6; 21,7; 21,4; 22,1; 21,3. Bereken het gemiddelde en de standaardafwijking met ICT.
+  antwoord: |-
+    $\xbar \approx 21{,}71$~s; $s \approx 0{,}27$~s
+  uitwerking: |-
+    \texttt{=GEMIDDELDE(A2:A9)} $\approx 21{,}71$ en \texttt{=STDEV.P(A2:A9)} $\approx 0{,}27$, of \texttt{Mean(L)} en \texttt{SD(L)}. (Met $n - 1$: $0{,}29$.)
+
+- id: h2-t10
+  pakketten: [5, 6, 7, 8]
+  soort: test
+  niveau: 2
+  thema: |-
+    een kans als oppervlakte
+  opgave: |-
+    Van 100 klanten is de wachttijd ingedeeld in klassen van 5 minuten: 30 klanten wachten 0 tot 5 minuten, 50 wachten 5 tot 10 en 20 wachten 10 tot 15 minuten. Bereken de hoogte van elke staaf als relatieve frequentie per minuut, en bepaal het aandeel klanten dat 5 tot 15 minuten wacht als een oppervlakte.
+  antwoord: |-
+    $0{,}06$; $0{,}10$; $0{,}04$; aandeel $0{,}7$
+  uitwerking: |-
+    $\frac{30}{100} : 5 = 0{,}06$, $\frac{50}{100} : 5 = 0{,}10$ en $\frac{20}{100} : 5 = 0{,}04$ per minuut. Van 5 tot 15 minuten: $5 \cdot 0{,}10 + 5 \cdot 0{,}04 = 0{,}5 + 0{,}2 = 0{,}7$, of 70~\%.
+
+- id: h2-t11
+  pakketten: [5, 6, 7, 8]
+  soort: test
+  niveau: 2
+  thema: |-
+    een gemiddelde zoeken
+  opgave: |-
+    Een machine vult flessen met een standaardafwijking van 2~ml. Hoogstens 2,5~\% van de flessen mag minder dan 495~ml bevatten. Op welk gemiddelde, op een hele ml, moet de machine minstens staan? Controleer met ICT.
+  antwoord: |-
+    499~ml
+  uitwerking: |-
+    Met de vuistregel: $495 = \mu - 2 \cdot 2$, dus $\mu = 499$. Controle: \texttt{normalcdf(-1E99,495,499,2)} $\approx 0{,}023$, en bij 498~ml is het al $0{,}067$.
+
+- id: h2-praktijk
+  pakketten: [5]
+  soort: opdracht
+  niveau: 3
+  thema: |-
+    praktijkopdracht: hoe groot is een portie friet?
+  opgave: |-
+    Een brasserie verkoopt 1400 porties friet per week. De richtlijn is 200~g per portie; een portie onder 190~g geeft klachten. Het personeel schept met de hand. Jullie wegen gedurende een week 30 porties, aselect gekozen over de diensten (in gram):
+    \figuren{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ccccccccccccccc} 213 & 230 & 199 & 226 & 208 & 208 & 239 & 214 & 211 & 222 & 228 & 212 & 220 & 198 & 207 \\ 206 & 193 & 191 & 189 & 209 & 210 & 208 & 213 & 193 & 211 & 215 & 223 & 200 & 206 & 184 \end{tabular}}
+    Werk met een rekenblad, en schrijf op het einde een kort advies aan de uitbater.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waarom wegen jullie porties uit alle diensten, en niet 30 porties op één drukke vrijdagavond?
+      antwoord: |-
+        anders is de steekproef vertekend
+      uitwerking: |-
+        Op een drukke avond schept het personeel misschien sneller en slordiger, of schept er iemand anders. Alleen porties die het toeval over alle diensten kiest, geven een beeld van alle porties.
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking. Maak een histogram met klassen van 10~g. Past een normaal model?
+      antwoord: |-
+        $\xbar \approx 209{,}5$~g; $s \approx 12{,}6$~g; ja
+      uitwerking: |-
+        \texttt{=GEMIDDELDE} $\approx 209{,}5$ en \texttt{=STDEV.P} $\approx 12{,}6$~g. Klassen van 180 tot 240~g: 2, 5, 8, 8, 5, 2: klokvormig en symmetrisch. Binnen $\xbar \pm s$ liggen 20 van de 30 porties (67~\%), binnen $\xbar \pm 2s$ liggen er 28 (93~\%): het model $N(209{,}5;\ 12{,}6)$ past.
+    - opgave: |-
+        Welk percentage van de porties weegt volgens het model minder dan 190~g? En meer dan 230~g? Hoeveel porties per week is dat?
+      antwoord: |-
+        $\approx 6{,}1$~\%, 85 porties; $\approx 5{,}2$~\%, 73 porties
+      uitwerking: |-
+        \texttt{=NORM.VERD.N(190;209,5;12,6;WAAR)} $\approx 0{,}061$, dus ongeveer $0{,}061 \cdot 1400 \approx 85$ porties per week met kans op een klacht. \texttt{=1-NORM.VERD.N(230;209,5;12,6;WAAR)} $\approx 0{,}052$: ongeveer 73 porties per week zijn veel te groot.
+    - opgave: |-
+        Hoeveel kg friet geeft de brasserie per week extra weg, omdat het gemiddelde boven 200~g ligt? Wat kost dat per jaar, aan 2,00~euro per kg?
+      antwoord: |-
+        ongeveer 13,3~kg per week; ongeveer 1380~euro per jaar
+      uitwerking: |-
+        $(209{,}5 - 200) \cdot 1400 = 13\,300$~g, of 13,3~kg per week. Dat kost $13{,}3 \cdot 2{,}00 = 26{,}60$~euro per week, of ongeveer $26{,}60 \cdot 52 \approx 1383$~euro per jaar.
+    - opgave: |-
+        Met een portieschep daalt de standaardafwijking tot 6~g. Op welk gemiddelde (op een hele gram) moet het personeel dan mikken, zodat hoogstens 2,5~\% van de porties onder 190~g weegt? Zoek het met de vuistregel, en controleer met ICT. Hoeveel bespaart de brasserie dan per jaar?
+      antwoord: |-
+        202~g; ongeveer 1090~euro per jaar
+      uitwerking: |-
+        Vuistregel: $190 = \mu - 2 \cdot 6$, dus $\mu = 202$~g. Controle: \texttt{=NORM.VERD.N(190;202;6;WAAR)} $\approx 0{,}023$; bij 201~g is het al $0{,}033$. Per portie $209{,}5 - 202 = 7{,}5$~g minder: $7{,}5 \cdot 1400 = 10{,}5$~kg per week, of $10{,}5 \cdot 2{,}00 \cdot 52 = 1092$~euro per jaar.
+    - opgave: |-
+        Schrijf een kort advies aan de uitbater (vijf tot tien zinnen): wat jullie gemeten hebben, wat het model zegt, en wat jullie aanraden.
+      antwoord: |-
+        eigen advies
+      uitwerking: |-
+        Bijvoorbeeld: de porties wegen gemiddeld 209,5~g in plaats van 200~g, en ze verschillen sterk (standaardafwijking 12,6~g). Daardoor zijn er tegelijk te kleine porties (ongeveer 85 per week, met kans op klachten) en geeft de brasserie per jaar zo'n 1380~euro aan friet weg. Een portieschep maakt de porties gelijker; mik dan op 202~g. Dat bespaart ongeveer 1090~euro per jaar, en er zijn minder klachten. Weeg na een maand opnieuw 30 porties om te controleren.
+
+- id: h2-praktijk
+  pakketten: [6]
+  soort: opdracht
+  niveau: 3
+  thema: |-
+    praktijkopdracht: is het beton sterk genoeg?
+  opgave: |-
+    Een aannemer stort de vloerplaat van een loods in beton C25/30. Voor die sterkteklasse mag hoogstens 5~\% van de proefkubussen een druksterkte onder 30~N/mm\textsuperscript{2} hebben. Het labo drukt 15 kubussen van de eerste levering (in N/mm\textsuperscript{2}):
+    \figuren{\small 34,2 \ 38,5 \ 41,6 \ 32,0 \ 39,5 \ 34,6 \ 40,9 \ 37,7 \ 39,9 \ 32,6 \ 42,1 \ 47,3 \ 37,7 \ 37,0 \ 38,6}
+    Werk met een rekenblad, en schrijf op het einde een kort verslag voor de werfleider.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe kies je op de werf de kubussen zo dat ze een goed beeld geven van al het gestorte beton?
+      antwoord: |-
+        verspreid over alle vrachtwagens, aselect
+      uitwerking: |-
+        Vul de kubussen met beton uit verschillende vrachtwagens, verspreid over de hele stort, en laat het toeval kiezen uit welke vrachtwagens (bijvoorbeeld met \texttt{=ASELECTTUSSEN}). Niet alleen uit de eerste of de laatste vrachtwagen.
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking van de druksterkte.
+      antwoord: |-
+        $\xbar \approx 38{,}3$; $s \approx 3{,}85$~N/mm\textsuperscript{2}
+      uitwerking: |-
+        \texttt{=GEMIDDELDE(A2:A16)} $\approx 38{,}28$ en \texttt{=STDEV.P(A2:A16)} $\approx 3{,}85$ (met $n - 1$: $3{,}98$).
+    - opgave: |-
+        Welk percentage van het beton heeft volgens een normaal model een druksterkte onder 30~N/mm\textsuperscript{2}? Voldoet de levering?
+      antwoord: |-
+        $\approx 1{,}6$~\%; ja
+      uitwerking: |-
+        \texttt{=NORM.VERD.N(30;38,28;3,85;WAAR)} $\approx 0{,}016$. Dat is minder dan 5~\%: de levering voldoet. (Met de standaardafwijking met $n - 1$: $\approx 1{,}9$~\%, ook in orde.)
+    - opgave: |-
+        Bij een tweede levering vindt het labo een gemiddelde van 35,5 en een standaardafwijking van 4,5~N/mm\textsuperscript{2}. Voldoet die?
+      antwoord: |-
+        nee: $\approx 11$~\%
+      uitwerking: |-
+        \texttt{=NORM.VERD.N(30;35,5;4,5;WAAR)} $\approx 0{,}111$: meer dan 5~\%. Die levering voldoet niet.
+    - opgave: |-
+        De betoncentrale levert beton met een standaardafwijking van 4~N/mm\textsuperscript{2}. Welke gemiddelde druksterkte moet ze minstens halen? Probeer met ICT 36; 36,5; 37 en 37,5.
+      antwoord: |-
+        ongeveer 37~N/mm\textsuperscript{2}
+      uitwerking: |-
+        Bij 36: $0{,}067$; bij 36,5: $0{,}052$; bij 37: $0{,}040$; bij 37,5: $0{,}030$. Vanaf ongeveer 37~N/mm\textsuperscript{2} ligt hoogstens 5~\% onder 30. (Wie preciezer zoekt, vindt 36,6.)
+    - opgave: |-
+        Schrijf een kort verslag voor de werfleider (vijf tot tien zinnen): hoe de kubussen gekozen zijn, wat de metingen en het model zeggen, en wat er met de tweede levering moet gebeuren.
+      antwoord: |-
+        eigen verslag
+      uitwerking: |-
+        Bijvoorbeeld: de 15 kubussen van de eerste levering komen uit verschillende vrachtwagens. Ze hebben een gemiddelde druksterkte van 38,3~N/mm\textsuperscript{2} met een standaardafwijking van 3,85. Volgens het normale model ligt ongeveer 1,6~\% onder 30: de eerste levering voldoet aan C25/30. Bij de tweede levering is dat ongeveer 11~\%: die voldoet niet. Laat extra kernen boren op de plaatsen waar die levering gestort is, en vraag de betoncentrale om uitleg.
+
+- id: h2-praktijk
+  pakketten: [7]
+  soort: opdracht
+  niveau: 3
+  thema: |-
+    praktijkopdracht: hoeveel steunzolen van elke maat?
+  opgave: |-
+    Een orthopedische winkel bestelt 600 paar steunzolen voor dames in vier maten, volgens de voetlengte: S onder 23~cm, M van 23 tot 24,5~cm, L van 24,5 tot 26~cm en XL vanaf 26~cm. In de winkel meten jullie de voetlengte van 30 klanten, aselect gekozen uit de afspraken van een maand (in cm):
+    \figuren{\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{ccccccccccccccc} 23,2 & 23,0 & 24,3 & 26,2 & 23,7 & 25,1 & 24,0 & 23,2 & 25,4 & 23,8 & 24,0 & 24,4 & 24,2 & 23,4 & 22,6 \\ 24,6 & 21,6 & 24,8 & 23,4 & 24,8 & 24,4 & 24,4 & 25,3 & 25,2 & 25,2 & 25,1 & 25,4 & 25,8 & 26,1 & 24,6 \end{tabular}}
+    Werk met een rekenblad, en schrijf op het einde een kort advies voor de bestelling.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waarom kiezen jullie de klanten aselect uit de afspraken, en meten jullie niet gewoon de eerste 30 klanten van een zaterdag?
+      antwoord: |-
+        anders kan de steekproef vertekend zijn
+      uitwerking: |-
+        Op zaterdag komen misschien andere klanten (bijvoorbeeld meer sporters of jongere klanten) dan door de week. Een aselecte keuze uit alle afspraken geeft elke klant dezelfde kans.
+    - opgave: |-
+        Bereken het gemiddelde en de standaardafwijking. Past een normaal model? Gebruik een histogram en de percentages binnen $\xbar \pm s$ en $\xbar \pm 2s$.
+      antwoord: |-
+        $\xbar \approx 24{,}4$~cm; $s \approx 1{,}04$~cm; ja
+      uitwerking: |-
+        \texttt{=GEMIDDELDE} $\approx 24{,}37$ en \texttt{=STDEV.P} $\approx 1{,}04$~cm (met $n - 1$: $1{,}06$). Binnen $\xbar \pm s$ liggen 22 van de 30 voetlengtes (73~\%), binnen $\xbar \pm 2s$ liggen er 29 (97~\%). Een histogram met klassen van 1~cm is ongeveer klokvormig. Het model $N(24{,}4;\ 1{,}04)$ is bruikbaar.
+    - opgave: |-
+        Bereken met het model het percentage klanten per maat.
+      antwoord: |-
+        S $\approx 8{,}9$~\%; M $\approx 44{,}9$~\%; L $\approx 40{,}0$~\%; XL $\approx 6{,}2$~\%
+      uitwerking: |-
+        S: \texttt{=NORM.VERD.N(23;24,4;1,04;WAAR)} $\approx 0{,}089$. M: \texttt{=NORM.VERD.N(24,5;24,4;1,04;WAAR)-NORM.VERD.N(23;24,4;1,04;WAAR)} $\approx 0{,}449$. L: op dezelfde manier $\approx 0{,}400$. XL: \texttt{=1-NORM.VERD.N(26;24,4;1,04;WAAR)} $\approx 0{,}062$. Samen 100~\%.
+    - opgave: |-
+        Hoeveel paar van elke maat bestellen jullie? Vergelijk met het aantal per maat in jullie 30 metingen.
+      antwoord: |-
+        ongeveer 53, 270, 240 en 37 paar
+      uitwerking: |-
+        $0{,}089 \cdot 600 \approx 53$, $0{,}449 \cdot 600 \approx 270$, $0{,}400 \cdot 600 \approx 240$ en $0{,}062 \cdot 600 \approx 37$: samen 600. In de 30 metingen: 2 S, 14 M, 12 L en 2 XL, of 7~\%, 47~\%, 40~\% en 7~\%: dat komt goed overeen.
+    - opgave: |-
+        Schrijf een kort advies voor de bestelling (vijf tot tien zinnen): hoe jullie gemeten hebben, wat het model zegt, en welke aantallen jullie bestellen. Waarom is een model met 30 metingen beter dan alleen de aantallen uit de 30 metingen?
+      antwoord: |-
+        eigen advies
+      uitwerking: |-
+        Bijvoorbeeld: we maten de voetlengte van 30 aselect gekozen klanten: gemiddeld 24,4~cm, met een standaardafwijking van 1,04~cm, en de lengtes zijn ongeveer normaal verdeeld. Volgens het model bestellen we ongeveer 53 paar S, 270 M, 240 L en 37 XL. Met alleen 30 metingen hangen de aantallen per maat sterk af van het toeval (2 S of 3 S maakt een groot verschil); het model gebruikt alle metingen samen en geeft een stabielere schatting. Een kleine reserve van M en L is verstandig.

@@ -1,0 +1,351 @@
+%----------------------------------------------------------------------------------------
+% SPREIDINGSDIAGRAMMEN. Alle opgaven zijn eigen werk.
+%
+% Alleen voor de dubbele finaliteit: pakket 8 (leerstof, LPD 21) en pakket 6 (een Extra, voor GO!).
+% Pakket 1-4 en 5 en 7 kiezen dit hoofdstuk niet in hun handboek.tex.
+% Opbouw: Start, leerstof (theorie, werkwijze of uitleg, voorbeeld, korte oefening), en op een
+% nieuwe pagina de Opdrachten (door elkaar, stijgende moeilijkheid) en Test jezelf; voor pakket 8
+% daarna de Praktijkopdracht. Labels van dit hoofdstuk beginnen met hs-.
+%----------------------------------------------------------------------------------------
+
+\begin{alleenvoor}{6}
+\mychapter{3}{Extra: spreidingsdiagrammen}
+\end{alleenvoor}
+\begin{alleenvoor}{8}
+\mychapter{3}{Spreidingsdiagrammen}
+\end{alleenvoor}
+
+\begin{probleem}
+\naast{Een rijinstructeur zegt: \textit{Rijd je twee keer zo snel, dan is je remweg vier keer zo lang.} Een testcentrum meet de remweg van een wagen op een droog wegdek, vanaf het moment dat de bestuurder remt tot de wagen stilstaat:
+
+\smallskip
+\centerline{\small\begin{tabular}{l|cccccc}
+snelheid (km/h) & 30 & 50 & 70 & 90 & 110 & 130 \\ \hline
+remweg (m) & 5,2 & 13,5 & 27,6 & 44,1 & 67,5 & 92,4
+\end{tabular}}
+
+\smallskip
+Klopt de uitspraak van de rijinstructeur? En waarom is een rechte hier geen goed model, ook al liggen de punten er vrij dicht bij?}{\begin{tikzpicture}[x=.032cm,y=.042cm,font=\scriptsize]
+  \draw[black!15] (0,0) grid[xstep=20,ystep=20] (140,100);
+  \draw[->,grijs] (0,0) -- (146,0) node[right,text=black] {km/h};
+  \draw[->,grijs] (0,0) -- (0,106) node[above,text=black] {m};
+  \foreach \t in {0,40,80,120}{\node[below] at (\t,0) {\t};}
+  \foreach \t in {20,60,100}{\node[left] at (0,\t) {\t};}
+  \foreach \p in {(30,5.2),(50,13.5),(70,27.6),(90,44.1),(110,67.5),(130,92.4)}{\fill[accent] \p circle (1.8pt);}
+\end{tikzpicture}}
+\end{probleem}
+
+\begin{alleenvoor}{8}
+\lkr{\doelen{21} (de samenhang tussen twee variabelen in een spreidingsdiagram: de correlatiecoëfficiënt interpreteren, een trendlijn bepalen met ICT en de soort van verband herkennen). Alles gebeurt met ICT: geen formule voor $r$ of voor de trendlijn, geen kleinste kwadraten. Schatten met de trendlijn (3.3.2) is een Extra. Hoofdstuk 1 toonde het spreidingsdiagram al als beeld van samenhang, en de waarschuwing dat samenhang geen oorzaak is: die komt hier terug bij elke sterke $r$.}
+\end{alleenvoor}
+\begin{alleenvoor}{6}
+\lkr{Dit hoofdstuk is een Extra. Het KOV-leerplan van pakket 6 vraagt geen correlatiecoëfficiënt en geen trendlijn; voor GO! hoort het bij de leerstof van de STEM-richtingen (eigen doelen bij WD3\_06.03). Het past bij de meetreeksen uit de praktijkvakken: het labo elektriciteit, de bouw, de garage. In pakket 8 is het leerstof (LPD 21). Alles gebeurt met ICT: geen formule voor $r$ of voor de trendlijn. Kies je het hoofdstuk niet, dan mist het handboek niets wat later nodig is: de praktijkopdracht van pakket 6 staat op het einde van hoofdstuk 2.}
+\end{alleenvoor}
+
+\lkr{\textbf{Link met de praktijkvakken.} Een meetreeks met twee grootheden is dagelijks werk: de weerstand van een spoel bij verschillende temperaturen, de druksterkte van beton bij een andere watercementfactor, het verbruik van een wagen bij een andere snelheid, een kalibratielijn in het labo (absorbantie en concentratie), de druk en het volume van een gas. Laat leerlingen een eigen meetreeks uit het praktijkvak meebrengen. \textbf{Differentiatie.} Wie vlot werkt, zoekt bij een meetreeks zelf welke soort van verband past en verklaart waarom; wie moeilijk start, tekent eerst het spreidingsdiagram met de hand en kijkt pas daarna naar $r$.}
+
+Hoe hangt de weerstand van een koperdraad af van de temperatuur? Hoeveel sterker wordt beton als je minder water gebruikt? Hoe lees je de concentratie van een oplossing af uit haar kleur? Telkens meet je twee grootheden, en wil je weten hoe ze samenhangen. In hoofdstuk 1 zag je al dat een spreidingsdiagram zo'n samenhang toont. In dit hoofdstuk meet je hoe sterk ze is, teken je er een trendlijn bij, en leer je herkennen of het verband lineair is of niet. Op het einde weet je of de rijinstructeur gelijk heeft.
+
+\begin{oefeningen}[Start]
+\oef{hs-start-1}
+
+\oef{hs-verken}
+\end{oefeningen}
+
+\lkr{Laat oefening \ref{oef:hs-verken} maken vóór de uitleg, met de hand op ruitjespapier. De leerlingen tekenen zelf een rechte door de punten: zo zien ze later wat ICT met de trendlijn doet.}
+
+%========================================================================================
+\section{Het spreidingsdiagram}
+
+Een technicus wil weten hoe de weerstand van een koperen spoel verandert als de motor opwarmt. Hij meet de weerstand bij zes temperaturen. Bij elke meting hoort een paar getallen: een temperatuur en een weerstand. Elk paar wordt een punt in een assenstelsel.
+
+\begin{theorie}
+Bij een meetreeks met twee grootheden zet je de \textbf{\textcolor{accent}{verklarende variabele}} $x$ (die je kiest of instelt) op de horizontale as, en de \textbf{\textcolor{accent}{afhankelijke variabele}} $y$ (die je meet) op de verticale as. Elk paar $(x, y)$ is een punt: samen vormen ze een \textbf{\textcolor{accent}{spreidingsdiagram}}.
+\end{theorie}
+
+\begin{werkwijze}
+\textbf{Rekenblad}: zet $x$ in kolom A en $y$ in kolom B, selecteer beide kolommen en kies \textit{Invoegen, Grafiek, Spreiding}. \textbf{GeoGebra}: typ de punten als een lijst, bijvoorbeeld \texttt{P = \{(10, 48.1), (20, 49.9), (30, 52.0)\}}. \textbf{TI-84}: zet $x$ in L1 en $y$ in L2, zet STAT PLOT aan met het type spreiding, en kies ZOOM, \texttt{ZoomStat}.
+\end{werkwijze}
+
+\voorbeeld{}{Een technicus meet de weerstand $R$ van een koperen spoel bij zes temperaturen $T$. Bij 10, 20, 30, 40, 50 en 60~°C is de weerstand 48,1; 49,9; 52,0; 54,0; 55,8 en 58,0~$\Omega$. Teken het spreidingsdiagram en beschrijf de samenhang.\label{vb:hs-spreiding}}{%
+\uitleg{De technicus kiest de temperatuur: dat is $x$. De weerstand meet hij: dat is $y$.}
+\naast{De punten liggen bijna op een stijgende rechte: hoe warmer de spoel, hoe groter de weerstand. Het is een sterke, positieve en lineaire samenhang. Per 10~°C stijgt de weerstand telkens met ongeveer 2~$\Omega$. Hier is er wel een oorzaak: in warm koper bewegen de elektronen moeilijker.}{\begin{tikzpicture}[x=.07cm,y=.32cm,font=\scriptsize]
+  \draw[black!15] (0,46) grid[xstep=10,ystep=2] (65,59);
+  \draw[->,grijs] (0,46) -- (68,46) node[right,text=black] {°C};
+  \draw[->,grijs] (0,46) -- (0,60) node[above,text=black] {$\Omega$};
+  \foreach \t in {0,20,40,60}{\node[below] at (\t,46) {\t};}
+  \foreach \t in {48,52,56}{\node[left] at (0,\t) {\t};}
+  \foreach \p in {(10,48.1),(20,49.9),(30,52.0),(40,54.0),(50,55.8),(60,58.0)}{\fill[accent] \p circle (1.8pt);}
+\end{tikzpicture}}}
+
+\begin{oefeningen}
+\oef{hs-spreiding}
+\end{oefeningen}
+
+%========================================================================================
+\section{De correlatiecoëfficiënt}
+
+Hoe dicht liggen de punten bij een rechte? Met het oog kun je dat moeilijk vergelijken. Daarom geeft ICT er een getal voor: de correlatiecoëfficiënt.
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{correlatiecoëfficiënt}} $r$ is een getal van $-1$ tot $1$ dat zegt hoe dicht de punten bij een rechte liggen:
+\begin{itemize}
+\item het \textbf{teken} geeft de richting: $r > 0$ bij een stijgende, $r < 0$ bij een dalende samenhang;
+\item hoe dichter $r$ bij $1$ of $-1$ ligt, hoe dichter de punten bij een rechte liggen; bij $r = 1$ of $r = -1$ liggen ze er precies op;
+\item bij $r$ dicht bij 0 is er geen \textit{lineaire} samenhang.
+\end{itemize}
+\end{theorie}
+
+\figuren{\begin{tikzpicture}[x=.22cm,y=.22cm,font=\scriptsize]
+  \draw[grijs] (0,0) rectangle (11,10);
+  \foreach \p in {(1,1.5),(2,2.2),(3,3.1),(4,3.6),(5,5.2),(6,5.8),(7,6.6),(8,8.1),(9,8.6),(10,9.7)}{\fill[accent] \p circle (1.4pt);}
+  \node[below] at (5.5,0) {$r \approx 0{,}99$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[x=.22cm,y=.22cm,font=\scriptsize]
+  \draw[grijs] (0,0) rectangle (11,10);
+  \foreach \p in {(1,2.0),(2,4.6),(3,2.8),(4,6.2),(5,3.9),(6,7.4),(7,4.4),(8,8.3),(9,5.2),(10,6.8)}{\fill[accent] \p circle (1.4pt);}
+  \node[below] at (5.5,0) {$r \approx 0{,}66$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[x=.22cm,y=.22cm,font=\scriptsize]
+  \draw[grijs] (0,0) rectangle (11,10);
+  \foreach \p in {(1,5.0),(2,7.8),(3,3.1),(4,6.5),(5,8.6),(6,2.4),(7,5.9),(8,4.0),(9,7.1),(10,3.5)}{\fill[accent] \p circle (1.4pt);}
+  \node[below] at (5.5,0) {$r \approx -0{,}19$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[x=.22cm,y=.22cm,font=\scriptsize]
+  \draw[grijs] (0,0) rectangle (11,10);
+  \foreach \p in {(1,8.6),(2,8.9),(3,6.8),(4,7.5),(5,5.4),(6,6.1),(7,3.6),(8,4.8),(9,3.0),(10,2.2)}{\fill[accent] \p circle (1.4pt);}
+  \node[below] at (5.5,0) {$r \approx -0{,}95$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[x=.22cm,y=.22cm,font=\scriptsize]
+  \draw[grijs] (0,0) rectangle (11,10);
+  \foreach \p in {(1,1.2),(2,4.4),(3,6.6),(4,8.2),(5,8.9),(6,9.0),(7,8.1),(8,6.5),(9,4.3),(10,1.4)}{\fill[accent] \p circle (1.4pt);}
+  \node[below] at (5.5,0) {$r \approx 0$};
+\end{tikzpicture}}
+
+In dit boek noemen we de samenhang \textit{sterk} als $r$ buiten $[-0{,}8;\ 0{,}8]$ ligt, \textit{matig} als $r$ tussen 0,5 en 0,8 of tussen $-0{,}8$ en $-0{,}5$ ligt, en \textit{zwak} als $r$ tussen $-0{,}5$ en $0{,}5$ ligt. De laatste figuur toont waarom je altijd ook naar het diagram kijkt: de punten liggen netjes op een boog, maar $r \approx 0$. De correlatiecoëfficiënt meet alleen hoe goed een \textit{rechte} past. En zoals in hoofdstuk 1: een sterke samenhang bewijst geen oorzaak.
+
+\begin{werkwijze}
+\textbf{Rekenblad}: \texttt{=CORRELATIE(A2:A7;B2:B7)} (Engels: \texttt{CORREL}). \textbf{GeoGebra}: \texttt{CorrelationCoefficient(P)} met de lijst punten \texttt{P}. \textbf{TI-84}: zet eenmalig \texttt{DiagnosticOn} aan (CATALOG), en kies STAT, CALC, \texttt{LinReg(ax+b)} L1, L2: je krijgt ook $r$.
+\end{werkwijze}
+
+\voorbeeld{}{Bereken de correlatiecoëfficiënt voor de spoel uit voorbeeld \ref{vb:hs-spreiding}, en beschrijf de samenhang.\label{vb:hs-r}}{%
+\uitleg{We zetten $T$ in A2 tot A7 en $R$ in B2 tot B7.}
+\begin{stappen}
+r \approx 0{,}9997 & \texttt{=CORRELATIE(A2:A7;B2:B7)}, of \texttt{CorrelationCoefficient(P)}. \\[1ex]
+\text{sterk, positief} & $r$ ligt heel dicht bij 1: de punten liggen bijna precies op een stijgende rechte.
+\end{stappen}}
+
+\begin{oefeningen}
+\oef{hs-r}
+\end{oefeningen}
+
+%========================================================================================
+\section{De trendlijn}
+
+\subsection{Een rechte door de punten}
+
+Liggen de punten ongeveer op een rechte, dan wil je die rechte kennen. Met de hand teken je er een, maar iedereen tekent een andere. ICT kiest de rechte waarbij de punten samen zo dicht mogelijk bij de rechte liggen.
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{trendlijn}} (of regressierechte) is de rechte $\formule{y = ax + b}$ die het best bij de punten past.
+\begin{itemize}
+\item De \textbf{helling} $a$ zegt hoeveel $y$ gemiddeld verandert als $x$ met 1 toeneemt.
+\item Het \textbf{snijpunt} $b$ is de waarde van de rechte bij $x = 0$. Dat heeft alleen betekenis als $x = 0$ in de buurt van de metingen ligt.
+\end{itemize}
+\end{theorie}
+
+\begin{werkwijze}
+\textbf{Rekenblad}: klik op een punt van het spreidingsdiagram, kies \textit{Trendlijn toevoegen}, \textit{Lineair}, en vink \textit{Vergelijking in grafiek weergeven} aan. Of rechtstreeks: $a$ = \texttt{=RICHTING(B2:B7;A2:A7)} en $b$ = \texttt{=SNIJPUNT(B2:B7;A2:A7)} (Engels: \texttt{SLOPE} en \texttt{INTERCEPT}). \textbf{GeoGebra}: \texttt{FitLine(P)}. \textbf{TI-84}: STAT, CALC, \texttt{LinReg(ax+b)} L1, L2.
+\end{werkwijze}
+
+\voorbeeld{}{Bepaal de trendlijn van de spoel uit voorbeeld \ref{vb:hs-spreiding}, en verklaar de betekenis van $a$ en $b$.\label{vb:hs-trend}}{%
+\uitleg{We laten ICT de rechte berekenen, en lezen $a$ en $b$ in de context.}
+\naast{\begin{stappenvrij}{3.4cm}{5.2cm}
+R \approx 0{,}198\,T + 46{,}0 & \texttt{=RICHTING(B2:B7;A2:A7)} $\approx 0{,}198$ en \texttt{=SNIJPUNT(B2:B7;A2:A7)} $\approx 46{,}0$. \\[1ex]
+a \approx 0{,}198 & Per graad stijgt de weerstand gemiddeld met 0,198~$\Omega$. \\[1ex]
+b \approx 46{,}0 & Bij 0~°C zou de weerstand 46,0~$\Omega$ zijn: net buiten de metingen, dus nog zinvol.
+\end{stappenvrij}}{\begin{tikzpicture}[x=.07cm,y=.32cm,font=\scriptsize]
+  \draw[black!15] (0,46) grid[xstep=10,ystep=2] (65,59);
+  \draw[->,grijs] (0,46) -- (68,46) node[right,text=black] {°C};
+  \draw[->,grijs] (0,46) -- (0,60) node[above,text=black] {$\Omega$};
+  \foreach \t in {0,20,40,60}{\node[below] at (\t,46) {\t};}
+  \foreach \t in {48,52,56}{\node[left] at (0,\t) {\t};}
+  \draw[fel!80!black,thick] (0,46.05) -- (65,58.90);
+  \foreach \p in {(10,48.1),(20,49.9),(30,52.0),(40,54.0),(50,55.8),(60,58.0)}{\fill[accent] \p circle (1.8pt);}
+\end{tikzpicture}}}
+
+\begin{oefeningen}
+\oef{hs-trend}
+\end{oefeningen}
+
+\subsection{Extra: schatten met de trendlijn}
+
+Met de trendlijn kun je een waarde schatten die je niet gemeten hebt. Een elektricien gebruikt dat om de temperatuur van een wikkeling te kennen, waar hij geen thermometer kan steken: hij meet de weerstand, en leest de temperatuur af.
+
+\begin{theorie}
+Schat je een waarde \textit{tussen} de metingen, dan heet dat \textbf{\textcolor{accent}{interpoleren}}: bij een sterke samenhang is dat betrouwbaar. Schat je \textit{buiten} de metingen, dan heet dat \textbf{\textcolor{accent}{extrapoleren}}: dat is riskant, want niemand weet of het verband daar nog lineair is.
+\end{theorie}
+
+\voorbeeld{}{Na een uur draaien meet de elektricien een weerstand van 54,5~$\Omega$ in de spoel uit voorbeeld \ref{vb:hs-spreiding}. Schat de temperatuur van de wikkeling. Is dat interpoleren of extrapoleren?\label{vb:hs-schatten}}{%
+\uitleg{Nu kennen we $R$ en zoeken we $T$: we lossen de vergelijking van de trendlijn op.}
+\begin{stappen}
+0{,}198\,T + 46{,}0 = 54{,}5 & De trendlijn uit voorbeeld \ref{vb:hs-trend}. \\[1ex]
+T = \frac{54{,}5 - 46{,}0}{0{,}198} \approx 43 & Ongeveer 43~°C. \\[2ex]
+\text{interpoleren} & 43~°C ligt tussen 10 en 60~°C: de schatting is betrouwbaar.
+\end{stappen}
+Een weerstand van 70~$\Omega$ zou op ongeveer 121~°C wijzen. Dat ligt ver buiten de metingen: extrapoleren. Bij koper klopt het nog vrij goed, maar je weet het pas als je het meet.}
+
+\begin{oefeningen}
+\oef{hs-schatten}
+\end{oefeningen}
+
+%========================================================================================
+\section{Soorten verband}
+
+Niet elk verband is lineair. Twee andere soorten kom je in de techniek en in het labo vaak tegen. Je herkent ze aan een eenvoudige rekensom in de tabel.
+
+\begin{theorie}
+\begin{itemize}
+\item \textbf{\textcolor{accent}{Lineair}}: $\formule{y = ax + b}$. De punten liggen op een rechte; gelijke stappen in $x$ geven gelijke stappen in $y$.
+\item \textbf{\textcolor{accent}{Omgekeerd evenredig}}: $\formule{x \cdot y = k}$, of $y = \dfrac{k}{x}$. Wordt $x$ twee keer zo groot, dan wordt $y$ twee keer zo klein. Het product $x \cdot y$ is constant.
+\item \textbf{\textcolor{accent}{Kwadratisch}}: $\formule{y = k \cdot x^2}$. Wordt $x$ twee keer zo groot, dan wordt $y$ vier keer zo groot. Het quotiënt $\dfrac{y}{x^2}$ is constant.
+\end{itemize}
+\end{theorie}
+
+\figuren{\begin{tikzpicture}[x=.38cm,y=.38cm,font=\scriptsize]
+  \draw[->,grijs] (0,0) -- (6.4,0) node[right,text=black] {$x$};
+  \draw[->,grijs] (0,0) -- (0,5.4) node[above,text=black] {$y$};
+  \draw[accent,thick] (0,1) -- (6,4.6);
+  \node at (3,-.7) {lineair};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[x=.38cm,y=.38cm,font=\scriptsize]
+  \draw[->,grijs] (0,0) -- (6.4,0) node[right,text=black] {$x$};
+  \draw[->,grijs] (0,0) -- (0,5.4) node[above,text=black] {$y$};
+  \draw[accent,thick,domain=.6:6,samples=40,smooth] plot (\x,{3/\x});
+  \node at (3,-.7) {omgekeerd evenredig};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[x=.38cm,y=.38cm,font=\scriptsize]
+  \draw[->,grijs] (0,0) -- (6.4,0) node[right,text=black] {$x$};
+  \draw[->,grijs] (0,0) -- (0,5.4) node[above,text=black] {$y$};
+  \draw[accent,thick,domain=0:5.4,samples=40,smooth] plot (\x,{.17*\x*\x});
+  \node at (3,-.7) {kwadratisch};
+\end{tikzpicture}}
+
+Een rekenblad kan ook een kromme als trendlijn tekenen: kies \textit{Macht}. Het geeft dan $y = k \cdot x^n$, met $n$ ongeveer $-1$ bij een omgekeerd evenredig verband en ongeveer 2 bij een kwadratisch verband. In GeoGebra doet \texttt{FitPow(P)} hetzelfde, op de TI-84 \texttt{PwrReg}.
+
+\voorbeeld{}{Een elektricien sluit verschillende weerstanden $R$ aan op een batterij van 12~V, en meet telkens de stroom $I$. Bij 2, 4, 6, 8, 12 en 24~$\Omega$ is de stroom 6,0; 3,0; 2,0; 1,5; 1,0 en 0,5~A. Welke soort van verband is dit? Geef een formule.\label{vb:hs-soort}}{%
+\uitleg{De stroom daalt, maar niet in gelijke stappen: geen rechte. We berekenen het product $R \cdot I$.}
+\begin{stappen}
+2 \cdot 6{,}0 = 4 \cdot 3{,}0 = \ldots = 24 \cdot 0{,}5 = 12 & Het product is telkens 12: omgekeerd evenredig. \\[1ex]
+I = \dfrac{12}{R} & Dat is de wet van Ohm, $I = \frac{U}{R}$, met $U = 12$~V. \\[2ex]
+r \approx -0{,}74 & Een rechte past slecht: $r$ meet alleen een lineaire samenhang.
+\end{stappen}}
+
+\begin{oefeningen}
+\oef{hs-soort}
+\end{oefeningen}
+
+\needspace{24\baselineskip}
+\subsection{Terug naar het probleem}
+
+\voorbeeld{}{Terug naar het probleem. Een rijinstructeur zegt: \textit{Rijd je twee keer zo snel, dan is je remweg vier keer zo lang.} Een testcentrum meet de remweg $d$ (in m) bij de snelheid $v$ (in km/h): bij 30, 50, 70, 90, 110 en 130~km/h is de remweg 5,2; 13,5; 27,6; 44,1; 67,5 en 92,4~m. Klopt de uitspraak? En waarom is een rechte geen goed model, ook al liggen de punten er vrij dicht bij?\label{vb:hs-terug}}{%
+\uitleg{Twee keer zo snel, vier keer zo lang: dat is een kwadratisch verband. We controleren of $\frac{d}{v^2}$ constant is, en vergelijken met de trendlijn.}
+\begin{stappenbreed}
+r \approx 0{,}984, \quad d \approx 0{,}878\,v - 28{,}5 & De lineaire trendlijn lijkt goed, maar bij 20~km/h geeft ze een negatieve remweg ($-11$~m): onmogelijk. De punten liggen eerst boven, dan onder en dan weer boven de rechte: een boog. \\[1ex]
+\dfrac{5{,}2}{30^2} \approx 0{,}0058, \ \ \dfrac{13{,}5}{50^2} = 0{,}0054, \ \ldots, \ \dfrac{92{,}4}{130^2} \approx 0{,}0055 & Het quotiënt $\frac{d}{v^2}$ is ongeveer constant, gemiddeld 0,0055: een kwadratisch verband. \\[2.5ex]
+d \approx 0{,}0055 \cdot v^2 & Ook de trendlijn \textit{Macht} geeft een exponent van ongeveer 2 ($d \approx 0{,}0062 \cdot v^{1{,}98}$).
+\end{stappenbreed}
+De rijinstructeur heeft gelijk: bij een kwadratisch verband maakt twee keer zo snel de remweg vier keer zo lang. Bij 50~km/h is de remweg 13,5~m, bij 100~km/h ongeveer $0{,}0055 \cdot 100^2 = 55$~m. Een hoge $r$ zegt dus niet dat het verband lineair is: kijk altijd naar het diagram en naar de context.}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{hs-o1}
+
+\oef{hs-o2}
+
+\needspace{12\baselineskip}
+\oef{hs-o3}
+
+\begin{alleenvoor}{6}
+\needspace{12\baselineskip}
+\oef{hs-o20}
+\end{alleenvoor}
+\begin{alleenvoor}{8}
+\needspace{12\baselineskip}
+\oef{hs-o23}
+\end{alleenvoor}
+
+\oef{hs-o4}
+
+\oef{hs-o5}
+
+\needspace{12\baselineskip}
+\oef{hs-o6}
+
+\begin{alleenvoor}{6}
+\needspace{12\baselineskip}
+\oef{hs-o21}
+\end{alleenvoor}
+\begin{alleenvoor}{8}
+\needspace{12\baselineskip}
+\oef{hs-o24}
+\end{alleenvoor}
+
+\needspace{10\baselineskip}
+\oef{hs-o7}
+
+\needspace{12\baselineskip}
+\oef{hs-o8}
+
+\begin{alleenvoor}{6}
+\needspace{12\baselineskip}
+\oef{hs-o22}
+\end{alleenvoor}
+\begin{alleenvoor}{8}
+\needspace{12\baselineskip}
+\oef{hs-o25}
+\end{alleenvoor}
+
+\needspace{12\baselineskip}
+\oef{hs-o9}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{hs-t1}
+
+\oef{hs-t2}
+
+\oef{hs-t3}
+
+\oef{hs-t4}
+
+\oef{hs-t5}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:hs-t1}{vb:hs-spreiding}{oef:hs-spreiding}%
+  \fv{oef:hs-t2}{vb:hs-r}{oef:hs-r}%
+  \fv{oef:hs-t3}{vb:hs-trend}{oef:hs-trend}%
+  \fv{oef:hs-t4}{vb:hs-soort}{oef:hs-soort}%
+  \fv{oef:hs-t5}{vb:hs-schatten}{oef:hs-schatten}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: wat een spreidingsdiagram is en welke variabele op welke as komt, wat de correlatiecoëfficiënt zegt en wat niet, hoe je met ICT $r$ en de trendlijn vindt en wat de helling betekent, het verschil tussen interpoleren en extrapoleren, en hoe je in een tabel een lineair, een omgekeerd evenredig en een kwadratisch verband herkent. Vergelijk daarna met de kaders.
+\fi
+
+\begin{alleenvoor}{8}
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Praktijkopdracht}
+
+\lkr{De praktijkopdracht gebruikt de leerstof van het hele handboek: een goed staal nemen (hoofdstuk 1), het gemiddelde en de standaardafwijking van herhaalde metingen (hoofdstuk 2), en een kalibratielijn met $r$ en een schatting (hoofdstuk 3, met het Extra over schatten). Laat ze in groepjes maken, over twee lestijden, met een rekenblad. Heeft het labo een spectrofotometer en een fosfaattest, laat de leerlingen dan zelf de standaarden en een staal meten, bijvoorbeeld van het water uit een vijver of een sloot bij de school.}
+
+\begin{oefeningen}
+\oef{hs-praktijk}
+\end{oefeningen}
+\end{alleenvoor}

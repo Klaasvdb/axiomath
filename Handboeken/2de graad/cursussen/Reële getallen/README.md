@@ -1,12 +1,12 @@
 # Reële getallen: bron
 
-Bron van het handboek Algebra/Reële getallen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Algebra/Reële getallen van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Van rationale naar reële getallen | `hoofdstukken/01-reele-getallen.tex` | 1-5 |
-| 2. Machten met gehele exponenten | `hoofdstukken/02-machten.tex` | 1-5 |
-| 3. Vierkantswortels (pakket 1-4), Vierkants- en derdemachtswortels (pakket 5) | `hoofdstukken/03-vierkantswortels.tex` | 1-5 |
+| 1. Van rationale naar reële getallen | `hoofdstukken/01-reele-getallen.tex` | 1-7 |
+| 2. Machten met gehele exponenten | `hoofdstukken/02-machten.tex` | 1-7 |
+| 3. Vierkantswortels (pakket 1-4, 6-7), Vierkants- en derdemachtswortels (pakket 5) | `hoofdstukken/03-vierkantswortels.tex` | 1-7 |
 
 De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de eigen macro's in `notatie.tex`: `\getallenas`, `\getallenasleeg`, `\aspunt` voor getallenassen in TikZ, `\abs` en `\Abs` voor de absolute waarde (zodat een minteken na de streep geen aftrekking wordt), `\N`, `\Z`, `\Q`, `\R`, en `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij` uit Integralen.
 
@@ -68,6 +68,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Hoofdstuk 3.** Pakket 5: na het voorbeeld met de toegevoegde staan nu een werkwijze en een korte oefening (`h3-toegevoegd`), zoals bij elk ander onderdeel. De afleiding van de productregel staat op een eigen regel (ze brak over twee regels). In de grafiek van $x^2 = a$ overlapten de labels $-3$ en $-\sqrt5$: alleen $\pm1$ en $\pm\sqrt5$ blijven.
 - **Nagerekend:** 502 controles met SymPy en Python (scratchpad, niet in de repo): 265 deelvragen automatisch uit de LaTeX van opgave en antwoord (machten, wortels, breuken, repeterende decimalen), de rest met een eigen berekening per oefening (decimale vormen en perioden, begrensd of repeterend, ordenen, afronden op beduidende cijfers, grootteordes, contexten, vergelijkingen), en de getallen in de voorbeelden, de tabellen en de figuren (ook de plaats van de lengtes op de as met grootteordes). Eén fout gevonden (voorbeeld 8 hierboven); alle antwoorden in de oefeningenbank klopten.
 - Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 5, 6 en 7 in pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024), met dezelfde nummers als in de doorstroom. Pakket 1-5 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor. Pakket 6 en 7 hebben dezelfde leerstof; ze verschillen alleen in de eigen opdrachten en de praktijkopdracht.
+
+| Hoofdstuk | Wat D/A van pakket 1 overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|
+| 1. Van rationale naar reële getallen | een breuk als decimaal getal (begrensd, repeterend), $\sqrt2$ met de tabel, de reële getallen, $\sqrt2$ met de passer, ordenen, de absolute waarde | eigen probleem (de schoor in een vierkant kader); het omgekeerde (begrensd of repeterend is rationaal) zonder techniek; *Breuken in de praktijk* (recept omrekenen, pas op het einde afronden); geen bewijs maar breuken die dicht bij $\sqrt2$ komen ($\tfrac75$ tot $\tfrac{99}{70}$); *Tussen twee grenzen* (tolerantie); de afwijking als absolute waarde (koelcel) | 2, 8, 20, 6 |
+| 2. Machten met gehele exponenten | natuurlijke, nul en negatieve exponenten, de regels voor product, quotiënt, macht van een macht en macht van een product, wetenschappelijke notatie, grootteorde, beduidende cijfers | eigen probleem (de foto's van een camera); groei door verdubbelen (bacteriën); *Machten van 10 en voorvoegsels* (giga tot nano); de voorbeelden van de rekenregels met machten van 10 en eenheden (zelfde labels); de rekenmachine en het rekenblad (E-notatie); *Afronden in de praktijk* (naar boven of naar beneden); geen macht van een quotiënt en geen lange uitdrukkingen met letters | 2, 12, 23 (pakket 7: 24), 8 |
+| 3. Vierkantswortels | de vierkantswortel, schatten, $x^2 = a$, de regels voor een product en een quotiënt, geen regel voor een som | eigen probleem (A4, A3 en 141 % op de kopieermachine); bij $x^2 = a$ alleen de positieve oplossing in een context; in plaats van sectie 3 (vereenvoudigen, optellen, vermenigvuldigen, de noemer wortelvrij) een eigen sectie 3 *Vierkantswortels in de praktijk*: formules met een wortel (straal uit oppervlakte, diagonaal $\sqrt{l^2 + b^2}$, met de rekenmachine en `=WORTEL()`) en vergroten en verkleinen (oppervlakte maal $k$, lengtes maal $\sqrt k$); de Praktijkopdracht | 2, 8, 13 + praktijkopdracht, 6 |
+
+Elk hoofdstuk heeft een eigen D/A-probleem met één keer *Terug naar het probleem*, een Start, korte oefeningen, Opdrachten (een deel voor 6 en 7 samen en een deel per pakket), Test jezelf met een herhaalschema met alleen D/A-labels en, in de zelfstudieversie, een eigen samenvatting. Geen Koppel. De leerkrachtenversie heeft per hoofdstuk de doelen (`\doelen`) en een noot over de link met de praktijkvakken en differentiatie. Handboek 45 pagina's, leerkrachtenversie 49, zelfstudie 51 (pakket 6 en 7).
+
+### Keuzes
+
+- **Zelfde hoofdstukken, eigen D/A-delen.** D/A neemt over wat zonder bewijs al in pakket 1 staat. Wat D/A niet krijgt, staat in `\begin{alleenvoor}{1,2,3,4,5}` (of inline `\alleenvoor{1,2,3,4,5}{...}`), wat alleen D/A krijgt in `\alleenvoor{6,7}`. In de YAML hebben de oefeningen die D/A niet krijgt `pakketten: [1, 2, 3, 4, 5]`; die in een blok voor 1-5 staan, hoefden niet te veranderen. Varianten met hetzelfde `id` staan als aparte items met `pakketten: [6, 7]`: `h1-start-1`, `h1-verken`, `h2-product`, `h2-quotient`, `h2-machtmacht`, `h2-t2`, `h3-t2`, `h3-t7`. Ook de voorbeelden van de rekenregels in H2 hebben in D/A hetzelfde label (`vb:h2-product` enz.), zodat verwijzingen blijven werken.
+- **Geen bewijs, wel aanschouwelijk.** Dat $\sqrt2$ geen breuk is, toont een tabel met breuken waarvan het kwadraat telkens 1 verschilt van wat nodig is; het bewijs van de Grieken wordt genoemd, niet gegeven. Pythagoras is in D/A nog niet gezien (Driehoeksmeting valt in het 4de jaar): de schoor volgt uit een oppervlakte, en $d = \sqrt{l^2 + b^2}$ wordt in H3 als formule gegeven.
+- **Wat het D/A-leerplan niet vraagt, valt weg:** repeterend naar breuk, het kenmerk met priemfactoren, de dichtheid (een getal ertussen), de bewijzen, en in H3 het vereenvoudigen, het optellen van gelijksoortige wortels en de noemer wortelvrij maken. Het D/A-leerplan noemt bij LPD 7 de rekenregels en eigenschappen zonder de wenken over vereenvoudigen en de noemer.
+- **Wat het D/A-leerplan anders of extra vraagt:** meer contexten uit de richting, afronden en schatten met de rekenmachine, de wetenschappelijke notatie als toepassing; LPD 6 ook zonder context (de kale opgaven blijven).
+- **Contexten:** gedeeld voor 6 en 7 (recepten, verf, tegels, bussen, de kopieermachine, bacteriën), en eigen opdrachten per pakket. Pakket 6: temperaturen in een grootkeuken, *3 voor 2*, hoogtes op een rondreis, korting op korting, foto's afdrukken, gist en schimmel, prijzen die stijgen, een perceel omheinen, de lichaamsoppervlakte, een tafelkleed, een grotere taartvorm. Pakket 7: een tolerantie op een werktekening, duim en millimeter, de schaal van een bouwplan, de tolerantie van een weerstand, de wet van Ohm, toleranties in micrometer, printers en 3D-printers, de uitzetting van staal, een kader haaks zetten, de effectieve spanning, een remspoor, de diameter van een draad.
+- **Praktijkopdracht:** één per pakket, `h3-praktijk` als laatste `\opdrachtsectie` van hoofdstuk 3 (twee items met hetzelfde `id`, `pakketten: [6]` en `[7]`), op een eigen pagina. Pakket 6: een receptie voor 150 gasten. Pakket 7: een stalen poort. Ze gebruiken de leerstof van de drie hoofdstukken.
+- **Pakket 1-5 ongewijzigd:** lege regels en commentaar staan binnen de `alleenvoor`-blokken, zodat `gen/` van pakket 1-5 byte voor byte gelijk blijft. De titel van H3 kreeg `\alleenvoor{1,2,3,4,6,7}`, anders was hij leeg in D/A.
+
+### Na te kijken
+
+- **Tekst en niveau:** eerste versie, door een leerkracht D/A na te lezen, vooral of sectie 1.1 (decimale vormen met de resten) en de rekenregels in sectie 2.2 niet te zwaar zijn, en of D/A de leerstof van pakket 1 die bleef (de dichtheid valt weg, de getallenverzamelingen niet) echt nodig heeft.
+- **Kernvaardigheden 3de jaar** drilt in pakket 6-7 nog repeterend naar breuk, vereenvoudigen, optellen van wortels en de noemer wortelvrij: dat ziet D/A in dit handboek niet meer. Af te stemmen in die bron.
+- **Studiewijzers en lestijden:** de D/A-hoofdstukken hebben nog geen lestijden in `Studiewijzers/lestijden.yaml`.
+- **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de massa van een gistcel ($6 \cdot 10^{-11}$ g), de norm van $10^5$ bacteriën per gram en de verdubbeltijd van 20 minuten, de formules voor de lichaamsoppervlakte en het remspoor, de uitzettingscoëfficiënt van staal, de toleranties (scharnierpennen, diagonalen van een kader).
+- **ICT-instructies:** de toetsen (`EE`, `(-)`) en `=WORTEL()` verschillen per rekenmachine en rekenblad; niet getest.
+- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. Geen oefenbundel.
+
+### Controle
+
+Elk nieuw getal in de tekst, de opgaven, antwoorden en uitwerkingen is nagerekend met een eigen Python-script (88 controles: recepten, de breuken bij $\sqrt2$, toleranties en afwijkingen, machten en voorvoegsels, de camera, de formules met een wortel, de A-formaten en de twee praktijkopdrachten). Pakket 1-7 zijn gebouwd (handboek, oplossingen, leerkracht, zelfstudie, voor 6 en 7 ook de leerkrachtenversie met de doelen van GO!) zonder fouten of ongedefinieerde verwijzingen; enige Overfull: 0,6 pt op de pagina *Zo werk je met dit boek* (gedeeld, ook in pakket 1). `gen/`, de oplossingen en de inhoudstafel van pakket 1-5 zijn na het werk vergeleken met een kopie van ervoor: geen verschil. De pagina's zijn bekeken als PNG: alle pagina's van de handboeken van pakket 6 en 7, de noten in de leerkrachtenversie en de uitgewerkte oplossingen.
 
 ## Na te kijken
 

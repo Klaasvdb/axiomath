@@ -1,19 +1,21 @@
 # Kansrekenen: bron voor alle pakketten
 
-De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Kansrekenen, voor pakket 1-4 van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026), nog na te lezen door een leerkracht.
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Kansrekenen, voor pakket 1 tot 4 (doorstroom) en 5 tot 8 (dubbele finaliteit, D/A) van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026) voor pakket 1-4 en eerste versie (8 december 2026) voor pakket 5-8, nog na te lezen door een leerkracht.
 
-| Hoofdstuk | Bestand | Pakket 1, 2, 3 | Pakket 4 |
-|---|---|---|---|
-| Kans | `hoofdstukken/01-kans.tex` | hoofdstuk 1, zonder combinaties, met een simulatie op een rekenblad (LPD 17, 29, 35); pakket 3 met het bewijs van de algemene somregel | hoofdstuk 1 (LPD 48) |
-| Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | hoofdstuk 2, zonder de kanswetten als theorie | hoofdstuk 2 (LPD 48) |
-| Toevalsvariabelen | `hoofdstukken/03-toevalsvariabelen.tex` | niet | hoofdstuk 3 (wenken bij LPD 49) |
-| De binomiale verdeling | `hoofdstukken/04-binomiale-verdeling.tex` | niet | hoofdstuk 4 (LPD 49) |
+| Hoofdstuk | Bestand | Pakket 1, 2, 3 | Pakket 4 | Pakket 5-8 (D/A) |
+|---|---|---|---|---|
+| Kans | `hoofdstukken/01-kans.tex` | hoofdstuk 1, zonder combinaties, met een simulatie op een rekenblad (LPD 17, 29, 35); pakket 3 met het bewijs van de algemene somregel | hoofdstuk 1 (LPD 48) | hoofdstuk 1, met eigen D/A-delen (LPD 10, 19, 13, 19) |
+| Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | hoofdstuk 2, zonder de kanswetten als theorie | hoofdstuk 2 (LPD 48) | niet |
+| Boomdiagrammen | `hoofdstukken/02-boomdiagrammen.tex` | niet | niet | hoofdstuk 2 (alleen D/A) |
+| Toevalsvariabelen | `hoofdstukken/03-toevalsvariabelen.tex` | niet | hoofdstuk 3 (wenken bij LPD 49) | niet |
+| De binomiale verdeling | `hoofdstukken/04-binomiale-verdeling.tex` | niet | hoofdstuk 4 (LPD 49) | niet |
 
 De afstemming op de leerplannen en de verschillen per pakket staan in de README van elk pakket:
 
 - [pakket 1 (Basis)](<../../1 Grieks-Latijn, Humane, Latijn-Moderne, Moderne talen (Basis)/Data en onzekerheid/Kansrekenen/README.md>), met de tabel van de verschillen met pakket 4;
 - [pakket 2 (B+S)](<../../2 Economie-Moderne talen (B+S)/Data en onzekerheid/Kansrekenen/README.md>) en [pakket 3 (B+S')](<../../3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Data en onzekerheid/Kansrekenen/README.md>), die pakket 1 volgen;
-- [pakket 4 (B+S'')](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Data en onzekerheid/Kansrekenen/README.md>), met de afbakening per hoofdstuk.
+- [pakket 4 (B+S'')](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Data en onzekerheid/Kansrekenen/README.md>), met de afbakening per hoofdstuk;
+- [pakket 5 (D/A Basis)](<../../5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Data en onzekerheid/Kansrekenen/README.md>), [6 (D/A B+S)](<../../6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Data en onzekerheid/Kansrekenen/README.md>), [7 (D/A B+S')](<../../7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Data en onzekerheid/Kansrekenen/README.md>) en [8 (D/A B+S'')](<../../8 Biotechnologische en chemische technieken (D-A B+S'')/Data en onzekerheid/Kansrekenen/README.md>): de keuzes voor D/A staan hieronder, in *Dubbele finaliteit*.
 
 Eigen macro's in `notatie.tex`: `\compl`, `\gegeven`, `\E`, `\Var`, `\R`, `\N`, `\Comb`, `\km`, `\staaf`; de TikZ-stijlen `tak`, `blad`, `kanslabel` en `verz`; en uit Integralen `\naast`, `\figuren`, `metgrafiek`, `stappenbreed` en `stappenvrij`. Geen prenten.
 
@@ -35,3 +37,39 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Eén voorbeeld, één opgave:** enkele voorbeelden stellen twee of drie vragen bij dezelfde situatie (som 7 en som minstens 10, voorbeeld *frequentie*, het kiemen van zaadjes in H4). Splitsen kost telkens een halve pagina.
 - **Halve pagina's die blijven:** het einde van een hoofdstuk (de laatste testvragen met *Fout? Herhaal*: H1 in pakket 1-3, H2 in pakket 4) en ruimte boven een voorbeeld dat niet breekt (bv. H2, *Onafhankelijke gebeurtenissen*).
 - De punten onder "Na te kijken" in de README's van de pakketten blijven open.
+
+## Dubbele finaliteit (pakket 5-8)
+
+Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 10 in pakket 5 (III-Wis-da), LPD 19 in pakket 6 en 8 (III-WisS-da, III-WisS''-da) en LPD 13 in pakket 7 (III-WisS'-da). Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
+
+| Hoofdstuk | Secties | Voorbeelden | Oefeningen per pakket (start, kort, opdrachten, test) |
+|---|---|---|---|
+| 1. Kans | uitkomsten en gebeurtenissen; de wet van Laplace (rooster, tabel); relatieve frequentie (een kans schatten, verwacht aantal, de wet van de grote aantallen, simuleren met een rekenblad of GeoGebra, terug naar het probleem); rekenregels (grenzen, somregel voor onverenigbare gebeurtenissen, complementregel) | 11 | 2, 13, 21, 7 (pakket 8: 20 opdrachten) |
+| 2. Boomdiagrammen | kansen in een boomdiagram (de kans op een pad, meerdere paden, rekenen met aantallen); herhalen en betrouwbaarheid (onafhankelijke stappen, minstens één met een simulatie, in serie en parallel, terug naar het probleem); in pakket 6 en 8 de Extra tellen zonder herhaling en kruistabellen | 7 (pakket 5 en 7), 9 (6 en 8) | 2, 7, 14, 5 (pakket 5 en 7) of 2, 9, 16, 7 (6 en 8), met de praktijkopdracht |
+
+Elk hoofdstuk heeft een eigen D/A-probleem met één keer *Terug naar het probleem*: een bakker die bij een dubbel met twee dobbelstenen een koffiekoek geeft (H1), alarmen in de koelcel van een ziekenhuisapotheek (H2). Daarbij een Start, korte oefeningen, Opdrachten, Test jezelf met herhaalschema (alleen D/A-labels) en, in de zelfstudieversie, een opdracht voor een eigen samenvatting. Geen Koppel. De leerkrachtenversie heeft per hoofdstuk de doelen (`\doelen` met `\alleenvoor` per pakket) en een noot over de link met de praktijkvakken en differentiatie. Handboek: 33 (pakket 5 en 7) of 35 pagina's (6 en 8); leerkrachtenversie 38 of 41.
+
+### Keuzes
+
+- **Hoofdstuk 1 uit de bron van pakket 1-4, hoofdstuk 2 apart.** D/A neemt uit `01-kans.tex` over wat zonder bewijzen al in pakket 1 staat: gebeurtenissen, Laplace met een rooster, relatieve frequentie, de wet van de grote aantallen, de simulatie op een rekenblad, de grenzen, de somregel voor onverenigbare gebeurtenissen en de complementregel. Daarvoor werd `\alleenvoor{1,2,3}` op die plaatsen uitgebreid met 5-8, en `pakketten:` in de YAML ook. Wat D/A niet krijgt, staat nu in `\begin{alleenvoor}{1,2,3,4}`: het probleem van de Méré, de punaise, de bewijzen, de algemene somregel, de Koppel en enkele opgaven. `02-voorwaardelijke-kans.tex` vraagt de formele voorwaardelijke kans, de totale kans en Bayes; die vallen buiten het leerplan D/A. Daarom is er een eigen `02-boomdiagrammen.tex` (labels met `hb-`), die alleen in `handboek.tex` van 5-8 staat.
+- **Eigen D/A-stukken in hoofdstuk 1** (in `\begin{alleenvoor}{5,6,7,8}`): het probleem van de bakker met een rooster, een voorbeeld met een tabel (bloembollen), de kiemkracht met het verwachte aantal, een werkwijze voor de simulatie met `AANTAL.ALS` en in GeoGebra (`Sequence`, `RandomBetween`, `CountIf`), het complement met een voorbeeld uit een controle (zakjes chips), de regels eerst in woorden, en een eigen samenvatting voor zelfstudie. Varianten met hetzelfde `id` (`h1-start-1`, `h1-minstens`) staan als aparte items met andere `pakketten:`.
+- **Hoofdstuk 2:** de productregel langs een pad, de somregel voor paden, rekenen met aantallen (*welk deel van de alarmen is terecht?* zonder formule), onafhankelijke stappen, *minstens één* met het complement en een simulatie, in serie en parallel. Geen combinaties, geen formele voorwaardelijke kans, geen totale kans, geen Bayes, geen toevalsvariabelen.
+- **Extra voor GO!** (sectie 2.3, `\begin{alleenvoor}{6,8}`): tellen zonder herhaling ($n \cdot (n-1) \cdots$, $n!$) en kansen uit een kruistabel, met `hb-tellen`, `hb-kruistabel`, de opdrachten `hb-o26` en `hb-o27` en de testvragen `hb-t6` en `hb-t7`. Het KOV-leerplan vraagt het niet, GO! wel (doel A bij WD3_06.03, voor de STEM-richtingen van pakket 6 en voor Biotechnologische en chemische technieken in pakket 8; zie `Ontwerp/koepels.md`). De noot voor de leerkracht zegt wat je overslaat als je het niet kiest.
+- **Contexten:** gemengd uit de richtingen van alle D/A-pakketten, met echte eenheden. Eigen opdrachten per pakket (`pakketten:` in de YAML): 5 ziekenhuisinfecties, strafschoppen, een rad met kortingen, een screening, overboeking in een restaurant, een wondinfectie; 6 zekeringen, een alarmcode, foutcodes in een logbestand, een productielijn met drie machines, beton storten op een werf, de uitval van een server; 7 een A/B-test, een lootbox, brillenglazen, een legendarisch item, van vertoning naar aankoop, een fout in een lens; 8 een kruising met een roosterdiagram, petrischalen, een sneltest, contaminatie bij het pipetteren, twee nakomelingen van een kruising.
+- **Praktijkopdracht:** één per handboek, `hb-praktijk` als laatste `\opdrachtsectie` van hoofdstuk 2 (vier items met elk één pakket). Pakket 5: een zaaiplan voor een kwekerij. Pakket 6: hoe betrouwbaar is de webshop? (serie, parallel en kosten). Pakket 7: een A/B-test voor een advertentie. Pakket 8: een kruising in het labo met een testkruising. Elk met een simulatie op een rekenblad.
+- **Pakket 1-4 ongewijzigd:** lege regels en commentaar staan binnen de `alleenvoor`-blokken, zodat `gen/` van pakket 1-4 byte voor byte gelijk blijft.
+
+### Na te kijken
+
+- **Tekst en niveau:** eerste versie, door een leerkracht D/A na te lezen, vooral of hoofdstuk 1 (dat veel van pakket 1 overneemt, met venndiagrammen en verzamelingen) niet te zwaar is voor pakket 5, en het tempo van sectie 2.2.
+- **ICT-instructies:** de formules voor Excel/LibreOffice (`ASELECT`, `ASELECTTUSSEN`, `AANTAL.ALS`) en GeoGebra zijn niet in de software getest.
+- **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de alarmen in een koelcel (96 %, grens 1 op 10 000), de screening en de sneltest (`hb-o20`, `hb-o32`), de kiemkracht en de prijzen van de kwekerij (praktijkopdracht 5), de storingskansen van de webshop (praktijkopdracht 6), de klik- en aankoopkansen (praktijkopdracht 7, `hb-o29`).
+- **Gelijkaardige contexten:** in pakket 7 komt de lootbox in H1 (`h1-o47`) en H2 (`hb-o28`) terug, en de A/B-test in `h1-o46` en de praktijkopdracht; in pakket 8 de kruising $Aa \times Aa$ in `h1-o49`, `hb-o34` en de praktijkopdracht. Dat is bewust een lijn door het boek, maar het kan eentonig zijn.
+- **Leerkrachtenversie met GO!:** ook gebouwd voor pakket 5 en 6.
+- **Bladspiegel:** halve pagina's aan het einde van een sectie (een sectie begint op een nieuwe pagina) en voor een voorbeeld dat niet breekt. Eén Overfull van 0,6 pt op de titelpagina. In de zelfstudieversie staat de samenvatting van H1 alleen op een pagina.
+- **Het rooster bij voorbeeld 4 van H1** (gedeeld met pakket 1-4): `grid` tekent de lijnen met een stap van 1 cm, terwijl de vakjes 0,48 cm zijn, dus de rasterlijnen vallen niet op de randen van de vakjes. Niet aangepast, omdat pakket 1-4 niet mochten veranderen; het rooster van de bakker (alleen D/A) tekent de lijnen wel per vakje.
+- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. Geen oefenbundel.
+
+### Controle
+
+Elk getal in de nieuwe tekst, opgaven, antwoorden en uitwerkingen is nagerekend met een eigen Python-script met exacte breuken (`fractions`), en de schommelingen bij de simulaties (de koffiekoeken van de bakker, de kwekerij, de storingsdagen, het verschil in kliks, de kruising) met de binomiale verdeling. Alle acht pakketten zijn gebouwd (handboek, numerieke en uitgewerkte oplossingen, leerkracht, zelfstudie, en voor pakket 5 en 6 de leerkrachtenversie met de doelen van GO!) zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt. `gen/` van pakket 1-4 is na het werk vergeleken met een kopie van ervoor: geen verschil. De pagina's zijn bekeken als PNG: alle pagina's van het handboek van pakket 6 en de noten in de leerkrachtenversie, steekproeven van 5, 7 en 8 (met hun eigen opdrachten en praktijkopdracht), de zelfstudie en de antwoorden.
