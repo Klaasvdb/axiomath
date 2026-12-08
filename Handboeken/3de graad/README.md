@@ -19,7 +19,7 @@ Deze tabel volgt KOV en noemt alleen de richtingen waarvoor de handboeken eerst 
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering en Exponentiële en logaritmische functies hebben een eerste versie (pakket 5-8), Tweedegraadsfuncties ook (pakket 6 en 8), Vectoren (pakket 6-8), Goniometrische functies (pakket 5-8) en Kansrekenen (pakket 5-8); de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
+Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering en Exponentiële en logaritmische functies hebben een eerste versie (pakket 5-8), Tweedegraadsfuncties ook (pakket 6 en 8), Vectoren (pakket 6-8), Goniometrische functies (pakket 5-8), Kansrekenen (pakket 5-8) en Statistiek (pakket 5-8); de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
 
 | Pakket | Leerplan | Richtingen | Graaduren | Decreet |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en v
 - **Vectoren** (pakket 6-8). Vectoren in het vlak: som, veelvoud, norm en componenten, in toepassingen (krachten, verplaatsingen).
 - **Goniometrische functies.** De sinusfunctie vanuit de goniometrische cirkel (radialen, verwante hoeken), de algemene sinusfunctie *a · sin[b(x − c)]*: periode, amplitude, faseverschuiving. Keuze in pakket 5.
 - **Kansrekenen.** Kansen met boomdiagrammen en de wet van Laplace, relatieve frequentie en kans.
-- **Statistiek.** Steekproeven en representativiteit, samenhang en causaliteit, de normale verdeling als model, het spreidingsdiagram (pakket 8).
+- **Statistiek.** Steekproeven en representativiteit, samenhang en causaliteit, de normale verdeling als model, het spreidingsdiagram (pakket 8; in pakket 6 een Extra, voor GO! leerstof in de STEM-richtingen).
 
 **Eén bron.** Waar de leerstof overeenkomt met de doorstroom (Exponentiële en logaritmische functies, Goniometrische functies, Kansrekenen, Statistiek), gebruikt een D/A-pakket dezelfde bron in `cursussen/` en kiest het met `\cursushoofdstukken` en `\alleenvoor{5,6,7,8}` wat erin komt. Functies en verandering, Tweedegraadsfuncties en Vectoren krijgen een eigen bron. De motieven op de voorkant komen van de verwante handboeken. Functies en verandering heeft een eigen motief: Monet, *Waterlelies*, met de koorde Δy/Δx.
 
