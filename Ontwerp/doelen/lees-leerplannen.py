@@ -30,6 +30,8 @@ KOV = [
     ("II-WisS'-d", "B+S'", 2, "juni 2024", "b3d34d48-4fdb-4bd4-b93f-01b723a5a454/attachments/II-WisS'-d_oktober_24.pdf"),
     ("II-WisS-d", "B+S", 2, "oktober 2024", "0f8420af-1119-4904-8320-6a3eac1058d6/attachments/II-WisS-d_oktober_24.pdf"),
     ("II-WisS''-d", "B+S''", 2, "oktober 2024", "88330b3d-a190-4056-8c5a-0ef2fb41ac56/attachments/II-WisS''-d_oktober_24.pdf"),
+    ("II-Wis-da", "D/A Basis", 2, "januari 2024", "dcdd4e3b-ac91-49a1-8f24-9eee64aa1469/attachments/II-Wis-da_januari_24.pdf"),
+    ("II-WisS-da", "D/A B+S", 2, "oktober 2024", "0825b9ce-1cca-4c71-867e-a13f92f2890a/attachments/II-WisS-da_oktober_24.pdf"),
     ("III-Wis-d", "Basis", 3, "oktober 2024", "bdbad52f-baf1-454b-994e-b09968ee8760/attachments/III-Wis-d_oktober_24.pdf"),
     ("III-WisS-d", "B+S", 3, "oktober 2024", "20ce7821-4a70-4e60-9160-eadf2d34de5c/attachments/III-WisS-d_oktober_24.pdf"),
     ("III-WisS'-d", "B+S'", 3, "oktober 2024", "e4a12b53-39e7-47ed-b024-570a30bdfd32/attachments/III-WisS'-d_oktober_24.pdf"),
