@@ -2,7 +2,7 @@
 
 Cursus voor pakket 4 (B+S''), leerplandoelen 26-30, volgens de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md). De opmaak en de bouwscripts zijn gedeeld: zie [Opmaak/README.md](../../../../../Opmaak/README.md). Alle opgaven, contexten en figuren zijn eigen werk.
 
-**Bron:** de hoofdstukken, oefeningen, `notatie.tex` en afbeeldingen staan één keer voor alle pakketten in [cursussen/Limieten en afgeleiden/](<../../../cursussen/Limieten en afgeleiden/>). Wat maar voor sommige pakketten geldt, staat daar in `\alleenvoor` (zie [Opmaak/pakketten.py](<../../../../../Opmaak/pakketten.py>)). Deze map kiest de hoofdstukken in `handboek.tex`.
+**Bron:** de hoofdstukken, oefeningen, `notatie.tex` en afbeeldingen staan één keer voor alle pakketten in [cursussen/Limieten en afgeleiden/](<../../../cursussen/Limieten en afgeleiden/>). Wat maar voor sommige pakketten geldt, staat daar in `\alleenvoor` (zie [Opmaak/pakketten.py](<../../../../../Opmaak/pakketten.py>)). Deze map kiest de hoofdstukken in `handboek.tex`. De oefenbundel (sinds 15 dec 2026) staat in de bron; wat erin staat en wat na te kijken is, staat in de [README van de bron](<../../../cursussen/Limieten en afgeleiden/README.md>).
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Cursus voor pakket 4 (B+S''), leerplandoelen 26-30, volgens de [ontwerpregels](.
 
 De verdeling van de leerstof over de afzonderlijke doelen 26 tot 30 is nog na te kijken met de leerplantekst.
 
-**Tweede versie** (2 december 2026): ontwerpregels, figuren en oefeningen nagerekend. De bron heeft geen eigen README; wat veranderde, staat hier. Het handboek telt 92 pagina's (was 94), de leerkrachtenversie 100 en de zelfstudieversie 102. Behouden en mee nagekeken: de drie schetsen bij de tekenwissel van $f'$ en de sectie over de regel van de l'Hôpital (1 dec 2026).
+**Tweede versie** (2 december 2026): ontwerpregels, figuren en oefeningen nagerekend. De bron had toen geen eigen README; wat veranderde, staat hier. Het handboek telt 92 pagina's (was 94), de leerkrachtenversie 100 en de zelfstudieversie 102. Behouden en mee nagekeken: de drie schetsen bij de tekenwissel van $f'$ en de sectie over de regel van de l'Hôpital (1 dec 2026).
 
 - **Ontwerpregels.** Elke sectie begint nu met een vraag (1.2, 1.3, 1.4, 2.2, 2.4, 3.2, 3.3, 4.2, 4.3, 4.4); *Afgeleide van de sinus* begon met een kader. H4: het voorbeeld bij l'Hôpital met twee limieten is gesplitst in twee voorbeelden (`vb:h4-hopital` en `vb:h4-hopital-twee`), en de waarschuwing over $\frac{\sin x}{x}$ spreekt de voorbeelden en opdrachten niet meer tegen: de regel mag niet dienen om $\lim \frac{\sin x}{x} = 1$ te *bewijzen* (cirkelredenering), wel om ermee te rekenen. De vraag aan het begin van 4.1 (*ligt de grootste waarde van $10x - x^3$ in 2?*) kreeg een antwoord, als deelvraag d van `h4-stijgen`. De noot bij l'Hôpital begint met `\doelen`. Notatie: $\lim_{x \to 0^+}$ werd `\limr{x}{0}` (`h4-o29`).
 - **Oefeningen.** Nagerekend met SymPy: 87 limieten en 135 afgeleiden automatisch uit de LaTeX van opgave en antwoord, de rest (afgeronde waarden, contexten, extrema, raaklijnen, tabellen in de leerstof) met een eigen berekening. Geen fout antwoord gevonden. Verbeterd: de uitwerking van `h1-o9` (om $0{,}46$ te besluiten is $g(0{,}455)$ nodig), een tikfout in `h1-o27`, de halveermethode in voorbeeld 18 en `h1-continu` (begint nu bij een interval). Testvraag `h3-t6` gebruikte hetzelfde model als het probleem van H3 ($50(1 - \e^{-0{,}2t})$): nu $60(1 - \e^{-0{,}25t})$. Korte oefeningen: `h1-continu` en `h1-tws` vroegen twee keer naar $\frac1x$ en de tussenwaardestelling (al in de leerstof en in `h1-o22`); de deelvraag over een punt ernaast staat nu bij `h1-continupunt`, `h1-o22` c vraagt naar een tussenliggende waarde. Geen id's gewijzigd.
@@ -41,7 +41,10 @@ De PDF's staan niet in git maar bij de [release](https://github.com/Klaasvdb/axi
 
 ```
 python Opmaak/maak-pdf.py "4/Analyse/Limieten en afgeleiden"
+python Opmaak/maak-pdf.py "4/Analyse/Limieten en afgeleiden" --versie oefenbundel
 ```
+
+De tweede regel bouwt alleen de oefenbundel: `oefenbundel.pdf` (door elkaar), `oefenbundel - gesorteerd.pdf` en `oefenbundel - antwoorden.pdf`.
 
 ## Afbakening
 

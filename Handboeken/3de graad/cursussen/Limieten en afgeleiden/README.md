@@ -1,0 +1,38 @@
+# Limieten en afgeleiden: bron
+
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`), de oefenbundel (`oefenbundel/`) en `notatie.tex` van de cursus Limieten en afgeleiden, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Alleen pakket 4 (B+S'') gebruikt deze bron: er staat geen `\alleenvoor` in en geen veld `pakketten:`. De afbakening, de afstemming op het leerplan en wat na te kijken is in het handboek, staan in de [README van pakket 4](<../../4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Analyse/Limieten en afgeleiden/README.md>).
+
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 142 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-limieten.yaml` (Limieten en continuïteit) | hoofdstuk 1: 207 | 107/84/16 | 16 |
+| `02-afgeleide.yaml` (De afgeleide) | hoofdstuk 2: 219 | 113/87/19 | 15 |
+| `03-kettingregel.yaml` (De kettingregel) | hoofdstuk 3: 170 | 66/89/15 | 13 |
+| `04-toepassingen.yaml` (Toepassingen van afgeleiden) | hoofdstuk 4: 130 | 53/66/11 | 10 |
+| `gemengd.yaml` | 99 | 30/60/9 | 11 |
+| **Totaal** | **825** | **369/386/70** | |
+
+De getallen zijn deelvragen (een drill met `meng:` telt per deelvraag).
+
+Keuzes:
+
+- **Limieten echt oefenen.** Hoofdstuk 1 heeft de meeste drill: een reeks *Bereken.* (`meng: limieten`) met invullen, ontbinden, de toegevoegde, eenzijdige en oneindige limieten, limieten in oneindig, eerst op één noemer en lastige limieten. Daarnaast: limieten aflezen op een grafiek, rekenregels, de definitie met $\varepsilon$ en $\delta$, asymptoten en perforaties, continuïteit (ook met een parameter) en de tussenwaardestelling met de halveermethode. Limieten komen terug in hoofdstuk 3 (met $\frac{\sin x}{x}$), hoofdstuk 4 (de regel van de l'Hôpital) en Gemengd.
+- **Drill door elkaar.** Oefeningen met dezelfde `meng:`-sleutel gaan in een hoofdstuk door elkaar: `limieten` (hoofdstuk 1, 3, 4 en Gemengd), `asymptoten` (hoofdstuk 1), `afleiden` (hoofdstuk 2 *Bereken de afgeleide.*, hoofdstuk 3 en Gemengd *Leid af.*), `extrema` en `holbol` (hoofdstuk 4).
+- **Thema's.** Tien tot zestien per hoofdstuk, meer dan in Afgeleiden: de drill draagt de naam van de methode (*Onbepaalde vorm: ontbinden*, *Productregel*, *Meer lagen*, ...), zodat de gesorteerde versie toont welke techniek je oefent.
+- **Gemengd** combineert de hoofdstukken: een limiet herkennen als een afgeleide, raaklijnen met de kettingregel, twee volledige functieonderzoeken ($\frac{\ln x}{x^2}$ en $\frac{\e^x}{x - 1}$), continu en afleidbaar met parameters, $\e^{-x}\sin x$ (een functie die uitdooft), contexten, waar of niet waar, fouten en denkopgaven. `hoofdstukken:` zegt wat elke oefening nodig heeft.
+- **Contexten** met verzonnen gegevens: een lens, een appel die valt, een vijver, een energieleverancier, een thermos, een duikster, een museum, een ballon, een zonnebloem, een fietsband, een medicijn, de daglengte, jodium-131, een rimpel in het water, een ladder, een goot, een affiche, een chocolatier, een kegelvormige beker, een fietsverhuur, een kart, een ovenschotel en waterlelies.
+- **Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank van het handboek, of uit de oefenbundel en de oefeningenbank van Afgeleiden (nagekeken met een script). Contexten die te dicht bij Afgeleiden lagen (een modelraket, een kop koffie, het punt van een grafiek het dichtst bij een punt), zijn vervangen.
+- **Antwoorden** kort (eindresultaat met een korte reden), afgerond zoals de vraag zegt.
+
+Nagerekend met SymPy (scripts in de scratchpad, niet in de repo): 801 van de 825 deelvragen automatisch uit de LaTeX van opgave en antwoord. Dat zijn limieten (ook eenzijdig en in oneindig, met een numerieke controle), asymptoten en perforaties, afgeleiden en tweede afgeleiden, raaklijnen, extrema, tekenverloop, hol en bol, buigpunten, grootste en kleinste waarde, tussenwaarden en de halveermethode, $\delta$ bij $\varepsilon$ en de getallen in de ketens. De 24 andere (bewijzen, uitleg, een schets) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen in elk antwoord) ving 631 van de 745 mutaties. Hij vond een gat: een afgeleide vóór de tekentabel (*$f'(x) = \ldots$: stijgt op ...*) werd niet nagekeken. Dat gebeurt nu wel. De andere gemiste mutaties zitten in de uitleg bij een antwoord dat wel nagekeken is (de reden bij waar of niet waar, een tussenstap).
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- of de contexten realistisch genoeg zijn (vooral de kart, de chocolatier en de waterlelies);
+- de verdeling over de niveaus: 70 van de 825 deelvragen op niveau 3, iets minder dan een op tien;
+- of de regel van de l'Hôpital in de bundel mag blijven, nu hij in de KOV-versie van het handboek een extra is (de 21 limieten van hoofdstuk 4 en een deel van Gemengd);
+- de bladspiegel: hoofdstuk 3 eindigt met een pagina met één oefening, en de antwoorden staan dicht op elkaar in drie kolommen.
