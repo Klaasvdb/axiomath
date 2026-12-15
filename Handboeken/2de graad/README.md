@@ -139,7 +139,7 @@ De kleur zit in `Ontwerp/voorkanten/maak-voorkanten.py` (`KLEUR_2`), de handboek
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 15 december 2026: de indeling en de voorkanten zijn klaar. Sinds 1 december 2026 zijn er de bundels Kernvaardigheden 3de jaar en 4de jaar (pakket 6 en 7). Eerste versie klaar, uit dezelfde bron als de doorstroom: Algebra/Reële getallen (8 december), Algebra/Eerstegraadsvergelijkingen (15 december), Analyse/Functies (15 december), Meetkunde/Gelijkvormigheid (15 december), Data en onzekerheid/Statistiek (15 december), Algebra/Stelsels (15 december), Meetkunde/Driehoeksmeting (15 december). De andere handboeken zijn nog gepland. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
+Stand op 15 december 2026: de indeling en de voorkanten zijn klaar. Sinds 1 december 2026 zijn er de bundels Kernvaardigheden 3de jaar en 4de jaar (pakket 6 en 7). Eerste versie klaar, uit dezelfde bron als de doorstroom: Algebra/Reële getallen (8 december), Algebra/Eerstegraadsvergelijkingen (15 december), Analyse/Functies (15 december), Meetkunde/Gelijkvormigheid (15 december), Data en onzekerheid/Statistiek (15 december), Algebra/Stelsels (15 december), Meetkunde/Driehoeksmeting (15 december), Meetkunde/Ruimtemeetkunde (15 december). De andere handboeken zijn nog gepland. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
 
 | Pakket | Leerplan | Richtingen | Graaduren |
 |---|---|---|---|
