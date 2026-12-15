@@ -13,7 +13,7 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Algebra/Eerstegraadsvergelijkingen | 3de | LPD 13-14 | eerste versie (15 dec 2026), nog na te lezen |
 | Analyse/Functies | 3de | LPD 15-19, 22 | eerste versie (15 dec 2026), nog na te lezen |
 | Meetkunde/Gelijkvormigheid | 3de | LPD 8 | eerste versie (15 dec 2026), nog na te lezen |
-| Data en onzekerheid/Statistiek | 3de | LPD 24-26 | gepland |
+| Data en onzekerheid/Statistiek | 3de | LPD 24-26 | eerste versie (15 dec 2026), nog na te lezen |
 | Kernvaardigheden 3de jaar | 3de | herhaling (drill) | eerste versie |
 | Algebra/Stelsels | 4de | LPD 20-21 | gepland |
 | Meetkunde/Driehoeksmeting | 4de | LPD 9-10 | gepland |
