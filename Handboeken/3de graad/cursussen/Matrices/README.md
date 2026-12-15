@@ -32,6 +32,39 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel:** de Verken van hoofdstuk 1 brak tussen haar tabellen en haar deelvragen; de koppen *Distributiviteit*, *Een getal in een product*, *De eenheidsmatrix*, *Rekenregels voor de inverse*, *Rang en stelsels* en *Vierkante matrices* stonden onderaan een pagina zonder hun kader; bij *Terug naar het probleem* (deelfietsen na een week) staat het diagram nu naast de berekening; in het kader van de eenheidsmatrix staan $I_2$ en $I_3$ naast de definitie; de test van hoofdstuk 1 en `h1-eigenschap` schrijven de matrices in de lopende tekst compact (`\km`), zodat geen regel meer uit elkaar wordt geduwd. Handboeken: pakket 1 44 pagina's (zoals voorheen), pakket 2 en 3 71 (was 73), pakket 4 99 (was 101).
 - **Logs** zonder `!`, `undefined` of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 179 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 1 | Pakket 2 | Pakket 3 | Pakket 4 |
+|---|---|---|---|---|
+| `01-rekenen-met-matrices.yaml` | 219 | 233 | 233 | 233 |
+| `02-stelsels.yaml` | niet | 162 | 162 | 172 |
+| `03-inverse-determinant-rang.yaml` | niet | niet | niet | 150 |
+| `04-matrixmodellen.yaml` | 148 | 150 | 150 | 150 |
+| `gemengd.yaml` | 86 | 88 | 88 | 101 |
+| **Totaal** | **453** | **633** | **633** | **806** |
+| Niveau 1/2/3 | 213/202/38 | 292/274/67 | 292/274/67 | 367/352/87 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 14 (pakket 1) of 15 thema's, hoofdstuk 2 13 of 14 (pakket 4), hoofdstuk 3 14, hoofdstuk 4 16, Gemengd 6 tot 8.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`, `hoofdstukken:`). Pakket 1 krijgt hoofdstuk 1 zonder bewijzen en Matrixmodellen met het evenwicht bij drie toestanden via een hoge macht op het rekentoestel (eigen versies met dezelfde id); pakket 2-4 rekenen dat evenwicht met Gauss-Jordan. Stelsels met een parameter alleen in pakket 4. `03-inverse-determinant-rang.yaml` (ook Cramer) staat alleen in de bundel van pakket 4. Gemengd combineert in elk pakket alleen hoofdstukken die het pakket ziet; pakket 1 krijgt er eigen oefeningen bij, zodat het ongeveer even lang is.
+- **Notatie zoals in het handboek**: compacte matrices (`\km`) in de opgaven en antwoorden, uitgebreide matrices (`\um`) en rijbewerkingen ($R_2 - 3R_1$) alleen in pakket 2-4; de oplossing van een stelsel als "bepaald: $(1, 2, 3)$", "onbepaald: $(3 - 2t, 1 + t, t)$" of "strijdig"; bij overgangsmatrices is de kolom *van* en de rij *naar*.
+- **Naast de drill** (bewerkingen, bestaat het product, rijherleiden, stelsels, inverse, determinant, rang, toestanden, evenwicht): waar of niet waar, zoek de fout, matrixvergelijkingen, grafen met een figuur, contexten (fruit en prijzen, een toernooi, een bakker, pendelaars, verhuis tussen wijken, autoverhuur, internetproviders, een opleiding, een bordspel, kleurruimte, Leslie bij vissen, konijnen en vogels, een vangstquotum) en denkopgaven en bewijzen op niveau 3 (bewijzen niet in pakket 1).
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, hoofdstukken en bundels van alle cursussen. Vervangen: onder meer een stelsel met een parameter gelijk aan `h2-o22`, matrices uit `h3-isinverse`, `h3-rangst` en `h3-o4`, een instructie van `h2-soort2`, en overgangs- en lesliematrices die al in de cursus Eigenwaarden en eigenvectoren stonden. Wat blijft, zijn gewone rekenregels als $(AB)\tr = B\tr A\tr$ of $(A + B)(A - B)$ en korte gegevens als "rang $A = 3$".
+
+**Nagerekend** met eigen scripts (SymPy, niet in de repo): 525 van de 844 deelvragen (met de varianten per pakket) automatisch uit de LaTeX van opgave en antwoord: elke bewerking opnieuw uitgerekend (ook of een som of product bestaat en welke dimensie het heeft), rijbewerkingen stap na stap, rijgereduceerde vormen, elk stelsel opgelost en het antwoord ingevuld (bepaald, onbepaald met de parametervorm, strijdig; stelsels met een parameter per geval en met proefwaarden), inversen ($AA^{-1} = I$), determinanten, rang, Cramer, toestanden $X_1$, $X_2$ en $X_{10}$, evenwichten (exact en afgerond), groeifactoren van lesliematrices, de getallen in de contexten en elke keten $a = b = c$. Die controles en de mutatietest vonden onder meer een foute toestand na twee jaar (internetproviders, in woorden), een verkeerd evenwicht bij de autoverhuur, een foute groeifactor bij de vangst, verkeerde determinanten in een opgave met rekenregels en een determinantvergelijking met reële oplossingen waar het antwoord er geen gaf; alles verbeterd. De 319 andere deelvragen (waar of niet waar, uitleg, bewijzen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1402 van de 1470 mutaties (95 %; eerst 91 %, tot de controles ook de getallen in woorden, de vergelijking bij een evenwicht en de uitzonderingen bij een rang met parameter nakeken). De gemiste zitten in indices en exponenten ($a_{23}$, $M^{30}$), in gegevens die het antwoord herhaalt en in tussenstappen van uitleg.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de contexten: alle gegevens zijn verzonnen (fictieve steden, populaties en bedrijven);
+- de verdeling over de niveaus: in pakket 1 is 8 % niveau 3 (geen bewijzen), in pakket 2-4 10 %;
+- de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen. De logs van de bundels van de vier pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas), met de feedback op axiomath.be erbij (niet opgehaald).
