@@ -16,6 +16,8 @@
 #    (naar verhouding, minstens één); een richting met meer uren krijgt meer leerstof (GO!-doelen) of meer marge.
 # Pas je een getal aan, dan volgt de studiewijzer: het script verdeelt de delen opnieuw over de lessen.
 # `python Studiewijzers/maak-studiewijzers.py --schat` schat alles opnieuw (en overschrijft je aanpassingen).
+# `--schat-nieuw` schat alleen de pakketten die hieronder nog geen lestijden hebben; de rest blijft staan.
+# Een hoofdstuk met een Praktijkopdracht (D/A en A) krijgt daarvoor één les extra, zoals Test jezelf.
 
 # Marge voor snipperruimte (verloren lessen: studiedagen, feestdagen, uitstappen) en herhalingstoetsen:
 # beschikbaar = naar beneden afgerond op `afronden` van (lesweken x uren per week x (1 - marge)).
@@ -68,6 +70,12 @@ uren:
       humane: [4, 4]           # B+
       freinet: [4, 4]
       basis: [3, 3]
+      da-basis: [3, 3]         # D/A Basis (II-Wis-da): 6 graaduren
+      da-stem: [3, 3]          # D/A B+S (II-WisS-da): 6 graaduren
+      arbeidsmarkt: [2, 2]     # A (II-Wis-a): 4 graaduren
+    GO:
+      da-stem: [3.5, 3.5]      # lessentabel GO! 2de graad D/A: 7 graaduren (Grafische technieken 6: zie de README)
+      arbeidsmarkt: [2, 2]     # aangenomen zoals KOV: koepels.yaml zegt "volgens de lessentabel van de richting"
   3:
     KOV:
       gevorderd: [6, 6]
@@ -78,6 +86,10 @@ uren:
       klassiek: [3, 2]         # Basis: 5 graaduren (125 lestijden), zoals Moderne talen
       talen: [3, 2]
       kunst: [3, 2]
+      da-basis: [2, 2]         # D/A Basis (III-Wis-da): 4 graaduren
+      da-stem: [3, 2]          # D/A B+S (III-WisS-da): 5 graaduren, het meest in het 5de jaar (Tweedegraadsfuncties)
+      da-gonio: [2, 2]         # D/A B+S' (III-WisS'-da): 4 graaduren
+      da-bio: [3, 2]           # D/A B+S'' (III-WisS''-da): 5 graaduren, zoals da-stem
 
 # Het voorgestelde leerjaar komt uit maak-voorkanten.py (JAAR_VOORSTEL, zoals op de site). Afwijkingen, met de reden
 # (ook in de README): {graad: {sleutel: {cursus: jaar}}}, jaar 1 = 3de of 5de jaar, 2 = 4de of 6de jaar. De sleutel is
@@ -104,6 +116,14 @@ jaar:
       Driehoeksmeting: 2      # vlak voor Goniometrie, Vectoren en Ruimtemeetkunde
     "2g5":
       Driehoeksmeting: 2      # vlak voor Goniometrie, Vectoren en Analytische meetkunde (Logica blijft in het 3de jaar: B1)
+    "2g6":                    # D/A: het voorstel (JAAR_VOORSTEL_FIN) zet 5 van de 9 handboeken in het 3de jaar: dat past
+      Statistiek: 2           # niet. Alleen de data schuift op, zoals in 2g3 (Statistiek steunt op niets uit de 2de graad)
+    "2g7":                    # D/A STEM: met Vectoren in het 4de jaar wisselen Statistiek en Telproblemen van jaar
+      Statistiek: 2           # (beide steunen op niets; geen van beide zit in Kernvaardigheden 3de of 4de jaar)
+      Telproblemen: 1
+    "2g8":                    # A: één handboek voor de hele graad, met een jaar per hoofdstuk
+      Wiskunde in de praktijk: {1: 1, 2: 1, 3: 2, 4: 2, 5: 2}   # het rekenen eerst; het plan op schaal (3) steunt
+                              # op verhoudingen (2), de praktijkopdracht op het eind van 5 op het hele boek
   3:
     "*":
       Onderzoekscompetentie: 2   # geen voorstel op de site: een onderzoeksopdracht aan het eind van de graad
@@ -125,9 +145,10 @@ volgorde:
   2: [Reële getallen, Eerstegraadsvergelijkingen, Functies, Stelsels, Gelijkvormigheid, Logica, Tweedegraadsfuncties,
       Veeltermen, Driehoeksmeting, Goniometrie, Vectoren, Analytische meetkunde, Ruimtemeetkunde, De cirkel, Statistiek,
       Spreidingsdiagrammen, Telproblemen, Grafen]
-  3: [Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies,
-      Afgeleiden, Limieten en afgeleiden, Matrices, Complexe getallen, Integralen, Rijen, Logica en bewijzen,
-      Ruimtemeetkunde, Kegelsneden, Telproblemen, Kansrekenen, Statistiek, Groepen, Getaltheorie, Onderzoekscompetentie]
+  3: [Functies en verandering, Algemene functies, Exponentiële en logaritmische functies, Tweedegraadsfuncties,
+      Goniometrische functies, Rationale functies, Afgeleiden, Limieten en afgeleiden, Vectoren, Matrices,
+      Complexe getallen, Integralen, Rijen, Logica en bewijzen, Ruimtemeetkunde, Kegelsneden, Telproblemen, Kansrekenen,
+      Statistiek, Groepen, Getaltheorie, Onderzoekscompetentie]
 
 # Wat steunt op wat (cursus: cursussen die eerst moeten komen, als ze in de planning staan). Het script controleert
 # dat de planning dit volgt, en gebruikt het voor "past na" bij keuze- en uitbreidingshandboeken.
@@ -148,6 +169,7 @@ steunt_op:
     Exponentiële en logaritmische functies: [Algemene functies]
     Goniometrische functies: [Algemene functies]
     Rationale functies: [Algemene functies]
+    Tweedegraadsfuncties: [Functies en verandering]   # D/A: stijgen, dalen en extrema uit een grafiek
     Afgeleiden: [Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies]
     Limieten en afgeleiden: [Algemene functies, Exponentiële en logaritmische functies, Goniometrische functies,
                              Rationale functies]
@@ -177,6 +199,9 @@ niet_standaard:
     4: {reden: "betrouwbaarheidsintervallen: geen doel van III-WisS'-d", soort: uitbreiding, KOV: false}
   "4/Data en onzekerheid/Statistiek":
     4: {reden: "keuzedoel K1 (betrouwbaarheidsintervallen); bij GO! verplicht", soort: keuze, KOV: false, GO: true}
+  "6/Data en onzekerheid/Statistiek":
+    3: {reden: "Extra: het spreidingsdiagram is geen doel van III-WisS-da; bij GO! leerstof (WD 06.03)", soort: uitbreiding,
+        KOV: false, GO: true}
   "2g2/Analyse/Functies":
     4: {reden: "keuzedoel K1 (de functie c/x)", soort: keuze}
   "2g2/Analyse/Tweedegraadsfuncties":
@@ -188,7 +213,7 @@ niet_standaard:
 
 # --- lestijden (geschat met --schat; daarna mag je ze aanpassen) -------------------------------------------------
 # Per graad, cursus (de bron in cursussen/) en pakket: {hoofdstuk: lestijden}, inclusief de les voor Test jezelf.
-# Factor f per pakket bij de schatting: 1 0.58, 2 0.40, 2g1 0.35, 2g2 0.43, 2g3 0.34, 2g4 0.34, 2g5 0.35, 3 0.37, 4 0.32
+# Factor f per pakket bij de schatting: 1 0.58, 2 0.40, 2g1 0.35, 2g2 0.43, 2g3 0.34, 2g4 0.34, 2g5 0.35, 2g6 0.48, 2g7 0.40, 2g8 2.64, 3 0.37, 4 0.32, 5 0.98, 6 0.53, 7 0.57, 8 0.51
 lestijden:
   2de graad:
     Analytische meetkunde:
@@ -202,24 +227,32 @@ lestijden:
       "2g3": {1: 6, 2: 6}   # samen 12
       "2g4": {1: 6, 2: 7}   # samen 13
       "2g5": {1: 6, 2: 7}   # samen 13
+      "2g6": {1: 7, 2: 9}   # samen 16
+      "2g7": {1: 7, 2: 8}   # samen 15
     Eerstegraadsvergelijkingen:
       "2g1": {1: 6, 2: 4, 3: 4}   # samen 14
       "2g2": {1: 7, 2: 5, 3: 5}   # samen 17
       "2g3": {1: 6, 2: 4, 3: 4}   # samen 14
       "2g4": {1: 6, 2: 5, 3: 4}   # samen 15
       "2g5": {1: 6, 2: 5, 3: 5}   # samen 16
+      "2g6": {1: 8, 2: 7}   # samen 15
+      "2g7": {1: 7, 2: 6}   # samen 13
     Functies:
       "2g1": {1: 5, 2: 5, 3: 6}   # samen 16
       "2g2": {1: 6, 2: 6, 3: 7, 4: 5}   # samen 24
       "2g3": {1: 5, 2: 5, 3: 5, 4: 5}   # samen 20
       "2g4": {1: 5, 2: 5, 3: 5, 4: 5}   # samen 20
       "2g5": {1: 5, 2: 5, 3: 6, 4: 5}   # samen 21
+      "2g6": {1: 7, 2: 7, 3: 6}   # samen 20
+      "2g7": {1: 6, 2: 6, 3: 4, 4: 6}   # samen 22
     Gelijkvormigheid:
       "2g1": {1: 6, 2: 5}   # samen 11
       "2g2": {1: 7, 2: 6}   # samen 13
       "2g3": {1: 6, 2: 5}   # samen 11
       "2g4": {1: 6, 2: 5, 3: 8}   # samen 19
       "2g5": {1: 6, 2: 7, 3: 7}   # samen 20
+      "2g6": {1: 8, 2: 5}   # samen 13
+      "2g7": {1: 7, 2: 4}   # samen 11
     Goniometrie:
       "2g4": {1: 7, 2: 5}   # samen 12
       "2g5": {1: 7, 2: 6}   # samen 13
@@ -238,12 +271,16 @@ lestijden:
       "2g3": {1: 5, 2: 5, 3: 5}   # samen 15
       "2g4": {1: 5, 2: 5, 3: 5}   # samen 15
       "2g5": {1: 5, 2: 5, 3: 6}   # samen 16
+      "2g6": {1: 6, 2: 7, 3: 6}   # samen 19
+      "2g7": {1: 5, 2: 6, 3: 5}   # samen 16
     Ruimtemeetkunde:
       "2g1": {1: 6, 2: 5}   # samen 11
       "2g2": {1: 7, 2: 5}   # samen 12
       "2g3": {1: 6, 2: 5}   # samen 11
       "2g4": {1: 6, 2: 5}   # samen 11
       "2g5": {1: 6, 2: 6}   # samen 12
+      "2g6": {1: 5, 2: 6}   # samen 11
+      "2g7": {1: 4, 2: 5}   # samen 9
     Spreidingsdiagrammen:
       "2g2": {1: 5, 2: 5}   # samen 10
       "2g3": {1: 4, 2: 4}   # samen 8
@@ -255,18 +292,24 @@ lestijden:
       "2g3": {1: 6, 2: 4, 3: 5}   # samen 15
       "2g4": {1: 6, 2: 4, 3: 5}   # samen 15
       "2g5": {1: 6, 2: 5, 3: 5}   # samen 16
+      "2g6": {1: 8, 2: 5, 3: 7}   # samen 20
+      "2g7": {1: 7, 2: 4, 3: 6}   # samen 17
     Stelsels:
       "2g1": {1: 5, 2: 5, 3: 4}   # samen 14
       "2g2": {1: 6, 2: 6, 3: 5}   # samen 17
       "2g3": {1: 5, 2: 5, 3: 4}   # samen 14
       "2g4": {1: 5, 2: 5, 3: 4}   # samen 14
       "2g5": {1: 5, 2: 5, 3: 4}   # samen 14
+      "2g6": {1: 5, 2: 4, 3: 5}   # samen 14
+      "2g7": {1: 5, 2: 4, 3: 4}   # samen 13
     Telproblemen:
       "2g1": {1: 4, 2: 5}   # samen 9
       "2g2": {1: 4, 2: 5}   # samen 9
       "2g3": {1: 4, 2: 4}   # samen 8
       "2g4": {1: 5, 2: 5}   # samen 10
       "2g5": {1: 5, 2: 5}   # samen 10
+      "2g6": {1: 5, 2: 7}   # samen 12
+      "2g7": {1: 5, 2: 6}   # samen 11
     Tweedegraadsfuncties:
       "2g1": {1: 5}   # samen 5
       "2g2": {1: 7, 2: 5, 3: 6, 4: 5}   # samen 23
@@ -279,8 +322,11 @@ lestijden:
       "2g3": {1: 6}   # samen 6
       "2g4": {1: 7, 2: 6}   # samen 13
       "2g5": {1: 7, 2: 7}   # samen 14
+      "2g7": {1: 7, 2: 5}   # samen 12
     Veeltermen:
       "2g5": {1: 5, 2: 5, 3: 3}   # samen 13
+    Wiskunde in de praktijk:
+      "2g8": {1: 23, 2: 20, 3: 18, 4: 20, 5: 14}   # samen 95
   3de graad:
     Afgeleiden:
       "1": {1: 6, 2: 6}   # samen 12
@@ -299,6 +345,15 @@ lestijden:
       "2": {1: 9, 2: 7, 3: 3}   # samen 19
       "3": {1: 8, 2: 7, 3: 3}   # samen 18
       "4": {1: 7, 2: 6, 3: 5}   # samen 18
+      "5": {1: 17, 2: 9}   # samen 26
+      "6": {1: 10, 2: 5, 3: 6}   # samen 21
+      "7": {1: 10, 2: 6}   # samen 16
+      "8": {1: 9, 2: 5, 3: 6}   # samen 20
+    Functies en verandering:
+      "5": {1: 13, 2: 11}   # samen 24
+      "6": {1: 8, 2: 5, 3: 7}   # samen 20
+      "7": {1: 8, 2: 7}   # samen 15
+      "8": {1: 7, 2: 5, 3: 7}   # samen 19
     Getaltheorie:
       "4": {1: 5, 2: 5, 3: 4, 4: 4}   # samen 18
     Goniometrische functies:
@@ -306,6 +361,10 @@ lestijden:
       "2": {1: 5, 2: 6, 3: 3}   # samen 14
       "3": {1: 6, 2: 4, 3: 6, 4: 5}   # samen 21
       "4": {1: 6, 2: 5, 3: 5, 4: 5}   # samen 21
+      "5": {1: 12, 2: 13, 3: 6}   # samen 31
+      "6": {1: 7, 2: 7, 3: 5}   # samen 19
+      "7": {1: 7, 2: 8, 3: 5}   # samen 20
+      "8": {1: 6, 2: 7, 3: 5}   # samen 18
     Groepen:
       "4": {1: 4, 2: 4, 3: 4}   # samen 12
     Integralen:
@@ -317,6 +376,10 @@ lestijden:
       "2": {1: 6, 2: 5}   # samen 11
       "3": {1: 5, 2: 5}   # samen 10
       "4": {1: 5, 2: 4, 3: 4, 4: 4}   # samen 17
+      "5": {1: 12, 2: 9}   # samen 21
+      "6": {1: 7, 2: 7}   # samen 14
+      "7": {1: 8, 2: 6}   # samen 14
+      "8": {1: 7, 2: 7}   # samen 14
     Kegelsneden:
       "4": {1: 4, 2: 4, 3: 4, 4: 3, 5: 4}   # samen 19
     Limieten en afgeleiden:
@@ -348,7 +411,18 @@ lestijden:
       "2": {1: 5, 2: 6, 3: 5, 4: 4}   # samen 20
       "3": {1: 5, 2: 5, 3: 5, 4: 4}   # samen 19
       "4": {1: 4, 2: 5, 3: 5, 4: 4}   # samen 18
+      "5": {1: 11, 2: 13}   # samen 24
+      "6": {1: 7, 2: 8, 3: 4}   # samen 19
+      "7": {1: 7, 2: 8}   # samen 15
+      "8": {1: 6, 2: 7, 3: 5}   # samen 18
     Telproblemen:
       "2": {1: 5, 2: 5, 3: 4}   # samen 14
       "3": {1: 5, 2: 5, 3: 4}   # samen 14
       "4": {1: 5, 2: 5, 3: 4}   # samen 14
+    Tweedegraadsfuncties:
+      "6": {1: 6, 2: 8}   # samen 14
+      "8": {1: 6, 2: 8}   # samen 14
+    Vectoren:
+      "6": {1: 6, 2: 8}   # samen 14
+      "7": {1: 6, 2: 8}   # samen 14
+      "8": {1: 6, 2: 8}   # samen 14
