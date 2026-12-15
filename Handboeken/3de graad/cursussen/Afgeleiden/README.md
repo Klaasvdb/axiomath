@@ -1,0 +1,34 @@
+# Afgeleiden: bron voor alle pakketten
+
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`), de oefenbundel (`oefenbundel/`) en `notatie.tex` van de cursus Afgeleiden, voor pakket 1, 2 en 3 van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). De afstemming op de leerplannen en wat na te kijken is in de handboeken, staat in de README van elk pakket.
+
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 151 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 1 | Pakket 2 | Pakket 3 |
+|---|---|---|---|
+| `02-afgeleide.yaml` (De afgeleide) | hoofdstuk 1: 131 | hoofdstuk 1: 211 | hoofdstuk 1: 209 |
+| `03-kettingregel.yaml` (De kettingregel) | niet | hoofdstuk 2: 126 | hoofdstuk 2: 154 |
+| `04-toepassingen.yaml` (Toepassingen) | hoofdstuk 2: 77 | hoofdstuk 3: 120 | hoofdstuk 3: 127 |
+| `gemengd.yaml` | 38 | 85 | 90 |
+| **Totaal** | **246** | **542** | **580** |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Per niveau 1/2/3: pakket 1 136/86/24, pakket 2 261/237/44, pakket 3 272/260/48.
+
+Keuzes:
+
+- **Geen bundel voor `01-limieten`:** geen enkel pakket kiest dat hoofdstuk.
+- **Per pakket.** Pakket 1 leidt alleen tweedegraadsfuncties exact af (de rest met ICT: een tabel of een grafiek) en krijgt geen tweede afgeleide, hol en bol of kettingregel. Pakket 2 krijgt de elasticiteit en geen goniometrische functies, pakket 3 goniometrische functies, bewijzen en de oefeningen met `pakketten: [3]`. In Gemengd zegt `hoofdstukken:` wat een opgave nodig heeft.
+- **Thema's.** Elk hoofdstuk heeft zes tot tien thema's (strook in de gesorteerde versie), van rekenen en aflezen tot contexten, *Fouten en waar of niet waar* en *Denkopgaven*. Drill met dezelfde `meng:`-sleutel gaat door elkaar: `afleiden` (afgeleide berekenen), `extrema` en `tweede` (tweede afgeleide).
+- **Contexten** (koffie die afkoelt, een tijdrit, een brouwerij, verbruik van een auto, schepen, een raam, een festival, ...) met verzonnen gegevens. Geen opgave is dezelfde als een opgave uit de oefeningenbank van het handboek (nagekeken met een script: alleen algemene vraagzinnen komen overeen).
+- **Antwoorden** kort (eindresultaat met een korte reden), afgerond zoals de vraag zegt.
+
+Nagerekend met SymPy (scripts in de scratchpad, niet in de repo): 593 van de 627 deelvragen automatisch uit de LaTeX van het antwoord (afgeleiden, raaklijnen, nulwaarden, extrema, tekenverloop, hol en bol, grootste en kleinste waarde, getallen in de ketens), de 34 andere (redeneringen, uitleg) met de hand. Een mutatietest (een cijfer veranderen in elk antwoord) vond een gat in de controle, dat gedicht is; de antwoorden die hij niet ving, zijn met de hand nagelezen.
+
+Na te kijken door een leerkracht:
+
+- de antwoorden op *waar of niet waar*, *Waar zit de fout?* en de denkopgaven (vooral de formulering van de reden);
+- of de contexten realistisch genoeg zijn, en de gegevens die met ICT afgelezen worden (pakket 1);
+- of de verdeling over de niveaus klopt (ongeveer een op tien op niveau 3);
+- de bladspiegel: soms breekt een lange formule na een "=", en een hoofdstuk kan eindigen met een pagina met één of twee oefeningen.
