@@ -1,11 +1,11 @@
 # Driehoeksmeting: bron
 
-Bron van het handboek Meetkunde/Driehoeksmeting van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Meetkunde/Driehoeksmeting van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. De stelling van Pythagoras | `hoofdstukken/01-pythagoras.tex` | 1-5 |
-| 2. Sinus, cosinus en tangens | `hoofdstukken/02-goniometrische-getallen.tex` | 1-5 |
+| 1. De stelling van Pythagoras | `hoofdstukken/01-pythagoras.tex` | 1-7 |
+| 2. Sinus, cosinus en tangens | `hoofdstukken/02-goniometrische-getallen.tex` | 1-7 |
 
 Hoofdstuk 1 gaat over de stelling van Pythagoras: vierkanten op de zijden (op een rooster nageteld), de stelling met het bewijs met oppervlaktes (twee schikkingen van vier driehoeken in een vierkant met zijde $a + b$), de schuine zijde en een rechthoekszijde berekenen, de omgekeerde stelling, Pythagoras in vlakke figuren (diagonaal van een rechthoek en een vierkant, hoogte van een gelijkbenige en een gelijkzijdige driehoek, afstand tussen twee punten in een assenstelsel, eerst met een rechthoekige driehoek en daarna met de formule, met bewijs) en in de ruimte (ruimtediagonaal van een balk en een kubus, de hoogte van een zijvlak en van de piramide zelf, kegel). Probleem: past een koker van 90 cm in een doos van 70 bij 50 bij 30 cm, plat op de bodem of schuin door de doos?
 
@@ -26,7 +26,7 @@ Overal ook LPD 1-4 (fenomenen beschrijven, vraagstukken, ICT, redeneren). Comple
 
 ## Verschillen per pakket
 
-Alle pakketten hebben dezelfde twee hoofdstukken. De verschillen zijn bescheiden en staan in `\alleenvoor` en `pakketten:`.
+De pakketten van de doorstroom (1-5) hebben dezelfde twee hoofdstukken. De verschillen zijn bescheiden en staan in `\alleenvoor` en `pakketten:`.
 
 | Onderdeel | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -103,6 +103,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`.
 - **Noten voor de leerkracht.** De noten gebruikten al `\doelen{…}`; de uitleg tussen haakjes zegt nu in eigen woorden wat het hoofdstuk doet (en niet de tekst van het doel), en pakket 5 noemt B1 ook in `\doelen` (bij GO! wordt dat OP2_WI.01).
 - **Nagerekend:** 494 controles met Python en SymPy (scratchpad, niet in de repo): elk antwoord en elke uitwerking in de oefeningenbank die te berekenen is, de getallen in alle voorbeelden en in de tekst (ook de rekenmachinewaarden op vier decimalen en de omzettingen naar minuten en seconden), de identiteiten en het bewijs met drietallen symbolisch, en de coördinaten van de figuren (rooster bij de vierkanten, de wortelspiraal, de hoogtelijn bij het tweede bewijs en bij `h1-o2`, de hoeken van $40^\circ$, $52^\circ$, $58^\circ$, $48^\circ$, $30^\circ$ en $45^\circ$, de vijfhoek, de raaklijn aan de aarde). Fouten: de vuurtoren (367 in plaats van 366~m), de speling bij de deur, en de rechte hoek in de figuur van `h1-o2`; de rest klopte.
 - Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt. De handboeken van pakket 1 tot 3 tellen 41 pagina's (pakket 1 had er 42), dat van pakket 4 45 (zoals voordien) en dat van pakket 5 45 (had er 46).
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier dezelfde doelen (LPD 9-10) en dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **De gegevens zijn verzonnen**, met een gewone grootte voor de sector; standaardmaten staan onder *Na te kijken*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. De stelling van Pythagoras | LPD 9 | de vierkanten op een rooster, de stelling in woorden, een zijde berekenen, diagonalen, hoogtes, de afstandsformule | eigen probleem (een koelkast kantelen; de kepers van een dak); de toetsen op de rekenmachine; afstanden in een rekenblad; in de ruimte één geschikt vlak (ijshoorntje; tentdak); Extra: de omgekeerde stelling met de 3-4-5-regel, de diagonaal van een balk | 2, 9, 19, 7 |
+| 2. Sinus, cosinus en tangens | LPD 10 | verhoudingen die alleen van de hoek afhangen, de drie definities, een zijde en een hoek berekenen, grondformule, tangens als quotiënt, hoogtehoek, dieptehoek, helling | eigen probleem (de schaduw van een luifel; rijen zonnepanelen); *Met een rekenblad*: `SIN(RADIALEN(…))` en `GRADEN(BOOGTAN(…))` | 2, 10, 18, 7 + praktijkopdracht |
+
+Handboek 40 (6) en 41 (7) pagina's, leerkrachtenversie 45 en 45, zelfstudie 44 en 46.
+
+### Keuzes
+
+- **Geen bewijzen.** Het rooster en een korte uitleg tonen waarom de stelling, de grondformule en $\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$ kloppen.
+- **Extra en dus niet te kennen:** de omgekeerde stelling (de 3-4-5-regel hoort wel bij de praktijk van bouw en sport) en de diagonaal van een balk, waarvoor je twee vlakken nodig hebt. Geen Test heeft ze nodig.
+- **Niet opgenomen:** wortels vereenvoudigen, de gelijkzijdige driehoek met een exacte wortel, de hoogte van een piramide, graden, minuten en seconden, "een driehoek oplossen", complementaire hoeken en bijzondere hoeken als leerstof.
+- **Afronden.** Elke opgave zegt hoe nauwkeurig. In een context beslist de situatie: een balk rond je naar boven af, een maximale hoogte naar beneden.
+- **Aansluiting.** Gelijke verhoudingen komen kort terug, want een school mag hoofdstuk 2 van Gelijkvormigheid D/A overslaan. In hoofdstuk 1 staat geen enkele hoekberekening, in de praktijkopdracht komen beide hoofdstukken samen.
+- **De ladder** komt in pakket 7 in beide hoofdstukken terug met dezelfde maten (6 m, voet op 1,50 m): eerst de hoogte, dan de hoek.
+- **Varianten met hetzelfde id** (`pakketten: [6, 7]` naast `[1, 2, 3, 4, 5]`): `h1-start-1`, `h1-schuin`, `h1-rhz`, `h1-diag`, `h1-hoogte`, `h1-afst`, `h1-ruimte`, `h1-balk`, `h1-t1`, `h1-t2`, `h1-t3`, `h1-t6`; `h2-hoek`, `h2-helling`, `h2-t3`, `h2-t6`, `h2-t7`.
+- **Nieuw voor D/A:** `h1-o30` tot `h1-o38`, `h2-o30` tot `h2-o37` en `h2-rekenblad` voor beide pakketten; `h1-o40` tot `h1-o49`, `h2-o40` tot `h2-o49` en de praktijkopdracht `h2-praktijk` met per pakket een eigen context.
+- **Nieuwe macro's** in `notatie.tex`, alleen voor 6-7: `\rekenblad` (zoals in Stelsels en Statistiek), `\rhdriehoek` en `\hoekdriehoek` (een rechthoekige driehoek op schaal met haar maten).
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: zijn de twee Extra's nuttig, en is de grondformule kort genoeg?
+- **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en afgerond. Beide pakketten: de middaghoogte van de zon in België (62° in juni, 39° in september, 15° in december; in de zomer pas rond kwart voor twee). Pakket 6: het driehoeksverband van 96 en 136 cm, de buffetbak van 53 op 32,5 cm, het honkbalveld (27,43 m), het doel (2,44 m hoog, stip op 11 m), de beeldsensoren (36 × 24 en 23,5 × 15,6 mm), een ziekenhuisbed van 2,20 op 1 m, hoogstens 8° voor een oprijplaat (verzonnen), de hoeken en de maten van de kabelbaan (3 tot 6°, verzonnen: niet gebruiken om er een te bouwen). Pakket 7: de balklengtes 4,80, 5,40 en 6,00 m, dakpannen vanaf 30° (verzonnen), de ladder op een vierde van zijn lengte of 75°, de spoed en de flankdiameter van M12 (1,75 en 10,86 mm; fijn 1,25 en 11,19 mm), de sinusliniaal van 100 mm, taluds van 60° en 45°, en hoogstens 20° voor graan en 15° voor nat zand op een transportband (verzonnen).
+- **ICT.** De rekenbladformules en de toetsen zijn niet getest in een echt rekenblad of op een toestel; de uitkomsten zijn wel nagerekend.
+- **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet. In het handboek zijn p. 29 en 31 (pakket 6) en p. 14, 30, 32 en 35 (pakket 7) ongeveer half leeg. In de leerkrachtenversie en de zelfstudie zijn er enkele meer; in de zelfstudie staat op p. 21 (6) en p. 22 (7) alleen de opdracht voor een eigen samenvatting.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Met Python-scripts: 295 (6) en 288 (7) gelijkheden nagerekend in voorbeelden, antwoorden en uitwerkingen. Eén per pakket klopt niet, en dat is de bedoelde fout in `h1-o33`. Alle 19 en 18 ingevulde oplossingen kloppen; één melding is de afronding van 49,5 (49,497) naar 49 mm in `h2-o40`. Een eigen script rekent de goniometrie na, met de gevraagde afronding: 162 berekeningen die het zelf in de twee boeken vindt, 110 die met de hand zijn opgegeven (problemen, rekenbladen, praktijkopdrachten) en de hoeken van 31 figuren. Alles klopt. De andere figuren zijn alleen op de pagina bekeken. De logs van handboek, leerkrachtenversie (KOV en GO!) en zelfstudie hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). Alle pagina's van de hoofdstukken zijn voor beide pakketten bekeken, sommige vóór de laatste kleine correcties; van de leerkrachtenversie, de zelfstudie en de uitgewerkte oplossingen een deel.
 
 ## Controle
 

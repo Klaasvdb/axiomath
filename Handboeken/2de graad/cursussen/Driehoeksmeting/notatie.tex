@@ -77,3 +77,26 @@
     (#1,0,0) -- (#1,0,#3) -- (#1,#2,#3) -- (0,#2,#3) -- (0,#2,0) (#1,#2,0) -- (#1,#2,#3);}
 % Hoeklabel: \hoeklabel[opties]{A}{B}{C}{straal}{tekst}: boogje bij B en de tekst in de hoek
 \newcommand{\hoeklabel}[6][]{\pic[draw,accent,angle radius=#5,"$#6$",angle eccentricity=1.55,font=\scriptsize,#1] {angle=#2--#3--#4};}
+\begin{alleenvoor}{6,7}
+
+%----------------------------------------------------------------------------------------
+% DUBBELE FINALITEIT (pakket 6-7)
+%----------------------------------------------------------------------------------------
+% Een rekenblad met rijnummers en kolomletters: \rekenblad{kolommen}{A & B}{1 & naam & waarde \\ \hline 2 & ... \\ \hline}
+\newcommand{\rekenblad}[3]{{\footnotesize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}\arrayrulecolor{black!35}%
+  \begin{tabular}{|>{\columncolor{black!10}}c|#1|}\hline \rowcolor{black!10} & #2 \\ \hline #3\end{tabular}\arrayrulecolor{black}}}
+% Een rechthoekige driehoek met de rechte hoek rechts onderaan, als aparte figuur (ook in een lijst met deelvragen):
+% \rhdriehoek[opties]{breedte}{hoogte}{label onder}{label rechts}{label schuin}
+\newcommand{\rhdriehoek}[6][scale=1]{\begin{tikzpicture}[#1,font=\scriptsize,baseline=(current bounding box.center)]
+  \filldraw[fill=accent!15,draw=accent,thick] (0,0) -- (#2,0) -- (#2,#3) -- cycle;
+  \rechtehoekxy{(0,0)}{(#2,0)}{(#2,#3)}
+  \node[below] at ({#2/2},0) {$#4$}; \node[right] at (#2,{#3/2}) {$#5$}; \node[above left,inner sep=2pt] at ({#2/2},{#3/2}) {$#6$};
+\end{tikzpicture}}
+% Een rechthoekige driehoek met een gegeven hoek links: \hoekdriehoek[opties]{breedte}{hoogte}{label onder}{label rechts}{label schuin}{hoek}
+\newcommand{\hoekdriehoek}[7][scale=1]{\begin{tikzpicture}[#1,font=\scriptsize,baseline=(current bounding box.center)]
+  \coordinate (hd@a) at (0,0); \coordinate (hd@c) at (#2,0); \coordinate (hd@b) at (#2,#3);
+  \filldraw[fill=accent!15,draw=accent,thick] (hd@a) -- (hd@c) -- (hd@b) -- cycle;
+  \rechtehoek{hd@a}{hd@c}{hd@b} \hoeklabel[angle eccentricity=1.6]{hd@c}{hd@a}{hd@b}{5.5mm}{#7}
+  \node[below] at ({#2/2},0) {$#4$}; \node[right] at (#2,{#3/2}) {$#5$}; \node[above left,inner sep=2pt] at ({#2/2},{#3/2}) {$#6$};
+\end{tikzpicture}}
+\end{alleenvoor}
