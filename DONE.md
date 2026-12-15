@@ -2,6 +2,10 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 15 dec 2026
+
+- **Eerstegraadsvergelijkingen (2de graad D/A, pakket 6-7): eerste versie**, in de bron van de doorstroom: H1 Vergelijkingen en vraagstukken (factuur met onleesbare cijfers, btw, het omslagpunt van twee prijzen, afronden in de goede richting), H2 Formules omvormen (oven in °F of stroom op één zekering, een formule in een rekenblad). Zonder ongelijkheden: die lost het D/A-leerplan alleen grafisch op, bij Functies. Praktijkopdrachten: een sponsorloop (6), een carport (7). De boeken van pakket 1-5 zijn ongewijzigd.
+
 ## 8 dec 2026
 
 - **Reële getallen (2de graad D/A, pakket 6-7): eerste versie**, het eerste D/A-handboek van de 2de graad, in de bron van de doorstroom (`\alleenvoor{6,7}`): H1 Van rationale naar reële getallen (√2 zonder bewijs, breuken in de praktijk, toleranties en afwijking als absolute waarde), H2 Machten (met SI-voorvoegsels, E-notatie, afronden volgens de situatie), H3 Vierkantswortels (zonder vereenvoudigen en wortelvrij maken, met formules met een wortel en vergroten en verkleinen). Praktijkopdrachten: een receptie voor 150 gasten (6), een stalen poort (7). De boeken van pakket 1-5 zijn ongewijzigd (gen/ vergeleken). De leerplannen II-Wis-da en II-WisS-da staan sindsdien in `Ontwerp/doelen/kov.yaml`.
