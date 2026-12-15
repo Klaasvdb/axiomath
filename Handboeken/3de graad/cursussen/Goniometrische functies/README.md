@@ -40,6 +40,43 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Dubbele opgaven:** testvraag `h1-t3` ($\frac{3\pi}{4}$) overlapt met deel b van korte oefening `h1-waarden` (pakket 3 en 4), en `h2-t7` is voorbeeld `vb:h2-tansom` met andere getallen. Voor een test is dat aanvaardbaar, maar een leerkracht kan andere getallen willen.
 - De punten "Na te kijken" in de README's van de pakketten (cosinus in Basis, K2 als keuzedoel, GeoGebra-instructies niet in de software getest, moeilijke opdrachten, Afgeleiden en Integralen in pakket 3) blijven open.
 
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 357 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | 1 en 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| `01-eenheidscirkel.yaml` | 208 | 225 | 240 | 197 | 197 | 198 | 197 |
+| `02-formules.yaml` | niet | 98 | 157 | niet | niet | niet | niet |
+| `03-grafieken.yaml` | 154 | 157 | 149 | 161 | 161 | 160 | 160 |
+| `04-vergelijkingen.yaml` | 155 | 226 | 224 | 111 | 123 | 124 | 123 |
+| `gemengd.yaml` | 87 | 103 | 108 | 95 | 96 | 94 | 95 |
+| **Totaal** | **604** | **809** | **878** | **564** | **577** | **576** | **575** |
+| Niveau 1/2/3 | 276/273/55 | 343/382/84 | 362/422/94 | 266/249/49 | 268/255/54 | 270/258/48 | 270/252/53 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Elk pakket krijgt alleen de hoofdstukken uit zijn `handboek.tex`: `02-formules` alleen in pakket 3 en 4; `04-vergelijkingen` is *Goniometrische vergelijkingen* in pakket 1-4 en *Werken met sinusmodellen* in pakket 5-8. Per hoofdstuk 9 tot 16 thema's, in Gemengd 8 tot 10.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`). Pakket 1 en 2: vergelijkingen alleen met de sinus en de boogsinus ($\sin x = a$, een veelvoud van $x$, nulwaarden, ongelijkheden, met ICT); pakket 3 ook de boogcosinus, $\cos x = a$, substitutie en ontbinden; pakket 4 ook de boogtangens, $\tan x = a$ en $a\sin x + b\cos x$ samenvoegen, zonder de thema's *Nulwaarden* en *Met ICT* (die staan niet in het handboek van 4). Formules en bewijzen alleen in 3 en 4. In Gemengd staan opgaven die een pakket niet ziet als een variant met hetzelfde `id` en andere `pakketten:`, of met een eigen `meng:` per groep pakketten.
+- **Graden en radialen** zoals in het handboek: hoeken omzetten in beide richtingen, functies en vergelijkingen altijd in radialen (een opgave zegt erbij als het rekentoestel in radialen moet staan, en *Zoek de fout* heeft een rekentoestel in graden). Graden alleen voor hoeken in een context (een schommelschip, een zonnetracker, een camerakraan), en dan staat het in de opgave.
+- **Alle oplossingen.** Een vergelijking zonder interval vraagt de algemene oplossing met $k \in \Z$ (beide families, of $\pm$ bij de cosinus, $+ k\pi$ bij de tangens), en daarna meestal de oplossingen in $[0, 2\pi[$; in een interval worden alle oplossingen gevraagd, vaak met *Hoeveel oplossingen verwacht je?* uit de periode erbij. Figuren van grafieken (een sinusgrafiek aflezen, een voorschrift opstellen, snijpunten met een rechte, een geluidsgolf, een oscilloscoop) komen uit hetzelfde voorschrift als het antwoord.
+- **D/A (5-8): rekenen en toepassen, geen theorie.** Geen bewijzen, geen boogsinus als functie, geen formules, geen algemene oplossing: periode en frequentie, oplossen met ICT, met $\sin^{-1}$ en de supplementaire hoek alleen in 6-8 (*Zonder grafiek*, zoals de Extra van het handboek), modellen opstellen uit gegevens. Per pakket een thema *Uit de praktijk* in elk hoofdstuk, met contexten uit de eigen richtingen: 5 een melkcarrousel, een pizzaoven, een slacentrifuge, een tractor, cortisol, de bezetting van een hotel, verwarmingspellets, ademhaling, een camping, de bodemtemperatuur in een serre, melkvee, een rotisserie, een pivot; 6 een harde schijf, een cirkelzaag, een gatzaag, een kabeltrommel, een oscilloscoop, een trillende voetgangersbrug, een geluidskaart, een zuiger, de last van een torenkraan, een ruitenwisser, een betonmolen, een haakse slijper; 7 een reclamezuil, een draaitafel voor productfoto's, een rotatiepers, een brillenglas slijpen, een knop die `ademt' op een website, een golvende lijn op een banner, een trilplaat voor gips, een camerakraan, een ultrasoon tandsteenapparaat, polarisatiefilters, een tandartsboor, een offsetpers; 8 een roerder in een bioreactor, een rolfles, een magneetroerder, een rotatieverdamper, zuurstof in een vijver, een peristaltische pomp, een broedstoof, een schudincubator, de pH van een vijver, een HPLC-pomp, een centrifuge, een monsterwisselaar.
+- **Doorstroom (1-4): ook inzicht en bewijs.** Naast de drill per soort opgave: *Hoeveel oplossingen?*, *Waar of niet waar*, *Zoek de fout*, denkopgaven op niveau 3, contexten (een waterrad, een boei, een rivier onder een brug, een windturbine, een zwembad, een zonnepaneel, een raderboot, een vuurtoren) en, in 3 en 4, bewijzen van formules en identiteiten.
+- **Niveau.** Basisopgaven met bijzondere waarden en zonder rekentoestel, gevorderd met het rekentoestel, intervallen en contexten, uitdagend in de denkopgaven, de bewijzen, de herleidbare vergelijkingen en de modellen uit gegevens. Per pakket 41-47 % niveau 1, 44-48 % niveau 2 en 8-11 % niveau 3.
+- **Antwoorden** kort: de waarde, de oplossingen of het voorschrift, met een tussenstap waar dat helpt (de herleide vergelijking, de periode, de hoek die je intikt), afgerond zoals de vraag zegt.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels. Nagekeken met een script op de tekst van elke opgave en deelvraag, en op de formules in de tekst van de hoofdstukken; wat te dicht lag, is vervangen: onder meer boogsinussen en vergelijkingen uit de bank (vervangen door sommen en veelvouden of andere waarden), $\sin x = \frac12$, $\sin x = 0{,}6$ en $\sin x = 0{,}4$ in $[0, 4\pi]$ (voorbeelden in de hoofdstukken), en twee opgaven met formules in Gemengd die op een opgave uit de bank leken.
+
+**Nagerekend** met eigen scripts (mpmath, niet in de repo): 1121 van de 1232 verschillende deelvragen automatisch uit de LaTeX van opgave en antwoord: waarden en afrondingen, de algemene oplossing (elke familie moet oplossingen geven, en elk nulpunt dat een fijne numerieke zoektocht vindt, moet in een familie zitten), alle oplossingen in een interval, ongelijkheden, aantallen oplossingen, periode, amplitude en evenwichtslijn, voorschriften (ook uit een figuur, tegen hetzelfde voorschrift), en elke tussenstap met $x$ of $t$ (een herleide vergelijking moet dezelfde oplossingen hebben). Die controles vonden onder meer: een foute tweede oplossing bij $3\sin(x + 2) = -1$ zonder grafiek, vier verkeerd afgeronde oplossingen van $4\sin(2x - 0{,}5) + 1 = 3$, en een handvol afrondingen op de laatste decimaal en duren in een context; alles verbeterd. Tijden en maanden in woorden (zoals "van begin juni tot eind augustus") zijn met de hand nagekeken. De 111 andere deelvragen (waar of niet waar, uitleg, bewijzen, schetsen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 3036 van de 3264 mutaties (93 %; eerst 90 %, tot de controles op tussenstappen, op $\pm$ in een algemene oplossing en op de grenzen van een ongelijkheid erbij kwamen). De gemiste mutaties zitten vooral in uitleg (*Zoek de fout*, *Waar of niet waar*) en in tussenstappen met een tweede letter.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de gegevens uit de praktijk, door een vakleerkracht: onder meer cortisol (20 en 4 $\mu$g/dL), een haakse slijper (125 mm, 11 000 toeren per minuut, hoogstens 80 m/s), een tandartsboor (400 000 toeren per minuut), een ultrasoon tandsteenapparaat (30 000 Hz), een zuiger als zuivere sinus, de pH en de zuurstof in een vijver als sinus met een dagritme; de modellen zijn vereenvoudigingen;
+- het tempo in pakket 5-8: hoofdstuk 1 (bijna 200 deelvragen, veel rekenwerk met radialen en toerentallen) is groter dan hoofdstuk 3 (111 tot 124);
+- de bladspiegel: elk hoofdstuk begint op een nieuwe pagina, zodat de laatste pagina van een hoofdstuk soms bijna leeg is; de antwoorden staan dicht op elkaar in twee kolommen. In de antwoorden van pakket 6, 7 en 8 meldt LaTeX een Overfull \vbox van 2 tot 18 pt waar `multicols` de laatste kolommen balanceert (een antwoord breekt niet); op de pagina is dat niet te zien. De logs van de bundel zelf zijn schoon.
+
 ## Dubbele finaliteit (pakket 5-8)
 
 Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 11-12 in pakket 6, 7 en 8 (III-WisS-da, III-WisS'-da, III-WisS''-da); keuzedoelen K1-K2 in pakket 5 (III-Wis-da), waar het hele handboek een keuze is. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
@@ -69,7 +106,7 @@ Elk hoofdstuk houdt het Probleem van pakket 1 (de windturbine, de daglengte in B
 - **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de zuiger als zuivere sinus (de drijfstang is verwaarloosd, `h3-o43`); de slinger met $T = 2\pi\sqrt{L/g}$, alleen voor kleine hoeken (praktijkopdracht 7); de RCF van een centrifuge als $\frac{r\omega^2}{9{,}81}$ (`h1-o36`); het getij als zuivere sinus met een periode van 12,4 uur (`h4-praktijk` in 5); de bloeddruk als sinus (`h4-o32`); de lichaamstemperatuur en het dag-nachtritme (`h3-o46`, `h4-o47`); de slijpschijf (80 m/s, `h1-o32`) en de tandartsboor (300 000 toeren per minuut, `h1-o35`).
 - **Leerkrachtenversie met GO!:** voor D/A K2 en LPD 12 is er (nog) geen GO!-doel gekoppeld; de noot toont dan het KOV-doel (melding van `maak-pdf.py`).
 - **Bladspiegel:** halve pagina's aan het einde van een sectie (een sectie begint op een nieuwe pagina), vooral de laatste korte oefening voor *Verwante hoeken* en de pagina's voor *Vergelijkingen in een context* en de Extra. Eén Overfull van 0,6 pt op de titelpagina.
-- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. Geen oefenbundel.
+- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (zie *Oefenbundel*).
 
 ### Controle
 
