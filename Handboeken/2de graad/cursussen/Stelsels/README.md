@@ -1,12 +1,12 @@
 # Stelsels: bron
 
-Bron van het handboek Algebra/Stelsels van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Algebra/Stelsels van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | 1-5 |
-| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | 1-5 |
-| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | 1-5 |
+| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | 1-7 |
+| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | 1-7 |
+| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | 1-7 |
 
 De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de eigen macro's in `notatie.tex`:
 
@@ -49,7 +49,7 @@ LPD 2 (alle pakketten) is het algemene doel "vraagstukken en problemen oplossen"
 
 ## Verschillen per pakket
 
-Alle pakketten hebben dezelfde drie hoofdstukken en dezelfde leerstof, op het stelsel met een parameter in pakket 5 na; pakket 2, 3 en 4 zijn voor dit onderwerp gelijk. De verschillen staan in `\alleenvoor` en `pakketten:`.
+De pakketten van de doorstroom (1-5) hebben dezelfde drie hoofdstukken en dezelfde leerstof, op het stelsel met een parameter in pakket 5 na; pakket 2, 3 en 4 zijn voor dit onderwerp gelijk. De verschillen staan in `\alleenvoor` en `pakketten:`.
 
 | Onderdeel | 1 | 2 | 3 | 4 | 5 | Reden |
 |---|---|---|---|---|---|---|
@@ -92,6 +92,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Uitgewerkte oplossingen.** `\rooster` zet bij een kleine schaal (in de oplossingen 2,8 tot 3,2 mm per eenheid) alleen de even getallen op de assen: de getallen liepen daar in elkaar.
 - **Nagerekend:** 943 controles met SymPy en Python (scratchpad, niet in de repo). Automatisch (507): elk stelsel uit een opgave met zijn antwoord (koppel, strijdig, onbepaald met de vergelijking van $V$ en de voorbeeldoplossingen, aantal oplossingen, afgelezen benaderingen binnen 0,15), de punten van een rechte, en elk van de 75 figuren (rechten binnen het rooster, punten op een getekende rechte, de getekende rechten zijn die van het stelsel). Met een eigen berekening (436): de vraagstukken, de parameters (voor 13 tot 29 waarden van de parameter), de natuurlijke oplossingen, de getallen in alle voorbeelden, de tabellen, de figuren in de leerstof en het bewijs in `h1-o24`. Alle antwoorden en uitwerkingen klopten; de fouten zaten in de tekst ($ax + b$) en de figuren hierboven.
 - De noten voor de leerkracht gebruikten al `\doelen{…}`. Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 19-20) en pakket 7 (II-WisS-da, oktober 2024: LPD 20-21) hebben hier dezelfde leerstof met andere nummers. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **Alle prijzen en gegevens zijn verzonnen**, met een gewone grootte voor de sector. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Grafisch oplossen | LPD 19 / 20 | oplossing als koppel, de rechte van $ax + by = c$, vrijmaken en de snijpunten met de assen, horizontale en verticale rechten, stelsel en snijpunt, een afgelezen benadering | eigen probleem per pakket (tafels en gasten; lampen en watt), met een goederenlift als voorbeeld door de leerstof heen; *Met ICT*: het snijpunt met GeoGebra, een grafische rekenmachine en een rekenblad; Extra: als er geen snijpunt is | 2, 9, 15, 5 |
+| 2. Algebraïsch oplossen | LPD 20 / 21 | gelijkstellen en substitutie | eigen probleem (twee rekeningen van een woonzorgcentrum; van een elektricien); *Met ICT controleren*: een rekenblad met een dollarteken in de formule; Extra: combinatie | 2, 5, 11, 4 |
+| 3. Vraagstukken | LPD 20 / 21 en LPD 2, met 19 / 20 | van tekst naar stelsel, mengsels, procenten, twee tarieven | eigen probleem (roomijs met 8 % vet; koelsmeermiddel van 6 %); een tabel bij twee voorraden | 2, 5, 13 (6) en 11 (7), 5 + praktijkopdracht |
+
+Handboek 36 pagina's, leerkrachtenversie 40, zelfstudie 41, telkens voor 6 en 7.
+
+### Keuzes
+
+- **Eén methode: substitutie.** De wenken vragen geen twee methodes. Substitutie sluit aan bij het snijpunt ($y = \ldots$ twee keer) en bij Eerstegraadsvergelijkingen. Combinatie staat als Extra in 2.2 en in `h2-o36`; geen Test en geen vraagstuk heeft ze nodig, en de uitwerkingen van `h2-o13` en `h3-o2` gebruiken in D/A daarom substitutie.
+- **Geen of oneindig veel oplossingen: alleen als Extra** (1.2.5), zonder de woorden strijdig en onbepaald. De twee leerplannen vragen het niet, maar wie met ICT werkt, kan de melding krijgen.
+- **Getallen.** Geheel of met een komma, zoals op een rekening. Geen breuken of haakjes in de vergelijkingen; wel nog in enkele voorschriften ($y = \frac12 x + 4$).
+- **Niet opgenomen:** de balans met twee onbekenden, welke methode kies je, herleiden, één onbekende of twee, getallenraadsels, met en tegen de stroom, hoeken. De prijzen uit twee rekeningen staan niet in hoofdstuk 3 maar zijn het probleem van hoofdstuk 2.
+- **Notatie** zoals in Functies en Eerstegraadsvergelijkingen D/A: $y = mx + q$, rico, het trapje, "breng over". In GeoGebra krijgen de rechten de namen `r` en `s`, met de opdracht `Snijpunt(r,s)`.
+- **Varianten met hetzelfde id** (`pakketten: [6]`, `[7]` of `[6, 7]`): `h1-verken`, `h1-aantal`; `h2-start-1`, `h2-optellen`, `h2-combinatie`, `h2-o13`; `h3-start-1`, `h3-verken`, `h3-opstellen`, `h3-mengsel`, `h3-procent`, `h3-tarief`, `h3-o2`, `h3-t3`.
+- **Nieuw voor D/A:** `h1-ict`, `h1-o31` tot `h1-o35`, `h1-t9`, `h1-t10`; `h2-o30` tot `h2-o36`, `h2-t8`; `h3-tabel`, `h3-o30` tot `h3-o38`, `h3-t8`, `h3-t9` en de praktijkopdracht `h3-praktijk`. Alleen 7: `h3-o37`, `h3-o38`. Alleen 6 uit de doorstroom: `h3-o2`, `h3-o4`, `h3-o8`, `h3-o17`. De andere hebben meestal per pakket een eigen context, soms met dezelfde getallen.
+- **Nieuwe macro's** in `notatie.tex`, alleen voor 6-7: `\rekenblad` (zoals in Statistiek), `\rondetafel` en `\vierkantetafel`.
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: is substitutie de beste keuze als enige methode, en zijn de twee Extra's nuttig?
+- **ICT.** De stappen in GeoGebra, op de grafische rekenmachine (Y1, WINDOW, *intersect* in het menu CALC, zoals op een TI) en in een rekenblad zijn niet getest op een toestel. De uitkomsten zijn wel nagerekend.
+- **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en afgerond. Pakket 6: het vetgehalte van melk (3,5 %), room (35 %), roomijs (8 %) en gehakt, oxidatiemiddel van 3 en 12 % mengen tot 6 of 9 %, het eiwit in graan (10 %), sojaschroot (45 %) en legvoeder (20 %), de voedingswaarde van kwark en havermout, het loon van een kelner en een jobstudent. Pakket 7: de breedte van een automaat (2 modules) en een differentieelschakelaar (4), koelsmeermiddel van 4, 6 en 9 %, messing met 60, 70 en 85 % koper, koelvloeistof van 25, 40 en 50 %, ruitensproeiervloeistof en ontvetter, twee kachels van samen 14,5 A op een kring van 16 A, de prijs van lasersnijden per meter en per insteek, de formule voor de asafstand van twee tandwielen, de snelheid van een batterijlader (in het echt niet constant) en het beton van de praktijkopdracht (1800 kg zand en grind per m³, 35 % kleiner dan 4 mm, 350 kg cement). Alle prijzen zijn verzonnen.
+- **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet. In hoofdstuk 3 van het handboek is p. 29 half leeg. In de leerkrachtenversie staat op p. 8 een derde pagina, en op p. 36 bij pakket 6 één opdracht en bij pakket 7 minder dan een halve pagina.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Met Python-scripts: 286 (6) en 275 (7) gelijkheden in antwoorden en uitwerkingen nagerekend: alles klopt. Van 124 (6) en 122 (7) vergelijkingen waarin een oplossing werd ingevuld, meldt het script er 9, telkens in de gedeelde oefening `h1-o7`: daar vult het $x = 0$ of $y = 0$ in de verkeerde stap in, en de oplossing klopt. Een eigen script lost elk stelsel op (107 in pakket 6, 110 in pakket 7) en zoekt de oplossing in het antwoord: 15 per pakket vindt het niet, en die zijn met de hand nagekeken (opgelost in een volgende deelvraag, alleen op te stellen, of een stelling met letters). De snijpunten in de figuren liggen op beide rechten. De praktijkopdrachten, de tabellen van het rekenblad en de afgeronde snijpunten zijn apart nagerekend. De logs van handboek, leerkrachtenversie (KOV en GO!) en zelfstudie hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). Alle pagina's van de twee handboeken zijn bekeken, sommige vóór de laatste kleine correcties; van de leerkrachtenversie, de zelfstudie en de oplossingen een ruime steekproef. Niet getest: ICT op een toestel, een afdruk en het gebruik in de klas.
 
 ## Na te kijken
 
