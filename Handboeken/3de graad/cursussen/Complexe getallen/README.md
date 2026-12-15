@@ -28,6 +28,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Nagerekend** (scripts in de scratchpad, niet in de repo): een eigen LaTeX-naar-SymPy-lezer met $i$ als imaginaire eenheid controleerde 1420 gelijkheden in ketens ($a = b = c$ en $\approx$ met de afronding) in alle uitwerkingen, voorbeelden, bewijzen en de theorie, en 197 antwoorden automatisch uit opgave en antwoord (bewerkingen, toegevoegde, modulus, omgekeerde, argument, vierkantswortels, goniometrische vorm met de afronding van modulus en argument, vergelijkingen door in te vullen en het aantal oplossingen te tellen). De overige 369 deelvragen (contexten, figuren, waar of vals, vergelijkingen van hogere graad, machtswortels, eenheidswortels, rijen) met een eigen berekening per opgave, en de bewijzen nagelezen. Geen fout antwoord gevonden; de 18 "ongelijke" ketens zijn bewust foute uitspraken in opgaven over klassieke fouten of tussenstappen die al afgerond zijn.
 - **Bladspiegel.** Geen pagina meer met alleen één korte oefening aan het einde van een sectie: H2 (`h2-hoger3`: `h2-hoger2` in twee kolommen), H3 (`h3-terug`: kortere redenen in de voorbeelden en een werkwijze van één regel) en H4 (`h4-spiraal`). Geen formule meer die over twee regels breekt in voorbeeld 1, de Opwarmers van H2 en H3, de Koppel van H3 en `h4-o12`; het bewijs voor de toegevoegde van een macht staat met `\bewijsregel`. Pakket 4 telt nu 78 pagina's (was 81), pakket 3 59 zoals voorheen. Logs zonder `!`, ongedefinieerde verwijzingen of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 142 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 3 | Pakket 4 |
+|---|---|---|
+| `01-rekenen-met-complexe-getallen.yaml` | 166 | 166 |
+| `02-vierkantswortels-en-vergelijkingen.yaml` | 149 | 192 |
+| `03-goniometrische-vorm.yaml` | 160 | 160 |
+| `04-machten-en-wortels.yaml` | niet | 143 |
+| `gemengd.yaml` | 89 | 107 |
+| **Totaal** | **564** | **768** |
+| Niveau 1/2/3 | 269/247/48 | 362/337/69 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 16 thema's, hoofdstuk 2 14 (pakket 3) of 17, hoofdstuk 3 11, hoofdstuk 4 10, Gemengd 8 of 9. In beide pakketten is 8 % niveau 3.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`, `hoofdstukken:`). De rekenregels voor de toegevoegde, de stelling over toegevoegde oplossingen van een vergelijking van hogere graad, de vierkantswortels van een niet-reëel getal en vergelijkingen met een complexe hulponbekende staan in hoofdstuk 2 met `pakketten: [4]` (11 oefeningen). In hoofdstuk 2 van pakket 3 komen toegevoegde oplossingen alleen voor bij tweedegraadsvergelijkingen met reële coëfficiënten. `04-machten-en-wortels.yaml` en de gemengde oefeningen met hoofdstuk 4 staan alleen in de bundel van pakket 4.
+- **Antwoorden in vaste vormen.** Cartesisch als $a + bi$ met exacte getallen (wortels, breuken), of op drie decimalen waar de opgave dat vraagt. In goniometrische vorm altijd $r(\cos\theta + i\sin\theta)$ met $r > 0$ en $\theta$ de hoofdwaarde in $]-\pi, \pi]$, in radialen. Bij machtswortels en vergelijkingen staan alle oplossingen in het antwoord, ook de toegevoegde en de reële.
+- **Drill met `meng:`** (los, bereken, moivre en door) zodat de versie *door elkaar* opgaven van een andere soort naast elkaar zet; Gemengd begint telkens met "Door elkaar".
+- **Figuren in het vlak van Gauss** (zes punten aflezen, een driehoek die een kwartslag draait, de oplossingen van een vergelijking, punten met argument en modulus, gebieden met voorwaarden op $|z|$ en $\arg z$, $Q = iP$) komen uit dezelfde coördinaten als het antwoord. Een getal op een as dat onder een punt of een vector zou vallen, staat er niet (alleen de figuur in de bundel; `\gauss` in `notatie.tex` is niet veranderd).
+- **Naast de drill**: waar of niet waar, zoek de fout, vergelijkingen opstellen uit oplossingen, parameters, contexten (een drone, een tekenprogramma, een schaakpaard, een bal, een doos, een cirkel en een rechte zonder snijpunt, een radar, een klok, een robotarm, een regelmatige zeshoek, een ring met lampjes, een vijfpuntige ster, de bladstand van een plant, een caleidoscoop) en denkopgaven en bewijzen op niveau 3.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, de hoofdstukken en de bundels van alle cursussen (ook de nog niet gecommitte). Vervangen: onder meer $z^6 - 7z^3 - 8 = 0$ (`h4-o14`), $z^2 = \conj{z}$ (`h1-o17`), "$\frac{1}{z} = \conj{z}$" (`h1-o19`), $z^2 + 2z + 3 = 0$ (`h2-o3`), de vergelijkingen $z^2 - 2z + 5$, $z^2 + 2z + 10$ en $z^2 - 2z + 10$ uit de tekst, `h2-vkv` en Kernvaardigheden, $2(\cos\frac{\pi}{12} + i\sin\frac{\pi}{12})$ en de eenheidswortels uit hoofdstuk 4, $\frac{1}{1 + i}$ uit Kernvaardigheden, en een opgave met vaste punten van een iteratie die al in Iteraties en fractalen stond. Wat blijft, zijn algemene formules als $|zw| = |z| \cdot |w|$, $az^2 + bz + c = 0$ of $\theta \in\, ]-\pi, \pi]$.
+
+**Nagerekend** met eigen scripts (SymPy en mpmath, niet in de repo): 601 van de 768 verschillende deelvragen automatisch uit de LaTeX van opgave en antwoord: bewerkingen, toegevoegde, modulus, omgekeerde, reëel en imaginair deel, kwadrant, argument (de hoofdwaarde en het juiste kwadrant), goniometrische vorm (exact en afgerond), vierkantswortels en $n$-de machtswortels (precies $n$ verschillende, alle met de juiste macht), vergelijkingen (elke oplossing ingevuld, het aantal geteld, ook bij breuken de noemer $\neq 0$), som en product van de oplossingen, ontbindingen, vergelijkingen opstellen uit oplossingen, De Moivre, parameters en elke keten $A = B = C$ in de antwoorden (ook veeltermidentiteiten in $z$). De 167 andere deelvragen (waar of niet waar, uitleg, bewijzen, contexten) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1707 van de 1776 mutaties (96 %; eerst 94 %, tot de ketens met $z$ erbij kwamen). De gemiste zitten in tussenstappen van uitleg (een ontbinding vóór de oplossingen, een discriminant) en zijn met de hand nagerekend.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de contexten: de gegevens zijn verzonnen (de bladstand van een plant met $2{,}4$ radialen is een benadering van de gulden hoek);
+- in pakket 3 staat in Gemengd "Toon aan dat $1 + i$ een oplossing is van $z^4 = -4$, en geef nog drie oplossingen": op te lossen met een draaiing over $\frac{\pi}{2}$, zonder machtswortels; past dat bij het niveau van pakket 3?
+- de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen, en lange formules in goniometrische vorm breken daar over twee regels. De logs van de drie bundels van beide pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Nalezen door een leerkracht**, en de open feedback op axiomath.be (niet opgehaald bij deze versie): bekijk die eerst met de skill `feedback-verwerken`.
