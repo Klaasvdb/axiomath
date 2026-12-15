@@ -1,6 +1,6 @@
 # Axiomath
 
-Vrije, niet-commerciële handboeken wiskunde voor de **2de en 3de graad** van het Vlaamse secundair onderwijs (doorstroom, dubbele finaliteit en, op aanvraag, de arbeidsmarktfinaliteit in de 2de graad), met de oefeningen als gegevens: de basis voor PDF's, een online oefenplatform, testen en gedifferentieerde oefenreeksen.
+Vrije, niet-commerciële handboeken wiskunde voor de **2de en 3de graad** van het Vlaamse secundair onderwijs (doorstroom, dubbele finaliteit en de arbeidsmarktfinaliteit in de 2de graad), met de oefeningen als gegevens: de basis voor PDF's, een online oefenplatform, testen en gedifferentieerde oefenreeksen.
 
 Het project is gemaakt door leerkrachten voor leerkrachten. Je mag alles gebruiken, aanpassen en delen zolang het niet commercieel is en je de bron vermeldt. Zie [LICENSE.md](LICENSE.md).
 
@@ -495,9 +495,9 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 ### 2de graad arbeidsmarktfinaliteit
 
-**Totaal** &nbsp; `░░░░░░░░░░░░░░░░░░░░` &nbsp; **0 %** van 1 handboeken
+**Totaal** &nbsp; `█████░░░░░░░░░░░░░░░` &nbsp; **25 %** van 1 handboeken
 
-⚪ 1 gepland
+🔴 1 eerste versie
 
 #### Per richting
 
@@ -505,17 +505,17 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 | Richting | Pakket | Voortgang | |
 |---|---|---|---:|
-| alle richtingen van de arbeidsmarktfinaliteit | 8 (A) | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| alle richtingen van de arbeidsmarktfinaliteit | 8 (A) | `█████░░░░░░░░░░░░░░░` |  25 % |
 
 #### Per handboek
 
-##### Pakket 8 · A &nbsp; `░░░░░░░░░░░░░░░░░░░░` 0 %
+##### Pakket 8 · A &nbsp; `█████░░░░░░░░░░░░░░░` 25 %
 
 <sub>alle richtingen van de arbeidsmarktfinaliteit</sub>
 
 | Handboek | Rubriek | Status | Voortgang | |
 |---|---|---|---|---:|
-| Wiskunde in de praktijk | – | ⚪ gepland | `░░░░░░░░░░░░░░░░░░░░` |   0 % |
+| [Wiskunde in de praktijk](<Handboeken/2de graad/8 Arbeidsmarktfinaliteit (A)/Wiskunde in de praktijk/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 <!-- voortgang:end -->
 
 ## Indeling van de repo

@@ -4,7 +4,7 @@ De handboeken staan per graad in een eigen map, en daarin per **leerplanpakket**
 
 | Graad | Map | Pakketten | Voorkant | Stand |
 |---|---|---|---|---|
-| 2de graad | [2de graad/](<2de graad/README.md>) | D: 1 Basis, 2 B+, 3 B+S', 4 B+S, 5 B+S''; D/A: 6 Basis, 7 B+S; A: 8 (op aanvraag) | bordeaux met goud | indeling klaar, nog geen cursus |
+| 2de graad | [2de graad/](<2de graad/README.md>) | D: 1 Basis, 2 B+, 3 B+S', 4 B+S, 5 B+S''; D/A: 6 Basis, 7 B+S; A: 8 | bordeaux met goud | indeling klaar, nog geen cursus |
 | 3de graad | [3de graad/](<3de graad/README.md>) | D: 1 Basis, 2 B+S, 3 B+S', 4 B+S''; D/A: 5 Basis, 6 B+S, 7 B+S', 8 B+S'' | petrol met cyaan | D: eerste versies van alle handboeken; D/A: indeling klaar |
 
 De finaliteit staat op de voorkant ("3de graad dubbele finaliteit"); de kleur is die van de graad. Een D/A-pakket gebruikt dezelfde bron per cursus als de doorstroom waar de leerstof overeenkomt. De map van een D/A-pakket eindigt op `(D-A Basis)` en zo verder: een map kan geen `/` bevatten, `\pakketnaam` maakt er D/A van.

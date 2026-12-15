@@ -168,11 +168,13 @@ Het voorgestelde jaar verschilt van de doorstroom: zonder tweedegraadsfuncties i
 
 ## Arbeidsmarktfinaliteit (A)
 
-Alleen de 2de graad, één handboek, **op aanvraag**: we maken het zodra er leerkrachten zijn die het willen gebruiken of mee willen maken. De site toont het handboek met de vraag om interesse te melden. Leerplan: II-Wis-a van KOV (4 graaduren, voor alle richtingen van de A-finaliteit). Het bouwt verder op de eerste graad B-stroom en werkt altijd vanuit betekenisvolle contexten.
+Alleen de 2de graad, één handboek, met een eerste versie sinds 15 december 2026 (eerst gepland op aanvraag). Leerplan: II-Wis-a van KOV (4 graaduren, voor alle richtingen van de A-finaliteit). Het bouwt verder op de eerste graad B-stroom en werkt altijd vanuit betekenisvolle contexten.
 
-| Handboek | Leerplandoelen | Inhoud (voorstel) |
+| Handboek | Leerplandoelen | Inhoud |
 |---|---|---|
-| Wiskunde in de praktijk | LPD 1-6, K1 | rekenen met getallen, procenten en verhoudingen (met het rekentoestel), afronden en schatten; van 3D naar 2D (aanzichten, plattegronden, een schets maken); grafieken, tabellen en formules lezen; gemiddelde en mediaan |
+| [Wiskunde in de praktijk](<8 Arbeidsmarktfinaliteit (A)/Wiskunde in de praktijk/>) | LPD 1-6, K1 | 1 Geld en procenten (met het rekentoestel, afronden en schatten); 2 Verhoudingen en maten (regel van drie, mengverhoudingen, eenheden, materiaal); 3 Van 3D naar 2D (aanzichten, ontwikkelingen, schaal, plannen, een schets maken: K1); 4 Grafieken, tabellen en formules (ook woordformules); 5 Gemiddelde en mediaan; praktijkopdracht: een slaapkamer schilderen |
+
+De inhoud volgt het voorstel, maar rekenen staat in twee hoofdstukken (geld en procenten, verhoudingen en maten). Bron: [cursussen/Wiskunde in de praktijk/](<cursussen/Wiskunde in de praktijk/>). Het documentskelet geeft de A-finaliteit dezelfde opbouw als D/A (geen Koppel, wel een Praktijkopdracht).
 
 Voorkant: Claude Monet, *Impressie, zonsopgang* (1872), een werkhaven; motief: een staafdiagram met het gemiddelde.
 
