@@ -29,3 +29,38 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Nalezen door een leerkracht**, vooral de opdrachten van niveau 3 en de contexten; open feedback op axiomath.be eerst bekijken met de skill `feedback-verwerken`.
 - **Pagina's met veel wit** zijn alleen nog het einde van een sectie (handboek pagina 6, 15, 18, 29-30, 34) of een Koppel op een eigen pagina vóór de test (24, 42, 59), omdat elke sectie op een nieuwe pagina begint.
 - De prent bij `h3-o14` (lampenkap) is een vaas: ze past bij de voorkant, niet bij de opgave. Te beslissen of ze blijft.
+
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 119 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-rationale-functies.yaml` (Rationale functies integreren) | hoofdstuk 1: 187 | 78/94/15 | 15 |
+| `02-goniometrische-substituties.yaml` (Goniometrische substituties) | hoofdstuk 2: 155 | 71/71/13 | 16 |
+| `03-lengte-oppervlakte-volume.yaml` (Lengte, oppervlakte en volume) | hoofdstuk 3: 138 | 69/57/12 | 16 |
+| `gemengd.yaml` | 101 | 40/52/9 | 12 |
+| **Totaal** | **581** | **258/274/49** | |
+
+De getallen zijn deelvragen (een drill met `meng:` telt per deelvraag).
+
+Keuzes:
+
+- **Bouwt op Integralen.** De bundel van Integralen oefent al substitutie en partiële integratie; die opgaven komen hier niet terug. Gemengd vraagt wel integralen waarbij de leerling eerst kiest tussen de methodes van beide cursussen (*Kies de methode*, *Eerst substitueren*, *Partieel integreren en verder*, *Welke methode?*, *Twee wegen*).
+- **Drill per methode.** Hoofdstuk 1 per soort noemer (*Twee nulwaarden*, *Dubbele nulwaarde*, *Geen nulwaarden*, *Noemers van hogere graad*, *Eerst delen*), hoofdstuk 2 per soort wortel (*Wortel van $a^2 - x^2$*, ...) en de t-formules, hoofdstuk 3 per formule (lengte, oppervlakte en volume met een parameter, in poolcoördinaten, manteloppervlakte). Zo toont de gesorteerde versie welke techniek je oefent. Drill met dezelfde `meng:`-sleutel gaat door elkaar: `onbepaald` en `bepaald` (hoofdstuk 1, 2 en Gemengd), `lengte` en `oppervlakte` (hoofdstuk 3), `opp`, `lengte` en `volume` (Gemengd).
+- **Begrip naast rekenen:** splitsen zonder te integreren, de substitutie kiezen zonder te rekenen, terug naar $x$ met een driehoek, de grenzen meteen omzetten, een parameterkromme maar één keer doorlopen, de formules opbouwen en bewijzen (kegel, bolkap, ellips), oneigenlijke integralen en convergentie.
+- **Contexten** met verzonnen gegevens: een bal die omhoog wordt geschoten en een die wordt weggetrapt, een motorboot die uitbolt, een parfumflesje, een boogbrug, een camera naast een fietspad, een tl-buis boven een tafel, een pizza in drie stroken, een tuinsproeier, een glas, een bloembed, een gedraaide kaars en een deeltje op een rechte.
+- **Denkopgaven** (niveau 3): onder meer $\int_0^{+\infty} \frac{1}{(1 + x^2)(1 + x^k)}\,\mathrm{d}x = \frac{\pi}{4}$ voor elke $k$, een rij integralen naar $\ln 2$, de nefroïde, het blad van Descartes, een spiraal en een parabool met dezelfde lengte, de oppervlakte van een ellips in poolcoördinaten, de lengte van de grafiek van $\ln x$, en $\sqrt{1 - x^2}$ en $\frac{1}{1 + x^2}$ met dezelfde integraal op $[0, 1]$.
+- **Antwoorden** kort: de primitieve of het getal, met de methode of een tussenstap waar dat helpt; afgerond zoals de vraag zegt.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus of van Integralen, of uit de oefenbundel van Integralen. Nagekeken met scripts: op de tekst, op elke integraal in de hoofdstukken en, met een numerieke vingerafdruk van de integrand, op de 822 integralen in die bronnen. Wat overblijft, zijn standaardvormen in *Waar of niet waar* en in de formules die je bewijst ($\frac{1}{x^2 \pm 1}$, $\frac{1}{\sqrt{a^2 - x^2}}$) en korte zinnen als *Bereken de oppervlakte.* Opgaven die te dicht bij het handboek of bij Integralen lagen (een logistisch model, een liggende tank, een hangbrug, een logaritmische spiraal, een kettinglijn, een oneindige hoorn, een reductieformule), zijn vervangen.
+
+Nagerekend met SymPy en mpmath (scripts in de scratchpad, niet in de repo): 473 van de 581 deelvragen automatisch uit de LaTeX van opgave en antwoord. Elke primitieve door af te leiden (ook die in de uitleg van een antwoord), elke bepaalde en oneigenlijke integraal, de splitsingen als identiteit, en de lengtes, oppervlaktes en volumes numeriek. De 108 andere (bewijzen, uitleg, waar of niet waar, zoek de fout) zijn met de hand nagekeken, de getallen erin met een eigen controle. Een mutatietest (één cijfer veranderen in elk antwoord) ving 407 van de 471 mutaties. Hij vond twee gaten, die nu dicht zijn: een waarde als $\ln 0$ of een deling door 0 gaf geen fout, en een integraal in de uitleg van een antwoord werd niet nagerekend. De gemiste mutaties zitten in de uitleg bij een antwoord dat wel nagekeken is.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Klassieke fouten*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- of de contexten realistisch genoeg zijn (vooral de motorboot, de tl-buis en de kaars);
+- de verdeling over de niveaus: 49 van de 581 deelvragen op niveau 3, iets minder dan een op tien;
+- de ellips komt twee keer voor (hoofdstuk 3 met een parameter, Gemengd in poolcoördinaten): bewust, maar te schrappen als het te veel is;
+- de bladspiegel: de door-elkaar-versie eindigt met een pagina met één oefening, en de antwoorden staan dicht op elkaar in drie kolommen.

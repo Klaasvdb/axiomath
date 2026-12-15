@@ -182,8 +182,8 @@ Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofd
 - voorzie een keuze om ze gesorteerd en gelabeld te bekijken, of net door elkaar.
 
 **Stand op 1 dec 2026:** de infrastructuur is klaar (zie DONE.md en *De oefenbundel* in `Opmaak/README.md`; hoe je er een schrijft: de skill `handboek-hoofdstuk`), en de proef **Integralen** (pakket 2-4) is gevuld. Nog te doen:
-- de bundels van Integralen, Afgeleiden (gevuld op 15 dec 2026, pakket 1-3) en Limieten en afgeleiden (gevuld op 15 dec 2026, pakket 4) laten nalezen door een leerkracht (vooral de denkopgaven, de redeneringen en de contexten; zie de README van de bron van Afgeleiden en van Limieten en afgeleiden);
-- de andere cursussen vullen, één opdracht per cursus, het best eerst die met veel rekenwerk: 3de graad Integratiemethodes, Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies, Algemene functies, Complexe getallen, Matrices, Rijen, Telproblemen, Kansrekenen, Kansverdelingen, Statistiek, Kegelsneden, Ruimtemeetkunde en de rest; daarna de 2de graad. De bundels Kernvaardigheden hebben er geen nodig (ze zijn al drill);
+- de bundels van Integralen, Afgeleiden (gevuld op 15 dec 2026, pakket 1-3), Limieten en afgeleiden (gevuld op 15 dec 2026, pakket 4) en Integratiemethodes (gevuld op 15 dec 2026, pakket 4) laten nalezen door een leerkracht (vooral de denkopgaven, de redeneringen en de contexten; zie de README van de bron van Afgeleiden, Limieten en afgeleiden en Integratiemethodes);
+- de andere cursussen vullen, één opdracht per cursus, het best eerst die met veel rekenwerk: 3de graad Exponentiële en logaritmische functies, Goniometrische functies, Rationale functies, Algemene functies, Complexe getallen, Matrices, Rijen, Telproblemen, Kansrekenen, Kansverdelingen, Statistiek, Kegelsneden, Ruimtemeetkunde en de rest; daarna de 2de graad. De bundels Kernvaardigheden hebben er geen nodig (ze zijn al drill);
 - beslissen of de zelfstudieversie naar de bundel mag verwijzen;
 - uitrollen (na toestemming).
 

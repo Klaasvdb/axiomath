@@ -2,7 +2,7 @@
 
 Cursus voor pakket 4 (B+S''), als uitbreiding: bij KOV hoort ze bij het leerplan Complementair (III-WiCo-d, rubriek 4.3.1 Integralen, LPD 17-20) voor richtingen met meer dan 6 uur wiskunde. Ze bouwt verder op de cursus [Integralen](../Integralen/README.md) van pakket 4 en herhaalt die niet. Volgens de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md). Alle opgaven zijn eigen werk. De omslag is *Stilleven met vier vaten* van Francisco de Zurbarán (ca. 1650, publiek domein): vier vaten, elk een omwentelingslichaam, zoals in hoofdstuk 3. De voorkant komt uit `Ontwerp/voorkanten/` (motief `integratiemethodes`: een vaas als omwentelingslichaam met één band van de mantel in fel).
 
-**Bron:** de hoofdstukken, oefeningen, `notatie.tex` en afbeeldingen staan in [cursussen/Integratiemethodes/](<../../../cursussen/Integratiemethodes/README.md>). Deze map kiest de hoofdstukken in `handboek.tex`.
+**Bron:** de hoofdstukken, oefeningen, `notatie.tex` en afbeeldingen staan in [cursussen/Integratiemethodes/](<../../../cursussen/Integratiemethodes/README.md>). Deze map kiest de hoofdstukken in `handboek.tex`. De oefenbundel (sinds 15 dec 2026) staat in de bron; wat erin staat en wat na te kijken is, staat in de [README van de bron](<../../../cursussen/Integratiemethodes/README.md>).
 
 | Hoofdstuk | Bestand | Probleem | Leerplan | Status |
 |---|---|---|---|---|
@@ -36,7 +36,10 @@ In `notatie.tex`: de grafiekmacro's van Integralen (`\rooster`, `\kromme`, `\geb
 ```
 py -3.13 -P Opmaak/maak-pdf.py 4/Analyse/Integratiemethodes
 py -3.13 -P Opmaak/maak-pdf.py 4/Analyse/Integratiemethodes --hoofdstuk 2
+py -3.13 -P Opmaak/maak-pdf.py 4/Analyse/Integratiemethodes --versie oefenbundel
 ```
+
+De derde regel bouwt alleen de oefenbundel: `oefenbundel.pdf` (door elkaar), `oefenbundel - gesorteerd.pdf` en `oefenbundel - antwoorden.pdf`.
 
 ## Controle
 
