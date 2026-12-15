@@ -1,17 +1,17 @@
 # Telproblemen: bron
 
-Bron van het handboek Discrete wiskunde/Telproblemen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (2 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Discrete wiskunde/Telproblemen van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (2 december 2026): getoetst aan het leerplan (november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 Niet te verwarren met de cursus Telproblemen van de 3de graad (`Handboeken/3de graad/cursussen/Telproblemen/`): die bouwt hierop verder met variaties, permutaties, combinaties en het binomium.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | 1-5 |
-| 2. Venndiagrammen en de somregel | `hoofdstukken/02-somregel.tex` | 1-5 |
+| 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | 1-7 |
+| 2. Venndiagrammen en de somregel | `hoofdstukken/02-somregel.tex` | 1-7 |
 
 Hoofdstuk 1: systematisch tellen met een boomdiagram (ook een boom die niet overal even breed is), de productregel, kiezen met en zonder herhaling, alle volgordes, beginnen bij de strengste voorwaarde, het wegendiagram en de tabel (roosterdiagram; die twee alleen in pakket 4 en 5). Hoofdstuk 2: verzamelingen en $\#A$, het venndiagram invullen, doorsnede en unie, de somregel, gevallen onderscheiden, de somregel met overlap (inclusie en exclusie bij twee verzamelingen), het complement en de complementregel, *minstens één* en *geen van beide*.
 
-De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de eigen macro's in `notatie.tex`: de stijl `boom` voor boomdiagrammen met `child{node{..}}` (met `wortel`, `knoop` en `uitkomst`), `stad` en `tak` voor wegendiagrammen, `\venntwee` en `\vennaantal` voor een venndiagram met twee verzamelingen (met `\cirkelA`, `\cirkelB` en `\vennU` om stukken te kleuren), `\venndrie` en `\vennaantaldrie` voor drie verzamelingen, en `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij` uit Integralen.
+De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de eigen macro's in `notatie.tex`: de stijl `boom` voor boomdiagrammen met `child{node{..}}` (met `wortel`, `knoop` en `uitkomst`), `stad` en `tak` voor wegendiagrammen, `\venntwee` en `\vennaantal` voor een venndiagram met twee verzamelingen (met `\cirkelA`, `\cirkelB` en `\vennU` om stukken te kleuren), `\vennlang` (alleen 6-7) voor een venndiagram met lange namen boven in de rechthoek, `\venndrie` en `\vennaantaldrie` voor drie verzamelingen, en `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij` uit Integralen.
 
 ## Leerplan
 
@@ -49,6 +49,43 @@ Getoetst aan de geldende KOV-leerplannen van de 2de graad D (november 2026): II-
 | Hoofdstuk 2, pakket 2-3 | 8 | 20 (58) | 7 |
 | Hoofdstuk 2, pakket 4 | 8 | 23 (66) | 7 |
 | Hoofdstuk 2, pakket 5 | 9 | 25 (72) | 8 |
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 21) en pakket 7 (II-WisS-da, oktober 2024: LPD 23) hebben hier hetzelfde doel met een ander nummer: telproblemen oplossen met boomdiagrammen en venndiagrammen (productregel, somregel, complementregel). Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **Alle aantallen en gegevens zijn verzonnen**, met een gewone grootte voor de sector. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Boomdiagrammen en de productregel | LPD 21 / 23 | systematisch tellen, een boom die niet overal even breed is, de productregel (ook het kader met $n_1 \cdot n_2 \cdots n_k$), met en zonder herhaling, alle volgordes, beginnen bij de strengste voorwaarde | eigen probleem per pakket (de menu's van een brasserie; een kast met een schuifje per weerstand, met de kleurcode en de E12-reeks); sectie 1.3 *Tellen met een rekenblad*: alle combinaties in een tabel, en met `AANTAL.ALS` tellen welke aan een voorwaarde voldoen | 2, 7, 17, 7 |
+| 2. Venndiagrammen en de somregel | LPD 21 / 23 | het venndiagram, de somregel, de somregel met overlap, de complementregel, *minstens één* en *geen van beide* | in woorden, zonder verzamelingennotatie; eigen probleem (klanten van een supermarkt met en zonder klantenkaart; beugels met een braam of een maatfout); sectie 2.1 met vier delen (het diagram, invullen, aflezen met een kader van vier kleine diagrammen, tellen met `AANTAL.ALS` en `AANTALLEN.ALS`); de praktijkopdracht | 2, 8, 15, 8 + praktijkopdracht |
+
+Handboek 34 (6) en 35 (7) pagina's, leerkrachtenversie 37 en 38, zelfstudie 38 en 39, uitgewerkte oplossingen 13.
+
+### Keuzes
+
+- **In woorden.** Geen $\#A$, geen tekens voor doorsnede, unie en complement, en geen *omgevingsverzameling*: "het aantal in A of B", "allebei", "geen van beide", "alles buiten de cirkel". De woorden doorsnede en unie staan alleen in de uitleg. De leerplannen D/A vragen de regels, geen notatie.
+- **Niet opgenomen:** het wegendiagram, de tabel (roosterdiagram), de faculteit, *gevallen onderscheiden* als eigen onderdeel en drie verzamelingen. Geen van beide leerplannen noemt ze.
+- **Tellen met een rekenblad** (ICT, in beide hoofdstukken): in hoofdstuk 1 een tabel met alle combinaties (een vlucht met een hotel; twee weerstanden in serie) en `AANTAL.ALS` voor een voorwaarde; in hoofdstuk 2 `AANTAL.ALS` en `AANTALLEN.ALS` om een venndiagram in te vullen uit een lijst met *ja* en *nee* (6) of *ok* en *fout* (7). Lange formules mogen in de tekst na elke puntkomma breken.
+- **Contexten.** Pakket 6: horeca, bakkerij, winkel, reisbureau, sportclub, wellness, kapsalon, dierenpension, hotel, fotografie, een eetfestijn. Pakket 7: weerstanden, kabels en aders, schakelaars, een cilinderslot, keukenkasten, ramen en deuren, een cnc-frees, keuring en kwaliteitscontrole (beugels, deuren, lasnaden, wagens), attesten (VCA, heftruck, rijbewijs C, kraan), een domoticamodule.
+- **Praktijkopdracht** op een eigen pagina na de opdrachten van hoofdstuk 2: de planning van een eetfestijn van een voetbalclub (6) en het assortiment en de controle van een domoticamodule (7). Voor 7 geen sluitplan, omdat het cilinderslot al in hoofdstuk 1 staat.
+- **Varianten met hetzelfde id** (`pakketten: [6]`, `[7]` of `[6, 7]`): `h1-verken`, `h1-boom`, `h1-product`, `h1-voorwaarde`, `h1-rekenblad`, `h1-t6`; `h2-start-1`, `h2-verken`, `h2-doorsnede`, `h2-rekenblad`, `h2-som`, `h2-overlap`, `h2-complement`, `h2-minstens`, `h2-geenvan`. De doorstroomversie van die ids heeft nu `pakketten: [1, 2, 3, 4, 5]`.
+- **Nieuw voor D/A:** `h1-o30` tot `h1-o38`, `h1-t9`; `h2-o30` tot `h2-o38`, `h2-t9` tot `h2-t12` en `h2-praktijk`. Van `o30` tot `o37` heeft elk pakket een eigen context; `o38` is gedeeld.
+- **Uit de doorstroom, voor alle pakketten:** in hoofdstuk 1 de korte oefeningen `h1-onregelmatig`, `h1-herhaling`, `h1-volgorde`, de opdrachten `h1-o1`, `o2`, `o3`, `o5`, `o7`, `o13`, `o14`, `o19` en de testvragen `h1-t1` tot `h1-t5`; in hoofdstuk 2 `h2-venn`, de opdrachten `h2-o3`, `o6`, `o10`, `o14`, `o16`, `o26` (zelf de tekening kiezen, de wenk van het leerplan) en de testvragen `h2-t1`, `t3`, `t6`, `t7`. De andere doorstroomoefeningen hebben nu `pakketten: [1, 2, 3, 4, 5]` (of hadden al een kleinere lijst).
+- **Opdrachten door elkaar,** vooral van niveau 1 en 2, met enkele van niveau 3: in hoofdstuk 1 de groepsfoto (6) of weerstanden in serie (7), in hoofdstuk 2 het trouwfeest (6) of de monteurs (7), waar je een grens zoekt, en de gedeelde `h2-o16`.
+- **Nieuwe macro's** in `notatie.tex`, alleen voor 6-7: `\rekenblad` (zoals in Stelsels), `\vakjes` en `\vennlang`.
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: is "in woorden" genoeg, en is sectie 2.1 met vier delen niet te lang?
+- **ICT.** De formules met `AANTAL.ALS` en `AANTALLEN.ALS` zijn niet getest in een echt rekenblad (Excel of LibreOffice in het Nederlands). De uitkomsten zijn wel nagerekend.
+- **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd. Pakket 7: de kleurcode van weerstanden met vier ringen (zwart tot geel als vermenigvuldiger in het lokaal, goud of bruin als tolerantie) en de E12-reeks, installatiekabel met 2 tot 5 aders en 1,5 tot 6 mm², een cilinderslot met 6 lengtes per stift, E27- en GU10-fittingen, VCA en een heftruckattest, MIG en TIG, de keuring van verlichting en remmen, een L-beugel van 40 ± 0,2 mm. Pakket 6: jeansmaten (W28-W36, L30-L34), een boekingscode met hoofdletters zonder I en O en de cijfers 2-9, een computer die 1 miljard wachtwoorden per seconde probeert. Alle aantallen zijn verzonnen.
+- **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet, dus sommige pagina's zijn half leeg.
+- **Gedeelde oefening `h2-o6`:** in de uitgewerkte oplossingen loopt het woord *instrument* in het venndiagram net tot aan de rand van de rechthoek. Die oefening is ook van pakket 1-5 en is niet aangepast.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Met Python-scripts: 464 (6) en 470 (7) gelijkheden in antwoorden en uitwerkingen nagerekend, alles klopt, en 3 vergelijkingen per pakket waarin een oplossing werd ingevuld, die ook kloppen. Een eigen script met `itertools` somt waar het kan alle mogelijkheden op (menu's, codes, volgordes, schakelaars, weerstanden in serie, klanten in een venndiagram) en controleert zo elk aantal van de D/A-oefeningen, de voorbeelden, de problemen en de praktijkopdrachten: 202 controles, geen fouten. Wachtwoorden en codes met $36^8$ en $32^6$ mogelijkheden zijn met de formule gecontroleerd, en met een opsomming van dezelfde soort code met 3 tekens. De gedeelde doorstroomoefeningen zijn niet opnieuw nagerekend (zie *Controle*). De logs van handboek, leerkrachtenversie (KOV en GO!) en zelfstudie hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). Alle pagina's van de twee handboeken zijn bekeken, sommige vóór de laatste kleine correcties; van de leerkrachtenversie, de zelfstudie en de uitgewerkte oplossingen een steekproef. Niet getest: ICT in een echt rekenblad, een afdruk en het gebruik in de klas.
 
 ## Wat het leerplan besliste
 

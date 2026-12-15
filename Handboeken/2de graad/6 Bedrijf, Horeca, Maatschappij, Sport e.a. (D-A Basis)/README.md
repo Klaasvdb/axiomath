@@ -18,5 +18,5 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Algebra/Stelsels | 4de | LPD 19-20 | eerste versie (15 dec 2026), nog na te lezen |
 | Meetkunde/Driehoeksmeting | 4de | LPD 9-10 | eerste versie (15 dec 2026), nog na te lezen |
 | Meetkunde/Ruimtemeetkunde | 4de | LPD 11 | eerste versie (15 dec 2026), nog na te lezen |
-| Discrete wiskunde/Telproblemen | 4de | LPD 21 | gepland |
+| Discrete wiskunde/Telproblemen | 4de | LPD 21 | eerste versie (15 dec 2026), nog na te lezen |
 | Kernvaardigheden 4de jaar | 4de | herhaling (drill) | eerste versie |
