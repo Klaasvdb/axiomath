@@ -29,6 +29,39 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel.** Koppen onderaan een pagina zonder hun kader of voorbeeld: *Schuine asymptoot* (pakket 4), *Twee breuken vergelijken* (pakket 4), *Toppen en bereik aflezen met ICT* (pakket 2 en 3); de opgave van `h2-o11` stond los van haar deelvragen (korter geformuleerd).
 - **Logs** zonder `!`, `undefined` of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*. Handboeken: pakket 2 en 3: 48 pagina's, pakket 4: 55 (zoals voorheen); leerkracht 51, 52, 62; zelfstudie 53, 53, 62.
 
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 129 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 2 | Pakket 3 | Pakket 4 |
+|---|---|---|---|
+| `01-veeltermfuncties.yaml` | 215 | 215 | 204 |
+| `02-rationale-functies.yaml` | 200 | 203 | 161 |
+| `03-vergelijkingen.yaml` | niet | niet | 128 |
+| `gemengd.yaml` | 82 | 82 | 92 |
+| **Totaal** | **497** | **500** | **585** |
+| Niveau 1/2/3 | 213/246/38 | 213/249/38 | 263/272/50 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 15 (pakket 4) of 16 thema's, hoofdstuk 2 15 of 17, hoofdstuk 3 12, Gemengd 9 of 10.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`, `hoofdstukken:`). Pakket 2 en 3 krijgen toppen en bereik met ICT, wortelfuncties, de kenmerken van homografische functies en grafisch oplossen met ICT; pakket 3 ook de lens. `03-vergelijkingen.yaml` staat alleen in de bundel van pakket 4. Gemengd combineert in pakket 2 en 3 hoofdstuk 1 en 2 (ook het domein van een wortel uit een veelterm of breuk), in pakket 4 ook vergelijkingen en ongelijkheden die eerst Horner vragen.
+- **Domein, nulwaarden, perforaties en asymptoten** in vaste sleutels in het antwoord (`dom f`, nulwaarden, perforatie, VA, HA of SA, met de ligging links en rechts waar gevraagd). De tekentabel is die van de vereenvoudigde functie, zoals in het handboek. Valse oplossingen staan in het antwoord als "(vals: …)".
+- **Figuren** (veeltermen, homografische, schuine asymptoot, perforatie, wortel, twee grafieken snijden) komen uit hetzelfde voorschrift als het antwoord, met de asymptoten en open bolletjes uit dezelfde analyse.
+- **Naast de drill**: waar of niet waar, zoek de fout, voorschriften ontwerpen, parameters, contexten (een doos uit karton, winst, een dijk, een brouwerij, een geneesmiddel, pekel, een fietser, printers en pompen, een trein, een dosis voor een kind) en denkopgaven en bewijzen op niveau 3.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart (ook teller en noemer), tegen de oefeningenbanken en bundels van alle cursussen. Vervangen: onder meer een *Zoek de fout* met Horner en een met een HA die gelijk waren aan `h1-o14` en `h2-o12`, de parameteropgave van `h1-o16`, veeltermen uit `h1-o3`, `h1-ontbinden`, `h1-factor` en `h1-schets2`, functies uit de bundels van Limieten en afgeleiden, Afgeleiden en Integratiemethodes, en twee ontbindingen en twee vergelijkingen die al in Kernvaardigheden stonden. Wat blijft, zijn gewone noemers als $x^2 - 2x + 1$ of een veelterm met gehele nulwaarden die elders in een andere opdracht voorkomt.
+
+**Nagerekend** met eigen scripts (SymPy en mpmath, niet in de repo): 493 van de 648 verschillende deelvragen automatisch uit de LaTeX van opgave en antwoord: deling en Horner, rest, ontbinding (ook of ze volledig is en de multipliciteiten), graad, gedrag aan de uiteinden, tekentabellen, domein, nulwaarden, perforaties (punt), verticale, horizontale en schuine asymptoten en de ligging ernaast, snijpunten met de asymptoot, vergelijkingen (ook de valse oplossingen) en ongelijkheden (exact met een eigen tekentabel én numeriek in 801 punten), parameters, extrema en bereik met ICT, wortelfuncties, de getallen in de contexten en elke keten $f(x) = A = B$. Die controles vonden onder meer een constante fout in de pekelcontext, een foute oplossing bij een ICT-vergelijking, een verkeerde grens bij een ongelijkheid en een fout in de eigen controle zelf (een gemeenschappelijke factor $x$ verdween, zodat een perforatie in $0$ niet werd gezien); alles verbeterd. De 155 andere deelvragen (waar of niet waar, uitleg, bewijzen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1330 van de 1395 mutaties (95 %; eerst 94 %, tot de controles op dubbele VA's, de HA bij snijpunten en de ketens erbij kwamen). De gemiste zitten in tussenstappen van uitleg en in de tekst van contexten.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de contexten: de gegevens zijn verzonnen; de dosis voor een kind ($\frac{a}{a + 12} \cdot 500$ mg) is een vuistregel en geen medisch advies;
+- de verdeling over de niveaus: in pakket 2 en 3 is 7 % niveau 3 (pakket 4: 8 %), iets onder de 10 %;
+- de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen, en een tekentabel met vier punten vult een kolom bijna. De logs van de drie bundels zijn schoon (geen `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas), met de feedback op axiomath.be erbij (niet opgehaald).
