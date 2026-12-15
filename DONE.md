@@ -4,6 +4,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 ## 15 dec 2026
 
+- **Functies (2de graad D/A, pakket 6-7): eerste versie**, in de bron van de doorstroom (`\alleenvoor{6,7}`): H1 Wat is een functie? (zonder domein en bereik), H2 Eerstegraadsfuncties (rico en beginwaarde met ICT, een voorschrift uit twee facturen), H3 Kenmerken en grafisch oplossen (nulwaarde, tekenschema, ongelijkheden alleen grafisch, het omslagpunt op een grafiek), H4 De functie $\frac cx$ (alleen pakket 7: LPD 22). Praktijkopdrachten: een fitness- en wellnesscentrum (6), een elektrische bestelwagen (7). De boeken van pakket 1-5 zijn ongewijzigd (wat LaTeX leest, vergeleken). Nog na te lezen, vooral de praktijkgegevens (zie de README van de bron).
 - **Eerstegraadsvergelijkingen (2de graad D/A, pakket 6-7): eerste versie**, in de bron van de doorstroom: H1 Vergelijkingen en vraagstukken (factuur met onleesbare cijfers, btw, het omslagpunt van twee prijzen, afronden in de goede richting), H2 Formules omvormen (oven in °F of stroom op één zekering, een formule in een rekenblad). Zonder ongelijkheden: die lost het D/A-leerplan alleen grafisch op, bij Functies. Praktijkopdrachten: een sponsorloop (6), een carport (7). De boeken van pakket 1-5 zijn ongewijzigd.
 
 ## 8 dec 2026
