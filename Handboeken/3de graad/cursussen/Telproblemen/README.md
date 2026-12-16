@@ -41,6 +41,40 @@ Herwerkt na een eerste controle: ontwerpregels, figuren, oefeningen nagerekend. 
 - **Nagerekend:** 445 antwoorden met een eigen script, waar het kan door alle mogelijkheden op te sommen (itertools: codes, getallen, rangschikkingen, comités, kaarthanden, roosterwegen, ronde tafels, verdelingen in groepen en paren, snijpunten van diagonalen in een zevenhoek), de binomiale uitwerkingen met SymPy; daarnaast 910 gelijkheden in ketens (uitwerkingen, voorbeelden en theorie) automatisch met een LaTeX-naar-SymPy-lezer. Geen fout antwoord gevonden.
 - Logs zonder fouten, `undefined` of Overfull boven 2 pt; geen `??` en geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 146 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 2 | Pakket 3 | Pakket 4 |
+|---|---|---|---|
+| `01-tellen.yaml` | 156 | 156 | 181 |
+| `02-combinaties.yaml` | 158 | 158 | 170 |
+| `03-binomium.yaml` | 139 | 139 | 168 |
+| `gemengd.yaml` | 92 | 92 | 96 |
+| **Totaal** | **545** | **545** | **615** |
+| Niveau 1/2/3 | 256/249/40 | 256/249/40 | 256/306/53 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 15 thema's (pakket 4: 16), hoofdstuk 2 16, hoofdstuk 3 14 (pakket 4: 18), Gemengd 7. Niveau 3 is 7 % (pakket 4: 9 %). De bundels van pakket 2 en 3 zijn gelijk, net als hun boeken.
+
+Keuzes:
+
+- **Volgt het handboek per pakket.** Wat alleen in het boek van pakket 4 staat, heeft `pakketten: [4]` (23 oefeningen): vergelijkingen en vereenvoudigingen met faculteiten en combinaties in $n$, de somregel voor drie verzamelingen, een kring, bewijzen met faculteiten of de regel van Pascal, verdelen in paren, een rooster met verboden punten, de term zonder $x$ met negatieve exponenten, de som met afwisselende tekens, een som herkennen als binomium en machten met een wortel.
+- **Drill met `meng:`** (bereken, tel, werkuit, coef en door): de versie *door elkaar* zet telproblemen van een andere soort naast elkaar, zodat je zelf moet kiezen tussen productregel, variaties, permutaties en combinaties, met of zonder herhaling. Daarnaast *Welke formule?* en *Welke telling?* met dezelfde context in vier varianten (knikkers en potjes).
+- **Naast de drill**: het tegendeel, elementen naast elkaar, getallen vormen (zigzaggetallen, palindromen), kaarten, verdelen in groepen, wegen in een rooster (twee figuren), meetkunde, de driehoek van Pascal, het sommatieteken, benaderen met het binomium (met de waarde van het rekentoestel), parameters, waar of niet waar, zoek de fout, contexten (een schoolfeest, een wielerploeg, een escaperoom, een kaartspel van 32 kaarten, een smoothiebar, een padeltoernooi) en denkopgaven op niveau 3 (trappen, kringen, een dominospel, een strook met kleuren, cijfersommen, deelbaarheid met het binomium, de ongelijkheid van Bernoulli).
+
+**Eigen werk.** Elke deelvraag is met een script vergeleken (tekst en elke formule apart) met de oefeningenbanken, de hoofdstukken en de bundels van alle cursussen, ook de nog niet gecommitte, en met Telproblemen van de 2de graad. Vervangen omdat ze te dicht bij het boek of een andere cursus lagen: onder meer getallen deelbaar door 4 of 10 en door 6 of 9 (`h2-o4`), codes met minstens één 0 (`h2-o5`), palindromen van een vast aantal cijfers (`h1-o24`), gelijke dobbelstenen, snoepjes onder kinderen, vlaggetjes, renners, een kansspel en groepen zonder naam (voorbeelden van hoofdstuk 2, `h2-o9`), de diagonalen van een veelhoek (`h2-o4`), $(1 + ax)^n$ met een gegeven coëfficiënt (`h3-o17`, `h3-o8`), de derde term van $(x - 2)^6$ (`h3-o16`), $0{,}995^n$ (`h3-benader`), $99^3$ (`h3-o9`), $(1 + \sqrt2)^5$ (`h3-o22`), even deelverzamelingen (`h3-o24`) en formules die letterlijk in Kernvaardigheden staan. Wat blijft, zijn algemene opdrachtzinnen en hetzelfde type opgave met andere getallen en een andere context; $(1 + x)^n \geqslant 1 + nx$ staat ook in Logica en bewijzen (daar met inductie, hier met het binomium).
+
+**Nagerekend** met eigen scripts (niet in de repo): alle 615 verschillende deelvragen automatisch, 321 daarvan door alle mogelijkheden op te sommen met itertools (codes, woorden, rangschikkingen, groepjes, verdelingen, kringen, roosterwegen, deelbaarheid, kaarthanden, dominostenen) in plaats van met de formule, 196 door de waarde van de opgave te berekenen (faculteiten, variaties, binomiaalcoëfficiënten, uitwerkingen en coëfficiënten met SymPy), 86 met een eigen controle (identiteiten voor elke $n$, oplossingen van vergelijkingen ingevuld, rijen van de driehoek door optellen). Daarbij elke keten $A = B = C$ in de antwoorden en elke vergelijking met "dus $n = \ldots$". Bij 12 deelvragen (uitleg en bewijzen) zijn alleen de formules nagerekend. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1707 van de 1830 mutaties (93 %); de gemiste zitten in tussenstappen van uitleg (een exponent $x^{12 - 3k}$, een opsomming van een rij, een index) en zijn met de hand nagekeken.
+
+Gebouwd voor pakket 2, 3 en 4 (door elkaar, gesorteerd, antwoorden): geen fouten, `undefined` of Overfull, ook niet in de antwoorden (een rij van de driehoek van Pascal liep eerst 17 pt over de rand en breekt nu). De andere versies en `gen/` zijn ongewijzigd (tekst en `gen/` vergeleken, alle pakketten volledig herbouwd); pagina's bekeken.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- of de drill van hoofdstuk 3 past bij pakket 2, waar GO! het binomium niet vraagt (zie *Afbakening* hieronder): de bundel volgt het boek;
+- de contexten: de gegevens zijn verzonnen;
+- de bladspiegel van de antwoorden (dicht op elkaar in twee kolommen).
+
 ## Na te kijken
 
 - **Afbakening voor pakket 2 en 3** (nagegaan op 1 dec 2026 in de GO!-leerplannen 3de graad, versie 31/01/2025, zie [Ontwerp/koepels.md](<../../../../Ontwerp/koepels.md>)):
