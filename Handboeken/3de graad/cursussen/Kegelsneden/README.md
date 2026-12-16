@@ -26,6 +26,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel.** Het kader van Dandelin stond alleen op een pagina met een derde wit ervoor (nu korter: bewijs zonder herhaalde formules, bredere tekstkolom), korte oefening 6 van H3 en korte oefening 9 van H5 stonden elk alleen op een pagina (nu bij hun voorbeeld); in voorbeeld 5 van H1 en voorbeeld 5 en 7 van H2 brak de uitleg midden in een formule; de stelling over de vergelijking van een hyperbool had haar formule los onder de tekst. Handboek 73 pagina's (was 74, met vijf oefeningen en een onderdeel erbij), leerkrachtenversie 78, zelfstudie 91. Logs zonder `!`, `undefined`, `??` of Overfull boven 2 pt (voorbeeld 8 van H2 liep eerst 9 pt uit); geen 0 in *Fout? Herhaal*.
 - **Nagerekend** (script in de scratchpad, niet in de repo): 620 controles met SymPy op alle antwoorden en uitwerkingen, de voorbeelden, de getallen in de theorie en de coördinaten van de figuren: vergelijkingen van meetkundige plaatsen (gelijk op een factor na), middelpunten en stralen, brandpunten en richtlijnen, raaklijnen en normalen (met de gradiënt), $a$, $b$, $c$ en $e$, asymptoten, snijpunten, de identiteiten in de bewijzen, integralen, en de afgeronde getallen (planeetbanen, Halley, onweer, koeltoren, tunnel, satelliet, Ramanujan, cosh). Geen fout antwoord gevonden.
 
+## Oefenbundel
+
+Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 194 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-doorsneden-van-een-kegel.yaml` | 175 | 85/75/15 | 15 |
+| `02-parabool.yaml` | 170 | 85/69/16 | 18 |
+| `03-ellips.yaml` | 165 | 81/69/15 | 17 |
+| `04-hyperbool.yaml` | 157 | 81/62/14 | 16 |
+| `05-een-familie.yaml` | 148 | 73/62/13 | 10 |
+| `gemengd.yaml` | 80 | 34/37/9 | 8 |
+| **Totaal** | **895** | **439/374/82** | |
+
+De getallen zijn deelvragen (een drill met `meng:` telt per deelvraag): 49 % niveau 1, 41 % niveau 2, 9 % niveau 3.
+
+Keuzes:
+
+- **Alleen pakket 4**, zoals het handboek; geen `pakketten:` nodig. Gemengd combineert alle hoofdstukken (`hoofdstukken:` per oefening).
+- **Notatie zoals de bron:** $p$ is de afstand van het brandpunt tot de richtlijn ($y^2 = 2px$, $x^2 = 2py$), de richtlijn heet $l$, $d(P, l)$ met `\afst`, $a$, $b$, $c$ en $e = \frac ca$; in de poolvergelijking $r = \frac{p}{1 + e\cos\theta}$. Antwoorden exact (wortels, breuken); afgerond alleen in contexten.
+- **Drill met `meng:`** (elementen aflezen, vergelijkingen opstellen, verschoven kegelsneden, soort herkennen, meetkundige plaatsen, richtlijnen), zodat de versie *door elkaar* opgaven van een andere soort naast elkaar zet; Gemengd begint met vier reeksen "Door elkaar" waarin parabolen, ellipsen, hyperbolen en cirkels door elkaar staan.
+- **Figuren** met de macro's van `notatie.tex` (`\parabool`, `\paraboolv`, `\ellips`, `\hyperbool`, `\hyperboolv`, `\brandpunt`, `\stip`): een vergelijking aflezen uit een grafiek met gemarkeerde punten, vier grafieken koppelen aan vier vergelijkingen (per kegelsnede, met poolvergelijkingen in H5 en met vier soorten in Gemengd), een kegelsnede met brandpunt en richtlijn.
+- **Naast de drill**: raaklijnen en normalen (ook met een voorwaarde: evenwijdig, door een punt), snijpunten, binnen of buiten, spiegeleigenschappen, de term in $xy$ (alleen het teken van $B^2 - 4AC$, zoals het handboek), poolvergelijkingen, waar of niet waar, zoek de fout, contexten (een zonneoven, een hangbrug, een telescoop, een microfoon en een fietslamp, een fontein, een betonnen boog, een stenen brug, een tuinperk, een fluisterzaal, een niersteenvergruizer, een biljart, een satelliet, de banen van Mars, Pluto en de komeet van Halley, de lichtvlek van een lamp op een muur, de wet van Boyle, twee radiozenders, een theater, een komeet) en denkopgaven op niveau 3.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels (ook die nog niet gecommit zijn): nagekeken met een script op de tekst van elke deelvraag en op elke formule apart. Vervangen: onder meer het punt $(4, \frac95)$ op $\frac{x^2}{25} + \frac{y^2}{9} = 1$ (`h3-o8`), een tunnel van 10 m bij 4 m (`h3-o15`), $r = \frac{6}{2 + \cos\theta}$ (`h5-o4`) en $x^2 - 9y^2 = 0$ (`h5-o2`). Wat blijft, zijn veelgebruikte standaardvergelijkingen ($x^2 + y^2 = 25$, $\frac{x^2}{25} + \frac{y^2}{9} = 1$, $\frac{x^2}{4} - \frac{y^2}{9} = 1$, $4x^2 + 9y^2 = 36$ ...) met een andere vraag, en algemene formules ($c^2 = a^2 - b^2$, $y = ax^2 + bx + c$, $|PF| = d(P, l)$).
+
+**Nagerekend** met eigen scripts (SymPy, niet in de repo): 665 van de 895 deelvragen automatisch uit de LaTeX van opgave en antwoord. Uit elke vergelijking (ook verschoven, ontaard of met een term in $xy$) rekent het script zelf de soort (met $B^2 - 4AC$), het middelpunt of de top, de toppen, de brandpunten, de richtlijnen, de assen, de asymptoten, $a$, $b$, $c$, $e$ en $p$, en vergelijkt met het antwoord. Kwadraatafsplitsen: de standaardvorm uit het antwoord is dezelfde vergelijking als de opgave (op een factor na). Raaklijnen: de rechte uit het antwoord raakt (precies één snijpunt, of een dubbel), ook bij raaklijnen met een voorwaarde (alle gevonden, en niet meer). Snijpunten door invullen, en hun aantal. Opgestelde vergelijkingen tegen elke eis uit de opgave (brandpunten, toppen, richtlijn, door een punt, $e$). Poolvergelijkingen numeriek bij verschillende $\theta$, en terug naar $x$ en $y$. Bij elke figuur leest het script de kegelsneden uit de TikZ-code en vergelijkt ze met de vergelijking van het antwoord (welke grafiek bij welke vergelijking, de gemarkeerde punten op de kromme, het brandpunt en de richtlijn). Daarnaast elke keten $A = B = C$ met getallen in de antwoorden. De 230 andere deelvragen (uitleg, waar of niet waar, zoek de fout, bewijzen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1694 van de 1785 mutaties (95 %; eerst 92 %, tot de punten en getallen naast een vergelijking mee gecontroleerd werden). De gemiste zitten in tussenstappen en uitleg ($c^2 = a^2 - b^2$, $r(0)$, $B^2 - 4AC$ in de tekst). Elke figuur is ook op de pagina bekeken; verbeterd: punten of labels die op de getallen van een as vielen en een hyperbooltak die te kort was.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de contexten: de banen van Mars, Pluto en Halley gebruiken afgeronde echte waarden, de andere gegevens zijn verzonnen;
+- de omvang: hoofdstuk 5 heeft 148 deelvragen, net onder de 150 (het hoofdstuk is korter dan de andere);
+- de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen. De logs van de drie bundels zijn schoon (geen `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Nalezen door een leerkracht**, vooral het nieuwe onderdeel over de normaal en de vier nieuwe opdrachten; open feedback op axiomath.be eerst bekijken met de skill `feedback-verwerken`.
