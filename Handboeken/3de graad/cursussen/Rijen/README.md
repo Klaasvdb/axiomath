@@ -30,6 +30,40 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel:** *Terug naar het probleem* van hoofdstuk 3 is compacter en past nu onder de leerstof (een halflege pagina minder in elk pakket); korte oefening `h3-k7` stond in pakket 4 alleen op een pagina; *Expliciet of recursief?* stond in pakket 1-3 alleen op een pagina; de kop *De rij vinden uit twee termen* (meetkundig) stond onderaan een pagina zonder haar kader. Handboeken: pakket 1 43 pagina's (was 44), pakket 2 47 (was 48), pakket 3 48 (was 49), pakket 4 72 (was 74).
 - **Logs** zonder `!`, `undefined` of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 199 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 1 | Pakket 2 | Pakket 3 | Pakket 4 |
+|---|---|---|---|---|
+| `01-rijen-begrippen.yaml` | 188 | 188 | 189 | 196 |
+| `02-rekenkundige-en-meetkundige-rijen.yaml` | 165 | 174 | 177 | 186 |
+| `03-somformules.yaml` | 149 | 180 | 184 | 199 |
+| `04-limiet-van-een-rij.yaml` | niet | niet | niet | 171 |
+| `gemengd.yaml` | 83 | 85 | 85 | 95 |
+| **Totaal** | **585** | **627** | **635** | **847** |
+| Niveau 1/2/3 | 289/245/51 | 300/270/57 | 300/270/65 | 378/380/89 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 14 of 15 thema's (pakket 4), hoofdstuk 2 13 of 14, hoofdstuk 3 10 (pakket 1) tot 14, hoofdstuk 4 11, Gemengd 5 of 6.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`, `hoofdstukken:`). Het omzetten van expliciet naar recursief, het rekenkundig en meetkundig midden, *De som als rij* en hoofdstuk 4 staan alleen in de bundel van pakket 4; de meetkundige rij uit twee termen niet in pakket 1; het somteken (en een aantal termen uit de som met twee oplossingen) vanaf pakket 2; bewijzen in pakket 3 en 4. Gemengd combineert hoofdstuk 1 tot 3, in pakket 4 ook limieten.
+- **Lening op niveau 3** (`b3-lening`) staat in alle pakketten: de noot bij elk pakket noemt leningen als uitbreiding, al staat de opdracht `h3-o21` van het handboek alleen in pakket 2 en 4.
+- **Index zoals de bron:** rijen beginnen bij $u_1$, behalve waar de opgave $u_0$ geeft (thema *Starten bij $u_0$*, intrest, dynamische processen); elke beginterm in een antwoord staat erbij.
+- **Naast de drill**: waar of niet waar, zoek de fout, contexten (stammen, een kaartenhuis, een fabriek, verkoop, training, tegels, sit-ups, bomen, een zwembad, griep, salarissen, sparen en een lening, een medicijn, een fiets, een bos, een laan, een parking), *Kies de juiste aanpak* en denkopgaven op niveau 3.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels (ook die nog niet gecommit zijn): nagekeken met een script op de tekst van elke deelvraag en op elke formule apart. Vervangen: onder meer rijen en voorschriften die in het boek stonden ($5, 8, 13, 20$; $3, 4, 6, 9$; $u_n = n^2 - 4$; $u_n = 4u_{n-1} - 6$; $u_n = 3u_{n-1} + 2$), sommen en meetkundige rijen uit de opdrachten van hoofdstuk 2 en 3, en de opdracht bij *Convergent of divergent* (die was gelijk aan `h4-t1`). Wat blijft, zijn algemene formules: de rij van Fibonacci, $u_n = 2n + 1$, $u_n = u_{n-1} + 3$, $1, 2, 4, 8, \ldots$, $1, -1, 1, -1, \ldots$, $\varepsilon = 0{,}01$, $u_n = a\,u_{n-1} + b$.
+
+**Nagerekend** met eigen scripts (SymPy, niet in de repo): 728 van de 847 verschillende deelvragen automatisch uit de LaTeX van opgave en antwoord: termen uit expliciete en recursieve voorschriften (door de recursie echt te doorlopen), of een expliciet en een recursief voorschrift dezelfde termen geven, rekenkundig of meetkundig, termen uit twee termen, het midden, term of geen term, de eerste term voorbij een grens, intrest, elke som door de termen één voor één op te tellen, het aantal termen, het somteken, sparen jaar per jaar, limieten (SymPy, met even en oneven $n$ apart bij een negatief grondtal, en numeriek), de insluitstelling (de ongelijkheden voor $n = 1$ tot $300$ en de limiet van beide kanten), de $N$ bij een $\varepsilon$ (exact rond de grens), evenwichten van dynamische processen (ook door 5000 keer te itereren), meetkundige reeksen en repeterende decimalen. Daarnaast algemene controles op elk antwoord: elke keten $a = b$ of $a < b$ met getallen, elke "$A$ geeft $B$" met één onbekende (B moet uit A volgen), de volgnummers ($u_K$ en $s_K$ passen bij de opgave en bij het voorschrift in het antwoord), $v$ en $q$ bij de rij uit de opgave. Die controles vonden onder meer een foute $u_6$, vier intrestwaarden, twee sommen die geen geheel aantal termen gaven, een foute ondergrens, een $N$ die door afronding één te klein was, vier foute getallen in Gemengd en een grondtal dat als $3/2$ in plaats van $(1{,}5)$ in een antwoord stond, en ook gaten in de controles zelf (een vergelijking met $\infty$, een reeks $7 + 7 + 7$ die rekenkundig leek); alles verbeterd. De 119 andere deelvragen (uitleg, waar of niet waar, bewijzen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1897 van de 2118 mutaties (90 %; eerst 69 %, tot de algemene controles erbij kwamen). De gemiste zitten vooral in uitleg met letters ($0 < q < 1$, $u_1 > 0$) en in tussenstappen die waar blijven.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de contexten: de gegevens zijn verzonnen; het medicijn is een rekenvoorbeeld en geen medisch advies;
+- de omvang: hoofdstuk 3 heeft in pakket 1 149 deelvragen (zonder somteken), net onder de 150;
+- de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen. De logs van de bundels van de vier pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas), met de feedback op axiomath.be erbij (niet opgehaald).
