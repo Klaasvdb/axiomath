@@ -38,6 +38,42 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Simulaties als figuur:** de stippen en staven zijn vaste getallen in de bron. Wie ze opnieuw wil trekken, moet de antwoorden die ze tellen mee aanpassen (`h1-variabiliteit`, `h1-o14`, `h3-verken`, `h3-simulatie`, `h4-interpretatie`, `h4-o16`).
 - De punten onder "Na te kijken" in de README's van de pakketten blijven open.
 
+## Oefenbundel
+
+Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 311 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | 1 | 2 en 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| `01-steekproeven.yaml` | 186 | 186 | 190 | 159 | 158 | 158 | 159 |
+| `02-normale-verdeling.yaml` | 277 | 284 | 284 | 264 | 264 | 263 | 263 |
+| `03-hypothesetoetsen.yaml` | 159 | 159 | 169 | niet | niet | niet | niet |
+| `04-betrouwbaarheidsintervallen.yaml` | 148 | 148 | 148 | niet | niet | niet | niet |
+| `03-spreidingsdiagrammen.yaml` | niet | niet | niet | niet | 149 | niet | 149 |
+| `gemengd.yaml` | 96 | 96 | 96 | 81 | 94 | 81 | 94 |
+| **Totaal** | **866** | **873** | **887** | **504** | **665** | **502** | **665** |
+| Niveau 1/2/3 | 419/372/75 | 419/376/78 | 419/390/78 | 264/199/41 | 346/259/60 | 264/197/41 | 346/259/60 |
+
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Elk pakket krijgt alleen de hoofdstukken uit zijn `handboek.tex`: hypothesetoetsen en betrouwbaarheidsintervallen in pakket 1-4, de spreidingsdiagrammen in pakket 6 (als *Extra: spreidingsdiagrammen*) en 8. Per hoofdstuk 10 tot 14 thema's, in Gemengd 9 tot 11. Per pakket 47-52 % niveau 1, 38-43 % niveau 2 en 8-9 % niveau 3.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`). Hoofdstuk 3: in pakket 1-3 een toets voor een proportie met de normale benadering van $\hat p$, in pakket 4 exact met de binomiale verdeling; dezelfde opgave staat dan als twee varianten met hetzelfde `id` en andere `pakketten:`. Gestratificeerd en getrapt, steekproefvariabiliteit, het voorschrift, $z$-scores met `invNorm` en de bewijzen alleen in 1-4. In Gemengd combineren de opgaven voor 1-4 een steekproef, de normale verdeling, een toets en een interval; voor 5-8 een steekproef met de normale verdeling, en in 6 en 8 ook een spreidingsdiagram.
+- **Dezelfde afspraken als het handboek:** de standaardafwijking van data deelt door $n$; $\sigma(\hat p)$ niet afgerond in een tussenstap; kritieke waarden 1,645, 1,96 en 2,576; een interval voor $p$ op drie decimalen; de nodige steekproefgrootte naar boven afgerond; $r$ sterk boven 0,8, matig van 0,5 tot 0,8, zwak onder 0,5; de trendlijn *Macht* uit een rechte door $(\log x, \log y)$. Elke toets met $H_0$, $H_1$, $\alpha$ en een besluit in de context.
+- **D/A (5-8): rekenen met ICT, geen theorie.** Kansen en grenzen met `NORM.VERD.N`, `normalcdf` of GeoGebra, een gemiddelde instellen door te proberen, $r$ en de trendlijn met een rekenblad; lange formules in `\texttt` mogen breken na een `;`. Per pakket een thema *Uit de praktijk* in hoofdstuk 1, 2 en 3, met contexten uit de eigen richtingen: 5 zelfscankassa's, thuisverpleging, aardappelrassen, fooien, een koffieautomaat, biggen, hartslag, de schoonmaak van hotelkamers; 6 een gietvloer, een garage, een software-update, zekeringen, gipsplaten, een netadapter, laptops die opstarten, balken in een schrijnwerkerij, beton, banden, de temperatuur van een processor, een NTC-weerstand; 7 een opticien, hechtcement, kleur op folders, miniatuurbeelden, flyers op A5, keramiek op kronen, de laadtijd van een webshop, het hoornvlies; 8 nitraat in een vijver, een enzym, de viscositeit van handzeep, een buffer, een micropipet, rendement, een analytische balans, een refractometer, gist, de oplosbaarheid van KNO$_3$, de activiteit van een enzym.
+- **Doorstroom (1-4): ook inzicht.** Naast de drill: *Waar of vals*, *Zoek de fout*, *Eenzijdig of tweezijdig*, *Welke methode?*, denkopgaven op niveau 3 en een paar bewijzen (top en buigpunten van de Gausskromme in 2-4; dat $P(\mu - k\sigma < X < \mu + k\sigma)$ niet van $\mu$ en $\sigma$ afhangt; $p(1-p) \leqslant \frac14$ en het verband tussen foutenmarge en $n$).
+- **Data en figuren.** Datalijsten en tabellen tonen elk getal met hetzelfde aantal decimalen (12,0 en niet 12). Spreidingsdiagrammen, Gausskrommen en histogrammen komen uit dezelfde data als het antwoord.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, de cursus Statistiek van de 2de graad, of de andere oefenbundels (ook die nog niet gecommit zijn). Nagekeken met een script op de tekst van elke opgave en deelvraag, en op de tekst van de hoofdstukken; wat te dicht lag, is herschreven, onder meer een frietcontext in Gemengd (nu een pastasalade bij een traiteur), een tiental opgaven over intervallen en spreidingsdiagrammen die op de bank leken, en de context van een paar *Waar of vals*. Wat nog boven de drempel ligt, zijn algemene vragen in andere contexten ("Welk besluit neem je bij $\alpha = 0{,}05$, en welk bij $\alpha = 0{,}01$?", "Hoeveel procent ...") en de TikZ-code van kleine spreidingsdiagrammen.
+
+**Nagerekend** met eigen scripts (scipy.stats en numpy, niet in de repo): 757 deelvragen automatisch uit de LaTeX van opgave en antwoord (kansen en grenzen van de normale verdeling, $z$-scores, kritieke waarden, $p$-waarden, exacte binomiale kansen, betrouwbaarheidsintervallen, de nodige $n$, gemiddelde en standaardafwijking van data, $r$, de regressierechte en de machtsfunctie, schattingen met de trendlijn, en of het besluit van een toets klopt met $p$ en $\alpha$), en 516 met de hand (uitleg, steekproefmethodes, oorzaken van samenhang). Die controles vonden onder meer een interval dat terugrekende naar een $n$ die geen geheel getal was, twee steekproefgroottes die precies een geheel getal gaven (afronden naar boven niet te zien), een besluit over overlappende intervallen dat niet klopte, en een keten in Gemengd waarbij het aantal niet volgde uit de afgeronde kans; alles verbeterd. Een mutatietest (één cijfer veranderen, drie keer per deelvraag) ving 2053 van de 2181 mutaties (94 %). De gemiste mutaties zitten vooral in getallen die ook in de opgave staan, in indices zoals $H_0$ en in tussenstappen.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of vals*, *Zoek de fout*, de oorzaken van samenhang en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de gegevens uit de praktijk, door een vakleerkracht: onder meer de gewichtsklassen van eieren, de kleurafwijking $\Delta E$ in een drukkerij, een thermokoppel, de NTC-weerstand, de oplosbaarheid van KNO$_3$, de activiteit van een enzym, de spanning van een netadapter en de dikte van keramiek op kronen; de modellen zijn vereenvoudigingen;
+- de formules voor het rekenblad, GeoGebra en de TI-84 in de antwoorden: niet in de software getest;
+- de bladspiegel: elk hoofdstuk begint op een nieuwe pagina, zodat de laatste pagina van een hoofdstuk soms bijna leeg is. De logs van de bundel zijn schoon, ook in de antwoorden (geen `Overfull \vbox`).
+
 ## Dubbele finaliteit (pakket 5-8)
 
 Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: de representativiteit van een steekproef, samenhang en causaliteit, de normale verdeling als model en kansen bij een normale verdeling, dat is LPD 11-14 in pakket 5 (III-Wis-da), LPD 20-23 in pakket 6 (III-WisS-da), LPD 14-17 in pakket 7 (III-WisS'-da) en LPD 20 en 22-24 in pakket 8 (III-WisS''-da), plus LPD 21 (het spreidingsdiagram) in pakket 8. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden, oplossingen en PDF-tekst als ervoor.
