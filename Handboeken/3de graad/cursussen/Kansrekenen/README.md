@@ -30,6 +30,42 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Nagerekend** (scripts in de scratchpad, niet in de repo): alle 526 antwoorden van de oefeningenbank nagelopen. 187 kansen exact met breuken, waar het kan door alle uitkomsten op te sommen (twee en drie dobbelstenen, kaarten, trekkingen zonder teruglegging, rangschikkingen, enveloppen) en twee met een simulatie (de drie deuren, wachten op een zes); 161 binomiale kansen en staafhoogtes met een eigen berekening, ook de getallen in de leerstof (het risico van 11~\% en 0,1~\% bij de standen van H3); 866 gelijkheden in ketens ($a = b = c$ en $\approx$ met de afronding) automatisch met een LaTeX-naar-SymPy-lezer. Geen fout antwoord; de enige fout zat in de leerstof (zie Inhoud).
 - **Bladspiegel.** Pagina 7 bevatte alleen de korte oefening `h1-gebeurtenis` (in alle pakketten; sectie 1.1 past nu op twee pagina's: voorbeeld 2 compacter, twee opgaven korter); in pakket 4 stond *Fout? Herhaal* van H1 alleen op een pagina (de Koppel begint niet meer verplicht op een nieuwe pagina) en `h3-cumulatief-2` staat niet alleen op een pagina (voorbeeld 9 van H3 compacter). Pakket 1-3 tellen nu 37 pagina's (was 38), pakket 4 69 (was 71). In de werkwijze van H4 breken de formules niet meer over twee regels. Logs zonder `!`, ongedefinieerde verwijzingen of `??`, geen `Overfull \hbox` boven 2 pt, geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 314 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | 1, 2 en 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| `01-kans.yaml` | 210 | 211 | 202 | 201 | 201 | 198 |
+| `02-voorwaardelijke-kans.yaml` | 184 | 212 | niet | niet | niet | niet |
+| `02-boomdiagrammen.yaml` | niet | niet | 163 | 174 | 162 | 178 |
+| `03-toevalsvariabelen.yaml` | niet | 174 | niet | niet | niet | niet |
+| `04-binomiale-verdeling.yaml` | niet | 166 | niet | niet | niet | niet |
+| `gemengd.yaml` | 82 | 105 | 81 | 81 | 81 | 81 |
+| **Totaal** | **476** | **868** | **446** | **456** | **444** | **457** |
+| Niveau 1/2/3 | 220/219/37 | 400/394/74 | 200/210/36 | 211/209/36 | 200/209/35 | 211/209/37 |
+
+De getallen zijn deelvragen, na de keuze per pakket. Elk pakket krijgt alleen de hoofdstukken uit zijn `handboek.tex`; Gemengd combineert alleen hoofdstukken die het pakket ziet (`hoofdstukken:`). Per hoofdstuk 12 tot 16 thema's, in Gemengd 9 (pakket 1-3) of 11.
+
+Keuzes:
+
+- **Volgt het handboek per pakket** (`pakketten:`). Pakket 1-3: geen combinaties en geen kanswetten als theorie; wel kruistabellen, de productregel, boomdiagrammen, onafhankelijkheid, de totale kans en Bayes met een boom of een tabel met aantallen, en een simulatie op een rekenblad. Pakket 4: ook de definitie van voorwaardelijke kans, onafhankelijk tegenover onverenigbaar, bewijzen, en de hoofdstukken toevalsvariabelen (verwachtingswaarde, standaardafwijking, eerlijke spelen, de cumulatieve verdelingsfunctie, met een figuur van $F$) en de binomiale verdeling (de formule, cumulatief met het rekentoestel, grenzen, *Is een uitkomst verrassend?*); geen simulatie op een rekenblad, net als in het handboek.
+- **D/A (5-8): rekenen en toepassen, geen theorie.** Geen notatie $P(A \gegeven B)$ en geen formule van Bayes: "welk deel van ...", met aantallen of een boom. Boomdiagrammen met het pad en meerdere paden, een boom aanvullen, minstens één, in serie en parallel (met een schema), simulaties met `ASELECT` op een rekenblad. *Tellen zonder herhaling* en *Kansen uit een kruistabel* alleen in pakket 6 en 8, zoals in het handboek. Per pakket een thema *Uit de praktijk*: 5 een hotel dat overboekt, een frituur, kiemende sla, een bloedafname, voor- en nagerechten, stekjes, zelfscannen in de supermarkt, antibiotica in melk, een klantenkaart; 6 kabelrollen, regen- en vorstdagen op een werf, een wagen die start in de winter, gespiegelde schijven, tegels op een werf, een reserveverbinding in een netwerk; 7 een tandarts en vergeten afspraken, een nieuwsbrief, een kroon die past, kleur- en snijfouten bij een drukker, kleurzwakte bij een opticien, kisten in een game, krasjes op brillenglazen; 8 contaminatie en kalibratie in een labo, een kruising van planten, fouten bij een titratie, besmette celkweken, gepoolde stalen, zuiveren van een batch.
+- **Doorstroom: ook inzicht.** Naast de drill: *Even waarschijnlijk?*, *Zoek de fout*, *Waar of niet waar*, *Welke voorwaarde?*, contexten en denkopgaven op niveau 3 (de paradox van Simpson, de urne van Pólya, de munten van Bertrand, Newton–Pepys, een toetsgrens, keuren met een steekproef).
+- **Niveau.** Per pakket 45-46 % niveau 1, 45-47 % niveau 2 en 8-9 % niveau 3.
+- **Antwoorden** kort: de kans als breuk en, waar het helpt, afgerond op drie decimalen; bij de binomiale verdeling ook de opdracht op het rekentoestel.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke opgave en deelvraag. Vervangen of herschreven: twee kinderen (zoals `h2-o10`, nu drie dobbelstenen), kansverdelingen uit `h3-o12`, $B(12;\,0{,}5)$ uit `h4-o21`, een labosneltest die te dicht bij `hb-o32` lag, en enkele korte algemene zinnen.
+
+**Nagerekend** met eigen scripts (fractions, SymPy en simulaties, niet in de repo): 1067 van de 1234 verschillende deelvragen automatisch. Elke kans exact met breuken, waar het kan door alle uitkomsten op te sommen (dobbelstenen, munten, kaarten, trekkingen zonder teruglegging) of met een eigen boom; kruistabellen (rij- en kolomtotalen, elke voorwaardelijke kans), totale kans en Bayes, kansverdelingen (som 1, elke $P(X = k)$), verwachtingswaarde en standaardafwijking, $F$ en de sprongen, binomiale kansen ook cumulatief, en elke formule zonder letters in een antwoord binnen de afronding. Vier simulaties (200\,000 keer) bevestigen de antwoorden bij de rekenbladopgaven. De controles vonden onder meer een foute productregel ($\tfrac{14}{45}$ in plaats van $\tfrac{7}{45}$), drie foute kansen bij de bibliotheek en een verkeerd teken bij een spel; alles verbeterd. De 167 andere deelvragen (waar of niet waar, uitleg, bewijzen, schetsen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen) ving 3119 van de 3129 mutaties (99,7 %); de gemiste zitten in uitleg (coördinaten van een koppel, een ongelijkheid die na de mutatie nog waar is, $\sigma(X + 10)$).
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de gegevens uit de praktijk (alle verzonnen): of ze passen bij de richtingen van pakket 5-8;
+- de lengte van Gemengd in pakket 4 (105 deelvragen, iets boven 100: daar komen vier hoofdstukken samen);
+- de bladspiegel: de figuren (boomdiagram, schema in serie en parallel, de grafiek van $F$) staan naast de opgave; de antwoorden staan dicht op elkaar in twee kolommen. De logs van de bundels van de acht pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Nalezen door een leerkracht**, en de open feedback op axiomath.be (niet opgehaald bij deze versie): bekijk die eerst met de skill `feedback-verwerken`.
