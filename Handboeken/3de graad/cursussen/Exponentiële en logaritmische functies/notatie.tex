@@ -62,3 +62,41 @@
 \newcommand{\tekentabel}[3]{{\renewcommand{\arraystretch}{1.2}$\begin{array}{c|#1}#2\\\hline #3\end{array}$}}
 
 \providecommand{\e}{\mathrm{e}}
+\begin{alleenvoor}{5,6,7,8}
+
+%----------------------------------------------------------------------------------------
+% DUBBELE FINALITEIT (pakket 5-8): assen en tabellen voor situaties, zoals in Functies en verandering
+%----------------------------------------------------------------------------------------
+% Een eenheid na een getal: $45\eh{km/h}$
+\newcommand{\eh}[1]{\,\text{#1}}
+% Assenstelsel voor een situatie: de assen liggen langs de onder- en linkerrand van het rooster, ook als die
+% niet bij 0 beginnen. \assenstelsel[naam x][naam y]{xmin}{xstap}{xmax}{ymin}{ystap}{ymax}. Getallen erbij met
+% \xgetallen{...} en \ygetallen{...}, of met eigen tekst: \xlabels{waarde/tekst,...} en \ylabels{...}.
+\def\asxmin{0}\def\asymin{0}
+\NewDocumentCommand{\assenstelsel}{O{$x$} O{$y$} m m m m m m}{%
+  \def\asxmin{#3}\def\asymin{#6}%
+  \draw[black!14,very thin,xstep=#4,ystep=#7,shift={(#3,#6)}] (0,0) grid ({#5-(#3)},{#8-(#6)});
+  \draw[->,grijs] (#3,#6) -- ({#5+.45*#4},#6) node[right,text=black,font=\footnotesize] {#1};
+  \draw[->,grijs] (#3,#6) -- (#3,{#8+.45*#7}) node[above,text=black,font=\footnotesize] {#2};}
+\newcommand{\xgetallen}[1]{\foreach \t in {#1}{\node[below,inner sep=1.5pt,yshift=-1pt,text=black,font=\scriptsize] at (\t,\asymin) {$\t$};}}
+\newcommand{\ygetallen}[1]{\foreach \t in {#1}{\node[left,inner sep=1.5pt,xshift=-1.5pt,text=black,font=\scriptsize] at (\asxmin,\t) {$\t$};}}
+\newcommand{\xlabels}[1]{\foreach \t/\l in {#1}{\node[below,inner sep=1.5pt,yshift=-1pt,text=black,font=\scriptsize] at (\t,\asymin) {$\l$};}}
+\newcommand{\ylabels}[1]{\foreach \t/\l in {#1}{\node[left,inner sep=1.5pt,xshift=-1.5pt,text=black,font=\scriptsize] at (\asxmin,\t) {$\l$};}}
+% Een punt: \punt{x}{y}; stippellijnen om het af te lezen, van de assen naar het punt: \aflezen{x}{y}
+\newcommand{\punt}[3][accent]{\fill[#1] ({#2},{#3}) circle (2.2pt);}
+\newcommand{\aflezen}[3][grijs]{\draw[#1,dashed,thin] ({#2},\asymin) -- ({#2},{#3}) -- (\asxmin,{#3});}
+% Een tweede grafiek in dezelfde figuur (gestreept, donker), en een hulplijn voor y = c
+\tikzset{tweede/.style={inkt,thick,dashed},hulplijn/.style={grijs,thick,densely dotted}}
+% Tabel met waarden, horizontaal en met een raster: \waardetabel[naam boven][naam onder]{kolommen}{bovenste rij}{onderste rij},
+% de waarden gescheiden door &, in wiskundemodus
+\NewDocumentCommand{\waardetabel}{O{$x$} O{$f(x)$} m m m}{%
+  {\renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{|>{\columncolor{accent!12}}c|*{#3}{>{$}c<{$}|}}\hline #1 & #4 \\ \hline #2 & #5 \\ \hline\end{tabular}}}
+% Een logaritmische as van 10^m tot 10^n (horizontaal, lengte per macht van 10 in de eenheid van x):
+% \logas{m}{n} met streepjes bij 1, 2, ..., 9 keer elke macht en de machten van 10 eronder
+\newcommand{\logas}[2]{%
+  \draw[grijs] (#1,0) -- (#2,0);
+  \foreach \m in {#1,...,#2}{\draw[grijs] (\m,0) -- (\m,-.14) node[below,text=black,font=\scriptsize,inner sep=1.5pt] {$10^{\m}$};}
+  \pgfmathtruncatemacro{\logaslaatste}{#2-1}
+  \foreach \m in {#1,...,\logaslaatste}{\foreach \k in {2,...,9}{\draw[grijs] ({\m+log10(\k)},0) -- ({\m+log10(\k)},-.07);}}}
+\end{alleenvoor}

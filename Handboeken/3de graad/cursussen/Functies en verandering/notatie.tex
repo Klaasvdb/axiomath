@@ -1,0 +1,154 @@
+%----------------------------------------------------------------------------------------
+% NOTATIE EN FIGUREN VAN DE CURSUS FUNCTIES EN VERANDERING (3de graad, dubbele finaliteit)
+% Staat in de preambule en niet in een hoofdstuk: ook de lijsten met oplossingen gebruiken dit.
+% Vertrokken van notatie.tex van Functies (2de graad); erbij: assen die niet in 0 beginnen,
+% koorden, raaklijnen en vloeiende stukken met een vlakke raaklijn in de eindpunten.
+%----------------------------------------------------------------------------------------
+% Bewaarde grafiek, geplaatst door maak-pdf.py: bestand en pagina in figuren-cache/
+\newcommand{\grafiekbestand}[2]{\includegraphics[page=#2,trim=3bp 3bp 3bp 3bp]{figuren-cache/#1}}
+
+\providecommand{\R}{\mathbb{R}}
+% Een eenheid na een getal: $45\eh{km/h}$
+\newcommand{\eh}[1]{\,\text{#1}}
+
+% Intervallen (Vlaamse notatie): \ivgg{a}{b} = [a, b], \ivoo{a}{b} = ]a, b[, \ivgo{a}{b} = [a, b[, \ivog{a}{b} = ]a, b]
+\newcommand{\ivgg}[2]{\mathopen{[}{#1}{,}\;{#2}\mathclose{]}}
+\newcommand{\ivoo}[2]{\mathopen{]}{#1}{,}\;{#2}\mathclose{[}}
+\newcommand{\ivgo}[2]{\mathopen{[}{#1}{,}\;{#2}\mathclose{[}}
+\newcommand{\ivog}[2]{\mathopen{]}{#1}{,}\;{#2}\mathclose{]}}
+\newcommand{\pinf}{{+\infty}}
+
+% Zoals stappen, maar met een bredere kolom voor de berekening: voor lange formules
+\newenvironment{stappenbreed}{%
+  \par\renewcommand{\arraystretch}{1.25}%
+  \noindent\begin{tabular}{@{}>{$\displaystyle}p{9.8cm}<{$}@{\hspace{4mm}}>{\RaggedRight\small\itshape\arraybackslash}p{4.9cm}@{}}%
+}{\end{tabular}\par}
+
+% Zoals stappen, met eigen kolombreedtes: \begin{stappenvrij}{6.2cm}{3.8cm}. Voor naast een figuur.
+\newenvironment{stappenvrij}[2]{%
+  \par\renewcommand{\arraystretch}{1.25}%
+  \noindent\begin{tabular}{@{}>{$\displaystyle}p{#1}<{$}@{\hspace{3mm}}>{\RaggedRight\small\itshape\arraybackslash}p{#2}@{}}%
+}{\end{tabular}\par}
+
+% Tekst of berekening links, figuur rechts: \naast{links}{rechts}
+\newsavebox{\naastbox}
+\newcommand{\naast}[3][]{%
+  \par\noindent\sbox{\naastbox}{#3}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd\naastbox-3mm\relax}\vspace{0pt}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\wd\naastbox}\vspace{0pt}\usebox{\naastbox}\end{minipage}\par\addvspace{1mm}}
+% Een rij figuren, gecentreerd
+\newcommand{\figuren}[1]{\par\addvspace{1mm}{\centering #1\par}\addvspace{1.5mm}}
+% Opgave met een figuur rechts: \begin{metgrafiek}{tikz} opgave en deelvragen \end{metgrafiek}
+\newsavebox{\grafiekbox}
+\newenvironment{metgrafiek}[2][]{%
+  \sbox{\grafiekbox}{#2}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd\grafiekbox-3mm\relax}%
+}{%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\wd\grafiekbox}\vspace{-2mm}\usebox{\grafiekbox}\end{minipage}\par}
+
+%----------------------------------------------------------------------------------------
+% TABELLEN
+%----------------------------------------------------------------------------------------
+% Tabel met waarden, horizontaal en met een raster: \waardetabel{aantal kolommen}{x-waarden}{y-waarden},
+% de waarden gescheiden door &, in wiskundemodus. Met eigen namen: \waardetabel[$t$ (min)][$T$ (°C)]{5}{...}{...}
+\NewDocumentCommand{\waardetabel}{O{$x$} O{$f(x)$} m m m}{%
+  {\renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{|>{\columncolor{accent!12}}c|*{#3}{>{$}c<{$}|}}\hline #1 & #4 \\ \hline #2 & #5 \\ \hline\end{tabular}}}
+% Tabel met drie rijen (bv. met de verandering eronder): \waardetabeldrie[naam1][naam2][naam3]{kolommen}{rij1}{rij2}{rij3}
+\NewDocumentCommand{\waardetabeldrie}{O{$x$} O{$f(x)$} O{verandering} m m m m}{%
+  {\renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{|>{\columncolor{accent!12}}c|*{#4}{>{$}c<{$}|}}\hline #1 & #5 \\ \hline #2 & #6 \\ \hline #3 & #7 \\ \hline\end{tabular}}}
+% Tekenschema: \tekenschema{aantal kolommen}{x-rij}{tekenrij}, bv. \tekenschema{3}{ & 2 & }{- & 0 & +}
+% Met een andere naam dan f(x): \tekenschema[x-naam][g(x)]{3}{...}{...}
+\NewDocumentCommand{\tekenschema}{O{x} O{f(x)} m m m}{%
+  {\renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{>{$}c<{$}|*{#3}{>{$}c<{$}}}#1 & #4 \\ \hline #2 & #5\end{tabular}}}
+% Verlooptabel (stijgen en dalen): zoals \tekenschema, met \stijgt, \daalt en \cst in de onderste rij
+\newcommand{\stijgt}{\nearrow}
+\newcommand{\daalt}{\searrow}
+\newcommand{\cst}{\rightarrow}
+% Een cel met max of min onder een functiewaarde: \extr{4}{max}
+\newcommand{\extr}[2]{\underset{\text{\scriptsize #2}}{#1}}
+% Verlooptabel met twee rijen eronder (teken van f' en verloop van f): \verloop[x][f'(x)][f(x)]{kolommen}{x}{teken}{verloop}
+\NewDocumentCommand{\verloop}{O{x} O{f'(x)} O{f(x)} m m m m}{%
+  {\renewcommand{\arraystretch}{1.35}%
+  \begin{tabular}{>{$}c<{$}|*{#4}{>{$}c<{$}}}#1 & #5 \\ \hline #2 & #6 \\ #3 & #7\end{tabular}}}
+
+%----------------------------------------------------------------------------------------
+% GRAFIEKEN, binnen een tikzpicture. Zet de schaal met x=... en y=... (bv. [x=.5cm,y=.5cm]).
+%----------------------------------------------------------------------------------------
+% Waar de assen liggen (standaard door de oorsprong); \assenstelsel zet ze langs de randen van het rooster
+\def\asxmin{0}\def\asymin{0}
+% Rooster met assen door de oorsprong: \rooster{xmin}{xstap}{xmax}{ymin}{ystap}{ymax}, met getallen bij elke lijn.
+% Andere namen voor de assen: \rooster[$t$][$h$]{...}. \roosterleeg doet hetzelfde zonder getallen.
+% Getallen bij een grotere stap: \roosterleeg, en dan \xgetallen{2,4,6} en \ygetallen{10,20}.
+\NewDocumentCommand{\roosterleeg}{O{$x$} O{$y$} m m m m m m}{%
+  \def\asxmin{0}\def\asymin{0}%
+  \draw[black!14,very thin,xstep=#4,ystep=#7] (#3,#6) grid (#5,#8);
+  \draw[->,grijs] (#3,0) -- ({#5+.45*#4},0) node[right,text=black,font=\footnotesize] {#1};
+  \draw[->,grijs] (0,#6) -- (0,{#8+.45*#7}) node[above,text=black,font=\footnotesize] {#2};}
+\NewDocumentCommand{\rooster}{O{$x$} O{$y$} m m m m m m}{%
+  \roosterleeg[#1][#2]{#3}{#4}{#5}{#6}{#7}{#8}
+  \pgfmathsetmacro{\rtweex}{#3+#4}\pgfmathsetmacro{\rtweey}{#6+#7}
+  \foreach \t in {#3,\rtweex,...,#5}{\pgfmathtruncatemacro{\tt}{round(\t)}\ifdim\t pt=0pt\else\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {$\tt$};\fi}
+  \foreach \t in {#6,\rtweey,...,#8}{\pgfmathtruncatemacro{\tt}{round(\t)}\ifdim\t pt=0pt\else\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {$\tt$};\fi}}
+% Assenstelsel voor een situatie: de assen liggen langs de onder- en linkerrand van het rooster,
+% ook als die niet bij 0 beginnen. \assenstelsel[naam x][naam y]{xmin}{xstap}{xmax}{ymin}{ystap}{ymax}.
+% Getallen erbij met \xgetallen{...} en \ygetallen{...}; die staan dan op deze assen.
+\NewDocumentCommand{\assenstelsel}{O{$x$} O{$y$} m m m m m m}{%
+  \def\asxmin{#3}\def\asymin{#6}%
+  \draw[black!14,very thin,xstep=#4,ystep=#7,shift={(#3,#6)}] (0,0) grid ({#5-(#3)},{#8-(#6)});
+  \draw[->,grijs] (#3,#6) -- ({#5+.45*#4},#6) node[right,text=black,font=\footnotesize] {#1};
+  \draw[->,grijs] (#3,#6) -- (#3,{#8+.45*#7}) node[above,text=black,font=\footnotesize] {#2};}
+% (een kleine verschuiving houdt de getallen in de hoek van het assenstelsel uit elkaar)
+\newcommand{\xgetallen}[1]{\foreach \t in {#1}{\node[below,inner sep=1.5pt,yshift=-1pt,text=black,font=\scriptsize] at (\t,\asymin) {$\t$};}}
+\newcommand{\ygetallen}[1]{\foreach \t in {#1}{\node[left,inner sep=1.5pt,xshift=-1.5pt,text=black,font=\scriptsize] at (\asxmin,\t) {$\t$};}}
+\newcommand{\xlabels}[1]{\foreach \t/\l in {#1}{\node[below,inner sep=1.5pt,yshift=-1pt,text=black,font=\scriptsize] at (\t,\asymin) {$\l$};}}
+\newcommand{\ylabels}[1]{\foreach \t/\l in {#1}{\node[left,inner sep=1.5pt,xshift=-1.5pt,text=black,font=\scriptsize] at (\asxmin,\t) {$\l$};}}
+% De oorsprong: \oorsprong zet een 0 linksonder de oorsprong
+\newcommand{\oorsprong}{\node[below left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,0) {$0$};}
+
+% Een grafiek: \kromme[opties]{xmin}{xmax}{voorschrift in \x}, bv. \kromme{-2}{3}{(\x)^2-1}
+\newcommand{\kromme}[4][]{\draw[accent,thick,#1] plot[domain=#2:#3,samples=90,smooth] (\x,{#4});}
+% Een rechte y = mx + q: \rechte[opties]{xmin}{xmax}{m}{q}
+\newcommand{\rechte}[5][]{\draw[accent,thick,#1] (#2,{(#4)*(#2)+(#5)}) -- (#3,{(#4)*(#3)+(#5)});}
+% Een gebroken lijn door gegeven punten: \gebroken[opties]{(0,1) (1,3) (2,2)}
+\newcommand{\gebroken}[2][]{\draw[accent,thick,line join=round,#1] plot coordinates {#2};}
+% Vloeiende stukken: binnen een \draw-pad. \vlak{x1}{y1}{x2}{y2} gaat van (x1, y1) naar (x2, y2) met een
+% horizontale raaklijn in beide punten: zo ligt een top of een dal precies in een gegeven punt, en stijgt
+% of daalt het stuk ertussen. \glad{x1}{y1}{m1}{x2}{y2}{m2} doet hetzelfde met hellingen m1 en m2.
+% Voorbeeld: \draw[accent,thick] (0,6) \glad{0}{6}{-1.5}{4}{2}{0} \vlak{4}{2}{12}{14};
+\newcommand{\vlak}[4]{.. controls ({#1+(#3-(#1))/3},#2) and ({#3-(#3-(#1))/3},#4) .. (#3,#4)}
+\newcommand{\glad}[6]{.. controls ({#1+(#4-(#1))/3},{#2+(#3)*(#4-(#1))/3}) and ({#4-(#4-(#1))/3},{#5-(#6)*(#4-(#1))/3}) .. (#4,#5)}
+% Een punt: \punt{x}{y}, een open bolletje (hoort er niet bij): \openpunt{x}{y}; kleur met de optie
+\newcommand{\punt}[3][accent]{\fill[#1] ({#2},{#3}) circle (2.2pt);}
+\newcommand{\openpunt}[3][accent]{\filldraw[#1,fill=white,thick] ({#2},{#3}) circle (2.2pt);}
+% Stippellijnen om een punt af te lezen, van de horizontale as naar het punt en naar de verticale as.
+% De assen liggen in de oorsprong of, na \assenstelsel, langs de randen: \aflezen{x}{y}
+\newcommand{\aflezen}[3][grijs]{\draw[#1,dashed,thin] ({#2},\asymin) -- ({#2},{#3}) -- (\asxmin,{#3});}
+% Het trapje van de richtingscoëfficiënt: \trapje{x0}{y0}{dx}{dy}{label dx}{label dy}
+% van (x0, y0) eerst dx opzij, dan dy omhoog (of omlaag als dy negatief is)
+\newcommand{\trapje}[6]{%
+  \draw[inkt,thick,dashed,->,>=stealth] (#1,#2) -- ({#1+#3},#2);
+  \draw[inkt,thick,dashed,->,>=stealth] ({#1+#3},#2) -- ({#1+#3},{#2+#4});
+  \node[font=\scriptsize,text=inkt,anchor=\ifdim#4pt<0pt south\else north\fi,inner sep=2pt] at ({#1+#3/2},#2) {#5};
+  \node[font=\scriptsize,text=inkt,anchor=\ifdim#3pt<0pt east\else west\fi,inner sep=2pt] at ({#1+#3},{#2+#4/2}) {#6};}
+% De koorde door (x1, y1) en (x2, y2), aan beide kanten wat verlengd, met de twee punten:
+% \koorde[opties]{x1}{y1}{x2}{y2}{verlenging links en rechts, in eenheden van x}
+\newcommand{\koorde}[6][]{%
+  \pgfmathsetmacro{\krico}{(#5-(#3))/(#4-(#2))}%
+  \draw[inkt,thick,#1] ({#2-#6},{#3-\krico*#6}) -- ({#4+#6},{#5+\krico*#6});
+  \fill[inkt] (#2,#3) circle (2pt) (#4,#5) circle (2pt);}
+% De raaklijn door (a, b) met richtingscoëfficiënt m, van x1 tot x2: \raaklijn[opties]{a}{b}{m}{x1}{x2}
+\newcommand{\raaklijn}[6][]{%
+  \draw[inkt,thick,#1] (#5,{#3+(#4)*(#5-(#2))}) -- (#6,{#3+(#4)*(#6-(#2))});
+  \fill[inkt] (#2,#3) circle (2pt);}
+% Een tweede grafiek in dezelfde figuur: stijl tweede (gestreept, donker), en hulplijn voor y = c
+\tikzset{tweede/.style={inkt,thick,dashed},hulplijn/.style={grijs,thick,densely dotted}}
+% Een deel van de horizontale as in kleur (bv. waar de functie negatief is): \asdeel{a}{b}
+\newcommand{\asdeel}[2]{\draw[accent,line width=2.6pt,opacity=.55] (#1,\asymin) -- (#2,\asymin);}
+% Een schets zonder rooster: \schetsassen{breedte}{hoogte}{naam x}{naam y}
+\newcommand{\schetsassen}[4]{%
+  \draw[->,grijs] (0,0) -- (#1,0) node[right,text=black,font=\footnotesize] {#3};
+  \draw[->,grijs] (0,0) -- (0,#2) node[above,text=black,font=\footnotesize] {#4};}

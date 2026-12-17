@@ -1,18 +1,18 @@
 # Functies: bron
 
-Bron van het handboek Analyse/Functies van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Analyse/Functies van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Wat is een functie? | `hoofdstukken/01-functies.tex` | 1-5 |
-| 2. Eerstegraadsfuncties | `hoofdstukken/02-eerstegraadsfuncties.tex` | 1-5 |
-| 3. Kenmerken en grafisch oplossen | `hoofdstukken/03-kenmerken.tex` | 1-5 |
-| 4. De functie $f(x) = \frac{c}{x}$ | `hoofdstukken/04-omgekeerd-evenredig.tex` | 2 (keuzehoofdstuk, K1), 3-5 |
+| 1. Wat is een functie? | `hoofdstukken/01-functies.tex` | 1-7 |
+| 2. Eerstegraadsfuncties | `hoofdstukken/02-eerstegraadsfuncties.tex` | 1-7 |
+| 3. Kenmerken en grafisch oplossen | `hoofdstukken/03-kenmerken.tex` | 1-7 |
+| 4. De functie $f(x) = \frac{c}{x}$ | `hoofdstukken/04-omgekeerd-evenredig.tex` | 2 (keuzehoofdstuk, K1), 3-5, 7 |
 
 De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de eigen macro's in `notatie.tex`:
 
 - grafieken: `\rooster` en `\roosterleeg` (met namen voor de assen als optie), `\xgetallen`, `\ygetallen`, `\xlabels`, `\ylabels`, `\oorsprong`, `\kromme`, `\rechte`, `\doorpunten` (vloeiend door gegeven punten), `\gebroken`, `\punt`, `\openpunt`, `\aflezen`, `\trapje` (de richtingscoëfficiënt, zoals op de voorkant), `\asdeel`, en de TikZ-stijlen `tweede` en `hulplijn`;
-- tabellen: `\waardetabel`, `\tekenschema` (ook als verlooptabel met `\stijgt`, `\daalt`, `\cst` en `\extr`);
+- tabellen: `\waardetabel`, `\tekenschema` (ook als verlooptabel met `\stijgt`, `\daalt`, `\cst` en `\extr`), en in pakket 6-7 `\tekenschemavar{t}{V(t)}…` met een andere letter dan $x$ bovenaan;
 - intervallen zoals in Eerstegraadsvergelijkingen: `\ivgg`, `\ivoo`, `\ivgo`, `\ivog`, `\pinf`, `\minf`, en de getallenas met haken (`\getallenas`, `\ivdeel`, `\haakl`, `\haakr`);
 - `\dom`, `\ber`, `\R`, `\abs`, en `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij` uit Integralen.
 
@@ -96,6 +96,42 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Hoofdstuk 4.** De noot voor de leerkracht begint met `\doelen{…}` (K1 in pakket 2, LPD 24 in 3, LPD 28 in 4-5; bij GO! heeft het keuzedoel K1 geen tegenhanger). Sectie 4.1 begint met een vraag. *Nu jij* (zelfstudie) staat vóór de korte oefening, zoals in de andere hoofdstukken. In de uitwerking van `h4-o7` c ($\tfrac{12}{x}$ op $\ivgg{1}{6}$) stonden een maximum en een minimum in de eindpunten, wat de definitie van het boek tegenspreekt: nu de grootste en de kleinste functiewaarde. Breuken in lopende tekst met `\tfrac` (voorbeeld 6 en 7, `h4-o27`). De testvragen `h4-t1` tot `h4-t7` kregen een thema (de leerkrachtenversie toont het onderwerp).
 - **Nagerekend:** 351 controles met SymPy en Python (scratchpad, niet in de repo): elke functiewaarde, rico, voorschrift, nulwaarde, tekenschema, oplossing van een vergelijking of ongelijkheid (ook de unies van intervallen), extremum, domein en bereik in de oefeningenbank, de getallen in de voorbeelden en de tabellen, en de afgelezen waarden op gebroken lijnen en op de knooppunten van de grafieken. Een script controleerde bovendien dat elke rechte, kromme en elk punt in de figuren binnen het rooster blijft (drie figuren liepen eruit, zie hierboven). Alle antwoorden klopten; de enige inhoudelijke fout was de uitwerking van `h4-o7` c.
 - Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt; geen 0 in *Fout? Herhaal*.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) heeft hoofdstuk 1-3, pakket 7 (II-WisS-da, oktober 2024) ook hoofdstuk 4: de functie $\frac cx$ staat alleen in dat leerplan. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk. Pakket 6 en 7 hebben in hoofdstuk 1-3 dezelfde leerstof; ze verschillen in de problemen, de eigen opdrachten en de praktijkopdracht.
+
+| Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Wat is een functie? | LPD 14 / 15 | sectie 2 (hoogstens één antwoord, $f(x)$, verticale rechten, aflezen), van verwoording naar voorschrift, losse punten, van grafiek naar verwoording | eigen probleem per pakket (soep afkoelen; een peilstok in een mazouttank); eigen sectie 1 (een oven die opwarmt); $b(25)$ betekent iets: een e-bike; de oppervlakte van een pizza; *Met ICT* (rekenblad, GeoGebra, grafische rekenmachine) | 2, 10, 22, 7 |
+| 2. Eerstegraadsfuncties | LPD 15-16 / 16-17 | alles van pakket 1, zonder bewijs | eigen probleem (een gasfles op een weegschaal); *Met ICT* (eerst het venster), het voorschrift controleren met `RICHTING` en `SNIJPUNT`, een voorschrift uit twee facturen | 2, 11, 23, 7 |
+| 3. Kenmerken en grafisch oplossen | LPD 17-18 / 18-19 | een deel van de oefeningen | eigen leerstof: nulwaarde, tekenschema, stijgen en dalen van een eerstegraadsfunctie; *hoogstens, minstens, meer dan* als ongelijkheid; één grafiek en een horizontale rechte; twee grafieken en het omslagpunt; snijpunt en nulwaarde met ICT. Eigen probleem per pakket (foodtruck; twee pompen in een bouwput) | 2, 7, 15, 7; in pakket 6 + praktijkopdracht |
+| 4. De functie $\frac cx$ (alleen 7) | – / LPD 22 | sectie 1 en 2, zonder symmetrie | een vat vullen in plaats van het vakantiehuis; *Met ICT*; eigen sectie 3: geen nulwaarde, tekenschema, dalen op elke tak, toenemende en afnemende daling (laadtijd en laadvermogen), $\frac cx = k$, minstens en hoogstens. Eigen probleem (het toerental van een boor) | 2, 8, 21, 7 + praktijkopdracht |
+
+Handboek 57 (6) en 74 (7) pagina's, leerkrachtenversie 62 en 83, zelfstudie 63 en 82.
+
+### Keuzes
+
+- **Geen domein, bereik, extrema of unie.** Het D/A-leerplan vraagt ze niet. In de plaats vragen we welke waarden van $x$ in de situatie zin hebben ($0 \leqslant t \leqslant 6$).
+- **Een oplossing is een ongelijkheid** ($x > 100$), want dat staat dicht bij *meer dan 100*. De intervalnotatie staat één keer in een tabel, naast de woorden en de getallenas, omdat de 3de graad ze gebruikt. Ongelijkheden lossen we alleen grafisch op; de grens mag met een vergelijking.
+- **Het omslagpunt** komt uit Eerstegraadsvergelijkingen (6-7) en krijgt hier een grafiek.
+- **Notatie.** Zoals in de doorstroom $f(x) = mx + q$; het leerplan schrijft $ax + b$ (vermeld in de leerkrachtenversie).
+- **Varianten met hetzelfde id** (`pakketten: [6, 7]` of `[7]`): `h1-tekenen`; in H3 `h3-start-1`, `h3-verken`, `h3-nulgrafiek`, `h3-gelijkc`, `h3-fgisg`, `h3-o10`, `h3-o11`, `h3-o16`, `h3-t1`, `h3-t3`, `h3-t4`, `h3-t5`, `h3-t7`; in H4 `h4-kenmerken`, `h4-verloopsnel`, `h4-ongelijkheid`, `h4-o2`, `h4-o14`, `h4-o26`, `h4-t5`.
+- **Nieuw voor D/A:** `h1-o26` tot `h1-o36`, `h2-ict`, `h2-o25` tot `h2-o34`, `h3-kenmerken`, `h3-noteren`, `h3-ict`, `h3-o26` tot `h3-o29` en `h3-o31` tot `h3-o40`, `h4-o28` tot `h4-o33`, en de praktijkopdrachten `h3-praktijk` (6) en `h4-praktijk` (7).
+- **Niet opgenomen:** tweedegraadsfuncties en het spreidingsdiagram (niet in het leerplan D/A van de 2de graad).
+
+### Na te kijken
+
+- **Tekst en niveau,** door een leerkracht D/A: vooral de definitie van functie met de verticale rechten (H1), de puntrichtingsvorm (H2) en de linkertak van de hyperbool (H4) kunnen te formeel zijn.
+- **Gegevens uit de praktijk,** door een vakleerkracht. Keuken en zorg: de regel 65 naar 10 °C in 2 uur en de twee afkoelcurves (berekend met een eenvoudig model, niet gemeten), de 72-regel voor het water van deeg, een diepvries die 1,5 °C per uur opwarmt, sauna- en stoombadtemperaturen, het infuus van 125 ml per uur, hondenvoer. Techniek: de tabel van de mazouttank (een zuivere cilinder, berekend), de lege fles van 12,5 kg met 10,5 kg propaan en het verbruik van de barbecue, de trapformule van 63 cm, de spoed van een M8-bout, het afschot van 1 cm per meter, 6 bar voor een spijkerpistool, de vuistregel 8000 voor het boren in staal, een wielmoer met 120 Nm, 300 en 150 ppi voor drukwerk, 9 g zout per liter, de pH van yoghurt, de laadcurve van een snellader. Alle prijzen zijn verzonnen.
+- **ICT:** de namen van knoppen en functies (`RICHTING`, `SNIJPUNT`, `Nulpunten`, `Snijpunt`, CALC *intersect* en *zero*, `#DEEL/0!`) zijn die van een Nederlandstalig rekenblad en GeoGebra en van een veelgebruikt type rekenmachine; niet getest op een toestel.
+- **GO!** De doelen van GO! staan in de leerkrachtenversie met `--koepel GO`, behalve bij LPD 22: daarvoor geeft het bouwscript in D/A geen GO!-doel. GO! vraagt in sommige richtingen meer dan hier staat (eerstegraadsongelijkheden, verschuivingen van een grafiek): niet toegevoegd.
+- **Schikking:** door de regel *elke sectie op een nieuwe pagina* blijven halve pagina's leeg na sectie 2.1 en 4.2, en de pagina's met *Terug naar het probleem* in H3 en H4 zijn half gevuld. In H4 raken een paar breuken onder elkaar bijna (uit de doorstroom).
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle
+
+Met een Python-script: per pakket 118 en 123 vergelijkingen in de uitwerkingen met de gevonden oplossing ingevuld, en ruim 500 (6) en 670 (7) gelijkheden in de tekst, antwoorden en uitwerkingen nagerekend; alles klopt, behalve wat bewust onmogelijk is ($\frac{-8}{x} = 0$). Daarnaast zijn 63 antwoorden uit de nieuwe vraagstukken apart berekend. Niet met een script: wat je op een grafiek afleest. De logs hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt op de gedeelde pagina *Zo werk je met dit boek*). De pagina's van beide handboeken zijn bekeken; van de andere versies een steekproef.
 
 ## Na te kijken
 

@@ -1,0 +1,446 @@
+%----------------------------------------------------------------------------------------
+% DE AFGELEIDE. Alle opgaven, contexten en figuren zijn eigen werk.
+%
+% Dubbele finaliteit, alleen pakket 6 en 8. Lichte opbouw: eerst een situatie en een uitgewerkt voorbeeld,
+% dan de regel in woorden en in symbolen, zonder bewijzen en zonder rekenregels. De limiet blijft intuïtief
+% (een tabel met steeds kleinere stappen). Het voorschrift van de afgeleide staat alleen in een Extra.
+% Opbouw: Probleem, Start, leerstof, en op een nieuwe pagina de Opdrachten, Test jezelf en de Praktijkopdracht.
+% Labels van dit hoofdstuk beginnen met h3-. Eigen opdrachten per pakket: pakketten: in de YAML.
+% Getallen nagerekend met een script; grafieken en antwoorden komen uit hetzelfde voorschrift.
+%----------------------------------------------------------------------------------------
+
+\mychapter{3}{De afgeleide}
+
+\begin{probleem}
+\naast{Op een gewestweg mag je 90 km/h rijden. Over een stuk van 3 km staat een trajectcontrole: een camera bij het begin en een bij het einde meten hoe lang je erover doet. Een bestelwagen rijdt het stuk in 125 seconden. Maar 760 m na het begin staat ook een flitspaal: die meet de snelheid op één moment.
+
+De bestuurder zag de camera's en remde de hele tijd rustig af. De grafiek toont de afgelegde weg $s$ (in m) in functie van de tijd $t$ (in s): $s(t) = 32t - 0{,}064t^2$. Krijgt hij een boete van de trajectcontrole? En van de flitspaal?}{\begin{tikzpicture}[x=.037cm,y=.00115cm]
+  \assenstelsel[$t$ (s)][$s$ (m)]{0}{25}{125}{0}{500}{3000}
+  \xgetallen{0,25,50,75,100,125}\ygetallen{1000,2000,3000}
+  \draw[hulplijn] (0,0) -- (125,3000);
+  \kromme{0}{125}{32*\x-0.064*\x*\x}
+  \aflezen{25}{760}
+  \punt{25}{760}\punt{125}{3000}
+  \node[right,font=\scriptsize,text=inkt] at (25,760) {flitspaal};
+\end{tikzpicture}}
+\end{probleem}
+
+\lkr{\doelen{17 en 18}: de gemiddelde verandering op steeds kleinere intervallen laten naderen tot de ogenblikkelijke verandering, de afgeleide in een punt zien als limiet van differentiequotiënten en als richtingscoëfficiënt van de raaklijn, haar betekenis en eenheid in een situatie verwoorden, de afgeleide functie (hellingsgrafiek) schetsen, en het teken van de afgeleide koppelen aan stijgen, dalen en extrema, telkens met ICT. Voorkennis: de gemiddelde verandering en het differentiequotiënt (hoofdstuk 2), stijgen, dalen, extrema en buigpunten op een grafiek (hoofdstuk 1), de richtingscoëfficiënt van een rechte (2de graad). De limiet blijft intuïtief: een tabel met steeds kleinere stappen. Rekenregels voor afgeleiden komen niet aan bod; het voorschrift van de afgeleide van een eerste- en tweedegraadsfunctie staat in een Extra.}
+
+\lkr{\textbf{Link met de praktijkvakken.} De afgeleide is overal een \textit{snelheid}: de snelheid van een voertuig of een last aan een kraan (auto, bouw), een stroom als lading per seconde (elektriciteit), het opwarmen of afkoelen van een buffervat of een koelcel (koel- en warmtetechniek), de groeisnelheid van een cultuur, de afbraaksnelheid van een tracer of het droogverlies van een staal (labo). Laat leerlingen bij elke afgeleide de eenheid zeggen (``graden per minuut''): dan zien ze dat het een snelheid is. Een rekenblad of GeoGebra hoort bij elke les; de tabellen met steeds kleinere stappen zijn snel gemaakt. \textbf{Differentiatie.} De korte oefeningen volgen de voorbeelden op de voet. Het Extra (de afgeleide uit het voorschrift) en de opdrachten van niveau 3 zijn voor wie vlot is. Wie moeite heeft met de grafieken, werkt eerst met de werkwijzen naast zich en schat afgeleiden met een getekende raaklijn. De opdrachten met \texttt{pakketten} in de oefeningenbank horen bij de richtingen van één pakket.}
+
+Een snelheidsmeter toont niet hoeveel kilometer je in het voorbije uur reed, maar hoe snel je \textit{nu} rijdt. Een thermometer met een trendpijl zegt hoe snel de temperatuur \textit{nu} stijgt. Dat is de \textit{ogenblikkelijke} verandering.
+
+In hoofdstuk 2 berekende je de gemiddelde verandering op een interval. In dit hoofdstuk maak je dat interval steeds kleiner, tot je de verandering op één moment kent: de \textit{afgeleide}. Op de grafiek is dat de helling van de raaklijn. Achteraan leer je wat de afgeleide zegt over stijgen, dalen en de extrema van een functie.
+
+\begin{oefeningen}[Start]
+\oef{h3-start-1}
+
+\oef{h3-verken}
+\end{oefeningen}
+
+\lkr{De Verken legt de basis van het hele hoofdstuk: steeds kleinere intervallen geven een getal waar de gemiddelde snelheid naartoe gaat. Laat leerlingen voorspellen welk getal dat wordt, vóór ze de laatste stap rekenen.}
+
+%========================================================================================
+\section{Van gemiddelde naar ogenblikkelijke verandering}
+
+\subsection{Steeds kleinere intervallen}
+
+Op een werf valt een hamer van een stelling. Hoe snel valt hij na 2 seconden? Met één meting kun je dat niet uitrekenen: snelheid is afstand gedeeld door tijd, en op één moment is er geen tijd. Daarom nemen we een heel kort interval na dat moment, en dan nog korter.
+
+\voorbeeld{}{Een hamer valt van een stelling op 45 m hoogte. Na $t$ seconden is hij $s(t) = 4{,}9t^2$ meter gevallen. Bereken de gemiddelde snelheid op steeds kleinere intervallen vanaf $t = 2$. Hoe snel valt de hamer na 2 seconden?\label{vb:h3-hamer}}{%
+\naast{\uitleg{De gemiddelde snelheid op $\ivgg{2}{2 + h}$ is het differentiequotiënt (hoofdstuk 2): de afgelegde weg gedeeld door de tijd. Op de grafiek is dat de helling van een koorde. Voor kleinere $h$ draait de koorde naar de raaklijn in $t = 2$.}
+\begin{stappenvrij}{2.1cm}{5.8cm}
+s(2) = 19{,}6 & Na 2 s is de hamer 19,6 m gevallen. \\
+24{,}5 & op $\ivgg{2}{3}$: $(44{,}1 - 19{,}6) : 1$ \\
+20{,}09 & op $\ivgg{2}{2{,}1}$: $(21{,}609 - 19{,}6) : 0{,}1$
+\end{stappenvrij}}{\begin{tikzpicture}[x=1.5cm,y=.075cm]
+  \assenstelsel[$t$ (s)][$s$ (m)]{0}{0.5}{3}{0}{5}{45}
+  \xgetallen{0,1,2,3}\ygetallen{10,20,30,40}
+  \kromme{0}{3}{4.9*\x*\x}
+  \koorde[thin,dashed]{2}{19.6}{3}{44.1}{0.25}
+  \koorde[thin,dashed]{2}{19.6}{2.5}{30.625}{0.4}
+  \raaklijn{2}{19.6}{19.6}{1.1}{2.9}
+\end{tikzpicture}}
+Met een rekenblad maken we $h$ nog kleiner, ook negatief (een interval vóór $t = 2$):
+
+\vspace{1mm}
+\waardetabel[$h$ (s)][$\frac{s(2 + h) - s(2)}{h}$ (m/s)]{6}{1 & 0{,}1 & 0{,}01 & 0{,}001 & -0{,}01 & -0{,}1}{24{,}5 & 20{,}09 & 19{,}649 & 19{,}6049 & 19{,}551 & 19{,}11}
+
+\vspace{1mm}
+Hoe kleiner $h$, hoe dichter de gemiddelde snelheid bij 19,6 m/s komt, van boven en van onder. Na 2 seconden valt de hamer met 19,6 m/s, of $19{,}6 \cdot 3{,}6 \approx 71$ km/h. Daarom draag je een helm op de werf.}
+
+Het getal waar de differentiequotiënten naartoe gaan, heet de \textit{limiet} voor $h$ naar 0. Je mag $h$ zelf niet 0 nemen: dan deel je door 0. Je kijkt dus naar wat er gebeurt als $h$ \textit{bijna} 0 is.
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{afgeleide}} van $f$ in $a$ is de ogenblikkelijke verandering van $f$ op het moment $x = a$:
+\[\formule{f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}}\]
+Lees: \textit{f accent van a is de limiet voor h naar 0 van het differentiequotiënt}. De \textbf{\textcolor{accent}{eenheid}} is de eenheid van $f$ per eenheid van $x$.
+
+Bij de hamer: $s'(2) = 19{,}6$ m/s.
+\end{theorie}
+
+\begin{werkwijze}
+\textbf{Een afgeleide berekenen met ICT.} \textit{Rekenblad:} zet in kolom A de waarden van $h$: 1; 0,1; 0,01; 0,001 (en dezelfde negatief). Typ in B2 het differentiequotiënt, bij de hamer \texttt{=(4,9*(2+A2)\^{}2-4,9*2\^{}2)/A2}, en trek de formule door. Lees af naar welk getal de kolom gaat. \textit{GeoGebra:} typ \texttt{f(x) = 4.9x\^{}2} en dan \texttt{f'(2)}. \textit{Grafische rekenmachine:} gebruik \texttt{nDeriv} (TI: \texttt{MATH}, 8) of \texttt{d/dx} (Casio: \texttt{OPTN}, \texttt{CALC}), met het voorschrift, de veranderlijke en het getal $a$.
+
+\textbf{Afronden en controleren.} Houd de cijfers die niet meer veranderen als $h$ kleiner wordt, en zet de eenheid erbij. Controleer de grootteorde: ligt de afgeleide in de buurt van de gemiddelde veranderingen op kleine intervallen?
+\end{werkwijze}
+
+\nujij{Bereken met een rekenblad de snelheid van de hamer na 1 seconde.}{$\dfrac{s(1 + h) - s(1)}{h}$ geeft 14,7; 9,849; 9,8049 voor $h = 1$; 0,01; 0,001. Dus $s'(1) = 9{,}8$ m/s.}
+
+\begin{oefeningen}
+\oef{h3-stroom}
+\end{oefeningen}
+
+\subsection{Wat de afgeleide betekent}
+
+Een afgeleide is een getal met een eenheid. Ze zegt hoe snel iets verandert op één moment: \textit{hoeveel er bij komt per eenheid}, als het even zo zou blijven doorgaan. Is ze negatief, dan neemt de grootheid af.
+
+Zo betekent $V'(5) = -3$ l/min bij een tank: na 5 minuten loopt de tank leeg met 3 liter per minuut. Een halve minuut later zit er dan ongeveer $1{,}5$ liter minder in. Dat is een schatting: de snelheid verandert onderweg.
+
+\begin{oefeningen}
+\oef{h3-betekenis}
+\end{oefeningen}
+
+\subsection{Terug naar het probleem}
+
+\voorbeeld{}{Bekijk het probleem van het begin van dit hoofdstuk. De bestelwagen rijdt volgens $s(t) = 32t - 0{,}064t^2$ (in m en s). Krijgt de bestuurder een boete van de trajectcontrole? En van de flitspaal na 760 m?\label{vb:h3-terug}}{%
+\uitleg{De trajectcontrole meet de gemiddelde snelheid over 3 km. De flitspaal meet de ogenblikkelijke snelheid op het moment dat de bestelwagen voorbijrijdt: na 25 s, want $s(25) = 800 - 40 = 760$.}
+\begin{stappenvrij}{4.6cm}{10.2cm}
+\dfrac{3000 - 0}{125} = 24\eh{m/s} & De gemiddelde snelheid op het traject. \\
+24 \cdot 3{,}6 = 86{,}4\eh{km/h} & Onder 90 km/h: geen boete van de trajectcontrole.
+\end{stappenvrij}
+\vspace{1mm}
+\waardetabel[$h$ (s)][$\dfrac{s(25 + h) - s(25)}{h}$ (m/s)]{4}{10 & 1 & 0{,}1 & 0{,}01}{28{,}16 & 28{,}736 & 28{,}7936 & 28{,}79936}
+
+\vspace{1mm}
+\begin{stappenvrij}{4.6cm}{10.2cm}
+s'(25) = 28{,}8\eh{m/s} & De differentiequotiënten gaan naar 28,8. \\
+28{,}8 \cdot 3{,}6 \approx 104\eh{km/h} & De snelheid voorbij de flitspaal.
+\end{stappenvrij}
+De trajectcontrole geeft geen boete, de flitspaal wel: de bestelwagen reed er ongeveer 104 km/h. Het gemiddelde verbergt dat hij in het begin te snel reed (115 km/h bij de start) en op het einde traag (58 km/h).}
+
+\lkr{In de praktijk trekt de politie eerst een meetmarge af (bij deze snelheid 6 km/h). Ook dan blijft er 98 km/h over, dus de boete blijft. Een sterke leerling kan zoeken op welk moment de bestelwagen precies 86,4 km/h reed (na 62,5 s, in het midden van het traject).}
+
+%========================================================================================
+\section{De raaklijn}
+
+\subsection{De helling van de grafiek in een punt}
+
+Een differentiequotiënt is de helling van een koorde: de rechte door twee punten van de grafiek. In het voorbeeld van de hamer zag je dat de koorde draait als het tweede punt dichter bij het eerste komt. Uiteindelijk wordt ze de rechte die de grafiek in dat ene punt \textit{raakt}.
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{raaklijn}} aan de grafiek van $f$ in het punt $(a, f(a))$ is de rechte door dat punt met richtingscoëfficiënt $\formule{f'(a)}$. Ze gaat in de buurt van het punt bijna gelijk op met de grafiek.
+
+\textbf{\textcolor{accent}{De afgeleide is de helling van de raaklijn.}} Is $f'(a) > 0$, dan stijgt de raaklijn; is $f'(a) < 0$, dan daalt ze; is $f'(a) = 0$, dan is ze horizontaal. Hoe groter $|f'(a)|$, hoe steiler.
+\end{theorie}
+
+Ken je geen voorschrift, dan kun je de afgeleide toch schatten op de grafiek: je tekent de raaklijn en meet haar helling met een trapje, zoals bij een rechte in de 2de graad.
+
+\begin{werkwijze}
+\textbf{Een afgeleide schatten op een grafiek.} Leg een lat tegen de grafiek in het punt, zo dat ze de grafiek daar raakt en er in de buurt niet door snijdt. Teken de raaklijn lang genoeg. Teken een trapje: kies een grote stap $\Delta x$ opzij, en lees af hoeveel de raaklijn dan stijgt of daalt ($\Delta y$). De afgeleide is ongeveer $\dfrac{\Delta y}{\Delta x}$, met de eenheid van $y$ per eenheid van $x$. Schrijf ``ongeveer''.
+
+\textbf{Met ICT}, als je het voorschrift kent. \textit{GeoGebra:} typ \texttt{Raaklijn(20, f)}; de vergelijking toont de helling. \textit{Grafische rekenmachine:} \texttt{DRAW}, \texttt{Tangent} (TI) of \texttt{Sketch}, \texttt{Tangent} (Casio), en dan het getal $a$.
+\end{werkwijze}
+
+\voorbeeld{}{Een warmtepomp warmt het water in een buffervat op. De grafiek toont de temperatuur $T$ (in $^\circ$C) in functie van de tijd $t$ (in minuten). Hoe snel warmt het water op na 20 minuten?\label{vb:h3-buffervat}}{%
+\naast{\uitleg{We tekenen de raaklijn in het punt bij $t = 20$ en meten haar helling met een trapje van 20 minuten.}
+\begin{stappenvrij}{2.5cm}{5.4cm}
+T(20) \approx 33 & het punt op de grafiek \\
+\Delta t = 20 & een stap van 20 min opzij \\
+\Delta T \approx 14 & de raaklijn stijgt ongeveer $14\,^\circ$C \\
+T'(20) \approx 0{,}7 & $14 : 20$, in $^\circ$C per minuut
+\end{stappenvrij}
+Na 20 minuten warmt het water op met ongeveer $0{,}7\,^\circ$C per minuut.}{\begin{tikzpicture}[x=.038cm,y=.057cm]
+  \assenstelsel[$t$ (min)][$T$ ($^\circ$C)]{0}{10}{120}{0}{10}{60}
+  \xgetallen{0,20,40,60,80,100,120}\ygetallen{10,20,30,40,50,60}
+  \kromme{0}{120}{60-45*exp(-\x/40)}
+  \raaklijn{20}{32.71}{0.682}{0}{60}
+  \trapje{20}{32.71}{20}{13.65}{$20$}{$14$}
+\end{tikzpicture}}
+Met het voorschrift $T(t) = 60 - 45e^{-t/40}$ geeft GeoGebra $T'(20) = 0{,}68\,^\circ$C/min. Later warmt het water trager op: na 80 minuten is $T'(80) = 0{,}15\,^\circ$C/min. De raaklijn is daar veel vlakker.}
+
+\nujij{Bij welke $t$ is de raaklijn aan de grafiek van het buffervat het steilst? Wat betekent dat?}{Bij $t = 0$: dan warmt het water het snelst op ($T'(0) = 1{,}125\,^\circ$C/min). De grafiek is afnemend stijgend.}
+
+\begin{oefeningen}
+\oef{h3-laden}
+\end{oefeningen}
+
+%========================================================================================
+\section{De afgeleide functie}
+
+\subsection{De hellingsgrafiek}
+
+Bij elk moment hoort een snelheid. Zo ontstaat een nieuwe functie: de snelheid in functie van de tijd. Hoe die eruitziet, zie je al met een tabel en een staafdiagram, zonder afgeleiden uit te rekenen.
+
+\voorbeeld{}{Een pyrotechnicus schiet een vuurpijl recht omhoog bij een concert. Na $t$ seconden is de pijl $h(t) = 40t - 5t^2$ meter hoog. Hoe verandert de snelheid van de pijl? Wanneer moet het vuurwerk ontsteken, als het op het hoogste punt moet openspatten?\label{vb:h3-vuurpijl}}{%
+\uitleg{We maken een tabel per seconde, en zetten onder elk interval hoeveel de pijl in die seconde stijgt. Dat is de gemiddelde snelheid in m/s. Die zetten we in een toenamediagram: een staafdiagram met een staaf per interval.}
+\waardetabeldrie[$t$ (s)][$h$ (m)][erbij (m)]{9}{0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8}{0 & 35 & 60 & 75 & 80 & 75 & 60 & 35 & 0}{ & 35 & 25 & 15 & 5 & -5 & -15 & -25 & -35}
+\figuren{\begin{tikzpicture}[x=.6cm,y=.04cm]
+  \assenstelsel[$t$ (s)][$h$ (m)]{0}{1}{8}{0}{10}{80}
+  \xgetallen{0,2,4,6,8}\ygetallen{20,40,60,80}
+  \kromme{0}{8}{40*\x-5*\x*\x}
+  \foreach \t/\h in {0/0,1/35,2/60,3/75,4/80,5/75,6/60,7/35,8/0}{\punt{\t}{\h}}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[x=.6cm,y=.04cm]
+  \roosterleeg[$t$ (s)][$v$ (m/s)]{0}{1}{8}{-40}{10}{40}
+  \foreach \t/\d in {0/35,1/25,2/15,3/5,4/-5,5/-15,6/-25,7/-35}{\fill[accent!35] (\t+0.1,0) rectangle (\t+0.9,\d);}
+  \draw[tweede] (0,40) -- (8,-40);
+  \foreach \t in {2,4}{\node[below,inner sep=1.5pt,font=\scriptsize] at (\t,0) {$\t$};}
+  \foreach \t in {6,8}{\node[above,inner sep=1.5pt,font=\scriptsize] at (\t,0) {$\t$};}
+  \ygetallen{-40,-20,20,40}
+\end{tikzpicture}}
+\begin{stappenvrij}{2.6cm}{12.2cm}
+35, 25, 15, \ldots & Elke seconde stijgt de pijl 10 m minder: de snelheid neemt gelijkmatig af. \\
+h'(t) = 40 - 10t & De staven liggen rond een dalende rechte (gestreept): de snelheid op elk moment. \\
+h'(4) = 0 & Na 4 s staat de pijl even stil, op 80 m: het hoogste punt.
+\end{stappenvrij}
+De pijl vertrekt met 40 m/s en verliest elke seconde 10 m/s snelheid. Het vuurwerk moet na 4 seconden ontsteken, op 80 m hoogte. Daarna is de snelheid negatief: de pijl valt.}
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{afgeleide functie}} $f'$ geeft bij elke $x$ de afgeleide $f'(x)$: de helling van de grafiek van $f$ in dat punt. Haar grafiek heet de \textbf{\textcolor{accent}{hellingsgrafiek}}.
+
+Bij de vuurpijl is $h'(t) = 40 - 10t$ de snelheid (in m/s) na $t$ seconden.
+\end{theorie}
+
+\begin{werkwijze}
+\textbf{De hellingsgrafiek met ICT.} \textit{GeoGebra:} typ het voorschrift \texttt{f(x) = ...} en dan \texttt{f'(x)} of \texttt{Afgeleide(f)}. \textit{Grafische rekenmachine:} zet het voorschrift in \texttt{Y1} en in \texttt{Y2} de afgeleide met \texttt{nDeriv(Y1, X, X)} (TI) of \texttt{d/dx(Y1, X)} (Casio). \textit{Rekenblad, met een tabel van metingen:} zet in een nieuwe kolom het verschil van twee opeenvolgende waarden gedeeld door de stap. Dat is een toenamediagram als getallen.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h3-helling}
+\end{oefeningen}
+
+\subsection{Extra: de afgeleide uit het voorschrift}
+
+Bij een eerste- en een tweedegraadsfunctie kun je het voorschrift van de afgeleide ook met de hand vinden. Je rekent het differentiequotiënt uit met letters in plaats van getallen.
+
+\voorbeeld{}{Vind het voorschrift van de snelheid van de vuurpijl uit $h(t) = 40t - 5t^2$, zonder tabel.\label{vb:h3-formule}}{%
+\uitleg{We nemen een klein interval $\ivgg{t}{t + k}$ en vereenvoudigen het differentiequotiënt. Daarna laten we $k$ naar 0 gaan.}
+\begin{stappenvrij}{7.4cm}{7.4cm}
+h(t + k) = 40t + 40k - 5t^2 - 10tk - 5k^2 & Vul $t + k$ in en werk de haakjes uit. \\
+h(t + k) - h(t) = 40k - 10tk - 5k^2 & Trek $h(t) = 40t - 5t^2$ af. \\
+\dfrac{h(t + k) - h(t)}{k} = 40 - 10t - 5k & Deel elke term door $k$. \\
+h'(t) = 40 - 10t & Als $k$ naar 0 gaat, gaat $5k$ naar 0.
+\end{stappenvrij}
+Dat is de dalende rechte uit het toenamediagram.}
+
+Op dezelfde manier vind je de afgeleide van elke eerste- en tweedegraadsfunctie.
+
+\begin{theorie}
+\textbf{\textcolor{accent}{Extra.}} Voor een constante functie, een eerstegraadsfunctie en een tweedegraadsfunctie:
+\[\formule{f(x) = c \;\Rightarrow\; f'(x) = 0} \qquad\qquad \formule{f(x) = mx + q \;\Rightarrow\; f'(x) = m}\]
+\[\formule{f(x) = ax^2 + bx + c \;\Rightarrow\; f'(x) = 2ax + b}\]
+Een rechte heeft overal dezelfde helling $m$. Voorbeeld: $h(t) = -5t^2 + 40t$ geeft $h'(t) = -10t + 40$ (met $a = -5$ en $b = 40$).
+\end{theorie}
+
+\begin{oefeningen}
+\oef{h3-algebra}
+\end{oefeningen}
+
+%========================================================================================
+\section{Het verband tussen \texorpdfstring{$f$ en $f'$}{f en f'}}
+
+\subsection{Stijgen, dalen en extrema}
+
+Waar de grafiek van $f$ stijgt, stijgen ook de raaklijnen: hun helling $f'(x)$ is positief. Waar $f$ daalt, is $f'(x)$ negatief. In een top of een dal is de raaklijn horizontaal: daar is $f'(x) = 0$. Het teken van $f'$ vertelt dus hoe $f$ verloopt.
+
+\begin{theorie}
+Is $\formule{f'(x) > 0}$ op een interval, dan \textbf{\textcolor{accent}{stijgt}} $f$ daar. Is $\formule{f'(x) < 0}$, dan \textbf{\textcolor{accent}{daalt}} $f$.
+
+Wisselt $f'$ in $a$ van $+$ naar $-$, dan heeft $f$ in $a$ een \textbf{\textcolor{accent}{maximum}}. Wisselt $f'$ van $-$ naar $+$, dan is het een \textbf{\textcolor{accent}{minimum}}. Is $f'(a) = 0$ zonder tekenwissel, dan is er geen extremum.
+
+Waar $f$ het snelst stijgt of daalt (een \textbf{\textcolor{accent}{buigpunt}} van $f$), heeft $f'$ een maximum of een minimum.
+\end{theorie}
+
+Je zet het teken van $f'$ en het verloop van $f$ samen in een \textit{verlooptabel}: bovenaan de waarden waar $f'$ nul is, in de tweede rij het teken van $f'$, in de derde rij de pijlen en de extrema van $f$.
+
+\voorbeeld{}{De afgeleide van $f(x) = x^3 - 6x^2 + 9x + 1$ is $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$. De figuur toont de grafiek van $f$ (boven) en van $f'$ (onder). Maak de verlooptabel van $f$. Waar ligt het buigpunt van $f$?\label{vb:h3-verloop}}{%
+\naast{\uitleg{We lezen het teken van $f'$ af op de onderste grafiek: boven of onder de horizontale as. Dat geeft het verloop van $f$.}
+\begin{stappenvrij}{2.1cm}{5.8cm}
+f'(x) = 0 & voor $x = 1$ en $x = 3$ \\
+f'(x) > 0 & voor $x < 1$ en $x > 3$: $f$ stijgt \\
+f'(x) < 0 & tussen 1 en 3: $f$ daalt \\
+f(1) = 5 & $f'$ wisselt van $+$ naar $-$: maximum \\
+f(3) = 1 & $f'$ wisselt van $-$ naar $+$: minimum \\
+x = 2 & $f'$ is daar minimaal: buigpunt $(2, 3)$
+\end{stappenvrij}
+\vspace{1mm}
+\verloop{5}{ & 1 & & 3 & }{+ & 0 & - & 0 & +}{\stijgt & \extr{5}{max} & \daalt & \extr{1}{min} & \stijgt}
+
+\vspace{1mm}
+In het buigpunt daalt $f$ het snelst: daar is de helling $f'(2) = -3$.}{\begin{tikzpicture}[x=1.05cm]
+  \begin{scope}[y=.4cm,yshift=4.4cm]
+    \roosterleeg[$x$][$f(x)$]{0}{1}{4}{0}{1}{6}
+    \xgetallen{1,2,3,4}\ygetallen{2,4,6}\oorsprong
+    \kromme{0}{4}{\x*\x*\x-6*\x*\x+9*\x+1}
+    \punt{1}{5}\punt{3}{1}\punt[inkt]{2}{3}
+  \end{scope}
+  \begin{scope}[y=.2cm]
+    \roosterleeg[$x$][$f'(x)$]{0}{1}{4}{-4}{2}{10}
+    \xgetallen{2,4}\ygetallen{-4,4,8}
+    \node[below left,inner sep=1.5pt,font=\scriptsize] at (1,0) {$1$};
+    \node[below right,inner sep=1.5pt,font=\scriptsize] at (3,0) {$3$};
+    \kromme[tweede]{0}{4}{3*\x*\x-12*\x+9}
+    \punt[inkt]{2}{-3}
+  \end{scope}
+\end{tikzpicture}}}
+
+\nujij{De afgeleide van een functie $g$ is $g'(x) = 4 - 2x$. Maak de verlooptabel van $g$.}{$g'(x) = 0$ voor $x = 2$; $g' > 0$ voor $x < 2$ en $g' < 0$ voor $x > 2$: $g$ stijgt tot $x = 2$, daalt daarna, en heeft in $x = 2$ een maximum.}
+
+\begin{oefeningen}
+\oef{h3-teken}
+\end{oefeningen}
+
+\subsection{Van \texorpdfstring{$f$ naar $f'$}{f naar f'}, zonder voorschrift}
+
+Vaak heb je alleen een grafiek: een meting, zonder voorschrift. Ook dan kun je de hellingsgrafiek schetsen. Je kijkt waar de grafiek stijgt of daalt, waar ze vlak is, en waar ze het steilst is.
+
+\begin{werkwijze}
+\textbf{Een hellingsgrafiek schetsen.} (1) Zoek de punten waar de raaklijn horizontaal is (toppen, dalen, vlakke stukken): daar is $f' = 0$. (2) Waar $f$ stijgt, ligt $f'$ boven de horizontale as; waar $f$ daalt, eronder. (3) Waar $f$ het steilst is (een buigpunt), heeft $f'$ een top of een dal. (4) Een rechte geeft een constante $f'$. Zet de eenheid van $f'$ bij de verticale as: eenheid van $f$ per eenheid van $x$.
+\end{werkwijze}
+
+\voorbeeld{}{In hoofdstuk 1 groeiden bacteriën in een labo. De bovenste grafiek toont de troebelheid OD in functie van de tijd $t$ (in uur). Schets de groeisnelheid: de afgeleide van OD.\label{vb:h3-groeisnelheid}}{%
+\naast{\uitleg{We volgen de werkwijze, en lezen de grafiek van links naar rechts.}
+\begin{stappenvrij}{2.1cm}{5.8cm}
+t = 0, t = 16 & De grafiek is er bijna vlak: de groeisnelheid is bijna 0. \\
+\ivgg{0}{16} & OD stijgt overal: de groeisnelheid is positief. \\
+t = 8 & Het buigpunt: de grafiek is er het steilst. De groeisnelheid heeft er een top. \\
+\text{OD}'(8) \approx 0{,}3 & Een raaklijn bij $t = 8$ stijgt ongeveer $0{,}3$ per uur.
+\end{stappenvrij}
+De hellingsgrafiek is een berg: de groei versnelt tot 8 uur en vertraagt daarna. Op het einde is de voedingsbodem op en groeien de bacteriën bijna niet meer.}{\begin{tikzpicture}[x=.27cm]
+  \begin{scope}[y=1.5cm,yshift=3.3cm]
+    \assenstelsel[$t$ (h)][OD]{0}{2}{16}{0}{0.4}{1.6}
+    \xgetallen{0,4,8,12,16}\ylabels{0.8/{0,8},1.6/{1,6}}
+    \kromme{0}{16}{0.05+1.5/(1+exp(-0.8*(\x-8)))}
+    \raaklijn{8}{0.8}{0.3}{6}{10}
+  \end{scope}
+  \begin{scope}[y=5.5cm]
+    \assenstelsel[$t$ (h)][OD$'$ (per h)]{0}{2}{16}{0}{0.1}{0.4}
+    \xgetallen{0,4,8,12,16}\ylabels{0.1/{0,1},0.2/{0,2},0.3/{0,3}}
+    \kromme[tweede,samples=120]{0}{16}{0.3/cosh(0.4*(\x-8))^2}
+    \punt[inkt]{8}{0.3}
+  \end{scope}
+\end{tikzpicture}}}
+
+\begin{oefeningen}
+\oef{h3-schets}
+
+\needspace{12\baselineskip}
+\oef{h3-paren}
+\end{oefeningen}
+
+\subsection{Van \texorpdfstring{$f'$ naar $f$}{f' naar f}}
+
+Het omgekeerde lukt ook: ken je de snelheid, dan weet je waar een grootheid stijgt en daalt, en waar ze haar extrema heeft.
+
+\voorbeeld{}{Een drone filmt een werf van boven. De grafiek toont zijn verticale snelheid $v$ (in m/s) in functie van de tijd $t$ (in s): positief als hij stijgt, negatief als hij daalt. Hij vertrekt van de grond. Wanneer is hij het hoogst? Schets zijn hoogte.\label{vb:h3-drone}}{%
+\naast{\uitleg{De snelheid is de afgeleide van de hoogte. Het teken van $v$ zegt dus of de hoogte stijgt of daalt.}
+\begin{stappenvrij}{2.1cm}{5.8cm}
+v = 0 & bij $t = 0$, $t = 20$ en $t = 35$ \\
+v > 0 & van 0 tot 20 s en na 35 s: de hoogte stijgt \\
+v < 0 & van 20 tot 35 s: de hoogte daalt \\
+t = 20 & $v$ wisselt van $+$ naar $-$: maximum \\
+t = 35 & $v$ wisselt van $-$ naar $+$: minimum
+\end{stappenvrij}}{\begin{tikzpicture}[x=.12cm,y=.75cm]
+  \roosterleeg[$t$ (s)][$v$ (m/s)]{0}{5}{40}{-1.5}{0.5}{3}
+  \xgetallen{10,30}\ygetallen{-1,1,2,3}\oorsprong
+  \node[below left,inner sep=1.5pt,font=\scriptsize] at (20,0) {$20$};
+  \node[above left,inner sep=1.5pt,font=\scriptsize] at (40,0) {$40$};
+  \kromme{0}{40}{0.0007*\x*(\x-20)*(\x-35)}
+\end{tikzpicture}}
+\verloop[t][v(t)][\text{hoogte}]{7}{0 & & 20 & & 35 & & 40}{0 & + & 0 & - & 0 & + & +}{0 & \stijgt & \text{max} & \daalt & \text{min} & \stijgt & }
+\naast{\uitleg{Voor de schets: de hoogte stijgt het snelst waar $v$ het grootst is (rond 8 s), en daalt het snelst waar $v$ het kleinst is (rond 28 s). Daar liggen de buigpunten. Op het einde stijgt de drone steeds sneller.}
+De drone is het hoogst na 20 s. Na 35 s is hij op zijn laagste punt sinds de start; daarna stijgt hij weer. In de schets staan de hoogtes uit het model (in m), maar die kun je niet aflezen op de grafiek van $v$.}{\begin{tikzpicture}[x=.13cm,y=.12cm]
+  \schetsassen{44}{27}{$t$ (s)}{hoogte}
+  \kromme[samples=120]{0}{40}{0.0007*\x*\x*(\x*\x/4-55*\x/3+350)}
+  \draw[grijs,dashed,thin] (20,0) -- (20,23.33) (35,0) -- (35,12.51);
+  \node[below,font=\scriptsize] at (20,0) {20};\node[below,font=\scriptsize] at (35,0) {35};
+  \punt{20}{23.33}\punt{35}{12.51}
+  \node[above,font=\scriptsize] at (20,23.33) {max};\node[below right,font=\scriptsize] at (35,12.51) {min};
+\end{tikzpicture}}}
+
+\lkr{Het model is $v(t) = 0{,}0007\,t(t - 20)(t - 35)$. De hoogtes (23,3 m na 20 s, 12,5 m na 35 s, 18,7 m na 40 s) zijn oppervlaktes onder de grafiek van $v$; dat valt buiten dit hoofdstuk. Laat leerlingen wel opmerken dat de drone na 40 s lager is dan na 20 s, omdat het stuk boven de as tussen 35 en 40 s klein is.}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{h3-o1}
+
+\oef{h3-o2}
+
+\oef{h3-o3}
+
+\oef{h3-o4}
+
+\oef{h3-o5}
+
+\oef{h3-o6}
+
+\oef{h3-o7}
+
+\oef{h3-o8}
+
+\oef{h3-o9}
+
+\oef{h3-o10}
+
+\oef{h3-o11}
+
+\oef{h3-o12}
+
+\oef{h3-o13}
+
+\oef{h3-o14}
+
+\oef{h3-o15}
+
+\oef{h3-o16}
+
+\oef{h3-o17}
+
+\oef{h3-o18}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h3-t1}
+
+\oef{h3-t2}
+
+\needspace{10\baselineskip}
+\oef{h3-t3}
+
+\oef{h3-t4}
+
+\oef{h3-t5}
+
+\oef{h3-t6}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:h3-t1}{vb:h3-hamer}{oef:h3-stroom}%
+  \fv{oef:h3-t2}{vb:h3-buffervat}{oef:h3-laden}%
+  \fv{oef:h3-t3}{vb:h3-verloop}{oef:h3-teken}%
+  \fv{oef:h3-t4}{vb:h3-groeisnelheid}{oef:h3-paren}%
+  \fv{oef:h3-t5}{vb:h3-terug}{oef:h3-betekenis}%
+  \fv{oef:h3-t6}{vb:h3-formule}{oef:h3-algebra}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift, telkens met een voorbeeld uit je eigen richting: het verschil tussen een gemiddelde en een ogenblikkelijke verandering; hoe je een afgeleide berekent met een tabel van steeds kleinere stappen, en met ICT; wat de eenheid van een afgeleide is; wat de raaklijn is en hoe je een afgeleide schat met een trapje; wat een hellingsgrafiek is; en wat het teken van $f'$ zegt over stijgen, dalen, maxima en minima. Vergelijk daarna met de kaders.
+\fi
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Praktijkopdracht}
+
+\lkr{De praktijkopdracht gebruikt de leerstof van het hele handboek: een grafiek lezen (hoofdstuk 1), gemiddelde veranderingen (hoofdstuk 2) en de afgeleide (hoofdstuk 3). Pakket 6 krijgt een snellader voor bedrijfswagens (elektro en auto), pakket 8 de gisting in een brouwerij (biotechnologie). Laat ze in groepjes maken, over twee lestijden, met GeoGebra of een rekenblad, en laat elke groep haar advies kort voorstellen.}
+
+\begin{oefeningen}
+\oef{h3-praktijk-6}
+
+\oef{h3-praktijk}
+\end{oefeningen}

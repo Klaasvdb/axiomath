@@ -1,12 +1,12 @@
 # Eerstegraadsvergelijkingen: bron
 
-Bron van het handboek Algebra/Eerstegraadsvergelijkingen van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Algebra/Eerstegraadsvergelijkingen van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Vergelijkingen en vraagstukken | `hoofdstukken/01-vergelijkingen.tex` | 1-5 |
+| 1. Vergelijkingen en vraagstukken | `hoofdstukken/01-vergelijkingen.tex` | 1-7 |
 | 2. Ongelijkheden en intervallen | `hoofdstukken/02-ongelijkheden.tex` | 1-5 |
-| 3. Formules omvormen | `hoofdstukken/03-formules-omvormen.tex` | 1-5 |
+| 3. Formules omvormen | `hoofdstukken/03-formules-omvormen.tex` | 1-7 (in 6-7 hoofdstuk 2) |
 
 De titels zijn korter dan in het voorstel ("Eerstegraadsvergelijkingen en vraagstukken" past niet op de hoofdstukband; de titel van het boek zegt al dat het over de eerste graad gaat).
 
@@ -71,6 +71,36 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Hoofdstuk 3.** Het theoriekader bij *omvormen* bevatte ook hoe je het doet (rekenregels, niet delen door 0): dat staat nu als uitleg onder het kader, dat alleen de definitie houdt. Op niveau 1 stonden vijf opdrachten "Vorm om naar de letter tussen haakjes" na elkaar: ze zijn samengevoegd tot twee gemengde bundels van 15 deelvragen, `h3-o1` (één of twee stappen, met de delen van `h3-o2`) en `h3-o4` (breuken, letter in de noemer, kwadraat, met de delen van `h3-o5` en `h3-o6`), met de context `h3-o3` ertussen; de ids `h3-o2`, `h3-o5` en `h3-o6` bestaan niet meer. Sectie 1 begint met een vraag. In het trapezium staat $h$ niet meer tegen de schuine zijde. Breuken in lopende tekst (`h3-o11`, `h3-o16`, `h3-o24`) met `\tfrac`: in `h3-o16` raakte de noemer de regel eronder.
 - **Nagerekend:** 458 controles met SymPy en Python (scratchpad, niet in de repo): 231 deelvragen automatisch uit de LaTeX van opgave en antwoord (vergelijkingen, ongelijkheden, dubbele ongelijkheden en stelsels als interval, omgevormde formules door ze in te vullen in de opgave), de rest met een eigen berekening per oefening (vraagstukken, parameters voor 25 waarden van de parameter, afrondingen, contexten), en de getallen in de voorbeelden, de tabellen en de figuren (balansen, grafiek van de fitnesszalen en van Celsius-Fahrenheit, de hoeken van de driehoek in `h1-o16`). Alle antwoorden en uitwerkingen klopten; alleen de twee afgeronde grenzen hierboven waren onnauwkeurig. Het bewijs in `h2-o24` is nagelezen.
 - De noten voor de leerkracht gebruikten al `\doelen{…}`. Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 12 en 13 in pakket 6 (II-Wis-da, januari 2024), LPD 13 en 14 in pakket 7 (II-WisS-da, oktober 2024). Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk. Pakket 6 en 7 hebben dezelfde leerstof; ze verschillen in het probleem van H2, de eigen opdrachten en de praktijkopdracht.
+
+| Hoofdstuk in D/A | Wat D/A van pakket 1 overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|
+| 1. Vergelijkingen en vraagstukken | sectie 1-3 (balans, rekenregels, haakjes, breuken, geen of oneindig veel oplossingen), het vraagstuk met de moestuin | eigen probleem (een factuur met onleesbare cijfers); eigen sectie 4: prijzen per uur en per stuk, btw en korting als factor, de prijs zonder btw, *Wanneer is het evenveel?* (omslagpunt, met een tabel in een rekenblad), *Afronden in de goede richting* (hoogstens en minstens) | 2, 11, 26, 9 |
+| 2. Formules omvormen (`03-…`) | alles van pakket 1 | eigen probleem per pakket (oven in °F; stroom op één zekering), *Een formule in een rekenblad*, de Praktijkopdracht | 2, 8, 22 (pakket 7: 23) + praktijkopdracht, 8 |
+
+Handboek 37 pagina's, leerkrachtenversie 41 (6) en 40 (7), zelfstudie 44.
+
+### Keuzes
+
+- **Geen hoofdstuk over ongelijkheden.** Het D/A-leerplan vraagt ongelijkheden alleen grafisch, bij de eerstegraadsfuncties. Vragen als *vanaf hoeveel is A goedkoper?* lossen we op met het omslagpunt en een controle aan beide kanten. Daardoor is `03-formules-omvormen.tex` in D/A hoofdstuk 2.
+- **Varianten met hetzelfde id** (`pakketten: [6, 7]`): `h1-vertaal`, `h1-vraagstuk`, `h1-t5`, `h1-t6`, en `h3-praktijk` (een per pakket). Ook `vb:h1-vertaal`, `vb:h1-terug`, `vb:h1-korting` en `vb:h3-terug` bestaan in een D/A-variant.
+- **Zuivere getallenraadsels en leeftijden vallen weg**, in de plaats komen contexten uit de richtingen. De technische opgaven (los op, vorm om) blijven.
+- **Pythagoras** staat alleen als gegeven formule in een opdracht: Driehoeksmeting volgt in D/A in het 4de jaar.
+
+### Na te kijken
+
+- **Tekst en niveau,** door een leerkracht D/A: vooral of vergelijkingen met twee breuken en de strijdige en identieke vergelijkingen niet te zwaar zijn.
+- **Gegevens uit de praktijk,** door een vakleerkracht: de mortel- en betonverhoudingen (er is gerekend alsof het volume de som van de delen is), cement 1,4 kg per liter, de grens van 10 mm voor een zinken goot, de helling voor rolstoelen (5 %), de bakkerspercentages, de factor 3,5 voor de verkoopprijs, het kookverlies, de vuistregel voor de hartslag, de standen van de draaibank. De btw-tarieven (6, 12 en 21 %) kunnen veranderen. Alle prijzen zijn verzonnen.
+- **ICT:** de namen van de functies in het rekenblad (`AFRONDEN.NAAR.BOVEN`, `WORTEL`) zijn die van een Nederlandstalige versie; niet getest in elk programma.
+- **Schikking:** het schema *Fout? Herhaal* van hoofdstuk 1 staat alleen op een pagina.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle
+
+Met een Python-script: per pakket 122 en 127 vergelijkingen in de uitwerkingen met de gevonden oplossing ingevuld, en ruim 200 berekeningen in de tekst, antwoorden en uitwerkingen nagerekend; alles klopt. De logs hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt op de gedeelde pagina *Zo werk je met dit boek*). De pagina's van beide handboeken zijn bekeken; van de andere versies een steekproef.
 
 ## Na te kijken
 

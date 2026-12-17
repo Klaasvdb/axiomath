@@ -139,7 +139,7 @@ De kleur zit in `Ontwerp/voorkanten/maak-voorkanten.py` (`KLEUR_2`), de handboek
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog geen cursus geschreven. Sinds 1 december 2026 zijn er wel de bundels Kernvaardigheden 3de jaar en 4de jaar (pakket 6 en 7), uit dezelfde bron als de doorstroom. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
+Stand op 15 december 2026: de indeling en de voorkanten zijn klaar. Sinds 1 december 2026 zijn er de bundels Kernvaardigheden 3de jaar en 4de jaar (pakket 6 en 7). Eerste versie klaar, uit dezelfde bron als de doorstroom: Algebra/Reële getallen (8 december), Algebra/Eerstegraadsvergelijkingen (15 december), Analyse/Functies (15 december), Meetkunde/Gelijkvormigheid (15 december), Data en onzekerheid/Statistiek (15 december), Algebra/Stelsels (15 december), Meetkunde/Driehoeksmeting (15 december), Meetkunde/Ruimtemeetkunde (15 december), Meetkunde/Vectoren (15 december, alleen pakket 7), Discrete wiskunde/Telproblemen (15 december). Daarmee hebben alle handboeken van pakket 6 en 7 een eerste versie, nog na te lezen door een leerkracht. KOV heeft sinds 2024 twee leerplannen wiskunde 2de graad D/A, allebei voor 6 graaduren. Daarvoor waren er vier (B, B+S, B+S', B+S''): die van januari 2022 gelden niet meer.
 
 | Pakket | Leerplan | Richtingen | Graaduren |
 |---|---|---|---|
@@ -168,11 +168,13 @@ Het voorgestelde jaar verschilt van de doorstroom: zonder tweedegraadsfuncties i
 
 ## Arbeidsmarktfinaliteit (A)
 
-Alleen de 2de graad, één handboek, **op aanvraag**: we maken het zodra er leerkrachten zijn die het willen gebruiken of mee willen maken. De site toont het handboek met de vraag om interesse te melden. Leerplan: II-Wis-a van KOV (4 graaduren, voor alle richtingen van de A-finaliteit). Het bouwt verder op de eerste graad B-stroom en werkt altijd vanuit betekenisvolle contexten.
+Alleen de 2de graad, één handboek, met een eerste versie sinds 15 december 2026 (eerst gepland op aanvraag). Leerplan: II-Wis-a van KOV (4 graaduren, voor alle richtingen van de A-finaliteit). Het bouwt verder op de eerste graad B-stroom en werkt altijd vanuit betekenisvolle contexten.
 
-| Handboek | Leerplandoelen | Inhoud (voorstel) |
+| Handboek | Leerplandoelen | Inhoud |
 |---|---|---|
-| Wiskunde in de praktijk | LPD 1-6, K1 | rekenen met getallen, procenten en verhoudingen (met het rekentoestel), afronden en schatten; van 3D naar 2D (aanzichten, plattegronden, een schets maken); grafieken, tabellen en formules lezen; gemiddelde en mediaan |
+| [Wiskunde in de praktijk](<8 Arbeidsmarktfinaliteit (A)/Wiskunde in de praktijk/>) | LPD 1-6, K1 | 1 Geld en procenten (met het rekentoestel, afronden en schatten); 2 Verhoudingen en maten (regel van drie, mengverhoudingen, eenheden, materiaal); 3 Van 3D naar 2D (aanzichten, ontwikkelingen, schaal, plannen, een schets maken: K1); 4 Grafieken, tabellen en formules (ook woordformules); 5 Gemiddelde en mediaan; praktijkopdracht: een slaapkamer schilderen |
+
+De inhoud volgt het voorstel, maar rekenen staat in twee hoofdstukken (geld en procenten, verhoudingen en maten). Bron: [cursussen/Wiskunde in de praktijk/](<cursussen/Wiskunde in de praktijk/>). Het documentskelet geeft de A-finaliteit dezelfde opbouw als D/A (geen Koppel, wel een Praktijkopdracht).
 
 Voorkant: Claude Monet, *Impressie, zonsopgang* (1872), een werkhaven; motief: een staafdiagram met het gemiddelde.
 

@@ -1,12 +1,12 @@
 # Statistiek: bron
 
-Bron van het handboek Data en onzekerheid/Statistiek van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Alle gegevens zijn verzonnen (realistisch gekozen) en worden in de tekst ook zo voorgesteld. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (zie *Leerplan*), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Data en onzekerheid/Statistiek van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Alle gegevens zijn verzonnen (realistisch gekozen) en worden in de tekst ook zo voorgesteld. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (zie *Leerplan*), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Gegevens voorstellen | `hoofdstukken/01-gegevens-voorstellen.tex` | 1-5 |
-| 2. Centrum- en spreidingsmaten | `hoofdstukken/02-centrum-en-spreiding.tex` | 1-5 |
-| 3. Gegevens analyseren | `hoofdstukken/03-analyseren.tex` | 1-5 |
+| 1. Gegevens voorstellen | `hoofdstukken/01-gegevens-voorstellen.tex` | 1-7 |
+| 2. Centrum- en spreidingsmaten | `hoofdstukken/02-centrum-en-spreiding.tex` | 1-7 |
+| 3. Gegevens analyseren | `hoofdstukken/03-analyseren.tex` | 1-7 |
 
 Inhoud: (1) soorten variabelen (in pakket 5 ook nominaal en ordinaal), frequentietabel met relatieve en cumulatieve frequentie, klassen, staafdiagram, cirkeldiagram, lijndiagram, histogram, stam-en-bladdiagram (pakket 2-5), mediaan, kwartielen, vijfgetallensamenvatting en boxplot; (2) gemiddelde (ook uit een frequentietabel en geschat bij klassen), mediaan en modus, gemiddelde of mediaan, variatiebreedte, interkwartielafstand, standaardafwijking (met een tabel en met het rekentoestel); (3) symmetrisch en scheef, gemiddelde tegenover mediaan, uitschieters, de juiste maat kiezen, groepen vergelijken met boxplots, aantallen of percentages, misleidende grafieken (as niet bij 0, oppervlakte en pictogrammen, ongelijke tijdas en gekozen periode, kritisch lezen).
 
@@ -21,7 +21,7 @@ De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de 
 
 ## Verschillen per pakket
 
-Alle pakketten hebben dezelfde drie hoofdstukken. Het statistiekdeel (rubriek Beschrijvende statistiek) is in de vijf leerplannen hetzelfde, op de nummers en één extra na; de verschillen zijn daarom klein en staan in `\alleenvoor` en `pakketten:`.
+Alle pakketten hebben dezelfde drie hoofdstukken. Dit deel gaat over de doorstroom (1-5); voor 6 en 7, zie *Dubbele finaliteit*. Het statistiekdeel (rubriek Beschrijvende statistiek) is in de vijf leerplannen hetzelfde, op de nummers en één extra na; de verschillen zijn daarom klein en staan in `\alleenvoor` en `pakketten:`.
 
 | Onderdeel | 1 | 2 | 3 | 4 | 5 | Reden |
 |---|---|---|---|---|---|---|
@@ -57,6 +57,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Hoofdstuk 3.** Sectie 1 en 3 beginnen met een vraag. *De juiste maat kiezen* staat nu op het einde van 3.1 (bij vorm en uitschieters, waar het bij hoort) in plaats van in 3.2: geen pagina meer met alleen `h3-maat`. Voorbeeld *De juiste maat kiezen* zei *de helft reageert sneller dan 0,31 s* (7 van de 12 reageren in hoogstens 0,31 s): nu *de mediane reactietijd is 0,31 s*. Testvraag `h3-t4`: *meer dan 75 %* is nu *ongeveer drie kwart*. `h3-vorm` brak los van zijn figuur; 3.3.3 begint niet meer onderaan een pagina; de figuur bij de regel van $1{,}5 \cdot \IKA$ (pakket 5) staat naast de tekst.
 - **Nagerekend:** 753 controles met Python (scratchpad, niet in de repo): elk gemiddelde, elke mediaan en elk kwartiel (afspraak van het boek), elke standaardafwijking (deling door $n$, ook de afgeronde), alle frequenties, klassen, cumulatieve en relatieve frequenties, hoeken van de cirkeldiagrammen (ook de sectoren in TikZ), procenten, de getallen in de voorbeelden en de theorie, de stam-en-bladdiagrammen en het rug-aan-rugdiagram tegen de lijsten, en de figuren (boxplots, histogrammen en stippendiagrammen tegen de gegevens; de boxplots bij `h1-o16` tegen de kwartielen van de histogrammen). Fouten: `h2-t7` en de redeneringen hierboven (probleem van hoofdstuk 1, reactietijden, `h3-t4`). Uitleg- en redeneervragen zijn met de hand nagelezen.
 - De noten gebruikten al `\doelen{…}`; GO! koppelt alle doelen. Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 22-24) en pakket 7 (II-WisS-da, oktober 2024: LPD 24-26) hebben hier dezelfde leerplandoelen met andere nummers, en dus dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, veel opdrachten en de praktijkopdracht. **Alle gegevens zijn verzonnen**, met een gewone grootte voor de sector; merken en bedrijven bestaan niet. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Gegevens voorstellen | LPD 22 / 24 (mediaan en kwartielen: 23 / 25) | soorten gegevens, frequentietabel, klassen, staaf-, cirkel- en lijndiagram, histogram, mediaan, kwartielen, boxplot | eigen probleem per pakket (wachttijden in een broodjeszaak; asjes van 20 mm); tellen met `AANTAL.ALS` en `AANTALLEN.ALS`; *Welk diagram kies je?*; een diagram, de mediaan en de kwartielen met een rekenblad | 2, 14, 20, 8 |
+| 2. Centrum- en spreidingsmaten | LPD 23 / 25 | gemiddelde (ook uit een frequentietabel), gemiddelde of mediaan, variatiebreedte, interkwartielafstand | eigen probleem (burgers met de hand of met een portioneertang; twee merken accu's); alle maten met een rekenblad in plaats van het rekentoestel; Extra: de standaardafwijking met `STDEV.P` | 2, 6, 15, 6 |
+| 3. Gegevens analyseren | LPD 24 / 26 | symmetrisch en scheef, uitschieters, de juiste maat, boxplots vergelijken, aantallen of percentages, misleidende grafieken | eigen probleem (reclame van een bezorgdienst; van een betonboor), pas op het einde opgelost; een histogram en een boxplot op dezelfde as; werkwijze voor een eerlijk staafdiagram in een rekenblad | 2, 10, 22, 8 + praktijkopdracht |
+
+Handboek 58 pagina's (6) en 59 (7), leerkrachtenversie 64 en 65, zelfstudie 64 en 65.
+
+### Keuzes
+
+- **Kwartielen.** Dezelfde afspraak als de doorstroom: de mediaan van elke helft, zonder de mediaan bij een oneven aantal. Het leerplan legt geen methode vast. In het rekenblad sorteren de leerlingen en nemen ze `MEDIAAN` van elke helft. `KWARTIEL.EXC` geeft bij een oneven aantal hetzelfde als het boek en bij een even aantal een iets ander getal; `KWARTIEL.INC` (en het oude `KWARTIEL`) geeft meestal een ander getal. Dat staat in 1.3.3 met een voorbeeld ($n = 12$). Alle antwoorden volgen de afspraak van het boek.
+- **Standaardafwijking: alleen als Extra** op het einde van hoofdstuk 2. De twee D/A-leerplannen van de 2de graad vragen ze niet, maar de 3de graad D/A vertrekt ervan. Het boek deelt door $n$ (`STDEV.P`) en zegt dat `STDEV.S` iets groter is. Niets anders in het boek steunt erop.
+- **Niet opgenomen,** want niet gevraagd: cumulatieve frequentie, stam-en-bladdiagram, gemiddelde en mediaan bij klassen, de regel van $1,5 \cdot \mathrm{IKA}$, de paradox van Simpson. De modus staat in één zin. Geen spreidingsdiagram of trendlijn (dat komt in de 3de graad).
+- **Geen rekentoestel,** wel een rekenblad (Nederlandse functienamen, dezelfde als in de 3de graad D/A).
+- **Varianten met hetzelfde id** (`pakketten: [6]`, `[7]` of `[6, 7]`): in hoofdstuk 1 bijna alle korte oefeningen, `h1-verken`, `h1-o1`, `h1-t1`, `h1-t2`; `h2-start-1`, `h2-verken`, `h2-gemiddelde`, `h2-o1`, `h2-o7`, `h2-o10`, `h2-o12`, `h2-o14`, `h2-t1`, `h2-t7`; `h3-maat`, `h3-boxplots`, `h3-pictogram`, `h3-o4`, `h3-o21`.
+- **Nieuw voor D/A:** `h1-tellen`, `h1-kies`, `h1-rekenkw`, `h1-o23` tot `h1-o35`, `h1-t8`; `h2-rekenblad`, `h2-stdev`, `h2-o24` tot `h2-o30`, `h2-t8`; `h3-o23` tot `h3-o29`, `h3-t8` en de praktijkopdracht `h3-praktijk`. Alleen 6: `h1-o23`, `h1-o25`, `h1-o29`, `h1-o31`, `h1-o34`, `h2-o24`. Alleen 7: `h1-o24`, `h1-o26`, `h1-o30`, `h1-o32`, `h1-o35`, `h2-o25`. De andere hebben per pakket een eigen context, soms met dezelfde getallen.
+- **Nieuwe macro** in `notatie.tex`, alleen voor 6-7: `\rekenblad` (een stukje rekenblad met kolomletters en rijnummers).
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: is het verhaal over `KWARTIEL.INC` en `KWARTIEL.EXC` nuttig of te veel, en hoort de standaardafwijking erbij?
+- **Het rekenblad.** De functienamen en de menu's (*Gegevens, Sorteren*; *Invoegen, Grafiek*; de as bij 0 laten beginnen; *Box-and-whisker*) zijn niet getest in een echt rekenblad en verschillen tussen Excel, Google Spreadsheets en LibreOffice. De waarden van de functies zijn wel nagerekend volgens hun definitie.
+- **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en afgerond, en alle prijzen en omzetten zijn verzonnen. Pakket 6: het gewicht van een burger (goed tussen 140 en 160 g), een koffie van 140 tot 160 ml, de groei van een pup. Pakket 7: de tolerantie van ±0,05 mm en het bijstellen van de draaibank, de levensduur van AA-batterijen en accu's, de laadcurve van een heftruck, beton (op 2400 kg: 1200 grind, 700 zand, 340 cement, 160 water), banden met minder dan 3 mm profiel, koelwater van 90 °C, een laklaag van 100 µm, de kracht op een lijmverbinding in kN, de levensduur van een betonboor en van banden, het verbruik van bestelwagens en van motoren, pennen van 50 mm ±0,2 mm, het gasverbruik in MWh, en in de praktijkopdracht de tolerantie van ±0,5 mm, het bijzagen van te lange latten en de prijzen van een lat en het onderhoud. Samen: de koelkastgrens van 5 °C (een restaurantkeuken in 6, een labo in 7).
+- **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet: in hoofdstuk 3 blijven enkele pagina's half leeg (snelversie: p. 10, 12 en 21).
+- **Gedeelde figuur.** In de uitwerking van `h3-o8` staan twee bijschriften van het cirkeldiagram tegen elkaar. Niet aangepast, omdat pakket 1-5 dezelfde figuur heeft.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Met Python-scripts: 487 (6) en 486 (7) gelijkheden in de tekst, antwoorden en uitwerkingen nagerekend, en per pakket een vergelijking: alles klopt. Een eigen script leest de reeksen uit de opgaven en voorbeelden en vergelijkt daarmee de kengetallen en de boxplots (44 per pakket): alles klopt. Boxplots zonder eigen reeks zijn in de opgave gegeven, of horen bij een reeks elders in het boek; die zijn apart nagekeken. De klassen, staven, sectorhoeken en histogrammen zijn met de gegevens vergeleken. De logs van handboek, leerkrachtenversie en zelfstudie hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). De pagina's van de drie hoofdstukken zijn voor beide pakketten bekeken, sommige vóór de laatste kleine correcties; van de leerkrachtenversie, de zelfstudie (7) en de uitgewerkte oplossingen een steekproef. Niet getest: een echt rekenblad, een afdruk en het gebruik in de klas.
 
 ## Na te kijken
 

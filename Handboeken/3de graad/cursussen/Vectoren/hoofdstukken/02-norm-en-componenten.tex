@@ -1,0 +1,544 @@
+%----------------------------------------------------------------------------------------
+% NORM EN COMPONENTEN. Alle opgaven, contexten en figuren zijn eigen werk.
+%
+% Dubbele finaliteit, pakket 6, 7 en 8 (LPD 5, het tweede deel). Voorkennis: hoofdstuk 1, de stelling van
+% Pythagoras en sinus, cosinus en tangens in een rechthoekige driehoek (2de graad). Hoeken: de scherpe hoek met
+% de horizontale (of de verticale) in een rechthoekige driehoek, de tekens uit de figuur; de richtingshoek van
+% 0 tot 360 graden met een schets en met ICT. Geen goniometrische cirkel (die komt in Goniometrische functies).
+% Ontbinden volgens twee richtingen alleen waar het licht kan: langs en loodrecht op een helling, en twee
+% symmetrische kabels; twee willekeurige kabels als opdracht van niveau 3 (stelsel of GeoGebra).
+% Opbouw: Probleem, Start, leerstof, en op een nieuwe pagina de Opdrachten, Test jezelf en de Praktijkopdracht
+% (h2-praktijk-6, h2-praktijk-7, h2-praktijk-8). Labels van dit hoofdstuk beginnen met h2-.
+% Getallen nagerekend met een script; figuren en antwoorden uit dezelfde getallen. g = 9,81 N/kg.
+%----------------------------------------------------------------------------------------
+
+\mychapter{2}{Norm en componenten}
+
+\begin{probleem}
+\naast{Boven een podium moet een luidsprekercluster van 240 kg hangen. Hij hangt aan één punt. Daar komen twee staalkabels samen, die elk naar een balk van het dak lopen. Elke kabel maakt een hoek van $25^\circ$ met de horizontale.
+
+Elke kabel hangt aan een kettingtakel met een werklast van 250 kg. De technieker denkt: twee takels van 250 kg voor 240 kg, dat is ruim genoeg. Heeft hij gelijk?}{\begin{tikzpicture}[scale=.62]
+  \fill[black!12] (-4.8,1.87) rectangle (4.8,2.25);
+  \draw[inkt,thick] (-4.8,1.87) -- (4.8,1.87);
+  \draw[inkt,line width=1.4pt] (-4,1.87) -- (0,0) -- (4,1.87);
+  \fill[inkt] (-4,1.87) circle (2pt) (4,1.87) circle (2pt);
+  \draw[hulplijn] (-2.2,0) -- (2.2,0);
+  \hoekboog{0}{0}{0}{25}{1.4}{$25^\circ$}
+  \hoekboog{0}{0}{155}{180}{1.4}{$25^\circ$}
+  \draw[inkt,thick] (0,0) -- (0,-.9);
+  \filldraw[fill=accent!15,draw=inkt] (-.9,-.9) rectangle (.9,-2.2);
+  \node[font=\scriptsize] at (0,-1.55) {240 kg};
+  \fill[inkt] (0,0) circle (2.2pt);
+\end{tikzpicture}}
+\end{probleem}
+
+\lkr{\doelen{5}, het tweede deel: de norm van een vector (met Pythagoras), de grootte en de richtingshoek uit de componenten, en omgekeerd een vector ontbinden in componenten met sinus en cosinus. Ontbinden volgens twee gegeven richtingen doen we waar het licht kan: langs en loodrecht op een helling, en bij twee symmetrische kabels; twee willekeurige richtingen staan alleen in een opdracht van niveau 3. Contexten: krachten (evenwicht, een helling, kabels die een last dragen) en snelheden (wind en stroming). Voorkennis: hoofdstuk 1, de stelling van Pythagoras en sinus, cosinus en tangens in een rechthoekige driehoek (2de graad). De goniometrische cirkel is geen voorkennis: we werken met een scherpe hoek en halen de tekens uit de figuur; de rekenmachine en GeoGebra rekenen met de richtingshoek. Rekenmachine in graden (DEG). Het probleem komt terug in voorbeeld~\ref{vb:h2-terug}.}
+
+\lkr{\textbf{Link met de praktijkvakken.} Ontbinden is wat een technieker doet als een kracht schuin werkt: de kracht in de parten van een kettingsprong bij het hijsen en in de kabels van een bridle boven een podium (bouw, podium), de tui van een mast (elektro), de last op een dakkeper (hout, bouw), de zijwind bij de landing (vliegtuigtechniek, met de \textit{crosswind component} uit de handboeken van de piloot), een rolstoel of een vat op een helling (orthopedie, labo), een elastiekje op een tand (dentaal), de krachten in een centrifuge en op een staalnamefles in een rivier (biotechnologie). Laat leerlingen bij elke figuur zelf de rechthoekige driehoek aanduiden: de kracht is de schuine zijde. \textbf{Differentiatie.} Wie moeite heeft met de tekens, werkt altijd met de scherpe hoek en een schets; wie vlot is, gebruikt de richtingshoek en de omzetting op de rekenmachine, en maakt de opdrachten van niveau 3 (twee kabels die niet symmetrisch zijn). Elk pakket heeft drie eigen opdrachten en een praktijkopdracht.}
+
+Hoe groot is een kracht die schuin trekt, en welk deel ervan werkt omhoog? In hoofdstuk 1 rekende je met de componenten van een vector. Maar een kracht of een snelheid ken je vaak anders: \textit{500 N onder een hoek van $30^\circ$}, of \textit{250 km/h naar het noordoosten}. Dat zijn de grootte en de richting.
+
+In dit hoofdstuk reken je van componenten naar grootte en richting, met de stelling van Pythagoras en de tangens. En omgekeerd: met de sinus en de cosinus splits je een schuine kracht in een horizontaal en een verticaal stuk, of in een stuk langs een helling en een stuk loodrecht erop. Zo vind je hoe hard een kabel trekt, of hoe je bijstuurt in de wind.
+
+\begin{oefeningen}[Start]
+\oef{h2-start-1}
+
+\oef{h2-verken}
+\end{oefeningen}
+
+\lkr{De Opwarmer herhaalt Pythagoras en SOS-CAS-TOA uit de 2de graad; controleer dat de rekenmachines in graden staan. De Verken laat leerlingen zelf de twee richtingen ontdekken: van componenten naar grootte en hoek (Pythagoras, tangens), en terug (cosinus, sinus). Dat is de kern van het hoofdstuk.}
+
+%========================================================================================
+\section{De grootte van een vector}
+
+\subsection{De norm}
+
+Een tui houdt een mast recht: een kabel van de top van de mast schuin naar de grond. Hoe lang moet die kabel zijn? Je kent de hoogte van de mast en hoever het anker van de voet ligt. De kabel, de mast en de grond vormen een rechthoekige driehoek.
+
+\voorbeeld{}{Een mast is 12 m hoog. Een tui loopt van de top naar een anker in de grond, 5 m van de voet van de mast. Hoe lang is de tui?\label{vb:h2-tui}}{%
+\naast{\uitleg{We leggen de oorsprong aan de voet van de mast. Dan is het anker $A\vc{5}{0}$ en de top $T\vc{0}{12}$. De tui is de vector $\vect{AT}$. Zijn componenten zijn de rechthoekszijden van een rechthoekige driehoek, en zijn lengte de schuine zijde.}
+\begin{stappenvrij}{5.1cm}{2.6cm}
+\vect{AT} = \vc{0 - 5}{12 - 0} = \vc{-5}{12} & eindpunt min beginpunt \\
+\sqrt{(-5)^2 + 12^2} = \sqrt{169} = 13 & Pythagoras
+\end{stappenvrij}
+De tui is 13 m lang (plus wat extra om hem vast te maken). Het minteken van $-5$ speelt geen rol: het kwadraat is positief.}{\begin{tikzpicture}[x=.26cm,y=.26cm]
+  \fill[black!10] (-2,-.6) rectangle (7,0);
+  \draw[grijs] (-2,0) -- (7,0);
+  \draw[inkt,line width=2pt] (0,0) -- (0,12);
+  \draw[vector] (5,0) -- (0,12) node[pos=.45,right,label] {$\vect{AT}$};
+  \draw[hulplijn] (5,0) -- (0,0);
+  \node[below,label] at (2.5,-.6) {5 m};
+  \node[left,label] at (0,6) {12 m};
+  \punt[right]{5}{0}{A}\punt[left]{0}{12}{T}
+\end{tikzpicture}}}
+
+\begin{theorie}
+\naast{De \textbf{\textcolor{accent}{norm}} van een vector is zijn lengte. Voor $\vect{v} = (v_x, v_y)$ is
+\[\formule{\norm{\vect{v}} = \sqrt{v_x^2 + v_y^2}}\]
+Bij een kracht of een snelheid is de norm de \textit{grootte}: in de fysica schrijf je $F$ voor $\norm{\vect{F}}$ en $v$ voor $\norm{\vect{v}}$.}{\begin{tikzpicture}[scale=.5]
+  \draw[hulpvector] (0,0) -- (4,0) node[midway,below,label,text=black] {$v_x$};
+  \draw[hulpvector] (4,0) -- (4,3) node[midway,right,label,text=black] {$v_y$};
+  \rechtehoek{4}{0}{90}{.35}
+  \draw[vector] (0,0) -- (4,3) node[midway,above left,label] {$\norm{\vect{v}}$};
+\end{tikzpicture}}
+\end{theorie}
+
+De formule is de stelling van Pythagoras: de componenten zijn de rechthoekszijden, de vector is de schuine zijde. Ze werkt ook met negatieve componenten, want een kwadraat is nooit negatief.
+
+\voorbeeld{}{Een drone vliegt met $\vect{v} = \vcd{6}{-2{,}5}$ (in m/s, $x$ naar het oosten, $y$ naar het noorden). Hoe snel vliegt ze, in m/s en in km/h?\label{vb:h2-drone}}{%
+\uitleg{De snelheid is de norm van de snelheidsvector. Van m/s naar km/h vermenigvuldig je met 3,6.}
+\begin{stappenvrij}{6.0cm}{8.7cm}
+\norm{\vect{v}} = \sqrt{6^2 + (-2{,}5)^2} = \sqrt{42{,}25} = 6{,}5 & in m/s \\
+6{,}5 \cdot 3{,}6 = 23{,}4 & in km/h
+\end{stappenvrij}
+De drone vliegt 6,5 m/s of 23,4 km/h. Controle: de snelheid is groter dan elke component, maar kleiner dan hun som $6 + 2{,}5$.}
+
+\begin{werkwijze}
+\textbf{De norm berekenen.} Kwadrateer elke component (een negatieve component tussen haakjes), tel op, en neem de vierkantswortel. Controleer: de norm is minstens zo groot als de grootste component (zonder teken), en hoogstens hun som. Geef in een situatie de eenheid en rond zinnig af.
+
+\textbf{Met ICT.} \textit{GeoGebra:} typ \texttt{v = (6, -2.5)} en dan \texttt{Lengte(v)}. \textit{Rekenmachine:} \texttt{\(\sqrt{\ }\)(6\^{}2 + (-2.5)\^{}2)}, of met de omzetting naar poolcoördinaten (zie sectie 2).
+\end{werkwijze}
+
+\nujij{Bereken de norm van $\vc{9}{12}$ en van $\vc{-5}{-12}$.}{$\sqrt{81 + 144} = 15$ en $\sqrt{25 + 144} = 13$.}
+
+\begin{oefeningen}
+\oef{h2-norm}
+\end{oefeningen}
+
+\subsection{De afstand tussen twee punten}
+
+De afstand tussen twee punten $A$ en $B$ is de lengte van de pijl van $A$ naar $B$: de norm van $\vect{AB}$. Je berekent eerst de vector (eindpunt min beginpunt), en dan zijn norm. Een game doet dat voortdurend: is een vijand dicht genoeg om de speler te zien?
+
+\voorbeeld{}{In een game staat de speler in $S\vc{120}{340}$ en een bewaker in $B\vc{480}{190}$ (in pixels). De bewaker ziet de speler als die op minder dan 400 pixels staat. Ziet hij de speler?\label{vb:h2-afstand}}{%
+\naast{\uitleg{We berekenen de vector van de bewaker naar de speler, en daarna zijn norm. Die vergelijken we met 400.}
+\begin{stappenvrij}{4.6cm}{2.4cm}
+\vect{BS} = \vc{120 - 480}{340 - 190} & \\
+\phantom{\vect{BS}} = \vc{-360}{150} & \\
+\norm{\vect{BS}} = \sqrt{360^2 + 150^2} & Pythagoras \\
+\phantom{\norm{\vect{BS}}} = \sqrt{152\,100} = 390 & minder dan 400
+\end{stappenvrij}
+De speler staat 390 pixels ver: de bewaker ziet hem net.}{\begin{tikzpicture}[x=.0075cm,y=.0075cm]
+  \draw[grijs,thin] (0,0) rectangle (640,480);
+  \draw[accent!40,dashed] (480,190) circle (400);
+  \begin{scope}\clip (0,0) rectangle (640,480);\fill[accent!8] (480,190) circle (400);\end{scope}
+  \draw[vector] (480,190) -- (120,340);
+  \punt[left]{120}{340}{S}\punt[right]{480}{190}{B}
+  \draw[grijs,thin] (0,0) rectangle (640,480);
+\end{tikzpicture}}}
+
+\begin{oefeningen}
+\oef{h2-afstand}
+\end{oefeningen}
+
+%========================================================================================
+\section{Grootte en richting}
+
+\subsection{De hoek van een vector}
+
+Een vector heeft een grootte en een richting. De grootte ken je nu. Maar hoe geef je de richting met een getal? Met een hoek. Een lier trekt een boot het water uit: onder welke hoek trekt hij? De componenten vormen een rechthoekige driehoek, en in die driehoek ken je de twee rechthoekszijden. Dan geeft de tangens de hoek.
+
+\voorbeeld{}{Een lier trekt een boot uit het water met $\vect{F} = \vc{2400}{700}$ (in N). Bereken de grootte van de kracht en de hoek met de horizontale.\label{vb:h2-lier}}{%
+\naast{\uitleg{De grootte is de norm. Voor de hoek $\alpha$ gebruiken we TOA in de rechthoekige driehoek: de overstaande zijde is $F_y$, de aanliggende $F_x$.}
+\begin{stappenvrij}{4.8cm}{2.4cm}
+F = \sqrt{2400^2 + 700^2} = 2500 & in N \\
+\tan\alpha = \tfrac{700}{2400} & TOA \\
+\alpha = \tan^{-1}\tfrac{700}{2400} \approx 16{,}26^\circ & rekenmachine
+\end{stappenvrij}
+De lier trekt met 2500 N, onder een hoek van ongeveer $16^\circ$ met de horizontale.}{\begin{tikzpicture}[x=.0022cm,y=.0022cm]
+  \draw[hulpvector] (0,0) -- (2400,0) node[midway,below,label,text=black] {2400};
+  \draw[hulpvector] (2400,0) -- (2400,700) node[midway,right,label,text=black] {700};
+  \draw[vector] (0,0) -- (2400,700) node[midway,above left,label] {$\vect{F}$};
+  \hoekboog{0}{0}{0}{16.26}{700}{}
+  \node[accent,font=\scriptsize] at (1050,130) {$\alpha$};
+\end{tikzpicture}}}
+
+Wijst een vector naar links of naar beneden, dan is één hoek met de horizontale niet genoeg: je moet ook zeggen naar welke kant. Daarom spreken we een vaste hoek af, gemeten vanaf de positieve $x$-as.
+
+\begin{theorie}
+\naast{De \textbf{\textcolor{accent}{richtingshoek}} $\alpha$ van een vector is de hoek van de positieve $x$-as naar de vector, tegen de wijzers van de klok in. Hij ligt tussen $\formule{0^\circ}$ en $\formule{360^\circ}$.
+
+Een vector ligt vast door zijn \textbf{\textcolor{accent}{grootte}} $\norm{\vect{v}}$ en zijn richtingshoek $\alpha$.}{\begin{tikzpicture}[scale=.55]
+  \draw[->,grijs] (-2.6,0) -- (2.8,0) node[right,font=\footnotesize,text=black] {$x$};
+  \draw[->,grijs] (0,-1.6) -- (0,2.6) node[above,font=\footnotesize,text=black] {$y$};
+  \draw[vector] (0,0) -- (-1.8,1.6);
+  \draw[accent,thin,->] (.8,0) arc[start angle=0,end angle=138,radius=.8];
+  \node[accent,font=\scriptsize] at (.75,.85) {$\alpha$};
+\end{tikzpicture}}
+\end{theorie}
+
+\voorbeeld{}{Bereken de grootte en de richtingshoek van $\vect{F} = \vc{-300}{400}$ (in N).\label{vb:h2-richting}}{%
+\naast{\uitleg{We maken eerst een schets: de vector wijst naar links boven. In de rechthoekige driehoek berekenen we de scherpe hoek $\beta$ met de horizontale, met de componenten zonder hun teken. De richtingshoek lezen we dan af op de schets: van de positieve $x$-as tot de negatieve $x$-as is $180^\circ$, en daar gaat $\beta$ af.}
+\begin{stappenvrij}{5.0cm}{2.6cm}
+F = \sqrt{300^2 + 400^2} = 500 & in N \\
+\beta = \tan^{-1}\tfrac{400}{300} \approx 53{,}13^\circ & de scherpe hoek \\
+\alpha = 180^\circ - 53{,}13^\circ = 126{,}87^\circ & uit de schets
+\end{stappenvrij}}{\begin{tikzpicture}[x=.0055cm,y=.0055cm]
+  \draw[->,grijs] (-420,0) -- (300,0) node[right,font=\footnotesize,text=black] {$x$};
+  \draw[->,grijs] (0,-80) -- (0,480) node[above,font=\footnotesize,text=black] {$y$};
+  \draw[hulplijn] (-300,0) -- (-300,400);
+  \draw[vector] (0,0) -- (-300,400) node[above,label] {$\vect{F}$};
+  \draw[accent,thin,->] (110,0) arc[start angle=0,end angle=126.87,radius=110];
+  \node[accent,font=\scriptsize] at (110,120) {$\alpha$};
+  \draw[accent,thin] (-130,0) arc[start angle=180,end angle=126.87,radius=130];
+  \node[accent,font=\scriptsize] at (-190,60) {$\beta$};
+\end{tikzpicture}}}
+
+Zo vind je de richtingshoek in elk van de vier kwadranten: naar rechts boven is $\alpha = \beta$, naar links boven $180^\circ - \beta$, naar links onder $180^\circ + \beta$, en naar rechts onder $360^\circ - \beta$. Het volgende voorbeeld toont de vier gevallen.
+
+\voorbeeld{}{Geef de grootte en de richtingshoek van $\vc{8}{6}$, $\vc{-8}{6}$, $\vc{-8}{-6}$ en $\vc{8}{-6}$. (Niet uitgewerkt.)\label{vb:h2-kwadranten}}{%
+\naast{Telkens is de grootte $\sqrt{64 + 36} = 10$ en de scherpe hoek $\beta = \tan^{-1}\frac{6}{8} \approx 36{,}87^\circ$.
+
+\vspace{1mm}
+{\renewcommand{\arraystretch}{1.35}%
+\begin{tabular}{|c|c|c|}\hline
+\cellcolor{accent!12}vector & \cellcolor{accent!12}wijst naar & \cellcolor{accent!12}richtingshoek \\ \hline
+$\vc{8}{6}$ & rechts boven & $36{,}87^\circ$ \\ \hline
+$\vc{-8}{6}$ & links boven & $180^\circ - 36{,}87^\circ = 143{,}13^\circ$ \\ \hline
+$\vc{-8}{-6}$ & links onder & $180^\circ + 36{,}87^\circ = 216{,}87^\circ$ \\ \hline
+$\vc{8}{-6}$ & rechts onder & $360^\circ - 36{,}87^\circ = 323{,}13^\circ$ \\ \hline
+\end{tabular}}}{\begin{tikzpicture}[scale=.2]
+  \draw[->,grijs] (-10,0) -- (10.5,0);
+  \draw[->,grijs] (0,-7.5) -- (0,8);
+  \draw[vector] (0,0) -- (8,6);
+  \draw[vector] (0,0) -- (-8,6);
+  \draw[vector] (0,0) -- (-8,-6);
+  \draw[vector] (0,0) -- (8,-6);
+\end{tikzpicture}}}
+
+\begin{werkwijze}
+\textbf{Grootte en richtingshoek uit de componenten.} Maak een schets van de vector. De grootte is de norm. Bereken de scherpe hoek met de horizontale: $\beta = \tan^{-1}\frac{\abs{v_y}}{\abs{v_x}}$, met de componenten zonder teken. Lees op de schets de richtingshoek af: $\beta$, $180^\circ - \beta$, $180^\circ + \beta$ of $360^\circ - \beta$. Ligt de vector op een as, dan is de hoek $0^\circ$, $90^\circ$, $180^\circ$ of $270^\circ$.
+
+\textbf{Met ICT.} Zet de rekenmachine in graden. \textit{TI-84:} \texttt{2nd ANGLE}, kies \texttt{R}$\triangleright$\texttt{Pr(-300, 400)} voor de grootte en \texttt{R}$\triangleright$\texttt{P}$\theta$\texttt{(-300, 400)} voor de hoek. \textit{Casio:} \texttt{Pol(-300, 400)} geeft beide. Een negatieve hoek, zoals $-53{,}13^\circ$, wordt een richtingshoek door er $360^\circ$ bij te tellen. \textit{GeoGebra:} met \texttt{v = (-300, 400)} geven \texttt{Lengte(v)} en \texttt{Hoek(v)} de grootte en de richtingshoek.
+\end{werkwijze}
+
+\nujij{Geef de grootte en de richtingshoek van $\vc{-5}{-12}$.}{13; $\beta = \tan^{-1}\frac{12}{5} \approx 67{,}38^\circ$, links onder: $\alpha = 247{,}38^\circ$.}
+
+\begin{oefeningen}
+\oef{h2-hoek}
+\end{oefeningen}
+
+%========================================================================================
+\section{Ontbinden in componenten}
+
+\subsection{Van grootte en richting naar componenten}
+
+Een vliegtuig stijgt op met een snelheid van 280 km/h, schuin omhoog. Hoe snel wint het hoogte? En hoe snel gaat het vooruit boven de grond? Nu is het omgekeerd: je kent de grootte en de hoek, en je zoekt de componenten. In de rechthoekige driehoek ken je de schuine zijde en een hoek. Dan geven de cosinus en de sinus de rechthoekszijden.
+
+\voorbeeld{}{Een vliegtuig stijgt op met een snelheid van 280 km/h, onder een hoek van $9^\circ$ met de grond. Bereken de horizontale en de verticale component van de snelheid. Hoeveel meter stijgt het per seconde?\label{vb:h2-vliegtuig}}{%
+\naast{\uitleg{De snelheid is de schuine zijde. De horizontale component is de aanliggende zijde van de hoek van $9^\circ$: CAS. De verticale is de overstaande: SOS.}
+\begin{stappenvrij}{4.6cm}{2.6cm}
+v_x = 280\cos 9^\circ \approx 276{,}55 & in km/h \\
+v_y = 280\sin 9^\circ \approx 43{,}80 & in km/h \\
+43{,}80 : 3{,}6 \approx 12{,}17 & in m/s
+\end{stappenvrij}
+Het vliegtuig gaat met ongeveer 277 km/h vooruit en stijgt ongeveer 12 m per seconde. Controle: $\sqrt{276{,}55^2 + 43{,}80^2} \approx 280$.}{\begin{tikzpicture}[x=.017cm,y=.017cm]
+  \draw[hulpvector] (0,0) -- (276.55,0) node[midway,below,label,text=black] {$v_x$};
+  \draw[hulpvector] (276.55,0) -- (276.55,43.8) node[midway,right,label,text=black] {$v_y$};
+  \draw[som] (0,0) -- (276.55,43.8) node[pos=.55,above,label] {280 km/h};
+  \hoekboog{0}{0}{0}{9}{80}{}
+  \node[accent,font=\scriptsize] at (115,9) {$9^\circ$};
+\end{tikzpicture}}}
+
+\begin{theorie}
+\naast{Maakt een vector $\vect{v}$ een scherpe hoek $\alpha$ met de horizontale, dan zijn zijn componenten, zonder teken:
+\[\formule{\abs{v_x} = \norm{\vect{v}}\cos\alpha} \qquad \formule{\abs{v_y} = \norm{\vect{v}}\sin\alpha}\]
+Het teken komt uit de figuur: naar links of naar beneden is negatief. Dat heet een vector \textbf{\textcolor{accent}{ontbinden}} in een horizontale en een verticale component.}{\begin{tikzpicture}[scale=.5]
+  \draw[hulpvector] (0,0) -- (4,0) node[midway,below,label,text=black] {$\norm{\vect{v}}\cos\alpha$};
+  \draw[hulpvector] (4,0) -- (4,2.8) node[midway,right,label,text=black] {$\norm{\vect{v}}\sin\alpha$};
+  \draw[vector] (0,0) -- (4,2.8) node[midway,above left,label] {$\vect{v}$};
+  \draw[accent,thin] (1.1,0) arc[start angle=0,end angle=35,radius=1.1];
+  \node[accent,font=\scriptsize] at (1.55,.42) {$\alpha$};
+\end{tikzpicture}}
+\end{theorie}
+
+Waarom? In de rechthoekige driehoek is $\cos\alpha = \frac{\text{aanliggende zijde}}{\text{schuine zijde}} = \frac{\abs{v_x}}{\norm{\vect{v}}}$. Vermenigvuldig beide kanten met $\norm{\vect{v}}$, en je hebt de formule. Voor de sinus gaat het net zo, met de overstaande zijde.
+
+\voorbeeld{}{Een tui trekt aan de top van een mast met een kracht van 1800 N, schuin naar links beneden, onder een hoek van $60^\circ$ met de horizontale. Bereken de componenten van de kracht.\label{vb:h2-tuikracht}}{%
+\naast{\uitleg{We rekenen de lengtes van de componenten uit met de cosinus en de sinus, en halen de tekens uit de figuur: de kracht wijst naar links (negatieve $x$) en naar beneden (negatieve $y$).}
+\begin{stappenvrij}{4.5cm}{3.2cm}
+1800\cos 60^\circ = 900 & horizontaal \\
+1800\sin 60^\circ \approx 1558{,}85 & verticaal \\
+\vect{F} \approx \vcd{-900}{-1558{,}85} & tekens uit de figuur
+\end{stappenvrij}
+De tui trekt de top 900 N opzij en duwt de mast met ongeveer 1559 N in de grond.}{\begin{tikzpicture}[x=.0013cm,y=.0013cm]
+  \draw[inkt,line width=2pt] (0,-1700) -- (0,250);
+  \draw[hulpvector] (0,0) -- (-900,0) node[midway,above,label,text=black] {900};
+  \draw[hulpvector] (-900,0) -- (-900,-1558.85) node[midway,left,label,text=black] {1558,85};
+  \draw[vector] (0,0) -- (-900,-1558.85) node[below,label] {1800 N};
+  \draw[accent,thin] (-380,0) arc[start angle=180,end angle=240,radius=380];
+  \node[accent,font=\scriptsize] at (210:640) {$60^\circ$};
+\end{tikzpicture}}}
+
+Met de richtingshoek rekent de rekenmachine de tekens zelf uit. De tui wijst naar links onder: $\alpha = 180^\circ + 60^\circ = 240^\circ$, en $1800\cos 240^\circ = -900$. Maak toch altijd een schets: zo zie je meteen of een teken niet klopt.
+
+Let op als de hoek niet met de horizontale gegeven is. Bij een kruk, een ladder of een kabel ken je vaak de hoek met de \textit{verticale}. Dan is de verticale component de aanliggende zijde.
+
+\voorbeeld{}{Iemand met een gebroken been steunt op een kruk. De kruk maakt een hoek van $15^\circ$ met de verticale, en de vloer duwt langs de kruk met 320 N omhoog. Hoe groot is de verticale component, die het lichaam draagt? En de horizontale, die de voet van de kruk wil laten wegschuiven?\label{vb:h2-kruk}}{%
+\naast{\uitleg{De hoek van $15^\circ$ ligt tegen de verticale. De verticale component is dus de aanliggende zijde (cosinus), en de horizontale de overstaande (sinus): net omgekeerd als bij een hoek met de horizontale.}
+\begin{stappenvrij}{4.0cm}{3.0cm}
+320\cos 15^\circ \approx 309{,}10 & verticaal, in N \\
+320\sin 15^\circ \approx 82{,}82 & horizontaal, in N
+\end{stappenvrij}
+De kruk draagt ongeveer 309 N. Ongeveer 83 N duwt opzij: daarom heeft een kruk een rubberen dop die niet wegglijdt.}{\begin{tikzpicture}[scale=.013]
+  \fill[black!10] (-60,-12) rectangle (140,0);
+  \draw[grijs] (-60,0) -- (140,0);
+  \draw[inkt,line width=2.4pt] (0,0) -- (82.82,309.1);
+  \draw[hulpvector] (0,0) -- (0,309.1);
+  \draw[hulpvector] (0,309.1) -- (82.82,309.1);
+  \draw[vector] (0,0) -- (82.82,309.1);
+  \draw[accent,thin] (0,120) arc[start angle=90,end angle=75,radius=120];
+  \node[accent,font=\scriptsize] at (82.5:205) {$15^\circ$};
+  \node[left,label] at (0,150) {309,10};
+  \node[above,label] at (41,309.1) {82,82};
+\end{tikzpicture}}}
+
+\begin{werkwijze}
+\textbf{Een vector ontbinden.} Teken de vector en zijn componenten als een rechthoekige driehoek, en duid de gegeven hoek aan. De component \textit{tegen} de hoek is de aanliggende zijde: grootte maal cosinus. De component \textit{tegenover} de hoek is de overstaande: grootte maal sinus. Kies het teken uit de figuur. Controleer met Pythagoras: de componenten moeten samen de grootte teruggeven.
+
+\textbf{Met ICT.} \textit{TI-84:} \texttt{2nd ANGLE}, \texttt{P}$\triangleright$\texttt{Rx(1800, 240)} en \texttt{P}$\triangleright$\texttt{Ry(1800, 240)}, met de richtingshoek. \textit{Casio:} \texttt{Rec(1800, 240)}. \textit{GeoGebra:} \texttt{v = (1800; 240°)} met een puntkomma geeft de vector uit grootte en richtingshoek; met \texttt{x(v)} en \texttt{y(v)} lees je de componenten af.
+\end{werkwijze}
+
+\nujij{Een kracht van 150 N wijst naar rechts boven, onder een hoek van $40^\circ$ met de horizontale. Bereken de componenten.}{$150\cos 40^\circ \approx 114{,}91$ N en $150\sin 40^\circ \approx 96{,}42$ N.}
+
+\begin{oefeningen}
+\oef{h2-ontbinden}
+\end{oefeningen}
+
+\subsection{Krachten op een helling}
+
+Een rolcontainer staat op een schuine laadbrug. Zijn gewicht trekt recht naar beneden. Maar wat telt, is welk deel hem de helling af duwt, en welk deel hem tegen de laadbrug drukt. Daarvoor ontbind je het gewicht niet horizontaal en verticaal, maar langs de helling en loodrecht erop.
+
+\voorbeeld{}{Een rolcontainer van 300 kg staat op een laadbrug die een hoek van $8^\circ$ maakt met de horizontale. Bereken het gewicht, en de componenten langs en loodrecht op de laadbrug. Met welke kracht moet je de container minstens tegenhouden (zonder wrijving)?\label{vb:h2-helling}}{%
+\naast{\uitleg{Het gewicht is $m \cdot g$, met $g = 9{,}81$ N/kg. In de figuur is de hoek tussen het gewicht en de loodlijn op de helling gelijk aan de hellingshoek. Het gewicht is de schuine zijde. De component loodrecht op de helling ligt tegen die hoek (cosinus), de component langs de helling ertegenover (sinus).}
+\begin{stappenvrij}{4.6cm}{2.0cm}
+F_z = 300 \cdot 9{,}81 = 2943 & in N \\
+F_{/\!/} = 2943\sin 8^\circ \approx 409{,}59 & langs \\
+F_{\perp} = 2943\cos 8^\circ \approx 2914{,}36 & loodrecht
+\end{stappenvrij}
+Je moet de container met minstens ongeveer 410 N tegenhouden, zoveel als het gewicht van 42 kg. De rest drukt hem tegen de laadbrug.}{\begin{tikzpicture}[scale=.9]
+  \fill[black!10] (0,0) -- (5,0) -- (5,1.82) -- cycle;
+  \draw[inkt,thick] (0,0) -- (5,1.82);
+  \begin{scope}[shift={(3.4,1.237)},rotate=20]
+    \filldraw[fill=accent!12,draw=inkt] (-.5,0) rectangle (.5,.8);
+    \coordinate (Z) at (0,.4);
+  \end{scope}
+  \draw[hulplijn] (Z) ++(200:.752) -- ($(Z)+(0,-2.2)$) -- ($(Z)+(-70:2.067)$);
+  \draw[vectorb] (Z) -- ++(0,-2.2) node[below,label] {$F_z$};
+  \draw[hulpvector] (Z) -- ++(200:.752) node[left,label,text=black] {$F_{/\!/}$};
+  \draw[hulpvector] (Z) -- ++(-70:2.067) node[right,label,text=black] {$F_{\perp}$};
+  \draw[accent,thin] ($(Z)+(0,-.9)$) arc[start angle=-90,end angle=-70,radius=.9];
+  \node[accent,font=\scriptsize] at ($(Z)+(-80:1.2)$) {$\theta$};
+  \hoekboog{0}{0}{0}{20}{1.2}{$\theta$}
+  \node[grijs,font=\scriptsize,align=left] at (1.2,-.35) {hoek groter getekend};
+\end{tikzpicture}}}
+
+\begin{theorie}
+Op een helling met \textbf{\textcolor{accent}{hellingshoek}} $\theta$ ontbind je het gewicht $F_z$ langs de helling en loodrecht erop:
+\[\formule{F_{/\!/} = F_z\sin\theta} \qquad \formule{F_{\perp} = F_z\cos\theta}\]
+\end{theorie}
+
+Hoe steiler de helling, hoe groter $\sin\theta$, en hoe harder het voorwerp naar beneden wil. Een helling wordt vaak gegeven als een percentage: \textit{8\,\%} betekent 8 m stijgen per 100 m horizontaal. Dan is $\tan\theta = \frac{8}{100}$, en vind je $\theta$ met $\tan^{-1}$.
+
+\voorbeeld{}{Een bestelwagen van 2200 kg staat op een oprit met een helling van 12\,\%. Welke kracht moet de handrem minstens leveren?\label{vb:h2-procent}}{%
+\uitleg{We rekenen het percentage om naar een hoek, en berekenen dan de component van het gewicht langs de helling.}
+\begin{stappenvrij}{5.6cm}{9.1cm}
+\theta = \tan^{-1}\tfrac{12}{100} \approx 6{,}84^\circ & 12 m stijgen per 100 m \\
+F_z = 2200 \cdot 9{,}81 = 21\,582 & in N \\
+F_{/\!/} = 21\,582\sin 6{,}84^\circ \approx 2571 & in N
+\end{stappenvrij}
+De handrem moet ongeveer 2,6 kN leveren, ongeveer een negende van het gewicht. Rond pas op het einde af: reken met de hoek in het geheugen van je rekenmachine.}
+
+\begin{oefeningen}
+\oef{h2-helling}
+\end{oefeningen}
+
+%========================================================================================
+\section{Evenwicht en snelheden}
+
+\subsection{Krachten in evenwicht}
+
+Een werflamp hangt aan het uiteinde van een horizontale arm, die aan een gevel vastzit. Een schuine kabel van de gevel naar het uiteinde houdt de arm omhoog. Hoe hard trekt de kabel? In hoofdstuk 1 zag je: in evenwicht is de som van alle krachten de nulvector. Nu ontbind je elke schuine kracht, en zet je de som van de horizontale en van de verticale componenten gelijk aan 0.
+
+\voorbeeld{}{Een werflamp van 25 kg hangt aan het uiteinde $P$ van een horizontale arm. Een kabel loopt van $P$ schuin omhoog naar de gevel, onder een hoek van $30^\circ$ met de arm. Hoe groot is de kracht in de kabel? Met welke kracht duwt de arm in $P$?\label{vb:h2-werflamp}}{%
+\naast{\uitleg{In $P$ werken drie krachten: het gewicht (recht naar beneden), de kabel (schuin naar links boven) en de arm (horizontaal, naar rechts). De verticale component van de kabel moet het gewicht dragen; de horizontale component moet de arm opheffen.}
+\begin{stappenvrij}{5.0cm}{2.8cm}
+F_z = 25 \cdot 9{,}81 = 245{,}25 & in N \\
+T\sin 30^\circ = 245{,}25 & verticaal: som 0 \\
+T = 245{,}25 : \sin 30^\circ = 490{,}5 & in N \\
+A = T\cos 30^\circ \approx 424{,}79 & horizontaal: som 0
+\end{stappenvrij}
+De kabel trekt met ongeveer 491 N: het dubbele van het gewicht van de lamp. De arm duwt met ongeveer 425 N naar buiten.}{\begin{tikzpicture}[scale=.82]
+  \fill[black!12] (-.35,-1.2) rectangle (0,2.2);
+  \draw[inkt,line width=1.6pt] (0,0) -- (3.5,0);
+  \draw[inkt,thick] (3.5,0) -- (0,2.02);
+  \coordinate (P) at (3.5,0);
+  \draw[vector] (P) -- ++(150:1.6) node[above,label] {$T$};
+  \draw[vector] (P) -- ++(0:1.1) node[right,label] {$A$};
+  \draw[vectorb] (P) -- ++(0,-.85) node[below,label] {$F_z$};
+  \draw[accent,thin] (2.6,0) arc[start angle=180,end angle=150,radius=.9];
+  \node[accent,font=\scriptsize] at (2.35,.25) {$30^\circ$};
+  \fill[inkt] (P) circle (2pt) node[above right,label] {$P$};
+\end{tikzpicture}}}
+
+\begin{werkwijze}
+\textbf{Krachten in evenwicht berekenen.} Teken alle krachten die op één punt werken: het \textit{krachtendiagram}. Ontbind elke schuine kracht in een horizontale en een verticale component (let op de hoek: met de horizontale of met de verticale?). Schrijf op: de som van de horizontale componenten is 0, en de som van de verticale componenten is 0. Los op naar de onbekende krachten. Controleer of de grootte past: een kabel die bijna horizontaal loopt, trekt veel harder dan het gewicht.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h2-evenwicht}
+\end{oefeningen}
+
+\subsection{Terug naar het probleem}
+
+\voorbeeld{}{Boven een podium hangt een luidsprekercluster van 240 kg aan één punt. Daar komen twee staalkabels samen, die elk een hoek van $25^\circ$ met de horizontale maken. Elke kabel hangt aan een kettingtakel met een werklast van 250 kg. Is dat genoeg?\label{vb:h2-terug}}{%
+\naast{\uitleg{In het ophangpunt werken drie krachten: het gewicht en de twee kabels. Door de symmetrie trekken beide kabels even hard, met een kracht $T$. Hun horizontale componenten heffen elkaar op. Hun verticale componenten dragen samen het gewicht: elk de helft.}
+\begin{stappenvrij}{4.6cm}{2.6cm}
+F_z = 240 \cdot 9{,}81 = 2354{,}4 & in N \\
+2\,T\sin 25^\circ = 2354{,}4 & verticaal \\
+T = \frac{2354{,}4}{2\sin 25^\circ} \approx 2785{,}5 & in N \\
+2785{,}5 : 9{,}81 \approx 284 & in kg
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.75]
+  \draw[hulplijn] (-2.6,0) -- (2.6,0);
+  \draw[vector] (0,0) -- (155:2.6) coordinate (L) node[above,label] {$T$};
+  \draw[vector] (0,0) -- (25:2.6) coordinate (R) node[above,label] {$T$};
+  \draw[hulpvector] (L) -- (L |- 0,0);
+  \draw[hulpvector] (R) -- (R |- 0,0);
+  \draw[vectorb] (0,0) -- (0,-2.2) node[below,label] {$F_z$};
+  \hoekboog{0}{0}{0}{25}{1.1}{$25^\circ$}
+  \node[right,label] at (2.36,.55) {$T\sin 25^\circ$};
+  \fill[inkt] (0,0) circle (2pt);
+\end{tikzpicture}}
+Elke kabel trekt met ongeveer 2786 N, zoveel als het gewicht van 284 kg. Dat is meer dan de werklast van 250 kg, en zelfs meer dan het hele gewicht van de cluster. De technieker heeft dus geen gelijk: de takels zijn te zwak, of de kabels moeten steiler hangen.}
+
+Waarom trekt elke kabel harder dan het hele gewicht? Een kabel die bijna horizontaal loopt, heeft maar een kleine verticale component. Om toch de helft van het gewicht te dragen, moet hij heel hard trekken. De tabel toont de kracht in elke kabel voor de cluster van 240 kg, bij verschillende hoeken met de horizontale.
+
+\vspace{1mm}
+\waardetabel[hoek met de horizontale][kracht per kabel (kg)]{6}{90^\circ & 60^\circ & 45^\circ & 30^\circ & 25^\circ & 10^\circ}{120 & 139 & 170 & 240 & 284 & 691}
+\vspace{1mm}
+
+Bij $30^\circ$ draagt elke kabel al het hele gewicht. Daarom houden riggers de hoek tussen de twee kabels liefst kleiner dan $90^\circ$, en nooit groter dan $120^\circ$ (dus elke kabel minstens $30^\circ$ met de horizontale).
+
+\lkr{De regel voor de hoek tussen de benen van een bridle of een kettingsprong (liefst hoogstens $90^\circ$, nooit meer dan $120^\circ$) is een vuistregel uit de praktijk van het hijsen en het riggen; laat de vakleerkracht de regels van de eigen school en sector aanvullen (veiligheidsfactoren, de werklast van kettingsprongen per hoekbereik). Een sterke leerling kan zoeken bij welke hoek de takels van 250 kg net volstaan: $\sin\alpha \geqslant \frac{240}{2 \cdot 250}$, dus $\alpha \geqslant 28{,}7^\circ$.}
+
+\subsection{Wind en stroming}
+
+Een drone, een vliegtuig of een boot beweegt ten opzichte van de lucht of het water. Maar de lucht of het water beweegt zelf ook. De snelheid over de grond is de som van beide (hoofdstuk 1). Hoe moet je sturen om toch recht naar je doel te gaan?
+
+\voorbeeld{}{Een drone vliegt met 12 m/s ten opzichte van de lucht. De wind waait met 4 m/s naar het oosten. De drone moet recht naar het noorden vliegen. In welke richting moet de pilot ze sturen, en hoe snel vliegt ze dan over de grond?\label{vb:h2-wind}}{%
+\naast{\uitleg{De snelheid over de grond is de eigen snelheid plus de wind, en moet recht naar het noorden wijzen. De drone moet dus een beetje naar het westen sturen, zodat haar westelijke component de wind precies opheft: $-4$ m/s. In de rechthoekige driehoek is 12 m/s de schuine zijde, en 4 m/s de overstaande zijde van de stuurhoek $\beta$ met het noorden.}
+\begin{stappenvrij}{4.4cm}{3.4cm}
+\sin\beta = \tfrac{4}{12} & SOS \\
+\beta = \sin^{-1}\tfrac{4}{12} \approx 19{,}47^\circ & naar het westen \\
+\sqrt{12^2 - 4^2} \approx 11{,}31 & over de grond, in m/s
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.25]
+  \draw[vector] (0,0) -- (-4,11.31) node[pos=.55,left,label] {12 m/s};
+  \draw[vectorb] (-4,11.31) -- (0,11.31) node[midway,above,label,text=black] {wind 4 m/s};
+  \draw[som] (0,0) -- (0,11.31) node[pos=.55,right,label] {11,31 m/s};
+  \draw[accent,thin] (0,3.6) arc[start angle=90,end angle=109.47,radius=3.6];
+  \node[accent,font=\scriptsize] at (-.75,4.6) {$\beta$};
+  \draw[-{Stealth},grijs] (7,1) -- (7,4) node[above,label,text=black] {N};
+\end{tikzpicture}}
+De pilot stuurt de drone ongeveer $19{,}5^\circ$ links van het noorden. Over de grond vliegt ze dan recht naar het noorden met ongeveer 11,3 m/s: iets trager, omdat een deel van haar snelheid de wind opvangt.}
+
+\begin{werkwijze}
+\textbf{Bijsturen in wind of stroming.} Teken de driehoek van de snelheden: de eigen snelheid plus de wind (of de stroming) is de snelheid over de grond. Zoek de rechthoekige driehoek. Staat de wind dwars op de gewenste koers, dan geeft $\sin\beta = \frac{\text{wind}}{\text{eigen snelheid}}$ de stuurhoek, en Pythagoras de snelheid over de grond. Stuur je niet bij, dan is de snelheid over de grond gewoon de som, en vind je de afwijking met de tangens.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h2-wind}
+\end{oefeningen}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{h2-o1}
+
+\oef{h2-o2}
+
+\oef{h2-o3}
+
+\oef{h2-o4}
+
+\oef{h2-p6-keper}
+
+\oef{h2-p7-elastiek}
+
+\oef{h2-p8-centrifuge}
+
+\oef{h2-o5}
+
+\oef{h2-o6}
+
+\oef{h2-o7}
+
+\oef{h2-p6-mast}
+
+\oef{h2-p7-rolstoel}
+
+\oef{h2-p8-fles}
+
+\oef{h2-o8}
+
+\oef{h2-o9}
+
+\oef{h2-o10}
+
+\oef{h2-p6-zijwind}
+
+\oef{h2-p7-bril}
+
+\oef{h2-p8-vat}
+
+\oef{h2-o11}
+
+\oef{h2-o12}
+
+\oef{h2-o13}
+
+\oef{h2-o14}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h2-t1}
+
+\oef{h2-t2}
+
+\oef{h2-t3}
+
+\oef{h2-t4}
+
+\oef{h2-t5}
+
+\oef{h2-t6}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:h2-t1}{vb:h2-richting}{oef:h2-hoek}%
+  \fv{oef:h2-t2}{vb:h2-afstand}{oef:h2-afstand}%
+  \fv{oef:h2-t3}{vb:h2-vliegtuig}{oef:h2-ontbinden}%
+  \fv{oef:h2-t4}{vb:h2-helling}{oef:h2-helling}%
+  \fv{oef:h2-t5}{vb:h2-terug}{oef:h2-evenwicht}%
+  \fv{oef:h2-t6}{vb:h2-wind}{oef:h2-wind}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift, telkens met een voorbeeld uit je eigen richting: hoe je de norm van een vector berekent, en de afstand tussen twee punten; wat de richtingshoek is, en hoe je hem vindt uit de componenten (met een schets en met ICT); hoe je een vector ontbindt als je de hoek met de horizontale kent, en wat er verandert als je de hoek met de verticale kent; hoe je het gewicht ontbindt op een helling; hoe je krachten in evenwicht berekent, en waarom een vlakke kabel zo hard trekt; en hoe je bijstuurt in wind of stroming. Vergelijk daarna met de kaders.
+\fi
+
+%----------------------------------------------------------------------------------------
+\clearpage
+\opdrachtsectie{Praktijkopdracht}
+
+\lkr{De praktijkopdracht gebruikt de leerstof van het hele handboek: optellen en vermenigvuldigen met componenten (hoofdstuk 1), de norm, de richtingshoek, ontbinden en evenwicht (hoofdstuk 2). Pakket 6 plant een hijsklus met een kettingsprong (bouw, hout, mechanica), pakket 7 programmeert de sprong van een bal in een 2D-game (crossmedia, met een rekenblad), pakket 8 plant een staalname op een rivier met een boot en een afdrijvende meetboei (biotechnologie, milieu). Laat ze in groepjes maken, over twee lestijden, met GeoGebra of een rekenblad, en laat elke groep haar advies kort voorstellen.}
+
+\begin{oefeningen}
+\oef{h2-praktijk-6}
+
+\oef{h2-praktijk-7}
+
+\oef{h2-praktijk-8}
+\end{oefeningen}

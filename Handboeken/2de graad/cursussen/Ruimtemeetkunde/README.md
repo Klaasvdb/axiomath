@@ -1,13 +1,13 @@
 # Ruimtemeetkunde (2de graad): bron
 
-Bron van het handboek Meetkunde/Ruimtemeetkunde van de 2de graad, voor alle vijf pakketten (LPD 12 in elk pakket), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Meetkunde/Ruimtemeetkunde van de 2de graad, voor de vijf pakketten van de doorstroom (LPD 12 in elk pakket) en de twee van de dubbele finaliteit (6 en 7, LPD 11, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 Niet te verwarren met de cursus Ruimtemeetkunde van de 3de graad (`Handboeken/3de graad/cursussen/Ruimtemeetkunde/`), die met coördinaten en vectoren werkt. Deze cursus redeneert alleen met de figuur, zonder vectoren of coördinaten in de ruimte, en levert wat de 3de graad veronderstelt: de vier liggingen van twee rechten (ook kruisend), de liggingen van rechten en vlakken, de loodrechte stand (zonder vectoren; de 3de graad legt ze daarna vast met het scalair product en de normaalvector), en tekenen in schuine projectie met een kubus $ABCD.EFGH$ (dezelfde benoeming als in de 3de graad).
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Onderlinge ligging van twee rechten | `hoofdstukken/01-twee-rechten.tex` | 1-5 |
-| 2. Onderlinge ligging van vlakken | `hoofdstukken/02-vlakken.tex` | 1-5 |
+| 1. Onderlinge ligging van twee rechten | `hoofdstukken/01-twee-rechten.tex` | 1-7 |
+| 2. Onderlinge ligging van vlakken | `hoofdstukken/02-vlakken.tex` | 1-7 |
 
 Hoofdstuk 1: ruimtefiguren tekenen in cavalièreperspectief (voorvlak in ware grootte, wijkende ribben onder $45^\circ$ en half zo lang, verborgen ribben gestippeld), punten, rechten en vlakken met hun notatie, collineair en coplanair, de grondeigenschap *rechte in een vlak*, snijdende, evenwijdige (strikt of samenvallend) en kruisende rechten (kruisend = niet in één vlak), de grondeigenschap *evenwijdige door een punt*, de eigenschap *evenwijdig met een derde rechte*, de ligging onderzoeken (ook als de tekening bedriegt: $BF$ en $CD$), loodrechte rechten (loodrecht snijdend en loodrecht kruisend, met een evenwijdige die de andere rechte snijdt), in pakket 5 de hoek tussen twee rechten (ook kruisende), en een vlak bepalen (drie punten, rechte en punt, twee snijdende of twee evenwijdige rechten). Probleem: bij welke paren buizen van een klimrek in de vorm van een kubus kun je een zeil vlak spannen ($AB$ en $HG$, $BF$ en $FG$, $AB$ en $CG$)?
 
@@ -28,7 +28,7 @@ Overal ook LPD 1-4 (fenomenen beschrijven, vraagstukken, ICT, redeneren).
 
 ## Verschillen per pakket
 
-Alle pakketten hebben LPD 12 en dezelfde twee hoofdstukken. De verschillen staan in `\alleenvoor` en `pakketten:`.
+De pakketten van de doorstroom (1-5) hebben LPD 12 en dezelfde twee hoofdstukken. De verschillen staan in `\alleenvoor` en `pakketten:`.
 
 | Onderdeel | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -96,6 +96,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Oefening `h1-loodrecht`** heeft geen kubusfiguur meer (voorbeeld 8 erboven heeft er twee). Zet ze terug als de pagina ervoor genoeg ruimte heeft.
 - **Pagina's met witruimte die blijft:** het einde van een sectie, omdat de volgende op een nieuwe pagina begint (sectie 1.1 eindigt met alleen oefening 4 op een pagina; het einde van 1.3 en 2.2), en in pakket 5 sectie 2.3.3 (de vijfhoek past niet meer op de pagina met de kop). In pakket 5 staat *Fout? Herhaal* van hoofdstuk 2 alleen op de laatste pagina, net na de test.
 - De punten onder *Wat open blijft* hierboven blijven open.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier hetzelfde doel (LPD 11) en dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **De maten zijn verzonnen**, met een gewone grootte voor de sector; standaardmaten staan onder *Na te kijken*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Onderlinge ligging van twee rechten | LPD 11 | de doos $ABCD.EFGH$ met dezelfde letters en afspraken, snijdende, evenwijdige (strikt of samenvallend) en kruisende rechten met de tabel, de ligging onderzoeken ($BF$ en $CD$), loodrechte rechten | eigen probleem (6: vlaggenlijnen boven een plein; 7: leidingen in een technische ruimte, telkens: snijden ze op het plan ook echt?); een werkwijze als stroomschema met twee vragen; *Controleren met GeoGebra 3D*; voorbeelden met een rek, een brug (6) of gasleidingen (7); Extra: zelf een doos tekenen en aanzichten | 2, 5, 12, 4 |
+| 2. Onderlinge ligging van vlakken | LPD 11 | de liggingen van een rechte en een vlak en van twee vlakken, de grondeigenschap *snijlijn van twee vlakken*, de kenmerken van een rechte evenwijdig met en loodrecht op een vlak en van evenwijdige vlakken (zonder bewijs), loodrechte vlakken | eigen probleem (6: een glazen legplank in een etalage; 7: de stijl van een deurkozijn, telkens: waterpas in één richting volstaat niet); werkwijzen met een waterpas, een schietlood, een winkelhaak en een meetlint (*te lood* en *loodrecht* op een helling); een wiebelende tafel in GeoGebra 3D; Extra: de 3-4-5-methode met Pythagoras | 2, 6, 12, 6 + praktijkopdracht |
+
+Handboek 29 (6) en 30 (7) pagina's, leerkrachtenversie 31 en 34, zelfstudie 34 en 34, uitgewerkte oplossingen 11 en 12.
+
+### Keuzes
+
+- **LPD 11 en zijn wenken.** Evenwijdig is strikt evenwijdig of samenvallend, en een rechte in een vlak is evenwijdig met dat vlak. De loodrechte stand hoort erbij, maar bij twee rechten alleen voor snijdende rechten: loodrecht kruisend staat niet in de leerstof (in pakket 1-5 wel). Snijpunten en snijlijnen tekenen en doorsneden horen niet bij dit doel.
+- **Geen bewijzen.** De kenmerken staan zonder bewijs, met een uitleg uit het echt (een lat boven een tafel, een plank op twee latten, een winkelhaak een kwartslag verder). Ook de grondeigenschappen *rechte in een vlak* en *snijlijn van twee vlakken* worden alleen uitgelegd.
+- **Niet opgenomen:** collineair en coplanair, een vlak bepalen als leerstof (wel: een tafel met drie poten wiebelt nooit, opdracht `h2-o33`), de eigenschappen *evenwijdige door een punt* en *evenwijdig met een derde rechte*, het snijpunt van een rechte en een vlak en de snijlijn van twee vlakken tekenen, doorsneden, de hoek tussen twee rechten.
+- **Extra en dus niet te kennen:** zelf een doos tekenen in cavalièreperspectief en aanzichten (sectie 1.1, oefening `h1-tekenen`, opdracht `h1-o44`), de hoek in graden op een helling (`h2-o32` c), de 3-4-5-methode (`h2-o35`) en deel (f) van de praktijkopdracht (in pakket 7 ook deel (d)). Geen Test heeft ze nodig. Het leerplan stelt voor om de ruimtemeetkunde te verweven met Pythagoras en driehoeksmeting; dat gebeurt alleen in die twee Extra's.
+- **Liggingen op een plan.** In beide hoofdstukken komt terug dat een plan een bovenaanzicht is: wat elkaar op het plan snijdt, kan kruisend zijn (probleem H1, `h1-o41`, `h1-t10`). Dat is de vraag die een technicus echt stelt.
+- **GeoGebra 3D** met coördinaten (breedte, diepte, hoogte zoals GeoGebra ze leest): het voorbeeld met de doos van 6 bij 4 bij 3 in H1, de touwen in een speelzaal (`h1-o32`) en de wiebelende tafel (`h2-o34`). De gereedschappen staan in woorden, niet met de naam in het menu.
+- **Varianten met hetzelfde id** (`pakketten: [6, 7]` naast `[1, 2, 3, 4, 5]`): `h1-start-1`, `h1-tekenen`, `h1-evenwijdig`, `h1-ligging`, `h1-loodrecht`, `h1-t2`; `h2-start-1`, `h2-ligging-rv`, `h2-evw-vlak`, `h2-loodrecht-vlak`, `h2-evw-vlakken`, `h2-loodrechte-vlakken`, `h2-t1`. Zonder veld `pakketten:` en dus gedeeld met 1-5: `h1-verken`, `h1-kruisend`, `h1-o1`, `h1-o4`, `h1-o9`, `h1-o19`, `h1-t1`; `h2-verken`, `h2-ligging-vv`, `h2-o2`, `h2-o4`, `h2-o27`, `h2-t2`.
+- **Nieuw voor D/A:** `h1-o30` tot `h1-o32`, `h1-t10`, `h1-t11`, `h2-o31` tot `h2-o35` en `h2-t10` tot `h2-t13` voor beide pakketten; `h1-o40` tot `h1-o44`, `h2-o40` tot `h2-o43` en de praktijkopdracht `h2-praktijk` met per pakket een eigen context.
+- **Nieuwe macro's** in `notatie.tex`, alleen voor 6-7: `\massief` (een massief blok), `\blad` (een horizontale plank of vloer), `\waterpas` (een waterpas met de bel) en `\stapel` (de stapel balken van `h1-o42`).
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: is het stroomschema in H1 duidelijk, en is loodrecht kruisend weglaten de goede keuze?
+- **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd. Pakket 6: het volleybalnet op 2,43 m (de hoogte voor heren), de basketbalring op 3,05 m, metrotunnels op 9 en 16 m diep (verzonnen), een podium met een truss van 4 m (verzonnen; een echt podium laat je keuren door een erkende firma, zoals de leerkrachtenversie zegt). Pakket 7: een afschot van 2 cm per meter in een inloopdouche, een werkbank op 850 mm, een meetklok die 0,10 en 0,20 mm aanwijst, een printplaat van 1,6 mm, plankdragers op 320 mm (verzonnen). Beide: een oprit met 10 % helling, leidingen op 60 en 80 cm diep.
+- **ICT.** De stappen in GeoGebra 3D zijn niet getest in GeoGebra zelf; de uitkomsten (het snijpunt $(3, 2, 1{,}5)$, de touwen, de tafel) zijn wel nagerekend.
+- **Witruimte.** Elke sectie en de opdrachten beginnen op een nieuwe pagina. In het handboek staat aan het einde van een sectie op p. 20 (pakket 6) alleen oefening 5 en op p. 25 (pakket 7) alleen oefening 8; p. 24 (pakket 6) is half leeg.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Een eigen Python-script rekent met coördinaten elke ligging na in de problemen, voorbeelden, korte oefeningen, opdrachten, testen en praktijkopdrachten van beide pakketten (de doos, de rekken, de leidingen, de touwen, de stapel balken, de tandwielen, de kast, de podiumpalen, de werkbank, ...), ook de loodrechte standen, de snijpunten in GeoGebra en de getallen (40 treden, 8 kubussen en de aanzichten, 15 cm³ voor de gleuf, de hoek van $5{,}71^\circ$ op de oprit, 3-4-5 = 100, 3,14 mm bij het schuine gat): 156 controles, geen fout. Een tweede script rekent de gelijkheden in de uitwerkingen na: 17 in pakket 6 en 8 in pakket 7, alle kloppen. Pakket 1-5: wat LaTeX leest (`gen/`), is vóór en na gelijk. De logs van handboek, leerkrachtenversie (KOV en GO!) en zelfstudie hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). Bekeken op de pagina: alle pagina's van het handboek van pakket 7 en van beide hoofdstukken van pakket 6 (in de snelle versie, de laatste versie van p. 13-18), en een deel van de leerkrachtenversie en de uitgewerkte oplossingen. Niet bekeken: de zelfstudieversies en de leerkrachtenversie GO!.
 
 ## Controle
 

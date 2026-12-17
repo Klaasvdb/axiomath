@@ -1,0 +1,1147 @@
+# Oefenbundel van het hoofdstuk Matrixmodellen (pakket 1: hoofdstuk 2, pakket 2 en 3: hoofdstuk 3, pakket 4: hoofdstuk 4).
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden. Alle opgaven zijn eigen werk; de antwoorden zijn nagerekend.
+# Afspraak zoals in het hoofdstuk: de kolom is van, de rij is naar.
+
+- id: b4-graaf1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verbindingsmatrix
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.0]
+        \node[knoop] (A) at (0,2.2) {A};
+        \node[knoop] (B) at (2.6,2.2) {B};
+        \node[knoop] (C) at (2.6,0) {C};
+        \node[knoop] (D) at (0,0) {D};
+        \draw[boog] (A) to[bend left=16] (B);
+        \draw[boog] (B) to[bend left=16] (A);
+        \draw[boog] (B) -- (C);
+        \draw[boog] (C) -- (D);
+        \draw[boog] (D) -- (A);
+        \draw[boog] (C) -- (A);
+      \end{tikzpicture}
+  opgave: |-
+    De graaf toont de straten tussen vier kruispunten van een wijk. De meeste straten zijn eenrichtingsstraten; tussen $A$ en $B$ kun je in beide richtingen rijden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de verbindingsmatrix $V$ op, met de kruispunten in de volgorde $A$, $B$, $C$, $D$.
+      antwoord: |-
+        $V = \begin{bmatrix} 0 & 1 & 1 & 1 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}$
+    - opgave: |-
+        Hoeveel straten vertrekken er uit $C$? Waar zie je dat in $V$?
+      antwoord: |-
+        $2$, naar $A$ en $D$: de som van kolom $C$
+    - opgave: |-
+        Bereken $V^2$.
+      antwoord: |-
+        $V^2 = \begin{bmatrix} 1 & 1 & 1 & 0 \\ 0 & 1 & 1 & 1 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{bmatrix}$
+    - opgave: |-
+        Op hoeveel manieren rijd je van $D$ naar $C$ over precies twee straten? En over precies drie?
+      antwoord: |-
+        over precies twee straten kan het niet: $(V^2)_{CD} = 0$. Over precies drie straten op $(V^3)_{CD} = 1$ manier: $D$, $A$, $B$, $C$
+
+- id: b4-graaf2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verbindingsmatrix
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.0]
+        \node[knoop] (G) at (1.4,0) {G};
+        \node[knoop] (K) at (0,1.4) {K};
+        \node[knoop] (M) at (2.8,1.4) {M};
+        \node[knoop] (V) at (0,2.8) {V};
+        \node[knoop] (U) at (2.8,2.8) {U};
+        \draw[boog] (G) -- (K);
+        \draw[boog] (G) -- (M);
+        \draw[boog] (K) -- (V);
+        \draw[boog] (M) -- (V);
+        \draw[boog] (M) -- (U);
+      \end{tikzpicture}
+  opgave: |-
+    Een eenvoudig voedselweb: gras ($G$), konijn ($K$), muis ($M$), vos ($V$) en uil ($U$). Een pijl van $X$ naar $Y$ betekent: $Y$ eet $X$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de verbindingsmatrix op, in de volgorde $G$, $K$, $M$, $V$, $U$. Noem ze $W$.
+      antwoord: |-
+        $W = \begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 \end{bmatrix}$
+    - opgave: |-
+        Welke kolommen van $W$ bevatten alleen nullen? Wat betekent dat? En welke rijen?
+      antwoord: |-
+        de kolommen van $V$ en $U$: de vos en de uil worden door niemand gegeten. De rij van $G$: het gras eet niets
+    - opgave: |-
+        Bereken $W^2$. Wat betekent het element in rij $V$ en kolom $G$?
+      antwoord: |-
+        $W^2 = \begin{bmatrix} 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 2 & 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 \end{bmatrix}$; $(W^2)_{VG} = 2$: er zijn twee voedselketens van gras naar vos, via het konijn en via de muis
+
+- id: b4-graaf3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verbindingsmatrix
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.0]
+        \node[knoop] (A) at (0,1) {A};
+        \node[knoop] (B) at (1.6,1) {B};
+        \node[knoop] (C) at (3.2,2) {C};
+        \node[knoop] (D) at (3.2,0) {D};
+        \draw[lijn] (A) -- (B);
+        \draw[lijn] (B) -- (C);
+        \draw[lijn] (C) -- (D);
+        \draw[lijn] (B) -- (D);
+      \end{tikzpicture}
+  opgave: |-
+    Een kleine metrolijn heeft vier stations. De metro rijdt in beide richtingen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de verbindingsmatrix $V$ op, in de volgorde $A$, $B$, $C$, $D$. Waarom is ze symmetrisch?
+      antwoord: |-
+        $V = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{bmatrix}$; elke verbinding kun je in twee richtingen volgen
+    - opgave: |-
+        Bereken $V^3$. Hoeveel ritten van precies drie haltes zijn er van $A$ naar $D$? Welke?
+      antwoord: |-
+        $V^3 = \begin{bmatrix} 0 & 3 & 1 & 1 \\ 3 & 2 & 4 & 4 \\ 1 & 4 & 2 & 3 \\ 1 & 4 & 3 & 2 \end{bmatrix}$; $(V^3)_{DA} = 1$: $A$, $B$, $C$, $D$
+
+- id: b4-graaf4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Verbindingsmatrix
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.0]
+        \node[knoop] (H) at (0,2.2) {H};
+        \node[knoop] (N) at (2.6,2.2) {N};
+        \node[knoop] (C) at (0,0) {C};
+        \node[knoop] (F) at (2.6,0) {F};
+        \draw[boog] (H) to[bend left=16] (N);
+        \draw[boog] (N) to[bend left=16] (H);
+        \draw[boog] (H) to[bend left=16] (C);
+        \draw[boog] (C) to[bend left=16] (H);
+        \draw[boog] (H) -- (F);
+        \draw[boog] (F) -- (N);
+      \end{tikzpicture}
+  opgave: |-
+    Een kleine website heeft vier pagina's: home ($H$), nieuws ($N$), contact ($C$) en foto's ($F$). Een pijl is een link.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de verbindingsmatrix $V$ op, in de volgorde $H$, $N$, $C$, $F$.
+      antwoord: |-
+        $V = \begin{bmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{bmatrix}$
+    - opgave: |-
+        Vanaf welke pagina's kom je met precies twee klikken op de contactpagina?
+      antwoord: |-
+        rij $C$ van $V^2$ is $\km{0 & 1 & 1 & 0}$: vanaf $C$ zelf en vanaf $N$
+    - opgave: |-
+        Hoeveel klikken heb je minstens nodig om van $F$ op $C$ te komen? Hoe zie je dat met machten van $V$?
+      antwoord: |-
+        drie: $(V)_{CF} = 0$ en $(V^2)_{CF} = 0$, maar $(V^3)_{CF} = 1$ ($F$, $N$, $H$, $C$)
+
+- id: b4-graafV
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Van matrix naar graaf
+  opgave: |-
+    Teken de graaf bij de verbindingsmatrix, met de knopen $A$, $B$, $C$ (en $D$). Som ook de bogen op.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{bmatrix}$
+      antwoord: |-
+        bogen $A \to C$, $B \to A$, $C \to B$
+    - opgave: |-
+        $\begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{bmatrix}$
+      antwoord: |-
+        bogen $A \to B$, $B \to A$, $B \to C$, $C \to A$, $C \to C$ (een lus bij $C$)
+    - opgave: |-
+        $\begin{bmatrix} 0 & 2 & 0 \\ 1 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$
+      antwoord: |-
+        bogen $A \to B$, $B \to A$, $B \to A$, $C \to B$ (twee bogen van $B$ naar $A$)
+    - opgave: |-
+        $\begin{bmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{bmatrix}$
+      antwoord: |-
+        ongericht (symmetrisch), met de lijnen $A - B$, $A - C$, $B - C$, $B - D$
+
+- id: b4-wegen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wegen tellen
+  opgave: |-
+    Een gerichte graaf met de knopen $P$, $Q$, $R$, $S$ (in die volgorde) heeft de verbindingsmatrix $V = \begin{bmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \end{bmatrix}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel bogen komen er aan in $P$? Hoeveel vertrekken er uit $P$?
+      antwoord: |-
+        aankomen: de som van rij $P$, $2$; vertrekken: de som van kolom $P$, $2$
+    - opgave: |-
+        Bereken $V^2$ en $V^3$.
+      antwoord: |-
+        $V^2 = \begin{bmatrix} 2 & 1 & 1 & 0 \\ 0 & 1 & 0 & 2 \\ 1 & 1 & 0 & 0 \\ 1 & 1 & 1 & 1 \end{bmatrix}$, $V^3 = \begin{bmatrix} 1 & 2 & 1 & 3 \\ 3 & 2 & 1 & 0 \\ 1 & 1 & 1 & 1 \\ 2 & 2 & 1 & 2 \end{bmatrix}$
+    - opgave: |-
+        Hoeveel wegen van lengte $3$ lopen er van $R$ naar $Q$?
+      antwoord: |-
+        $(V^3)_{QR} = 1$
+    - opgave: |-
+        Hoeveel wegen van lengte hoogstens $2$ lopen er van $S$ naar $R$?
+      antwoord: |-
+        $v_{RS} + (V^2)_{RS} = 1 + 0 = 1$
+    - opgave: |-
+        Wat betekent een $0$ op de hoofddiagonaal van $V^2$? Waar staat er een?
+      antwoord: |-
+        vanuit die knoop kun je niet in twee stappen terugkeren. Op de plaats van $R$
+
+- id: b4-isovm
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Overgangsmatrix herkennen
+  opgave: |-
+    Kan de matrix een overgangsmatrix zijn? Zo niet: waarom niet?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{bmatrix} 0{,}3 & 0{,}6 \\ 0{,}7 & 0{,}4 \end{bmatrix}$
+      antwoord: |-
+        ja
+    - opgave: |-
+        $\begin{bmatrix} 0{,}5 & 0{,}5 \\ 0{,}4 & 0{,}5 \end{bmatrix}$
+      antwoord: |-
+        nee: de som van kolom 1 is $0{,}9$
+    - opgave: |-
+        $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$
+      antwoord: |-
+        ja: wie in de ene toestand is, gaat zeker naar de andere
+    - opgave: |-
+        $\begin{bmatrix} 0{,}2 & 0{,}3 & 0{,}5 \\ 0{,}3 & 0{,}3 & 0{,}5 \\ 0{,}5 & 0{,}4 & 0 \end{bmatrix}$
+      antwoord: |-
+        ja
+    - opgave: |-
+        $\begin{bmatrix} 0{,}9 & -0{,}1 \\ 0{,}1 & 1{,}1 \end{bmatrix}$
+      antwoord: |-
+        nee: een kans kan niet negatief zijn
+    - opgave: |-
+        $\begin{bmatrix} 0{,}6 & 0{,}6 & 0{,}2 \\ 0{,}4 & 0{,}4 & 0{,}8 \end{bmatrix}$
+      antwoord: |-
+        nee: de matrix is niet vierkant
+
+- id: b4-aanvul
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Overgangsmatrix herkennen
+  opgave: |-
+    Vul aan zodat de matrix een overgangsmatrix is.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{bmatrix} 0{,}35 & p \\ q & 0{,}9 \end{bmatrix}$
+      antwoord: |-
+        $p = 0{,}1$, $q = 0{,}65$
+    - opgave: |-
+        $\begin{bmatrix} p & 0{,}2 & 0 \\ 0{,}15 & q & 0{,}5 \\ 0{,}05 & 0{,}3 & r \end{bmatrix}$
+      antwoord: |-
+        $p = 0{,}8$, $q = 0{,}5$, $r = 0{,}5$
+    - opgave: |-
+        $\begin{bmatrix} 1 & p \\ q & 0{,}25 \end{bmatrix}$. Wat betekent de eerste kolom?
+      antwoord: |-
+        $p = 0{,}75$, $q = 0$: wie in toestand 1 is, blijft er altijd
+    - opgave: |-
+        $\begin{bmatrix} 2p & p \\ p & q \end{bmatrix}$
+      antwoord: |-
+        $3p = 1$, dus $p = \frac{1}{3}$ en $q = \frac{2}{3}$
+
+- id: b4-toe-2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toestanden berekenen
+  meng: toestand
+  opgave: |-
+    Bereken $X_1$ en $X_2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{bmatrix}$, $X_0 = \begin{bmatrix} 500 \\ 500 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{550 \\ 450}$, $X_2 = \km{575 \\ 425}$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}9 & 0{,}4 \\ 0{,}1 & 0{,}6 \end{bmatrix}$, $X_0 = \begin{bmatrix} 200 \\ 300 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{300 \\ 200}$, $X_2 = \km{350 \\ 150}$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}65 & 0{,}1 \\ 0{,}35 & 0{,}9 \end{bmatrix}$, $X_0 = \begin{bmatrix} 400 \\ 0 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{260 \\ 140}$, $X_2 = \km{183 \\ 217}$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}5 & 0{,}25 \\ 0{,}5 & 0{,}75 \end{bmatrix}$, $X_0 = \begin{bmatrix} 120 \\ 280 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{130 \\ 270}$, $X_2 = \km{132{,}5 \\ 267{,}5}$
+
+- id: b4-toe-3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toestanden berekenen
+  meng: toestand
+  opgave: |-
+    Bereken $X_1$ en $X_2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}7 & 0{,}1 & 0{,}2 \\ 0{,}2 & 0{,}8 & 0{,}1 \\ 0{,}1 & 0{,}1 & 0{,}7 \end{bmatrix}$, $X_0 = \begin{bmatrix} 100 \\ 200 \\ 100 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{110 \\ 190 \\ 100}$, $X_2 = \km{116 \\ 184 \\ 100}$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}5 & 0 & 0{,}5 \\ 0{,}5 & 0{,}5 & 0 \\ 0 & 0{,}5 & 0{,}5 \end{bmatrix}$, $X_0 = \begin{bmatrix} 80 \\ 40 \\ 0 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{40 \\ 60 \\ 20}$, $X_2 = \km{30 \\ 50 \\ 40}$
+    - opgave: |-
+        $M = \begin{bmatrix} 1 & 0{,}2 & 0 \\ 0 & 0{,}6 & 0{,}3 \\ 0 & 0{,}2 & 0{,}7 \end{bmatrix}$, $X_0 = \begin{bmatrix} 0 \\ 500 \\ 500 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{100 \\ 450 \\ 450}$, $X_2 = \km{190 \\ 405 \\ 405}$
+
+- id: b4-toe-L
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lesliematrices
+  meng: toestand
+  opgave: |-
+    Bereken $X_1$ en $X_2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $L = \begin{bmatrix} 0 & 3 \\ 0{,}25 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 40 \\ 20 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{60 \\ 10}$, $X_2 = \km{30 \\ 15}$
+    - opgave: |-
+        $L = \begin{bmatrix} 0 & 2 & 4 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}25 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 100 \\ 40 \\ 20 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{160 \\ 50 \\ 10}$, $X_2 = \km{140 \\ 80 \\ 12{,}5}$
+    - opgave: |-
+        $L = \begin{bmatrix} 0{,}5 & 1{,}5 & 1 \\ 0{,}6 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 50 \\ 30 \\ 10 \end{bmatrix}$
+      antwoord: |-
+        $X_1 = \km{80 \\ 30 \\ 15}$, $X_2 = \km{100 \\ 48 \\ 15}$
+
+- id: b4-ev2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Evenwicht met twee toestanden
+  meng: evenwicht
+  opgave: |-
+    Zoek het evenwicht. Werk met de aandelen $x$ en $1 - x$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{bmatrix} 0{,}9 & 0{,}35 \\ 0{,}1 & 0{,}65 \end{bmatrix}$
+      antwoord: |-
+        $0{,}9x + 0{,}35(1 - x) = x$, dus $x = \frac{7}{9}$: $X = \km{\frac{7}{9} \\ \frac{2}{9}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}6 & 0{,}5 \\ 0{,}4 & 0{,}5 \end{bmatrix}$
+      antwoord: |-
+        $0{,}6x + 0{,}5(1 - x) = x$, dus $x = \frac{5}{9}$: $X = \km{\frac{5}{9} \\ \frac{4}{9}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}95 & 0{,}1 \\ 0{,}05 & 0{,}9 \end{bmatrix}$
+      antwoord: |-
+        $0{,}95x + 0{,}1(1 - x) = x$, dus $x = \frac{2}{3}$: $X = \km{\frac{2}{3} \\ \frac{1}{3}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}2 & 0{,}6 \\ 0{,}8 & 0{,}4 \end{bmatrix}$
+      antwoord: |-
+        $0{,}2x + 0{,}6(1 - x) = x$, dus $x = \frac{3}{7}$: $X = \km{\frac{3}{7} \\ \frac{4}{7}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}75 & 0{,}25 \\ 0{,}25 & 0{,}75 \end{bmatrix}$
+      antwoord: |-
+        $0{,}75x + 0{,}25(1 - x) = x$, dus $x = \frac{1}{2}$: $X = \km{\frac{1}{2} \\ \frac{1}{2}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}55 & 0{,}3 \\ 0{,}45 & 0{,}7 \end{bmatrix}$
+      antwoord: |-
+        $0{,}55x + 0{,}3(1 - x) = x$, dus $x = \frac{2}{5}$: $X = \km{\frac{2}{5} \\ \frac{3}{5}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}7 & 0{,}45 \\ 0{,}3 & 0{,}55 \end{bmatrix}$
+      antwoord: |-
+        $0{,}7x + 0{,}45(1 - x) = x$, dus $x = \frac{3}{5}$: $X = \km{\frac{3}{5} \\ \frac{2}{5}}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}85 & 0{,}3 \\ 0{,}15 & 0{,}7 \end{bmatrix}$
+      antwoord: |-
+        $0{,}85x + 0{,}3(1 - x) = x$, dus $x = \frac{2}{3}$: $X = \km{\frac{2}{3} \\ \frac{1}{3}}$
+
+- id: b4-ev3
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 2
+  thema: |-
+    Evenwicht met drie toestanden
+  opgave: |-
+    Bereken het evenwicht met de methode van Gauss-Jordan. Controleer met een hoge macht op je rekentoestel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\begin{bmatrix} 0{,}5 & 0{,}2 & 0{,}1 \\ 0{,}3 & 0{,}6 & 0{,}3 \\ 0{,}2 & 0{,}2 & 0{,}6 \end{bmatrix}$
+      antwoord: |-
+        $(M - I)X = O$ rijherleiden en de som $1$ maken: $X = \km{\frac{5}{21} \\ \frac{3}{7} \\ \frac{1}{3}} \approx \km{0{,}238 \\ 0{,}429 \\ 0{,}333}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}8 & 0{,}1 & 0{,}2 \\ 0{,}1 & 0{,}7 & 0{,}2 \\ 0{,}1 & 0{,}2 & 0{,}6 \end{bmatrix}$
+      antwoord: |-
+        $(M - I)X = O$ rijherleiden en de som $1$ maken: $X = \km{\frac{8}{19} \\ \frac{6}{19} \\ \frac{5}{19}} \approx \km{0{,}421 \\ 0{,}316 \\ 0{,}263}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}4 & 0{,}3 & 0{,}3 \\ 0{,}3 & 0{,}4 & 0{,}3 \\ 0{,}3 & 0{,}3 & 0{,}4 \end{bmatrix}$
+      antwoord: |-
+        $(M - I)X = O$ rijherleiden en de som $1$ maken: $X = \km{\frac{1}{3} \\ \frac{1}{3} \\ \frac{1}{3}} \approx \km{0{,}333 \\ 0{,}333 \\ 0{,}333}$
+
+- id: b4-ev3
+  soort: bundel
+  pakketten: [1]
+  niveau: 2
+  thema: |-
+    Evenwicht met drie toestanden
+  opgave: |-
+    Bereken het evenwicht met een hoge macht van de matrix op je rekentoestel. Rond af op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\begin{bmatrix} 0{,}5 & 0{,}2 & 0{,}1 \\ 0{,}3 & 0{,}6 & 0{,}3 \\ 0{,}2 & 0{,}2 & 0{,}6 \end{bmatrix}$
+      antwoord: |-
+        de kolommen van $M^{50}$ zijn gelijk: $X \approx \km{0{,}238 \\ 0{,}429 \\ 0{,}333}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}8 & 0{,}1 & 0{,}2 \\ 0{,}1 & 0{,}7 & 0{,}2 \\ 0{,}1 & 0{,}2 & 0{,}6 \end{bmatrix}$
+      antwoord: |-
+        de kolommen van $M^{50}$ zijn gelijk: $X \approx \km{0{,}421 \\ 0{,}316 \\ 0{,}263}$
+    - opgave: |-
+        $\begin{bmatrix} 0{,}4 & 0{,}3 & 0{,}3 \\ 0{,}3 & 0{,}4 & 0{,}3 \\ 0{,}3 & 0{,}3 & 0{,}4 \end{bmatrix}$
+      antwoord: |-
+        de kolommen van $M^{50}$ zijn gelijk: $X \approx \km{0{,}333 \\ 0{,}333 \\ 0{,}333}$
+
+- id: b4-ctx-weer
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toepassingen
+  opgave: |-
+    In een fictieve badplaats is het na een zonnige dag ($Z$) de volgende dag in $80\,\%$ van de gevallen opnieuw zonnig. Na een regendag ($R$) is het de volgende dag in $40\,\%$ van de gevallen zonnig.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken het overgangsdiagram en stel de overgangsmatrix $M$ op, in de volgorde $Z$, $R$.
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}8 & 0{,}4 \\ 0{,}2 & 0{,}6 \end{bmatrix}$
+    - opgave: |-
+        Vandaag is het zonnig. Hoe groot is de kans dat het overmorgen zonnig is? Waar vind je die kans in $M^2$?
+      antwoord: |-
+        $0{,}8 \cdot 0{,}8 + 0{,}2 \cdot 0{,}4 = 0{,}72$; het element in rij $Z$ en kolom $Z$ van $M^2$
+    - opgave: |-
+        Bereken het evenwicht. Hoeveel zonnige dagen telt een jaar van $365$ dagen dan ongeveer?
+      antwoord: |-
+        $0{,}8x + 0{,}4(1 - x) = x$, dus $x = \frac{2}{3}$: ongeveer $243$ zonnige dagen
+
+- id: b4-ctx-auto
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Wie een elektrische wagen ($E$) heeft, kiest bij de volgende wagen in $95\,\%$ van de gevallen opnieuw elektrisch. Wie een benzinewagen ($B$) heeft, kiest daarna in $30\,\%$ van de gevallen elektrisch. Een stap is één generatie wagens. In een fictieve gemeente hebben $1000$ gezinnen een wagen, waarvan $100$ elektrisch.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $E$, $B$.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}95 & 0{,}3 \\ 0{,}05 & 0{,}7 \end{bmatrix}$
+    - opgave: |-
+        Hoeveel gezinnen rijden elektrisch na één en na twee generaties?
+      antwoord: |-
+        $X_1 = \km{365 \\ 635}$ en $X_2 = \km{537{,}25 \\ 462{,}75}$: $365$ en ongeveer $537$
+    - opgave: |-
+        Welk deel rijdt op lange termijn elektrisch?
+      antwoord: |-
+        $0{,}95x + 0{,}3(1 - x) = x$, dus $0{,}35x = 0{,}3$ en $x = \frac{6}{7} \approx 86\,\%$
+    - opgave: |-
+        Hoeveel gezinnen reden een generatie vóór de $100$ elektrisch? Stel een vergelijking op.
+      antwoord: |-
+        $0{,}95e + 0{,}3(1000 - e) = 100$ geeft $0{,}65e = -200$: dat kan niet, $e$ zou negatief zijn. Het model werkt niet terug in de tijd, of de kansen waren vroeger anders
+
+- id: b4-ctx-ontbijt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Van de leerlingen die vandaag ontbijten ($O$), ontbijt morgen $85\,\%$ opnieuw. Van wie vandaag niet ontbijt ($N$), ontbijt morgen $40\,\%$. Een school telt $550$ leerlingen; vandaag ontbijten er $330$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $O$, $N$.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}85 & 0{,}4 \\ 0{,}15 & 0{,}6 \end{bmatrix}$
+    - opgave: |-
+        Hoeveel leerlingen ontbijten morgen? En overmorgen?
+      antwoord: |-
+        $X_1 = \km{368{,}5 \\ 181{,}5}$, $X_2 = \km{385{,}825 \\ 164{,}175}$: $368{,}5$ en ongeveer $383$
+    - opgave: |-
+        Hoeveel leerlingen ontbijten er op lange termijn?
+      antwoord: |-
+        $x = \frac{0{,}4}{0{,}15 + 0{,}4} = \frac{8}{11}$, dus $\frac{8}{11} \cdot 550 = 400$ leerlingen
+
+- id: b4-terug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Terugrekenen
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een overgangsmatrix is $\begin{bmatrix} 0{,}9 & 0{,}25 \\ 0{,}1 & 0{,}75 \end{bmatrix}$. Het totaal is $600$. Vandaag zijn er $345$ in toestand $1$. Hoeveel waren het er gisteren?
+      antwoord: |-
+        $0{,}9a + 0{,}25(600 - a) = 345$, dus $0{,}65a = 195$ en $a = 300$
+    - opgave: |-
+        Een populatie heeft de lesliematrix $L = \begin{bmatrix} 0 & 2 & 5 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{bmatrix}$. Na een jaar telt men $230$, $30$ en $16$ dieren in de drie klassen. Hoeveel waren er een jaar eerder?
+      antwoord: |-
+        $x_1 = \frac{30}{0{,}5} = 60$, $x_2 = \frac{16}{0{,}4} = 40$, en $2 \cdot 40 + 5x_3 = 230$ geeft $x_3 = 30$
+
+- id: b4-ctx-weer3
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 2
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Het weer in een fictieve stad is zonnig ($Z$), bewolkt ($B$) of regenachtig ($R$). Na een zonnige dag is het de volgende dag zonnig met kans $0{,}6$, bewolkt met kans $0{,}3$ en regenachtig met kans $0{,}1$. Na een bewolkte dag zijn die kansen $0{,}3$, $0{,}4$ en $0{,}3$, na een regendag $0{,}2$, $0{,}4$ en $0{,}4$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix $M$ op, in de volgorde $Z$, $B$, $R$.
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}6 & 0{,}3 & 0{,}2 \\ 0{,}3 & 0{,}4 & 0{,}4 \\ 0{,}1 & 0{,}3 & 0{,}4 \end{bmatrix}$
+    - opgave: |-
+        Vandaag regent het. Hoe groot is de kans op regen overmorgen?
+      antwoord: |-
+        rij $R$ van $M$ maal kolom $R$ van $M$: $0{,}1 \cdot 0{,}2 + 0{,}3 \cdot 0{,}4 + 0{,}4 \cdot 0{,}4 = 0{,}3$
+    - opgave: |-
+        Bereken het evenwicht met Gauss-Jordan. Op hoeveel dagen van een jaar regent het ongeveer?
+      antwoord: |-
+        $X = \km{\frac{24}{61} \\ \frac{22}{61} \\ \frac{15}{61}}$; $365 \cdot \frac{15}{61} \approx 90$ dagen
+
+- id: b4-ctx-weer3
+  soort: bundel
+  pakketten: [1]
+  niveau: 2
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Het weer in een fictieve stad is zonnig ($Z$), bewolkt ($B$) of regenachtig ($R$). Na een zonnige dag is het de volgende dag zonnig met kans $0{,}6$, bewolkt met kans $0{,}3$ en regenachtig met kans $0{,}1$. Na een bewolkte dag zijn die kansen $0{,}3$, $0{,}4$ en $0{,}3$, na een regendag $0{,}2$, $0{,}4$ en $0{,}4$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix $M$ op, in de volgorde $Z$, $B$, $R$.
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}6 & 0{,}3 & 0{,}2 \\ 0{,}3 & 0{,}4 & 0{,}4 \\ 0{,}1 & 0{,}3 & 0{,}4 \end{bmatrix}$
+    - opgave: |-
+        Vandaag regent het. Hoe groot is de kans op regen overmorgen?
+      antwoord: |-
+        rij $R$ van $M$ maal kolom $R$ van $M$: $0{,}1 \cdot 0{,}2 + 0{,}3 \cdot 0{,}4 + 0{,}4 \cdot 0{,}4 = 0{,}3$
+    - opgave: |-
+        Bereken het evenwicht met een hoge macht van $M$ op je rekentoestel. Op hoeveel dagen van een jaar regent het ongeveer?
+      antwoord: |-
+        de kolommen van $M^{30}$ zijn gelijk: $X \approx \km{0{,}393 \\ 0{,}361 \\ 0{,}246}$; $365 \cdot 0{,}246 \approx 90$ dagen
+
+- id: b4-ctx-verhuur
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 2
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Een autoverhuurder heeft $120$ wagens in drie vestigingen: aan de luchthaven ($L$), in het centrum ($C$) en aan het station ($S$). Een klant mag de wagen in elke vestiging terugbrengen. Per week geldt: van de wagens die vertrekken aan de luchthaven komt $70\,\%$ terug aan de luchthaven, $20\,\%$ in het centrum en $10\,\%$ aan het station. Voor het centrum is dat $20\,\%$, $70\,\%$ en $10\,\%$, voor het station $10\,\%$, $30\,\%$ en $60\,\%$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $L$, $C$, $S$.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}7 & 0{,}2 & 0{,}1 \\ 0{,}2 & 0{,}7 & 0{,}3 \\ 0{,}1 & 0{,}1 & 0{,}6 \end{bmatrix}$
+    - opgave: |-
+        Deze week staan er $40$ wagens in elke vestiging. Hoe zijn ze over twee weken verdeeld?
+      antwoord: |-
+        $X_2 = M^2\km{40 \\ 40 \\ 40} = \km{40{,}8 \\ 51{,}2 \\ 28}$
+    - opgave: |-
+        Bereken het evenwicht met Gauss-Jordan. Hoeveel parkeerplaatsen heeft elke vestiging op lange termijn minstens nodig?
+      antwoord: |-
+        $X = \km{\frac{9}{25} \\ \frac{11}{25} \\ \frac{1}{5}}$; maal $120$ is dat $43{,}2$, $52{,}8$ en $24$: minstens $44$ plaatsen aan de luchthaven, $53$ in het centrum en $24$ aan het station
+
+- id: b4-ctx-verhuur
+  soort: bundel
+  pakketten: [1]
+  niveau: 2
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Een autoverhuurder heeft $120$ wagens in drie vestigingen: aan de luchthaven ($L$), in het centrum ($C$) en aan het station ($S$). Een klant mag de wagen in elke vestiging terugbrengen. Per week geldt: van de wagens die vertrekken aan de luchthaven komt $70\,\%$ terug aan de luchthaven, $20\,\%$ in het centrum en $10\,\%$ aan het station. Voor het centrum is dat $20\,\%$, $70\,\%$ en $10\,\%$, voor het station $10\,\%$, $30\,\%$ en $60\,\%$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $L$, $C$, $S$.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}7 & 0{,}2 & 0{,}1 \\ 0{,}2 & 0{,}7 & 0{,}3 \\ 0{,}1 & 0{,}1 & 0{,}6 \end{bmatrix}$
+    - opgave: |-
+        Deze week staan er $40$ wagens in elke vestiging. Hoe zijn ze over twee weken verdeeld?
+      antwoord: |-
+        $X_2 = M^2\km{40 \\ 40 \\ 40} = \km{40{,}8 \\ 51{,}2 \\ 28}$
+    - opgave: |-
+        Bereken het evenwicht met een hoge macht van $M$ op je rekentoestel. Hoeveel parkeerplaatsen heeft elke vestiging op lange termijn minstens nodig?
+      antwoord: |-
+        de kolommen van $M^{50}$ zijn $\km{0{,}360 \\ 0{,}440 \\ 0{,}200}$; maal $120$ is dat $43{,}2$, $52{,}8$ en $24$: minstens $44$ plaatsen aan de luchthaven, $53$ in het centrum en $24$ aan het station
+
+- id: b4-ctx-opleiding
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toestand die je niet verlaat
+  opgave: |-
+    Een opleiding duurt twee jaar. Van de studenten in het eerste jaar ($J_1$) gaat na een jaar $70\,\%$ naar het tweede jaar, blijft $15\,\%$ zitten en stopt $15\,\%$. Van de studenten in het tweede jaar ($J_2$) behaalt $80\,\%$ het diploma ($D$), blijft $10\,\%$ zitten en stopt $10\,\%$ ($S$).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $J_1$, $J_2$, $D$, $S$. Welke toestanden verlaat je nooit meer?
+      antwoord: |-
+        $\begin{bmatrix} 0{,}15 & 0 & 0 & 0 \\ 0{,}7 & 0{,}1 & 0 & 0 \\ 0 & 0{,}8 & 1 & 0 \\ 0{,}15 & 0{,}1 & 0 & 1 \end{bmatrix}$; $D$ en $S$: in hun kolom staat een $1$ op de hoofddiagonaal
+    - opgave: |-
+        Er starten $200$ studenten. Hoe zijn ze na één en na twee jaar verdeeld?
+      antwoord: |-
+        $X_1 = \km{30 \\ 140 \\ 0 \\ 30}$, $X_2 = \km{4{,}5 \\ 35 \\ 112 \\ 48{,}5}$
+    - opgave: |-
+        Hoeveel van de $200$ studenten behalen op lange termijn een diploma? Gebruik een hoge macht van de matrix.
+      antwoord: |-
+        de derde rij, eerste kolom van $M^{30}$ is ongeveer $0{,}732$: ongeveer $146$ studenten
+
+- id: b4-leslie-vis
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lesliematrices
+  opgave: |-
+    Een fictieve vissoort leeft hoogstens drie jaar. Van de vissen in klasse 1 (0 tot 1 jaar) overleeft $20\,\%$, van klasse 2 overleeft $50\,\%$. Een vrouwtje in klasse 2 krijgt gemiddeld $4$ vrouwelijke jongen, in klasse 3 gemiddeld $6$. We tellen alleen vrouwtjes.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de lesliematrix $L$ op.
+      antwoord: |-
+        $L = \begin{bmatrix} 0 & 4 & 6 \\ 0{,}2 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$
+    - opgave: |-
+        Nu zijn er $500$, $100$ en $40$ vrouwtjes. Bereken de toestand na één en na twee jaar.
+      antwoord: |-
+        $X_1 = \km{640 \\ 100 \\ 50}$, $X_2 = \km{700 \\ 128 \\ 50}$
+    - opgave: |-
+        Waarom staan er nullen op de hoofddiagonaal en in de laatste kolom, behalve het $6$?
+      antwoord: |-
+        een vis blijft nooit in dezelfde klasse: na een jaar is hij een jaar ouder. Uit klasse 3 overleeft er niemand, want de vissen worden hoogstens drie jaar
+
+- id: b4-leslie-konijn
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lesliematrices
+  opgave: |-
+    Biologen volgen de vrouwtjes van een fictieve konijnensoort in klassen van een half jaar: $0$ tot $\frac{1}{2}$, $\frac{1}{2}$ tot $1$, $1$ tot $1\frac{1}{2}$ en $1\frac{1}{2}$ tot $2$ jaar. De lesliematrix is $L = \begin{bmatrix} 0 & 1{,}5 & 2{,}5 & 2 \\ 0{,}5 & 0 & 0 & 0 \\ 0 & 0{,}7 & 0 & 0 \\ 0 & 0 & 0{,}6 & 0 \end{bmatrix}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang duurt één stap in dit model?
+      antwoord: |-
+        een half jaar, even lang als een klasse
+    - opgave: |-
+        Welke klasse krijgt de meeste jongen? Hoeveel procent van de jongste klasse overleeft?
+      antwoord: |-
+        de derde klasse, gemiddeld $2{,}5$ jongen per half jaar; $50\,\%$
+    - opgave: |-
+        Hoeveel procent van de pasgeboren konijnen haalt de laatste klasse?
+      antwoord: |-
+        $0{,}5 \cdot 0{,}7 \cdot 0{,}6 = 0{,}21$, dus $21\,\%$
+    - opgave: |-
+        Er zijn nu $40$, $20$, $10$ en $6$ vrouwtjes. Hoeveel zijn er over een jaar?
+      antwoord: |-
+        twee stappen: $X_2 = L^2\km{40 \\ 20 \\ 10 \\ 6} = \km{77 \\ 33{,}5 \\ 14 \\ 8{,}4}$, samen $132{,}9$
+
+- id: b4-groei
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Groei op lange termijn
+  opgave: |-
+    Bereken met je rekentoestel $X_{40}$ en $X_{41}$. Groeit de populatie op lange termijn of sterft ze uit? Met hoeveel procent per jaar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $L = \begin{bmatrix} 0 & 1{,}2 & 1{,}5 \\ 0{,}6 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 100 \\ 100 \\ 100 \end{bmatrix}$
+      antwoord: |-
+        de groeifactor is ongeveer $1{,}068$: de populatie groeit, met ongeveer $6{,}8\,\%$ per jaar
+    - opgave: |-
+        $L = \begin{bmatrix} 0 & 1 & 1{,}2 \\ 0{,}3 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 300 \\ 100 \\ 50 \end{bmatrix}$
+      antwoord: |-
+        de groeifactor is ongeveer $0{,}738$: de populatie sterft uit, met ongeveer $26{,}2\,\%$ per jaar
+    - opgave: |-
+        $L = \begin{bmatrix} 0{,}2 & 1{,}6 \\ 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 100 \\ 50 \end{bmatrix}$
+      antwoord: |-
+        de groeifactor is ongeveer $1{,}000$: de populatie blijft stabiel
+
+- id: b4-vangst
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Groei op lange termijn
+  opgave: |-
+    Een fictieve vissoort heeft de lesliematrix $L = \begin{bmatrix} 0 & 1 & 5 \\ 0{,}4 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$. Vissers vangen elk jaar een deel $h$ van de vissen in klasse 3 vóór ze kuit schieten. Het vruchtbaarheidscijfer van klasse 3 wordt dan $5(1 - h)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Groeit de populatie zonder visvangst? Bereken de groeifactor met je rekentoestel.
+      antwoord: |-
+        ja: de groeifactor is ongeveer $1{,}133$
+    - opgave: |-
+        Voor welke $h$ blijft de populatie stabiel? Zoek $h$ zodat $LX = X$ een oplossing $X \neq O$ heeft. Neem $x_1 = 1$.
+      antwoord: |-
+        $x_2 = 0{,}4$ en $x_3 = 0{,}5 \cdot 0{,}4 = 0{,}2$; de eerste rij geeft $1 = 0{,}4 + 5(1 - h) \cdot 0{,}2 = 0{,}4 + (1 - h)$, dus $h = 0{,}4$
+    - opgave: |-
+        Wat gebeurt er op lange termijn als de vissers meer dan $40\,\%$ vangen?
+      antwoord: |-
+        dan krijgt een vis gemiddeld minder dan één vrouwelijk jong in zijn leven: de populatie sterft uit
+
+- id: b4-wn
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  opgave: |-
+    Waar of niet waar? Leg telkens uit, of geef een tegenvoorbeeld.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In een verbindingsmatrix staan alleen de getallen $0$ en $1$.
+      antwoord: |-
+        niet waar: zijn er twee bogen van $A$ naar $B$, dan staat er een $2$
+    - opgave: |-
+        Elke overgangsmatrix is vierkant.
+      antwoord: |-
+        waar: de kolommen en de rijen horen bij dezelfde toestanden
+    - opgave: |-
+        Een lesliematrix is ook een overgangsmatrix.
+      antwoord: |-
+        niet waar: de kolomsommen zijn meestal geen $1$; in $\begin{bmatrix} 0 & 3 \\ 0{,}5 & 0 \end{bmatrix}$ is de som van kolom 2 gelijk aan $3$
+    - opgave: |-
+        Bij een overgangsmatrix blijft het totaal van de toestandsvector gelijk.
+      antwoord: |-
+        waar: elke kolomsom is $1$, dus alles wat uit een toestand vertrekt, komt ergens aan
+    - opgave: |-
+        Staat er in een overgangsmatrix een $1$ op de hoofddiagonaal, dan verlaat je die toestand nooit meer.
+      antwoord: |-
+        waar: de rest van die kolom is dan $0$
+    - opgave: |-
+        $V^2$ telt de wegen van lengte hoogstens $2$.
+      antwoord: |-
+        niet waar: precies $2$; voor hoogstens $2$ neem je $V + V^2$
+    - opgave: |-
+        Bij een ongerichte graaf zonder lussen staan er alleen nullen op de hoofddiagonaal van $V$.
+      antwoord: |-
+        waar: een $1$ op de diagonaal zou een lus zijn
+    - opgave: |-
+        Groeit een populatie op lange termijn met factor $1{,}05$, dan groeit elke klasse met $5\,\%$ per jaar.
+      antwoord: |-
+        waar: op lange termijn ligt de verhouding tussen de klassen vast, dus groeit elke klasse even snel
+    - opgave: |-
+        Een overgangsmatrix mag een negatief element hebben, als de kolomsom $1$ blijft.
+      antwoord: |-
+        niet waar: elk element is een kans, dus ligt tussen $0$ en $1$
+    - opgave: |-
+        Is de begintoestand al het evenwicht, dan verandert de toestand nooit.
+      antwoord: |-
+        waar: $X_1 = MX_0 = X_0$, en zo verder
+    - opgave: |-
+        Op de hoofddiagonaal van een lesliematrix staan alleen nullen.
+      antwoord: |-
+        niet waar: linksboven staat het vruchtbaarheidscijfer van klasse 1, en dat kan groter dan $0$ zijn
+    - opgave: |-
+        Bevat rij $i$ van een verbindingsmatrix alleen nullen, dan komt er geen enkele boog aan in knoop $i$.
+      antwoord: |-
+        waar: rij $i$ telt de bogen die in knoop $i$ aankomen
+    - opgave: |-
+        Zijn alle vruchtbaarheidscijfers kleiner dan $1$, dan sterft de populatie uit.
+      antwoord: |-
+        niet waar: met $L = \begin{bmatrix} 0{,}5 & 0{,}9 \\ 0{,}9 & 0 \end{bmatrix}$ groeit ze: een jong krijgt gemiddeld $0{,}5 + 0{,}9 \cdot 0{,}9 = 1{,}31$ vrouwelijke jongen in zijn leven
+
+- id: b4-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  opgave: |-
+    Waar zit de fout? Verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Emiel berekent de toestand na twee stappen als $X_2 = 2MX_0$.
+      antwoord: |-
+        twee stappen is twee keer vermenigvuldigen met $M$: $X_2 = M(MX_0) = M^2X_0$
+    - opgave: |-
+        Yasmine zoekt het evenwicht van $\begin{bmatrix} 0{,}65 & 0{,}35 \\ 0{,}35 & 0{,}65 \end{bmatrix}$ uit $MX = X$ en vindt $x = y = 0$.
+      antwoord: |-
+        $(0, 0)$ voldoet, maar is geen verdeling: de aandelen moeten samen $1$ zijn. Met $y = 1 - x$: $0{,}65x + 0{,}35(1 - x) = x$, dus $x = 0{,}5$
+    - opgave: |-
+        Noor: een vruchtbaarheidscijfer is een kans, dus het kan niet groter zijn dan $1$.
+      antwoord: |-
+        het is een gemiddeld aantal jongen per dier, geen kans: $2{,}5$ kan best
+    - opgave: |-
+        Milan rekent $X_0M$ uit in plaats van $MX_0$, met $M$ een $2 \times 2$-matrix en $X_0$ een kolom.
+      antwoord: |-
+        een $2 \times 1$-matrix maal een $2 \times 2$-matrix bestaat niet; de kolom staat rechts: $MX_0$
+    - opgave: |-
+        Lena: $(V^2)_{CA} = 0$, dus je kunt niet van $A$ naar $C$.
+      antwoord: |-
+        je kunt niet in precies twee stappen van $A$ naar $C$; misschien wel rechtstreeks, of in drie stappen
+
+- id: b4-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke $2 \times 2$-overgangsmatrices hebben elke verdeling $\km{x \\ 1 - x}$ als evenwicht?
+      antwoord: |-
+        alleen $I$: met $\km{1 \\ 0}$ als evenwicht is de eerste kolom $\km{1 \\ 0}$, met $\km{0 \\ 1}$ de tweede kolom $\km{0 \\ 1}$
+    - opgave: |-
+        Neem $M = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ en $X_0 = \km{100 \\ 300}$. Wat gebeurt er op lange termijn? Heeft $M$ een evenwicht?
+      antwoord: |-
+        $X_1 = \km{300 \\ 100}$, $X_2 = X_0$: de toestand schommelt en komt nooit tot rust. Het evenwicht $\km{200 \\ 200}$ bestaat wel, maar wordt vanuit $X_0$ nooit bereikt
+    - opgave: |-
+        Geef een graaf met vier knopen waarvoor $V \neq O$ maar $V^2 = O$.
+      antwoord: |-
+        bijvoorbeeld één boog van $A$ naar $B$: er bestaat geen weg van lengte $2$
+    - opgave: |-
+        Kan een lesliematrix met twee klassen tegelijk een overgangsmatrix zijn? Wat betekent dat voor de dieren?
+      antwoord: |-
+        ja, als $v_1 + o = 1$ en $v_2 = 1$, bijvoorbeeld $\begin{bmatrix} 0{,}4 & 1 \\ 0{,}6 & 0 \end{bmatrix}$. Het totaal blijft dan gelijk: elk jaar komen er evenveel jongen bij als er dieren sterven
+
+- id: b4-bewijs
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan: is $X$ een evenwicht van $M$, dan is $X$ ook een evenwicht van $M^2$ en van $M^3$.
+      antwoord: |-
+        $M^2X = M(MX) = MX = X$, en $M^3X = M(M^2X) = MX = X$
+    - opgave: |-
+        Toon aan: zijn $X$ en $Y$ evenwichten van $M$ (met som $1$), dan is ook $\frac{1}{2}(X + Y)$ er een.
+      antwoord: |-
+        $M \cdot \frac{1}{2}(X + Y) = \frac{1}{2}(MX + MY) = \frac{1}{2}(X + Y)$, en de som van de elementen is $\frac{1}{2}(1 + 1) = 1$
+
+- id: b4-tekstV
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verbindingsmatrix
+  opgave: |-
+    Een graaf heeft de knopen $A$, $B$, $C$ (en $D$) en de gegeven bogen. Stel de verbindingsmatrix op.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $A \to B$, $B \to C$, $C \to A$, $C \to B$
+      antwoord: |-
+        $\begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}$
+    - opgave: |-
+        $A \to A$, $A \to B$, $B \to A$, $B \to C$, $C \to C$
+      antwoord: |-
+        $\begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 1 & 1 \end{bmatrix}$
+    - opgave: |-
+        $A \to B$, $A \to C$, $A \to D$, $B \to D$, $C \to D$, $D \to A$
+      antwoord: |-
+        $\begin{bmatrix} 0 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 0 \end{bmatrix}$
+    - opgave: |-
+        $A \to B$, $A \to B$, $B \to C$, $C \to D$, $D \to B$
+      antwoord: |-
+        $\begin{bmatrix} 0 & 0 & 0 & 0 \\ 2 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}$
+    - opgave: |-
+        $B \to A$, $C \to A$, $D \to A$, $A \to D$
+      antwoord: |-
+        $\begin{bmatrix} 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \end{bmatrix}$
+
+- id: b4-V2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wegen tellen
+  opgave: |-
+    Bereken $V^2$. Hoeveel wegen van lengte $2$ zijn er van de eerste naar de tweede knoop? De knopen zijn $A$, $B$, $C$ (en $D$).
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $V = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 0 \end{bmatrix}$; van $C$ naar $A$
+      antwoord: |-
+        $V^2 = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}$; $(V^2)_{AC} = 0$
+    - opgave: |-
+        $V = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 1 & 0 \\ 1 & 1 & 0 \end{bmatrix}$; van $B$ naar $A$
+      antwoord: |-
+        $V^2 = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}$; $(V^2)_{AB} = 1$
+    - opgave: |-
+        $V = \begin{bmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 1 & 0 & 0 \end{bmatrix}$; van $D$ naar $B$
+      antwoord: |-
+        $V^2 = \begin{bmatrix} 2 & 1 & 1 & 0 \\ 0 & 2 & 0 & 2 \\ 2 & 1 & 1 & 0 \\ 1 & 1 & 1 & 1 \end{bmatrix}$; $(V^2)_{BD} = 2$
+    - opgave: |-
+        $V = \begin{bmatrix} 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{bmatrix}$; van $A$ naar $D$
+      antwoord: |-
+        $V^2 = \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 \\ 1 & 2 & 1 & 0 \\ 1 & 0 & 1 & 2 \end{bmatrix}$; $(V^2)_{DA} = 1$
+
+- id: b4-ev-ctx
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Evenwicht met twee toestanden
+  opgave: |-
+    Stel de overgangsmatrix op en bereken het evenwicht.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wie vandaag de trap neemt ($T$), neemt morgen opnieuw de trap met kans $0{,}9$. Wie vandaag de lift neemt ($L$), neemt morgen de trap met kans $0{,}6$. Welk deel neemt op lange termijn de trap?
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}9 & 0{,}6 \\ 0{,}1 & 0{,}4 \end{bmatrix}$, evenwicht $X = \km{\frac{6}{7} \\ \frac{1}{7}}$: op lange termijn de trap in $\frac{6}{7} \approx 86\,\%$ van de gevallen
+    - opgave: |-
+        Een parkeerplaats die vandaag bezet is ($B$), is morgen opnieuw bezet met kans $0{,}75$. Is ze vandaag vrij ($V$), dan is ze morgen bezet met kans $0{,}4$. Op welk deel van de dagen is ze bezet?
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}75 & 0{,}4 \\ 0{,}25 & 0{,}6 \end{bmatrix}$, evenwicht $X = \km{\frac{8}{13} \\ \frac{5}{13}}$: op lange termijn bezet in $\frac{8}{13} \approx 62\,\%$ van de gevallen
+    - opgave: |-
+        Van wie vandaag met de kaart betaalt ($K$), betaalt $95\,\%$ de volgende keer opnieuw met de kaart. Van wie cash betaalt ($C$), betaalt $20\,\%$ de volgende keer met de kaart. Welk deel van de betalingen gebeurt op lange termijn met de kaart?
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}95 & 0{,}2 \\ 0{,}05 & 0{,}8 \end{bmatrix}$, evenwicht $X = \km{\frac{4}{5} \\ \frac{1}{5}}$: op lange termijn met de kaart in $\frac{4}{5} \approx 80\,\%$ van de gevallen
+    - opgave: |-
+        Een printer die vandaag werkt ($W$), is morgen defect ($D$) met kans $0{,}02$. Een defecte printer is de volgende dag hersteld met kans $0{,}5$. Op welk deel van de dagen werkt de printer?
+      antwoord: |-
+        $M = \begin{bmatrix} 0{,}98 & 0{,}5 \\ 0{,}02 & 0{,}5 \end{bmatrix}$, evenwicht $X = \km{\frac{25}{26} \\ \frac{1}{26}}$: op lange termijn werkt de printer in $\frac{25}{26} \approx 96\,\%$ van de gevallen
+
+- id: b4-leslie-op
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lesliematrices
+  opgave: |-
+    Stel de lesliematrix op van de fictieve diersoort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Twee klassen van een jaar. Van de jongen overleeft $40\,\%$. Een dier in klasse 1 krijgt gemiddeld $0{,}5$ jongen, in klasse 2 gemiddeld $2{,}5$.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}5 & 2{,}5 \\ 0{,}4 & 0 \end{bmatrix}$
+    - opgave: |-
+        Drie klassen van een jaar. Van klasse 1 overleeft $60\,\%$, van klasse 2 $80\,\%$. Alleen klasse 3 krijgt jongen: gemiddeld $3$.
+      antwoord: |-
+        $\begin{bmatrix} 0 & 0 & 3 \\ 0{,}6 & 0 & 0 \\ 0 & 0{,}8 & 0 \end{bmatrix}$
+    - opgave: |-
+        Vier klassen van een jaar, met overlevingskansen $0{,}7$, $0{,}9$ en $0{,}5$, en vruchtbaarheidscijfers $0$, $1{,}2$, $1{,}8$ en $0{,}8$.
+      antwoord: |-
+        $\begin{bmatrix} 0 & 1{,}2 & 1{,}8 & 0{,}8 \\ 0{,}7 & 0 & 0 & 0 \\ 0 & 0{,}9 & 0 & 0 \\ 0 & 0 & 0{,}5 & 0 \end{bmatrix}$
+
+- id: b4-xn
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toestanden berekenen
+  opgave: |-
+    Bereken $X_{10}$ met je rekentoestel. Rond af op één decimaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}8 & 0{,}15 \\ 0{,}2 & 0{,}85 \end{bmatrix}$, $X_0 = \begin{bmatrix} 1000 \\ 0 \end{bmatrix}$
+      antwoord: |-
+        $X_{10} = M^{10}X_0 \approx \km{436{,}3 \\ 563{,}7}$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}7 & 0{,}2 & 0{,}1 \\ 0{,}2 & 0{,}7 & 0{,}3 \\ 0{,}1 & 0{,}1 & 0{,}6 \end{bmatrix}$, $X_0 = \begin{bmatrix} 120 \\ 0 \\ 0 \end{bmatrix}$
+      antwoord: |-
+        $X_{10} = M^{10}X_0 \approx \km{43{,}3 \\ 52{,}7 \\ 24{,}0}$
+    - opgave: |-
+        $L = \begin{bmatrix} 0 & 4 & 6 \\ 0{,}2 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 500 \\ 100 \\ 40 \end{bmatrix}$
+      antwoord: |-
+        $X_{10} = L^{10}X_0 \approx \km{2161{,}8 \\ 376{,}6 \\ 163{,}6}$
+
+- id: b4-evctrl
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Evenwicht controleren
+  opgave: |-
+    Is $X$ een evenwicht van $M$? Reken $MX$ uit.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}6 & 0{,}3 \\ 0{,}4 & 0{,}7 \end{bmatrix}$, $X = \begin{bmatrix} \frac{3}{7} \\ \frac{4}{7} \end{bmatrix}$
+      antwoord: |-
+        ja: $MX = \km{\frac{3}{7} \\ \frac{4}{7}} = X$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}9 & 0{,}4 \\ 0{,}1 & 0{,}6 \end{bmatrix}$, $X = \begin{bmatrix} 0{,}8 \\ 0{,}2 \end{bmatrix}$
+      antwoord: |-
+        ja: $MX = \km{0{,}8 \\ 0{,}2} = X$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}5 & 0{,}3 \\ 0{,}5 & 0{,}7 \end{bmatrix}$, $X = \begin{bmatrix} 0{,}5 \\ 0{,}5 \end{bmatrix}$
+      antwoord: |-
+        nee: $MX = \km{0{,}4 \\ 0{,}6} \neq X$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}5 & 0{,}25 & 0{,}25 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}25 & 0{,}25 & 0{,}5 \end{bmatrix}$, $X = \begin{bmatrix} 100 \\ 100 \\ 100 \end{bmatrix}$
+      antwoord: |-
+        ja: $MX = \km{100 \\ 100 \\ 100} = X$
+    - opgave: |-
+        $M = \begin{bmatrix} 0{,}7 & 0{,}2 & 0{,}1 \\ 0{,}2 & 0{,}7 & 0{,}3 \\ 0{,}1 & 0{,}1 & 0{,}6 \end{bmatrix}$, $X = \begin{bmatrix} 40 \\ 56 \\ 24 \end{bmatrix}$
+      antwoord: |-
+        nee: $MX = \km{41{,}6 \\ 54{,}4 \\ 24} \neq X$
+
+- id: b4-ctx-spel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Toestand die je niet verlaat
+  opgave: |-
+    Een eenvoudig bordspel heeft de vakjes $0$, $1$, $2$ en de finish $F$. Je start op vakje $0$. Elke beurt gooi je een munt: bij kop zet je één stap, bij munt twee stappen. Wie voorbij de finish zou gaan, komt op $F$. Op $F$ blijf je staan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $0$, $1$, $2$, $F$.
+      antwoord: |-
+        $\begin{bmatrix} 0 & 0 & 0 & 0 \\ 0{,}5 & 0 & 0 & 0 \\ 0{,}5 & 0{,}5 & 0 & 0 \\ 0 & 0{,}5 & 1 & 1 \end{bmatrix}$
+    - opgave: |-
+        Hoe groot is de kans dat je na twee beurten op de finish staat? En na drie?
+      antwoord: |-
+        $(M^2)_{F0} = 0{,}5 \cdot 0{,}5 + 0{,}5 \cdot 1 = 0{,}75$; na drie beurten is de kans $1$
+    - opgave: |-
+        Hoeveel beurten heb je gemiddeld nodig?
+      antwoord: |-
+        in twee beurten met kans $0{,}75$, anders in drie: gemiddeld $2 \cdot 0{,}75 + 3 \cdot 0{,}25 = 2{,}25$ beurten
+
+- id: b4-ctx-internet
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toepassingen
+  opgave: |-
+    Een fictieve gemeente telt $2000$ klanten van twee internetproviders, $P$ en $Q$. Nu zijn er $1200$ klanten bij $P$. Elk jaar blijft $88\,\%$ van de klanten van $P$ bij $P$, en stapt $8\,\%$ van de klanten van $Q$ over naar $P$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de overgangsmatrix op, in de volgorde $P$, $Q$.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}88 & 0{,}08 \\ 0{,}12 & 0{,}92 \end{bmatrix}$
+    - opgave: |-
+        Hoeveel klanten heeft $P$ na één en na twee jaar?
+      antwoord: |-
+        $X_1 = \km{1120 \\ 880}$, $X_2 = \km{1056 \\ 944}$: $1120$ en $1056$
+    - opgave: |-
+        Hoeveel klanten heeft $P$ op lange termijn?
+      antwoord: |-
+        $0{,}88x + 0{,}08(1 - x) = x$, dus $x = \frac{2}{5}$: $800$ klanten
+    - opgave: |-
+        Na hoeveel jaar heeft $P$ voor het eerst minder dan $1000$ klanten? Gebruik je rekentoestel.
+      antwoord: |-
+        na $4$ jaar: $X_{4} \approx \km{963{,}8 \\ 1036{,}2}$
+
+- id: b4-leslie-vogel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Groei op lange termijn
+  opgave: |-
+    Een fictieve vogelsoort heeft twee leeftijdsklassen van een jaar. Een eenjarig vrouwtje krijgt gemiddeld $0{,}3$ vrouwelijke jongen, een ouder vrouwtje $1{,}4$. Van de eenjarigen haalt $60\,\%$ klasse 2; de vogels in klasse 2 sterven na het broedseizoen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de lesliematrix op.
+      antwoord: |-
+        $\begin{bmatrix} 0{,}3 & 1{,}4 \\ 0{,}6 & 0 \end{bmatrix}$
+    - opgave: |-
+        Er zijn nu $200$ en $100$ vrouwtjes. Bereken $X_1$ en $X_2$.
+      antwoord: |-
+        $X_1 = \km{200 \\ 120}$, $X_2 = \km{228 \\ 120}$
+    - opgave: |-
+        Met welke factor groeit de populatie op lange termijn? Gebruik je rekentoestel.
+      antwoord: |-
+        ongeveer $1{,}079$: ongeveer $7{,}9\,\%$ per jaar
+
+- id: b4-glasvezel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verbindingsmatrix
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=0.9]
+        \node[knoop] (A) at (0,2) {A};
+        \node[knoop] (B) at (0,0) {B};
+        \node[knoop] (C) at (1.6,1) {C};
+        \node[knoop] (D) at (3.2,1) {D};
+        \node[knoop] (E) at (4.6,1) {E};
+        \draw[lijn] (A) -- (B);
+        \draw[lijn] (A) -- (C);
+        \draw[lijn] (B) -- (C);
+        \draw[lijn] (C) -- (D);
+        \draw[lijn] (D) -- (E);
+      \end{tikzpicture}
+  opgave: |-
+    Vijf gebouwen van een campus zijn verbonden met glasvezelkabels, zoals in de figuur.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de verbindingsmatrix $V$ op, in de volgorde $A$ tot $E$.
+      antwoord: |-
+        $V = \begin{bmatrix} 0 & 1 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{bmatrix}$
+    - opgave: |-
+        Wat betekent de som van een rij van $V$? Welk gebouw heeft de meeste kabels?
+      antwoord: |-
+        het aantal kabels van dat gebouw; $C$ heeft er $3$
+    - opgave: |-
+        Een signaal gaat van $A$ naar $E$. Hoeveel wegen van lengte $3$ zijn er? En van lengte $2$?
+      antwoord: |-
+        $(V^3)_{EA} = 1$ ($A$, $C$, $D$, $E$) en $(V^2)_{EA} = 0$
+
+- id: b4-denk2
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Alle kolommen van een overgangsmatrix $M$ zijn dezelfde kolom $K$. Toon aan dat $K$ het evenwicht is en dat $M^2 = M$. Wat betekent dat?
+      antwoord: |-
+        $MK$ is $K$ maal de som van de elementen van $K$, en die som is $1$: $MK = K$. Elke kolom van $M^2$ is $M$ maal een kolom $K$, dus weer $K$. De toestand van morgen hangt niet af van die van vandaag: na één stap zit je al in het evenwicht
+    - opgave: |-
+        In een graaf met vier knopen is elk paar verschillende knopen in beide richtingen verbonden, zonder lussen. Hoeveel wegen van lengte $2$ zijn er tussen twee verschillende knopen? En van een knoop naar zichzelf?
+      antwoord: |-
+        tussen twee verschillende knopen $2$ (via een van de twee andere knopen), naar zichzelf $3$
+    - opgave: |-
+        Wat telt de som van alle elementen van $V$? En die van $V^2$?
+      antwoord: |-
+        het aantal bogen; het aantal wegen van lengte $2$

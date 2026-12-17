@@ -1,0 +1,415 @@
+%----------------------------------------------------------------------------------------
+% BOOMDIAGRAMMEN. Alle opgaven zijn eigen werk.
+%
+% Alleen voor de dubbele finaliteit (pakket 5-8): hoofdstuk 2 van hun handboek Kansrekenen. De doorstroom
+% (pakket 1-4) heeft in de plaats 02-voorwaardelijke-kans.tex; D/A ziet geen voorwaardelijke kans met de
+% definitie, geen totale kans en geen wet van Bayes (leerplan D/A). Sectie 3 (2.3 in het boek) is een Extra voor GO! (pakket 6 en 8).
+%
+% Opbouw: Probleem, Start, leerstof (uitleg, voorbeeld, theorie, werkwijze, korte oefening), en op een
+% nieuwe pagina de Opdrachten (door elkaar, stijgende moeilijkheid, eigen opdrachten per pakket), Test jezelf
+% en de Praktijkopdracht per pakket. Geen Koppel. Labels van dit hoofdstuk beginnen met hb-.
+%----------------------------------------------------------------------------------------
+
+\mychapter{2}{Boomdiagrammen}
+
+\begin{probleem}
+In de koelcel van een ziekenhuisapotheek liggen vaccins. Ze worden onbruikbaar als het er warmer wordt dan $8\,^\circ$C. Daarom hangt er een temperatuuralarm. Volgens de fabrikant gaat zo'n alarm bij een storing af in 96~\% van de gevallen. De apotheker wil dat de kans dat bij een storing \textit{geen enkel} alarm afgaat, kleiner is dan 1 op 10\,000. Hoeveel alarmen moet ze ophangen, als de alarmen los van elkaar werken? Een collega zegt: \textit{twee alarmen van 96~\% geven samen 192~\%, dus twee is ruim genoeg.} Klopt dat?
+\end{probleem}
+
+\lkr{\doelen{\alleenvoor{5}{10}\alleenvoor{6,8}{19}\alleenvoor{7}{13}}, het deel over boomdiagrammen: kansen bepalen met een boomdiagram, met de productregel langs een pad, de somregel over paden en de complementregel, en het verband met de relatieve frequentie via een simulatie. Volgens de wenken blijven de berekeningen eenvoudig: geen combinaties, geen voorwaardelijke kans met de definitie, geen totale kans en geen wet van Bayes. Een vraag als \textit{welk deel van de positieve tests is terecht?} (sectie 2.1.3) lossen leerlingen op met aantallen in een boomdiagram en de wet van Laplace, zonder formule. Het sluit aan bij de 2de graad, waar leerlingen telproblemen oplosten met boom- en venndiagrammen.\alleenvoor{6,8}{ Sectie 2.3 is een Extra: tellen zonder herhaling en kansen uit een kruistabel. Het KOV-leerplan vraagt het niet; voor GO! hoort het bij de leerstof van de STEM-richtingen en van Biotechnologische en chemische technieken (eigen doelen bij WD3\_06.03). Kies je het niet, sla dan sectie 2.3, opdrachten \ref{oef:hb-o26} en \ref{oef:hb-o27} en testvragen \ref{oef:hb-t6} en \ref{oef:hb-t7} over.}}
+
+\lkr{\textbf{Link met de praktijkvakken.} Een boomdiagram is het gereedschap van wie met risico's werkt: de kwaliteitscontrole in een productielijn of een veiling, de betrouwbaarheid van een installatie met reserveonderdelen (elektro, ICT, koeling), een screening in de zorg, de opslag in tennis of een toernooi (sport), het klikgedrag bij een advertentie (crossmedia), een kruising of een contaminatie in het labo. Laat leerlingen telkens zeggen of de stappen elkaar beïnvloeden (zonder teruglegging) of niet (los van elkaar). De eigen opdrachten en de Praktijkopdracht verschillen per pakket. \textbf{Differentiatie.} Wie vlot werkt, controleert een berekening met een simulatie op een rekenblad; wie moeilijk start, rekent eerst met aantallen (1000 stuks) in plaats van met kansen.}
+
+In hoofdstuk 1 berekende je kansen in één stap: één worp, één bol uit een bak. Maar veel situaties hebben meer stappen na elkaar: een product gaat door twee machines, een technieker neemt twee onderdelen uit een doos, een zaadje kiemt of niet in elk van twee potjes. Een boomdiagram zet die stappen overzichtelijk na elkaar. In dit hoofdstuk leer je met twee regels kansen berekenen in een boom: vermenigvuldigen langs een pad en optellen over paden. Daarmee bereken je ook hoe betrouwbaar een toestel met een reserve is.
+
+\begin{oefeningen}[Start]
+\oef{hb-start-1}
+
+\oef{hb-verken}
+\end{oefeningen}
+
+\lkr{Laat oefening \ref{oef:hb-verken} maken vóór de uitleg. Met aantallen zien leerlingen zelf dat een deel van een deel een product is: $90~\%$ van $95~\%$ is $0{,}9 \cdot 0{,}95$. Zo is de productregel geen nieuwe afspraak, maar iets wat ze al kennen.}
+
+%========================================================================================
+\section{Kansen in een boomdiagram}
+
+\subsection{De kans op een pad}
+
+Hoe groot is de kans dat twee dingen na elkaar gebeuren? In de Verken rekende je met aantallen: eerst 90~\% van de flessen, dan 95~\% daarvan. Met kansen gaat het net zo. Neem een voorbeeld waarbij de tweede stap afhangt van de eerste.
+
+\voorbeeld{}{In een doos zitten 12 zekeringen, waarvan 2 defect zijn. Een technieker neemt er lukraak twee na elkaar uit. Wat is de kans dat beide goed zijn?\label{vb:hb-pad}}{%
+\uitleg{De eerste zekering is goed ($G$) of defect ($D$). Na de eerste blijven er nog 11 over, en hoeveel daarvan goed zijn, hangt af van de eerste. Die kansen zetten we op de takken van een boom.}
+\naast{\begin{stappenvrij}{4.5cm}{3.9cm}
+P(G) = \frac{10}{12} & 10 van de 12 zijn goed. \\[2.5ex]
+\text{daarna } G: \frac{9}{11} & Nog 9 goede van de 11. \\[2.5ex]
+P(GG) = \frac{10}{12} \cdot \frac{9}{11} = \frac{90}{132} & Vermenigvuldig langs het pad. \\[2.5ex]
+= \frac{15}{22} \approx 0{,}682 & Ongeveer 68~\%.
+\end{stappenvrij}}{\begin{tikzpicture}[x=1.5cm,y=.56cm]
+  \node[blad] (s) at (0,0) {};
+  \node[blad] (g) at (1,1.8) {$G$}; \node[blad] (d) at (1,-1.8) {$D$};
+  \draw[tak] (s) -- node[kanslabel,above left] {$\frac{10}{12}$} (g); \draw[tak] (s) -- node[kanslabel,below left] {$\frac{2}{12}$} (d);
+  \node[blad] (gg) at (2,2.7) {$G$}; \node[blad] (gd) at (2,.9) {$D$};
+  \node[blad] (dg) at (2,-.9) {$G$}; \node[blad] (dd) at (2,-2.7) {$D$};
+  \draw[tak,very thick] (s) -- (g) -- (gg);
+  \draw[tak] (g) -- node[kanslabel,above] {$\frac{9}{11}$} (gg); \draw[tak] (g) -- node[kanslabel,below] {$\frac{2}{11}$} (gd);
+  \draw[tak] (d) -- node[kanslabel,above] {$\frac{10}{11}$} (dg); \draw[tak] (d) -- node[kanslabel,below] {$\frac{1}{11}$} (dd);
+\end{tikzpicture}}}
+
+Waarom een product? Bij 132 keer twee zekeringen nemen, is de eerste ongeveer 110 keer goed (dat is $\frac{10}{12}$ van 132), en van die 110 keer is de tweede ongeveer 90 keer goed ($\frac{9}{11}$ van 110). Een deel van een deel is een product.
+
+\begin{theorie}
+\begin{stelling}{Productregel}
+In een boomdiagram staat op elke tak de kans op die stap, als je weet wat er ervoor gebeurde. De kans op een pad is het product van de kansen op de takken van dat pad:
+
+\vspace{1mm}
+\qquad $\formule{P(\text{eerst } A \text{, dan } B) = P(A) \cdot P(B \text{ als } A \text{ al gebeurd is})}$
+\end{stelling}
+\end{theorie}
+
+\begin{werkwijze}
+Teken een tak voor elke mogelijke uitkomst van de eerste stap, en vanuit elk eindpunt de takken van de volgende stap. Zet op elke tak de kans, rekening houdend met wat er al gebeurde: wat blijft er over? Vermenigvuldig langs het pad dat je zoekt. Rond pas op het einde af.
+\end{werkwijze}
+
+\nujij{Wat is de kans dat de technieker twee defecte zekeringen neemt?}{Het onderste pad: $\frac{2}{12} \cdot \frac{1}{11} = \frac{2}{132} = \frac{1}{66} \approx 0{,}015$, ongeveer $1{,}5$~\%.}
+
+\begin{oefeningen}
+\oef{hb-pad}
+\end{oefeningen}
+
+\needspace{16\baselineskip}
+\subsection{Meerdere paden}
+
+En als je iets zoekt dat langs meer dan één pad kan gebeuren? Bij de zekeringen kan \textit{precies één defecte} op twee manieren: eerst de defecte, of eerst de goede.
+
+\voorbeeld{}{De technieker neemt weer lukraak twee zekeringen uit de doos met 12, waarvan 2 defect zijn. Wat is de kans dat hij precies één defecte zekering neemt?\label{vb:hb-paden}}{%
+\uitleg{Twee paden van de boom van voorbeeld \ref{vb:hb-pad} horen erbij: $GD$ en $DG$. Ze kunnen niet allebei gebeuren, dus we tellen hun kansen op.}
+\begin{stappenbreed}
+P(GD) = \frac{10}{12} \cdot \frac{2}{11} = \frac{20}{132} & Eerst goed, dan defect. \\[2.5ex]
+P(DG) = \frac{2}{12} \cdot \frac{10}{11} = \frac{20}{132} & Eerst defect, dan goed. \\[2.5ex]
+P(\text{precies één defect}) = \frac{20 + 20}{132} = \frac{40}{132} = \frac{10}{33} \approx 0{,}303 & Twee paden: optellen.
+\end{stappenbreed}
+Controle: de vier paden samen geven $\frac{90 + 20 + 20 + 2}{132} = 1$.}
+
+\begin{theorie}
+\begin{stelling}{Somregel voor paden}
+Leiden meerdere paden naar wat je zoekt, dan tel je de kansen van die paden op. De kansen van alle paden samen zijn 1.
+\end{stelling}
+\end{theorie}
+
+De paden van een boom sluiten elkaar uit: er gebeurt altijd precies één ervan. Daarom mag je optellen, zoals bij de somregel voor onverenigbare gebeurtenissen uit hoofdstuk 1. Dat alle paden samen 1 geven, is een snelle controle op je boom.
+
+\begin{oefeningen}
+\oef{hb-paden}
+\end{oefeningen}
+
+\needspace{16\baselineskip}
+\subsection{Rekenen met aantallen}
+
+Vaak krijg je percentages, en is de vraag \textit{hoeveel} of \textit{welk deel van}. Dan is het eenvoudiger om in de boom met aantallen te rekenen: kies een rond aantal, en neem bij elke tak het percentage van het aantal ervoor.
+
+\voorbeeld{}{Een sorteermachine in een fruitveiling zoekt appels met een rotte plek. 10~\% van de appels heeft zo'n plek. De machine haalt 90~\% van de appels met een plek eruit, maar ook 5~\% van de appels zonder plek. Hoeveel appels van een partij van 2000 haalt de machine eruit? Welk deel daarvan heeft echt een plek?\label{vb:hb-aantallen}}{%
+\uitleg{We rekenen met 2000 appels: eerst met of zonder plek, dan eruit of niet. De vraag \textit{welk deel} gaat alleen over de appels die eruit gaan, dus we delen door dat aantal.}
+\naast[5.3cm]{\begin{stappenvrij}{4.4cm}{4.6cm}
+2000 \cdot 0{,}10 = 200 & Appels met een plek. \\[1ex]
+200 \cdot 0{,}90 = 180 & Daarvan eruit. \\[1ex]
+1800 \cdot 0{,}05 = 90 & Zonder plek, toch eruit. \\[1ex]
+180 + 90 = 270 & Alle appels die eruit gaan. \\[1ex]
+\frac{180}{270} = \frac23 \approx 67~\% & Deel met een plek (Laplace).
+\end{stappenvrij}}{\begin{tikzpicture}[x=1.85cm,y=.55cm]
+  \node[blad] (s) at (0,0) {2000};
+  \node[blad] (p) at (1,1.7) {200}; \node[blad] (n) at (1,-1.7) {1800};
+  \draw[tak] (s) -- node[kanslabel,above left] {plek} (p); \draw[tak] (s) -- node[kanslabel,below left] {geen} (n);
+  \node[blad] (pe) at (2,2.6) {180}; \node[blad] (pb) at (2,.8) {20};
+  \node[blad] (ne) at (2,-.8) {90}; \node[blad] (nb) at (2,-2.6) {1710};
+  \draw[tak] (p) -- node[kanslabel,above] {eruit} (pe); \draw[tak] (p) -- (pb);
+  \draw[tak] (n) -- node[kanslabel,above] {eruit} (ne); \draw[tak] (n) -- (nb);
+\end{tikzpicture}}
+Een derde van de appels die eruit gaan, is dus gaaf: veel meer dan je bij \textit{5~\% vergissingen} zou denken. Dat komt omdat er veel meer gave appels zijn dan rotte.}
+
+\begin{werkwijze}
+Kies een rond aantal (100, 1000, 10\,000). Vermenigvuldig bij elke tak het aantal ervoor met het percentage op de tak. Tel de eindpunten op die bij de vraag horen. Bij \textit{welk deel van \ldots}: deel door het aantal van de groep waarover de vraag gaat, niet door het totaal.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{hb-aantallen}
+\end{oefeningen}
+
+%========================================================================================
+\section{Herhalen en betrouwbaarheid}
+
+\subsection{Stappen die elkaar niet beïnvloeden}
+
+Wanneer verandert de eerste stap niets aan de tweede? Bij de zekeringen veranderde de doos na de eerste trekking. Maar twee zaadjes in twee potjes, twee alarmen met een eigen batterij of twee worpen met een dobbelsteen hebben niets met elkaar te maken. Zulke stappen heten \textbf{onafhankelijk}. In de boom staan dan bij elke stap dezelfde kansen.
+
+\voorbeeld{}{Een tuinder zaait in elk potje twee zaadjes. Een zaadje kiemt met kans $0{,}85$, los van het andere. Wat is de kans dat beide zaadjes kiemen? En dat geen enkel zaadje kiemt?\label{vb:hb-zaad}}{%
+\uitleg{Het ene zaadje verandert niets aan het andere: bij de tweede stap staan dezelfde kansen als bij de eerste, $0{,}85$ voor kiemen ($K$) en $0{,}15$ voor niet kiemen ($N$).}
+\naast[4.4cm]{\begin{stappenvrij}{4.8cm}{4.6cm}
+P(KK) = 0{,}85 \cdot 0{,}85 = 0{,}7225 & Het bovenste pad: ongeveer 72~\%. \\[1.5ex]
+P(NN) = 0{,}15 \cdot 0{,}15 = 0{,}0225 & Het onderste pad: ongeveer 2~\%.
+\end{stappenvrij}}{\begin{tikzpicture}[x=1.5cm,y=.5cm]
+  \node[blad] (s) at (0,0) {};
+  \node[blad] (k) at (1,1.7) {$K$}; \node[blad] (n) at (1,-1.7) {$N$};
+  \draw[tak] (s) -- node[kanslabel,above left] {$0{,}85$} (k); \draw[tak] (s) -- node[kanslabel,below left] {$0{,}15$} (n);
+  \node[blad] (kk) at (2,2.6) {$K$}; \node[blad] (kn) at (2,.8) {$N$};
+  \node[blad] (nk) at (2,-.8) {$K$}; \node[blad] (nn) at (2,-2.6) {$N$};
+  \draw[tak] (k) -- node[kanslabel,above] {$0{,}85$} (kk); \draw[tak] (k) -- node[kanslabel,below] {$0{,}15$} (kn);
+  \draw[tak] (n) -- node[kanslabel,above] {$0{,}85$} (nk); \draw[tak] (n) -- node[kanslabel,below] {$0{,}15$} (nn);
+\end{tikzpicture}}}
+
+\begin{theorie}
+Twee stappen zijn \textbf{\textcolor{accent}{onafhankelijk}} als de uitkomst van de ene niets verandert aan de kansen van de andere. Dan vermenigvuldig je gewoon de twee kansen:
+
+\vspace{1mm}
+\qquad $\formule{P(A \text{ en } B) = P(A) \cdot P(B)}$
+\end{theorie}
+
+Kijk bij elke situatie of de stappen elkaar beïnvloeden. Neem je iets weg zonder het terug te leggen, dan verandert er iets: niet onafhankelijk. Werken twee toestellen elk op hun eigen manier, dan zijn ze onafhankelijk. Hangen ze aan dezelfde stroomkabel, dan niet: valt de stroom uit, dan vallen ze samen uit.
+
+\begin{oefeningen}
+\oef{hb-onafh}
+\end{oefeningen}
+
+\needspace{16\baselineskip}
+\subsection{Minstens één}
+
+Hoe groot is de kans dat er minstens één keer iets misgaat? \textit{Minstens één} heeft veel paden: precies één keer, precies twee keer, \ldots{} Het tegendeel, \textit{geen enkele keer}, is maar één pad. Daarom gebruik je de complementregel uit hoofdstuk 1.
+
+\voorbeeld{}{Bij een webshop komt 2~\% van de pakjes beschadigd aan, onafhankelijk van elkaar. Een klant bestelt dit jaar 5 pakjes. Wat is de kans dat minstens één pakje beschadigd aankomt?\label{vb:hb-minstens}}{%
+\uitleg{Het tegendeel is \textit{geen enkel pakje beschadigd}: vijf keer na elkaar in orde, met kans $0{,}98$ per pakje.}
+\begin{stappenbreed}
+P(\text{geen enkel}) = 0{,}98^5 \approx 0{,}904 & Het pad \textit{in orde, in orde, \ldots}: vijf keer $0{,}98$. \\[1ex]
+P(\text{minstens één}) = 1 - 0{,}98^5 \approx 0{,}096 & De complementregel: ongeveer $9{,}6$~\%.
+\end{stappenbreed}
+Wie $5 \cdot 2~\% = 10~\%$ rekent, zit er hier niet ver naast, maar de redenering klopt niet: met 60 pakjes zou ze $120~\%$ geven. Met de complementregel is het $1 - 0{,}98^{60} \approx 0{,}70$.}
+
+\begin{werkwijze}
+Bij \textit{minstens één}: bereken de kans op \textit{geen enkele}. Bij onafhankelijke stappen is dat één pad: vermenigvuldig de kansen. Trek die kans af van 1.
+\end{werkwijze}
+
+Je kunt zo'n kans ook controleren met een \textbf{simulatie} op een rekenblad. \texttt{ASELECT()} geeft een willekeurig getal tussen 0 en 1, dus de formule
+\[\texttt{=ALS(ASELECT()<0,02;1;0)}\]
+geeft 1 met kans $0{,}02$ (beschadigd) en anders 0.
+
+\begin{werkwijze}
+Zet in B2 tot F2 de formule \texttt{=ALS(ASELECT()<0,02;1;0)}: vijf pakjes. Zet in G2 \texttt{=ALS(SOM(B2:F2)>0;1;0)}: 1 als minstens één pakje beschadigd is. Kopieer de rij naar beneden tot rij 1001: 1000 klanten. \texttt{=GEMIDDELDE(G2:G1001)} is de relatieve frequentie. Ze ligt dicht bij $0{,}096$, en hoe meer rijen, hoe dichter. In een Engelstalig rekenblad: \texttt{IF}, \texttt{RAND}, \texttt{SUM} en \texttt{AVERAGE}.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{hb-minstens}
+
+\oef{hb-simulatie}
+\end{oefeningen}
+
+\needspace{16\baselineskip}
+\subsection{In serie en parallel}
+
+Hoe betrouwbaar is een toestel dat uit onderdelen bestaat? Elk onderdeel werkt met een bepaalde kans, los van de andere. Hoe ze samenwerken, bepaalt de kans dat het geheel werkt. Er zijn twee eenvoudige manieren.
+
+\figuren{\begin{tikzpicture}[font=\small]
+  \draw[grijs,thick] (-.4,0) -- (0,0); \draw[accent,thick,fill=accent!12] (0,-.3) rectangle (1,.3); \node at (.5,0) {$A$};
+  \draw[grijs,thick] (1,0) -- (1.5,0); \draw[accent,thick,fill=accent!12] (1.5,-.3) rectangle (2.5,.3); \node at (2,0) {$B$};
+  \draw[grijs,thick] (2.5,0) -- (2.9,0);
+  \node[below] at (1.25,-.45) {in serie};
+\end{tikzpicture}\qquad\qquad
+\begin{tikzpicture}[font=\small]
+  \draw[grijs,thick] (-.4,0) -- (0,0) -- (0,.5) -- (.5,.5); \draw[grijs,thick] (0,0) -- (0,-.5) -- (.5,-.5);
+  \draw[accent,thick,fill=accent!12] (.5,.2) rectangle (1.5,.8); \node at (1,.5) {$A$};
+  \draw[accent,thick,fill=accent!12] (.5,-.8) rectangle (1.5,-.2); \node at (1,-.5) {$B$};
+  \draw[grijs,thick] (1.5,.5) -- (2,.5) -- (2,-.5) -- (1.5,-.5); \draw[grijs,thick] (2,0) -- (2.4,0);
+  \node[below] at (1,-.95) {parallel};
+\end{tikzpicture}}
+
+Staan $A$ en $B$ \textit{in serie}, dan werkt het geheel alleen als $A$ en $B$ allebei werken, zoals twee lampjes in een oud snoer kerstverlichting. Staan ze \textit{parallel}, dan werkt het geheel als minstens één van beide werkt: de ene is een reserve voor de andere.
+
+\begin{theorie}
+Werken de onderdelen onafhankelijk van elkaar, dan is
+
+\vspace{1mm}
+\qquad in serie: \quad $\formule{P(\text{geheel werkt}) = P(A \text{ werkt}) \cdot P(B \text{ werkt})}$
+
+\vspace{1mm}
+\qquad parallel: \quad $\formule{P(\text{geheel werkt}) = 1 - P(A \text{ faalt}) \cdot P(B \text{ faalt})}$
+\end{theorie}
+
+De regel voor parallel is de complementregel: het geheel faalt alleen als $A$ en $B$ allebei falen.
+
+\voorbeeld{}{De koeling van een serverruimte gebeurt met een koelunit. Die werkt alleen als de ventilator en de compressor allebei werken. Op een dag werkt de ventilator met kans $0{,}97$ en de compressor met kans $0{,}98$, los van elkaar. Wat is de kans dat een koelunit een dag werkt? Er staan twee zulke units parallel. Wat is de kans dat er op een dag minstens één werkt?\label{vb:hb-serie}}{%
+\uitleg{Ventilator en compressor staan in serie: vermenigvuldig de kansen dat ze werken. De twee units staan parallel: het geheel faalt alleen als beide units falen.}
+\begin{stappenbreed}
+P(\text{unit werkt}) = 0{,}97 \cdot 0{,}98 = 0{,}9506 & In serie. \\[1ex]
+P(\text{unit faalt}) = 1 - 0{,}9506 = 0{,}0494 & Het complement. \\[1ex]
+P(\text{koeling werkt}) = 1 - 0{,}0494^2 \approx 0{,}9976 & Parallel: beide units moeten falen.
+\end{stappenbreed}
+Met één unit faalt de koeling op ongeveer 5 van de 100 dagen, met twee op ongeveer 1 van de 400 dagen.}
+
+\begin{oefeningen}
+\oef{hb-serie}
+\end{oefeningen}
+
+\needspace{12\baselineskip}
+\subsection{Terug naar het probleem}
+
+\voorbeeld{}{Terug naar het probleem. In de koelcel van een ziekenhuisapotheek liggen vaccins, die onbruikbaar worden boven $8\,^\circ$C. Een temperatuuralarm gaat bij een storing af in 96~\% van de gevallen. De apotheker wil dat de kans dat bij een storing geen enkel alarm afgaat, kleiner is dan 1 op 10\,000. Hoeveel alarmen moet ze ophangen, als de alarmen los van elkaar werken? Een collega zegt: \textit{twee alarmen van 96~\% geven samen 192~\%, dus twee is ruim genoeg.} Klopt dat?\label{vb:hb-terug}}{%
+\uitleg{De alarmen staan als het ware parallel: het gaat mis als ze allemaal zwijgen. Een alarm zwijgt met kans $1 - 0{,}96 = 0{,}04$, los van de andere. We vermenigvuldigen dus de kansen op zwijgen en vergelijken met $\frac{1}{10\,000} = 0{,}0001$.}
+\begin{stappenbreed}
+\text{1 alarm: } 0{,}04 & Te groot: 4 op 100. \\[1ex]
+\text{2 alarmen: } 0{,}04^2 = 0{,}0016 & Nog altijd 16 op 10\,000. \\[1ex]
+\text{3 alarmen: } 0{,}04^3 = 0{,}000\,064 & Kleiner dan $0{,}0001$.
+\end{stappenbreed}
+De apotheker hangt dus drie alarmen op. De collega vergist zich op twee manieren: een kans is nooit meer dan 100~\%, en je mag de kansen niet optellen, want twee alarmen kunnen allebei afgaan. Bij twee alarmen gaat er met kans $1 - 0{,}0016 = 0{,}9984$ minstens één af: goed, maar niet goed genoeg. Let ook op de voorwaarde \textit{los van elkaar}: hangen de alarmen aan dezelfde stroomkring, dan vallen ze bij een stroomonderbreking samen uit, en helpt een derde alarm weinig.}
+
+\begin{alleenvoor}{6,8}
+%========================================================================================
+\section{Extra: tellen zonder herhaling en kruistabellen}
+
+\lkr{Dit Extra staat niet in het KOV-leerplan D/A. Voor GO! hoort het bij de leerstof (eigen doelen bij WD3\_06.03: telproblemen zonder herhaling en kansen uit een kruistabel).}
+
+\subsection{Tellen zonder herhaling}
+
+Hoeveel codes zijn er als geen cijfer twee keer mag voorkomen? In de 2de graad telde je met een boomdiagram: bij elke stap een aantal takken, en het aantal paden is het product. Zonder herhaling heeft elke volgende stap een tak minder.
+
+\voorbeeld{}{Een bedrijf geeft elke werknemer een badgecode van 4 verschillende cijfers (0 tot 9, geen cijfer twee keer). Hoeveel codes zijn er? Wat is de kans dat iemand met één gok de code van een collega raadt?\label{vb:hb-tellen}}{%
+\uitleg{Voor het eerste cijfer zijn er 10 mogelijkheden, voor het tweede nog 9 (het eerste mag niet meer), en zo verder. De volgorde telt: 1234 is een andere code dan 4321.}
+\begin{stappenbreed}
+10 \cdot 9 \cdot 8 \cdot 7 = 5040 & Vier stappen, telkens een mogelijkheid minder. \\[1ex]
+P(\text{juist}) = \frac{1}{5040} \approx 0{,}0002 & Laplace: alle codes even waarschijnlijk.
+\end{stappenbreed}}
+
+\begin{theorie}
+Kies je $k$ keer na elkaar uit $n$ mogelijkheden, zonder herhaling, en telt de volgorde, dan is het aantal mogelijkheden
+
+\vspace{1mm}
+\qquad $\formule{n \cdot (n - 1) \cdot (n - 2) \cdot \ldots}$ \quad ($k$ factoren)
+
+\vspace{1mm}
+Zet je alle $n$ in een volgorde, dan is het aantal $\formule{n! = n \cdot (n - 1) \cdot \ldots \cdot 2 \cdot 1}$ ($n$ \textit{faculteit}, op het rekentoestel \texttt{!}).
+\end{theorie}
+
+\begin{oefeningen}
+\oef{hb-tellen}
+\end{oefeningen}
+
+\needspace{16\baselineskip}
+\subsection{Kansen uit een kruistabel}
+
+Een kruistabel telt een groep volgens twee kenmerken tegelijk, zoals de tabel met bloembollen in hoofdstuk 1. Wat verandert er als je al iets weet, bijvoorbeeld dat een stuk van de nachtploeg komt?
+
+\voorbeeld{}{Een fabriek telde in een week de stukken van de dag- en de nachtploeg. Wat is de kans dat een stuk defect is? Wat is de kans dat een stuk van de nachtploeg defect is? En de kans dat een defect stuk van de nachtploeg komt?\label{vb:hb-kruistabel}}{%
+\uitleg{Bij de eerste vraag tellen alle 5000 stukken mee. Weet je dat het stuk van de nachtploeg komt, dan telt alleen die rij. Weet je dat het defect is, dan telt alleen die kolom.}
+\figuren{\renewcommand{\arraystretch}{1.25}\begin{tabular}{l|cc|c}
+ & goed & defect & totaal \\ \hline
+dagploeg & 2910 & 90 & 3000 \\
+nachtploeg & 1925 & 75 & 2000 \\ \hline
+totaal & 4835 & 165 & 5000
+\end{tabular}}
+\begin{stappenbreed}
+\frac{165}{5000} = 0{,}033 & Alle stukken: $3{,}3$~\% defect. \\[2.5ex]
+\frac{75}{2000} = 0{,}0375 & Alleen de rij nachtploeg: $3{,}75$~\%. \\[2.5ex]
+\frac{75}{165} \approx 0{,}455 & Alleen de kolom defect: ongeveer $45{,}5$~\%.
+\end{stappenbreed}
+De nachtploeg maakt iets meer defecte stukken (3,75~\% tegen 3~\% bij de dagploeg). Toch komt minder dan de helft van de defecte stukken van de nachtploeg, omdat die minder stukken maakt.}
+
+\begin{werkwijze}
+Bepaal eerst over welke groep de vraag gaat: de hele tabel, een rij of een kolom. Deel het gunstige aantal door het totaal van die groep.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{hb-kruistabel}
+\end{oefeningen}
+\end{alleenvoor}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{hb-o1}
+
+\oef{hb-o2}
+
+\oef{hb-o3}
+
+\needspace{14\baselineskip}
+\oef{hb-o4}
+
+\oef{hb-o5}
+
+\oef{hb-o6}
+
+\oef{hb-o7}
+
+\oef{hb-o11}
+
+\oef{hb-o20}
+
+\oef{hb-o21}
+
+\oef{hb-o22}
+
+\oef{hb-o23}
+
+\oef{hb-o24}
+
+\oef{hb-o25}
+
+\oef{hb-o26}
+
+\oef{hb-o27}
+
+\oef{hb-o28}
+
+\oef{hb-o29}
+
+\oef{hb-o30}
+
+\oef{hb-o32}
+
+\oef{hb-o33}
+
+\oef{hb-o34}
+
+\oef{hb-o8}
+
+\oef{hb-o9}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{hb-t1}
+
+\oef{hb-t2}
+
+\oef{hb-t3}
+
+\oef{hb-t4}
+
+\oef{hb-t5}
+
+\oef{hb-t6}
+
+\oef{hb-t7}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:hb-t1}{vb:hb-paden}{oef:hb-pad}%
+  \fv{oef:hb-t2}{vb:hb-paden}{oef:hb-paden}%
+  \fv{oef:hb-t3}{vb:hb-minstens}{oef:hb-minstens}%
+  \fv{oef:hb-t4}{vb:hb-serie}{oef:hb-serie}%
+  \fv{oef:hb-t5}{vb:hb-aantallen}{oef:hb-aantallen}%
+  \alleenvoor{6,8}{\fv{oef:hb-t6}{vb:hb-tellen}{oef:hb-tellen}%
+  \fv{oef:hb-t7}{vb:hb-kruistabel}{oef:hb-kruistabel}}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: hoe je een boomdiagram tekent en welke kansen op de takken staan, de productregel en de somregel voor paden met een voorbeeld, hoe je met aantallen in een boom rekent, wat onafhankelijk betekent, hoe je de kans op \textit{minstens één} berekent, de regels voor in serie en parallel met een voorbeeld uit je eigen richting, en hoe je een kans controleert met een simulatie\alleenvoor{6,8}{ (en, als je het Extra deed, hoe je telt zonder herhaling en een kans uit een kruistabel haalt)}. Vergelijk daarna met de kaders.
+\fi
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Praktijkopdracht}
+
+\lkr{De praktijkopdracht gebruikt de leerstof van het hele handboek: een kans schatten met een relatieve frequentie en een verwacht aantal (hoofdstuk 1), een boomdiagram met de productregel en de complementregel (hoofdstuk 2), en een simulatie op een rekenblad. Laat ze in groepjes maken, over twee lestijden, en laat elke groep haar advies kort voorstellen.\alleenvoor{5}{ Heeft de school een serre of een tuin, laat de leerlingen dan zelf een kiemproef doen en hun eigen kiemkracht gebruiken.}\alleenvoor{6}{ Laat de groepen de faalkansen zelf opzoeken in een technische fiche (vaak als MTBF, de gemiddelde tijd tussen twee storingen); de werkwijze blijft dezelfde.}\alleenvoor{7}{ Wie toegang heeft tot de statistieken van een eigen sociale-mediapagina of website, kan echte cijfers gebruiken.}\alleenvoor{8}{ Wie in het labo een kruising of een telproef (bijvoorbeeld met maïskolven) kan doen, gebruikt de eigen tellingen.}}
+
+\begin{oefeningen}
+\oef{hb-praktijk}
+\end{oefeningen}

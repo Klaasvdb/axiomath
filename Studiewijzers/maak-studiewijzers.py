@@ -3,6 +3,7 @@ hoofdstuk een studiewijzer, les per les. Uitvoeren vanuit de hoofdmap van de rep
 
     python Studiewijzers/maak-studiewijzers.py              alles: bouwt wat ontbreekt, maakt de PDF's en controleert
     python Studiewijzers/maak-studiewijzers.py --schat      schat de lestijden opnieuw en schrijft ze in lestijden.yaml
+    python Studiewijzers/maak-studiewijzers.py --schat-nieuw   schat alleen pakketten zonder lestijden (de rest blijft)
     python Studiewijzers/maak-studiewijzers.py --alleen 3/KOV/Latijn-Wetenschappen    één richting (graad/koepel/richting)
     python Studiewijzers/maak-studiewijzers.py --controleer alleen de controles, zonder PDF's
 
@@ -52,8 +53,9 @@ def _laad(naam, pad):
 MV = _laad("maak_voorkanten", HOOFD / "Ontwerp" / "voorkanten" / "maak-voorkanten.py")
 GRAADMAP = {2: "2de graad", 3: "3de graad"}
 KOEPELS = ("KOV", "GO")
-# Alleen de doorstroom: de handboeken van de dubbele finaliteit bestaan nog niet. Voeg "DA" toe zodra ze er zijn.
-FINALITEITEN = ("D",)
+# Doorstroom, dubbele finaliteit en arbeidsmarktfinaliteit (de finaliteit van een profiel staat in koepels.yaml).
+FINALITEITEN = ("D", "DA", "A")
+FINALITEITNAAM = {"D": "DOORSTROOM", "DA": "DUBBELE FINALITEIT", "A": "ARBEIDSMARKTFINALITEIT"}
 KOEPELNAAM = {"KOV": "Katholiek Onderwijs Vlaanderen", "GO": "GO!"}
 
 
@@ -278,10 +280,17 @@ class Hoofdstuk:
     koppel: list
     test: list
     herhaal: list  # [(test, voorbeeld of None, oefening)] als nummers
+    praktijk: list = field(default_factory=list)  # de Praktijkopdracht (D/A en A): een eigen les
+    praktijk_na_test: bool = False  # in het boek na Test jezelf (dan ook in de studiewijzer)
 
     @property
     def theoriepagina(self):
         return (self.pagina_opdrachten or self.pagina_einde) - self.pagina
+
+    @property
+    def vast(self):
+        """Lessen naast de theorie: Test jezelf, en de Praktijkopdracht als die er is."""
+        return 1 + (1 if self.praktijk else 0)
 
 
 PATRONEN = [
@@ -328,7 +337,7 @@ def ontleed_hoofdstuk(sleutel, nummer, bestand, bank, aux):
     if p_opdr and volgende and p_opdr > volgende[3]:
         p_opdr = None
 
-    delen, start, opdr, koppel, test, herhaal = [], [], [], [], [], []
+    delen, start, opdr, koppel, test, herhaal, praktijk = [], [], [], [], [], [], []
     teller = {"vb": 0, "oef": 0}
     probleem = False
     deel = None
@@ -416,11 +425,14 @@ def ontleed_hoofdstuk(sleutel, nummer, bestand, bank, aux):
                 koppel.append(oef)
             elif modus == "test":
                 test.append(oef)
+            elif modus == "praktijk":
+                praktijk.append(oef)
         elif soort == "opdrachtenkop":
             modus = "opdrachten"
         elif soort == "opdrachtsectie":
             t, _ = groep(tekst, m.end() - 1)
-            modus = "koppel" if "Koppel" in t else "test" if "Test" in t else "opdrachten"
+            modus = "koppel" if "Koppel" in t else "test" if "Test" in t else "praktijk" if "Praktijk" in t \
+                else "opdrachten"
         elif soort == "herhaalschema":
             inhoud, _ = groep(tekst, m.end() - 1)
             regels = [(a, b, c) for a, b, c in re.findall(r"\\fv\{([^}]+)\}\{([^}]+)\}\{([^}]+)\}", inhoud)]
@@ -431,7 +443,7 @@ def ontleed_hoofdstuk(sleutel, nummer, bestand, bank, aux):
     sluit_tekst(len(tekst))
     delen = [d for d in delen if d.voorbeelden or d.kort or d.kaders or d.lengte > 400]
     return Hoofdstuk(sleutel, nummer, bestand, titel, pagina, p_opdr, p_einde, probleem, start, delen, opdr,
-                     koppel, test, herhaal)
+                     koppel, test, herhaal, praktijk, bool(praktijk) and bool(test) and test[0].nummer < praktijk[0].nummer)
 
 
 _CACHE = {}
@@ -554,11 +566,17 @@ class Vermelding:
     past_na: str | None = None
 
 
-def jaar_van(sleutel, graad, eigen, cfg, koepel=None, profiel=None):
+def jaar_van(sleutel, graad, eigen, cfg, koepel=None, profiel=None, per_hoofdstuk=False):
+    """1 of 2. Een handboek voor de hele graad (bv. Wiskunde in de praktijk, A) heeft in `jaar` een jaar per
+    hoofdstuk: met per_hoofdstuk dan {hoofdstuk: jaar}, anders het eerste jaar."""
     over = cfg.get("jaar", {}).get(graad, {})
     for k in (f"{koepel}:{eigen}:{profiel}", f"{koepel}:{eigen}", eigen, "*"):
         if cursusnaam(sleutel) in (over.get(k) or {}):
-            return int(over[k][cursusnaam(sleutel)])
+            j = over[k][cursusnaam(sleutel)]
+            if isinstance(j, dict):
+                per = {int(n): int(x) for n, x in j.items()}
+                return per if per_hoofdstuk else min(per.values())
+            return int(j)
     j = MV.jaar_voorstel(pakket_van(sleutel), map_van(sleutel))
     if j is None:
         return 2
@@ -609,7 +627,12 @@ def plan_items(graad, koepel, rec, cfg):
                     ja.append(n)
                 else:
                     nee.append((n, e["reden"], e.get("soort", "keuze")))
-        items.append(Item(s, jaar_van(s, graad, eigen, cfg, koepel, rec["profiel"]), ja, nee, noot))
+        j = jaar_van(s, graad, eigen, cfg, koepel, rec["profiel"], per_hoofdstuk=True)
+        if isinstance(j, dict):  # een handboek over twee jaren: een item per jaar
+            for k, jaar in enumerate(sorted(set(j.values()))):
+                items.append(Item(s, jaar, [n for n in ja if j.get(n, 2) == jaar], nee if k == 0 else [], noot))
+        else:
+            items.append(Item(s, j, ja, nee, noot))
     items.sort(key=lambda it: volgorde_sleutel(it, graad, eigen, cfg))
     for it in items:
         for n, reden, soort in it.niet:
@@ -665,8 +688,9 @@ def gewicht(h):
     return h.theoriepagina / 2 + voorbeelden / 3 + len(h.opdrachten) / 15
 
 
-def lessen_uit_gewicht(w, f):
-    return max(1, round(f * w)) + 1
+def lessen_uit_gewicht(w, f, vast=1):
+    """Theorielessen uit het gewicht, plus de vaste lessen (Test jezelf, en de Praktijkopdracht als die er is)."""
+    return max(1, round(f * w)) + vast
 
 
 def toetsen(blokken, cfg):
@@ -704,6 +728,10 @@ class Blok:
     def cursus(self):
         return cursusnaam(self.sleutel)
 
+    @property
+    def vast(self):
+        return self.hoofdstuk.vast if self.hoofdstuk else 1
+
 
 def blokken_van(items, cfg, lestijden=None):
     uit = []
@@ -732,19 +760,29 @@ def referentieprofielen(tabel, cfg):
     return {p: (g, prof, rec) for p, (_, _, g, prof, rec) in uit.items()}
 
 
-def schat(cfg):
-    """Schat de lestijden per hoofdstuk voor alle handboeken van alle pakketten, en schrijft ze in lestijden.yaml."""
+def bestaande_factoren():
+    """De factoren van een vorige schatting, uit de commentaarregel in lestijden.yaml."""
+    m = re.search(r"^# Factor f per pakket bij de schatting: (.*)$", LESTIJDEN.read_text(encoding="utf-8"), re.M)
+    return {p: float(f) for p, f in (x.split() for x in m.group(1).split(", "))} if m else {}
+
+
+def schat(cfg, alleen_nieuw=False):
+    """Schat de lestijden per hoofdstuk voor alle handboeken van alle pakketten, en schrijft ze in lestijden.yaml.
+    alleen_nieuw: alleen de pakketten die nog geen lestijden hebben; de rest (ook wat je aanpaste) blijft staan."""
     tabel = koepeltabel()
     ref = referentieprofielen(tabel, cfg)
-    factor = {}
+    bestaand = {(g, c, p) for g, cs in cfg["lestijden"].items() for c, ps in cs.items() for p in ps}
+    factor = bestaande_factoren() if alleen_nieuw else {}
     for p, (g, profiel, rec) in sorted(ref.items()):
+        if alleen_nieuw and any(x[2] == p for x in bestaand):
+            continue
         uren = cfg["uren"][g]["KOV"][profiel]
         totaal = sum(beschikbaar(cfg, u)[1] for u in uren)
         items, _ = plan_items(g, "KOV", rec, cfg)
 
         def som(f):
-            blokken = blokken_van(items, cfg, lambda s, n: lessen_uit_gewicht(
-                gewicht(next(h for h in handboek(s) if h.nummer == n)), f))
+            blokken = blokken_van(items, cfg, lambda s, n: (lambda h: lessen_uit_gewicht(gewicht(h), f, h.vast))(
+                next(h for h in handboek(s) if h.nummer == n)))
             return sum(b.lestijden for b in blokken) + toetsen(blokken, cfg)
         lo, hi = .05, 10.0
         for _ in range(60):
@@ -754,10 +792,12 @@ def schat(cfg):
         print(f"pakket {p}: ijking op KOV {profiel} ({'+'.join(uren_tekst(u) for u in uren)} uur), "
               f"{totaal} lestijden, factor {lo:.3f}, gebruikt {som(lo)}")
     # alle hoofdstukken van alle nodige handboeken, met de factor van hun pakket
-    uit = {}
+    uit = {g: {c: dict(ps) for c, ps in cs.items()} for g, cs in cfg["lestijden"].items()} if alleen_nieuw else {}
     for s in nodige_sleutels(tabel):
+        if alleen_nieuw and (GRAADMAP[graad_van(s)], cursusnaam(s), s.split("/")[0]) in bestaand:
+            continue
         f = factor[s.split("/")[0]]
-        per = {h.nummer: lessen_uit_gewicht(gewicht(h), f) for h in handboek(s)}
+        per = {h.nummer: lessen_uit_gewicht(gewicht(h), f, h.vast) for h in handboek(s)}
         uit.setdefault(GRAADMAP[graad_van(s)], {}).setdefault(cursusnaam(s), {})[s.split("/")[0]] = per
     schrijf_lestijden(uit, factor)
     return uit
@@ -893,8 +933,9 @@ def verdeel(gewichten, k):
 
 
 def maak_lessen(h, lestijden):
-    """De lessen van een hoofdstuk: theorielessen (eventueel oefenlessen), dan Test jezelf."""
-    theorie = max(1, lestijden - 1)
+    """De lessen van een hoofdstuk: theorielessen (eventueel oefenlessen), de Praktijkopdracht als die er is, dan
+    Test jezelf."""
+    theorie = max(1, lestijden - h.vast)
     delen = h.delen or []
     k = min(theorie, max(1, len(delen)))
     groepen_ = verdeel([deelgewicht(d) for d in delen], k) if delen else [[]]
@@ -927,7 +968,8 @@ def maak_lessen(h, lestijden):
             oef.kern = [o for o in stuk if (o.niveau or 1) < 3]
             oef.extra = [o for o in stuk if (o.niveau or 1) >= 3]
             lessen.append(oef)
-    lessen.append(Les("test"))
+    slot = [Les("praktijk"), Les("test")] if h.praktijk else [Les("test")]
+    lessen += slot[::-1] if h.praktijk_na_test else slot
     return lessen
 
 
@@ -986,14 +1028,14 @@ def maak_jaarplan(j, u, blokken, cfg):
         for _ in range(40):
             mid = (lo + hi) / 2
             for b, o in zip(blokken, oorspronkelijk):
-                b.lestijden = 1 + max(1, round((o - 1) * mid))
+                b.lestijden = b.vast + max(1, round((o - b.vast) * mid))
             lo, hi = (mid, hi) if som() <= p else (lo, mid)
         for b, o in zip(blokken, oorspronkelijk):
-            b.lestijden = 1 + max(1, round((o - 1) * lo))
+            b.lestijden = b.vast + max(1, round((o - b.vast) * lo))
         # wat de afronding liet liggen, gaat terug naar de hoofdstukken die het meest verloren
         while True:
-            verlies = sorted(((o - 1) * lo - (b.lestijden - 1), i) for i, (b, o) in enumerate(zip(blokken, oorspronkelijk))
-                             if b.lestijden < o)
+            verlies = sorted(((o - b.vast) * lo - (b.lestijden - b.vast), i)
+                             for i, (b, o) in enumerate(zip(blokken, oorspronkelijk)) if b.lestijden < o)
             if not verlies:
                 break
             b = blokken[verlies[-1][1]]
@@ -1002,7 +1044,7 @@ def maak_jaarplan(j, u, blokken, cfg):
                 b.lestijden -= 1
                 break
         # de factor zoals hij uitvalt: theorielessen na en voor het inkorten
-        jp.verkort = sum(b.lestijden - 1 for b in blokken) / sum(o - 1 for o in oorspronkelijk)
+        jp.verkort = sum(b.lestijden - b.vast for b in blokken) / sum(o - b.vast for b, o in zip(blokken, oorspronkelijk))
     toetsen(blokken, cfg)
     zet_lessen(blokken, cfg)
     plan_weken(jp, u, cfg)
@@ -1247,6 +1289,10 @@ def lesrij(i, les, b, plan):
             leerstof.append(r"{\footnotesize Fout? Herhaal: " + schema + "}")
         if h.koppel:
             oefenen.append("Koppel (wie klaar is): " + reeks([o.nummer for o in h.koppel]))
+    elif les.soort == "praktijk":
+        pag = h.praktijk[0].pagina
+        leerstof.append(rf"\emph{{Praktijkopdracht}} \grijs{{p.~{pag}}}: oefening {reeks([o.nummer for o in h.praktijk])}, "
+                        r"in groepjes")
     elif les.soort == "toets":
         over = defaultdict(list)
         for x in les.toets:
@@ -1415,7 +1461,7 @@ def titelband(plan, breedte=26.7):
     logo = os.path.relpath(logo, BOUWMAP).replace(os.sep, "/")
     return rf"""\noindent\begin{{tikzpicture}}
 \node[fill=accent,anchor=north west,inner xsep=4mm,inner ysep=3mm,text width={breedte - .9:.1f}cm,align=left,text=white]
-  at (0,0) {{{{\color{{fel}}\bfseries\small STUDIEWIJZER WISKUNDE \textperiodcentered\ {plan.graad}DE GRAAD DOORSTROOM
+  at (0,0) {{{{\color{{fel}}\bfseries\small STUDIEWIJZER WISKUNDE \textperiodcentered\ {plan.graad}DE GRAAD {FINALITEITNAAM[plan.rec["finaliteit"]]}
   \textperiodcentered\ {KOEPELNAAM[plan.koepel].upper()}}}\hfill{{\small {tex(koepel_uren_tekst(plan))}}}\par\vspace{{1mm}}
   {{\bfseries\Large {tex(titel)}}}\par{"" if not onder else rf"\vspace{{1mm}}{{\small {tex(onder)}}}\par"}}};
 \node[anchor=south east,inner sep=0] at ({breedte - .35:.2f},-.75) {{}};
@@ -1499,6 +1545,10 @@ of huiswerk, de andere zijn om verder te oefenen. De Opdrachten staan in het boe
 zet elke opdracht bij de les waar ze het best bij past. Een oefenles geeft tijd voor de opdrachten van de lessen ervoor.
 De laatste les van een hoofdstuk is \emph{Test jezelf}, zonder boek, met het schema \emph{Fout? Herhaal}.}\par
 """)
+    if any(b.hoofdstuk.praktijk for jp in plan.jaren for b in jp.blokken):
+        regels[-1] = regels[-1].replace(r"\emph{Fout? Herhaal}.}\par", r"\emph{Fout? Herhaal}. Heeft een hoofdstuk "
+                                        r"een \emph{Praktijkopdracht}, dan krijgt die een eigen les, voor of na "
+                                        r"\emph{Test jezelf}, zoals in het boek.}\par")
     return "".join(regels)
 
 
@@ -1594,6 +1644,8 @@ def controleer(plannen, cfg, tabel):
                     oefs += les.kern + les.extra
                     if les.soort == "test":
                         oefs += h.test + h.koppel
+                    if les.soort == "praktijk":
+                        oefs += h.praktijk
                     gezien_opdr += [o.nummer for o in les.kern + les.extra]
                     for o in oefs:
                         if not bestaat(b.sleutel, b.nummer, "oef", o.nummer):
@@ -1648,6 +1700,8 @@ def samenvatting(plannen):
 def main():
     parser = argparse.ArgumentParser(description="Maakt de studiewijzers (zie de uitleg bovenaan dit script).")
     parser.add_argument("--schat", action="store_true", help="schat de lestijden opnieuw (overschrijft lestijden.yaml)")
+    parser.add_argument("--schat-nieuw", action="store_true",
+                        help="schat alleen de lestijden van pakketten die er nog geen hebben (de rest blijft staan)")
     parser.add_argument("--alleen", help="alleen deze richting: graad/koepel/richting, bv. 3/KOV/Latijn-Wetenschappen")
     parser.add_argument("--controleer", action="store_true", help="alleen controleren, geen PDF's")
     parser.add_argument("--parallel", type=int, default=6, help="zoveel handboeken of PDF's tegelijk bouwen")
@@ -1660,8 +1714,8 @@ def main():
     tabel = koepeltabel()
     bouw_wat_ontbreekt(nodige_sleutels(tabel), args.parallel)
     cfg = laad_cfg()
-    if args.schat or not cfg["lestijden"]:
-        schat(cfg)
+    if args.schat or args.schat_nieuw or not cfg["lestijden"]:
+        schat(cfg, alleen_nieuw=args.schat_nieuw and not args.schat)
         cfg = laad_cfg()
     plannen = alle_plannen(cfg, tabel, args.alleen)
     if not plannen:

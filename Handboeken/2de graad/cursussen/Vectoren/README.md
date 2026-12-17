@@ -1,11 +1,12 @@
 # Vectoren: bron
 
-Bron van het handboek Meetkunde/Vectoren van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Meetkunde/Vectoren van de 2de graad, voor de vijf pakketten van de doorstroom (LPD 13-14) en pakket 7 van de dubbele finaliteit (LPD 12, zie *Dubbele finaliteit*; pakket 6 heeft geen vectoren), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan de leerplannen van 2024 (24 november 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Vectoren tekenen | `hoofdstukken/01-som-en-veelvoud.tex` | 1-5 |
+| 1. Vectoren tekenen | `hoofdstukken/01-som-en-veelvoud.tex` | 1-5, 7 |
 | 2. Rekenen met vectoren | `hoofdstukken/02-componenten.tex` | 4-5 |
+| 2. Vectoren ontbinden | `hoofdstukken/02-componenten.tex` | 7 |
 
 De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de eigen macro's in `notatie.tex`:
 
@@ -98,6 +99,41 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Nummers:** de opdrachten van niveau 2 in hoofdstuk 2 zijn herschikt; de ids blijven. De vervangen deelvragen en testvragen (hierboven) hebben een nieuwe opgave onder hetzelfde id.
 - **Witruimte die blijft,** telkens omdat de volgende sectie of de Opdrachten op een nieuwe pagina beginnen: het einde van sectie 1.1, de korte oefeningen na 1.2 (`h1-verschil`) en na 1.4 (`h1-snelheid`), elk alleen bovenaan een pagina, en in hoofdstuk 2 de laatste korte oefening van 2.2 (`h2-midden` in pakket 4, `h2-evenwijdig` in pakket 5) en het einde van 2.3. Wegwerken kan alleen door leerstof te schrappen.
 - De open punten van de toetsing hierboven (Chasles en de extra's, hoeken alleen scherp, notatie, fysica, volgorde).
+
+## Dubbele finaliteit (pakket 7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Alleen pakket 7 (II-WisS-da, oktober 2024) heeft vectoren, in LPD 12; pakket 6 (II-Wis-da) niet. Hoofdstuk 1 deelt de leerstof met de doorstroom, met eigen voorbeelden en opdrachten; hoofdstuk 2 is voor pakket 7 een eigen hoofdstuk, *Vectoren ontbinden*, in hetzelfde bestand (`\alleenvoor{7}` naast `\alleenvoor{1,2,3,4,5}` rond het hele hoofdstuk). **De krachten en maten zijn verzonnen**, met een gewone grootte voor de sector; wat een vakleerkracht moet nakijken, staat onder *Na te kijken in D/A*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Vectoren tekenen | LPD 12 | een vector als verschuiving, richting, zin en grootte, gelijke en tegengestelde vectoren, de nulvector, de kop-staartregel, de parallellogramregel, de som is commutatief, het verschil, het veelvoud, som en veelvoud samen, krachten (met aangrijpingspunt) en snelheden samenstellen | eigen probleem (een paal met een tui voor een bovenleiding: twee kabels van 3,0 en 2,0 kN onder $120^\circ$); voorbeelden met een verreiker op een werfplan op schaal, een werkbank, stroppen aan een kraanhaak, een kabelhaspel, een transportband; het veelvoud als verplaatsing per seconde (3D-printer, korte oefening `h1-tijd`); *Controleren met GeoGebra* | 2, 12, 17, 7 |
+| 2. Vectoren ontbinden | LPD 12 | uit de doorstroom alleen het idee van ontbinden volgens de assen en volgens twee richtingen, met de helling; de tekst en de oefeningen zijn nieuw | eigen probleem (een prefab trap van 27 kN aan twee stroppen met een werklast van 20 kN: mag het onder $60^\circ$, en onder $40^\circ$?); ontbinden op een rooster, verplaatsingen optellen in een rekenblad, de componenten met sinus en cosinus (met een rekenblad of GeoGebra), grootte en hoek uit de componenten (Pythagoras en tangens), krachten langs een helling, volgens twee schuine richtingen (grafisch en symmetrisch met sinus) | 2, 6, 15, 6 + praktijkopdracht |
+
+Handboek 39 pagina's, leerkrachtenversie 43 (GO! 44), zelfstudie 43, uitgewerkte oplossingen 13, numerieke oplossingen 4.
+
+### Keuzes
+
+- **LPD 12 en zijn wenken.** Het doel vraagt de som en het veelvoud tekenen en een vector ontbinden, met vectoren als model voor verplaatsing, kracht en snelheid, zonder een aparte studie van de fysica. Er is geen coördinatenmeetkunde met vectoren (LPD 14 van de doorstroom): geen componenten als koppel $(v_x, v_y)$, geen rekenen met componenten, geen midden of afstand. Een component is hier een vector (horizontaal of verticaal) met een grootte; naar links of omlaag zeggen we in woorden, alleen in het rekenblad en in GeoGebra krijgt hij een minteken.
+- **Geen statica.** Evenwicht komt alleen voor als *de resultante is de nulvector* (een tegengestelde kracht, de tui); we rekenen zonder wrijving, momenten of vervorming. Twee schuine richtingen ontbinden we grafisch op schaal of, als de figuur symmetrisch is, met sinus; een stelsel is niet nodig.
+- **Hoeken.** Alleen scherpe hoeken met de horizontale (Driehoeksmeting); het teken komt uit de figuur.
+- **Niet opgenomen in H1:** de betrekking van Chasles, het verschil vanuit één punt, de eigenschap *vector en parallellogram*, haakjes uitwerken en vereenvoudigen, en bewijzen. Ook de opgaven die ze gebruiken niet (`h1-chasles`, de factoren `h1-factor`, de opdrachten met letters).
+- **ICT.** GeoGebra in H1 (vectoren intikken en kop aan staart tekenen, voorbeeld `vb:h1-combi`) en in H2 (een vector met lengte en hoek en `x(v)`, `y(v)`); een rekenblad in H2 (verplaatsingen optellen, de componenten met `COS` en `SIN` en `RADIALEN`), in korte oefening `h2-pad`, opdracht `h2-o34` en de praktijkopdracht. De macro `\rekenblad` (alleen voor pakket 7, in `notatie.tex`) tekent een rekenblad met kolomletters en rijnummers.
+- **Varianten met hetzelfde id** (`pakketten: [7]` naast de doorstroom): `h1-verken`, `h1-verschil`, `h1-drie`, `h1-snelheid`, `h1-t3`, `h1-t4`, `h1-t6`; `h2-start-1`, `h2-verken`, `h2-t1` tot `h2-t6`. Zonder veld `pakketten:` en dus gedeeld met de doorstroom: `h1-start-1`, `h1-pijl`, `h1-gelijk`, `h1-tegen`, `h1-kopstaart`, `h1-parallel`, `h1-veelvoud`, `h1-combi`, `h1-kracht`, `h1-o2`, `h1-o5`, `h1-o9`, `h1-o12`, `h1-o18`, `h1-o20`, `h1-o21`, `h1-t1`, `h1-t2`, `h1-t5`, `h1-t7`.
+- **Nieuw voor pakket 7:** `h1-tijd`, `h1-o30` tot `h1-o39`; de korte oefeningen `h2-xy`, `h2-pad`, `h2-cossin`, `h2-pyth`, `h2-langs`, `h2-twee`, de opdrachten `h2-o30` tot `h2-o44` en de praktijkopdracht `h2-praktijk` (een montageplaat snijden met een cnc-plasmasnijder, met een rekenblad).
+- **Contexten** uit de vier sectoren: elektro (de paal met de tui, inbouwspots, een kabelrol, een kabelhaspel, een schijnwerper), bouw (stroppen, een verreiker, een werfbord, een trilplaat, een dakspant, een steiger met een reclamedoek, een betonnen kolom), hout (een werkbank, een keper) en mechanica (een lasersnijder, een snijplotter, een cnc-frees, een plasmasnijder, een 3D-printer, een transportband, een rollenbaan, een lakstraat, een sjorband).
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: is hoofdstuk 2 niet te zwaar (sinus en cosinus komen uit Driehoeksmeting, die het voorgestelde jaar ook in het 4de jaar zet; de volgorde moet dus Driehoeksmeting eerst zijn)?
+- **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en verzonnen. Hijsen: de werklast per strop (20 kN voor de trap, 12 kN voor de kolom) en de regel dat een platte strop zwaarder belast wordt; op de werf staat dat in een tabel met een hoekfactor, die het boek niet gebruikt (de leerkrachtenversie zegt het). De paal: kabels van 3,0 en 2,0 kN en een tui onder $60^\circ$. Verder: een dakspant met 6 kN op de nok en kepers onder $40^\circ$, een keper die met 4,0 kN onder $35^\circ$ duwt, een trilplaat van 1,8 kN op een oprijplaat van $14^\circ$, een sjorband van 4,0 kN, wind van 2,0 kN op een reclamedoek, een kettingtakel van 2,4 kN, snijsnelheden van 2000 mm/min (plasma) en 600 mm/min (frees), een 3D-printer met 48 en 20 mm/s, een transportband van 0,6 m/s.
+- **ICT.** De stappen in GeoGebra (`u=(2,1)`, `Vector(P,P+2u)`, `v=(2.4;20°)`, `x(v)`) en de formules in het rekenblad (`=B2*COS(RADIALEN(C2))`) zijn niet getest in GeoGebra of in een rekenblad zelf; de uitkomsten zijn wel nagerekend. `RADIALEN` is de Nederlandse naam in Excel en LibreOffice; in Google Sheets met Engelse functienamen is het `RADIANS`.
+- **Gedeelde oefeningen.** De gedeelde opdrachten zonder context (`h1-o2`, `h1-o5`, ...) staan ook in pakket 7; een aanpassing in de doorstroom verandert ze dus mee.
+- **Witruimte.** Elke sectie en de opdrachten beginnen op een nieuwe pagina, dus sommige pagina's zijn half leeg.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Een eigen Python-script rekent elk getal van pakket 7 na in de problemen, voorbeelden, korte oefeningen, opdrachten, testen en de praktijkopdracht (resultanten, componenten met sinus en cosinus, grootte en hoek met Pythagoras en tangens, de stroppen en de werklast, de helling, de rekenbladen, de omtrek en de snijtijd van de montageplaat), en de coördinaten in de figuren (pijlen op een rooster tegen het antwoord in hokjes, figuren op schaal tegen hun gegevens, zoals de hoekpaal, de armatuur, de stroppen, de rollenbaan en het dakspant): 155 controles, geen fout. Een tweede script rekent de gelijkheden in de uitwerkingen na: 270 gelijkheden en 4 vergelijkingen, alle kloppen. Pakket 1-5: wat LaTeX leest (`gen/`), is vóór en na gelijk. De logs van handboek, leerkrachtenversie (KOV en GO!) en zelfstudie hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). Bekeken op de pagina: alle pagina's van het handboek (de laatste versie van p. 34-39 opnieuw), een deel van de leerkrachtenversie (onder meer p. 37-40), de laatste pagina's van de zelfstudie met de antwoorden, en een deel van de uitgewerkte oplossingen. Niet bekeken: de leerkrachtenversie GO! en de numerieke oplossingen.
 
 ## Controle
 

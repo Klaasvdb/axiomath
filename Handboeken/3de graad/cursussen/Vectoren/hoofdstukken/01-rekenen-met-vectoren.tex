@@ -1,0 +1,443 @@
+%----------------------------------------------------------------------------------------
+% REKENEN MET VECTOREN. Alle opgaven, contexten en figuren zijn eigen werk.
+%
+% Dubbele finaliteit, pakket 6, 7 en 8 (LPD 5 in elk van de drie leerplannen). Voorkennis uit de 2de graad:
+% vectoren tekenen, optellen (kop-staart, parallellogram) en vermenigvuldigen met een getal; in pakket 7 hangt
+% dat af van de richting, dus de tekenregels worden kort herhaald. Lichte opbouw: situatie en uitgewerkt
+% voorbeeld eerst, dan de regel, geen bewijzen. Opbouw: Probleem, Start, leerstof, en op een nieuwe pagina de
+% Opdrachten en Test jezelf. Labels van dit hoofdstuk beginnen met h1-. Eigen opdrachten per pakket:
+% pakketten: in de YAML. Getallen nagerekend met een script; figuren en antwoorden uit dezelfde getallen.
+%----------------------------------------------------------------------------------------
+
+\mychapter{1}{Rekenen met vectoren}
+
+\begin{probleem}
+\naast{Een drone maakt luchtbeelden van een bouwwerf. Ze stijgt op in $S$ en vliegt automatisch drie stukken: eerst 60 m naar het oosten en 20 m naar het noorden, dan 30 m naar het oosten en 45 m naar het zuiden, en tot slot 40 m naar het westen en 15 m naar het zuiden.
+
+Daarna moet ze in 10 seconden in een rechte lijn terugvliegen naar $S$. Maar er staat wind: de lucht verplaatst zich met 2 m/s naar het oosten, en neemt de drone mee. Welke snelheid moet de pilot instellen, zodat de drone toch in $S$ landt?}{\begin{tikzpicture}[x=.052cm,y=.052cm]
+  \draw[black!14,very thin,step=10] (-10,-50) grid (100,30);
+  \draw[vector] (0,0) -- (60,20);
+  \draw[vector] (60,20) -- (90,-25);
+  \draw[vector] (90,-25) -- (50,-40);
+  \draw[hulpvector] (50,-40) -- (0,0) node[midway,below left,label,text=grijs] {?};
+  \punt[left]{0}{0}{S}
+  \draw[-{Stealth},inkt,thick] (-4,10) -- (-4,24) node[above,label] {N};
+  \draw[-{Stealth},grijs,thick] (64,-46) -- (80,-46) node[right,label,text=black] {wind};
+  \draw[grijs] (0,-48) -- (10,-48) node[midway,below,label,text=black] {10 m};
+\end{tikzpicture}}
+\end{probleem}
+
+\lkr{\doelen{5}, het eerste deel: vectoren in het vlak met coördinaten in een orthonormaal assenstelsel, optellen en aftrekken, vermenigvuldigen met een getal, en de resultante van krachten en snelheden. De norm, de richtingshoek en het ontbinden in componenten met sinus en cosinus staan in hoofdstuk 2. Voorkennis uit de 2de graad: vectoren tekenen, optellen met de kop-staartregel en de parallellogramregel, en vermenigvuldigen met een getal, in pakket 7 afhankelijk van de richting die een leerling volgde. Daarom worden de tekenregels kort herhaald (Verken en sectie 2). Wat niet in dit handboek staat: het scalair product, vergelijkingen van rechten en bewijzen met vectoren. Het probleem komt terug in voorbeeld~\ref{vb:h1-terug}.}
+
+\lkr{\textbf{Link met de praktijkvakken.} Een vector met componenten is de taal van elke machine die zich verplaatst: een CNC-frees en een lasersnijder (mechanische vormgeving, hout) rekenen met relatieve verplaatsingen in mm, een pipetteerrobot (biotechnologie) met de afstanden tussen de putjes van een plaat, een game of animatie (crossmedia) met een snelheid per beeld, een drone met een snelheid en de wind (vliegtuigtechniek, crossmedia). Krachten tel je op bij hijsen en takelen (bouw, podium), bij een paal met leidingen (elektro) en bij een tand met een beugel (dentaal). Laat leerlingen telkens zeggen wat de twee getallen in hun richting betekenen, met de eenheid. \textbf{Differentiatie.} De korte oefeningen volgen de voorbeelden op de voet. Wie vlot is, maakt de opdrachten van niveau 3 of de opdrachten van een ander pakket in de oefeningenbank; wie moeite heeft, tekent elke vector eerst op ruitjespapier en rekent pas daarna. Elk pakket heeft drie eigen opdrachten uit zijn richtingen.}
+
+Een kraan, een drone en een CNC-machine weten waar ze naartoe gaan: in hun software is elke beweging een pijl met twee getallen. Ook een kracht of een snelheid heeft een grootte én een richting. In de 2de graad tekende je zulke pijlen, \textit{vectoren}, en tekende je hun som.
+
+In dit hoofdstuk reken je met vectoren zonder te tekenen: met hun componenten in een assenstelsel. Je telt verplaatsingen, krachten en snelheden op, je vermenigvuldigt ze met een getal, en je zoekt de kracht die iets in evenwicht houdt. In hoofdstuk 2 bereken je de grootte en de richting van een vector.
+
+\begin{oefeningen}[Start]
+\oef{h1-start-1}
+
+\oef{h1-verken}
+\end{oefeningen}
+
+\lkr{Laat de Verken maken vóór de uitleg, op ruitjespapier. Wie de kop-staartregel niet meer kent, ziet hem hier terug. Laat leerlingen zelf verwoorden dat ze de getallen gewoon kunnen optellen (``4 + 1 naar rechts, 1 + 3 omhoog''): dat idee draagt het hele hoofdstuk.}
+
+%========================================================================================
+\section{Vectoren met coördinaten}
+
+\subsection{Een pijl met twee getallen}
+
+Een vector is een pijl met een \textit{richting} (de rechte waarop hij ligt), een \textit{zin} (naar welke kant hij wijst) en een \textit{grootte} (hoe lang hij is). Je stelt er een verplaatsing, een kracht of een snelheid mee voor. Op een rooster beschrijf je een pijl met woorden: \textit{4 hokjes naar rechts en 2 omhoog}. Kan dat korter? Ja, met twee getallen, en met getallen kun je rekenen zonder te tekenen. Zo werkt ook de software van een machine.
+
+\voorbeeld{}{Beschrijf de vectoren $\vect{a}$, $\vect{b}$, $\vect{c}$ en $\vect{d}$ in de figuur met twee getallen: hoeveel hokjes naar rechts en hoeveel omhoog.\label{vb:h1-aflezen}}{%
+\naast{\uitleg{We tellen telkens van het beginpunt naar het eindpunt van de pijl: eerst horizontaal, dan verticaal. Naar links en naar beneden geven we een minteken.}
+\begin{stappenvrij}{2.4cm}{5.4cm}
+\vect{a} = \vc{4}{2} & 4 naar rechts, 2 omhoog \\
+\vect{b} = \vc{-3}{1} & 3 naar links, 1 omhoog \\
+\vect{c} = \vc{2}{-3} & 2 naar rechts, 3 omlaag \\
+\vect{d} = \vc{0}{-2} & niet opzij, 2 omlaag
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.5]
+  \ruitjes{0}{0}{9}{6}
+  \draw[vector] (1,1) -- (5,3) node[midway,above left,label] {$\vect{a}$};
+  \draw[vector] (8,1) -- (5,2) node[midway,below,label] {$\vect{b}$};
+  \draw[vector] (6,6) -- (8,3) node[midway,right,label] {$\vect{c}$};
+  \draw[vector] (1,5) -- (1,3) node[midway,left,label] {$\vect{d}$};
+  \draw[hulplijn] (1,1) -- (5,1) -- (5,3);
+\end{tikzpicture}}}
+
+\begin{theorie}
+\naast{In een assenstelsel schrijf je een vector $\vect{v}$ met zijn twee \textbf{\textcolor{accent}{componenten}}:
+\[\formule{\vect{v} = (v_x, v_y)}\]
+$v_x$ is de verplaatsing langs de $x$-as: positief naar rechts, negatief naar links. $v_y$ is de verplaatsing langs de $y$-as: positief omhoog, negatief omlaag.
+
+Pijlen met dezelfde componenten stellen dezelfde vector voor, waar ze ook staan.}{\begin{tikzpicture}[scale=.55]
+  \ruitjes{0}{0}{6}{4}
+  \draw[hulpvector] (1,1) -- (5,1) node[midway,below,label,text=black] {$v_x$};
+  \draw[hulpvector] (5,1) -- (5,3.5) node[midway,right,label,text=black] {$v_y$};
+  \draw[vector] (1,1) -- (5,3.5) node[midway,above left,label] {$\vect{v}$};
+\end{tikzpicture}}
+\end{theorie}
+
+De componenten zeggen niet waar de pijl begint. Een transportband verschuift elke doos over dezelfde vector, ook al staan de dozen op een andere plaats. In de fysica schrijf je de componenten van een kracht $\vect{F}$ als $F_x$ en $F_y$, die van een snelheid $\vect{v}$ als $v_x$ en $v_y$.
+
+\nujij{Teken op ruitjespapier de vector $\vect{v} = \vc{-2}{5}$ twee keer, vanuit twee verschillende punten.}{Twee pijlen van 2 hokjes naar links en 5 omhoog: ze zijn even lang, evenwijdig en wijzen naar dezelfde kant.}
+
+\begin{oefeningen}
+\oef{h1-aflezen}
+\end{oefeningen}
+
+\subsection{Van een punt naar een ander punt}
+
+Een heftruck rijdt in een magazijn van een laadperron naar een rek. Ken je de coördinaten van beide plaatsen, dan wil je de verplaatsing berekenen zonder te tekenen. Hoe ver moet hij naar rechts en hoe ver omhoog?
+
+\voorbeeld{}{In een magazijn (eenheden in m) staat een heftruck aan het laadperron $A\vc{2}{1}$. Hij rijdt naar het rek $B\vc{10}{7}$. Bereken de vector $\vect{AB}$ van zijn verplaatsing. Welke vector brengt hem terug?\label{vb:h1-tussen}}{%
+\naast{\uitleg{Van $x = 2$ naar $x = 10$ is 8 naar rechts: dat is $10 - 2$. Van $y = 1$ naar $y = 7$ is 6 omhoog: $7 - 1$. We trekken dus de coördinaten van het beginpunt af van die van het eindpunt.}
+\begin{stappenvrij}{3.9cm}{3.4cm}
+\vect{AB} = \vc{10 - 2}{7 - 1} & eindpunt min beginpunt \\
+\phantom{\vect{AB}} = \vc{8}{6} & 8 m naar rechts, 6 m omhoog \\
+\vect{BA} = \vc{-8}{-6} & de omgekeerde weg
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.36]
+  \rooster{0}{1}{11}{0}{1}{8}
+  \draw[vector] (2,1) -- (10,7) node[midway,above left,label] {$\vect{AB}$};
+  \draw[hulplijn] (2,1) -- (10,1) -- (10,7);
+  \punt[below right]{2}{1}{A}\punt[right]{10}{7}{B}
+\end{tikzpicture}}
+Terug rijdt hij 8 m naar links en 6 m omlaag: $\vect{BA}$ heeft dezelfde grootte en richting als $\vect{AB}$, maar wijst naar de andere kant.}
+
+\begin{theorie}
+De vector van het punt $A(x_A, y_A)$ naar het punt $B(x_B, y_B)$ is
+\[\formule{\vect{AB} = (x_B - x_A,\ y_B - y_A)}\]
+De \textbf{\textcolor{accent}{tegengestelde vector}} van $\vect{v} = (v_x, v_y)$ is $\formule{-\vect{v} = (-v_x, -v_y)}$: even groot, dezelfde richting, de andere zin. Zo is $\vect{BA} = -\vect{AB}$. De \textbf{\textcolor{accent}{nulvector}} is $\formule{\nulvec = (0, 0)}$: geen verplaatsing.
+\end{theorie}
+
+\begin{werkwijze}
+\textbf{De vector tussen twee punten.} Trek de coördinaten van het beginpunt af van die van het eindpunt: \textit{eindpunt min beginpunt}. Zet een negatieve coördinaat tussen haakjes: $3 - (-2) = 5$. Controleer met een schets: wijst de pijl naar rechts, dan is de eerste component positief; wijst hij naar beneden, dan is de tweede negatief.
+
+\textbf{Met ICT.} \textit{GeoGebra:} typ \texttt{A = (2, 1)} en \texttt{B = (10, 7)}, en daarna \texttt{u = Vector(A, B)}. GeoGebra tekent de pijl en toont $\vc{8}{6}$. Een decimaal getal typ je met een punt: \texttt{(2.5, 1)}.
+\end{werkwijze}
+
+\nujij{Bereken $\vect{PQ}$ en $\vect{QP}$ voor $P\vc{-3}{4}$ en $Q\vc{5}{-1}$.}{$\vect{PQ} = \vc{5 - (-3)}{-1 - 4} = \vc{8}{-5}$ en $\vect{QP} = \vc{-8}{5}$.}
+
+\begin{oefeningen}
+\oef{h1-tussen}
+\end{oefeningen}
+
+%========================================================================================
+\section{Optellen en aftrekken}
+
+\subsection{Twee verplaatsingen na elkaar}
+
+Een robot in een fabriekshal rijdt eerst een stuk naar rechts en omhoog, en dan een stuk naar links en omhoog. Waar komt hij uit? In de 2de graad tekende je dat met de \textit{kop-staartregel}: je zet de tweede pijl met zijn staart aan de kop van de eerste. De \textit{som} is de pijl van het begin van de eerste naar het einde van de tweede. Met componenten hoef je niet te tekenen.
+
+\voorbeeld{}{Een transportrobot rijdt eerst over $\vect{u} = \vc{12}{5}$ en daarna over $\vect{v} = \vc{-4}{9}$ (in m). Over welke vector is hij in totaal verplaatst?\label{vb:h1-som}}{%
+\naast{\uitleg{Na de twee stukken is de robot $12 + (-4)$ meter naar rechts gegaan en $5 + 9$ meter omhoog. We tellen de componenten dus op: de $x$ bij de $x$, de $y$ bij de $y$.}
+\begin{stappenvrij}{4.5cm}{3.2cm}
+\vect{u} + \vect{v} = \vc{12 + (-4)}{5 + 9} & per component \\
+\phantom{\vect{u} + \vect{v}} = \vc{8}{14} & 8 m naar rechts, 14 m omhoog
+\end{stappenvrij}
+De figuur bevestigt het: de som is de pijl van het begin van $\vect{u}$ naar het einde van $\vect{v}$.}{\begin{tikzpicture}[scale=.2]
+  \ruitjes{0}{0}{14}{16}
+  \draw[vector] (1,1) -- (13,6) node[midway,below right,label] {$\vect{u}$};
+  \draw[vectorb] (13,6) -- (9,15) node[midway,right,label] {$\vect{v}$};
+  \draw[som] (1,1) -- (9,15) node[midway,left,label] {$\vect{u} + \vect{v}$};
+\end{tikzpicture}}}
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{som}} van $\vect{u} = (u_x, u_y)$ en $\vect{v} = (v_x, v_y)$ is
+\[\formule{\vect{u} + \vect{v} = (u_x + v_x,\ u_y + v_y)}\]
+Op een tekening: zet $\vect{v}$ met zijn begin aan het einde van $\vect{u}$ (kop-staart). De som gaat van het begin van $\vect{u}$ naar het einde van $\vect{v}$. Wisselen mag: $\vect{u} + \vect{v} = \vect{v} + \vect{u}$.
+\end{theorie}
+
+Werken twee krachten op hetzelfde punt, dan teken je ze allebei vanuit dat punt. Hun som is de diagonaal van het parallellogram dat ze vormen: de \textit{parallellogramregel}. Die som heet de \textit{resultante}: één kracht die hetzelfde effect heeft als de twee samen.
+
+\voorbeeld{}{Twee sleepboten trekken een vrachtschip een haven in. In een assenstelsel met de $x$-as in de lengte van het schip trekt de ene met $\vect{F_1} = \vc{60}{25}$ en de andere met $\vect{F_2} = \vc{40}{-25}$ (in kN). Bereken de resultante. In welke richting gaat het schip?\label{vb:h1-sleep}}{%
+\naast{\uitleg{De resultante is de som van de twee krachten. We tellen de componenten op en kijken wat de getallen betekenen.}
+\begin{stappenvrij}{4.3cm}{3.0cm}
+\vect{R} = \vc{60 + 40}{25 + (-25)} & per component \\
+\phantom{\vect{R}} = \vc{100}{0} & 100 kN vooruit
+\end{stappenvrij}
+De zijdelingse componenten heffen elkaar op: het schip gaat recht vooruit, met een kracht van 100 kN. Elke sleepboot trekt schuin, en toch beweegt het schip recht.}{\begin{tikzpicture}[x=.042cm,y=.042cm]
+  \draw[black!14,very thin,step=20] (0,-40) grid (120,40);
+  \draw[hulpvector] (60,25) -- (100,0);
+  \draw[hulpvector] (40,-25) -- (100,0);
+  \draw[vector] (0,0) -- (60,25) node[midway,above,label] {$\vect{F_1}$};
+  \draw[vectorb] (0,0) -- (40,-25) node[midway,below,label] {$\vect{F_2}$};
+  \draw[som] (0,0) -- (100,0) node[right,label] {$\vect{R}$};
+  \fill[inkt] (0,0) circle (1.8pt);
+\end{tikzpicture}}}
+
+\begin{werkwijze}
+\textbf{Vectoren optellen.} Tel de eerste componenten op en tel de tweede componenten op. Let op de tekens: $5 + (-9) = -4$. Controleer met een schets (kop-staart of parallellogram): wijst de som ongeveer zoals op je tekening? In een situatie: zeg wat de som betekent, met de eenheid.
+
+\textbf{Met ICT.} \textit{GeoGebra:} een naam met een kleine letter geeft een vector. Typ \texttt{u = (12, 5)}, \texttt{v = (-4, 9)} en \texttt{u + v}. De componenten van een vector zie je in het venster Algebra.
+\end{werkwijze}
+
+\nujij{Bereken $\vect{u} + \vect{v}$ met $\vect{u} = \vc{-7}{3}$ en $\vect{v} = \vc{2}{-8}$, en controleer met een tekening op ruitjespapier.}{$\vc{-5}{-5}$: 5 naar links en 5 omlaag.}
+
+\subsection{Het verschil}
+
+Bij een drukpers met vier kleuren moeten de kleuren precies op elkaar vallen. Op elk vel staan daarom kleine \textit{paskruisjes}, één per kleur. Een camera meet hoever elk kruisje naast de juiste plaats ligt. Hoe ver ligt de ene kleur van de andere? Daarvoor trek je twee vectoren van elkaar af.
+
+\voorbeeld{}{Een camera meet dat het cyaan kruisje $\vect{c} = \vcd{0{,}4}{-0{,}3}$ naast de juiste plaats ligt, en het magenta kruisje $\vect{m} = \vcd{-0{,}2}{0{,}1}$ (in mm). Bereken $\vect{c} - \vect{m}$. Wat betekent die vector?\label{vb:h1-verschil}}{%
+\naast{\uitleg{Aftrekken doen we per component, net zoals optellen. Let op de dubbele mintekens.}
+\begin{stappenvrij}{5.7cm}{2.1cm}
+\vect{c} - \vect{m} = \vcd{0{,}4 - (-0{,}2)}{-0{,}3 - 0{,}1} & per component \\
+\phantom{\vect{c} - \vect{m}} = \vcd{0{,}6}{-0{,}4} &
+\end{stappenvrij}
+Het verschil is de vector van het magenta naar het cyaan kruisje: cyaan ligt 0,6 mm meer naar rechts en 0,4 mm lager dan magenta. Kijk naar de figuur: $\vect{m} + (\vect{c} - \vect{m}) = \vect{c}$.}{\begin{tikzpicture}[scale=3.6]
+  \draw[black!14,very thin,step=.1] (-.3,-.4) grid (.5,.2);
+  \draw[grijs,thin] (-.3,0) -- (.5,0) (0,-.4) -- (0,.2);
+  \draw[vector] (0,0) -- (.4,-.3) node[below,label] {$\vect{c}$};
+  \draw[vectorb] (0,0) -- (-.2,.1) node[above left,label] {$\vect{m}$};
+  \draw[som] (-.2,.1) -- (.4,-.3) node[midway,above right,label] {$\vect{c} - \vect{m}$};
+  \fill[inkt] (0,0) circle (.25pt);
+  \node[below left,label,text=grijs] at (0,0) {juist};
+\end{tikzpicture}}}
+
+\begin{theorie}
+Het \textbf{\textcolor{accent}{verschil}} van $\vect{u}$ en $\vect{v}$ is $\vect{u}$ plus de tegengestelde van $\vect{v}$:
+\[\formule{\vect{u} - \vect{v} = \vect{u} + (-\vect{v}) = (u_x - v_x,\ u_y - v_y)}\]
+\end{theorie}
+
+Teken je $\vect{u}$ en $\vect{v}$ vanuit hetzelfde punt, dan gaat $\vect{u} - \vect{v}$ van de kop van $\vect{v}$ naar de kop van $\vect{u}$. Daarom is $\vect{AB} = B - A$ ook een verschil: de vector van $A$ naar $B$.
+
+\begin{oefeningen}
+\oef{h1-somverschil}
+\end{oefeningen}
+
+%========================================================================================
+\section{Een vector vermenigvuldigen met een getal}
+
+In een game beweegt een figuur bij elk beeld (\textit{frame}) een klein stukje: dat stukje is de snelheid, in pixels per beeld. Een scherm toont 60 beelden per seconde. Waar is de figuur na één seconde? Je zou 60 keer dezelfde vector kunnen optellen, maar dat kan sneller.
+
+\voorbeeld{}{Een figuur in een game vertrekt in het punt $P\vc{200}{500}$ (in pixels) en beweegt elk beeld over $\vect{v} = \vc{6}{-2}$. Waar is ze na 60 beelden, één seconde?\label{vb:h1-veelvoud}}{%
+\naast{\uitleg{60 keer $\vect{v}$ optellen is $\vect{v}$ vermenigvuldigen met 60: elke component wordt 60 keer zo groot. Daarna tellen we die verplaatsing op bij het beginpunt.}
+\begin{stappenvrij}{4.2cm}{3.8cm}
+60\,\vect{v} = \vc{60 \cdot 6}{60 \cdot (-2)} & elke component maal 60 \\
+\phantom{60\,\vect{v}} = \vc{360}{-120} & de verplaatsing \\
+\vc{200 + 360}{500 - 120} & beginpunt plus verplaatsing \\
+\phantom{(} = \vc{560}{380} &
+\end{stappenvrij}}{\begin{tikzpicture}[x=.0085cm,y=.0085cm]
+  \draw[black!14,very thin,step=100] (0,200) grid (700,600);
+  \draw[grijs,thin] (0,200) rectangle (700,600);
+  \foreach \k in {0,10,...,50}{\draw[vector,line width=.8pt] ({200+6*\k},{500-2*\k}) -- ({200+6*(\k+10)},{500-2*(\k+10)});}
+  \punt[above]{200}{500}{P}
+  \punt[below]{560}{380}{}
+  \node[below,label] at (560,370) {$\vc{560}{380}$};
+  \node[above,label,text=grijs] at (450,430) {$10\,\vect{v}$};
+\end{tikzpicture}}
+Na één seconde staat de figuur in $\vc{560}{380}$. Elke kleine pijl in de figuur is $10\,\vect{v}$: tien beelden.}
+
+\begin{theorie}
+\naast{Het \textbf{\textcolor{accent}{veelvoud}} van $\vect{v} = (v_x, v_y)$ met een getal $k$ is
+\[\formule{k\,\vect{v} = (k v_x,\ k v_y)}\]
+Is $k > 0$, dan heeft $k\,\vect{v}$ dezelfde zin als $\vect{v}$; is $k < 0$, dan de andere zin. Het is altijd $\abs{k}$ keer zo lang, en ligt op dezelfde richting.}{\begin{tikzpicture}[scale=.45]
+  \ruitjes{0}{0}{7}{5}
+  \draw[vector] (1,1) -- (3,2) node[above,label] {$\vect{v}$};
+  \draw[vectorb] (1,2.5) -- (5,4.5) node[above,label] {$2\,\vect{v}$};
+  \draw[som] (6.5,3) -- (3.5,1.5) node[below,label] {$-1{,}5\,\vect{v}$};
+\end{tikzpicture}}
+\end{theorie}
+
+$\abs{k}$ is het getal $k$ zonder zijn teken: $\abs{-1{,}5} = 1{,}5$. De vector $-1{,}5\,\vect{v}$ is dus anderhalve keer zo lang als $\vect{v}$, en wijst de andere kant op. Met $k = -1$ krijg je de tegengestelde vector.
+
+Vaak komen som en veelvoud samen voor. Een lasersnijder maakt bv.\ twee keer een stap $\vect{u}$ en drie keer een stap $-\vect{v}$. Je rekent dan eerst de veelvouden uit, en telt daarna op.
+
+\voorbeeld{}{Gegeven $\vect{u} = \vc{4}{-1}$ en $\vect{v} = \vc{-2}{5}$. Bereken $2\,\vect{u} - 3\,\vect{v}$.\label{vb:h1-combinatie}}{%
+\uitleg{Zoals bij getallen gaat vermenigvuldigen voor aftrekken. We rekenen per component, en zetten de negatieve getallen tussen haakjes.}
+\begin{stappenvrij}{7.2cm}{7.5cm}
+2\,\vect{u} = \vc{8}{-2}, \quad 3\,\vect{v} = \vc{-6}{15} & eerst de veelvouden \\
+2\,\vect{u} - 3\,\vect{v} = \vc{8 - (-6)}{-2 - 15} = \vc{14}{-17} & dan het verschil, per component
+\end{stappenvrij}}
+
+\begin{werkwijze}
+\textbf{Rekenen met som en veelvoud.} Reken eerst de veelvouden uit: elke component maal het getal. Tel daarna op of trek af, per component. Zet negatieve getallen tussen haakjes. Bij een beweging met een vaste snelheid $\vect{v}$ is de verplaatsing na $t$ seconden (of $t$ beelden) gelijk aan $t\,\vect{v}$; de nieuwe plaats is het beginpunt plus die verplaatsing.
+
+\textbf{Met ICT.} \textit{GeoGebra:} met \texttt{u = (4, -1)} en \texttt{v = (-2, 5)} typ je gewoon \texttt{2u - 3v}. In een \textit{rekenblad} zet je de $x$-component en de $y$-component in twee kolommen, en reken je met dezelfde formule in beide kolommen.
+\end{werkwijze}
+
+\nujij{Bereken $-\vect{u} + 0{,}5\,\vect{v}$ met $\vect{u} = \vc{4}{-1}$ en $\vect{v} = \vc{-2}{5}$.}{$\vc{-4}{1} + \vcd{-1}{2{,}5} = \vcd{-5}{3{,}5}$.}
+
+\begin{oefeningen}
+\oef{h1-veelvoud}
+\end{oefeningen}
+
+%========================================================================================
+\section{Krachten en snelheden}
+
+\subsection{De resultante en evenwicht}
+
+Op een voorwerp werken vaak meer dan twee krachten tegelijk. Zijn er drie of vier, dan wordt tekenen met parallellogrammen omslachtig. Met componenten tel je ze gewoon allemaal op.
+
+\voorbeeld{}{Bij een hijsklus komen drie kabels samen in een stalen ring. Ze trekken met $\vect{F_1} = \vc{-400}{300}$, $\vect{F_2} = \vc{500}{200}$ en $\vect{F_3} = \vc{0}{-600}$ (in N). Bereken de resultante. Blijft de ring stil hangen?\label{vb:h1-ring}}{%
+\naast{\uitleg{We tellen de drie krachten op, per component. Is de resultante de nulvector, dan heffen de krachten elkaar op.}
+\begin{stappenvrij}{4.8cm}{2.6cm}
+R_x = -400 + 500 + 0 = 100 & naar rechts \\
+R_y = 300 + 200 - 600 = -100 & naar beneden \\
+\vect{R} = \vc{100}{-100} & niet $\nulvec$
+\end{stappenvrij}
+De resultante is niet de nulvector: de ring blijft niet hangen, maar schuift naar rechts en naar beneden.}{\begin{tikzpicture}[x=.0045cm,y=.0045cm]
+  \draw[black!14,very thin,step=100] (-500,-700) grid (600,400);
+  \draw[vector] (0,0) -- (-400,300) node[left,label] {$\vect{F_1}$};
+  \draw[vector] (0,0) -- (500,200) node[below,label] {$\vect{F_2}$};
+  \draw[vectorb] (0,0) -- (0,-600) node[left,label] {$\vect{F_3}$};
+  \draw[som] (0,0) -- (100,-100) node[right,label] {$\vect{R}$};
+  \draw[inkt,thick] (0,0) circle (25);
+\end{tikzpicture}}}
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{resultante}} van een aantal krachten is hun som: $\formule{\vect{R} = \vect{F_1} + \vect{F_2} + \cdots}$
+
+Een voorwerp is in \textbf{\textcolor{accent}{evenwicht}} als de resultante de nulvector is. In componenten: de som van de $x$-componenten is 0, en de som van de $y$-componenten is 0.
+\end{theorie}
+
+In evenwicht blijft een voorwerp stil, of beweegt het met een vaste snelheid in een rechte lijn. Je gebruikt evenwicht vooral omgekeerd: ken je alle krachten op één na, dan vind je de laatste kracht. Ze moet de som van de andere precies opheffen.
+
+\voorbeeld{}{Een lamp hangt stil aan twee kabels. Het gewicht van de lamp is $\vect{G} = \vc{0}{-350}$ (in N). De linkerkabel trekt met $\vect{F_1} = \vc{-150}{200}$. Met welke kracht $\vect{F_2}$ trekt de rechterkabel?\label{vb:h1-evenwicht}}{%
+\naast{\uitleg{De lamp hangt stil: ze is in evenwicht. De drie krachten samen geven dus de nulvector. $\vect{F_2}$ is de tegengestelde van de som van de twee andere.}
+\begin{stappenvrij}{4.4cm}{3.4cm}
+\vect{F_1} + \vect{G} = \vc{-150}{-150} & de twee gekende krachten \\
+\vect{F_2} = \vc{150}{150} & de tegengestelde
+\end{stappenvrij}
+Controle: $\vc{-150}{200} + \vc{0}{-350} + \vc{150}{150} = \vc{0}{0}$. De rechterkabel trekt naar rechts boven.}{\begin{tikzpicture}[x=.0045cm,y=.0045cm]
+  \draw[black!14,very thin,step=100] (-300,-400) grid (300,300);
+  \draw[vector] (0,0) -- (-150,200) node[above,label] {$\vect{F_1}$};
+  \draw[som] (0,0) -- (150,150) node[above right,label] {$\vect{F_2}$};
+  \draw[vectorb] (0,0) -- (0,-350) node[right,label] {$\vect{G}$};
+  \filldraw[fill=accent!20,draw=inkt] (-30,-10) -- (30,-10) -- (15,25) -- (-15,25) -- cycle;
+\end{tikzpicture}}}
+
+\begin{werkwijze}
+\textbf{De resultante en evenwicht.} Schrijf alle krachten met hun componenten. Het gewicht wijst altijd recht naar beneden: $\vc{0}{-G}$. Tel alle $x$-componenten op en alle $y$-componenten. Is het voorwerp in evenwicht, dan is elke som 0; een onbekende kracht is dan de tegengestelde van de som van de andere. Controleer: alle krachten samen moeten $\vc{0}{0}$ geven.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h1-evenwicht}
+\end{oefeningen}
+
+\subsection{Snelheden samenstellen}
+
+Een last aan een bovenloopkraan beweegt soms in twee richtingen tegelijk: de loopkat rijdt over de brug, en de takel trekt de last omhoog. Hoe beweegt de last dan? Snelheden tel je op zoals verplaatsingen.
+
+\voorbeeld{}{In een werkplaats rijdt de loopkat van een kraan met $0{,}8$ m/s naar rechts. Tegelijk hijst de takel de last met $0{,}5$ m/s omhoog. De last start in $P\vcd{2}{1{,}5}$ (in m). Wat is de snelheid van de last? Waar is ze na 12 seconden?\label{vb:h1-snelheid}}{%
+\naast{\uitleg{We schrijven de twee snelheden als vectoren en tellen ze op. Bij een vaste snelheid is de verplaatsing na $t$ seconden $t$ keer de snelheid.}
+\begin{stappenvrij}{4.9cm}{2.8cm}
+\vect{v} = \vcd{0{,}8}{0} + \vcd{0}{0{,}5} & loopkat plus takel \\
+\phantom{\vect{v}} = \vcd{0{,}8}{0{,}5} & in m/s \\
+12\,\vect{v} = \vcd{9{,}6}{6} & na 12 s \\
+\vcd{2 + 9{,}6}{1{,}5 + 6} = \vcd{11{,}6}{7{,}5} & de nieuwe plaats
+\end{stappenvrij}
+De last beweegt schuin naar rechts boven, in een rechte lijn, en is na 12 s in $\vcd{11{,}6}{7{,}5}$.}{\begin{tikzpicture}[scale=.3]
+  \rooster[$x$ (m)][$y$ (m)]{0}{2}{14}{0}{2}{8}
+  \draw[hulpvector] (2,1.5) -- (11.6,1.5);
+  \draw[hulpvector] (11.6,1.5) -- (11.6,7.5);
+  \draw[som] (2,1.5) -- (11.6,7.5);
+  \punt[left]{2}{1.5}{P}
+\end{tikzpicture}}}
+
+\begin{oefeningen}
+\oef{h1-snelheid}
+\end{oefeningen}
+
+\subsection{Terug naar het probleem}
+
+\voorbeeld{}{Een drone stijgt op in $S$ en vliegt drie stukken: 60 m naar het oosten en 20 m naar het noorden, dan 30 m naar het oosten en 45 m naar het zuiden, en tot slot 40 m naar het westen en 15 m naar het zuiden. Daarna moet ze in 10 seconden in een rechte lijn terug naar $S$. De wind verplaatst de lucht met 2 m/s naar het oosten. Welke snelheid moet de pilot instellen, zodat de drone in $S$ landt?\label{vb:h1-terug}}{%
+\naast{\uitleg{We kiezen een assenstelsel met $S$ in de oorsprong, de $x$-as naar het oosten en de $y$-as naar het noorden (in m). Eerst zoeken we waar de drone is na de drie stukken. Dan zoeken we de snelheid over de grond die haar in 10 s terugbrengt. Die snelheid is de som van de eigen snelheid van de drone en de wind.}
+\begin{stappenvrij}{5.3cm}{2.8cm}
+\vc{60}{20} + \vc{30}{-45} + \vc{-40}{-15} & de drie stukken \\
+\phantom{(} = \vc{50}{-40} & het eindpunt $E$ \\
+\vect{ES} = \vc{-50}{40} & terug naar $S$ \\
+\vect{v}_{\text{grond}} = \vc{-5}{4} & $\vect{ES}$ gedeeld door 10 \\
+\vect{v}_{\text{grond}} = \vect{v}_{\text{drone}} + \vc{2}{0} & de wind telt mee \\
+\vect{v}_{\text{drone}} = \vc{-7}{4} & $\vc{-5}{4} - \vc{2}{0}$
+\end{stappenvrij}}{\begin{tikzpicture}[x=.04cm,y=.04cm]
+  \draw[black!14,very thin,step=10] (-10,-50) grid (100,30);
+  \draw[vector,line width=.8pt] (0,0) -- (60,20);
+  \draw[vector,line width=.8pt] (60,20) -- (90,-25);
+  \draw[vector,line width=.8pt] (90,-25) -- (50,-40);
+  \draw[som] (50,-40) -- (0,0) node[pos=.45,below left,label] {$\vect{ES}$};
+  \punt[left]{0}{0}{S}\punt[below]{50}{-40}{E}
+\end{tikzpicture}}
+De pilot moet de drone laten vliegen met $\vc{-7}{4}$ m/s: 7 m/s naar het westen en 4 m/s naar het noorden. De wind duwt ze elke seconde 2 m terug naar het oosten, zodat ze over de grond met $\vc{-5}{4}$ m/s vliegt, en na 10 s precies in $S$ landt. Controle: $10 \cdot \vc{-5}{4} = \vc{-50}{40} = \vect{ES}$. Zonder bijsturen ($\vc{-5}{4}$ ingesteld) zou ze over de grond met $\vc{-3}{4}$ vliegen, en 20 m ten oosten van $S$ uitkomen.}
+
+\lkr{Hoe snel de drone dan vliegt (de norm van $\vc{-7}{4}$, ongeveer 8,1 m/s) en in welke richting (de richtingshoek), leren leerlingen in hoofdstuk 2. Daar komt ook de vraag terug hoe je bijstuurt als je alleen de grootte van de snelheid en de wind kent.}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{h1-o1}
+
+\oef{h1-o2}
+
+\oef{h1-o3}
+
+\oef{h1-o4}
+
+\oef{h1-o5}
+
+\oef{h1-p6-cnc}
+
+\oef{h1-p7-labels}
+
+\oef{h1-p8-wellplaat}
+
+\oef{h1-o6}
+
+\oef{h1-o7}
+
+\oef{h1-p6-paal}
+
+\oef{h1-p7-tand}
+
+\oef{h1-p8-boei}
+
+\oef{h1-o8}
+
+\oef{h1-o9}
+
+\oef{h1-o10}
+
+\oef{h1-p6-vliegtuig}
+
+\oef{h1-p7-decentratie}
+
+\oef{h1-p8-dlc}
+
+\oef{h1-o11}
+
+\oef{h1-o12}
+
+\oef{h1-o13}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h1-t1}
+
+\oef{h1-t2}
+
+\oef{h1-t3}
+
+\oef{h1-t4}
+
+\oef{h1-t5}
+
+\oef{h1-t6}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:h1-t1}{vb:h1-tussen}{oef:h1-tussen}%
+  \fv{oef:h1-t2}{vb:h1-som}{oef:h1-somverschil}%
+  \fv{oef:h1-t3}{vb:h1-combinatie}{oef:h1-veelvoud}%
+  \fv{oef:h1-t4}{vb:h1-evenwicht}{oef:h1-evenwicht}%
+  \fv{oef:h1-t5}{vb:h1-veelvoud}{oef:h1-veelvoud}%
+  \fv{oef:h1-t6}{vb:h1-snelheid}{oef:h1-snelheid}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift, telkens met een voorbeeld uit je eigen richting: wat de componenten van een vector zijn en hoe je ze afleest op een rooster; hoe je de vector tussen twee punten berekent (eindpunt min beginpunt); hoe je vectoren optelt en aftrekt met componenten en met een tekening (kop-staart en parallellogram); wat een veelvoud is, en wat een negatief getal doet; wanneer een voorwerp in evenwicht is, en hoe je een ontbrekende kracht vindt; en hoe je snelheden samenstelt. Vergelijk daarna met de kaders.
+\fi

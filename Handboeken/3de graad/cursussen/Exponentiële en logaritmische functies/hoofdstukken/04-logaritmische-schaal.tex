@@ -1,0 +1,303 @@
+%----------------------------------------------------------------------------------------
+% LOGARITMISCHE SCHALEN. Alleen voor de dubbele finaliteit, pakket 6 en 8 (hoofdstuk 3 in die handboeken).
+% Alle opgaven zijn eigen werk.
+%
+% Opbouw: Probleem, Start, leerstof (theorie, werkwijze of uitleg, voorbeeld, korte oefening), en op een
+% nieuwe pagina de Opdrachten, Test jezelf en de Praktijkopdracht. Geen Koppel (dubbele finaliteit).
+% Labels en oefeningen van dit hoofdstuk beginnen met h4- (h3- is het hoofdstuk over logaritmische functies
+% van de doorstroom).
+%----------------------------------------------------------------------------------------
+
+\mychapter{3}{Logaritmische schalen}
+
+\begin{probleem}
+Het zachtste geluid dat je nog hoort, draagt ongeveer $10^{-12}$ watt per vierkante meter: dat is de intensiteit van het geluid. Een gefluisterd woord heeft ongeveer $10^{-10}$~W/m\textsuperscript{2}, een gesprek $10^{-6}$~W/m\textsuperscript{2}, een drukke straat $10^{-4}$~W/m\textsuperscript{2}, een cirkelzaag $10^{-1}$~W/m\textsuperscript{2} en een straaljager op 30 meter $100$~W/m\textsuperscript{2}. Je wilt al die geluiden op één as van 15 cm tonen. Lukt dat met een gewone as? Hoe kan het wel?
+\end{probleem}
+
+\lkr{\doelen{\alleenvoor{6,8}{7 en 10}}: logaritmische schalen lezen en gebruiken, met decibel, de zuurtegraad, de schaal van Richter en afstanden in het heelal (LPD 10), en het rekenen met logaritmen uit hoofdstuk 2 (LPD 7). Er staan geen rekenregels voor logaritmen in: twee geluidsniveaus tel je op via de intensiteiten, met het rekentoestel. De vuistregels ($+10$~dB is tien keer, $+3$~dB is twee keer zo intens) volgen uit een berekening met getallen. Exponentiële groei wordt op een logaritmische as een rechte: dat verbindt dit hoofdstuk met hoofdstuk 1.}
+
+\lkr{\textbf{Link met de praktijkvakken.} \alleenvoor{6}{Geluid op de werf en in de werkplaats: wanneer is gehoorbescherming verplicht, wat doet een tweede machine of een grotere afstand? Demping in kabels en glasvezel staat in decibel. De zuurtegraad van beton beschermt de wapening tegen roest.}\alleenvoor{8}{De zuurtegraad, verdunningsreeksen, de groeicurve van een bacteriecultuur op een logaritmische as en de absorbantie bij spectrofotometrie zijn allemaal logaritmisch. Laat leerlingen de grafieken uit het labo meebrengen.} \textbf{Differentiatie.} Wie moeite heeft, werkt eerst met machten van 10 en leest af op de figuren; wie sneller is, neemt de opdrachten van niveau 3 en de schaal van Richter.}
+
+Op een gewone as van 15 cm die tot $100$~W/m\textsuperscript{2} loopt, ligt $1$~W/m\textsuperscript{2} op $0{,}15$ cm van nul. Een drukke straat komt op $0{,}000\,15$~mm: alle geluiden behalve de straaljager vallen samen met nul. Toch hoor je het verschil tussen een gesprek en een drukke straat heel goed. De getallen verschillen niet zozeer door wat erbij komt, maar door hoeveel keer ze groter zijn. Daarom zet je ze op een as waar elke factor 10 even ver is: een logaritmische as.
+
+\begin{oefeningen}[Start]
+\oef{h4-start-1}
+
+\oef{h4-verken}
+\end{oefeningen}
+
+%========================================================================================
+\section{Een logaritmische as}
+
+Een macht van 10 schrijf je met een exponent: $10^{-6}$, $10^{-4}$, $10^{2}$. Zet je die exponenten op een gewone as, dan liggen alle geluiden uit het probleem netjes naast elkaar. Die exponent is de briggse logaritme: $\log 10^{-6} = -6$. Ook voor een getal dat geen macht van 10 is, geeft de logaritme een plaats op de as.
+
+\begin{theorie}
+Op een \textbf{\textcolor{accent}{logaritmische as}} staat een positief getal $x$ op de plaats $\formule{\log x}$.
+\begin{itemize}
+\item De machten van 10 liggen op gelijke afstanden: $1$, $10$, $100$, \ldots{} op de plaatsen $0$, $1$, $2$, \ldots
+\item Gelijke afstanden horen bij gelijke \textit{factoren}: van $3$ naar $30$ is even ver als van $30$ naar $300$.
+\item Nul en negatieve getallen staan niet op de as: ze hebben geen logaritme.
+\end{itemize}
+\end{theorie}
+
+Tussen twee machten van 10 liggen de getallen niet gelijk verdeeld. Omdat $\log 2 \approx 0{,}30$ en $\log 5 \approx 0{,}70$, staat $2$ op ongeveer een derde van de weg van $1$ naar $10$, en $5$ al voorbij het midden. Het midden tussen $1$ en $10$ is $10^{0{,}5} \approx 3{,}16$.
+
+\figuren{\begin{tikzpicture}[x=6cm,font=\scriptsize]
+  \draw[grijs] (0,0) -- (2,0);
+  \foreach \k in {1,...,9}{\draw[grijs] ({log10(\k)},0) -- ({log10(\k)},-.1);
+    \draw[grijs] ({1+log10(\k)},0) -- ({1+log10(\k)},-.1);}
+  \foreach \k in {1,2,3,4,5,7}{\node[below,text=black] at ({log10(\k)},-.1) {$\k$};
+    \node[below,text=black] at ({1+log10(\k)},-.1) {$\pgfmathparse{int(10*\k)}\pgfmathresult$};}
+  \draw[grijs] (2,0) -- (2,-.1) node[below,text=black] {$100$};
+  \draw[accent,<->] (0,.25) -- node[above,text=black] {$\times 10$} (1,.25);
+  \draw[accent,<->] (1,.25) -- node[above,text=black] {$\times 10$} (2,.25);
+\end{tikzpicture}}
+
+\voorbeeld{}{Zet deze afstanden in het heelal (in meter) op een logaritmische as: Aarde--Maan $3{,}8 \cdot 10^8$, Aarde--Zon $1{,}5 \cdot 10^{11}$, Zon--Neptunus $4{,}5 \cdot 10^{12}$, de dichtste ster na de zon $4{,}0 \cdot 10^{16}$, het centrum van de Melkweg $2{,}6 \cdot 10^{20}$, het Andromedastelsel $2{,}4 \cdot 10^{22}$.\label{vb:h4-heelal}}{%
+\uitleg{De plaats op de as is de logaritme. De exponent van 10 geeft het gehele deel, het getal ervoor schuift het punt nog een stukje op.}
+\begin{stappenbreed}
+\log (3{,}8 \cdot 10^8) \approx 8{,}58 & Tussen $10^8$ en $10^9$, voorbij het midden. \\
+\log (1{,}5 \cdot 10^{11}) \approx 11{,}18 & Met de toets \texttt{LOG}. \\
+\log (4{,}5 \cdot 10^{12}) \approx 12{,}65 & Net voorbij het midden van $10^{12}$ en $10^{13}$. \\
+16{,}60; \quad 20{,}41; \quad 22{,}38 & De andere drie, op dezelfde manier.
+\end{stappenbreed}
+\figuren{\begin{tikzpicture}[x=.9cm,font=\scriptsize]
+  \logas{8}{23}
+  \foreach \p/\naam/\h in {8.58/Maan/.3,11.18/Zon/.3,12.65/Neptunus/.75,16.60/dichtste ster/.3,20.41/centrum Melkweg/.3,22.38/Andromeda/.75}{
+    \draw[accent,thick] (\p,0) -- (\p,\h) node[above,text=black] {\naam};
+    \fill[accent] (\p,0) circle (1.8pt);}
+\end{tikzpicture}}
+Op een gewone as zou alles tot aan de dichtste ster samenvallen met nul. Op de logaritmische as zie je meteen dat de dichtste ster ongeveer $10^4$ keer verder staat dan Neptunus: 4 stappen van 10.}
+
+\begin{werkwijze}
+\textbf{Werken met een logaritmische as.} \textit{Een getal plaatsen:} reken $\log x$ uit; het gehele deel zegt tussen welke machten van 10 het ligt. \textit{Aflezen:} lees de plaats $p$ af, het getal is $10^p$. \textit{Een verhouding aflezen:} een afstand $d$ op de as is een factor $10^d$. \textit{Rekenblad:} in een grafiek kies je bij de opmaak van de as \texttt{logaritmische schaal}.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h4-k-as}
+\end{oefeningen}
+
+\subsection{Exponentiële groei op een logaritmische as}
+
+Een bacteriecultuur start met $500$ cellen, en het aantal verdubbelt elk uur: $N(t) = 500 \cdot 2^t$. Na 10 uur zijn het er $512\,000$. Op een gewone as zie je de eerste uren bijna niets. Zet je het aantal op een logaritmische as, dan gaat het elk uur even ver omhoog, want elk uur wordt het aantal met dezelfde factor 2 vermenigvuldigd. De grafiek wordt een rechte.
+
+\voorbeeld{}{Teken de groei van de cultuur $N(t) = 500 \cdot 2^t$ voor $t$ van 0 tot 10 uur, eerst met een gewone en dan met een logaritmische verticale as. Hoeveel stijgt de grafiek op de logaritmische as per uur?\label{vb:h4-groeilog}}{%
+\uitleg{Op de logaritmische as staat $N$ op de hoogte $\log N$. Elk uur wordt $N$ met 2 vermenigvuldigd.}
+\begin{stappenbreed}
+\log N(0) = \log 500 \approx 2{,}70; \quad \log N(10) = \log 512\,000 \approx 5{,}71 & Begin en einde op de logaritmische as. \\
+\frac{5{,}71 - 2{,}70}{10} \approx 0{,}30 \approx \log 2 & Per uur even veel hoger: de afstand van de factor 2.
+\end{stappenbreed}
+\figuren{\begin{tikzpicture}[x=.4cm,y=.0055cm]
+  \assenstelsel[$t$ (h)][$N$ (duizend)]{0}{1}{10}{0}{100}{550}
+  \xgetallen{0,2,4,6,8,10}\ygetallen{100,200,300,400,500}
+  \kromme{0}{10}{0.5*2^(\x)}
+  \foreach \t in {0,...,10}{\punt{\t}{0.5*2^\t}}
+\end{tikzpicture}\hspace{1.2cm}%
+\begin{tikzpicture}[x=.4cm,y=.85cm]
+  \draw[black!14,very thin,xstep=1,ystep=1,shift={(0,2)}] (0,0) grid (10,4);
+  \draw[->,grijs] (0,2) -- (10.45,2) node[right,text=black,font=\footnotesize] {$t$ (h)};
+  \draw[->,grijs] (0,2) -- (0,6.4) node[above,text=black,font=\footnotesize] {$N$};
+  \foreach \m in {2,...,6}{\node[left,inner sep=1.5pt,xshift=-1.5pt,font=\scriptsize] at (0,\m) {$10^{\m}$};}
+  \foreach \m in {2,...,5}{\foreach \k in {2,...,9}{\draw[grijs] (0,{\m+log10(\k)}) -- (-.12,{\m+log10(\k)});}}
+  \foreach \t in {0,2,...,10}{\node[below,inner sep=1.5pt,yshift=-1pt,font=\scriptsize] at (\t,2) {$\t$};}
+  \draw[accent,thick] (0,2.699) -- (10,5.709);
+  \foreach \t in {0,...,10}{\fill[accent] (\t,{2.699+\t*0.30103}) circle (2.2pt);}
+\end{tikzpicture}}
+Links stijgt de grafiek steeds sneller, rechts is het een rechte die per uur $0{,}30$ stijgt. Zo zie je in het labo of een groei exponentieel is: op een logaritmische as moeten de metingen op een rechte liggen.}
+
+\begin{oefeningen}
+\oef{h4-k-groeilog}
+\end{oefeningen}
+
+\voorbeeld{}{Terug naar het probleem. Het zachtste geluid dat je nog hoort, draagt ongeveer $10^{-12}$~W/m\textsuperscript{2}, een gefluisterd woord $10^{-10}$~W/m\textsuperscript{2}, een gesprek $10^{-6}$~W/m\textsuperscript{2}, een drukke straat $10^{-4}$~W/m\textsuperscript{2}, een cirkelzaag $10^{-1}$~W/m\textsuperscript{2} en een straaljager op 30 meter $100$~W/m\textsuperscript{2}. Zet die geluiden op één as van 15 cm.\label{vb:h4-terug}}{%
+\uitleg{Op een gewone as valt alles samen met nul. Kies een logaritmische as: van $10^{-12}$ tot $10^{2}$ zijn 14 stappen van 10, dus ongeveer 1 cm per macht van 10.}
+\figuren{\begin{tikzpicture}[x=.9cm,font=\scriptsize]
+  \logas{-12}{2}
+  \foreach \p/\naam/\h in {-12/gehoordrempel/.3,-10/fluisteren/.75,-6/gesprek/.3,-4/drukke straat/.75,-1/cirkelzaag/.3,2/straaljager/.75}{
+    \draw[accent,thick] (\p,0) -- (\p,\h) node[above,text=black] {\naam};
+    \fill[accent] (\p,0) circle (1.8pt);}
+  \node[left] at (-12.4,-.3) {W/m\textsuperscript{2}};
+\end{tikzpicture}}
+Nu staat elk geluid op een eigen plaats. Een cirkelzaag ligt drie machten van 10 voorbij de drukke straat: ze is $10^3 = 1000$ keer zo intens. In de volgende sectie maak je van die plaats een getal: het geluidsniveau in decibel.}
+
+%========================================================================================
+\section{Geluidsniveau in decibel}
+
+Een geluidsmeter toont niet de intensiteit, maar het \textbf{geluidsniveau}: tien keer de plaats op de logaritmische as, gemeten vanaf de gehoordrempel. Zo krijg je getallen van ongeveer 0 tot 140.
+
+\begin{theorie}
+Het \textbf{\textcolor{accent}{geluidsniveau}} van een geluid met intensiteit $I$ (in W/m\textsuperscript{2}) is
+\[\formule{L = 10 \cdot \log \frac{I}{I_0}} \quad \text{decibel (dB)}, \qquad \text{met } I_0 = 10^{-12} \text{ W/m\textsuperscript{2}, de gehoordrempel.}\]
+Omgekeerd is $\formule{I = I_0 \cdot 10^{\frac{L}{10}}}$. Elke $10$~dB meer is een tien keer zo intens geluid.
+\end{theorie}
+
+\figuren{\begin{tikzpicture}[x=.09cm,font=\scriptsize]
+  \shade[left color=accent!5,right color=accent!60] (0,0) rectangle (140,.35);
+  \draw[accent] (0,0) rectangle (140,.35);
+  \foreach \l in {0,20,...,140}{\draw (\l,0) -- (\l,-.12) node[below] {$\l$};
+    \pgfmathtruncatemacro{\ex}{\l/10-12}\node[below] at (\l,-.45) {$10^{\ex}$};}
+  \node[left] at (-5,-.3) {dB};
+  \node[left] at (-5,-.75) {W/m\textsuperscript{2}};
+  \foreach \l/\naam in {20/fluisteren,60/gesprek,85/gehoorbescherming,110/cirkelzaag,140/straaljager}{
+    \draw[accent,thick] (\l,.35) -- (\l,.7) node[above,text=black] {\naam};}
+\end{tikzpicture}}
+
+\voorbeeld{}{Een haakse slijper geeft bij de oren van de vakman een intensiteit van $0{,}05$~W/m\textsuperscript{2}. Wat is het geluidsniveau? Wat is de intensiteit bij $85$~dB, het niveau waarboven gehoorbescherming verplicht is?\label{vb:h4-db}}{%
+\uitleg{Van intensiteit naar decibel: deel door $I_0$, neem de logaritme en vermenigvuldig met 10. Terug: deel door 10 en gebruik de definitie van de logaritme.}
+\begin{stappenbreed}
+L = 10 \cdot \log \frac{0{,}05}{10^{-12}} = 10 \cdot \log (5 \cdot 10^{10}) \approx 107 & De slijper, in dB. \\
+85 = 10 \cdot \log \frac{I}{10^{-12}} \iff \log \frac{I}{10^{-12}} = 8{,}5 & Delen door 10. \\
+I = 10^{-12} \cdot 10^{8{,}5} \approx 3{,}2 \cdot 10^{-4} & In W/m\textsuperscript{2}.
+\end{stappenbreed}
+De slijper zit $22$~dB boven de grens: hij is $10^{2{,}2} \approx 160$ keer zo intens als een geluid van $85$~dB.}
+
+\begin{oefeningen}
+\oef{h4-k-db}
+\end{oefeningen}
+
+\subsection{Twee geluiden samen}
+
+Twee machines van elk $90$~dB maken samen geen $180$~dB. Hun \textit{intensiteiten} tellen op, niet hun geluidsniveaus. Reken dus eerst om naar intensiteit.
+
+\voorbeeld{}{In een werkplaats draait een machine van $90$~dB. Er komt een tweede, even luide machine bij. Wat is het geluidsniveau van beide samen? En van tien zulke machines?\label{vb:h4-samen}}{%
+\uitleg{Bereken de intensiteit van één machine, tel de intensiteiten op en reken terug naar decibel.}
+\begin{stappenbreed}
+I = 10^{-12} \cdot 10^{9} = 10^{-3} & Eén machine, in W/m\textsuperscript{2}. \\
+L = 10 \cdot \log \frac{2 \cdot 10^{-3}}{10^{-12}} = 10 \cdot \log (2 \cdot 10^{9}) \approx 93{,}0 & Twee machines. \\
+L = 10 \cdot \log \frac{10 \cdot 10^{-3}}{10^{-12}} = 10 \cdot \log 10^{10} = 100 & Tien machines.
+\end{stappenbreed}
+Twee machines maken ongeveer $3$~dB meer dan één, tien machines $10$~dB meer. Omgekeerd: $3$~dB meer is een dubbel zo intens geluid. Dat lijkt weinig, maar de toegelaten tijd zonder gehoorbescherming halveert erdoor.}
+
+\begin{werkwijze}
+\textbf{Geluidsniveaus samenstellen.} Reken elk niveau om naar een intensiteit met $I = 10^{-12} \cdot 10^{\frac{L}{10}}$. Tel de intensiteiten op. Reken terug met $L = 10 \cdot \log \frac{I}{10^{-12}}$. \textit{Vuistregels:} dubbel zo intens is $+3$~dB, tien keer zo intens is $+10$~dB. Twee niveaus die meer dan $10$~dB verschillen: het zachtste geluid verandert het totaal bijna niet.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h4-k-samen}
+\end{oefeningen}
+
+%========================================================================================
+\section{Zuurtegraad}
+
+In water zitten altijd een paar waterstofionen. Hun concentratie $[\mathrm{H}^+]$, in mol per liter, gaat van ongeveer $10^{-1}$ in maagzuur tot $10^{-13}$ in ontstopper. Ook hier geeft de exponent de handigste getallen.
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{zuurtegraad}} van een oplossing is $\formule{\mathrm{pH} = -\log [\mathrm{H}^+]}$, en omgekeerd $\formule{[\mathrm{H}^+] = 10^{-\mathrm{pH}}}$.
+
+Zuiver water heeft pH 7. Een lagere pH is zuurder, een hogere basischer. Eén pH-eenheid lager is tien keer zoveel waterstofionen.
+\end{theorie}
+
+\figuren{\begin{tikzpicture}[x=.85cm,font=\scriptsize]
+  \shade[left color=accent!60,right color=accent!5] (0,0) rectangle (14,.35);
+  \draw[accent] (0,0) rectangle (14,.35);
+  \foreach \p in {0,...,14}{\draw (\p,0) -- (\p,-.12) node[below] {$\p$};}
+  \node[left] at (-.1,.17) {pH};
+  \foreach \p/\naam/\h in {1.5/maagzuur/.7,3/azijn/.7,5/koffie/.7,7/zuiver water/.7,8.1/zeewater/1.1,\alleenvoor{6}{12.5/vers beton/.7}\alleenvoor{8}{12.5/bleekwater/.7}}{
+    \draw[accent,thick] (\p,.35) -- (\p,\h) node[above,text=black] {\naam};}
+\end{tikzpicture}}
+
+\voorbeeld{}{Een oplossing bevat $3{,}2 \cdot 10^{-4}$ mol/l waterstofionen. Wat is de pH? Hoeveel keer zoveel waterstofionen bevat een oplossing met pH $2{,}4$ als een met pH $4{,}1$?\label{vb:h4-ph}}{%
+\uitleg{Van concentratie naar pH: neem de logaritme en het tegengestelde. Om pH-waarden te vergelijken, reken je ze eerst om naar concentraties.}
+\begin{stappenbreed}
+\mathrm{pH} = -\log (3{,}2 \cdot 10^{-4}) \approx 3{,}49 & Tussen 3 en 4. \\
+10^{-2{,}4} \approx 4{,}0 \cdot 10^{-3}; \quad 10^{-4{,}1} \approx 7{,}9 \cdot 10^{-5} & De concentraties, in mol/l. \\
+\frac{4{,}0 \cdot 10^{-3}}{7{,}9 \cdot 10^{-5}} \approx 50 & Of meteen: $10^{4{,}1 - 2{,}4} = 10^{1{,}7} \approx 50$.
+\end{stappenbreed}
+Een verschil van $1{,}7$ in pH is een factor $10^{1{,}7} \approx 50$ in concentratie.}
+
+\begin{oefeningen}
+\oef{h4-k-ph}
+\end{oefeningen}
+
+%========================================================================================
+\section{De schaal van Richter}
+
+Een seismograaf tekent de trillingen van de bodem. Bij een zware aardbeving is de uitslag miljoenen keer groter dan bij een lichte. De Amerikaanse seismoloog Charles Richter maakte er in 1935 een logaritmische schaal van.
+
+\begin{theorie}
+De \textbf{\textcolor{accent}{magnitude}} van een aardbeving is $\formule{M = \log \frac{A}{A_0}}$, met $A$ de grootste uitslag van een seismograaf op 100 km van het epicentrum en $A_0 = 1$~µm (een duizendste millimeter).
+
+Eén magnitude meer is een tien keer zo grote uitslag. De vrijgekomen energie wordt per magnitude ongeveer 32 keer groter: een factor $10^{1{,}5}$.
+\end{theorie}
+
+\voorbeeld{}{In 1992 trof een aardbeving met magnitude $5{,}8$ de streek rond Roermond, voelbaar in heel Vlaanderen. Hoe groot was de uitslag op 100 km? Hoeveel keer zo groot was de uitslag als bij een beving met magnitude $4{,}3$? Hoeveel keer zoveel energie kwam er vrij?\label{vb:h4-richter}}{%
+\uitleg{Gebruik de definitie van de logaritme om de uitslag te vinden. Een verschil in magnitude is een factor in uitslag.}
+\begin{stappenbreed}
+\frac{A}{1\ \text{µm}} = 10^{5{,}8} \approx 631\,000 & Uitslag ongeveer $631\,000$~µm $= 63$~cm. \\
+10^{5{,}8 - 4{,}3} = 10^{1{,}5} \approx 32 & Factor in uitslag. \\
+\bigl(10^{1{,}5}\bigr)^{1{,}5} = 10^{2{,}25} \approx 178 & Factor in energie: $1{,}5$ magnitude, elk een factor $10^{1{,}5}$.
+\end{stappenbreed}
+Zo'n uitslag past op geen papier. Voor zware bevingen gebruiken seismologen andere toestellen, en ze rekenen de meting om naar dezelfde schaal.}
+
+\begin{oefeningen}
+\oef{h4-k-richter}
+\end{oefeningen}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{h4-o1}
+
+\oef{h4-o2}
+
+\oef{h4-o3}
+
+\oef{h4-o40}
+
+\oef{h4-o43}
+
+\needspace{12\baselineskip}
+\oef{h4-o4}
+
+\oef{h4-o5}
+
+\oef{h4-o6}
+
+\oef{h4-o41}
+
+\oef{h4-o44}
+
+\oef{h4-o42}
+
+\oef{h4-o45}
+
+\needspace{12\baselineskip}
+\oef{h4-o7}
+\end{oefeningen}
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h4-t1}
+
+\oef{h4-t2}
+
+\oef{h4-t3}
+
+\oef{h4-t4}
+
+\oef{h4-t5}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:h4-t1}{vb:h4-heelal}{oef:h4-k-as}%
+  \fv{oef:h4-t2}{vb:h4-db}{oef:h4-k-db}%
+  \fv{oef:h4-t3}{vb:h4-samen}{oef:h4-k-samen}%
+  \fv{oef:h4-t4}{vb:h4-ph}{oef:h4-k-ph}%
+  \fv{oef:h4-t5}{vb:h4-richter}{oef:h4-k-richter}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift, met een voorbeeld uit je eigen richting: waar een getal op een logaritmische as staat, waarom gelijke afstanden gelijke factoren zijn, waarom exponentiële groei op een logaritmische as een rechte is, de formules voor het geluidsniveau, de zuurtegraad en de magnitude, en hoe je twee geluidsniveaus samenstelt. Vergelijk daarna met de kaders.
+\fi
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Praktijkopdracht}
+
+\lkr{De praktijkopdracht gebruikt de leerstof van het hele handboek: groeimodellen (hoofdstuk 1), tijdstippen met een logaritme (hoofdstuk 2) en logaritmische schalen (hoofdstuk 3). Laat ze in groepjes maken, over twee lestijden, met ICT voor de tabellen en grafieken, en laat elke groep haar besluit kort voorstellen.\alleenvoor{6}{ Heeft de school een geluidsmeter of een app die het geluidsniveau meet, laat de leerlingen dan in de eigen werkplaats meten.}\alleenvoor{8}{ Werkt de klas zelf met een bacteriecultuur, gebruik dan de eigen metingen in plaats van de tabel.}}
+
+\begin{oefeningen}
+\oef{h4-praktijk}
+\end{oefeningen}

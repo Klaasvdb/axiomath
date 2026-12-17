@@ -109,3 +109,32 @@
 \newcommand{\vlakje}[5]{%
   \filldraw[vlakvulling] (#1,#2) -- ++(#3,0) -- ++(#4*.7,#4*.7) -- ++(-#3,0) -- cycle;
   \node[accent,font=\small] at ($(#1,#2)+(.45,.22)$) {$#5$};}
+\begin{alleenvoor}{6,7}
+
+%----------------------------------------------------------------------------------------
+% DUBBELE FINALITEIT (pakket 6-7). Alles in cavalièreperspectief (optie schuin): x breed, y hoog, z diep.
+%----------------------------------------------------------------------------------------
+% Een massief blok met hoek vooraan links onder in (x, y, z). Teken blokken van achter naar voor, van onder naar boven
+% en van links naar rechts: \massief[kleur]{x}{y}{z}{breed}{hoog}{diep}
+\newcommand{\massief}[7][accent]{%
+  \filldraw[fill=#1!18,draw=#1,line join=round] ({#2},{#3},{#4}) -- ({#2+#5},{#3},{#4}) -- ({#2+#5},{#3+#6},{#4}) -- ({#2},{#3+#6},{#4}) -- cycle;
+  \filldraw[fill=#1!6,draw=#1,line join=round] ({#2},{#3+#6},{#4}) -- ({#2+#5},{#3+#6},{#4}) -- ({#2+#5},{#3+#6},{#4+#7}) -- ({#2},{#3+#6},{#4+#7}) -- cycle;
+  \filldraw[fill=#1!34,draw=#1,line join=round] ({#2+#5},{#3},{#4}) -- ({#2+#5},{#3},{#4+#7}) -- ({#2+#5},{#3+#6},{#4+#7}) -- ({#2+#5},{#3+#6},{#4}) -- cycle;}
+% Een horizontaal blad (plank, vloer) op hoogte y: \blad[opties]{x}{y}{z}{breed}{diep}
+\newcommand{\blad}[6][]{\filldraw[fill=accent!12,draw=accent!70,line join=round,#1] ({#2},{#3},{#4}) -- ({#2+#5},{#3},{#4}) -- ({#2+#5},{#3},{#4+#6}) -- ({#2},{#3},{#4+#6}) -- cycle;}
+% Een waterpas (plat getekend) met haar midden in (x, y), gedraaid over een hoek; de bel staat op b (0 = in het midden):
+% \waterpas[b]{x}{y}{hoek}{lengte}
+\newcommand{\waterpas}[5][0]{\begin{scope}[shift={(#2,#3)},rotate=#4]
+  \filldraw[fill=fel!35,draw=inkt,line width=.4pt] ({-#5/2},-.12) rectangle ({#5/2},.12);
+  \filldraw[fill=white,draw=inkt,line width=.4pt] (-.2,-.065) rectangle (.2,.065);
+  \fill[inkt] (#1,0) ellipse (.055 and .04);
+\end{scope}}
+% Drie lagen van drie balken kruiselings gestapeld, met de ribben a, b en c (opdracht h1-o42)
+\newcommand{\stapel}{\begin{tikzpicture}[schuin,scale=1.02,font=\scriptsize]
+  \foreach \z in {2,1,0} {\massief{0}{0}{\z}{3}{.6}{1}}
+  \foreach \x in {0,1,2} {\massief{\x}{.6}{0}{1}{.6}{3}}
+  \foreach \z in {2,1,0} {\massief{0}{1.2}{\z}{3}{.6}{1}}
+  \draw[nadruk] (0,0,0) -- (3,0,0) (3,1.2,0) -- (3,1.2,3) (0,1.8,0) -- (3,1.8,0);
+  \node[accent,below] at (1.5,0,0) {$a$}; \node[accent,right] at (3.1,1.1,1.5) {$b$}; \node[accent,above] at (1.5,1.8,0) {$c$};
+\end{tikzpicture}}
+\end{alleenvoor}

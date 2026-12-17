@@ -11,6 +11,7 @@
 % of naar beneden, dan nemen we de scherpe hoek met de horizontale en kiezen we de tekens uit de figuur.
 %----------------------------------------------------------------------------------------
 
+\begin{alleenvoor}{1,2,3,4,5}
 \mychapter{2}{Rekenen met vectoren}
 
 \begin{probleem}
@@ -743,3 +744,418 @@ De resultante is ongeveer $60{,}83$~N, onder een hoek van ongeveer $25{,}28^\cir
 \section*{Maak je eigen samenvatting}
 Sluit dit boek en schrijf in je schrift: wat de componenten van een vector zijn, hoe je de componenten van $\vect{AB}$ berekent, hoe je optelt en vermenigvuldigt met componenten, het midden van een lijnstuk,\alleenvoor{5}{ het zwaartepunt van een driehoek, wanneer twee vectoren evenwijdig zijn,} de norm en de afstand tussen twee punten, wat ontbinden betekent met een figuur, en hoe je componenten berekent uit de norm en de hoek (en omgekeerd). Vergelijk daarna met de kaders.
 \fi
+\end{alleenvoor}
+\begin{alleenvoor}{7}
+% Dubbele finaliteit: pakket 7 (D/A B+S, LPD 12) krijgt hier een eigen hoofdstuk "Vectoren ontbinden": ontbinden
+% op een rooster, verplaatsingen in een rekenblad, componenten met sinus en cosinus (handboek Driehoeksmeting),
+% een helling, twee schuine richtingen (grafisch en symmetrisch) en de praktijkopdracht. Geen coördinaten van
+% punten, geen norm-notatie en geen stelsels: dat is LPD 14 van de doorstroom.
+\mychapter{2}{Vectoren ontbinden}
+
+\begin{probleem}
+\vspace{-1mm}\naast{Een kraan hijst een prefab betonnen trap van $27$~kN (ongeveer 2,8 ton) met twee stroppen aan één kraanhaak. Elke strop maakt een hoek van $60^\circ$ met de horizontale. Op het label van elke strop staat een werklast van $20$~kN: harder mag hij niet belast worden. Mag de kraanman zo hijsen? En als hij kortere stroppen gebruikt, die maar $40^\circ$ met de horizontale maken? (De gegevens zijn verzonnen.)}{\begin{tikzpicture}[scale=.62,font=\scriptsize]
+  \coordinate (H) at (0,3); \coordinate (L) at (-1.732,0); \coordinate (R) at (1.732,0); \coordinate (M) at (0,0);
+  \draw[inkt,thick] (0,4.2) -- (0,3.35); \draw[inkt,thick] (0,3.35) arc (90:-200:.2);
+  \filldraw[fill=black!12,draw=inkt] (-2.4,-1.3) rectangle (2.4,0);
+  \draw[grijs] (-2.4,-1.3) -- (-1.6,-1.3) -- (-1.6,-1.0) -- (-.8,-1.0) -- (-.8,-.7) -- (0,-.7) -- (0,-.4) -- (.8,-.4) -- (.8,-.1);
+  \node at (1.4,-.8) {$27$ kN};
+  \draw[accent,very thick] (L) -- (H) -- (R);
+  \fill[inkt] (L) circle (2.2pt) (R) circle (2.2pt);
+  \hoeklabel{M}{L}{H}{5mm}{60^\circ}
+  \node[accent,left] at (-1.1,1.7) {strop};
+  \node[accent,right] at (1.1,1.7) {$F = {?}$};
+\end{tikzpicture}}
+\end{probleem}
+
+\lkr{\doelen{12} (dit hoofdstuk: een vector ontbinden in componenten, tekenend en met sinus en cosinus uit het handboek Driehoeksmeting, doel 10). Ontbinden volgens de horizontale en de verticale, en volgens twee schuine richtingen: op een helling, en bij twee stroppen of kabels (grafisch, of symmetrisch met de sinus). Weggelaten: rekenen met coördinaten van punten en vectoren, de notatie met de norm, het midden van een lijnstuk en ontbinden met een stelsel; dat is doel 14 van de doorstroom. Een vector naar links of omlaag beschrijven we in woorden; alleen in het rekenblad en in GeoGebra krijgt hij een minteken. Voorkennis: hoofdstuk 1, de stelling van Pythagoras, sinus, cosinus en tangens in een rechthoekige driehoek, en een rekenblad (handboek Stelsels of Statistiek). Rekenmachine in graden (DEG).}
+
+\lkr{\textbf{Link met de praktijkvakken.} Hijsen met stroppen (de werklast en de hoek, die op de werf in een tabel met een hoekfactor staan; hier rekenen we hem zelf uit), de spatkracht van een dakspant, een kettingtakel, een sjorband op een aanhangwagen, een oprijplaat en een schuine rollenbaan, wind op een steigerdoek, de assen van een cnc-machine en een 3D-printer, een plasmasnijder. Alle gegevens zijn verzonnen, met een gewone grootte voor de sector; we rekenen zonder wrijving en zonder de massa van stroppen en kabels. Het is geen cursus statica: voor een echte hijsklus gelden de normen en de tabellen van de fabrikant. Laat leerlingen een kracht ontbinden met twee krachtmeters, of een snelheid van een cnc-machine aflezen. \textbf{Differentiatie.} Wie vastloopt, tekent eerst op schaal en meet; wie vlot is, rekent na met sinus en cosinus en maakt de opdrachten van niveau 3.}
+
+In hoofdstuk 1 beschreven we een pijl op een rooster met woorden als \textit{5 hokjes naar rechts en 3 omhoog}. Zo splits je een vector in een horizontaal en een verticaal stuk: je \emph{ontbindt} hem. Een cnc-machine doet dat bij elke beweging, want elke as heeft haar eigen motor. En op de werf wil je weten welk deel van een schuine kracht de last optilt en welk deel opzij trekt. Op het einde los je er het probleem van de trap mee op.
+
+\begin{oefeningen}[Start]
+\oef{h2-start-1}
+
+\oef{h2-verken}
+\end{oefeningen}
+
+%========================================================================================
+\section{Een vector ontbinden}
+
+\subsection{Horizontaal en verticaal}
+
+Met de parallellogramregel tel je twee vectoren op. Ontbinden is het omgekeerde: je zoekt twee vectoren met een gegeven richting waarvan de som de gegeven vector is. Kies je een horizontale en een verticale richting, dan wordt het parallellogram een rechthoek.
+
+\begin{theorie}
+\begin{minipage}[t]{.62\linewidth}
+\vspace{0pt}
+\begin{stelling}{Ontbinden in componenten}
+Een vector $\vect{v}$ \emph{ontbinden} volgens de horizontale en de verticale: schrijf $\vect{v}$ als de som van een horizontale vector $\vect{v}_x$ en een verticale vector $\vect{v}_y$:
+\[\formule{\vect{v} = \vect{v}_x + \vect{v}_y}\]
+$\vect{v}_x$ en $\vect{v}_y$ heten de \emph{componenten} van $\vect{v}$. Hun lengtes noemen we $v_x$ en $v_y$. Met de stelling van Pythagoras is de lengte van $\vect{v}$ gelijk aan $\formule{v = \sqrt{v_x^2 + v_y^2}}$.
+\end{stelling}
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\linewidth}
+\vspace{2mm}
+\centering
+\begin{tikzpicture}[scale=.62,font=\scriptsize]
+  \fill[accent!8] (0,0) rectangle (4,2.5);
+  \draw[hulplijn] (4,0) -- (4,2.5) -- (0,2.5);
+  \draw[vectorb] (0,0) -- (4,0) node[midway,below] {$\vect{v}_x$};
+  \draw[vectorb] (0,0) -- (0,2.5) node[midway,left] {$\vect{v}_y$};
+  \draw[som] (0,0) -- (4,2.5) node[pos=.55,above left,inner sep=1pt] {$\vect{v}$};
+  \rechtehoekxy{(4,0)}{(0,0)}{(0,2.5)}
+\end{tikzpicture}
+\end{minipage}
+\end{theorie}
+
+\voorbeeld{}{De snijkop van een lasersnijder moet van $A$ naar $B$ (zie de figuur). Eén hokje is $10$~mm. Ontbind de verplaatsing $\vect{AB}$ in een horizontale en een verticale component. Hoe ver moet elke motor de kop verplaatsen? Hoe lang is de snede van $A$ naar $B$, afgerond op $0{,}1$~mm?\label{vb:h2-xy}}{%
+\uitleg{De $x$-motor beweegt de kop horizontaal, de $y$-motor verticaal. We tekenen door $A$ een horizontale en door $B$ een verticale, en tellen de hokjes.}
+\naast{\begin{stappenvrij}{5.6cm}{3.6cm}
+v_x = 5 \cdot 10 = 50 \text{ mm} & Naar rechts: de $x$-motor. \\[1ex]
+v_y = 3 \cdot 10 = 30 \text{ mm} & Omhoog: de $y$-motor. \\[1ex]
+v = \sqrt{3400} \approx 58{,}3 \text{ mm} & Pythagoras: $50^2 + 30^2$.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+  \ruitjes{0}{0}{5}{3}
+  \draw[vectorb] (0,0) -- (5,0) node[midway,below] {$\vect{v}_x$};
+  \draw[vectorb] (5,0) -- (5,3) node[midway,right] {$\vect{v}_y$};
+  \draw[som] (0,0) -- (5,3);
+  \fill[inkt] (0,0) circle (3pt) node[left] {$A$}; \fill[inkt] (5,3) circle (3pt) node[above] {$B$};
+\end{tikzpicture}}
+De $x$-motor verplaatst de kop 50~mm naar rechts, de $y$-motor 30~mm omhoog. Bewegen ze tegelijk, en op de juiste snelheid, dan snijdt de kop een rechte snede van ongeveer $58{,}3$~mm.}
+
+\begin{werkwijze}
+Een vector ontbinden op een rooster: teken door de staart een horizontale en door de kop een verticale. Tel de hokjes van elke component en reken om met de schaal. Zeg ook de zin: naar rechts of links, omhoog of omlaag. De lengte van de vector vind je met de stelling van Pythagoras.
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h2-xy}
+\end{oefeningen}
+
+\subsection{Verplaatsingen in een rekenblad}
+
+In hoofdstuk 1 telde je de hokjes naar rechts en de hokjes omhoog apart op. Met componenten gaat dat altijd zo, ook zonder rooster. Een cnc-programma beschrijft een contour als een rij verplaatsingen. In een rekenblad schrijf je naar links of omlaag met een minteken.
+
+\begin{theorie}
+\begin{stelling}{Som van ontbonden vectoren}
+De horizontale component van een som is de som van de horizontale componenten. De verticale component van een som is de som van de verticale componenten. Naar links en omlaag tellen negatief.
+\end{stelling}
+\end{theorie}
+
+\voorbeeld{}{Een cnc-frees freest de contour van een steunplaatje, in vijf verplaatsingen vanuit $A$. Het rekenblad toont de horizontale component $x$ en de verticale component $y$ van elke verplaatsing, in mm. Sluit de contour? Hoe lang is de freesweg?\label{vb:h2-pad}}{%
+\uitleg{De contour sluit als de som van de verplaatsingen de nulvector is: de frees komt terug in $A$. In kolom D rekent het rekenblad de lengte van elke verplaatsing met de stelling van Pythagoras.}
+\naast{\rekenblad{l|r|r|r}{A & B & C & D}{1 & stap & $x$ & $y$ & lengte \\ \hline 2 & 1 & 120 & 0 & 120,0 \\ \hline 3 & 2 & 0 & 40 & 40,0 \\ \hline 4 & 3 & $-50$ & 30 & 58,3 \\ \hline 5 & 4 & $-70$ & 0 & 70,0 \\ \hline 6 & 5 & 0 & $-70$ & 70,0 \\ \hline 7 & som & 0 & 0 & 358,3 \\ \hline}}{\begin{tikzpicture}[scale=.3,font=\scriptsize]
+  \ruitjes{0}{0}{12}{7}
+  \filldraw[fill=accent!10,draw=accent,thick] (0,0) -- (12,0) -- (12,4) -- (7,7) -- (0,7) -- cycle;
+  \fill[inkt] (0,0) circle (5pt) node[below left] {$A$};
+  \foreach \p/\n/\r in {(6,0)/1/below,(12,2)/2/right,(9.5,5.5)/3/above right,(3.5,7)/4/above,(0,3.5)/5/left} \node[\r,inner sep=2pt] at \p {\n};
+\end{tikzpicture}}
+\vspace{1mm}In D2 staat \texttt{=WORTEL(B2\textasciicircum2+C2\textasciicircum2)}, doorgetrokken tot D6. In B7 staat \texttt{=SOM(B2:B6)}, en zo ook in C7 en D7. De som van de $x$-waarden en die van de $y$-waarden is $0$: de contour sluit. De freesweg is ongeveer $358{,}3$~mm.}
+
+\begin{oefeningen}
+\oef{h2-pad}
+\end{oefeningen}
+
+%========================================================================================
+\section{Componenten berekenen}
+
+\subsection{Met sinus en cosinus}
+
+Een kracht of een snelheid staat meestal niet op een rooster. Je kent wel haar grootte en de hoek met de horizontale. De vector en zijn componenten vormen een rechthoekige driehoek: de vector is de schuine zijde, de componenten zijn de rechthoekszijden. Met de cosinus en de sinus uit het handboek Driehoeksmeting bereken je ze.
+
+\begin{theorie}
+\begin{minipage}[t]{.6\linewidth}
+\vspace{0pt}
+\begin{stelling}{Componenten met sinus en cosinus}
+Een kracht met grootte $F$ maakt een scherpe hoek $\alpha$ met de horizontale. Dan is
+
+\vspace{1mm}
+\qquad $\formule{F_x = F\cos\alpha \quad \text{en} \quad F_y = F\sin\alpha}$
+
+\vspace{1mm}
+De zin van elke component lees je af op de figuur.
+\end{stelling}
+\end{minipage}\hfill
+\begin{minipage}[t]{.36\linewidth}
+\vspace{1mm}
+\centering
+\begin{tikzpicture}[x=.6cm,y=.6cm,font=\scriptsize]
+  \draw[hulplijn] (4,0) -- (4,2.6);
+  \rechtehoekxy{(0,0)}{(4,0)}{(4,2.6)}
+  \draw[vectorb] (0,0) -- (4,0) node[midway,below] {$F_x$};
+  \draw[vectorb] (4,0) -- (4,2.6) node[midway,right] {$F_y$};
+  \draw[som] (0,0) -- (4,2.6) node[midway,above left,inner sep=1pt] {$F$};
+  \draw[accent,thin] (1,0) arc (0:33:1); \node[accent] at (1.35,.35) {$\alpha$};
+\end{tikzpicture}
+\end{minipage}
+\end{theorie}
+
+$F_x$ ligt tegen de hoek $\alpha$ aan: CAS geeft $\cos\alpha = \tfrac{F_x}{F}$. $F_y$ ligt tegenover $\alpha$: SOS geeft $\sin\alpha = \tfrac{F_y}{F}$. Vermenigvuldig met $F$ en je hebt de formules.
+
+\voorbeeld{}{Met een kettingtakel trek je een zware machine over de vloer naar haar plaats. De ketting trekt met $2{,}4$~kN, onder een hoek van $20^\circ$ met de vloer. Welk deel van de kracht trekt de machine vooruit, en welk deel tilt ze een beetje op? Rond af op $0{,}01$~kN.\label{vb:h2-takel}}{%
+\uitleg{Vooruit is de horizontale component, aanliggend aan de hoek van $20^\circ$: cosinus. Omhoog is de verticale component, overstaand: sinus.}
+\naast{\begin{stappenvrij}{5.4cm}{3.6cm}
+F_x = 2{,}4\cos 20^\circ \approx 2{,}26 \text{ kN} & Vooruit. \\[1ex]
+F_y = 2{,}4\sin 20^\circ \approx 0{,}82 \text{ kN} & Omhoog.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.9,font=\scriptsize]
+  \fill[black!6] (-1.9,-.25) rectangle (4.1,0); \draw[grijs] (-1.9,0) -- (4.1,0);
+  \filldraw[fill=black!15,draw=inkt] (-1.7,0) rectangle (0,1.1); \node at (-.85,.55) {machine};
+  \coordinate (P) at (0,.4);
+  \draw[som] (P) -- ++(20:3.2) coordinate (Q) node[above left] {$2{,}4$ kN};
+  \draw[hulplijn] (P) -- (Q |- P);
+  \draw[vectorb] (P) -- (Q |- P) node[midway,below] {$F_x$};
+  \draw[vectorb] (Q |- P) -- (Q) node[midway,right] {$F_y$};
+  \draw[accent,thin] ($(P)+(1.2,0)$) arc (0:20:1.2); \node[accent] at ($(P)+(8:1.65)$) {$20^\circ$};
+\end{tikzpicture}}
+De ketting trekt de machine met ongeveer $2{,}26$~kN vooruit. De andere $0{,}82$~kN tilt de voorkant een beetje op, en daardoor schuift de machine wat makkelijker. Controle: $\sqrt{2{,}26^2 + 0{,}82^2} \approx 2{,}4$.}
+
+\voorbeeld{}{In een dakspant duwt een keper met $4{,}0$~kN schuin op de muurplaat, onder $35^\circ$ met de horizontale. Bereken de verticale component, die de muur draagt, en de horizontale component, die de muur naar buiten duwt. Rond af op $0{,}01$~kN.\label{vb:h2-schoor}}{%
+\uitleg{De keper duwt schuin naar beneden en naar buiten. De horizontale component is aanliggend aan de hoek van $35^\circ$, de verticale overstaand.}
+\naast{\begin{stappenvrij}{5.6cm}{3.4cm}
+F_x = 4{,}0\cos 35^\circ \approx 3{,}28 \text{ kN} & Naar buiten. \\[1ex]
+F_y = 4{,}0\sin 35^\circ \approx 2{,}29 \text{ kN} & Naar beneden.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.62,font=\scriptsize]
+  \fill[black!12] (2.6,-2.4) rectangle (3.2,0); \draw[grijs] (2.6,-2.4) -- (2.6,0) -- (3.2,0) -- (3.2,-2.4);
+  \draw[inkt,line width=3pt] (0,2.1) -- (3,0);
+  \node[grijs,above right] at (1.2,1.25) {keper};
+  \coordinate (W) at (3,0);
+  \draw[som] (W) -- ++(-35:2.4) coordinate (K) node[below left] {$4{,}0$ kN};
+  \draw[vectorb] (W) -- (K |- W) node[midway,above] {$F_x$};
+  \draw[vectorb] (K |- W) -- (K) node[midway,right] {$F_y$};
+  \draw[accent,thin] ($(W)+(1,0)$) arc (0:-35:1); \node[accent] at ($(W)+(-17:1.45)$) {$35^\circ$};
+  \node[grijs,below,align=center] at (2.9,-2.4) {muur};
+\end{tikzpicture}}
+De muur draagt ongeveer $2{,}29$~kN. De andere component, ongeveer $3{,}28$~kN, duwt de muur naar buiten: de \emph{spatkracht}. Daarom verbindt een trekbalk of een anker de twee voeten van het dakspant.}
+
+\begin{werkwijze}
+Componenten berekenen: teken de vector met zijn componenten als een rechthoekige driehoek, en zet de hoek $\alpha$ met de horizontale erbij. Aanliggend: $F\cos\alpha$; overstaand: $F\sin\alpha$. Zet de rekenmachine in graden (DEG).
+
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{2.6cm}@{\hspace{3mm}}>{\RaggedRight\arraybackslash}p{11.6cm}@{}}
+\textbf{Rekenblad} & Zet de grootte in B2 en de hoek in graden in C2. In D2 komt \texttt{=B2*COS(RADIALEN(C2))}, in E2 \texttt{=B2*SIN(RADIALEN(C2))}. Een rekenblad rekent in radialen: daarom staat er \texttt{RADIALEN} rond de hoek. \\
+\textbf{GeoGebra} & Typ \texttt{v=(2.4;20°)}: een vector met lengte 2,4 en een hoek van $20^\circ$ met de horizontale. Dan geven \texttt{x(v)} en \texttt{y(v)} de componenten. GeoGebra schrijft een decimaal getal met een punt.
+\end{tabular}}
+\end{werkwijze}
+
+\begin{oefeningen}
+\oef{h2-cossin}
+\end{oefeningen}
+
+\subsection{Uit de componenten}
+
+Het kan ook omgekeerd. Ken je de componenten, dan vind je de grootte van de vector met de stelling van Pythagoras en de hoek met de tangens.
+
+\begin{theorie}
+\begin{stelling}{Grootte en hoek uit de componenten}
+Heeft een vector de componenten $v_x$ en $v_y$, dan is zijn grootte $\formule{v = \sqrt{v_x^2 + v_y^2}}$, en voor de scherpe hoek $\alpha$ met de horizontale is $\formule{\tan\alpha = \tfrac{v_y}{v_x}}$.
+\end{stelling}
+\end{theorie}
+
+\voorbeeld{}{Bij een 3D-printer beweegt de $x$-motor de printkop met $48$~mm/s naar rechts en de $y$-motor tegelijk met $20$~mm/s naar achter. Hoe snel beweegt de printkop, en onder welke hoek met de $x$-as, afgerond op $0{,}1^\circ$?\label{vb:h2-printer}}{%
+\uitleg{De twee snelheden zijn de componenten van de snelheid van de kop. Ze staan loodrecht op elkaar.}
+\naast{\begin{stappenvrij}{6cm}{3cm}
+v = \sqrt{48^2 + 20^2} = \sqrt{2704} = 52 & Pythagoras. \\[1ex]
+\tan\alpha = \tfrac{20}{48}, \quad \alpha \approx 22{,}6^\circ & TOA, met $\tan^{-1}$.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.065,font=\scriptsize]
+  \draw[vectorb] (0,0) -- (48,0) node[midway,below] {$48$};
+  \draw[vectorb] (48,0) -- (48,20) node[midway,right] {$20$};
+  \draw[som] (0,0) -- (48,20) node[midway,above left,inner sep=1pt] {$v$};
+  \draw[accent,thin] (14,0) arc (0:22.6:14); \node[accent] at (20,3.6) {$\alpha$};
+\end{tikzpicture}}
+De printkop beweegt met $52$~mm/s, onder een hoek van ongeveer $22{,}6^\circ$ met de $x$-as.}
+
+\begin{oefeningen}
+\oef{h2-pyth}
+\end{oefeningen}
+
+%========================================================================================
+\section{Krachten ontbinden}
+
+\subsection{Op een helling}
+
+Een kist op een schuine rollenbaan, een trilplaat op een oprijplaat: op een helling splits je het gewicht niet in een horizontaal en een verticaal stuk, maar in een stuk \emph{langs} de helling en een stuk \emph{loodrecht} op de helling. Het stuk langs de helling trekt de last naar beneden. Het stuk loodrecht op de helling drukt de last tegen de helling.
+
+\begin{theorie}
+\begin{minipage}[t]{.58\linewidth}
+\vspace{0pt}
+\begin{stelling}{Gewicht op een helling}
+Een last met gewicht $G$ staat op een helling met hellingshoek $\alpha$. De component langs de helling en de component loodrecht op de helling zijn
+
+\vspace{1mm}
+\qquad $\formule{G_{\parallel} = G\sin\alpha \quad \text{en} \quad G_{\perp} = G\cos\alpha}$
+\end{stelling}
+\end{minipage}\hfill
+\begin{minipage}[t]{.38\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=.75,font=\scriptsize]
+  \fill[black!8] (0,0) -- (4.2,0) -- (4.2,{4.2*tan(25)}) -- cycle; \draw[grijs] (0,0) -- (4.2,0) -- (4.2,{4.2*tan(25)}) -- cycle;
+  \draw[accent,thin] (1,0) arc (0:25:1); \node[accent] at (1.3,.25) {$\alpha$};
+  \begin{scope}[shift={(25:2.9)},rotate=25]
+    \filldraw[fill=accent!15,draw=inkt] (-.45,0) rectangle (.45,.6);
+  \end{scope}
+  \coordinate (Z) at ($(25:2.9)+(115:.3)$);
+  \draw[som] (Z) -- ++(0,-1.8) coordinate (G) node[below] {$G$};
+  \draw[vectorb] (Z) -- ++(205:{1.8*sin(25)}) node[pos=1,left] {$G_{\parallel}$};
+  \draw[vectorb] (Z) -- ++(-65:{1.8*cos(25)}) coordinate (N) node[pos=1,right] {$G_{\perp}$};
+  \draw[hulplijn] (N) -- (G);
+  \draw[accent,thin] ($(Z)+(-90:.75)$) arc (-90:-65:.75); \node[accent] at ($(Z)+(-78:1.05)$) {$\alpha$};
+\end{tikzpicture}
+\end{minipage}
+\end{theorie}
+
+Waarom staat de sinus bij $G_{\parallel}$? Het gewicht wijst verticaal, en de loodlijn op de helling maakt met de verticale dezelfde hoek $\alpha$ als de helling met de horizontale (in de figuur bij de pijl van $G$). In de driehoek van de krachten is $G_{\perp}$ dan aanliggend aan $\alpha$, en $G_{\parallel}$ overstaand. Hoe steiler de helling, hoe groter $G_{\parallel}$.
+
+\voorbeeld{}{Een kist van $500$~N rolt over een schuine rollenbaan die $12^\circ$ helt. Hoe groot is de kracht die de kist langs de rollenbaan naar beneden trekt? Hoe hard drukt de kist op de rollen? Rond af op $1$~N.\label{vb:h2-rollenbaan}}{%
+\uitleg{De hellingshoek is $12^\circ$. Langs de helling: sinus. Loodrecht op de helling: cosinus.}
+\naast{\begin{stappenvrij}{5.6cm}{3.4cm}
+G_{\parallel} = 500\sin 12^\circ \approx 104 \text{ N} & Langs de rollenbaan. \\[1ex]
+G_{\perp} = 500\cos 12^\circ \approx 489 \text{ N} & Op de rollen.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.75,font=\scriptsize]
+  \draw[grijs] (0,.2) -- (5,.2);
+  \draw[inkt,thick] (0,.2) -- ++(12:5);
+  \foreach \t in {2.2,2.9,...,4.8} \draw[grijs] ($(0,.2)+(12:\t)+(-78:.12)$) circle (.1);
+  \draw[accent,thin] (1.5,.2) arc (0:12:1.5); \node[accent] at (1.95,.34) {$12^\circ$};
+  \begin{scope}[shift={($(0,.2)+(12:3.2)$)},rotate=12]
+    \filldraw[fill=accent!15,draw=inkt] (-.5,0) rectangle (.5,.7);
+  \end{scope}
+  \coordinate (Z) at ($(0,.2)+(12:3.2)+(102:.35)$);
+  \draw[som] (Z) -- ++(0,-2.5) coordinate (G) node[below] {$500$ N};
+  \draw[vectorb] (Z) -- ++(192:{2.5*sin(12)}) node[pos=1,above left,inner sep=1pt] {$G_{\parallel}$};
+  \draw[vectorb] (Z) -- ++(-78:{2.5*cos(12)}) coordinate (N) node[pos=1,right] {$G_{\perp}$};
+  \draw[hulplijn] (N) -- (G);
+\end{tikzpicture}}
+De kist wordt met ongeveer $104$~N langs de rollenbaan naar beneden getrokken: genoeg om vanzelf te rollen. Aan het einde moet een stopper dus minstens $104$~N kunnen tegenhouden. De rollen dragen ongeveer $489$~N, bijna het hele gewicht.}
+
+\begin{oefeningen}
+\oef{h2-langs}
+\end{oefeningen}
+
+\subsection{Volgens twee schuine richtingen}
+
+Hangt een last aan twee kabels of stroppen, dan trekt elke kabel in zijn eigen richting. Samen houden ze het gewicht in evenwicht: de som van de twee kabelkrachten is even groot als het gewicht, maar wijst omhoog. Om de kracht in elke kabel te vinden, ontbind je die som volgens de twee richtingen van de kabels. Op een tekening doe je dat met een parallellogram.
+
+\voorbeeld{}{Een armatuur van $300$~N hangt aan twee kabels. De linkse kabel maakt een hoek van $50^\circ$ met het plafond, de rechtse $30^\circ$. Bepaal met een tekening op schaal de kracht in elke kabel.\label{vb:h2-armatuur}}{%
+\uitleg{Schaal: $1$~cm voor $50$~N. De som van de twee kabelkrachten is een pijl van 6~cm recht omhoog. Teken door de armatuur de twee richtingen van de kabels. Teken door de kop van de pijl omhoog een evenwijdige met elke kabel. Zo ontstaat een parallellogram: de zijden langs de kabels zijn de kabelkrachten.}
+\naast{\begin{stappenvrij}{5.8cm}{3.2cm}
+\text{links: ongeveer } 5{,}3 \text{ cm} \to 265 \text{ N} & Gemeten. \\[1ex]
+\text{rechts: ongeveer } 3{,}9 \text{ cm} \to 195 \text{ N} & Gemeten.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.62,font=\scriptsize]
+  \coordinate (O) at (0,0); \coordinate (A) at (-1.696,2.021); \coordinate (B) at (1.696,.979); \coordinate (S) at (0,3);
+  \draw[lijngrijs] (O) -- (130:4.1) (O) -- (30:3.4);
+  \fill[accent!8] (O) -- (A) -- (S) -- (B) -- cycle;
+  \draw[hulplijn] (A) -- (S) -- (B);
+  \draw[vectorb] (O) -- (A) node[midway,left] {$F_1$};
+  \draw[vectorb] (O) -- (B) node[midway,below right,inner sep=1pt] {$F_2$};
+  \draw[som] (O) -- (S) node[pos=.45,right,fill=accent!8,inner sep=1pt] {$300$ N};
+  \draw[vector] (O) -- (0,-1.5) node[right] {$G$};
+  \filldraw[fill=fel,draw=inkt] (0,0) circle (.18);
+  \draw[accent,thin] ($(A)+(.8,0)$) arc (0:-50:.8); \node[accent] at ($(A)+(-25:1.15)$) {$50^\circ$};
+  \draw[grijs] ($(A)+(-.6,0)$) -- ($(A)+(1.2,0)$);
+\end{tikzpicture}}
+De linkse kabel trekt met ongeveer $265$~N, de rechtse met ongeveer $195$~N. De steilste kabel draagt het meest. Controle: de horizontale componenten van de twee kabelkrachten heffen elkaar op, dus ze zijn even groot: $265\cos 50^\circ \approx 170$ en $195\cos 30^\circ \approx 169$ (het verschil komt van het meten).}
+
+Hangen twee stroppen symmetrisch, met dezelfde hoek, dan heb je geen tekening nodig. Elke strop draagt dan de helft van het gewicht, maar alleen met haar verticale component. De strop zelf trekt harder.
+
+\begin{werkwijze}
+Een last aan twee kabels: teken het gewicht omlaag en de som van de kabelkrachten even groot omhoog. Ontbind die som met een parallellogram volgens de richtingen van de kabels, en meet. Hangen de stroppen symmetrisch onder een hoek $\beta$ met de horizontale, dan is de verticale component van elke strop de helft van het gewicht: $F\sin\beta = \tfrac{G}{2}$, dus $F = \tfrac{G}{2\sin\beta}$.
+\end{werkwijze}
+
+\voorbeeld{}{Terug naar het probleem. Een kraan hijst een prefab betonnen trap van $27$~kN met twee stroppen, elk onder een hoek van $60^\circ$ met de horizontale. Elke strop heeft een werklast van $20$~kN. Mag de kraanman zo hijsen? En met kortere stroppen, onder een hoek van $40^\circ$ met de horizontale?\label{vb:h2-terug}}{%
+\uitleg{De stroppen hangen symmetrisch, dus de verticale component van elke strop is de helft van het gewicht: $13{,}5$~kN. Die component ligt tegenover de hoek met de horizontale: $F\sin\beta = 13{,}5$.}
+\naast{\begin{stappenvrij}{6.2cm}{3.2cm}
+F = \tfrac{13{,}5}{\sin 60^\circ} \approx 15{,}6 \text{ kN} & Onder 20~kN: in orde. \\[1ex]
+F = \tfrac{13{,}5}{\sin 40^\circ} \approx 21{,}0 \text{ kN} & Boven 20~kN: niet toegelaten. \\[1ex]
+15{,}6\cos 60^\circ \approx 7{,}8 \text{ kN} & Horizontaal, bij $60^\circ$. \\[1ex]
+21{,}0\cos 40^\circ \approx 16{,}1 \text{ kN} & Horizontaal, bij $40^\circ$.
+\end{stappenvrij}}{\begin{tikzpicture}[scale=.15,font=\scriptsize]
+  \coordinate (L) at (0,0);
+  \draw[grijs] (-2,0) -- (12,0);
+  \draw[som] (L) -- (60:15.6) coordinate (F) node[above] {$F$};
+  \draw[vectorb] (L) -- (F |- L) node[midway,below] {$7{,}8$};
+  \draw[vectorb] (F |- L) -- (F) node[midway,right] {$13{,}5$};
+  \draw[accent,thin] (4,0) arc (0:60:4); \node[accent] at (30:5.6) {$60^\circ$};
+  \fill[inkt] (L) circle (12pt);
+\end{tikzpicture}}
+Met de lange stroppen trekt elke strop met ongeveer $15{,}6$~kN: onder de werklast van $20$~kN, dus dat mag. Met de korte stroppen wordt het ongeveer $21{,}0$~kN: meer dan de werklast, dus dat mag niet, hoewel de trap even zwaar blijft. Hoe platter de stroppen, hoe harder ze trekken. Ook de horizontale componenten groeien, van ongeveer $7{,}8$~kN tot $16{,}1$~kN: die trekken de hijsogen naar elkaar toe.}
+
+\begin{oefeningen}
+\oef{h2-twee}
+\end{oefeningen}
+
+%========================================================================================
+\opdrachtenkop
+
+\begin{oefeningen}
+\oef{h2-o30}
+
+\oef{h2-o31}
+
+\oef{h2-o32}
+
+\oef{h2-o33}
+
+\oef{h2-o34}
+
+\oef{h2-o35}
+
+\oef{h2-o36}
+
+\oef{h2-o37}
+
+\oef{h2-o38}
+
+\oef{h2-o39}
+
+\oef{h2-o40}
+
+\oef{h2-o41}
+
+\oef{h2-o44}
+
+\oef{h2-o42}
+
+\oef{h2-o43}
+\end{oefeningen}
+
+\clearpage % de praktijkopdracht op een eigen pagina: makkelijk apart te geven
+\opdrachtsectie{Praktijkopdracht}
+
+\lkr{De praktijkopdracht gebruikt de leerstof van het hele handboek: verplaatsingen optellen en de tegengestelde vector (hoofdstuk 1), componenten op een rooster, met sinus en cosinus en in een rekenblad (hoofdstuk 2). Laat ze in groepjes maken, over twee lestijden, met een rekenblad en eventueel GeoGebra. De maten en de snijsnelheid zijn verzonnen. Heeft de school een cnc-machine of een plasmasnijder, laat de leerlingen dan het programma echt simuleren en vergelijk de lengte van de snijweg met hun berekening.}
+
+\begin{oefeningen}
+\oef{h2-praktijk}
+\end{oefeningen}
+\clearpage
+
+%----------------------------------------------------------------------------------------
+\opdrachtsectie{Test jezelf}
+
+\begin{oefeningen}
+\oef{h2-t1}
+
+\oef{h2-t2}
+
+\oef{h2-t3}
+
+\oef{h2-t4}
+
+\oef{h2-t5}
+
+\needspace{18\baselineskip}% de laatste testvraag blijft bij het schema Fout? Herhaal
+\oef{h2-t6}
+\end{oefeningen}
+
+\herhaalschema{%
+  \fv{oef:h2-t1}{vb:h2-xy}{oef:h2-xy}%
+  \fv{oef:h2-t2}{vb:h2-pad}{oef:h2-pad}%
+  \fv{oef:h2-t3}{vb:h2-takel}{oef:h2-cossin}%
+  \fv{oef:h2-t4}{vb:h2-printer}{oef:h2-pyth}%
+  \fv{oef:h2-t5}{vb:h2-rollenbaan}{oef:h2-langs}%
+  \fv{oef:h2-t6}{vb:h2-terug}{oef:h2-twee}}
+
+\ifzelfstudie
+\section*{Maak je eigen samenvatting}
+Sluit dit boek en schrijf in je schrift: wat ontbinden betekent, met een figuur; hoe je een vector ontbindt op een rooster; hoe je verplaatsingen optelt met hun componenten (ook in een rekenblad); de formules met sinus en cosinus, met de figuur van de rechthoekige driehoek; hoe je grootte en hoek vindt uit de componenten; het gewicht op een helling; en hoe je de kracht in twee stroppen bepaalt. Schrijf bij elke formule een voorbeeld uit je eigen studierichting. Vergelijk daarna met de kaders.
+\fi
+\end{alleenvoor}

@@ -1,11 +1,11 @@
 # Gelijkvormigheid: bron
 
-Bron van het handboek Meetkunde/Gelijkvormigheid van de 2de graad, voor alle vijf pakketten, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (november 2026), afgestemd op GO! (1 december 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
+Bron van het handboek Meetkunde/Gelijkvormigheid van de 2de graad, voor de vijf pakketten van de doorstroom en de twee van de dubbele finaliteit (6 en 7, zie *Dubbele finaliteit*), volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (ook het deel "2de graad"). Alle opgaven, teksten en figuren zijn eigen werk. Status: tweede versie (1 december 2026): getoetst aan het leerplan (november 2026), afgestemd op GO! (1 december 2026), daarna nagekeken op de ontwerpregels, de figuren en de antwoorden (zie *Tweede versie*). Nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakketten |
 |---|---|---|
-| 1. Schaal | `hoofdstukken/01-schaal.tex` | 1-5 |
-| 2. Gelijkvormige driehoeken | `hoofdstukken/02-gelijkvormige-driehoeken.tex` | 1-5 |
+| 1. Schaal | `hoofdstukken/01-schaal.tex` | 1-7 |
+| 2. Gelijkvormige driehoeken | `hoofdstukken/02-gelijkvormige-driehoeken.tex` | 1-7 |
 | 3. Constructies | `hoofdstukken/03-constructies.tex` | 4-5 |
 
 Hoofdstuk 1 gaat over rekenen met een schaal (kaarten, plannen, modellen, de maatstok), vergroten vanuit een punt (de homothetie), gelijkvormige figuren, en het effect van een vergroting met factor $k$ op lengte ($k$), oppervlakte ($k^2$) en volume ($k^3$). Probleem: hoeveel chocolade kost een paashaas die drie keer zo hoog is? Hoofdstuk 2 gaat over gelijkvormige driehoeken: overeenkomstige hoekpunten, de kenmerken HH, ZZZ en ZHZ, de evenwijdige met een zijde, de zandloper, en hoogtes en afstanden; in pakket 4 en 5 ook de stelling van Thales met de evenwijdige projectie (in pakket 4 voor GO!), en in pakket 5 middenparallel en zwaartelijnen, en de metrische betrekkingen in een rechthoekige driehoek. Probleem: hoe hoog is een kerktoren die je met een camera met een gaatje fotografeert? Hoofdstuk 3 (alleen pakket 4 en 5, voor GO!) gaat over constructies met passer en liniaal: de vier basisconstructies uit de 1ste graad met waarom ze werken; in sectie 2 de afstand van een punt tot een rechte (de loodlijn is de kortste weg, bewijs met een spiegeling), de middelloodlijn en de bissectrice als verzameling van punten op gelijke afstand (stellingen met bewijs, congruentie), de vier soorten bijzondere lijnen van een driehoek (hoogtelijn en zwaartelijn geconstrueerd, ook met het voetpunt buiten de zijde), de omgeschreven en de ingeschreven cirkel (stellingen met bewijs); een lijnstuk verdelen in gelijke delen en in een gegeven verhouding (stelling: evenwijdigen op twee halfrechten, met de evenwijdige met een zijde als bewijs), de vierde evenredige, de middelevenredige en $\sqrt{n}$ (met de hoek in een halve cirkel en de hoogtelijn in een rechthoekige driehoek, allebei met bewijs); in sectie 5 de raaklijn in een punt (loodrecht op de straal, bewijs met de afstand) en de raaklijnen uit een punt (met de hoek in een halve cirkel); een figuur vergroten met passer en liniaal, en een probleem oplossen met een homothetie (een vierkant in een driehoek). Probleem: hoe verdeelt een schrijnwerker een plank van 23 cm breed in zeven even brede latten, zonder te rekenen?
@@ -94,6 +94,40 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Lengte.** Door de compactere kolommen en testvragen en minder halflege pagina's zijn de handboeken korter: pakket 1 van 38 naar 35 pagina's, 2 en 3 van 39 naar 35, 4 van 74 naar 68, 5 van 77 naar 72.
 - **Nagerekend:** 684 controles met Python en SymPy (scratchpad, niet in de repo): elk antwoord en elke uitwerking in de oefeningenbank die te berekenen is (ook de meetwaarden van de constructies uit de echte driehoeken: hoogtes, zwaartelijnen, stralen, raaklijnstukken, de bushalte), de getallen in alle voorbeelden en in de tekst, en de coördinaten van de figuren (homothetieën, evenwijdige projecties, snijpunten van bogen, voetpunten, middelpunten en stralen, raakpunten, het vierkant in de driehoek). De maatstokken en de plattegrond staan op ware grootte in de PDF (2 cm, 2,5 cm, 9 cm bij 6 cm). Alle antwoorden klopten; de fouten zaten in de figuur bij het probleem, het bewijs en de afronding hierboven.
 - Logs zonder `!`, `undefined` of `??`; geen `Overfull \hbox` boven 2 pt. De noten voor de leerkracht van hoofdstuk 1 en 2 gebruikten al `\doelen{…}`; die van hoofdstuk 3 houdt "Leerplan \pakketnaam: geen eigen doel" met de hand, omdat er geen KOV-doel is om naar te verwijzen.
+
+## Dubbele finaliteit (pakket 6-7)
+
+Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier hetzelfde leerplandoel, LPD 8, en dezelfde leerstof. Ze verschillen in de problemen, de eigen opdrachten en de praktijkopdracht. Het doel van de doorstroom over de kenmerken van gelijkvormige driehoeken (LPD 9 daar) bestaat in D/A niet. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+
+| Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
+|---|---|---|---|---|
+| 1. Schaal | LPD 8 | rekenen met een schaal, de maatstok, oppervlakte ($k^2$, met $\sqrt{\ }$ terug naar de lengte), volume ($k^3$), een groot deel van de opdrachten | eigen probleem per pakket (een taart van 16 naar 32 cm; een wielkeg van schaal 1 : 4 naar ware grootte); gebruikelijke schalen, verhoudingstabel en rekenblad; eigen sectie *Dezelfde vorm* in plaats van de homothetie (factor, raster, foto in een kader); *Lengte, oppervlakte of volume?* met de vraag of de dikte meegroeit | 1, 11, 24 (6) of 25 (7), 7 |
+| 2. Gelijkvormige driehoeken | LPD 8 (wenk) | `h2-o10`, `h2-o16`, `h2-t7` | eigen korte tekst: overeenkomstige zijden, een driehoek in een driehoek, hoogtes en afstanden (schaduw, meetlat). Eigen probleem per pakket (een boom vellen naast een tuinhuis; stijlen onder een hellend dak) | 1, 4, 11, 4 + praktijkopdracht |
+
+Handboek 34 pagina's in beide pakketten, leerkrachtenversie 39 (6) en 38 (7), zelfstudie 40 en 41.
+
+### Keuzes
+
+- **Hoofdstuk 2 mag weg.** Het leerplan vraagt het effect van een schaalverandering; driehoeken staan alleen als mogelijkheid in de wenken. Hoofdstuk 2 is daarom kort en staat los: alleen vraag d van de praktijkopdracht steunt erop. Het helpt wel voor Driehoeksmeting in het 4de jaar.
+- **Geen homothetie, geen kenmerken met naam, geen bewijzen.** Twee driehoeken met twee gelijke hoeken hebben dezelfde vorm: dat onderzoeken de leerlingen en gebruiken ze. De notaties $|AB|$ en $\sim$ staan er niet; lengtes krijgen hun maat in de figuur. Geen Pythagoras of goniometrie.
+- **Van volume terug naar lengte** vraagt een derdemachtswortel, en die kent D/A niet. Het kan alleen door te proberen in een rekenblad (`h1-o28`).
+- **De factor $k$ is hier altijd de factor voor de lengtes.** In Reële getallen (6-7) is $k$ bij vergroten en verkleinen de factor voor de oppervlakte: af te stemmen.
+- **Varianten met hetzelfde id** (`pakketten: [6, 7]`, `[6]` of `[7]`): `h1-gelijkvormig`, `h1-vol`, `h2-start-1`, `h2-verken`, `h2-o25`, `h2-o7`.
+- **Nieuw voor D/A:** `h1-tabel`, `h1-factor`, `h1-kader`, `h1-welke`, `h1-o25` tot `h1-o28`, `h1-o29` tot `h1-o35` (6), `h1-o36` tot `h1-o42` (7), `h1-t8`, `h1-t9`; `h2-zijden`, `h2-driehoekin`, `h2-meten`, `h2-o32`, `h2-o40`, `h2-o33` tot `h2-o36` en `h2-o42` (6), `h2-o37` tot `h2-o39`, `h2-o41` en `h2-o43` (7), `h2-t10` tot `h2-t12`, en de praktijkopdracht `h2-praktijk` (per pakket een eigen).
+- **Nieuwe macro's** in `notatie.tex`, alleen voor 6-7: `\cilinder`, `\wielkeg`, `\fotootje`.
+- **Niet opgenomen:** hoofdstuk 3 (constructies).
+
+### Na te kijken in D/A
+
+- **Tekst en niveau,** door een leerkracht D/A: is hoofdstuk 2 nuttig voor je richting, en is de keuze tussen $k$, $k^2$ en $k^3$ duidelijk genoeg?
+- **Gegevens uit de praktijk,** door een vakleerkracht. Uit het hoofd en met afgeronde getallen; alle prijzen zijn verzonnen. Pakket 6: de hoeveelheden beslag en marsepein, speculaas, gehakt (15 g bij 3 cm) en cupcake; de maten van het schort; de tennismaten (11,89 m, 6,40 m, net 0,914 m) met een rechte baan van de bal; de camera (sensor van 36 bij 24 mm, een benadering voor verre onderwerpen). Pakket 7: het gewicht van de 3D-print (volledig gevuld, ongeveer 1,24 g/cm³) en de coating; de sleutelwijdte van een M6-moer (10 mm); 150 en 300 ppi voor drukwerk; de verticale stukken en 10 % reserve bij de kabel; beton van 2400 kg/m³; een daling van 1 % voor het dimlicht; 10 m² per liter verf. Samen: de gebruikelijke schalen per soort tekening.
+- **Ware grootte.** De leerlingen meten op de plattegrond, de kaarten, het patroon van het schort (6), de gevel, het asje en het elektroplan (7). Druk af zonder "aanpassen aan pagina".
+- **ICT:** de formules in het rekenblad zijn niet getest in een echt rekenblad.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+
+### Controle van D/A
+
+Met een Python-script: 350 (6) en 324 (7) gelijkheden in de tekst, antwoorden en uitwerkingen nagerekend, en per pakket 18 vergelijkingen met de gevonden oplossing ingevuld: alles klopt. Daarnaast 76 eigen controles, vooral van wat je op een figuur meet (met de coördinaten van de figuur) en van de contexten. De logs hebben geen fouten of ongedefinieerde verwijzingen (enige Overfull: 0,6 pt, op de gedeelde pagina *Zo werk je met dit boek*). Alle pagina's van beide handboeken zijn bekeken; van de leerkrachtenversie, de zelfstudie en de oplossingen een steekproef. Niet getest: een afdruk en het gebruik in de klas.
 
 ## Wat open blijft
 

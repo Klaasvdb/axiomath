@@ -25,6 +25,39 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Feiten online nagekeken:** Poisson 1837 (*Recherches sur la probabilité des jugements*), Bortkiewicz 1898 (*Das Gesetz der kleinen Zahlen*, 14 korpsen 1875-1894, waarvan hij er 10 gebruikte: 200 korpsjaren), de tabel van Rutherford, Geiger (en Bateman) 1910 (2608 tijdvakken van 1/8 minuut, 10 097 deeltjes, 57, 203 en 383 tijdvakken met 0, 1 en 2 deeltjes, 6 met meer dan 10), Gosset (Guinness in Dublin, *Student* in *Biometrika* 1908), Mendel 1866 met 315, 108, 101 en 32 erwten, en Fisher 1936 ($X^2 = 41{,}6$ bij 84 vrijheidsgraden; Fisher gaf $P = 0{,}99993$, wat past bij de benadering met $\sqrt{2X^2}$; exact is $P(\chi^2_{84} \leqslant 41{,}6) \approx 0{,}00003$; het boek rekent met "ongeveer 42" en vindt 0,00004), $\chi^2$GOF-Test vanaf TI-84 OS 2.30. Uit het geheugen, niet online nagekeken: Pascal en Fermat 1654 en de methodes van beiden, De Méré rond 1654, Fisher en de theeproef 1935, Nicolaus en Daniel Bernoulli en Sint-Petersburg, Gossets simulatie met kaartjes in groepjes van vier, en of `invT` pas met OS 2.30 kwam.
 - **Bladspiegel.** Handboek 86 pagina's (was 88), leerkrachtenversie 94, zelfstudie 96 (was 98). Logs zonder `!`, `undefined`, `??` of Overfull boven 2 pt (de tijdlijn gaf 8,9 pt); geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 202 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`, alleen voor pakket 4 (de enige gebruiker; de bron heeft geen `\alleenvoor` of `pakketten:`). Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-wachten-en-trekken.yaml` | 223 | 99/102/22 | 15 |
+| `02-poissonverdeling.yaml` | 182 | 81/82/19 | 15 |
+| `03-t-verdeling.yaml` | 181 | 82/81/18 | 14 |
+| `04-chi-kwadraatverdeling.yaml` | 181 | 82/81/18 | 12 |
+| `gemengd.yaml` | 86 | 40/37/9 | 9 |
+| **Totaal** | **853** | 384/383/86 (45/45/10 %) | |
+
+De getallen zijn deelvragen (een drill met `meng:` telt per deelvraag).
+
+Keuzes:
+
+- **Dezelfde afspraken als het boek.** $\Geo(p)$ en $\NB(r;\, p)$ tellen de pogingen, het succes meegeteld (vanaf 1 of vanaf $r$); een variabele die bij 0 start, staat er als $X + 1 \sim \Geo(p)$. Kansen op drie decimalen in hoofdstuk 1 en op vier bij Poisson. Bij de t-verdeling $t^*$ op drie decimalen, $t$ op twee, de p-waarde op drie, berekend met `tcdf` en de afgeronde $t$ zoals in het boek; $s$ deelt door $n - 1$; de grenzen van een interval met de nauwkeurigheid van de gegevens. Bij $\chi^2$: $X^2$ op twee decimalen, de p-waarde op drie, $\vg$ met de regels van het boek (min één per geschatte parameter, $(r - 1)(k - 1)$ bij een kruistabel) en klassen samennemen tot alle $E_i \geqslant 5$. Rekentoestelcommando's van de TI-84 (`tcdf`, `invT`, $\chi^2$`cdf`, `poissoncdf`).
+- **Elke toets volledig**: $H_0$ en $H_1$ (eenzijdig of tweezijdig zoals de vraag het zegt), $\alpha$, de p-waarde en een besluit in de context. Ook een toets die $H_0$ niet verwerpt, en grensgevallen bij $\alpha = 0{,}10$.
+- **Drill met `meng:`** (kansen, verwachting, t, interval, toets, $X^2$, kritieke waarden, p-waarden), zodat de versie *door elkaar* verdelingen naast elkaar zet; Gemengd begint met "Door elkaar" en "Welke verdeling?" / "Welke toets?".
+- **Naast de drill**: welke verdeling past (ook: geen), het probleem van de punten, de Poissonbenadering, capaciteit plannen, past het model?, foutenmarge en steekproefgrootte, gepaarde waarnemingen, interval en toets, samennemen en geschatte parameters, kruistabellen, waar of niet waar, zoek de fout, en bewijzen en denkopgaven op niveau 3 (onder meer $P(X \text{ even})$ bij Geo en Poisson, $\E(X) = \sum P(X > k)$, de afgeleide van $P(X \leqslant 1)$ naar $\lambda$, het uitdunnen van een Poissonproces, $t$ bij een andere eenheid, de eenzijdige toets en een eenzijdige grens, $X^2 = \sum \frac{O_i^2}{E_i} - n$ en de grootste $X^2$ bij een dobbelsteen).
+- **Contexten met realistische gegevens**, onder meer avocado's, een spits die strafschoppen neemt, Keno, spam, dode pixels, een visser, een pizzeria, een webserver, oortjes, CO₂ in een klas, een weegschaal, oor- en voorhoofdthermometers, snoepjes, een verkiezing, verjaardagen per seizoen, klaprozen, een bakker, fietshelmen, een lift en lampjes in dozen. In Gemengd komen de vier hoofdstukken samen: het wachten op een nacht zonder oproep of een uur met een gebeurtenis in een Poissonproces als geometrische verdeling, en een Poisson-, geometrisch en hypergeometrisch model getoetst met $\chi^2$.
+
+**Eigen werk.** Geen opgave is dezelfde als een opgave of voorbeeld uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de oefenbundels van de andere cursussen: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, de hoofdstukken en de bundels van alle cursussen (ook de nog niet gecommitte). Vervangen: onder meer een doos eieren (`h1-t7`), een kraslot dat al 12 weken niets geeft (`h1-geheugen`) en het bordspel uit de tekst van hoofdstuk 1, opgaven bij *Welke verdeling?* uit `h1-kies`, `h1-o2` en Kansrekenen, $\bigl(1 - \frac{2}{3n}\bigr)^n$ (`h2-limiet`), het bewijs van `h2-o14`, uitspraken uit `h2-o7`, `h3-o5`, Statistiek en Kernvaardigheden, $P(T > 2)$ uit een voorbeeld, `h3-interval-toets` en de stellingen van hoofdstuk 3 over $\sum(x_i - a)^2$ en interval en toets, de weekdagen van `h4-o9`, `h4-o16`, de formule voor een 2×2-tabel (`h4-o20`) en $X^2 = z^2$ uit de tekst van hoofdstuk 4. Wat blijft, zijn algemene zinnen en formules als "Formuleer $H_0$ en $H_1$", $X \sim \Poi(\lambda)$ of $\frac{(O - E)^2}{E}$.
+
+**Nagerekend** met eigen scripts (niet in de repo): 583 deelvragen automatisch, elk drie keer: met eigen formules (breuken, sommen, mpmath), met scipy.stats (`geom`, `nbinom`, `hypergeom`, `poisson`, `binom`, `t`, `chi2`, `norm`), en met scipy met de tussenresultaten afgerond zoals een leerling ze noteert ($t$ en $X^2$ op twee decimalen, $t^*$ en $s$ op drie). Alle drie moeten letterlijk dezelfde tekst geven, zodat een afrondingsgrensgeval opvalt; dan zijn de gegevens veranderd. Zo zijn kansen, $\E(X)$, $\sigma$, kritieke waarden, p-waarden, intervallen, foutenmarges, steekproefgroottes, verwachte aantallen, $X^2$ en $\vg$ nagerekend. De 270 andere deelvragen (uitleg, waar of niet waar, bewijzen, modelkeuze) zijn met de hand nagekeken. Een mutatietest (één cijfer in een formule veranderen, drie keer per antwoord) ving alle 1710 mutaties.
+
+Na te kijken door een leerkracht:
+
+- de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de contexten: de gegevens zijn verzonnen, maar zo gekozen dat ze realistisch zijn (bv. 1 op 4000 baby's met een stofwisselingsziekte, CO₂-metingen rond 1200 ppm);
+- de bladspiegel van de antwoorden: lange rijen verwachte aantallen en de matrices met $E$ staan dicht op elkaar. De logs van de drie bundels zijn schoon (geen `!`, `undefined` of `Overfull`, ook geen `\vbox`).
+
 ## Na te kijken
 
 - **Nalezen door een leerkracht**, met eerst de open feedback op axiomath.be (skill `feedback-verwerken`).
