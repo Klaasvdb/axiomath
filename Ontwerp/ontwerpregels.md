@@ -146,6 +146,21 @@ Vastgelegd op 1 december 2026 (proef: Integralen). Naast het handboek een bundel
 - **Antwoorden** in een aparte PDF, voor beide versies. Op de website zijn de twee versies publiek, de antwoorden alleen met een account.
 - Een pakket krijgt alleen opgaven over leerstof die het ziet (`pakketten:`, en `hoofdstukken:` in Gemengd). De werking staat in `Opmaak/README.md`.
 
+## Oefeningenbank voor online
+
+Vastgelegd op 19 december 2026 (proef: pakket 4, met Puntmuts). De oefeningenbank (`oefeningen/*.yaml` en `oefenbundel/*.yaml`) is de bron voor het boek, de website, Puntmuts en later de toetsen. Wat online nodig is, staat daarom **in de bank**, en niet in een omzetter die achteraf raadt wat er in de LaTeX staat. Zo blijft alles kloppen als een handboek verandert.
+
+- **Velden voor online**, naast die van het boek (zie `Opmaak/oefeningenbank.py`). Ze staan bij de oefening of, als ze per deelvraag verschillen, bij de deelvraag. Het boek gebruikt ze niet:
+  - `sectie`: het nummer van de sectie van het hoofdstuk waar de oefening bij hoort, ook als ze bij de Opdrachten of in de bundel staat. Bij Gemengd en een oefening over meerdere secties: weglaten.
+  - `tags`: korte labels in kleine letters, zoals de vaardigheid (`kettingregel`), een typische fout (`fout: teken`) of `context`. Geen leerplantekst; leerplandoelen alleen als nummer (`lpd: 12`).
+  - `nakijken`: een antwoord dat een machine kan nakijken, los van de LaTeX voor het boek. Eén van: `getal` (met eventueel `tol` en `eenheid`), `getallen` (een lijst, in volgorde of met `volgorde: vrij`), `uitdr` (een uitdrukking in $x$ of een andere letter, in de schrijfwijze van een rekenmachine: `2*x*exp(x^2)`, met eventueel `vorm: ontbonden`, `uitgewerkt` of `product`), `keuze` (meerkeuze: `opties` en `juist`, het nummer vanaf 0) of `waar` (`true` of `false`). Geen `nakijken` bij een bewijs, een tekening of een uitleg in woorden: die blijven open vragen, met het antwoord en de uitwerking om zelf te vergelijken.
+  - `fouten`: veelgemaakte foute antwoorden met een korte uitleg, zoals `- antwoord: "2*x*exp(x)"` met `uitleg: "Vergeet de binnenafgeleide niet."`. Online krijgt een leerling die dat foute antwoord geeft, die uitleg.
+  - `varianten` (later): parameters met een bereik (`a: 2..9`), die in de opgave, het antwoord en `nakijken` staan als `{a}`. De getallen in het boek zijn één geval. Nog niet gebruiken: het formaat ligt pas vast na een proef.
+- **Gevarieerde soorten vragen.** Naast "bereken" ook meerkeuze (met plausibele foute keuzes uit echte fouten), waar of niet waar met een korte verantwoording, een fout zoeken in een uitwerking, aflezen uit een grafiek of tabel, een parameter bepalen, en contexten met eenheden. Het boek toont ze gewoon als tekst; online worden ze interactief. Schrijf meerkeuze zo dat de vraag ook zonder de keuzes een vraag blijft.
+- **Nu jij** hoort later ook in de bank (`soort: nujij`), zodat het online een vraag tussen de theorie wordt. Tot dan staat het in de hoofdstukken.
+- **Nagekeken bij elke build.** Een script kijkt na dat elk `nakijken` past bij het `antwoord` in het boek (een getal of een uitdrukking, op willekeurige punten). Een fout valt zo op bij wie schrijft, niet bij een leerling.
+- **Wat niet in de bank hoort:** alles van het spel van Puntmuts (trollen, toetsmomenten, beloningen). Dat staat in Puntmuts en verwijst naar de bank met het `id` van de oefening en de naam van het hoofdstukbestand, nooit met een nummer, want nummers veranderen.
+
 ## Koppel
 
 - Verbindt het hoofdstuk met **andere leerstof**, enkel waar het echt zinvol is. Dat maakt het een zeer kleine sectie (richtwaarde: een handvol oefeningen).

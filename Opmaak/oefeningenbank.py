@@ -22,6 +22,19 @@ komt. maak-pdf.py vervangt die regel door de LaTeX uit de bank. Velden van een o
     antwoord_voor  tekst voor de antwoorden per deelvraag, zoals (telkens +C)
     uitwerking  uitwerking voor de hele oefening, als het niet per deelvraag kan
     latex       noodoplossing: de hele oefening tussen begin en end, als ze niet in dit stramien past
+
+Velden voor online (website, Puntmuts; het boek gebruikt ze niet). Zie "Oefeningenbank voor online" in de
+ontwerpregels. Ze staan bij de oefening, of bij een deelvraag als ze per deelvraag verschillen:
+
+    sectie      nummer van de sectie van het hoofdstuk waar de oefening bij hoort
+    tags        lijst met korte labels in kleine letters (vaardigheid, typische fout, context, lpd: 12)
+    nakijken    een antwoord dat een machine kan nakijken, één van:
+                  getal: 4.5 (tol: 0.01, eenheid: cm)      getallen: [1, -2] (volgorde: vrij)
+                  uitdr: "2*x*exp(x^2)" (vorm: ontbonden | uitgewerkt | product)
+                  keuze: {opties: [...], juist: 0}       waar: true
+                (het boek toont de opties van keuze zelf achter de opgave, als (A) ... (B) ...: zet ze niet ook in de opgave;
+                hebben alle deelvragen dezelfde opties, dan staan ze één keer, onder de opgave van de oefening)
+    fouten      veelgemaakte foute antwoorden: [{antwoord: ..., uitleg: ...}]
 """
 import re
 from pathlib import Path
@@ -58,17 +71,45 @@ def _per_deel(oef, veld, scheiding, voor=""):
     return (voor + " " if voor else "") + scheiding.join(stukken)
 
 
+def _opties(stuk):
+    nk = stuk.get("nakijken")
+    keuze = nk.get("keuze") if isinstance(nk, dict) else None
+    return keuze["opties"] if keuze else None
+
+
+def _gedeelde_opties(oef):
+    """De opties als alle deelvragen dezelfde keuzes hebben: die staan dan één keer, onder de opgave."""
+    delen = oef.get("delen") or []
+    eerste = _opties(delen[0]) if delen else None
+    return eerste if eerste and all(_opties(d) == eerste for d in delen) else None
+
+
+def _keuzes(stuk, opties=None):
+    """De keuzes van een meerkeuzevraag (nakijken: keuze: opties), achter de opgave: (A) ... (B) ...
+    Zo staan ze maar op één plaats: het boek toont ze, online worden het knoppen. Tussen twee keuzes mag de regel breken."""
+    opties = opties or _opties(stuk)
+    if not opties:
+        return ""
+    stukken = [rf"({chr(65 + i)})~{optie}" for i, optie in enumerate(opties)]
+    if sum(len(str(o)) for o in opties) > 90 or max(len(str(o)) for o in opties) > 40:
+        return r"\par\nobreak\smallskip " + r"\par\nobreak ".join(stukken)   # lange keuzes: elk op een eigen regel
+    # tussen twee keuzes: breken mag, en dan vult rekbare ruimte (fill) de regel, zodat de tolerantie geen rol speelt
+    tussen = r"\hspace{1em plus 1fill}\penalty0\hspace{0pt plus -1fill}\hspace{.5em}"
+    return r"\par\nobreak\smallskip " + tussen.join(rf"\mbox{{{s}}}" for s in stukken)
+
+
 def _opgave(oef):
     regels = []
     begin = (oef.get("thema") is not None and rf"\thema{{{oef['thema']}}}" or "")
     if "koppel" in oef:
         begin += rf"\koppel{{{oef['koppel']['rubriek']}}}{{{oef['koppel']['onderwerp']}}} "
     if begin or oef.get("opgave"):
-        regels.append(begin + oef.get("opgave", ""))
+        regels.append(begin + oef.get("opgave", "") + _keuzes(oef, _gedeelde_opties(oef)))
     if "lijst" in oef:
         opties = f"[{oef['kolommen']}]" if "kolommen" in oef else ""
         regels.append(rf"\begin{{{oef['lijst']}}}{opties}")
-        regels += [rf"  \item {deel['opgave']}" for deel in oef["delen"]]
+        gedeeld = _gedeelde_opties(oef)
+        regels += [rf"  \item {deel['opgave']}{'' if gedeeld else _keuzes(deel)}" for deel in oef["delen"]]
         regels.append(rf"\end{{{oef['lijst']}}}")
     if "slot" in oef:
         regels.append(oef["slot"])

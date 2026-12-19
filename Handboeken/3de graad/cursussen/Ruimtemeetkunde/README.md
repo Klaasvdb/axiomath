@@ -31,3 +31,21 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **De verdeling over de doelen 5 tot 8** van III-WisS''-d (zie de README van pakket 4).
 - **Pagina's met veel wit** zijn alleen nog het einde van een sectie of hoofdstuk, omdat elke sectie op een nieuwe pagina begint (handboek pagina 24, 30, 37, 42, 44, 57, 64). Pagina 57 (einde van 4.1: voorbeeld 4 en korte oefening 6) is het grootste stuk wit.
 - **Niveau 3** is in H4 vrij licht (`h4-o7`, het spiegelbeeld, is één stap verder dan het voetpunt); te beslissen of er een echte denkopgave bij moet.
+
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. De eerste bundel in het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 317 van de 335 deelvragen hebben `nakijken` (getal, getallen, meerkeuze of waar/niet waar). Open blijven alleen vragen met meer dan één goed antwoord (parametervergelijkingen, een vergelijking van een vlak) en bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-vectoren.yaml` | 91 | 53/32/6 | 12 |
+| `02-rechten-vlakken.yaml` | 70 | 35/29/6 | 11 |
+| `03-ligging.yaml` | 68 | 30/34/4 | 10 |
+| `04-scalair-product.yaml` | 73 | 40/27/6 | 13 |
+| `gemengd.yaml` | 33 | 14/17/2 | 6 |
+| **Totaal** | **335** | **172/139/24** | |
+
+- **Soorten:** drill (afstand, norm, vectoren, snijpunten, hoeken, afstanden, voetpunten), meerkeuze (de ligging van twee rechten, van een rechte en een vlak, van twee en drie vlakken, in een kubus; wat een vergelijking voorstelt), waar of niet waar met een korte reden, een parameter bepalen, zoek de fout, contexten (een klaslokaal, een drone, een dak, een laserstraal, twee vliegtuigen, glasplaten) en denkopgaven. De keuzes van een meerkeuzevraag staan in `nakijken` en het boek toont ze zelf (zie `Opmaak/oefeningenbank.py`).
+- **Fouten:** bij enkele drill staat in `fouten` een typisch fout antwoord met uitleg (de vector van $B$ naar $A$, het midden van $A$ en $M$, de stompe hoek tussen twee vlakken).
+- **Nagerekend:** alle opgaven met getallen zijn door een script gemaakt en uitgerekend (exacte breuken en SymPy, niet in de repo): het antwoord in het boek en `nakijken` komen uit dezelfde berekening. De liggingen zijn geconstrueerd en daarna nog eens berekend (collineair, determinant). `py -3.13 -P Opmaak/controleer-bank.py Ruimtemeetkunde` kijkt `nakijken` na: 0 fouten. Geen formule van een opgave staat ook in de hoofdstukken, de oefeningenbank of een andere bundel (op losse vectoren en een rekenregel na).
+- **Na te kijken:** de uitleg bij *Waar of niet waar* en *Zoek de fout*, de contexten en de denkopgaven (niet machinaal gecontroleerd); de omvang (de richtwaarde, niet de 150 per hoofdstuk van Kegelsneden); de logs zijn schoon (geen `Overfull`).

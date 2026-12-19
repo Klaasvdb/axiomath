@@ -35,3 +35,20 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **W/V of W/O:** zie hierboven; niet beslist.
 - **Halflege pagina's:** omdat elke sectie op een nieuwe pagina begint, blijven p. 24, 26, 30, 41 en 43 voor de helft of meer leeg (en p. 32 vóór de Opdrachten van hoofdstuk 2).
 - **3.1:** de toren van Hanoi staat nu ná het principe, als eerste toepassing: na te lezen of dat in de les werkt (de noot raadt aan het spel eerst te spelen).
+
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 202 van de 236 deelvragen hebben `nakijken` (waar of vals, meerkeuze, een getal of een formule in $n$). Open blijven de bewijzen en de tegenvoorbeelden in woorden. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-uitspraken.yaml` | 81 | 40/37/4 | 12 |
+| `02-bewijstechnieken.yaml` | 64 | 30/30/4 | 10 |
+| `03-inductie.yaml` | 61 | 17/40/4 | 9 |
+| `gemengd.yaml` | 30 | 12/16/2 | 5 |
+| **Totaal** | **236** | **99/123/14** | |
+
+- **Soorten:** waar of vals met een korte reden (samengestelde uitspraken, implicaties, kwantoren en hun volgorde, even en oneven), meerkeuze (de kolom van een waarheidstabel, ontkenningen, contrapositie en omgekeerde, nodig of voldoende, welke techniek, wat je aanneemt in een bewijs uit het ongerijmde, een bewijs lezen, in welke stap de fout zit), het kleinste tegenvoorbeeld, somformules en recursieve rijen raden (`nakijken: uitdr` in $n$), de grootste deler en de drempel van een ongelijkheid, bewijzen, en denkopgaven. Waarheidswaarden met W en V, zoals het boek.
+- **Fouten:** bij de inductiestap staat in `fouten` de laatste term van $S(k)$, het typische foute antwoord voor $S(k + 1) - S(k)$.
+- **Nagerekend** met een script (niet in de repo): de waarheidstabellen en de gelijkwaardigheden, de kleinste tegenvoorbeelden (door te zoeken), de sommen en de geraden formules (voor $n = 1$ tot $30$), de recursieve rijen (tot $n = 25$), de grootste delers (ggd van de eerste $40$ waarden) en de drempels (tot $n = 300$). Het script vond zo een fout van de schrijver: $3n + 2$ is nooit een kwadraat (vervangen door $4n + 1$). De keuzes van een meerkeuzevraag staan vast door elkaar (het juiste antwoord is niet altijd A). `controleer-bank.py`: 0 fouten. Vier opgaven die ook in het handboek stonden ($n! \geqslant 2^{n - 1}$, $3^n \geqslant 2n + 1$, $x^3 \geqslant x$, $\sqrt{a^2 + b^2} = a + b$) zijn vervangen; wat blijft, zijn standaardformules (De Morgan, contrapositie).
+- **Na te kijken:** de redenen bij *Waar of vals*, de keuzes bij *Nodig of voldoende* en *Welke techniek?* (soms kan een andere techniek ook), de kernen van de bewijzen en de denkopgaven (niet machinaal gecontroleerd); niveau 3 is mager (14 van de 236).

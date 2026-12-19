@@ -43,3 +43,19 @@ py -3.13 -P Opmaak/maak-pdf.py 4/Algebra/Vectorruimten --hoofdstuk 2
 ## Controle
 
 Op 23 nov 2026 gebouwd (alle versies, zonder fouten, `??` of Overfull boven 2 pt) en steekproefsgewijs bekeken. De voorbeelden en de antwoorden van de oefeningen zijn nagerekend met Python/SymPy (stelsels, rangen, determinanten, coördinaten, de dimensie van de magische vierkanten van 3 bij 3 en 4 bij 4, de formules van de recursies, matrices en kernen). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. De leerkracht moet de opgaven nog nalezen.
+
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 201 van de 214 deelvragen hebben `nakijken`. Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../../Opmaak/README.md>).
+
+| Bestand | Aantal | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-vectorruimten.yaml` | 61 | 36/21/4 | 8 |
+| `02-basis-en-dimensie.yaml` | 60 | 37/19/4 | 7 |
+| `03-lineaire-afbeeldingen.yaml` | 63 | 32/27/4 | 9 |
+| `gemengd.yaml` | 30 | 14/13/3 | 4 |
+| **Totaal** | **214** | **119/80/15** | |
+
+- **Soorten:** rekenen met vectoren en veeltermen, is het een vectorruimte of een deelruimte (waar of niet waar), lineaire combinaties (ook met veeltermen), ligt een vector in een voortgebrachte deelruimte, brengen vectoren $\R^3$ voort, lineair onafhankelijk (ook met een parameter), de rang, coördinaten ten opzichte van een basis (ook in $\Rx{2}$), een basis herkennen en aanvullen, dimensies (van voortgebrachte deelruimten, van oplossingen van homogene stelsels, van bekende ruimten), lineair of niet, beelden uit de beelden van een basis, de matrix van een lineaire afbeelding en van transformaties van het vlak, samenstellen, kern en beeld met de dimensiestelling, het aantal oplossingen van $AX = B$, klassieke fouten en denkopgaven.
+- **Nagerekend met een script** (scratchpad, niet in de repo): alle rangen, determinanten met een parameter, coördinaten, matrices, producten, kernen en beelden, met SymPy.
+- **Overlap met het boek:** gecontroleerd met een script; wat overblijft, is alleen notatie (de namen van verzamelingen en groepen).

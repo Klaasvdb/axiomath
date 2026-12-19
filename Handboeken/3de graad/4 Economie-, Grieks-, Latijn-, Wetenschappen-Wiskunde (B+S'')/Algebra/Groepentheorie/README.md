@@ -44,3 +44,19 @@ py -3.13 -P Opmaak/maak-pdf.py 4/Algebra/Groepentheorie --hoofdstuk 2
 ## Controle
 
 Op 23 nov 2026 gebouwd (alle versies, zonder fouten, `??` of Overfull boven 2 pt) en pagina per pagina bekeken. De voorbeelden en de antwoorden van de oefeningen zijn nagerekend met Python/SymPy (machten en ordes modulo $n$, voortbrengers en $\varphi$, cykels en de ordes van de schudpermutaties, alle deelgroepen van $\mathbb{Z}_{12}$, $\mathbb{Z}_{15}^{\times}$ en de draaiingen van de tetraëder, de factorisatie van de orde van de groep van de Rubiks kubus, RSA met $n = 33$, de isomorfismen met voortbrengers, de afstanden op de rekenlat en de decibels). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. De leerkracht moet de opgaven nog nalezen.
+
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 218 van de 225 deelvragen hebben `nakijken`. Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../../Opmaak/README.md>).
+
+| Bestand | Aantal | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-cyclische-groepen.yaml` | 75 | 36/35/4 | 8 |
+| `02-deelgroepen-en-lagrange.yaml` | 60 | 32/24/4 | 6 |
+| `03-groepsmorfismen.yaml` | 60 | 23/33/4 | 8 |
+| `gemengd.yaml` | 30 | 15/12/3 | 4 |
+| **Totaal** | **225** | **106/104/15** | |
+
+- **Soorten:** machten en ordes in $(\Zn{n}, \plusn)$ en $\Zs{n}$, eindige en oneindige orde, exponenten modulo de orde, voortbrengers, is $\Zs{n}$ cyclisch, de orde van een permutatie (cykels en twee rijen), deelgroepen herkennen en tellen, nevenklassen uitschrijven en tellen, de stelling van Lagrange (waar of niet waar), $\varphi(n)$ en de eenheden, Euler, morfismen herkennen, het beeld van een voortbrenger, de kern, isomorf of niet (via de ordes), producten van cyclische groepen, de kleine groepen, en denkopgaven.
+- **Nagerekend met een script** (scratchpad, niet in de repo): alle ordes, voortbrengers, deelgroepen, nevenklassen, kernen, ordes in producten en de isomorfie (alle ordes vergeleken).
+- **Overlap met het boek:** gecontroleerd met een script; wat overblijft, is alleen notatie (de namen van verzamelingen en groepen).

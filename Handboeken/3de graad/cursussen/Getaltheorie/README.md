@@ -25,6 +25,23 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel.** Handboek 71 pagina's (was 73), leerkrachtenversie 77 (was 78), zelfstudie 80 (was 82). In H3 stond *Fout? Herhaal* alleen op een pagina (nu Koppel in een andere volgorde: goniometrie, groepen, Hill), in H4 stond korte oefening 9 alleen op een pagina (voorbeeld 7 en *Waarom is het veilig?* korter, `\enlargethispage`). De kop *Relatief priem* (H1) en *Een stelling van Euler* (H4) stonden met twee regels onderaan een pagina; in voorbeeld 7 van H1, de uitleg van voorbeeld 7 van H4 en opdracht 26 en 21c van H4 brak een formule. Logs zonder `!`, `undefined`, `??` of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*; drie pijlen in *Fout? Herhaal* wijzen nu naar de best passende oefening (H2 test 5, H4 test 2 en 5).
 - **Nagerekend** (scripts in de scratchpad, niet in de repo): 231 inhoudelijke controles op alle antwoorden en voorbeelden (resten, ggd en Bachet-Bézout, alle oplossingen van diophantische vergelijkingen, ontbindingen, delers, kgv, priemtests, inversen, lineaire congruenties, Chinese reststelling, weekdagen, ISBN, Fermat, Wilson, Euler, RSA-sleutels en machten, ordes, Carmichael, Hill), plus 1029 rekenkundige gelijkheden en 268 congruenties die automatisch uit de LaTeX gelezen zijn. Drie fouten gevonden (zie boven), geen fout antwoord in de oplossingen.
 
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 275 van de 286 deelvragen hebben `nakijken` (een getal, een paar of rij getallen, waar of niet waar, meerkeuze). Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-deelbaarheid.yaml` | 72 | 34/34/4 | 11 |
+| `02-priemgetallen.yaml` | 60 | 31/25/4 | 9 |
+| `03-modulorekenen.yaml` | 63 | 32/27/4 | 10 |
+| `04-fermat-wilson-rsa.yaml` | 61 | 28/29/4 | 9 |
+| `gemengd.yaml` | 30 | 12/15/3 | 5 |
+| **Totaal** | **286** | **137/130/19** | |
+
+- **Soorten:** delers en eigenschappen (waar of niet waar), deling met rest (ook negatief, met de negatieve rest als klassieke fout in `fouten`), ggd met Euclides, Bachet-Bézout (de oplossing met de kleinste $x > 0$, zodat ze online na te kijken is), oplosbaarheid, natuurlijke oplossingen tellen, diophantische vergelijkingen in context, priemtest, ontbinden, aantal delers, ggd en kgv, rekenen met congruenties, kenmerken van deelbaarheid, omgekeerde, lineaire congruenties, de Chinese reststelling (ook in context), laatste cijfers, Fermat, Wilson, snel machtsverheffen, Euler voor $n = pq$, RSA (sleutels, versleutelen, ontcijferen), de Fermattest (met $341$ en $561$), welk middel je kiest, klassieke fouten en denkopgaven.
+- **Nagerekend met een script** (scratchpad, niet in de repo, met SymPy voor priemen en ontbindingen): elk getal in de opgaven en de antwoorden; de contexten hebben gecontroleerd precies één oplossing.
+- **Overlap met het boek:** gecontroleerd; geen enkele opgave of stelsel komt uit het boek of de oefeningen.
+
 ## Na te kijken
 
 - **Nalezen door een leerkracht**; open feedback op axiomath.be eerst bekijken met de skill `feedback-verwerken`.

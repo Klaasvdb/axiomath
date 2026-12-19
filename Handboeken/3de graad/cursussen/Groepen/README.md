@@ -24,6 +24,22 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel:** het handboek telt 48 pagina's (was 50). Opdracht `h1-tabel` stond alleen op een pagina, het einde van sectie 1.1 (de figuur met $\N$ is iets lager, twee zinnen korter); de Verken van hoofdstuk 3 stond alleen bovenaan een pagina onder een derde lege pagina (Opwarmer en Verken korter); `h3-perm` stond alleen op een pagina voor sectie 3.3 (nu een reeks in twee kolommen). In voorbeeld 7 van hoofdstuk 2 brak $4' = 4$ over twee regels; de permutatie bij het pijlendiagram (3.2) staat niet meer in de lopende tekst, waar ze de regels uit elkaar duwde.
 - **Logs** zonder `!`, `undefined` of `??`, één `Overfull \hbox` van 0,6 pt; geen 0 in *Fout? Herhaal*.
 
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 211 van de 215 deelvragen hebben `nakijken` (waar of niet waar, meerkeuze, een getal, de onderste rij van een permutatie). Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-bewerkingen.yaml` | 61 | 32/25/4 | 8 |
+| `02-groepen.yaml` | 63 | 35/23/5 | 7 |
+| `03-symmetrieen-en-permutaties.yaml` | 61 | 26/31/4 | 8 |
+| `gemengd.yaml` | 30 | 13/14/3 | 4 |
+| **Totaal** | **215** | **106/93/16** | |
+
+- **Soorten:** is het een bewerking of een groep (waar of niet waar, met de eis die faalt), rekenen met een bewerking op $\Z$, associatief en commutatief (meerkeuze; berekend op een bereik), neutraal en invers element (ook met breuken), een bewerkingstabel lezen en een groepstabel aanvullen, rekenen en vergelijkingen modulo $n$, welke elementen een inverse hebben, rekenregels in een groep, symmetrieën tellen, permutaties samenstellen en omkeren (met de klassieke fout $\sigma \circ \tau$ in `fouten`), ordes, dezelfde structuur, klassieke fouten en denkopgaven.
+- **Nagerekend met een script** (scratchpad, niet in de repo): alle bewerkingen, eigenschappen, neutrale en inverse elementen, tabellen, rekenwerk modulo $n$, samenstellingen, inversen en ordes. De afspraak van het boek: bij $\tau \circ \sigma$ werkt eerst $\sigma$.
+- **Overlap met het boek:** gecontroleerd; wat overblijft zijn losse permutaties van $S_3$ (er zijn er maar zes).
+
 ## Na te kijken
 
 - **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas), met de feedback op axiomath.be erbij (niet opgehaald).
