@@ -45,6 +45,8 @@ Herwerkt na een eerste controle: ontwerpregels, figuren, oefeningen nagerekend. 
 
 Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 146 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 347 van de 615 deelvragen hebben `nakijken` (een getal, een uitdrukking, met `vorm: uitgewerkt` bij *werk uit*, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen; bij een antwoord als $\binom{9}{4} = 126$ rekent het script elke stap na. Zonder `nakijken` blijven de antwoorden in woorden, met meerdere getallen of met eigen notatie ($\Var{n}{k}$), en de bewijzen. Het boek en de bundel veranderen er niet door.
+
 | Bestand | Pakket 2 | Pakket 3 | Pakket 4 |
 |---|---|---|---|
 | `01-tellen.yaml` | 156 | 156 | 181 |
