@@ -19,6 +19,8 @@ De afstemming op de leerplannen en de verschillen per pakket staan in de README 
 
 Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 149 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 1 en 3: daar verschilt de nummering van de secties per pakket); 136 van de 722 deelvragen hebben `nakijken` (een functiewaarde, een punt of meerdere oplossingen als `getallen`, een voorschrift als uitdrukking, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven het domein en het bereik (intervallen), de tekentabellen, het ontbinden van een samenstelling (meerdere antwoorden zijn goed), de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+
 | Bestand | Pakket 1 | Pakket 2 | Pakket 3 | Pakket 4 |
 |---|---|---|---|---|
 | `01-eigenschappen.yaml` | 188 | 247 | 274 | 237 |
