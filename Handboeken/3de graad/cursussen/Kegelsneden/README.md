@@ -30,6 +30,8 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 194 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 119 van de 895 deelvragen hebben `nakijken` (een getal, ook in graden, een raaklijn als uitdrukking in $x$, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen; een afgerond antwoord krijgt een tolerantie. Zonder `nakijken` blijven vooral de vergelijkingen van kegelsneden (het schema heeft nog geen vergelijking in $x$ en $y$), de punten en de coördinaten, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
 | `01-doorsneden-van-een-kegel.yaml` | 175 | 85/75/15 | 15 |
