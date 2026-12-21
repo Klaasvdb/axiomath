@@ -2,6 +2,10 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 22 dec 2026
+
+- **Oefenbundel van Iteraties en fractalen (3de graad, pakket 4)**, 22 dec 2026: 352 deelvragen in `cursussen/Iteraties en fractalen/oefenbundel/` (82/86/73/70 en Gemengd 41; niveau 179/148/25), in het schema voor online, met `nakijken` bij 347 deelvragen.
+
 ## 21 dec 2026
 
 - **Oefenbundel van Oppervlakken (3de graad, pakket 4)**, 21 dec 2026: 313 deelvragen in `cursussen/Oppervlakken/oefenbundel/` (92/90/89 en Gemengd 42; niveau 158/134/21), in het schema voor online, met `nakijken` bij 312 deelvragen.
