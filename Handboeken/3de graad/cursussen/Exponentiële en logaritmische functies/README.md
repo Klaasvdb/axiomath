@@ -19,6 +19,8 @@ De keuzes voor pakket 1-4 (wat Basis weglaat, de tweede versie, wat na te kijken
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 292 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (alleen in hoofdstuk 4: in de andere verschilt de nummering van de secties per pakket); 391 van de 1017 deelvragen hebben `nakijken` (een getal, ook afgerond met een tolerantie, meerdere oplossingen als `getallen`, een uitdrukking, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen; `log` is daarbij de briggse logaritme. Zonder `nakijken` blijven het omzetten tussen machten en wortels (de opgave zelf zou al goed zijn), de intervallen, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+
 | Bestand | 1 | 2 en 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|
 | `01-exponentiele-functies.yaml` | 213 | 265 | 244 | 226 | 227 | 227 | 225 |
