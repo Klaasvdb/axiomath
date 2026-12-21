@@ -34,6 +34,8 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 199 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 3: daar verschilt de nummering van de secties per pakket); 226 van de 847 deelvragen hebben `nakijken` (een getal, een voorschrift als uitdrukking in $n$, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen; bij een berekening in het antwoord rekent het script elke stap na. Zonder `nakijken` blijven de rijen van termen, de recursieve voorschriften, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+
 | Bestand | Pakket 1 | Pakket 2 | Pakket 3 | Pakket 4 |
 |---|---|---|---|---|
 | `01-rijen-begrippen.yaml` | 188 | 188 | 189 | 196 |
