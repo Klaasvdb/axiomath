@@ -29,7 +29,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 202 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`, alleen voor pakket 4 (de enige gebruiker; de bron heeft geen `\alleenvoor` of `pakketten:`). Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 297 van de 853 deelvragen hebben `nakijken` (een getal of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Een afgerond antwoord (`\approx 0{,}237`) krijgt een tolerantie: goed tot op één decimaal minder dan in het boek. Zonder `nakijken` blijven de besluiten van een toets, de intervallen, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 312 van de 853 deelvragen hebben `nakijken` (een getal of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Een afgerond antwoord (`\approx 0{,}237`) krijgt een tolerantie: goed tot op één decimaal minder dan in het boek. Zonder `nakijken` blijven de besluiten van een toets, de intervallen, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|

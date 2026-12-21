@@ -6,7 +6,7 @@ De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`), de oefenbu
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 142 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 435 van de 825 deelvragen hebben `nakijken` (een getal, een uitdrukking of waar of niet waar; een afgerond antwoord met een tolerantie). Die zijn met een script uit het antwoord van het boek gehaald; 297 ervan zijn daarna nog eens uit de opgave herrekend met SymPy (limieten, afgeleiden), de rest is nagelezen. Zonder `nakijken` blijven de antwoorden in woorden, met meerdere getallen of eenheden, de tekentabellen en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 439 van de 825 deelvragen hebben `nakijken` (een getal, een uitdrukking of waar of niet waar; een afgerond antwoord met een tolerantie). Die zijn met een script uit het antwoord van het boek gehaald; 297 ervan zijn daarna nog eens uit de opgave herrekend met SymPy (limieten, afgeleiden), de rest is nagelezen. Zonder `nakijken` blijven de antwoorden in woorden, met meerdere getallen of eenheden, de tekentabellen en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
