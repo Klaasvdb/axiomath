@@ -1,0 +1,874 @@
+# Oefenbundel van hoofdstuk 2, De covariantiematrix.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle gemiddelden, covarianties, correlaties, covariantiematrices, eigenwaarden, eigenvectoren, afstanden en nakijken zijn met een script (exacte breuken en NumPy) nagerekend; de bewijzen met de hand.
+
+- id: b2-notatie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gegevensmatrix
+  sectie: 1
+  tags: [gegevensmatrix, notatie, aflezen]
+  figuur:
+    code: |-
+      $X = \um{rrr}{4 & 10 & 2 \\ 6 & 14 & 0 \\ 3 & 12 & 5 \\ 7 & 8 & 1}$
+  opgave: |-
+    De gegevensmatrix $X$ hoort bij vier individuen (de rijen) en drie variabelen (de kolommen). Geef
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x_{23}$
+      antwoord: |-
+        rij 2, kolom 3: $0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        $x_{41}$
+      antwoord: |-
+        rij 4, kolom 1: $7$
+      nakijken: {getal: 7}
+    - opgave: |-
+        $\xbar_2$
+      antwoord: |-
+        $\frac{10 + 14 + 12 + 8}{4} = 11$
+      nakijken: {getal: 11}
+    - opgave: |-
+        $(X_c)_{31}$
+      antwoord: |-
+        $x_{31} - \xbar_1 = 3 - 5 = -2$
+      nakijken: {getal: -2}
+
+- id: b2-gemvec
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gegevensmatrix
+  sectie: 1
+  tags: [gemiddeldevector, gegevensmatrix]
+  opgave: |-
+    Geef de gemiddeldevector van de gegevensmatrix.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $\km{1 & 4 \\ 3 & 8 \\ 5 & 6}$
+      antwoord: |-
+        $\overline{\vec x} = (3, 6)$
+      nakijken: {getallen: [3, 6]}
+    - opgave: |-
+        $\km{2 & 0 & 7 \\ 6 & 3 & 5}$
+      antwoord: |-
+        $\overline{\vec x} = (4;\ 1{,}5;\ 6)$
+      nakijken: {getallen: [4, 1.5, 6]}
+    - opgave: |-
+        $\km{10 & 1 \\ 12 & 1 \\ 14 & 4 \\ 16 & 2}$
+      antwoord: |-
+        $\overline{\vec x} = (13, 2)$
+      nakijken: {getallen: [13, 2]}
+    - opgave: |-
+        $\km{0 & 5 & -1 \\ 2 & 5 & 1 \\ 4 & 2 & 3}$
+      antwoord: |-
+        $\overline{\vec x} = (2, 4, 1)$
+      nakijken: {getallen: [2, 4, 1]}
+
+- id: b2-matrix2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantiematrix berekenen
+  sectie: 1
+  tags: [covariantiematrix]
+  opgave: |-
+    Bereken de covariantiematrix $S$ van de punten. Rond af op twee decimalen als het niet opgaat. Online geef je $s_1^2$, $s_{12}$ en $s_2^2$, in die volgorde.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $(1, 3),\ (3, 2),\ (5, 7)$
+      antwoord: |-
+        $\overline{\vec x} = (3, 4)$: $S = \km{4 & 4 \\ 4 & 7}$
+      nakijken: {getallen: [4, 4, 7]}
+    - opgave: |-
+        $(2, 7),\ (4, 5),\ (6, 6),\ (8, 1),\ (10, 1)$
+      antwoord: |-
+        $\overline{\vec x} = (6, 4)$: $S = \km{10 & -8 \\ -8 & 8}$
+      nakijken: {getallen: [10, -8, 8]}
+    - opgave: |-
+        $(2, 0),\ (4, 3),\ (6, 3)$
+      antwoord: |-
+        $\overline{\vec x} = (4, 2)$: $S = \km{4 & 3 \\ 3 & 3}$
+      nakijken: {getallen: [4, 3, 3]}
+    - opgave: |-
+        $(1, 1),\ (2, 3),\ (4, 2),\ (5, 6)$
+      antwoord: |-
+        $\overline{\vec x} = (3, 3)$: $S = \frac{1}{3}\km{10 & 9 \\ 9 & 14} \approx \km{3{,}33 & 3{,}00 \\ 3{,}00 & 4{,}67}$
+      nakijken: {getallen: [3.33, 3, 4.67], tol: 0.01}
+
+- id: b2-appels
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflezen uit de matrix
+  sectie: 1
+  tags: [covariantiematrix, aflezen, context]
+  figuur:
+    code: |-
+      $S = \um{rrr}{16 & 40 & 2 \\ 40 & 225 & 3 \\ 2 & 3 & 1}$
+  opgave: |-
+    Een fruitteler meet bij appels de diameter $D$ (in mm), de massa $M$ (in g) en het suikergehalte $G$ (in °Brix). Rechts staat de covariantiematrix, in de volgorde $D$, $M$, $G$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot is de standaardafwijking van de massa?
+      antwoord: |-
+        $\sqrt{225} = 15$ g
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 225
+          uitleg: |-
+            Op de diagonaal staat de variantie. Neem de wortel.
+    - opgave: |-
+        Bereken de correlatie van diameter en massa, op drie decimalen.
+      antwoord: |-
+        $\frac{40}{4 \cdot 15} = \frac23 \approx 0{,}667$
+      nakijken: {getal: 0.667, tol: 0.001}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Dat is de covariantie. Deel nog door de twee standaardafwijkingen.
+    - opgave: |-
+        Welke twee variabelen hangen het sterkst samen?
+      antwoord: |-
+        (A) diameter en massa: de correlaties zijn $0{,}667$, $\frac{2}{4 \cdot 1} = 0{,}5$ en $\frac{3}{15 \cdot 1} = 0{,}2$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              diameter en massa
+            - |-
+              diameter en suikergehalte
+            - |-
+              massa en suikergehalte
+    - opgave: |-
+        Waar of niet waar: de massa hangt sterker samen met het suikergehalte dan de diameter, want $s_{MG} > s_{DG}$.
+      antwoord: |-
+        niet waar: covarianties hangen af van de eenheden; $r_{MG} = 0{,}2 < r_{DG} = 0{,}5$
+      nakijken: {waar: false}
+
+- id: b2-correlatie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Correlatiematrix
+  sectie: 1
+  tags: [correlatiematrix, correlatiecoëfficiënt]
+  opgave: |-
+    Bereken de correlatie $r_{12}$. Rond af op drie decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $S = \km{4 & -3 \\ -3 & 16}$
+      antwoord: |-
+        $r_{12} = \frac{-3}{\sqrt{4} \cdot \sqrt{16}} = -0{,}375$
+      nakijken: {getal: -0.375}
+    - opgave: |-
+        $S = \km{2 & 1 \\ 1 & 8}$
+      antwoord: |-
+        $r_{12} = \frac{1}{\sqrt{2} \cdot \sqrt{8}} = 0{,}25$
+      nakijken: {getal: 0.25}
+    - opgave: |-
+        $S = \km{5 & 2 \\ 2 & 3}$
+      antwoord: |-
+        $r_{12} = \frac{2}{\sqrt{5 \cdot 3}} \approx 0{,}516$
+      nakijken: {getal: 0.516, tol: 0.001}
+    - opgave: |-
+        $S = \km{0{,}04 & 0{,}3 \\ 0{,}3 & 9}$
+      antwoord: |-
+        $r_{12} = \frac{0{,}3}{\sqrt{0{,}04} \cdot \sqrt{9}} = 0{,}5$
+      nakijken: {getal: 0.5}
+
+- id: b2-aanvullen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aanvullen
+  sectie: 2
+  tags: [symmetrie, aanvullen]
+  opgave: |-
+    Vul de covariantiematrix aan en geef wat gevraagd is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $S = \km{9 & \ldots \\ 4 & \ldots}$ en $s_2 = 3$: bereken $s_{12}$ en $s_2^2$. Online geef je ze in die volgorde.
+      antwoord: |-
+        symmetrisch: $s_{12} = s_{21} = 4$; $s_2^2 = 9$
+      nakijken: {getallen: [4, 9]}
+    - opgave: |-
+        $s_1 = 2$, $s_2 = 5$ en $r_{12} = 0{,}3$: bereken $s_{12}$.
+      antwoord: |-
+        $s_{12} = 0{,}3 \cdot 2 \cdot 5 = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        $s_1^2 = 16$, $s_{12} = -6$ en $r_{12} = -0{,}5$: bereken $s_2^2$.
+      antwoord: |-
+        $s_2 = \frac{-6}{-0{,}5 \cdot 4} = 3$, dus $s_2^2 = 9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $s_2$. Gevraagd is de variantie $s_2^2$.
+    - opgave: |-
+        $S = \km{4 & 1 & \ldots \\ \ldots & 9 & -2 \\ 0 & \ldots & 1}$: bereken de som van alle elementen.
+      antwoord: |-
+        $S = \km{4 & 1 & 0 \\ 1 & 9 & -2 \\ 0 & -2 & 1}$, som $12$
+      nakijken: {getal: 12}
+
+- id: b2-formaat
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Getransponeerde
+  sectie: 2
+  tags: [getransponeerde, formaat]
+  opgave: |-
+    Geef het formaat van de matrix. Online geef je het aantal rijen en dan het aantal kolommen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $X$ is een $12 \times 3$-matrix: $X_c\tr X_c$
+      antwoord: |-
+        $3 \times 3$
+      nakijken: {getallen: [3, 3]}
+    - opgave: |-
+        $X$ is een $12 \times 3$-matrix: $X_cX_c\tr$
+      antwoord: |-
+        $12 \times 12$
+      nakijken: {getallen: [12, 12]}
+    - opgave: |-
+        $A$ is $2 \times 5$ en $S$ is $5 \times 5$: $ASA\tr$
+      antwoord: |-
+        $(2 \times 5)(5 \times 5)(5 \times 2)$: $2 \times 2$
+      nakijken: {getallen: [2, 2]}
+    - opgave: |-
+        $A$ is $3 \times 4$ en $B$ is $4 \times 2$: $(AB)\tr$
+      antwoord: |-
+        $AB$ is $3 \times 2$, dus $(AB)\tr$ is $2 \times 3$
+      nakijken: {getallen: [2, 3]}
+
+- id: b2-transponeren
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Getransponeerde
+  sectie: 2
+  tags: [getransponeerde, waar of niet waar]
+  opgave: |-
+    Waar of niet waar, voor alle matrices waarvoor de producten bestaan?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $(AB)\tr = A\tr B\tr$
+      antwoord: |-
+        niet waar: $(AB)\tr = B\tr A\tr$
+      nakijken: {waar: false}
+    - opgave: |-
+        $(ABC)\tr = C\tr B\tr A\tr$
+      antwoord: |-
+        waar: twee keer de regel
+      nakijken: {waar: true}
+    - opgave: |-
+        $XX\tr$ is symmetrisch
+      antwoord: |-
+        waar: $(XX\tr)\tr = (X\tr)\tr X\tr = XX\tr$
+      nakijken: {waar: true}
+    - opgave: |-
+        $A\tr A = AA\tr$
+      antwoord: |-
+        niet waar: bij een $2 \times 3$-matrix hebben ze zelfs een ander formaat
+      nakijken: {waar: false}
+
+- id: b2-combinatie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lineaire combinatie
+  sectie: 2
+  tags: [lineaire combinatie, variantie]
+  opgave: |-
+    Twee variabelen hebben covariantiematrix $S = \km{4 & 1 \\ 1 & 9}$. Bereken de variantie van $z$.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $z = x_1 + x_2$
+      antwoord: |-
+        $s_z^2 = 4 + 9 + 2 = 15$
+      nakijken: {getal: 15}
+    - opgave: |-
+        $z = x_1 - x_2$
+      antwoord: |-
+        $s_z^2 = 4 + 9 - 2 = 11$
+      nakijken: {getal: 11}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Bij een verschil telt de covariantie met een minteken: $4 + 9 - 2$.
+    - opgave: |-
+        $z = 3x_1$
+      antwoord: |-
+        $s_z^2 = 9 \cdot 4 = 36$
+      nakijken: {getal: 36}
+    - opgave: |-
+        $z = 2x_1 + x_2$
+      antwoord: |-
+        $s_z^2 = 4 \cdot 4 + 9 + 4 = 29$
+      nakijken: {getal: 29}
+    - opgave: |-
+        $z = x_1 - 2x_2 + 5$
+      antwoord: |-
+        de constante telt niet: $s_z^2 = 4 + 4 \cdot 9 - 4 = 36$
+      nakijken: {getal: 36}
+    - opgave: |-
+        $z = \frac12 x_1 + \frac12 x_2$
+      antwoord: |-
+        $s_z^2 = \frac14(4 + 9 + 2) = 3{,}75$
+      nakijken: {getal: 3.75}
+      fouten:
+        - antwoord: 7.5
+          uitleg: |-
+            De coëfficiënten komen in het kwadraat: $\bigl(\frac12\bigr)^2 = \frac14$.
+
+- id: b2-ofniet
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantiematrix of niet?
+  sectie: 2
+  tags: [positief semidefiniet, determinant, waar of niet waar]
+  opgave: |-
+    Waar of niet waar: de matrix kan een covariantiematrix zijn.
+  lijst: reeks
+  kolommen: 5
+  delen:
+    - opgave: |-
+        $\km{3 & 2 \\ 2 & 2}$
+      antwoord: |-
+        waar: symmetrisch, diagonaal positief en $\det S = 2 \geqslant 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\km{4 & 1 \\ 2 & 5}$
+      antwoord: |-
+        niet waar: niet symmetrisch
+      nakijken: {waar: false}
+    - opgave: |-
+        $\km{1 & 3 \\ 3 & 4}$
+      antwoord: |-
+        niet waar: $\det S = 4 - 9 = -5 < 0$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\km{-2 & 0 \\ 0 & 3}$
+      antwoord: |-
+        niet waar: een variantie $-2$ kan niet
+      nakijken: {waar: false}
+    - opgave: |-
+        $\km{9 & -6 \\ -6 & 4}$
+      antwoord: |-
+        waar: $\det S = 36 - 36 = 0$: mag, de matrix is ontaard
+      nakijken: {waar: true}
+
+- id: b2-transformatie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lineaire transformatie
+  sectie: 2
+  tags: [lineaire transformatie, covariantiematrix]
+  opgave: |-
+    Twee variabelen hebben covariantiematrix $S = \km{6 & 2 \\ 2 & 3}$. Bereken de covariantiematrix van $u$ en $v$. Online geef je $s_u^2$, $s_{uv}$ en $s_v^2$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $u = x_1 + x_2,\ v = x_1 - x_2$
+      antwoord: |-
+        $A = \km{1 & 1 \\ 1 & -1}$, $ASA\tr = \km{13 & 3 \\ 3 & 5}$
+      nakijken: {getallen: [13, 3, 5]}
+    - opgave: |-
+        $u = 2x_1,\ v = 3x_2$
+      antwoord: |-
+        $A = \km{2 & 0 \\ 0 & 3}$, $ASA\tr = \km{24 & 12 \\ 12 & 27}$
+      nakijken: {getallen: [24, 12, 27]}
+    - opgave: |-
+        $u = x_1 - x_2,\ v = x_2$
+      antwoord: |-
+        $A = \km{1 & -1 \\ 0 & 1}$, $ASA\tr = \km{5 & -1 \\ -1 & 3}$
+      nakijken: {getallen: [5, -1, 3]}
+
+- id: b2-eenheden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eenheden
+  sectie: 3
+  tags: [eenheden, covariantiematrix, context]
+  opgave: |-
+    Bij jonge boompjes in een kwekerij is de covariantiematrix van de hoogte $h$ (in m) en de massa $m$ (in kg) gelijk aan $S = \km{0{,}25 & 1{,}5 \\ 1{,}5 & 16}$. Geef het element van de nieuwe covariantiematrix.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De hoogte staat in cm: $s_h^2$.
+      antwoord: |-
+        $100^2 \cdot 0{,}25 = 2500$
+      nakijken: {getal: 2500}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Een variantie heeft het kwadraat van de eenheid: ze wordt $100^2$ keer groter.
+    - opgave: |-
+        De hoogte staat in cm: $s_{hm}$.
+      antwoord: |-
+        $100 \cdot 1{,}5 = 150$
+      nakijken: {getal: 150}
+    - opgave: |-
+        De hoogte staat in cm en de massa in g: $s_{hm}$.
+      antwoord: |-
+        $100 \cdot 1000 \cdot 1{,}5 = 150\,000$
+      nakijken: {getal: 150000}
+    - opgave: |-
+        De hoogte staat in cm en de massa in g: $r_{hm}$.
+      antwoord: |-
+        blijft $\frac{1{,}5}{0{,}5 \cdot 4} = 0{,}75$
+      nakijken: {getal: 0.75}
+
+- id: b2-zonnebloemen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Covariantiematrix berekenen
+  sectie: 1
+  tags: [covariantiematrix, correlatiematrix, context]
+  opgave: |-
+    Bij vijf jonge zonnebloemen meet men de hoogte $x_1$ (in cm), het aantal bladeren $x_2$ en de breedte $x_3$ van het grootste blad (in cm).
+
+    \smallskip
+    \drietabel[$x_1$][$x_2$][$x_3$]{5}{16 & 18 & 20 & 22 & 24}{6 & 8 & 7 & 9 & 10}{10 & 7 & 9 & 8 & 11}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de gemiddeldevector en de covariantiematrix. Online geef je $s_1^2$, $s_2^2$, $s_3^2$, $s_{12}$, $s_{13}$ en $s_{23}$.
+      antwoord: |-
+        $\overline{\vec x} = (20, 8, 9)$, $S = \km{10 & 4{,}5 & 1{,}5 \\ 4{,}5 & 2{,}5 & 0{,}25 \\ 1{,}5 & 0{,}25 & 2{,}5}$
+      nakijken: {getallen: [10, 2.5, 2.5, 4.5, 1.5, 0.25]}
+    - opgave: |-
+        Bereken de correlatiematrix. Online geef je $r_{12}$, $r_{13}$ en $r_{23}$.
+      antwoord: |-
+        $r_{12} = \frac{4{,}5}{\sqrt{10}\,\sqrt{2{,}5}} = 0{,}9$, $r_{13} = \frac{1{,}5}{5} = 0{,}3$, $r_{23} = \frac{0{,}25}{2{,}5} = 0{,}1$
+      nakijken: {getallen: [0.9, 0.3, 0.1]}
+    - opgave: |-
+        Welke twee variabelen hangen het sterkst samen?
+      antwoord: |-
+        (A) hoogte en aantal bladeren: $r_{12} = 0{,}9$, $r_{13} = 0{,}3$ en $r_{23} = 0{,}1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              hoogte en aantal bladeren
+            - |-
+              hoogte en breedte van het blad
+            - |-
+              aantal bladeren en breedte van het blad
+
+- id: b2-correlatiematrix
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Correlatiematrix
+  sectie: 1
+  tags: [correlatiematrix]
+  opgave: |-
+    Neem $S = \km{4 & -5 & 3 \\ -5 & 25 & 0 \\ 3 & 0 & 9}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de correlatiematrix. Online geef je $r_{12}$, $r_{13}$ en $r_{23}$.
+      antwoord: |-
+        $s_1 = 2$, $s_2 = 5$, $s_3 = 3$: $R = \km{1 & -0{,}5 & 0{,}5 \\ -0{,}5 & 1 & 0 \\ 0{,}5 & 0 & 1}$
+      nakijken: {getallen: [-0.5, 0.5, 0]}
+    - opgave: |-
+        Welke twee variabelen zijn ongecorreleerd?
+      antwoord: |-
+        (C) $x_2$ en $x_3$: $r_{23} = 0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $x_1$ en $x_2$
+            - |-
+              $x_1$ en $x_3$
+            - |-
+              $x_2$ en $x_3$
+
+- id: b2-combinatie3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Lineaire combinatie
+  sectie: 2
+  tags: [lineaire combinatie, standaardafwijking]
+  opgave: |-
+    Drie variabelen hebben covariantiematrix $S = \km{9 & 2 & -1 \\ 2 & 4 & 0 \\ -1 & 0 & 1}$. Bereken de standaardafwijking van $z$. Rond af op twee decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $z = x_1 + x_2 + x_3$
+      antwoord: |-
+        $s_z^2 = 16$, $s_z = 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        $z = x_1 - x_2$
+      antwoord: |-
+        $s_z^2 = 9$, $s_z = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        $z = x_1 + 3x_3$
+      antwoord: |-
+        $s_z^2 = 12$, $s_z = \sqrt{12} \approx 3{,}46$
+      nakijken: {getal: 3.46, tol: 0.01}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is de variantie. De standaardafwijking is de wortel.
+    - opgave: |-
+        $z = 2x_2 - x_3$
+      antwoord: |-
+        $s_z^2 = 17$, $s_z = \sqrt{17} \approx 4{,}12$
+      nakijken: {getal: 4.12, tol: 0.01}
+
+- id: b2-negatief
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Covariantiematrix of niet?
+  sectie: 2
+  tags: [positief semidefiniet, lineaire combinatie]
+  opgave: |-
+    Bereken $\vec a\tr S\,\vec a$. Wat besluit je over de matrix?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $S = \km{3 & 5 \\ 5 & 6}$, $\vec a = (1, -1)$
+      antwoord: |-
+        $3 + 6 - 2 \cdot 5 = -1$: een negatieve variantie, dus $S$ is geen covariantiematrix
+      nakijken: {getal: -1}
+    - opgave: |-
+        $R = \km{1 & 0{,}8 & -0{,}6 \\ 0{,}8 & 1 & 0{,}5 \\ -0{,}6 & 0{,}5 & 1}$, $\vec a = (1, -1, 1)$
+      antwoord: |-
+        $3 + 2(-0{,}8 - 0{,}6 - 0{,}5) = -0{,}8$: geen correlatiematrix
+      nakijken: {getal: -0.8}
+    - opgave: |-
+        $S = \km{6 & 2 \\ 2 & 3}$, $\vec a = (1, -2)$
+      antwoord: |-
+        $6 + 12 - 8 = 10$: positief, maar één vector bewijst niets; hier is $\det S = 14 \geqslant 0$, dus $S$ kan wel
+      nakijken: {getal: 10}
+
+- id: b2-ontaard
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ontaarde matrix
+  sectie: 3
+  tags: [ontaard, determinant, waar of niet waar]
+  opgave: |-
+    Waar of niet waar: de covariantiematrix is zeker ontaard ($\det S = 0$).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        5 individuen en 8 variabelen
+      antwoord: |-
+        waar: $n \leqslant p$
+      nakijken: {waar: true}
+    - opgave: |-
+        8 individuen en 5 variabelen
+      antwoord: |-
+        niet waar: dat kan, maar hoeft niet
+      nakijken: {waar: false}
+    - opgave: |-
+        4 individuen en 4 variabelen
+      antwoord: |-
+        waar: $n \leqslant p$
+      nakijken: {waar: true}
+    - opgave: |-
+        de lengte in cm en dezelfde lengte in duim
+      antwoord: |-
+        waar: $x_2 = c\,x_1$ is een lineaire combinatie
+      nakijken: {waar: true}
+    - opgave: |-
+        de punten op drie toetsen en hun gemiddelde
+      antwoord: |-
+        waar: het gemiddelde is $\frac13(x_1 + x_2 + x_3)$
+      nakijken: {waar: true}
+    - opgave: |-
+        een lengte en het kwadraat van die lengte
+      antwoord: |-
+        niet waar: $x^2$ is geen lineaire combinatie van $x$
+      nakijken: {waar: false}
+
+- id: b2-ontaardpunten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ontaarde matrix
+  sectie: 3
+  tags: [ontaard, determinant]
+  opgave: |-
+    Neem de punten $(1, 7)$, $(3, 3)$ en $(5, -1)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $S$ en $\det S$. Online geef je $\det S$.
+      antwoord: |-
+        $S = \km{4 & -8 \\ -8 & 16}$, $\det S = 64 - 64 = 0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        Geef een kolom $\vec a$ met $S\vec a = \vec 0$ en $a_1 = 1$. Online geef je $a_1$ en $a_2$.
+      antwoord: |-
+        $4 - 8a_2 = 0$: $\vec a = (1;\ 0{,}5)$
+      nakijken: {getallen: [1, 0.5]}
+    - opgave: |-
+        Wat betekent dat voor de punten?
+      antwoord: |-
+        $x + 0{,}5\,y$ is constant ($4{,}5$): de punten liggen op de rechte $2x + y = 9$
+
+- id: b2-wnw
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op de diagonaal van een correlatiematrix staan enen.
+      antwoord: |-
+        waar: $r_{jj} = \frac{s_j^2}{s_js_j} = 1$
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Elke kolom van een gecentreerde gegevensmatrix heeft som 0.
+      antwoord: |-
+        waar: de afwijkingen tot het gemiddelde tellen op tot 0
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Als $s_{12} = 0$ en $s_{23} = 0$, dan is ook $s_{13} = 0$.
+      antwoord: |-
+        niet waar: bijvoorbeeld $x_3 = x_1$ met $x_2$ ongecorreleerd met $x_1$
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        De variantie van $x_1 + x_2$ is altijd minstens $s_1^2 + s_2^2$.
+      antwoord: |-
+        niet waar: bij $s_{12} < 0$ is ze kleiner
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Is $S$ een diagonaalmatrix, dan is de variantie van een som de som van de varianties.
+      antwoord: |-
+        waar: alle covarianties zijn 0
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Vermenigvuldig je alle variabelen met 10, dan wordt elk element van $S$ 100 keer zo groot.
+      antwoord: |-
+        waar: $A = 10I$ geeft $ASA\tr = 100S$
+      nakijken: {waar: true}
+      sectie: 2
+
+- id: b2-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en geef het juiste antwoord.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met $s_1 = 5$, $s_2 = 2$ en $s_{12} = 3$ is de variantie van $x_1 - x_2$ gelijk aan $25 + 4 + 6 = 35$.
+      antwoord: |-
+        de covariantie telt met een minteken: $25 + 4 - 6 = 23$
+      nakijken: {getal: 23}
+      fouten:
+        - antwoord: 35
+          uitleg: |-
+            Bij $\vec a = (1, -1)$ is $2a_1a_2s_{12} = -2s_{12}$.
+      sectie: 2
+    - opgave: |-
+        De variantie van $3x_1$ is $3 \cdot s_1^2 = 3 \cdot 2 = 6$ als $s_1^2 = 2$.
+      antwoord: |-
+        de coëfficiënt komt in het kwadraat: $9 \cdot 2 = 18$
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De variantie van $ax$ is $a^2s_x^2$.
+      sectie: 2
+    - opgave: |-
+        Voor $(1, 2)$, $(3, 2)$ en $(5, 8)$ is $s_{12} = \frac12(1 \cdot 2 + 3 \cdot 2 + 5 \cdot 8) = 24$.
+      antwoord: |-
+        eerst centreren: afwijkingen $-2, 0, 2$ en $-2, -2, 4$, dus $s_{12} = \frac{4 + 0 + 8}{2} = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Gebruik de gecentreerde gegevens: $S = \frac{1}{n - 1}X_c\tr X_c$, niet $X\tr X$.
+      sectie: 1
+    - opgave: |-
+        Bij $S = \km{16 & 6 \\ 6 & 9}$ is $r_{12} = \frac{6}{16 \cdot 9} \approx 0{,}042$.
+      antwoord: |-
+        deel door de standaardafwijkingen: $\frac{6}{4 \cdot 3} = 0{,}5$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0.042
+          uitleg: |-
+            Op de diagonaal staan varianties: neem de wortel.
+      sectie: 1
+    - opgave: |-
+        Met $s_1^2 = 4$, $s_2^2 = 1$ en $s_{12} = 1$ is de variantie van $\frac12(x_1 + x_2)$ gelijk aan $\frac12(4 + 1 + 2) = 3{,}5$.
+      antwoord: |-
+        de factor komt in het kwadraat: $\frac14 \cdot 7 = 1{,}75$
+      nakijken: {getal: 1.75}
+      fouten:
+        - antwoord: 3.5
+          uitleg: |-
+            Met $\vec a = (\frac12, \frac12)$ staat elke term met $\frac14$.
+      sectie: 2
+
+- id: b2-triatlon
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, lineaire combinatie]
+  opgave: |-
+    Bij een triatlon voor scholen zijn de tijden (in minuten) voor zwemmen $Z$, fietsen $F$ en lopen $L$ samengevat in de covariantiematrix $S = \km{4 & 3 & 2 \\ 3 & 16 & 5 \\ 2 & 5 & 9}$, in de volgorde $Z$, $F$, $L$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de standaardafwijking van de totale tijd $T = Z + F + L$.
+      antwoord: |-
+        $s_T^2 = 4 + 16 + 9 + 2(3 + 2 + 5) = 49$, $s_T = 7$ minuten
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 49
+          uitleg: |-
+            Dat is de variantie. Neem de wortel.
+    - opgave: |-
+        Bereken de standaardafwijking van het verschil $F - L$, op twee decimalen.
+      antwoord: |-
+        $16 + 9 - 2 \cdot 5 = 15$, $s = \sqrt{15} \approx 3{,}87$ minuten
+      nakijken: {getal: 3.87, tol: 0.01}
+    - opgave: |-
+        Bereken de correlatie van fietsen en lopen, op drie decimalen.
+      antwoord: |-
+        $\frac{5}{4 \cdot 3} \approx 0{,}417$
+      nakijken: {getal: 0.417, tol: 0.001}
+    - opgave: |-
+        Waarom is $s_T$ kleiner dan $2 + 4 + 3 = 9$?
+      antwoord: |-
+        $s_T = 9$ zou alleen gelden als alle correlaties 1 zijn; hier hangen de onderdelen maar matig samen
+
+- id: b2-rapport
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, lineaire combinatie, covariantiematrix]
+  opgave: |-
+    Het rapportcijfer (op 100) is $0{,}6E + 0{,}4D$, met $E$ de score op het examen en $D$ die van het dagelijks werk. Bij een groep leerlingen is $s_E = 10$, $s_D = 6$ en $r_{ED} = 0{,}5$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf de covariantiematrix van $E$ en $D$. Online geef je $s_E^2$, $s_{ED}$ en $s_D^2$.
+      antwoord: |-
+        $s_{ED} = 0{,}5 \cdot 10 \cdot 6 = 30$: $S = \km{100 & 30 \\ 30 & 36}$
+      nakijken: {getallen: [100, 30, 36]}
+    - opgave: |-
+        Bereken de standaardafwijking van het rapportcijfer, op twee decimalen.
+      antwoord: |-
+        $0{,}36 \cdot 100 + 0{,}16 \cdot 36 + 2 \cdot 0{,}24 \cdot 30 = 56{,}16$, $s \approx 7{,}49$
+      nakijken: {getal: 7.49, tol: 0.01}
+
+- id: b2-minimum
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [lineaire combinatie, parameter, bewijs]
+  opgave: |-
+    Twee variabelen hebben covariantiematrix $S = \km{4 & -2 \\ -2 & 8}$. Neem $z = x_1 + c\,x_2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $c$ is de variantie van $z$ het kleinst? Hoe groot is ze dan? Online geef je eerst $c$, dan de variantie.
+      antwoord: |-
+        $s_z^2 = 4 - 4c + 8c^2$, een dalparabool met top bij $c = \frac{4}{16} = 0{,}25$: $s_z^2 = 3{,}5$
+      nakijken: {getallen: [0.25, 3.5]}
+    - opgave: |-
+        Toon algemeen aan dat de kleinste variantie van $x_1 + c\,x_2$ gelijk is aan $s_1^2(1 - r^2)$.
+      antwoord: |-
+        $s_1^2 + 2cs_{12} + c^2s_2^2$ is minimaal bij $c = -\frac{s_{12}}{s_2^2}$, met waarde $s_1^2 - \frac{s_{12}^2}{s_2^2} = s_1^2(1 - r^2)$
+
+- id: b2-AtA
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [positief semidefiniet, bewijs, getransponeerde]
+  opgave: |-
+    Neem een willekeurige matrix $A$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $A\tr A$ symmetrisch en positief semidefiniet is.
+      antwoord: |-
+        $(A\tr A)\tr = A\tr A$, en $\vec a\tr A\tr A\,\vec a = (A\vec a)\tr(A\vec a)$ is een som van kwadraten
+    - opgave: |-
+        Waar of niet waar: elke symmetrische matrix met alleen positieve elementen is positief semidefiniet.
+      antwoord: |-
+        niet waar: $\km{1 & 2 \\ 2 & 1}$ met $\vec a = (1, -1)$ geeft $1 + 1 - 4 = -2$
+      nakijken: {waar: false}
+
+- id: b2-som
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [lineaire combinatie, bewijs, positief semidefiniet]
+  opgave: |-
+    De som van alle elementen van een covariantiematrix.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat de som van alle elementen van $S$ de variantie van $x_1 + x_2 + \cdots + x_p$ is. Waarom is die som nooit negatief?
+      antwoord: |-
+        met $\vec a = (1, \ldots, 1)$ is $\vec a\tr S\vec a = \sum_j\sum_k s_{jk}$, en een variantie is nooit negatief
+    - opgave: |-
+        Waar of niet waar: $\km{2 & -3 & 0 \\ -3 & 2 & 0 \\ 0 & 0 & 1}$ kan een covariantiematrix zijn.
+      antwoord: |-
+        niet waar: de som van de elementen is $-1$
+      nakijken: {waar: false}

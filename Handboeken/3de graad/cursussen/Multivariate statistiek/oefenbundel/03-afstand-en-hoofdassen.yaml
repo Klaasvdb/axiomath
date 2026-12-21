@@ -1,0 +1,913 @@
+# Oefenbundel van hoofdstuk 3, Afstand en hoofdassen.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle gemiddelden, covarianties, correlaties, covariantiematrices, eigenwaarden, eigenvectoren, afstanden en nakijken zijn met een script (exacte breuken en NumPy) nagerekend; de bewijzen met de hand.
+
+- id: b3-euclidisch
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Euclidisch en gestandaardiseerd
+  sectie: 1
+  tags: [euclidische afstand]
+  opgave: |-
+    Bereken de Euclidische afstand van het punt tot het centrum van de wolk.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        centrum $(2, 5)$, punt $(5, 9)$
+      antwoord: |-
+        afwijking $(3, 4)$: $\sqrt{9 + 16} = 5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        centrum $(10, 10)$, punt $(4, 18)$
+      antwoord: |-
+        afwijking $(-6, 8)$: $\sqrt{36 + 64} = 10$
+      nakijken: {getal: 10}
+    - opgave: |-
+        centrum $(60, 40)$, punt $(68, 55)$
+      antwoord: |-
+        afwijking $(8, 15)$: $\sqrt{64 + 225} = 17$
+      nakijken: {getal: 17}
+
+- id: b3-gestandaardiseerd
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Euclidisch en gestandaardiseerd
+  sectie: 1
+  tags: [gestandaardiseerde afstand, z-score]
+  opgave: |-
+    Een punt heeft de afwijking $\vec d$ tot het centrum. Bereken de gestandaardiseerde afstand $\sqrt{z_1^2 + z_2^2}$. Rond af op twee decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\vec d = (6, 8),\ s_1 = 3,\ s_2 = 4$
+      antwoord: |-
+        $z_1 = 2$, $z_2 = 2$: $\sqrt{4 + 4} \approx 2{,}83$
+      nakijken: {getal: 2.83, tol: 0.01}
+    - opgave: |-
+        $\vec d = (-10, 3),\ s_1 = 5,\ s_2 = 1$
+      antwoord: |-
+        $z_1 = -2$, $z_2 = 3$: $\sqrt{4 + 9} \approx 3{,}61$
+      nakijken: {getal: 3.61, tol: 0.01}
+    - opgave: |-
+        $\vec d = (12, -4),\ s_1 = 4,\ s_2 = 1$
+      antwoord: |-
+        $z_1 = 3$, $z_2 = -4$: $\sqrt{9 + 16} = 5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        $\vec d = (2, 3),\ s_1^2 = 4,\ s_2^2 = 9$
+      antwoord: |-
+        $s_1 = 2$, $s_2 = 3$: $z_1 = z_2 = 1$, $\sqrt{1 + 1} \approx 1{,}41$
+      nakijken: {getal: 1.41, tol: 0.01}
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Je deelde door de varianties. Een z-score deelt door de standaardafwijking.
+
+- id: b3-diagonaal
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afstand van Mahalanobis
+  sectie: 1
+  tags: [mahalanobis, ongecorreleerd]
+  opgave: |-
+    De variabelen zijn ongecorreleerd. Bereken de afstand van Mahalanobis van het punt met afwijking $\vec d$. Rond af op twee decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $S = \km{4 & 0 \\ 0 & 9},\ \vec d = (4, 3)$
+      antwoord: |-
+        $\dM = \sqrt{\tfrac{16}{4} + \tfrac{9}{9}} = \sqrt{5} \approx 2{,}24$
+      nakijken: {getal: 2.24, tol: 0.01}
+    - opgave: |-
+        $S = \km{1 & 0 \\ 0 & 16},\ \vec d = (2, 0)$
+      antwoord: |-
+        $\dM = \sqrt{\tfrac{4}{1} + \tfrac{0}{16}} = \sqrt{4} = 2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $S = \km{9 & 0 \\ 0 & 0{,}25},\ \vec d = (6, 1)$
+      antwoord: |-
+        $\dM = \sqrt{\tfrac{36}{9} + \tfrac{1}{0{,}25}} = \sqrt{8} \approx 2{,}83$
+      nakijken: {getal: 2.83, tol: 0.01}
+    - opgave: |-
+        $S = \km{2 & 0 \\ 0 & 8},\ \vec d = (2, 4)$
+      antwoord: |-
+        $\dM = \sqrt{\tfrac{4}{2} + \tfrac{16}{8}} = \sqrt{4} = 2$
+      nakijken: {getal: 2}
+
+- id: b3-mahalanobis
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afstand van Mahalanobis
+  sectie: 1
+  tags: [mahalanobis, inverse]
+  opgave: |-
+    Bereken de afstand van Mahalanobis van het punt met afwijking $\vec d$, met $S^{-1}$. Rond af op twee decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $S = \km{2 & 1 \\ 1 & 2},\ \vec d = (3, 3)$
+      antwoord: |-
+        $S^{-1} = \tfrac{1}{3}\km{2 & -1 \\ -1 & 2}$, $\dM^2 = 6$, $\dM \approx 2{,}45$
+      nakijken: {getal: 2.45, tol: 0.01}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+    - opgave: |-
+        $S = \km{2 & 1 \\ 1 & 2},\ \vec d = (3, -3)$
+      antwoord: |-
+        $S^{-1} = \tfrac{1}{3}\km{2 & -1 \\ -1 & 2}$, $\dM^2 = 18$, $\dM \approx 4{,}24$
+      nakijken: {getal: 4.24, tol: 0.01}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+    - opgave: |-
+        $S = \km{5 & 3 \\ 3 & 2},\ \vec d = (1, 0)$
+      antwoord: |-
+        $S^{-1} = \km{2 & -3 \\ -3 & 5}$, $\dM^2 = 2$, $\dM \approx 1{,}41$
+      nakijken: {getal: 1.41, tol: 0.01}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+    - opgave: |-
+        $S = \km{4 & -2 \\ -2 & 5},\ \vec d = (2, 2)$
+      antwoord: |-
+        $S^{-1} = \tfrac{1}{16}\km{5 & 2 \\ 2 & 4}$, $\dM^2 = 3{,}25$, $\dM \approx 1{,}80$
+      nakijken: {getal: 1.8, tol: 0.01}
+      fouten:
+        - antwoord: 3.25
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+
+- id: b3-eigenschappen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eigenschappen van de afstand
+  sectie: 1
+  tags: [mahalanobis, eenheden, waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Druk je een variabele in een andere eenheid uit, dan verandert de afstand van Mahalanobis niet.
+      antwoord: |-
+        waar: ze verandert niet bij $\vec y = A\vec x + \vec b$ met $A$ inverteerbaar
+      nakijken: {waar: true}
+    - opgave: |-
+        Druk je een variabele in een andere eenheid uit, dan verandert de Euclidische afstand niet.
+      antwoord: |-
+        niet waar: in mm worden alle afwijkingen 10 keer groter dan in cm
+      nakijken: {waar: false}
+    - opgave: |-
+        Zijn de variabelen ongecorreleerd, dan is de afstand van Mahalanobis gelijk aan de gestandaardiseerde afstand.
+      antwoord: |-
+        waar: dan is $S$ een diagonaalmatrix
+      nakijken: {waar: true}
+    - opgave: |-
+        Alle punten op een cirkel rond het centrum hebben dezelfde afstand van Mahalanobis.
+      antwoord: |-
+        niet waar: de punten met dezelfde $\dM$ liggen op een ellips (alleen bij $S = cI$ is dat een cirkel)
+      nakijken: {waar: false}
+
+- id: b3-isvector
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eigenvector of niet?
+  sectie: 2
+  tags: [eigenvector]
+  opgave: |-
+    Neem $S = \km{5 & 4 \\ 4 & 11}$. Waar of niet waar: $\vec v$ is een eigenvector van $S$.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $\vec v = (1, 2)$
+      antwoord: |-
+        waar: $S\vec v = (13, 26) = 13\,\vec v$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\vec v = (2, 1)$
+      antwoord: |-
+        niet waar: $S\vec v = (14, 19)$ is geen veelvoud van $\vec v$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\vec v = (-2, 1)$
+      antwoord: |-
+        waar: $S\vec v = (-6, 3) = 3\,\vec v$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\vec v = (0, 1)$
+      antwoord: |-
+        niet waar: $S\vec v = (4, 11)$ is geen veelvoud van $\vec v$
+      nakijken: {waar: false}
+
+- id: b3-eigenwaarden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eigenwaarden berekenen
+  sectie: 2
+  tags: [eigenwaarde, karakteristieke vergelijking]
+  opgave: |-
+    Bereken de eigenwaarden van $S$. Online geef je ze van groot naar klein.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $S = \km{5 & 2 \\ 2 & 8}$
+      antwoord: |-
+        $\lambda^2 - 13\lambda + 36 = 0$: $\lambda_1 = 9$, $\lambda_2 = 4$
+      nakijken: {getallen: [9, 4]}
+    - opgave: |-
+        $S = \km{4 & 0 \\ 0 & 7}$
+      antwoord: |-
+        $\lambda^2 - 11\lambda + 28 = 0$: $\lambda_1 = 7$, $\lambda_2 = 4$
+      nakijken: {getallen: [7, 4]}
+    - opgave: |-
+        $S = \km{3 & 4 \\ 4 & 9}$
+      antwoord: |-
+        $\lambda^2 - 12\lambda + 11 = 0$: $\lambda_1 = 11$, $\lambda_2 = 1$
+      nakijken: {getallen: [11, 1]}
+    - opgave: |-
+        $S = \km{6 & -3 \\ -3 & 14}$
+      antwoord: |-
+        $\lambda^2 - 20\lambda + 75 = 0$: $\lambda_1 = 15$, $\lambda_2 = 5$
+      nakijken: {getallen: [15, 5]}
+
+- id: b3-eigenvector
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eigenwaarden berekenen
+  sectie: 2
+  tags: [eigenvector, homogeen stelsel]
+  opgave: |-
+    Geef een eigenvector bij de eigenwaarde $\lambda_1$, met eerste component 1. Online geef je $v_1 = 1$ en $v_2$.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $S = \km{5 & 2 \\ 2 & 8},\ \lambda_1 = 9$
+      antwoord: |-
+        $(S - 9I)\vec v = \vec 0$ met $S - 9I = \km{-4 & 2 \\ 2 & -1}$: $\vec v = (1, 2)$
+      nakijken: {getallen: [1, 2]}
+    - opgave: |-
+        $S = \km{6 & -3 \\ -3 & 14},\ \lambda_1 = 15$
+      antwoord: |-
+        $(S - 15I)\vec v = \vec 0$ met $S - 15I = \km{-9 & -3 \\ -3 & -1}$: $\vec v = (1, -3)$
+      nakijken: {getallen: [1, -3]}
+    - opgave: |-
+        $S = \km{7 & 6 \\ 6 & 12},\ \lambda_1 = 16$
+      antwoord: |-
+        $(S - 16I)\vec v = \vec 0$ met $S - 16I = \km{-9 & 6 \\ 6 & -4}$: $\vec v = (1;\ 1{,}5)$
+      nakijken: {getallen: [1, 1.5]}
+
+- id: b3-orthogonaal
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Diagonaliseren
+  sectie: 2
+  tags: [orthogonale matrix, waar of niet waar]
+  opgave: |-
+    Waar of niet waar: $P\tr P = I$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $P = \tfrac{1}{13}\km{5 & -12 \\ 12 & 5}$
+      antwoord: |-
+        waar: de kolommen zijn eenheidsvectoren en $-60 + 60 = 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        $P = \km{1 & 1 \\ 1 & -1}$
+      antwoord: |-
+        niet waar: $P\tr P = 2I$: de kolommen hebben norm $\sqrt2$
+      nakijken: {waar: false}
+    - opgave: |-
+        $P = \tfrac{1}{\sqrt{10}}\km{3 & -1 \\ 1 & 3}$
+      antwoord: |-
+        waar: norm $\frac{\sqrt{10}}{\sqrt{10}} = 1$ en $-3 + 3 = 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        $P = \tfrac15\km{3 & 4 \\ 4 & 3}$
+      antwoord: |-
+        niet waar: de kolommen staan niet loodrecht: $\frac{12 + 12}{25} \neq 0$
+      nakijken: {waar: false}
+
+- id: b3-richting
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Spreiding in een richting
+  sectie: 2
+  tags: [variantie in een richting]
+  opgave: |-
+    Een wolk heeft $S = \km{13 & 6 \\ 6 & 8}$. Bereken de spreiding $\vec a\tr S\,\vec a$ in de richting van de eenheidsvector $\vec a$.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $\vec a = (1, 0)$
+      antwoord: |-
+        $s_1^2 = 13$
+      nakijken: {getal: 13}
+    - opgave: |-
+        $\vec a = (0, 1)$
+      antwoord: |-
+        $s_2^2 = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        $\vec a = \tfrac{1}{\sqrt2}(1, 1)$
+      antwoord: |-
+        $\frac12(13 + 8 + 2 \cdot 6) = 16{,}5$
+      nakijken: {getal: 16.5}
+    - opgave: |-
+        $\vec a = \tfrac15(3, 4)$
+      antwoord: |-
+        $\frac{9 \cdot 13 + 16 \cdot 8 + 2 \cdot 12 \cdot 6}{25} = 15{,}56$
+      nakijken: {getal: 15.56}
+
+- id: b3-coordinaten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Hoofdassen en hoofdcomponenten
+  sectie: 3
+  tags: [hoofdcomponenten, coördinaten]
+  opgave: |-
+    De hoofdassen van een wolk hebben de richtingen $\vec e_1 = \frac15(3, 4)$ en $\vec e_2 = \frac15(-4, 3)$. Bereken de coördinaten $u_1$ en $u_2$ langs de hoofdassen van het punt met afwijking $\vec d$. Online geef je $u_1$ en dan $u_2$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\vec d = (5, 0)$
+      antwoord: |-
+        $u_1 = \frac{15}{5} = 3$, $u_2 = \frac{-20}{5} = -4$
+      nakijken: {getallen: [3, -4]}
+    - opgave: |-
+        $\vec d = (3, 4)$
+      antwoord: |-
+        $u_1 = \frac{25}{5} = 5$, $u_2 = \frac{0}{5} = 0$
+      nakijken: {getallen: [5, 0]}
+    - opgave: |-
+        $\vec d = (1, 7)$
+      antwoord: |-
+        $u_1 = \frac{31}{5} = 6{,}2$, $u_2 = \frac{17}{5} = 3{,}4$
+      nakijken: {getallen: [6.2, 3.4]}
+    - opgave: |-
+        $\vec d = (10, -5)$
+      antwoord: |-
+        $u_1 = \frac{10}{5} = 2$, $u_2 = \frac{-55}{5} = -11$
+      nakijken: {getallen: [2, -11]}
+
+- id: b3-deel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Deel van de variantie
+  sectie: 3
+  tags: [hoofdcomponenten, verklaarde variantie]
+  opgave: |-
+    Welk deel van de totale variantie ligt langs de eerste hoofdas? Geef het in procent, op $0{,}1~\%$ als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\lambda_1 = 12,\ \lambda_2 = 3$
+      antwoord: |-
+        $\frac{12}{12 + 3} = 80~\%$
+      nakijken: {getal: 80, eenheid: '%'}
+    - opgave: |-
+        $\lambda_1 = 7,\ \lambda_2 = 2$
+      antwoord: |-
+        $\frac{7}{7 + 2} \approx 77{,}8~\%$
+      nakijken: {getal: 77.8, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 22.2
+          uitleg: |-
+            Dat is het deel langs de tweede hoofdas. Neem de grootste eigenwaarde in de teller.
+    - opgave: |-
+        $S = \km{5 & 2 \\ 2 & 8}$
+      antwoord: |-
+        de eigenwaarden zijn $9$ en $4$: $\frac{9}{9 + 4} \approx 69{,}2~\%$
+      nakijken: {getal: 69.2, tol: 0.1, eenheid: '%'}
+    - opgave: |-
+        $\lambda = 10,\ 6,\ 4$
+      antwoord: |-
+        $\frac{10}{10 + 6 + 4} = 50~\%$
+      nakijken: {getal: 50, eenheid: '%'}
+
+- id: b3-halveassen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Ellipsen
+  sectie: 3
+  tags: [ellips, halve assen]
+  opgave: |-
+    Een wolk heeft de eigenwaarden $\lambda_1$ en $\lambda_2$. Geef de lengte van de halve assen van de ellips $\dM = k$, op twee decimalen als het niet opgaat. Online geef je de langste eerst.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\lambda_1 = 16,\ \lambda_2 = 9,\ k = 1$
+      antwoord: |-
+        $\sqrt{16} = 4$ en $\sqrt{9} = 3$
+      nakijken: {getallen: [4, 3]}
+    - opgave: |-
+        $\lambda_1 = 16,\ \lambda_2 = 9,\ k = 2$
+      antwoord: |-
+        $2\sqrt{16} = 8$ en $2\sqrt{9} = 6$
+      nakijken: {getallen: [8, 6]}
+    - opgave: |-
+        $\lambda_1 = 50,\ \lambda_2 = 8,\ k = 1$
+      antwoord: |-
+        $\sqrt{50} \approx 7{,}07$ en $\sqrt{8} \approx 2{,}83$
+      nakijken: {getallen: [7.07, 2.83], tol: 0.01}
+    - opgave: |-
+        $\lambda_1 = 4,\ \lambda_2 = 1,\ k = 3$
+      antwoord: |-
+        $3\sqrt{4} = 6$ en $3\sqrt{1} = 3$
+      nakijken: {getallen: [6, 3]}
+
+- id: b3-pinguins
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, mahalanobis]
+  opgave: |-
+    In een opvangcentrum hebben gezonde jonge pinguïns een gemiddelde lengte van 40 cm en een gemiddelde massa van 3 kg. De covariantiematrix van lengte (cm) en massa (kg) is $S = \km{9 & 1{,}5 \\ 1{,}5 & 0{,}5}$. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de afstand van Mahalanobis van pinguïn $A$: 46 cm en 4 kg.
+      antwoord: |-
+        $\vec d = (6, 1)$, $\det S = 2{,}25$: $\dM^2 = \frac{0{,}5 \cdot 36 - 2 \cdot 1{,}5 \cdot 6 + 9 \cdot 1}{2{,}25} = 4$, $\dM = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+    - opgave: |-
+        Bereken $\dM$ voor pinguïn $B$: 37 cm en 3,5 kg.
+      antwoord: |-
+        $\vec d = (-3;\ 0{,}5)$: $\dM^2 = \frac{11{,}25}{2{,}25} = 5$, $\dM \approx 2{,}24$
+      nakijken: {getal: 2.24, tol: 0.01}
+    - opgave: |-
+        Bereken $\dM$ voor pinguïn $C$: 44 cm en 2,5 kg.
+      antwoord: |-
+        $\vec d = (4;\ -0{,}5)$: $\dM^2 = \frac{16{,}25}{2{,}25} \approx 7{,}22$, $\dM \approx 2{,}69$
+      nakijken: {getal: 2.69, tol: 0.01}
+    - opgave: |-
+        Welke pinguïn wijkt het meest af van wat gewoon is?
+      antwoord: |-
+        (C) $C$: een lange maar lichte pinguïn past slecht bij de positieve samenhang
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $A$
+            - |-
+              $B$
+            - |-
+              $C$
+
+- id: b3-spoor
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Symmetrische matrices
+  sectie: 2
+  tags: [eigenwaarde, parameter]
+  opgave: |-
+    Uit de karakteristieke vergelijking van $S = \km{a & b \\ b & c}$ volgt $\lambda_1 + \lambda_2 = a + c$ en $\lambda_1\lambda_2 = ac - b^2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De eigenwaarden zijn 10 en 4, en $a = 6$. Bereken $c$.
+      antwoord: |-
+        $a + c = 14$: $c = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        De eigenwaarden zijn 10 en 4, $a = 6$ en $b > 0$. Bereken $b$, op twee decimalen.
+      antwoord: |-
+        $ac - b^2 = 40$: $48 - b^2 = 40$, $b = \sqrt8 \approx 2{,}83$
+      nakijken: {getal: 2.83, tol: 0.01}
+    - opgave: |-
+        $a = 7$, $c = 3$ en één eigenwaarde is 8. Bereken de andere.
+      antwoord: |-
+        $\lambda_1 + \lambda_2 = 10$: $2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $a = 7$, $c = 3$, één eigenwaarde is 8 en $b > 0$. Bereken $b$, op twee decimalen.
+      antwoord: |-
+        $\lambda_1\lambda_2 = 16 = 21 - b^2$: $b = \sqrt5 \approx 2{,}24$
+      nakijken: {getal: 2.24, tol: 0.01}
+
+- id: b3-symmetrisch
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Symmetrische matrices
+  sectie: 2
+  tags: [eigenwaarde, symmetrische matrix, waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een covariantiematrix kan een negatieve eigenwaarde hebben.
+      antwoord: |-
+        niet waar: $\lambda\abs{\vec v}^2 = \vec v\tr S\vec v$ is een variantie
+      nakijken: {waar: false}
+    - opgave: |-
+        De eigenvectoren van $\km{3 & 1 \\ 2 & 2}$ staan loodrecht op elkaar.
+      antwoord: |-
+        niet waar: $(1, 1)$ bij 4 en $(1, -2)$ bij 1, met scalair product $-1$; de matrix is niet symmetrisch
+      nakijken: {waar: false}
+    - opgave: |-
+        Een symmetrische $2 \times 2$-matrix met $\det S < 0$ heeft een positieve en een negatieve eigenwaarde.
+      antwoord: |-
+        waar: $\lambda_1\lambda_2 = \det S < 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        Elke vector $\vec v \neq \vec 0$ is een eigenvector van $\km{4 & 0 \\ 0 & 4}$.
+      antwoord: |-
+        waar: $4I\vec v = 4\vec v$
+      nakijken: {waar: true}
+
+- id: b3-terug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Diagonaliseren
+  sectie: 2
+  tags: [diagonaliseren, eigenvector]
+  opgave: |-
+    Bereken $S = PDP\tr$ uit de eigenwaarden en de eerste genormeerde eigenvector; $\vec e_2$ staat er loodrecht op. Online geef je $s_{11}$, $s_{12}$ en $s_{22}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\lambda_1 = 50,\ \lambda_2 = 25,\ \vec e_1 = \tfrac15(3, 4)$
+      antwoord: |-
+        $S = 50\,\vec e_1\vec e_1\tr + 25\,\vec e_2\vec e_2\tr = \km{34 & 12 \\ 12 & 41}$
+      nakijken: {getallen: [34, 12, 41]}
+    - opgave: |-
+        $\lambda_1 = 10,\ \lambda_2 = 2,\ \vec e_1 = \tfrac{1}{\sqrt2}(1, 1)$
+      antwoord: |-
+        $S = 10\,\vec e_1\vec e_1\tr + 2\,\vec e_2\vec e_2\tr = \km{6 & 4 \\ 4 & 6}$
+      nakijken: {getallen: [6, 4, 6]}
+    - opgave: |-
+        $\lambda_1 = 5,\ \lambda_2 = 0,\ \vec e_1 = \tfrac{1}{\sqrt5}(1, -2)$
+      antwoord: |-
+        $S = 5\,\vec e_1\vec e_1\tr + 0\,\vec e_2\vec e_2\tr = \km{1 & -2 \\ -2 & 4}$; $\det S = 0$: de wolk ligt op een rechte
+      nakijken: {getallen: [1, -2, 4]}
+
+- id: b3-hoofdassen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Afstand met de hoofdassen
+  sectie: 3
+  tags: [mahalanobis, hoofdassen]
+  opgave: |-
+    Bereken de afstand van Mahalanobis met de hoofdassen: $\dM^2 = \frac{u_1^2}{\lambda_1} + \frac{u_2^2}{\lambda_2}$. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\lambda_1 = 25,\ \lambda_2 = 4,\ u_1 = 10,\ u_2 = 2$
+      antwoord: |-
+        $\dM^2 = \frac{100}{25} + \frac{4}{4} = 5$, $\dM \approx 2{,}24$
+      nakijken: {getal: 2.24, tol: 0.01}
+    - opgave: |-
+        $\lambda_1 = 16,\ \lambda_2 = 1,\ u_1 = -4,\ u_2 = 3$
+      antwoord: |-
+        $\dM^2 = \frac{16}{16} + \frac{9}{1} = 10$, $\dM \approx 3{,}16$
+      nakijken: {getal: 3.16, tol: 0.01}
+    - opgave: |-
+        $\lambda_1 = 50,\ \lambda_2 = 25,\ \vec e_1 = \tfrac15(3, 4),\ \vec e_2 = \tfrac15(-4, 3)$ en $\vec d = (1, 7)$
+      antwoord: |-
+        $u_1 = 6{,}2$, $u_2 = 3{,}4$: $\dM^2 = \frac{38{,}44}{50} + \frac{11{,}56}{25} = 1{,}2312$, $\dM \approx 1{,}11$
+      nakijken: {getal: 1.11, tol: 0.01}
+    - opgave: |-
+        $\lambda_1 = 9,\ \lambda_2 = 1,\ \vec e_1 = \tfrac{1}{\sqrt2}(1, 1),\ \vec e_2 = \tfrac{1}{\sqrt2}(-1, 1)$ en $\vec d = (4, 2)$
+      antwoord: |-
+        $u_1 = \frac{6}{\sqrt2}$, $u_2 = \frac{-2}{\sqrt2}$: $\dM^2 = \frac{18}{9} + \frac{2}{1} = 4$, $\dM = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+
+- id: b3-ellipsfiguur
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ellipsen
+  sectie: 3
+  tags: [ellips, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.42cm,y=.42cm,font=\scriptsize]
+        \roosterleeg{-3}{1}{3}{-3}{1}{3}
+        \foreach \t in {-3,3}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$}; \node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[grijs,dashed] (-3,-3) -- (3,3) (-3,3) -- (3,-3);
+        \ellips{0}{0}{3}{1}{45}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de ellips $\dM = 1$ van een wolk met centrum $(0, 0)$. Haar assen liggen op de rechten $y = x$ en $y = -x$; ze snijdt $y = x$ in $(2{,}12;\ 2{,}12)$ en $y = -x$ in $(0{,}71;\ -0{,}71)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de lengte van de halve assen. Online geef je de langste eerst.
+      antwoord: |-
+        $\sqrt{2{,}12^2 + 2{,}12^2} \approx 3$ en $\sqrt{0{,}71^2 + 0{,}71^2} \approx 1$
+      nakijken: {getallen: [3, 1]}
+    - opgave: |-
+        Geef de eigenwaarden van $S$, de grootste eerst.
+      antwoord: |-
+        $k = 1$: halve assen $\sqrt{\lambda_j}$, dus $9$ en $1$
+      nakijken: {getallen: [9, 1]}
+    - opgave: |-
+        Bereken $S = PDP\tr$. Online geef je $s_{11}$, $s_{12}$ en $s_{22}$.
+      antwoord: |-
+        $\vec e_1 = \tfrac{1}{\sqrt2}(1, 1)$: $S = \tfrac92\km{1 & 1 \\ 1 & 1} + \tfrac12\km{1 & -1 \\ -1 & 1} = \km{5 & 4 \\ 4 & 5}$
+      nakijken: {getallen: [5, 4, 5]}
+    - opgave: |-
+        Bereken de correlatie van de twee variabelen.
+      antwoord: |-
+        $r = \frac{4}{\sqrt{5 \cdot 5}} = 0{,}8$
+      nakijken: {getal: 0.8}
+
+- id: b3-software
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Software lezen
+  sectie: 3
+  tags: [ict, aflezen, hoofdcomponenten]
+  opgave: |-
+    Voor een wolk met $S = \km{10 & 4 \\ 4 & 4}$ geeft Python met \texttt{numpy.linalg.eigh(S)} de eigenwaarden van klein naar groot, en de genormeerde eigenvectoren als kolommen:
+
+    \smallskip
+    \texttt{w = [ 2. 12.]}\qquad \texttt{v = [[-0.447 0.894] [ 0.894 0.447]]}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de eerste hoofdas $\vec e_1$ met positieve componenten, op drie decimalen. Online geef je de twee componenten.
+      antwoord: |-
+        de kolom bij de grootste eigenwaarde, 12: $\vec e_1 \approx (0{,}894;\ 0{,}447)$
+      nakijken: {getallen: [0.894, 0.447], tol: 0.001}
+    - opgave: |-
+        Welke kolom van \texttt{v} hoort bij de eigenwaarde 2?
+      antwoord: |-
+        (A) de eerste: \texttt{eigh} zet de kleinste eigenwaarde eerst
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de eerste
+            - |-
+              de tweede
+    - opgave: |-
+        Welk deel van de totale variantie ligt langs de eerste hoofdas? Geef het in procent, op $0{,}1~\%$.
+      antwoord: |-
+        $\frac{12}{14} \approx 85{,}7~\%$
+      nakijken: {getal: 85.7, tol: 0.1, eenheid: '%'}
+    - opgave: |-
+        Bereken de standaardafwijking langs de eerste hoofdas, op twee decimalen.
+      antwoord: |-
+        $\sqrt{12} \approx 3{,}46$
+      nakijken: {getal: 3.46, tol: 0.01}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is de variantie langs de eerste hoofdas. Neem de wortel.
+
+- id: b3-wnw
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Langs de tweede hoofdas is de spreiding het kleinst.
+      antwoord: |-
+        waar: ze is $\lambda_2 \leqslant \vec a\tr S\vec a$
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        De hoofdcomponenten $u_1$ en $u_2$ zijn ongecorreleerd.
+      antwoord: |-
+        waar: hun covariantiematrix is $D$
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        De variantie van $u_1$ is $\sqrt{\lambda_1}$.
+      antwoord: |-
+        niet waar: ze is $\lambda_1$; de standaardafwijking is $\sqrt{\lambda_1}$
+      nakijken: {waar: false}
+      sectie: 3
+    - opgave: |-
+        Twee punten op dezelfde ellips $\dM = 2$ liggen even ver van het centrum, gemeten met een lat.
+      antwoord: |-
+        niet waar: op de lange as liggen ze verder dan op de korte
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        Eén uitschieter maakt de wolk breder in zijn richting, zodat hij zelf minder ver lijkt.
+      antwoord: |-
+        waar: het punt zit zelf in $S$; reken $S$ eventueel zonder het verdachte punt
+      nakijken: {waar: true}
+      sectie: 3
+
+- id: b3-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en geef het juiste antwoord.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $S = \km{4 & 0 \\ 0 & 9}$ en $\vec d = (2, 3)$: $\dM^2 = 4 \cdot 4 + 9 \cdot 9 = 97$, dus $\dM \approx 9{,}85$.
+      antwoord: |-
+        met $S^{-1}$: $\dM^2 = \frac44 + \frac99 = 2$, $\dM \approx 1{,}41$
+      nakijken: {getal: 1.41, tol: 0.01}
+      fouten:
+        - antwoord: 9.85
+          uitleg: |-
+            Je gebruikte $S$ in plaats van $S^{-1}$: deel door de varianties.
+      sectie: 1
+    - opgave: |-
+        De eigenwaarden van $\km{6 & 2 \\ 2 & 3}$ zijn 6 en 3, de getallen op de diagonaal. Online geef je de juiste eigenwaarden, de grootste eerst.
+      antwoord: |-
+        dat geldt alleen voor een diagonaalmatrix: $\lambda^2 - 9\lambda + 14 = 0$, dus $7$ en $2$
+      nakijken: {getallen: [7, 2]}
+      sectie: 2
+    - opgave: |-
+        Met $\lambda_1 = 9$ en $\lambda_2 = 1$ heeft de ellips $\dM = 2$ halve assen $18$ en $2$. Online geef je de juiste, de langste eerst.
+      antwoord: |-
+        $k\sqrt{\lambda_j}$: $2 \cdot 3 = 6$ en $2 \cdot 1 = 2$
+      nakijken: {getallen: [6, 2]}
+      sectie: 3
+    - opgave: |-
+        Met $\lambda_1 = 8$ en $\lambda_2 = 2$ ligt $\frac28 = 25~\%$ van de variantie langs de eerste hoofdas.
+      antwoord: |-
+        $\frac{8}{8 + 2} = 80~\%$
+      nakijken: {getal: 80, eenheid: '%'}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Deel de grootste eigenwaarde door de som van de eigenwaarden.
+      sectie: 3
+    - opgave: |-
+        Met de eigenvector $(1, 1)$ en $\vec d = (5, 1)$ is $u_1 = 5 + 1 = 6$. Rond af op twee decimalen.
+      antwoord: |-
+        norm eerst: $\vec e_1 = \tfrac{1}{\sqrt2}(1, 1)$, $u_1 = \frac{6}{\sqrt2} \approx 4{,}24$
+      nakijken: {getal: 4.24, tol: 0.01}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Gebruik een genormeerde eigenvector: deel door $\sqrt2$.
+      sectie: 3
+
+- id: b3-broden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [context, hoofdassen, mahalanobis]
+  opgave: |-
+    Bij de broden van een bakkerij is het gemiddelde punt (massa in g, hoogte in mm) $(800, 110)$, met covariantiematrix $S = \km{92 & 24 \\ 24 & 28}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de eigenwaarden van $S$. Online geef je de grootste eerst.
+      antwoord: |-
+        $\lambda^2 - 120\lambda + 2000 = 0$: $100$ en $20$
+      nakijken: {getallen: [100, 20]}
+    - opgave: |-
+        Geef de eerste genormeerde eigenvector met positieve componenten, op drie decimalen.
+      antwoord: |-
+        $(S - 100I)\vec v = \vec 0$ geeft $\vec v = (3, 1)$: $\vec e_1 = \tfrac{1}{\sqrt{10}}(3, 1) \approx (0{,}949;\ 0{,}316)$
+      nakijken: {getallen: [0.949, 0.316], tol: 0.001}
+    - opgave: |-
+        Een brood weegt 812 g en is 114 mm hoog. Bereken $u_1$ en $u_2$, op twee decimalen.
+      antwoord: |-
+        $\vec d = (12, 4)$: $u_1 = \frac{40}{\sqrt{10}} \approx 12{,}65$, $u_2 = \frac{-12 + 12}{\sqrt{10}} = 0$
+      nakijken: {getallen: [12.65, 0], tol: 0.01}
+    - opgave: |-
+        Bereken de afstand van Mahalanobis van dat brood, op twee decimalen.
+      antwoord: |-
+        $\dM^2 = \frac{160}{100} = 1{,}6$, $\dM \approx 1{,}26$
+      nakijken: {getal: 1.26, tol: 0.01}
+    - opgave: |-
+        Een tweede brood weegt 806 g en is 118 mm hoog. Bereken $\dM$, op twee decimalen.
+      antwoord: |-
+        $\vec d = (6, 8)$: $u_1 = \frac{26}{\sqrt{10}}$, $u_2 = \frac{18}{\sqrt{10}}$, $\dM^2 = 0{,}676 + 1{,}62 = 2{,}296$, $\dM \approx 1{,}52$
+      nakijken: {getal: 1.52, tol: 0.01}
+    - opgave: |-
+        Welk brood is het meest ongewoon?
+      antwoord: |-
+        (B) het tweede: met een lat ligt het dichter bij het centrum ($10$ tegen $12{,}65$), maar het wijkt af in de richting met weinig spreiding
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              het eerste
+            - |-
+              het tweede
+
+- id: b3-grenzen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [mahalanobis, bewijs, hoofdassen]
+  opgave: |-
+    Een wolk heeft eigenwaarden $\lambda_1 \geqslant \lambda_2 > 0$. Een punt heeft afwijking $\vec d$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $\frac{\abs{\vec d}}{\sqrt{\lambda_1}} \leqslant \dM \leqslant \frac{\abs{\vec d}}{\sqrt{\lambda_2}}$.
+      antwoord: |-
+        $u_1^2 + u_2^2 = \abs{\vec d}^2$ (een draaiing), en $\frac{u_1^2 + u_2^2}{\lambda_1} \leqslant \frac{u_1^2}{\lambda_1} + \frac{u_2^2}{\lambda_2} \leqslant \frac{u_1^2 + u_2^2}{\lambda_2}$
+    - opgave: |-
+        Een wolk heeft $\lambda_1 = 9$ en $\lambda_2 = 1$. Tussen welke grenzen ligt $\dM$ voor een punt op Euclidische afstand 6? Online geef je de kleinste eerst.
+      antwoord: |-
+        $\frac63 = 2$ en $\frac61 = 6$
+      nakijken: {getallen: [2, 6]}
+    - opgave: |-
+        Voor welke punten wordt de bovengrens bereikt?
+      antwoord: |-
+        voor de punten op de tweede hoofdas ($u_1 = 0$)
+
+- id: b3-inverse
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [eigenwaarde, inverse, bewijs]
+  opgave: |-
+    Eigenwaarden van de inverse.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan: is $S\vec v = \lambda\vec v$ met $\lambda \neq 0$ en $S$ inverteerbaar, dan is $S^{-1}\vec v = \frac{1}{\lambda}\vec v$.
+      antwoord: |-
+        vermenigvuldig links met $S^{-1}$: $\vec v = \lambda S^{-1}\vec v$, en deel door $\lambda$
+    - opgave: |-
+        Een covariantiematrix heeft eigenwaarden 8 en 2. Geef de eigenwaarden van $S^{-1}$, de grootste eerst.
+      antwoord: |-
+        $\frac12 = 0{,}5$ en $\frac18 = 0{,}125$: de richting met de kleinste spreiding weegt in $S^{-1}$ het zwaarst
+      nakijken: {getallen: [0.5, 0.125]}
+
+- id: b3-oppervlakte
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [ellips, bewijs, determinant]
+  opgave: |-
+    Een ellips met halve assen $a$ en $b$ heeft oppervlakte $\pi ab$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat de ellips $\dM = 1$ oppervlakte $\pi\sqrt{\det S}$ heeft. Gebruik $\lambda_1\lambda_2 = \det S$.
+      antwoord: |-
+        de halve assen zijn $\sqrt{\lambda_1}$ en $\sqrt{\lambda_2}$: $\pi\sqrt{\lambda_1\lambda_2} = \pi\sqrt{\det S}$
+    - opgave: |-
+        Bereken de oppervlakte van de ellips $\dM = 1$ bij $S = \km{5 & 2 \\ 2 & 8}$, op twee decimalen.
+      antwoord: |-
+        $\det S = 36$: $6\pi \approx 18{,}85$
+      nakijken: {getal: 18.85, tol: 0.01}
