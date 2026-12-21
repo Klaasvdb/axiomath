@@ -1,0 +1,819 @@
+# Oefenbundel van hoofdstuk 4, Numeriek afleiden en integreren.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle differenties, regels van middelpunt, trapezium en Simpson, foutgrenzen, aantallen deelintervallen, afrondingen op tien cijfers en nakijken zijn met een script nagerekend; de bewijzen met de hand.
+
+- id: b4-voorwaarts
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Voorwaarts en achterwaarts
+  sectie: 1
+  tags: [voorwaartse differentie, achterwaartse differentie]
+  opgave: |-
+    Benader $f'(a)$ met de gevraagde differentie en de stap $h$. Rond af op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x) = x^2 + 3x$, $a = 2$, voorwaarts, $h = 0{,}1$
+      antwoord: |-
+        $\frac{f(2{,}1) - f(2)}{0{,}1} = \frac{10{,}71 - 10}{0{,}1} = 7{,}1$ (exact: 7)
+      nakijken: {getal: 7.1, tol: 0.0001}
+    - opgave: |-
+        $f(x) = x^2 + 3x$, $a = 2$, achterwaarts, $h = 0{,}1$
+      antwoord: |-
+        $\frac{f(2) - f(1{,}9)}{0{,}1} = \frac{10 - 9{,}31}{0{,}1} = 6{,}9$
+      nakijken: {getal: 6.9, tol: 0.0001}
+      fouten:
+        - antwoord: 7.1
+          uitleg: |-
+            Dat is de voorwaartse differentie. Achterwaarts gebruik je $f(a)$ en $f(a - h)$.
+    - opgave: |-
+        $f(x) = \sqrt x$, $a = 9$, voorwaarts, $h = 0{,}5$
+      antwoord: |-
+        $\frac{\sqrt{9{,}5} - 3}{0{,}5} \approx 0{,}1644$ (exact: $\frac16 \approx 0{,}1667$)
+      nakijken: {getal: 0.1644, tol: 0.0001}
+    - opgave: |-
+        $f(x) = 2^x$, $a = 0$, voorwaarts, $h = 0{,}01$
+      antwoord: |-
+        $\frac{2^{0{,}01} - 1}{0{,}01} \approx 0{,}6956$ (exact: $\ln 2 \approx 0{,}6931$)
+      nakijken: {getal: 0.6956, tol: 0.0001}
+    - opgave: |-
+        $f(x) = \cos x$, $a = 1$, achterwaarts, $h = 0{,}1$
+      antwoord: |-
+        $\frac{\cos 1 - \cos 0{,}9}{0{,}1} \approx -0{,}8131$ (exact: $-\sin 1 \approx -0{,}8415$)
+      nakijken: {getal: -0.8131, tol: 0.0001}
+
+- id: b4-centraal
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Centrale differentie
+  sectie: 1
+  tags: [centrale differentie]
+  opgave: |-
+    Benader $f'(a)$ met de centrale differentie $\frac{f(a + h) - f(a - h)}{2h}$. Rond af op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x) = x^3$, $a = 1$, $h = 0{,}2$
+      antwoord: |-
+        $\frac{1{,}728 - 0{,}512}{0{,}4} = 3{,}04$ (exact: 3)
+      nakijken: {getal: 3.04, tol: 0.0001}
+      fouten:
+        - antwoord: 6.08
+          uitleg: |-
+            Je deelt door $2h = 0{,}4$, niet door $h$.
+    - opgave: |-
+        $f(x) = \ln x$, $a = 4$, $h = 0{,}5$
+      antwoord: |-
+        $\frac{\ln 4{,}5 - \ln 3{,}5}{1} \approx 0{,}2513$ (exact: $0{,}25$)
+      nakijken: {getal: 0.2513, tol: 0.0001}
+    - opgave: |-
+        $f(x) = \e^{2x}$, $a = 0$, $h = 0{,}1$
+      antwoord: |-
+        $\frac{\e^{0{,}2} - \e^{-0{,}2}}{0{,}2} \approx 2{,}0134$ (exact: 2)
+      nakijken: {getal: 2.0134, tol: 0.0001}
+    - opgave: |-
+        $f(x) = \frac1x$, $a = 4$, $h = 0{,}5$
+      antwoord: |-
+        $\frac{\frac{1}{4{,}5} - \frac{1}{3{,}5}}{1} \approx -0{,}0635$ (exact: $-0{,}0625$)
+      nakijken: {getal: -0.0635, tol: 0.0001}
+    - opgave: |-
+        $f(x) = \tan x$, $a = 0$, $h = 0{,}1$
+      antwoord: |-
+        $\frac{\tan 0{,}1 - \tan(-0{,}1)}{0{,}2} \approx 1{,}0033$ (exact: 1)
+      nakijken: {getal: 1.0033, tol: 0.0001}
+    - opgave: |-
+        $f(x) = x^2 - 5x$, $a = 3$, $h = 0{,}7$
+      antwoord: |-
+        $\frac{f(3{,}7) - f(2{,}3)}{1{,}4} = \frac{-4{,}81 - (-6{,}21)}{1{,}4} = 1$, exact, want $f$ is een parabool
+      nakijken: {getal: 1, tol: 0.0001}
+
+- id: b4-foutstap
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Fout en stap
+  sectie: 1
+  tags: [fout, stap, centrale differentie, voorwaartse differentie]
+  opgave: |-
+    De fout van de voorwaartse differentie is ongeveer evenredig met $h$, die van de centrale met $h^2$. Hoe groot is de fout ongeveer bij de nieuwe stap?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        voorwaarts: fout $0{,}06$ bij $h = 0{,}1$; nieuwe stap $h = 0{,}05$
+      antwoord: |-
+        de helft: $0{,}03$
+      nakijken: {getal: 0.03}
+    - opgave: |-
+        centraal: fout $0{,}008$ bij $h = 0{,}1$; nieuwe stap $h = 0{,}05$
+      antwoord: |-
+        vier keer kleiner: $0{,}002$
+      nakijken: {getal: 0.002}
+      fouten:
+        - antwoord: 0.004
+          uitleg: |-
+            Bij de centrale differentie is de fout evenredig met $h^2$: een halve $h$ geeft een vier keer kleinere fout.
+    - opgave: |-
+        centraal: fout $0{,}012$ bij $h = 0{,}2$; nieuwe stap $h = 0{,}1$
+      antwoord: |-
+        $0{,}003$
+      nakijken: {getal: 0.003}
+    - opgave: |-
+        voorwaarts: fout $0{,}0015$ bij $h = 0{,}01$; nieuwe stap $h = 0{,}001$
+      antwoord: |-
+        tien keer kleiner: $0{,}000\,15$
+      nakijken: {getal: 0.00015}
+    - opgave: |-
+        centraal: fout $0{,}02$ bij $h = 0{,}1$; nieuwe stap $h = 0{,}01$
+      antwoord: |-
+        honderd keer kleiner: $0{,}0002$
+      nakijken: {getal: 0.0002}
+
+- id: b4-exactefout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Fout en stap
+  sectie: 1
+  tags: [fout, veelterm, centrale differentie, voorwaartse differentie]
+  opgave: |-
+    Bereken de fout (benadering min afgeleide) exact, in een willekeurig punt $a$. Ze hangt hier niet van $a$ af.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        voorwaarts, $f(x) = 3x^2 - x$, $h = 0{,}2$
+      antwoord: |-
+        $\frac{3(a + h)^2 - 3a^2 - h}{h} = 6a + 3h - 1$: de fout is $3h = 0{,}6$
+      nakijken: {getal: 0.6}
+    - opgave: |-
+        centraal, $f(x) = 5x^2 + 2x - 7$, $h = 0{,}3$
+      antwoord: |-
+        $0$: bij een parabool is de centrale differentie exact
+      nakijken: {getal: 0}
+    - opgave: |-
+        centraal, $f(x) = 2x^3$, $h = 0{,}1$
+      antwoord: |-
+        $\frac{2(a + h)^3 - 2(a - h)^3}{2h} = 6a^2 + 2h^2$: de fout is $2h^2 = 0{,}02$
+      nakijken: {getal: 0.02}
+    - opgave: |-
+        centraal, $f(x) = x^3 + 4x^2$, $h = 0{,}3$
+      antwoord: |-
+        het deel $4x^2$ geeft geen fout, $x^3$ geeft $h^2 = 0{,}09$
+      nakijken: {getal: 0.09}
+    - opgave: |-
+        voorwaarts, $f(x) = -x^2$, $h = 0{,}01$
+      antwoord: |-
+        $\frac{-(a + h)^2 + a^2}{h} = -2a - h$: de fout is $-h = -0{,}01$
+      nakijken: {getal: -0.01}
+      fouten:
+        - antwoord: 0.01
+          uitleg: |-
+            Let op het teken: de grafiek is bol, de koorde naar rechts is minder steil dan de raaklijn.
+
+- id: b4-afronden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Te kleine stappen
+  sectie: 1
+  tags: [afrondingsfout, stap, rekentoestel]
+  opgave: |-
+    Een rekentoestel bewaart 10 beduidende cijfers.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het toestel geeft $\sqrt{9{,}000\,000\,01} = 3{,}000\,000\,002$. Welke benadering van de afgeleide van $\sqrt x$ in 9 geeft het dan voor de voorwaartse differentie met $h = 10^{-8}$? Hoe groot is de echte afgeleide?
+      antwoord: |-
+        $\frac{0{,}000\,000\,002}{10^{-8}} = 0{,}2$, terwijl de afgeleide $\frac16 \approx 0{,}1667$ is
+      nakijken: {getal: 0.2}
+    - opgave: |-
+        Het toestel geeft $\ln(2 + 10^{-12}) = \ln 2$ op 10 cijfers. Wat wordt de voorwaartse differentie van $\ln x$ in 2 met $h = 10^{-12}$?
+      antwoord: |-
+        $0$: de teller valt helemaal weg (de afgeleide is $0{,}5$)
+      nakijken: {getal: 0}
+    - opgave: |-
+        Je benadert de afgeleide van $2^x$ in 1 met de centrale differentie. Welke stap geeft de beste benadering?
+      antwoord: |-
+        (B) $10^{-3}$: bij $10^{-1}$ overheerst de afbreekfout, bij $10^{-6}$ en $10^{-9}$ de afrondingsfout
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $h = 10^{-1}$
+            - |-
+              $h = 10^{-3}$
+            - |-
+              $h = 10^{-6}$
+            - |-
+              $h = 10^{-9}$
+
+- id: b4-lift
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Uit meetwaarden
+  sectie: 1
+  tags: [meetwaarden, centrale differentie, context]
+  opgave: |-
+    Een sensor in een lift meet om de 2 seconden de hoogte $s$ (in m). Schat de snelheid (in m/s) op het gegeven tijdstip. Gebruik binnenin de tabel de centrale differentie, aan de rand de voorwaartse of de achterwaartse.
+
+    \vspace{1mm}
+    {\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{c|cccccc}
+    $t$ (s) & 0 & 2 & 4 & 6 & 8 & 10 \\ \hline
+    $s$ (m) & 0 & 1,2 & 4,6 & 9,4 & 14,2 & 18,0
+    \end{tabular}\par}
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $t = 2$
+      antwoord: |-
+        $\frac{4{,}6 - 0}{4} = 1{,}15$
+      nakijken: {getal: 1.15, eenheid: m/s, tol: 0.001}
+      fouten:
+        - antwoord: 2.3
+          uitleg: |-
+            De buren liggen 4 seconden uit elkaar: deel door $2h = 4$.
+    - opgave: |-
+        $t = 4$
+      antwoord: |-
+        $\frac{9{,}4 - 1{,}2}{4} = 2{,}05$
+      nakijken: {getal: 2.05, eenheid: m/s, tol: 0.001}
+    - opgave: |-
+        $t = 6$
+      antwoord: |-
+        $\frac{14{,}2 - 4{,}6}{4} = 2{,}4$
+      nakijken: {getal: 2.4, eenheid: m/s, tol: 0.001}
+    - opgave: |-
+        $t = 8$
+      antwoord: |-
+        $\frac{18{,}0 - 9{,}4}{4} = 2{,}15$
+      nakijken: {getal: 2.15, eenheid: m/s, tol: 0.001}
+    - opgave: |-
+        $t = 0$
+      antwoord: |-
+        voorwaarts: $\frac{1{,}2 - 0}{2} = 0{,}6$
+      nakijken: {getal: 0.6, eenheid: m/s, tol: 0.001}
+    - opgave: |-
+        $t = 10$
+      antwoord: |-
+        achterwaarts: $\frac{18{,}0 - 14{,}2}{2} = 1{,}9$
+      nakijken: {getal: 1.9, eenheid: m/s, tol: 0.001}
+
+- id: b4-reservoir
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Uit meetwaarden
+  sectie: 1
+  tags: [meetwaarden, centrale differentie, meetfout, context]
+  opgave: |-
+    Na een zware regenbui loopt een spaarbekken leeg. Elk uur wordt de inhoud $V$ (in $1000\ \text{m}^3$) gemeten, afgerond op $0{,}5$.
+
+    \vspace{1mm}
+    {\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{c|cccccc}
+    $t$ (h) & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+    $V$ & 250 & 238 & 229 & 223 & 220 & 219
+    \end{tabular}\par}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schat met de centrale differentie hoe snel $V$ verandert (in $1000\ \text{m}^3$ per uur) na 1 uur.
+      antwoord: |-
+        $\frac{229 - 250}{2} = -10{,}5$
+      nakijken: {getal: -10.5, tol: 0.01}
+      fouten:
+        - antwoord: 10.5
+          uitleg: |-
+            Het bekken loopt leeg: de inhoud daalt, de afgeleide is negatief.
+    - opgave: |-
+        Idem na 2 uur.
+      antwoord: |-
+        $\frac{223 - 238}{2} = -7{,}5$
+      nakijken: {getal: -7.5, tol: 0.01}
+    - opgave: |-
+        Idem na 4 uur.
+      antwoord: |-
+        $\frac{219 - 223}{2} = -2$
+      nakijken: {getal: -2, tol: 0.01}
+    - opgave: |-
+        Elke meting kan $0{,}25$ afwijken. Hoeveel kan een centrale differentie daardoor hoogstens fout zijn?
+      antwoord: |-
+        de teller hoogstens $0{,}5$, gedeeld door $2h = 2$: $0{,}25$ (in $1000\ \text{m}^3$ per uur)
+      nakijken: {getal: 0.25}
+
+- id: b4-midden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Middelpuntsregel
+  sectie: 2
+  tags: [middelpuntsregel]
+  opgave: |-
+    Benader de integraal met de middelpuntsregel $M_n$. Rond af op vier decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\displaystyle\int_1^3 \frac{1}{x^2}\dx$, $M_2$
+      antwoord: |-
+        $1 \cdot \bigl(\frac{1}{1{,}5^2} + \frac{1}{2{,}5^2}\bigr) \approx 0{,}6044$ (exact: $\frac23$)
+      nakijken: {getal: 0.6044, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^2 \e^x\dx$, $M_2$
+      antwoord: |-
+        $1 \cdot (\e^{0{,}5} + \e^{1{,}5}) \approx 6{,}1304$ (exact: $\e^2 - 1 \approx 6{,}3891$)
+      nakijken: {getal: 6.1304, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^3 (x^2 + 1)\dx$, $M_3$
+      antwoord: |-
+        $1 \cdot (1{,}25 + 3{,}25 + 7{,}25) = 11{,}75$ (exact: 12)
+      nakijken: {getal: 11.75, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^4 \sqrt x\dx$, $M_4$
+      antwoord: |-
+        $1 \cdot (\sqrt{0{,}5} + \sqrt{1{,}5} + \sqrt{2{,}5} + \sqrt{3{,}5}) \approx 5{,}3838$ (exact: $\frac{16}{3}$)
+      nakijken: {getal: 5.3838, tol: 0.0001}
+
+- id: b4-trapezium
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Trapeziumregel
+  sectie: 2
+  tags: [trapeziumregel]
+  opgave: |-
+    Benader de integraal met de trapeziumregel $T_n$. Rond af op vier decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\displaystyle\int_1^3 \frac{1}{x^2}\dx$, $T_2$
+      antwoord: |-
+        $\frac12\bigl(1 + 2 \cdot \frac14 + \frac19\bigr) \approx 0{,}8056$
+      nakijken: {getal: 0.8056, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^2 \e^x\dx$, $T_2$
+      antwoord: |-
+        $\frac12(1 + 2\e + \e^2) \approx 6{,}9128$
+      nakijken: {getal: 6.9128, tol: 0.0001}
+      fouten:
+        - antwoord: 5.5537
+          uitleg: |-
+            Dat is $\frac12(1 + \e + \e^2)$: de binnenste punten tellen twee keer.
+    - opgave: |-
+        $\displaystyle\int_0^3 (x^2 + 1)\dx$, $T_3$
+      antwoord: |-
+        $\frac12(1 + 2 \cdot 2 + 2 \cdot 5 + 10) = 12{,}5$
+      nakijken: {getal: 12.5, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^1 x^3\dx$, $T_4$
+      antwoord: |-
+        $\frac18\bigl(0 + 2(\frac{1}{64} + \frac18 + \frac{27}{64}) + 1\bigr) = 0{,}265\,625$ (exact: $0{,}25$)
+      nakijken: {getal: 0.2656, tol: 0.0001}
+
+- id: b4-simpson
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Regel van Simpson
+  sectie: 2
+  tags: [simpson]
+  opgave: |-
+    Benader de integraal met de regel van Simpson $S_n$. Rond af op vier decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\displaystyle\int_1^3 \frac{1}{x^2}\dx$, $S_2$
+      antwoord: |-
+        $\frac13\bigl(1 + 4 \cdot \frac14 + \frac19\bigr) \approx 0{,}7037$
+      nakijken: {getal: 0.7037, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^2 \e^x\dx$, $S_2$
+      antwoord: |-
+        $\frac13(1 + 4\e + \e^2) \approx 6{,}4207$
+      nakijken: {getal: 6.4207, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_0^4 \sqrt x\dx$, $S_4$
+      antwoord: |-
+        $\frac13(0 + 4 + 2\sqrt2 + 4\sqrt3 + 2) \approx 5{,}2522$
+      nakijken: {getal: 5.2522, tol: 0.0001}
+    - opgave: |-
+        $\displaystyle\int_1^2 \ln x\dx$, $S_4$
+      antwoord: |-
+        $\frac{1}{12}(\ln 1 + 4\ln 1{,}25 + 2\ln 1{,}5 + 4\ln 1{,}75 + \ln 2) \approx 0{,}3863$
+      nakijken: {getal: 0.3863, tol: 0.0001}
+
+- id: b4-zon
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Uit meetwaarden
+  sectie: 2
+  tags: [meetwaarden, trapeziumregel, simpson, context]
+  opgave: |-
+    Zonnepanelen op een dak leveren op een zomerdag het vermogen $P$ (in kW). Het wordt elk uur gemeten, van 8 tot 16 uur. De energie (in kWh) is $\int_8^{16} P(t)\dt$.
+
+    \vspace{1mm}
+    {\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{c|ccccccccc}
+    $t$ (h) & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\ \hline
+    $P$ (kW) & 0,4 & 1,6 & 2,9 & 3,8 & 4,1 & 3,7 & 2,8 & 1,5 & 0,3
+    \end{tabular}\par}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schat de energie met de trapeziumregel.
+      antwoord: |-
+        $1 \cdot \bigl(\frac{0{,}4 + 0{,}3}{2} + 1{,}6 + 2{,}9 + 3{,}8 + 4{,}1 + 3{,}7 + 2{,}8 + 1{,}5\bigr) = 20{,}75$ kWh
+      nakijken: {getal: 20.75, eenheid: kWh, tol: 0.01}
+    - opgave: |-
+        Schat de energie met de regel van Simpson.
+      antwoord: |-
+        $\frac13\bigl(0{,}4 + 4(1{,}6 + 3{,}8 + 3{,}7 + 1{,}5) + 2(2{,}9 + 4{,}1 + 2{,}8) + 0{,}3\bigr) = 20{,}9$ kWh
+      nakijken: {getal: 20.9, eenheid: kWh, tol: 0.01}
+    - opgave: |-
+        Wat is het gemiddelde vermogen tussen 8 en 16 uur, met de schatting van Simpson?
+      antwoord: |-
+        $\frac{20{,}9}{8} \approx 2{,}61$ kW
+      nakijken: {getal: 2.61, eenheid: kW, tol: 0.005}
+
+- id: b4-roeier
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Uit meetwaarden
+  sectie: 2
+  tags: [meetwaarden, trapeziumregel, simpson, context]
+  opgave: |-
+    Een roeier start vanuit stilstand. Een app meet om de 10 seconden de snelheid $v$ (in m/s).
+
+    \vspace{1mm}
+    {\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{c|cccccc}
+    $t$ (s) & 0 & 10 & 20 & 30 & 40 & 50 \\ \hline
+    $v$ (m/s) & 0 & 3,2 & 4,1 & 4,4 & 4,5 & 4,5
+    \end{tabular}\par}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schat de afstand na 50 s met de trapeziumregel.
+      antwoord: |-
+        $10 \cdot \bigl(\frac{0 + 4{,}5}{2} + 3{,}2 + 4{,}1 + 4{,}4 + 4{,}5\bigr) = 184{,}5$ m
+      nakijken: {getal: 184.5, eenheid: m, tol: 0.05}
+    - opgave: |-
+        Simpson kan niet op $[0, 50]$: vijf deelintervallen is oneven. Gebruik Simpson op $[0, 40]$ en de trapeziumregel op $[40, 50]$. Rond af op 0,1 m.
+      antwoord: |-
+        $\frac{10}{3}(0 + 4 \cdot 3{,}2 + 2 \cdot 4{,}1 + 4 \cdot 4{,}4 + 4{,}5) \approx 143{,}7$ en $10 \cdot 4{,}5 = 45$: samen $188{,}7$ m
+      nakijken: {getal: 188.7, eenheid: m, tol: 0.05}
+    - opgave: |-
+        Waarom ligt de schatting met de trapeziumregel lager?
+      antwoord: |-
+        De grafiek van $v$ is bol: de trapezia liggen onder de grafiek.
+
+- id: b4-orde
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Middelpunt tegen trapezium
+  sectie: 2
+  tags: [middelpuntsregel, trapeziumregel, hol, bol]
+  opgave: |-
+    Hoe liggen $M_4$, $T_4$ en de integraal $I$ ten opzichte van elkaar? Kijk of de grafiek hol of bol is.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\displaystyle\int_0^1 \e^x\dx$
+      antwoord: |-
+        (A) hol
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &orde
+            - |-
+              $M_4 \leqslant I \leqslant T_4$
+            - |-
+              $T_4 \leqslant I \leqslant M_4$
+    - opgave: |-
+        $\displaystyle\int_1^4 \sqrt x\dx$
+      antwoord: |-
+        (B) bol
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *orde
+    - opgave: |-
+        $\displaystyle\int_0^1 \frac{1}{1 + x}\dx$
+      antwoord: |-
+        (A) hol
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *orde
+    - opgave: |-
+        $\displaystyle\int_1^3 \ln x\dx$
+      antwoord: |-
+        (B) bol
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *orde
+    - opgave: |-
+        $\displaystyle\int_1^2 x^3\dx$
+      antwoord: |-
+        (A) hol
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *orde
+    - opgave: |-
+        $\displaystyle\int_0^\pi \sin x\dx$
+      antwoord: |-
+        (B) bol
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *orde
+
+- id: b4-combineer
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Middelpunt tegen trapezium
+  sectie: 2
+  tags: [middelpuntsregel, trapeziumregel, simpson, fout]
+  opgave: |-
+    Voor $I = \int_0^2 \sqrt{1 + x^3}\dx$ is $M_4 \approx 3{,}2202$ en $T_4 \approx 3{,}2833$. Rond af op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De fout van $T_4$ is ongeveer $-2$ keer die van $M_4$. Welke schatting van $I$ volgt daaruit?
+      antwoord: |-
+        $I - T_4 \approx -2(I - M_4)$, dus $I \approx \frac{2M_4 + T_4}{3} \approx 3{,}2412$ (de integraal is $3{,}2413$)
+      nakijken: {getal: 3.2412, tol: 0.0002}
+    - opgave: |-
+        Bereken $T_8$ zonder nieuwe functiewaarden: de nieuwe deelpunten van $T_8$ zijn de middens van $M_4$.
+      antwoord: |-
+        $T_8 = \frac{T_4 + M_4}{2} \approx 3{,}2517$
+      nakijken: {getal: 3.2517, tol: 0.0002}
+    - opgave: |-
+        Schat de fout $I - M_4$ uit $M_4$ en $T_4$.
+      antwoord: |-
+        $\frac{T_4 - M_4}{3} \approx 0{,}0210$ (echt: $0{,}0211$)
+      nakijken: {getal: 0.021, tol: 0.0005}
+
+- id: b4-exact
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Regel van Simpson
+  sectie: 2
+  tags: [simpson, trapeziumregel, middelpuntsregel, exact]
+  opgave: |-
+    Geeft de regel de integraal exact? Antwoord met waar of niet waar, zonder te rekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $S_2$ voor $\int_0^2 (x^3 - x)\dx$
+      antwoord: |-
+        waar: Simpson is exact voor derdegraadsveeltermen
+      nakijken: {waar: true}
+    - opgave: |-
+        $S_2$ voor $\int_{-1}^1 x^4\dx$
+      antwoord: |-
+        niet waar: $S_2 = \frac13(1 + 0 + 1) = \frac23$, de integraal is $\frac25$
+      nakijken: {waar: false}
+    - opgave: |-
+        $S_6$ voor $\int_0^6 (2x^2 + 1)\dx$
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+    - opgave: |-
+        $S_4$ voor $\int_0^1 \e^x\dx$
+      antwoord: |-
+        niet waar: $\e^x$ is geen veelterm (de fout is wel heel klein)
+      nakijken: {waar: false}
+    - opgave: |-
+        $T_3$ voor $\int_0^3 (2x + 5)\dx$
+      antwoord: |-
+        waar: bij een rechte valt het trapezium samen met de oppervlakte
+      nakijken: {waar: true}
+    - opgave: |-
+        $M_2$ voor $\int_0^2 x^2\dx$
+      antwoord: |-
+        niet waar: de grafiek is hol, $M_2 = 2{,}5 < \frac83$
+      nakijken: {waar: false}
+
+- id: b4-foutgrens
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Foutgrens
+  sectie: 2
+  tags: [foutgrens, trapeziumregel, middelpuntsregel]
+  opgave: |-
+    Is $|f''(x)| \leqslant K$ op $[a, b]$, dan is de fout van $T_n$ hoogstens $\frac{(b - a)\,h^2}{12}K$ en die van $M_n$ de helft daarvan. Bereken die foutgrens.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $T_4$ voor $\displaystyle\int_0^2 \e^x\dx$
+      antwoord: |-
+        $K = \e^2$, $h = 0{,}5$: $\frac{2 \cdot 0{,}25}{12}\e^2 \approx 0{,}308$
+      nakijken: {getal: 0.308, tol: 0.001}
+    - opgave: |-
+        $M_5$ voor $\displaystyle\int_0^1 x^3\dx$
+      antwoord: |-
+        $K = 6$, $h = 0{,}2$: $\frac{1 \cdot 0{,}04}{24} \cdot 6 = 0{,}01$
+      nakijken: {getal: 0.01, tol: 0.0001}
+      fouten:
+        - antwoord: 0.02
+          uitleg: |-
+            Dat is de grens voor $T_5$. Die van $M_5$ is de helft.
+    - opgave: |-
+        $T_5$ voor $\displaystyle\int_0^{\pi/2} \cos x\dx$
+      antwoord: |-
+        $K = 1$, $h = \frac{\pi}{10}$: $\frac{\pi/2}{12}\bigl(\frac{\pi}{10}\bigr)^2 \approx 0{,}0129$
+      nakijken: {getal: 0.0129, tol: 0.0001}
+    - opgave: |-
+        $M_4$ voor $\displaystyle\int_1^3 \frac1x\dx$
+      antwoord: |-
+        $f''(x) = \frac{2}{x^3}$, $K = 2$, $h = 0{,}5$: $\frac{2 \cdot 0{,}25}{24} \cdot 2 \approx 0{,}0417$
+      nakijken: {getal: 0.0417, tol: 0.0001}
+
+- id: b4-aantal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Foutgrens
+  sectie: 2
+  tags: [foutgrens, aantal deelintervallen, trapeziumregel, middelpuntsregel]
+  opgave: |-
+    Hoeveel deelintervallen $n$ zijn volgens de foutgrens (zie hierboven) minstens nodig?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $T_n$ voor $\int_0^2 \e^x\dx$, fout kleiner dan $0{,}001$
+      antwoord: |-
+        $\frac{2}{12}\cdot\frac{4}{n^2}\,\e^2 < 0{,}001$ geeft $n^2 > 4926$: $n = 71$
+      nakijken: {getal: 71}
+      fouten:
+        - antwoord: 70
+          uitleg: |-
+            $n = 70$ geeft $n^2 = 4900$: net te weinig. Rond naar boven af.
+    - opgave: |-
+        $M_n$ voor dezelfde integraal en dezelfde fout
+      antwoord: |-
+        $n^2 > 2463$: $n = 50$
+      nakijken: {getal: 50}
+    - opgave: |-
+        $T_n$ voor $\int_1^3 \frac{1}{x^2}\dx$, fout kleiner dan $0{,}001$
+      antwoord: |-
+        $K = 6$: $\frac{2}{12}\cdot\frac{4}{n^2} \cdot 6 = \frac{4}{n^2} < 0{,}001$, $n^2 > 4000$: $n = 64$
+      nakijken: {getal: 64}
+    - opgave: |-
+        $T_n$ voor $\int_0^1 \cos x\dx$, fout kleiner dan $10^{-4}$
+      antwoord: |-
+        $K = 1$: $\frac{1}{12n^2} < 10^{-4}$, $n^2 > 833{,}3$: $n = 29$
+      nakijken: {getal: 29}
+
+- id: b4-waar
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Waar of niet waar
+  sectie: 2
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De centrale differentie is exact voor elke tweedegraadsfunctie.
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Hoe kleiner $h$, hoe beter de benadering op een rekentoestel.
+      antwoord: |-
+        niet waar: bij een heel kleine $h$ overheerst de afrondingsfout
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        Uit meetwaarden haal je een integraal betrouwbaarder dan een afgeleide.
+      antwoord: |-
+        waar: integreren middelt de meetfouten uit, afleiden versterkt ze
+      nakijken: {waar: true}
+    - opgave: |-
+        De regel van Simpson kan alleen bij een even aantal deelintervallen.
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+    - opgave: |-
+        Halveer je $h$, dan wordt de fout van de trapeziumregel ongeveer twee keer kleiner.
+      antwoord: |-
+        niet waar: vier keer kleiner, de fout is evenredig met $h^2$
+      nakijken: {waar: false}
+    - opgave: |-
+        Halveer je $h$, dan wordt de fout van Simpson ongeveer zestien keer kleiner.
+      antwoord: |-
+        waar: ze is evenredig met $h^4$
+      nakijken: {waar: true}
+
+- id: b4-fouten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 2
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $T_4$ voor $\int_0^2 x^2\dx$: $0{,}5\,(0 + 0{,}25 + 1 + 2{,}25 + 4) = 3{,}75$.
+      antwoord: |-
+        De randpunten tellen maar half: $0{,}5\,\bigl(\frac02 + 0{,}25 + 1 + 2{,}25 + \frac42\bigr) = 2{,}75$
+      nakijken: {getal: 2.75}
+    - opgave: |-
+        $S_4$ voor $\int_0^4 x^2\dx$: $\frac13(0 + 2 \cdot 1 + 4 \cdot 4 + 2 \cdot 9 + 16) = 17{,}33$.
+      antwoord: |-
+        De gewichten zijn $1, 4, 2, 4, 1$: $\frac13(0 + 4 + 8 + 36 + 16) = 21{,}33$ (exact, want $x^2$ is een veelterm)
+      nakijken: {getal: 21.33, tol: 0.01}
+    - opgave: |-
+        $M_2$ voor $\int_0^4 \sqrt x\dx$: $2(\sqrt 0 + \sqrt 2) \approx 2{,}83$.
+      antwoord: |-
+        Neem de middens 1 en 3: $2(1 + \sqrt 3) \approx 5{,}46$
+      nakijken: {getal: 5.46, tol: 0.01}
+    - opgave: |-
+        Centrale differentie van $x^2$ in 3 met $h = 0{,}1$: $\frac{3{,}1^2 - 2{,}9^2}{0{,}1} = 12$.
+      antwoord: |-
+        Deel door $2h = 0{,}2$: $6$
+      nakijken: {getal: 6}
+      sectie: 1
+    - opgave: |-
+        In een tabel om de 2 s: $v(4) = 3$ en $v(8) = 11$. ,,De versnelling na 6 s is $\frac{11 - 3}{2} = 4$ m/s².''
+      antwoord: |-
+        Tussen $t = 4$ en $t = 8$ liggen 4 s: $\frac{8}{4} = 2$ m/s²
+      nakijken: {getal: 2, eenheid: m/s²}
+      sectie: 1
+
+- id: b4-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkvraag]
+  opgave: |-
+    Denk na.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $T_{2n} = \frac{T_n + M_n}{2}$ voor elke $f$ en elke $n$.
+      antwoord: |-
+        $T_{2n}$ heeft stap $\frac h2$ en gebruikt de deelpunten van $T_n$ en de middens van $M_n$: $T_{2n} = \frac h2\bigl(\frac{f(x_0)}{2} + f(x_1) + \cdots + \frac{f(x_n)}{2}\bigr) + \frac h2 \sum f(m_i) = \frac{T_n}{2} + \frac{M_n}{2}$.
+    - opgave: |-
+        Voor welke $c$ geeft $M_1$ de integraal $\int_0^2 (x^2 + cx)\dx$ exact?
+      antwoord: |-
+        (D) voor geen enkele $c$: het deel $cx$ geeft geen fout, het deel $x^2$ altijd $-\frac23$ ($M_1 = 2(1 + c)$, $I = \frac83 + 2c$)
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $c = 0$
+            - |-
+              $c = \frac13$
+            - |-
+              $c = -\frac23$
+            - |-
+              voor geen enkele $c$
+    - opgave: |-
+        Toon aan: is $f$ hol op $[a, b]$, dan is $M_1 \leqslant \int_a^b f(x)\dx$. Gebruik de raaklijn in het midden.
+      antwoord: |-
+        Een holle grafiek ligt boven elke raaklijn. De integraal van de raaklijn $r$ in het midden $m$ is $(b - a)f(m) = M_1$, want $r(x) - f(m)$ is oneven rond $m$. Dus $\int_a^b f \geqslant \int_a^b r = M_1$.
+    - opgave: |-
+        Toon aan dat $\frac{2M_n + T_n}{3} = S_{2n}$.
+      antwoord: |-
+        Per deelinterval $[x_{i}, x_{i+1}]$ met midden $m_i$: $\frac13\bigl(2h f(m_i) + \frac h2 (f(x_i) + f(x_{i+1}))\bigr) = \frac{h/2}{3}\bigl(f(x_i) + 4f(m_i) + f(x_{i+1})\bigr)$, en dat is Simpson met stap $\frac h2$.
+    - opgave: |-
+        Een tabel geeft $f$ om de $h$, met meetfouten tot $\delta$. Hoeveel kan de centrale differentie door die meetfouten hoogstens fout zijn? Wat gebeurt er als de metingen dichter bij elkaar liggen?
+      antwoord: |-
+        Hoogstens $\frac{2\delta}{2h} = \frac{\delta}{h}$. Liggen de metingen dichter bij elkaar, dan wordt de afbreekfout kleiner, maar de fout door het meten groter.
+      nakijken: {uitdr: delta/h}
+      sectie: 1
+    - opgave: |-
+        Bereken voor $\int_0^1 x^2\dx$ de fout $T_n - \frac13$ exact, als functie van $n$.
+      antwoord: |-
+        Bij een parabool is de fout van de trapeziumregel per deelinterval $\frac{h^3}{6}$, want $f'' = 2$. Samen: $n \cdot \frac{h^3}{6} = \frac{h^2}{6} = \frac{1}{6n^2}$.
+      nakijken: {uitdr: 1/(6*n^2)}
+    - opgave: |-
+        Voor welke $n$ is $T_n$ van $\int_0^1 x^2\dx$ voor het eerst kleiner dan $0{,}334$?
+      antwoord: |-
+        $\frac{1}{6n^2} < 0{,}334 - \frac13 = \frac{1}{1500}$ geeft $n^2 > 250$: $n = 16$
+      nakijken: {getal: 16}

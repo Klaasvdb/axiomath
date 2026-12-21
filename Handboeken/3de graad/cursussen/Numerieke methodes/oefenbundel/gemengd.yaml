@@ -1,0 +1,454 @@
+# Oefenbundel van het deel Gemengd: opgaven over meerdere hoofdstukken.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle stappen, factoren, aantallen stappen, regels van Simpson, differenties en nakijken zijn met een script nagerekend; de bewijzen met de hand.
+
+- id: bg-methode
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Welke methode?
+  tags: [gemengd, methode kiezen, meerkeuze]
+  hoofdstukken: [01-insluiten, 02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    Welke methode past bij het probleem?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een stelsel van 300 vergelijkingen met 300 onbekenden, strikt diagonaal dominant, met in elke vergelijking maar vijf onbekenden.
+      antwoord: |-
+        (C) Gauss-Seidel: weinig rekenwerk per stap, en convergentie is zeker
+      nakijken:
+        keuze:
+          juist: 2
+          opties: &methode
+            - |-
+              intervalmiddens
+            - |-
+              Newton
+            - |-
+              Gauss-Seidel
+            - |-
+              Simpson
+    - opgave: |-
+        De totale regenval van een dag, als de neerslag (in mm per uur) om de 10 minuten gemeten wordt.
+      antwoord: |-
+        (D) Simpson: de hoeveelheid is een integraal
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *methode
+    - opgave: |-
+        Een nulwaarde van een veelterm, tot op 12 decimalen, met een goede startwaarde.
+      antwoord: |-
+        (B) Newton: kwadratische convergentie, en de afgeleide van een veelterm is makkelijk
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *methode
+    - opgave: |-
+        Een nulwaarde van een functie die alleen een computerprogramma kan uitrekenen, met een gegarandeerde foutgrens.
+      antwoord: |-
+        (A) intervalmiddens: je hebt alleen functiewaarden nodig, en de foutgrens halveert bij elke stap
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *methode
+
+- id: bg-factor
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Hoe snel?
+  tags: [gemengd, fout, snelheid]
+  hoofdstukken: [01-insluiten, 02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    Hoeveel keer kleiner wordt de fout (of de foutgrens) ongeveer?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        intervalmiddens, één stap meer
+      antwoord: |-
+        2
+      nakijken: {getal: 2}
+    - opgave: |-
+        dekpuntiteratie met $g'(r) = 0{,}1$, één stap meer
+      antwoord: |-
+        10
+      nakijken: {getal: 10}
+    - opgave: |-
+        Jacobi met $q = 0{,}25$, één stap meer
+      antwoord: |-
+        4: de foutgrens $q^k E^{(0)}$ wordt vier keer kleiner
+      nakijken: {getal: 4}
+    - opgave: |-
+        voorwaartse differentie, $h$ gehalveerd
+      antwoord: |-
+        2: de fout is evenredig met $h$
+      nakijken: {getal: 2}
+    - opgave: |-
+        centrale differentie, $h$ gehalveerd
+      antwoord: |-
+        4: de fout is evenredig met $h^2$
+      nakijken: {getal: 4}
+    - opgave: |-
+        trapeziumregel, drie keer zoveel deelintervallen
+      antwoord: |-
+        $3^2 = 9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De fout is evenredig met $h^2$: een drie keer kleinere $h$ geeft een negen keer kleinere fout.
+    - opgave: |-
+        middelpuntsregel, twee keer zoveel deelintervallen
+      antwoord: |-
+        4
+      nakijken: {getal: 4}
+    - opgave: |-
+        regel van Simpson, twee keer zoveel deelintervallen
+      antwoord: |-
+        $2^4 = 16$
+      nakijken: {getal: 16}
+
+- id: bg-miljoen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Hoe snel?
+  tags: [gemengd, aantal stappen, snelheid]
+  hoofdstukken: [01-insluiten, 02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    De fout (of de foutgrens) moet een miljoen keer kleiner worden. Hoeveel stappen meer zijn daarvoor nodig, of hoeveel keer zoveel deelintervallen?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        intervalmiddens: hoeveel stappen?
+      antwoord: |-
+        $2^{19} \approx 524\,000$ is te weinig, $2^{20} \approx 1\,049\,000$ volstaat: 20 stappen
+      nakijken: {getal: 20}
+    - opgave: |-
+        dekpuntiteratie waarbij de fout per stap tien keer kleiner wordt: hoeveel stappen?
+      antwoord: |-
+        6
+      nakijken: {getal: 6}
+    - opgave: |-
+        Gauss-Seidel met $q = 0{,}5$: hoeveel stappen?
+      antwoord: |-
+        $0{,}5^k \leqslant 10^{-6}$: $k = 20$
+      nakijken: {getal: 20}
+    - opgave: |-
+        Jacobi met $q = 0{,}2$: hoeveel stappen?
+      antwoord: |-
+        $0{,}2^k \leqslant 10^{-6}$ geeft $k \geqslant 8{,}6$: 9 stappen
+      nakijken: {getal: 9}
+    - opgave: |-
+        trapeziumregel: hoeveel keer zoveel deelintervallen?
+      antwoord: |-
+        $n^2$ moet een miljoen keer groter: $1000$ keer zoveel
+      nakijken: {getal: 1000}
+    - opgave: |-
+        regel van Simpson: hoeveel keer zoveel deelintervallen?
+      antwoord: |-
+        $n^4$ moet een miljoen keer groter: $\sqrt[4]{10^6} \approx 32$ keer zoveel
+      nakijken: {getal: 32, tol: 0.5}
+
+- id: bg-waar
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Waar of niet waar
+  tags: [gemengd, waar of niet waar]
+  hoofdstukken: [01-insluiten, 02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    Waar of niet waar
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Is $f$ continu en wisselt ze van teken op $[a, b]$, dan vindt de methode van de intervalmiddens altijd een nulwaarde.
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+    - opgave: |-
+        De methode van Newton convergeert vanuit elke startwaarde.
+      antwoord: |-
+        niet waar: een slechte startwaarde of een horizontale raaklijn doet ze falen
+      nakijken: {waar: false}
+    - opgave: |-
+        Jacobi convergeert bij elk stelsel met één oplossing.
+      antwoord: |-
+        niet waar: bij een stelsel dat niet diagonaal dominant is, kan ze divergeren
+      nakijken: {waar: false}
+    - opgave: |-
+        De methode van Newton is een dekpuntiteratie met $g(x) = x - \frac{f(x)}{f'(x)}$.
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+    - opgave: |-
+        Bij een dekpuntiteratie met $|g'(r)| = 0{,}9$ win je ongeveer één decimaal per stap.
+      antwoord: |-
+        niet waar: maar $-\log 0{,}9 \approx 0{,}05$ decimalen per stap
+      nakijken: {waar: false}
+    - opgave: |-
+        Een rekentoestel met 10 beduidende cijfers kan met Newton $\sqrt 3$ op 15 decimalen geven.
+      antwoord: |-
+        niet waar: het toestel rondt elke stap af op 10 cijfers
+      nakijken: {waar: false}
+    - opgave: |-
+        Ook de regula falsi houdt bij elke stap een interval met een tekenwissel.
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+    - opgave: |-
+        Een dekpuntiteratie met $|g'(r)| = 0{,}5$ en de intervalmiddens winnen ongeveer even snel juiste decimalen.
+      antwoord: |-
+        waar: bij beide halveert de fout (of de foutgrens) per stap
+      nakijken: {waar: true}
+
+- id: bg-foutsoort
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afbreekfout of afrondingsfout?
+  tags: [gemengd, afbreekfout, afrondingsfout, meerkeuze]
+  hoofdstukken: [01-insluiten, 02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    Is het vooral een afbreekfout (je stopt een benadering te vroeg) of een afrondingsfout (je rekent met te weinig cijfers)?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je stopt de methode van de intervalmiddens na 10 stappen.
+      antwoord: |-
+        (A) afbreekfout
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &soort
+            - |-
+              afbreekfout
+            - |-
+              afrondingsfout
+    - opgave: |-
+        Gauss-Jordan met 4 beduidende cijfers geeft $x = 1{,}003$ in plaats van $x = 1$.
+      antwoord: |-
+        (B) afrondingsfout
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *soort
+    - opgave: |-
+        $T_{10}$ wijkt af van de integraal, ook als je exact rekent.
+      antwoord: |-
+        (A) afbreekfout
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *soort
+    - opgave: |-
+        De voorwaartse differentie met $h = 10^{-12}$ geeft op een rekentoestel 0.
+      antwoord: |-
+        (B) afrondingsfout
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *soort
+    - opgave: |-
+        Je stopt Gauss-Seidel na 5 stappen.
+      antwoord: |-
+        (A) afbreekfout
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *soort
+    - opgave: |-
+        Je typt $\pi$ in als $3{,}1416$.
+      antwoord: |-
+        (B) afrondingsfout
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *soort
+
+- id: bg-grens
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Integraal en vergelijking
+  tags: [gemengd, newton, integraal]
+  hoofdstukken: [02-itereren, 04-afleiden-en-integreren]
+  opgave: |-
+    Zoek de bovengrens $b > 0$ waarvoor $\displaystyle\int_0^b (x^2 + 1)\dx = 6$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf de vergelijking als $f(b) = 0$.
+      antwoord: |-
+        $f(b) = \frac{b^3}{3} + b - 6$
+      nakijken: {uitdr: b^3/3 + b - 6}
+    - opgave: |-
+        Bereken $b_1$ met Newton, vanuit $b_0 = 2$. Rond af op vier decimalen.
+      antwoord: |-
+        $f'(b) = b^2 + 1$, en dat is de functie onder het integraalteken: $b_1 = 2 - \frac{-4/3}{5} \approx 2{,}2667$
+      nakijken: {getal: 2.2667, tol: 0.0001}
+    - opgave: |-
+        Bereken $b_2$.
+      antwoord: |-
+        $b_2 \approx 2{,}2425$ (de oplossing is $2{,}2422$)
+      nakijken: {getal: 2.2425, tol: 0.0001}
+
+- id: bg-vijver
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Uit een tabel
+  tags: [gemengd, meetwaarden, regula falsi, centrale differentie, simpson, context]
+  hoofdstukken: [01-insluiten, 04-afleiden-en-integreren]
+  opgave: |-
+    Op een winternacht meet je elk uur de temperatuur $T$ (in °C) van het water in een vijver.
+
+    \vspace{1mm}
+    {\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{c|ccccc}
+    $t$ (h) & 0 & 1 & 2 & 3 & 4 \\ \hline
+    $T$ (°C) & 3,0 & 1,8 & 0,4 & $-0{,}9$ & $-2{,}1$
+    \end{tabular}\par}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke twee metingen zakt de temperatuur onder 0 °C?
+      antwoord: |-
+        tussen $t = 2$ en $t = 3$
+      nakijken: {getallen: [2, 3]}
+    - opgave: |-
+        Schat het tijdstip met één stap van de regula falsi (de rechte door de twee metingen). Rond af op 0,01 h.
+      antwoord: |-
+        $2 - 0{,}4 \cdot \frac{3 - 2}{-0{,}9 - 0{,}4} \approx 2{,}31$ h
+      nakijken: {getal: 2.31, eenheid: h, tol: 0.005}
+    - opgave: |-
+        Schat hoe snel de temperatuur daalt na 2 uur (in °C per uur).
+      antwoord: |-
+        centraal: $\frac{-0{,}9 - 1{,}8}{2} = -1{,}35$: ze daalt met $1{,}35$ °C per uur
+      nakijken: {getal: -1.35, tol: 0.005}
+    - opgave: |-
+        Schat $\int_0^4 T(t)\dt$ met de regel van Simpson. Rond af op 0,01.
+      antwoord: |-
+        $\frac13(3 + 4 \cdot 1{,}8 + 2 \cdot 0{,}4 + 4 \cdot (-0{,}9) - 2{,}1) = \frac{5{,}3}{3} \approx 1{,}77$
+      nakijken: {getal: 1.77, tol: 0.005}
+    - opgave: |-
+        Wat was de gemiddelde temperatuur in die vier uur? Rond af op 0,01 °C.
+      antwoord: |-
+        $\frac{1{,}77}{4} \approx 0{,}44$ °C
+      nakijken: {getal: 0.44, eenheid: °C, tol: 0.005}
+
+- id: bg-kiezen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Welke methode?
+  tags: [gemengd, methode kiezen, meerkeuze]
+  hoofdstukken: [01-insluiten, 02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    Kies de beste aanpak.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je wil $\int_0^1 \e^{-x^3}\dx$ tot op $10^{-8}$, met zo weinig mogelijk functiewaarden.
+      antwoord: |-
+        (C) Simpson: de fout is evenredig met $h^4$, tegen $h^2$ bij de andere
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              middelpuntsregel
+            - |-
+              trapeziumregel
+            - |-
+              regel van Simpson
+    - opgave: |-
+        Bij $x^3 - 3x^2 + 3x - 1{,}001 = 0$ is $f'(x) = 3(x - 1)^2$ heel klein bij de nulwaarde. Je wil zeker zijn van 6 decimalen.
+      antwoord: |-
+        (A) intervalmiddens: Newton vanuit 1 deelt door $f'(1) = 0$, en de dekpuntiteratie heeft $g'(r) = 1 + f'(r) > 1$; de intervalmiddens geven een gegarandeerde foutgrens
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              intervalmiddens
+            - |-
+              Newton vanuit $x_0 = 1$
+            - |-
+              dekpuntiteratie met $g(x) = x^3 - 3x^2 + 4x - 1{,}001$
+    - opgave: |-
+        Een stelsel met de vergelijkingen $x + 6y = 13$ en $5x - y = 3$, iteratief op te lossen.
+      antwoord: |-
+        (B) eerst de vergelijkingen wisselen: dan is het stelsel strikt diagonaal dominant
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Jacobi, zoals het er staat
+            - |-
+              Gauss-Seidel, na het wisselen van de vergelijkingen
+            - |-
+              Gauss-Seidel, zoals het er staat
+    - opgave: |-
+        Je hebt de positie van een fietser om de seconde en wil de snelheid op $t = 5$ s.
+      antwoord: |-
+        (B) centraal: de fout is evenredig met $h^2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              voorwaartse differentie
+            - |-
+              centrale differentie
+            - |-
+              trapeziumregel
+
+- id: bg-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [gemengd, denkvraag]
+  hoofdstukken: [02-itereren, 03-stelsels, 04-afleiden-en-integreren]
+  opgave: |-
+    Denk na.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je zoekt een nulwaarde $r$ van $f$ met de dekpuntiteratie $x_{n+1} = x_n - c\,f(x_n)$. Welke constante $c$ geeft de snelste convergentie?
+      antwoord: |-
+        (B) Met $g(x) = x - c f(x)$ is $g'(r) = 1 - c f'(r)$, en dat is 0 als $c = \frac{1}{f'(r)}$. Newton neemt bij elke stap $c = \frac{1}{f'(x_n)}$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $c = f'(r)$
+            - |-
+              $c = \frac{1}{f'(r)}$
+            - |-
+              $c = -\frac{1}{f'(r)}$
+            - |-
+              $c = 1$
+    - opgave: |-
+        Zoek $p$ en $q$ zodat $p\,f(0) + q\,f(1)$ de integraal $\int_0^1 f(x)\dx$ exact geeft voor $f(x) = 1$ en voor $f(x) = x$. Welke regel vind je?
+      antwoord: |-
+        $p + q = 1$ en $q = \frac12$: $p = q = \frac12$, de trapeziumregel met $n = 1$
+      nakijken: {getallen: [0.5, 0.5]}
+    - opgave: |-
+        Zoek $p$, $q$ en $s$ zodat $p\,f(0) + q\,f(\frac12) + s\,f(1)$ de integraal $\int_0^1 f(x)\dx$ exact geeft voor $1$, $x$ en $x^2$. Welke regel vind je?
+      antwoord: |-
+        $p + q + s = 1$, $\frac q2 + s = \frac12$, $\frac q4 + s = \frac13$: $p = s = \frac16$, $q = \frac23$, de regel van Simpson met $n = 2$
+      nakijken: {getallen: [0.1667, 0.6667, 0.1667], tol: 0.001}
+    - opgave: |-
+        Jacobi voor één vergelijking $ax = b$ (met $a \neq 0$): wat is $\stap{x}{1}$, vanuit elke $\stap{x}{0}$?
+      antwoord: |-
+        $\stap{x}{1} = \frac{b}{a}$: de oplossing, na één stap
+      nakijken: {uitdr: b/a}
+    - opgave: |-
+        Waarom is de centrale differentie bij meetwaarden nauwkeuriger dan de voorwaartse, maar niet onbeperkt beter als de metingen dichter bij elkaar liggen?
+      antwoord: |-
+        Haar afbreekfout is evenredig met $h^2$ in plaats van $h$. Maar de meetfouten worden gedeeld door $2h$: bij een kleine $h$ overheersen ze.

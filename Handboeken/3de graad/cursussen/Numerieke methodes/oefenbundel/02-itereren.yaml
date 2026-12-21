@@ -1,0 +1,845 @@
+# Oefenbundel van hoofdstuk 2, Dekpunten en de methode van Newton.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle dekpunten, iteraties, hellingen, aantallen stappen, foutschattingen en nakijken zijn met een script (mpmath, SymPy) nagerekend; de bewijzen met de hand.
+
+- id: b2-dekpunt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Dekpunten
+  sectie: 1
+  tags: [dekpunt]
+  opgave: |-
+    Bepaal alle dekpunten van $g$ exact.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $g(x) = 4 - 0{,}6x$
+      antwoord: |-
+        $1{,}6x = 4$: $x = 2{,}5$
+      nakijken: {getal: 2.5}
+    - opgave: |-
+        $g(x) = \dfrac{12}{x} - 1$
+      antwoord: |-
+        $x^2 + x - 12 = 0$: $3$ en $-4$
+      nakijken: {getallen: [3, -4], volgorde: vrij}
+    - opgave: |-
+        $g(x) = \sqrt{3x + 4}$
+      antwoord: |-
+        $x^2 - 3x - 4 = 0$ geeft 4 en $-1$, maar $g(-1) = 1$: alleen 4
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            Controleer: $g(-1) = \sqrt{1} = 1 \neq -1$. Bij het kwadrateren kwam er een oplossing bij.
+    - opgave: |-
+        $g(x) = \dfrac{x^3}{4}$
+      antwoord: |-
+        $x^3 = 4x$: $0$, $2$ en $-2$
+      nakijken: {getallen: [0, 2, -2], volgorde: vrij}
+
+- id: b2-iter
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Itereren
+  sectie: 1
+  tags: [dekpunt, iteratie]
+  opgave: |-
+    Bereken $x_1$, $x_2$ en $x_3$ van $x_{n+1} = g(x_n)$, op vier decimalen waar nodig.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $g(x) = 0{,}5x + 2$, \ $x_0 = 0$
+      antwoord: |-
+        $2$; $3$; $3{,}5$ (naar het dekpunt 4)
+      nakijken: {getallen: [2, 3, 3.5]}
+    - opgave: |-
+        $g(x) = \dfrac{1}{1 + x}$, \ $x_0 = 1$
+      antwoord: |-
+        $0{,}5$; $0{,}6667$; $0{,}6$ (naar $0{,}618\ldots$)
+      nakijken: {getallen: [0.5, 0.6667, 0.6], tol: 0.0001}
+    - opgave: |-
+        $g(x) = \sqrt{2x + 3}$, \ $x_0 = 1$
+      antwoord: |-
+        $2{,}2361$; $2{,}7335$; $2{,}9098$ (naar het dekpunt 3)
+      nakijken: {getallen: [2.2361, 2.7335, 2.9098], tol: 0.0001}
+    - opgave: |-
+        $g(x) = 2 - \dfrac{x^2}{4}$, \ $x_0 = 1$
+      antwoord: |-
+        $1{,}75$; $1{,}2344$; $1{,}6191$ (zigzag naar $1{,}4641\ldots$)
+      nakijken: {getallen: [1.75, 1.2344, 1.6191], tol: 0.0001}
+    - opgave: |-
+        $g(x) = 2 + \ln x$, \ $x_0 = 3$
+      antwoord: |-
+        $3{,}0986$; $3{,}1310$; $3{,}1413$ (naar $3{,}1462\ldots$)
+      nakijken: {getallen: [3.0986, 3.131, 3.1413], tol: 0.0001}
+
+- id: b2-helling
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aantrekken en afstoten
+  sectie: 1
+  tags: [dekpunt, aantrekkend, afgeleide]
+  opgave: |-
+    De rij $x_{n+1} = g(x_n)$ convergeert naar het dekpunt $L$. Bereken $g'(L)$ op drie decimalen. Met welke factor wordt de fout dus ongeveer vermenigvuldigd per stap?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $g(x) = \sqrt{2x + 3}$, \ $L = 3$
+      antwoord: |-
+        $g'(L) = \frac{1}{\sqrt{2L + 3}} = \frac13 \approx 0{,}333$: trapsgewijs
+      nakijken: {getal: 0.333, tol: 0.001}
+    - opgave: |-
+        $g(x) = \dfrac{1}{1 + x}$, \ $L \approx 0{,}618$
+      antwoord: |-
+        $g'(L) = -\frac{1}{(1 + L)^2} \approx -0{,}382$: de fout wisselt van teken
+      nakijken: {getal: -0.382, tol: 0.001}
+    - opgave: |-
+        $g(x) = 2 - \dfrac{x^2}{4}$, \ $L \approx 1{,}4641$
+      antwoord: |-
+        $g'(L) = -\frac{L}{2} \approx -0{,}732$: zigzag, en traag
+      nakijken: {getal: -0.732, tol: 0.001}
+    - opgave: |-
+        $g(x) = 2 + \ln x$, \ $L \approx 3{,}1462$
+      antwoord: |-
+        $g'(L) = \frac1L \approx 0{,}318$: trapsgewijs
+      nakijken: {getal: 0.318, tol: 0.001}
+
+- id: b2-aantrek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aantrekken en afstoten
+  sectie: 1
+  tags: [dekpunt, aantrekkend, afstotend, meerkeuze]
+  opgave: |-
+    Is het dekpunt aantrekkend of afstotend? Beweegt de rij dicht bij het dekpunt trapsgewijs of zigzaggend?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $g(x) = 0{,}2x^2 + 0{,}8$, \ dekpunt 1
+      antwoord: |-
+        (A) $g'(1) = 0{,}4$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $g(x) = 0{,}2x^2 + 0{,}8$, \ dekpunt 4
+      antwoord: |-
+        (C) $g'(4) = 1{,}6$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $g(x) = \dfrac{8}{x + 2}$, \ dekpunt 2
+      antwoord: |-
+        (B) $g'(2) = -\frac{8}{16} = -0{,}5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $g(x) = \dfrac{8}{x + 2}$, \ dekpunt $-4$
+      antwoord: |-
+        (D) $g'(-4) = -\frac{8}{4} = -2$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $g(x) = \sqrt{x + 6}$, \ dekpunt 3
+      antwoord: |-
+        (A) $g'(3) = \frac{1}{2\sqrt 9} = \frac16$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+
+- id: b2-aflezen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aantrekken en afstoten
+  sectie: 1
+  tags: [dekpunt, aflezen, meerkeuze]
+  opgave: |-
+    Je ziet $x_0$ tot $x_4$ van vier rijen $x_{n+1} = g(x_n)$, telkens met een rechte $g$ door het dekpunt 2. Wat doet de rij? Bereken de verhouding van opeenvolgende verschillen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $1$; \ $1{,}6$; \ $1{,}84$; \ $1{,}936$; \ $1{,}9744$
+      antwoord: |-
+        (A) verschillen $0{,}6$; $0{,}24$; \ldots: factor $0{,}4$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $1$; \ $2{,}5$; \ $1{,}75$; \ $2{,}125$; \ $1{,}9375$
+      antwoord: |-
+        (B) verschillen $1{,}5$; $-0{,}75$; \ldots: factor $-0{,}5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $2{,}1$; \ $2{,}3$; \ $2{,}9$; \ $4{,}7$; \ $10{,}1$
+      antwoord: |-
+        (C) verschillen $0{,}2$; $0{,}6$; $1{,}8$: factor 3
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+    - opgave: |-
+        $1{,}9$; \ $2{,}15$; \ $1{,}775$; \ $2{,}3375$; \ $1{,}493\,75$
+      antwoord: |-
+        (D) verschillen $0{,}25$; $-0{,}375$; \ldots: factor $-1{,}5$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+
+- id: b2-lagrange
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Middelwaardestelling
+  sectie: 1
+  tags: [lagrange, middelwaardestelling]
+  opgave: |-
+    Zoek alle $\xi$ uit de middelwaardestelling van Lagrange.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = x^2 + x$ op $[1, 5]$
+      antwoord: |-
+        $\frac{30 - 2}{4} = 7 = 2\xi + 1$: $\xi = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        $f(x) = x^3$ op $[-1, 2]$
+      antwoord: |-
+        $\frac{8 + 1}{3} = 3 = 3\xi^2$: $\xi = \pm 1$, maar $-1$ is een eindpunt: $\xi = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            $\xi$ ligt strikt tussen $a$ en $b$; $-1$ is het eindpunt $a$.
+    - opgave: |-
+        $f(x) = \dfrac1x$ op $[1, 4]$
+      antwoord: |-
+        $\frac{1/4 - 1}{3} = -\frac14 = -\frac{1}{\xi^2}$: $\xi = 2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $f(x) = \ln x$ op $[1, \e]$
+      antwoord: |-
+        $\frac{1}{\e - 1} = \frac{1}{\xi}$: $\xi = \e - 1 \approx 1{,}718$
+      nakijken: {getal: 1.718, tol: 0.001}
+
+- id: b2-vooraf
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Foutgrens vooraf en achteraf
+  sectie: 1
+  tags: [foutgrens, aantal stappen, convergentie]
+  opgave: |-
+    Op een interval rond het dekpunt is $|g'(x)| \leqslant k$, en de start ligt er op hoogstens $e_0$ van het dekpunt. Hoeveel stappen zijn zeker genoeg voor een fout kleiner dan $\varepsilon$?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $k = 0{,}5$, \ $e_0 = 1$, \ $\varepsilon = 10^{-4}$
+      antwoord: |-
+        $0{,}5^n < 10^{-4}$: $n > 13{,}29$, dus 14
+      nakijken: {getal: 14}
+    - opgave: |-
+        $k = 0{,}2$, \ $e_0 = 1$, \ $\varepsilon = 10^{-6}$
+      antwoord: |-
+        $0{,}2^n < 10^{-6}$: $n > 8{,}58$, dus 9
+      nakijken: {getal: 9}
+    - opgave: |-
+        $k = 0{,}8$, \ $e_0 = 0{,}5$, \ $\varepsilon = 0{,}001$
+      antwoord: |-
+        $0{,}5 \cdot 0{,}8^n < 0{,}001$: $n > 27{,}85$, dus 28
+      nakijken: {getal: 28}
+      fouten:
+        - antwoord: 27
+          uitleg: |-
+            Deel je door $\log 0{,}8 < 0$, dan keert het teken om: $n > 27{,}85$, en $n$ is geheel.
+    - opgave: |-
+        $k = 0{,}6$, \ $e_0 = 2$, \ $\varepsilon = 0{,}01$
+      antwoord: |-
+        $2 \cdot 0{,}6^n < 0{,}01$: $n > 10{,}37$, dus 11
+      nakijken: {getal: 11}
+
+- id: b2-achteraf
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Foutgrens vooraf en achteraf
+  sectie: 1
+  tags: [foutschatting achteraf]
+  opgave: |-
+    Op een interval met het dekpunt en alle termen is $|g'(x)| \leqslant k$. Geef met de foutschatting achteraf een foutgrens voor $x_n$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $k = 0{,}5$, \ $|x_n - x_{n-1}| = 0{,}003$
+      antwoord: |-
+        $\frac{0{,}5}{0{,}5} \cdot 0{,}003 = 0{,}003$
+      nakijken: {getal: 0.003}
+    - opgave: |-
+        $k = 0{,}2$, \ $|x_n - x_{n-1}| = 0{,}0008$
+      antwoord: |-
+        $\frac{0{,}2}{0{,}8} \cdot 0{,}0008 = 0{,}0002$
+      nakijken: {getal: 0.0002}
+    - opgave: |-
+        $k = 0{,}75$, \ $|x_n - x_{n-1}| = 0{,}0004$
+      antwoord: |-
+        $\frac{0{,}75}{0{,}25} \cdot 0{,}0004 = 0{,}0012$: groter dan het verschil
+      nakijken: {getal: 0.0012}
+      fouten:
+        - antwoord: 0.0003
+          uitleg: |-
+            De factor is $\frac{k}{1 - k} = 3$, niet $k$.
+    - opgave: |-
+        $k = 0{,}9$, \ $|x_n - x_{n-1}| = 0{,}000\,05$
+      antwoord: |-
+        $\frac{0{,}9}{0{,}1} \cdot 0{,}000\,05 = 0{,}000\,45$
+      nakijken: {getal: 0.00045}
+
+- id: b2-garantie
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Foutgrens vooraf en achteraf
+  sectie: 1
+  tags: [convergentie, foutgrens, foutschatting achteraf]
+  opgave: |-
+    De vergelijking $x^3 - x - 5 = 0$ heeft één oplossing $L$, in $[1, 3]$. We itereren $x_{n+1} = \sqrt[3]{x_n + 5}$ vanaf $x_0 = 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $|g'(x)| \leqslant 0{,}11$ op $[1, 3]$, en dat $g$ dat interval in zichzelf afbeeldt.
+      antwoord: |-
+        $g'(x) = \frac{1}{3\sqrt[3]{(x + 5)^2}}$ daalt, en $g'(1) = \frac{1}{3\sqrt[3]{36}} \approx 0{,}101$. $g$ stijgt, met $g(1) \approx 1{,}817$ en $g(3) = 2$.
+    - opgave: |-
+        Hoeveel stappen zijn vooraf zeker genoeg voor een fout kleiner dan $10^{-6}$? Gebruik \mbox{$|x_0 - L| \leqslant 1$}.
+      antwoord: |-
+        $0{,}11^n < 10^{-6}$: $n > 6{,}26$, dus 7
+      nakijken: {getal: 7}
+    - opgave: |-
+        Bereken $x_1$ en $x_2$ op vier decimalen, en geef met de foutschatting achteraf een foutgrens voor $x_2$.
+      antwoord: |-
+        $x_1 \approx 1{,}9129$, $x_2 \approx 1{,}9050$; $\frac{0{,}11}{0{,}89} \cdot 0{,}0080 \approx 0{,}001$ (de echte fout is $0{,}0008$)
+      nakijken: {getallen: [1.9129, 1.905, 0.001], tol: 0.0001}
+
+- id: b2-vissen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, dekpunt, aantrekkend]
+  opgave: |-
+    In een vijver groeit een visbestand volgens $u_{n+1} = \dfrac{3\,u_n}{1 + 0{,}002\,u_n}$, met $u_n$ het aantal vissen na $n$ jaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het dekpunt dat niet 0 is. Wat betekent het?
+      antwoord: |-
+        $1 + 0{,}002\,L = 3$: $L = 1000$, het aantal vissen waarbij het bestand gelijk blijft
+      nakijken: {getal: 1000}
+    - opgave: |-
+        Is dat dekpunt aantrekkend? Met welke factor wordt de afstand tot het dekpunt ongeveer kleiner per jaar?
+      antwoord: |-
+        $g'(u) = \frac{3}{(1 + 0{,}002\,u)^2}$, dus $g'(1000) = \frac39 = \frac13$: aantrekkend, de afstand wordt ongeveer drie keer kleiner per jaar
+      nakijken: {getal: 0.3333, tol: 0.001}
+    - opgave: |-
+        Er worden 200 vissen uitgezet. Hoeveel zijn er na 1, 2 en 3 jaar?
+      antwoord: |-
+        Ongeveer 429, 692 en 871
+      nakijken: {getallen: [429, 692, 871], tol: 1}
+
+- id: b2-newtonvs
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Newton
+  sectie: 2
+  tags: [newton, voorschrift]
+  opgave: |-
+    Geef het voorschrift $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$ van Newton, zo eenvoudig mogelijk.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $f(x) = x^2 - 5$
+      antwoord: |-
+        $x_{n+1} = \dfrac{x_n^2 + 5}{2x_n}$
+      nakijken: {uitdr: (x^2+5)/(2*x)}
+    - opgave: |-
+        $f(x) = x^3 - 4$
+      antwoord: |-
+        $x_{n+1} = \dfrac{2x_n^3 + 4}{3x_n^2}$
+      nakijken: {uitdr: (2*x^3+4)/(3*x^2)}
+    - opgave: |-
+        $f(x) = x^2 - 3x - 1$
+      antwoord: |-
+        $x_{n+1} = \dfrac{x_n^2 + 1}{2x_n - 3}$
+      nakijken: {uitdr: (x^2+1)/(2*x-3)}
+    - opgave: |-
+        $f(x) = \ln x - 1$
+      antwoord: |-
+        $x_{n+1} = x_n\,(2 - \ln x_n)$
+      nakijken: {uitdr: x*(2-ln(x))}
+      fouten:
+        - antwoord: x-(ln(x)-1)/x
+          uitleg: |-
+            Delen door $f'(x) = \frac1x$ is vermenigvuldigen met $x$.
+    - opgave: |-
+        $f(x) = \e^x - 7$
+      antwoord: |-
+        $x_{n+1} = x_n - 1 + 7\,\e^{-x_n}$
+      nakijken: {uitdr: x-1+7*exp(-x)}
+
+- id: b2-newton
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Newton
+  sectie: 2
+  tags: [newton]
+  opgave: |-
+    Bereken $x_1$ en $x_2$ met de methode van Newton, op vier decimalen.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $x^3 = 4$, \ $x_0 = 1{,}5$
+      antwoord: |-
+        $1{,}5926$; $1{,}5874$
+      nakijken: {getallen: [1.5926, 1.5874], tol: 0.0001}
+    - opgave: |-
+        $\ln x = 1$, \ $x_0 = 3$
+      antwoord: |-
+        $2{,}7042$; $2{,}7182$ (naar $\e$)
+      nakijken: {getallen: [2.7042, 2.7182], tol: 0.0001}
+    - opgave: |-
+        $x^2 - 3x = 1$, \ $x_0 = 3$
+      antwoord: |-
+        $3{,}3333$; $3{,}3030$
+      nakijken: {getallen: [3.3333, 3.303], tol: 0.0001}
+    - opgave: |-
+        $x + \ln x = 2$, \ $x_0 = 1$
+      antwoord: |-
+        $1{,}5$; $1{,}5567$
+      nakijken: {getallen: [1.5, 1.5567], tol: 0.0001}
+    - opgave: |-
+        $\e^x = 7$, \ $x_0 = 2$
+      antwoord: |-
+        $1 + \frac{7}{\e^2} \approx 1{,}9473$; $1{,}9459$
+      nakijken: {getallen: [1.9473, 1.9459], tol: 0.0001}
+
+- id: b2-wortel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vierkantswortels
+  sectie: 2
+  tags: [newton, vierkantswortel]
+  opgave: |-
+    Bereken $x_1$ en $x_2$ van $x_{n+1} = \frac12\bigl(x_n + \frac{a}{x_n}\bigr)$, op vier decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\sqrt{11}$, vanaf $x_0 = 3$
+      antwoord: |-
+        $\frac{10}{3} \approx 3{,}3333$; $3{,}3167$
+      nakijken: {getallen: [3.3333, 3.3167], tol: 0.0001}
+    - opgave: |-
+        $\sqrt{20}$, vanaf $x_0 = 4$
+      antwoord: |-
+        $4{,}5$; $4{,}4722$
+      nakijken: {getallen: [4.5, 4.4722], tol: 0.0001}
+    - opgave: |-
+        $\sqrt{30}$, vanaf $x_0 = 5$
+      antwoord: |-
+        $5{,}5$; $5{,}4773$
+      nakijken: {getallen: [5.5, 5.4773], tol: 0.0001}
+    - opgave: |-
+        $\sqrt{50}$, vanaf $x_0 = 7$
+      antwoord: |-
+        $7{,}0714$; $7{,}0711$
+      nakijken: {getallen: [7.0714, 7.0711], tol: 0.0001}
+
+- id: b2-wortelfout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vierkantswortels
+  sectie: 2
+  tags: [newton, vierkantswortel, foutgrens]
+  opgave: |-
+    Voorspel met $x_{n+1} - \sqrt a = \dfrac{(x_n - \sqrt a)^2}{2x_n}$ de fout van $x_2$, als je de fout van $x_1$ kent.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x_1 = \frac{10}{3}$ voor $\sqrt{11}$, met fout $0{,}0167$
+      antwoord: |-
+        $\frac{0{,}0167^2}{2 \cdot 3{,}333} \approx 4{,}2 \cdot 10^{-5}$
+      nakijken: {getal: 0.000042, tol: 0.000001}
+    - opgave: |-
+        $x_1 = 4{,}5$ voor $\sqrt{20}$, met fout $0{,}0279$
+      antwoord: |-
+        $\frac{0{,}0279^2}{9} \approx 8{,}6 \cdot 10^{-5}$
+      nakijken: {getal: 0.000086, tol: 0.000001}
+    - opgave: |-
+        $x_1 = 7{,}0714$ voor $\sqrt{50}$, met fout $0{,}00036$
+      antwoord: |-
+        $\frac{0{,}00036^2}{14{,}14} \approx 9 \cdot 10^{-9}$: na twee stappen al 7 juiste decimalen
+      nakijken: {getal: 0.000000009, tol: 0.0000000005}
+
+- id: b2-faal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wanneer Newton faalt
+  sectie: 2
+  tags: [newton, falen, meerkeuze]
+  opgave: |-
+    Wat gebeurt er met de methode van Newton ($x$ in radialen)? Reken een paar stappen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = x^2 - 6x + 5$, \ $x_0 = 3$
+      antwoord: |-
+        (B) $f'(3) = 0$: de raaklijn is horizontaal
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [de rij gaat snel naar een nulwaarde, de formule deelt door 0, de rij springt heen en weer, de eerste stap gaat ver weg]
+    - opgave: |-
+        $f(x) = x^2 - 6x + 5$, \ $x_0 = 4$
+      antwoord: |-
+        (A) $x_1 = 5{,}5$, $x_2 = 5{,}05$, $x_3 \approx 5{,}0006$: naar 5
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [de rij gaat snel naar een nulwaarde, de formule deelt door 0, de rij springt heen en weer, de eerste stap gaat ver weg]
+    - opgave: |-
+        $f(x) = x^3 - 5x$, \ $x_0 = 1$
+      antwoord: |-
+        (C) $x_1 = 1 - \frac{-4}{-2} = -1$, $x_2 = 1$, \ldots: een cyclus
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [de rij gaat snel naar een nulwaarde, de formule deelt door 0, de rij springt heen en weer, de eerste stap gaat ver weg]
+    - opgave: |-
+        $f(x) = \cos x$, \ $x_0 = 0{,}1$
+      antwoord: |-
+        (D) $x_1 = 0{,}1 + \frac{\cos 0{,}1}{\sin 0{,}1} \approx 10{,}07$: de raaklijn is bijna horizontaal; de rij gaat naar $\frac{7\pi}{2}$, niet naar $\frac{\pi}{2}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [de rij gaat snel naar een nulwaarde, de formule deelt door 0, de rij springt heen en weer, de eerste stap gaat ver weg]
+
+- id: b2-soort
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lineair en kwadratisch
+  sectie: 3
+  tags: [convergentiesnelheid, meerkeuze]
+  opgave: |-
+    Een rij heeft deze fouten $|e_0|$, $|e_1|$, $|e_2|$, $|e_3|$. Convergeert ze lineair of kwadratisch? Geef ook $k$ of $C$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $0{,}5$; $0{,}15$; $0{,}045$; $0{,}0135$
+      antwoord: |-
+        (A) lineair, $k = 0{,}3$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [lineair, kwadratisch]
+    - opgave: |-
+        $0{,}2$; $0{,}012$; $4{,}32 \cdot 10^{-5}$; $5{,}6 \cdot 10^{-10}$
+      antwoord: |-
+        (B) kwadratisch, $C = \frac{0{,}012}{0{,}04} = 0{,}3$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [lineair, kwadratisch]
+    - opgave: |-
+        $0{,}8$; $0{,}4$; $0{,}2$; $0{,}1$
+      antwoord: |-
+        (A) lineair, $k = 0{,}5$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [lineair, kwadratisch]
+    - opgave: |-
+        $0{,}1$; $0{,}005$; $1{,}25 \cdot 10^{-5}$; $7{,}8 \cdot 10^{-11}$
+      antwoord: |-
+        (B) kwadratisch, $C = \frac{0{,}005}{0{,}01} = 0{,}5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [lineair, kwadratisch]
+
+- id: b2-decimalen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Lineair en kwadratisch
+  sectie: 3
+  tags: [convergentiesnelheid, decimalen]
+  opgave: |-
+    Een methode convergeert lineair met factor $k$. Hoeveel juiste decimalen win je ongeveer per stap? Rond af op twee decimalen.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $k = 0{,}01$
+      antwoord: |-
+        $-\log 0{,}01 = 2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $k = 0{,}5$
+      antwoord: |-
+        $-\log 0{,}5 \approx 0{,}30$
+      nakijken: {getal: 0.3, tol: 0.01}
+    - opgave: |-
+        $k = 0{,}25$
+      antwoord: |-
+        $-\log 0{,}25 \approx 0{,}60$
+      nakijken: {getal: 0.6, tol: 0.01}
+    - opgave: |-
+        $k = 0{,}9$
+      antwoord: |-
+        $-\log 0{,}9 \approx 0{,}05$: ongeveer 22 stappen per decimaal
+      nakijken: {getal: 0.05, tol: 0.005}
+
+- id: b2-waar
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Convergeert $x_{n+1} = g(x_n)$ en is $g$ continu, dan is de limiet een dekpunt van $g$.
+      antwoord: |-
+        waar: neem de limiet van beide leden van $x_{n+1} = g(x_n)$
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Hoe dichter $|g'(L)|$ bij 1 ligt, hoe sneller de methode van de dekpunten convergeert.
+      antwoord: |-
+        niet waar: hoe kleiner $|g'(L)|$, hoe sneller; bij bijna 1 gaat het heel traag
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        De methode van Newton heeft een tekenwissel nodig.
+      antwoord: |-
+        niet waar: ze vertrekt van één startwaarde; daardoor heeft ze ook geen garantie
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Is $f$ een eerstegraadsfunctie, dan geeft Newton na één stap de exacte nulwaarde.
+      antwoord: |-
+        waar: de raaklijn is dan de grafiek zelf
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Bij een dubbele nulwaarde, zoals 2 bij $(x - 2)^2$, convergeert Newton nog altijd kwadratisch.
+      antwoord: |-
+        niet waar: daar is ook $f'(c) = 0$, en de convergentie is lineair (bij $(x - 2)^2$ met factor $\frac12$)
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Bij lineaire convergentie met factor 0,5 win je ongeveer één juiste decimaal per stap.
+      antwoord: |-
+        niet waar: $-\log 0{,}5 \approx 0{,}3$, dus één decimaal per drie à vier stappen
+      nakijken: {waar: false}
+      sectie: 3
+
+- id: b2-fouten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken]
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Newton voor $f(x) = x^2 - 8$ vanaf $x_0 = 3$: $x_1 = 3 - \frac{f'(3)}{f(3)} = 3 - \frac{6}{1} = -3$. Wat is de juiste $x_1$?
+      antwoord: |-
+        Het is $\frac{f}{f'}$, niet omgekeerd: $x_1 = 3 - \frac16 \approx 2{,}8333$.
+      nakijken: {getal: 2.8333, tol: 0.0001}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            De formule is $x_n - \frac{f(x_n)}{f'(x_n)}$: de functiewaarde staat in de teller.
+      sectie: 2
+    - opgave: |-
+        Voor $x_{n+1} = 1 + \sin x_n$ vanaf $x_0 = 1$ geeft het rekentoestel $x_1 \approx 1{,}0175$. Wat is de juiste $x_1$?
+      antwoord: |-
+        Het toestel stond in graden. In radialen is $x_1 = 1 + \sin 1 \approx 1{,}8415$.
+      nakijken: {getal: 1.8415, tol: 0.0001}
+      fouten:
+        - antwoord: 1.0175
+          uitleg: |-
+            Zet het rekentoestel in radialen.
+      sectie: 1
+    - opgave: |-
+        Voor $g(x) = x^2 - 0{,}5$ en $x_0 = 0{,}3$ is $|g'(x_0)| = 0{,}6 < 1$, dus convergeert de rij naar het dekpunt $\frac{1 + \sqrt 3}{2} \approx 1{,}366$. Naar welk getal gaat de rij echt?
+      antwoord: |-
+        Het gaat om de helling in het dekpunt: $g'(1{,}366) \approx 2{,}73$, afstotend. Het andere dekpunt, $\frac{1 - \sqrt 3}{2} \approx -0{,}366$, heeft $|g'| \approx 0{,}73$: daar gaat de rij naartoe.
+      nakijken: {getal: -0.366, tol: 0.001}
+      sectie: 1
+    - opgave: |-
+        Met $k = 0{,}5$ en $|x_6 - x_5| = 0{,}004$ is de fout van $x_6$ hoogstens $0{,}5 \cdot 0{,}004 = 0{,}002$. Wat is de juiste foutgrens?
+      antwoord: |-
+        De foutschatting achteraf is $\frac{k}{1 - k}\,|x_6 - x_5| = 1 \cdot 0{,}004 = 0{,}004$.
+      nakijken: {getal: 0.004}
+      fouten:
+        - antwoord: 0.002
+          uitleg: |-
+            De factor is $\frac{k}{1 - k}$, niet $k$.
+      sectie: 1
+    - opgave: |-
+        De fouten 0,1; 0,01; 0,001; 0,0001 worden telkens tien keer kleiner, dus de convergentie is kwadratisch.
+      antwoord: |-
+        (A) Een vaste factor is lineaire convergentie, met $k = 0{,}1$. Bij kwadratische convergentie verdubbelt het aantal decimalen: 0,1; 0,01; 0,0001; $10^{-8}$.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [lineair, kwadratisch]
+      sectie: 3
+
+- id: b2-aquarium
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, newton]
+  opgave: |-
+    Een kubusvormig aquarium moet 50 liter water bevatten. Hoe lang is een ribbe, in dm?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef het voorschrift van Newton voor $f(x) = x^3 - 50$.
+      antwoord: |-
+        $x_{n+1} = x_n - \dfrac{x_n^3 - 50}{3x_n^2} = \dfrac{2x_n^3 + 50}{3x_n^2}$
+      nakijken: {uitdr: (2*x^3+50)/(3*x^2)}
+    - opgave: |-
+        Bereken $x_1$ en $x_2$ vanaf $x_0 = 4$, op vier decimalen.
+      antwoord: |-
+        $x_1 \approx 3{,}7083$ en $x_2 \approx 3{,}6842$
+      nakijken: {getallen: [3.7083, 3.6842], tol: 0.0001}
+    - opgave: |-
+        Bereken $x_3$. Hoeveel millimeter is een ribbe?
+      antwoord: |-
+        $x_3 \approx 3{,}684\,03$: een ribbe is ongeveer 368 mm
+      nakijken: {getal: 368, tol: 0.5, eenheid: mm}
+
+- id: b2-param
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Parameters
+  tags: [parameter]
+  opgave: |-
+    Bereken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $p$ is het dekpunt 2 van $g(x) = px^2 + 2 - 4p$ aantrekkend? Geef de grenzen van het interval.
+      antwoord: |-
+        $g(2) = 2$ voor elke $p$, en $g'(2) = 4p$: aantrekkend als $|4p| < 1$, dus $-\frac14 < p < \frac14$
+      nakijken: {getallen: [-0.25, 0.25]}
+      sectie: 1
+    - opgave: |-
+        Een rij heeft $|e_{n+1}| = 2\,|e_n|^2$ en $|e_0| = 0{,}1$. Na hoeveel stappen is de fout kleiner dan $10^{-12}$?
+      antwoord: |-
+        $0{,}02$; $0{,}0008$; $1{,}28 \cdot 10^{-6}$; $3{,}3 \cdot 10^{-12}$; $2{,}1 \cdot 10^{-23}$: na 5 stappen
+      nakijken: {getal: 5}
+      sectie: 3
+    - opgave: |-
+        Twee methodes starten met fout 0,1. Bij A is $|e_{n+1}| = 0{,}1\,|e_n|$, bij B is $|e_{n+1}| = |e_n|^2$. Vanaf welke stap is de fout van B kleiner?
+      antwoord: |-
+        A: $0{,}01$; $0{,}001$; \ldots \ B: $0{,}01$; $0{,}0001$; \ldots: na stap 1 zijn ze gelijk, vanaf stap 2 is B beter
+      nakijken: {getal: 2}
+      sectie: 3
+
+- id: b2-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave]
+  opgave: |-
+    Denk na.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Kies $a$ zo dat $x_{n+1} = x_n - a\,(x_n^2 - 6)$ zo snel mogelijk naar $\sqrt 6$ convergeert. Geef $a$ op drie decimalen.
+      antwoord: |-
+        Het snelst als $g'(\sqrt 6) = 1 - 2a\sqrt 6 = 0$: $a = \frac{1}{2\sqrt 6} \approx 0{,}204$
+      nakijken: {getal: 0.204, tol: 0.001}
+      sectie: 1
+    - opgave: |-
+        Toon aan dat $g(x) = 2x\,(1 - x)$ het dekpunt $\frac12$ heeft met $g'\bigl(\frac12\bigr) = 0$, en dat \[ x_{n+1} - \tfrac12 = -2\,\bigl(x_n - \tfrac12\bigr)^2 . \] Wat zegt dat over de snelheid?
+      antwoord: |-
+        $2x - 2x^2 - \frac12 = -2\bigl(x^2 - x + \frac14\bigr)$: de fout wordt telkens gekwadrateerd, de convergentie is kwadratisch zoals bij Newton
+      sectie: 1
+    - opgave: |-
+        Toon aan dat de methode van Newton voor $f$ en voor $c \cdot f$ (met $c \neq 0$) dezelfde rij geeft. Waarom is dat logisch?
+      antwoord: |-
+        $\frac{c f}{c f'} = \frac{f}{f'}$. De grafiek van $c f$ heeft dezelfde nulwaarden, en de raaklijnen snijden de $x$-as in dezelfde punten.
+      sectie: 2
+    - opgave: |-
+        Bij $f(x) = x^3 - 5x$ geeft Newton vanaf 1 de cyclus $1, -1, 1, \ldots$ Voor welke startwaarden $x_0 \neq 0$ is $x_1 = -x_0$?
+      antwoord: |-
+        $x - \frac{x^3 - 5x}{3x^2 - 5} = -x$ geeft $2x\,(3x^2 - 5) = x^3 - 5x$, dus $5x^3 = 5x$: $x_0 = 1$ of $x_0 = -1$
+      nakijken: {getallen: [-1, 1], volgorde: vrij}
+      sectie: 2
+    - opgave: |-
+        Toon aan dat Newton voor $f(x) = \e^x - a$ (met $a > 0$) vanaf elke $x_0$ een $x_1 \geqslant \ln a$ geeft. Gebruik $\e^{t} \geqslant 1 + t$.
+      antwoord: |-
+        $x_1 = x_0 - 1 + a\,\e^{-x_0}$. Met $t = x_0 - \ln a$ is $x_1 - \ln a = t - 1 + \e^{-t} \geqslant t - 1 + (1 - t) = 0$.
+      sectie: 2
+    - opgave: |-
+        Bij een methode is $|e_{n+1}| = |e_n|^3$: de fout wordt bij elke stap tot de derde macht verheven. De fout is eerst $0{,}1$. Na hoeveel stappen is ze kleiner dan $10^{-100}$?
+      antwoord: |-
+        $10^{-1}$, $10^{-3}$, $10^{-9}$, $10^{-27}$, $10^{-81}$, $10^{-243}$: na 5 stappen
+      nakijken: {getal: 5}
+      sectie: 3
+    - opgave: |-
+        Toon aan dat Newton voor $f(x) = x^2 - a$ (met $a > 0$) vanaf elke $x_0 > 0$ een $x_1 \geqslant \sqrt a$ geeft. Wat betekent dat voor de rij?
+      antwoord: |-
+        $x_1 - \sqrt a = \frac{x_0^2 + a}{2x_0} - \sqrt a = \frac{(x_0 - \sqrt a)^2}{2x_0} \geqslant 0$. Vanaf $x_1$ liggen alle termen boven $\sqrt a$, en de rij daalt dan naar $\sqrt a$.
+      sectie: 2
