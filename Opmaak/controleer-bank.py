@@ -126,6 +126,8 @@ def kijk_stuk(stuk, waar, n_secties, nk_ouder=None):
             fout.append(f"{waar}: sectie {s!r} bestaat niet (het hoofdstuk heeft er {n_secties})")
     if "tags" in stuk and not (isinstance(stuk["tags"], list) and all(isinstance(t, str) and t == t.lower() for t in stuk["tags"])):
         fout.append(f"{waar}: tags moet een lijst met labels in kleine letters zijn")
+    if "kolommen" in stuk and stuk.get("lijst") != "reeks":
+        fout.append(f"{waar}: kolommen hoort bij lijst: reeks (enumerate met kolommen breekt LaTeX)")
     nk = stuk.get("nakijken")
     if nk is not None:
         fout += kijk_nakijken(nk, stuk.get("antwoord"), waar)
