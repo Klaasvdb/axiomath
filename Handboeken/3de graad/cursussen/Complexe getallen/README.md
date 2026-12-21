@@ -32,6 +32,8 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 142 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 2: daar verschilt de nummering van de secties per pakket); 110 van de 768 deelvragen hebben `nakijken` (een reëel getal, zoals een modulus of een argument, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven vooral de complexe getallen zelf: het schema heeft nog geen soort voor $a + bi$ of een goniometrische vorm. Ook de oplossingen in het vlak, de antwoorden in woorden en de bewijzen blijven open. Het boek en de bundel veranderen er niet door.
+
 | Bestand | Pakket 3 | Pakket 4 |
 |---|---|---|
 | `01-rekenen-met-complexe-getallen.yaml` | 166 | 166 |
