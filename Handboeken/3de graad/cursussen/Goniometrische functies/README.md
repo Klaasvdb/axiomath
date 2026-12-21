@@ -44,6 +44,8 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 357 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (alleen in hoofdstuk 1: in de andere verschilt de nummering van de secties per pakket); 415 van de 1232 deelvragen hebben `nakijken` (een getal, ook in graden of afgerond met een tolerantie, een punt als `getallen`, een voorschrift als uitdrukking, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven de algemene oplossingen met $k \in \Z$ (het schema heeft daar nog geen soort voor), de intervallen, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+
 | Bestand | 1 en 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|
 | `01-eenheidscirkel.yaml` | 208 | 225 | 240 | 197 | 197 | 198 | 197 |
