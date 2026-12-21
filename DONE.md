@@ -2,6 +2,10 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 21 dec 2026
+
+- **Oefenbundel van Differentiaalvergelijkingen (3de graad, pakket 4)**, 21 dec 2026: 411 deelvragen in `cursussen/Differentiaalvergelijkingen/oefenbundel/` (92/96/87/89 en Gemengd 47; niveau 205/174/32), in het schema voor online, met `nakijken` bij 388 deelvragen.
+
 ## 19 dec 2026
 
 - **Oefenbundel van Vectorruimten (3de graad, pakket 4)**, 19 dec 2026: 214 deelvragen in `cursussen/Vectorruimten/oefenbundel/` (61/60/63 en Gemengd 30; niveau 119/80/15), in het schema voor online, met `nakijken` bij 201 deelvragen.
