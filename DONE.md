@@ -4,6 +4,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 ## 21 dec 2026
 
+- **Oefenbundel van Oppervlakken (3de graad, pakket 4)**, 21 dec 2026: 313 deelvragen in `cursussen/Oppervlakken/oefenbundel/` (92/90/89 en Gemengd 42; niveau 158/134/21), in het schema voor online, met `nakijken` bij 312 deelvragen.
 - **Oefenbundel van Krommen en meetkundige plaatsen (3de graad, pakket 4)**, 21 dec 2026: 320 deelvragen in `cursussen/Krommen en meetkundige plaatsen/oefenbundel/` (92/88/91 en Gemengd 49; niveau 146/148/26), in het schema voor online, met `nakijken` bij 319 deelvragen.
 - **Oefenbundel van Multivariate statistiek (3de graad, pakket 4)**, 21 dec 2026: 336 deelvragen in `cursussen/Multivariate statistiek/oefenbundel/` (93/94/100 en Gemengd 49; niveau 175/134/27), in het schema voor online, met `nakijken` bij 318 deelvragen.
 - **Oefenbundel van Financiële algebra (3de graad, pakket 4)**, 21 dec 2026: 304 deelvragen in `cursussen/Financiële algebra/oefenbundel/` (90/80/89 en Gemengd 45; niveau 144/133/27), in het schema voor online, met `nakijken` bij 296 deelvragen.
