@@ -1,0 +1,832 @@
+# Oefenbundel van hoofdstuk 3, Leningen aflossen.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle bedragen, rentevoeten, looptijden, tabellen en nakijken zijn met een script (decimal, met lussen in plaats van de formules) nagerekend.
+
+- id: b3-begin
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Beginwaarde
+  sectie: 1
+  tags: [beginwaarde, postnumerando, leencapaciteit]
+  opgave: |-
+    Hoeveel kun je lenen? De betalingen vallen op het einde van elke periode. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \eur 380 per maand, 5 jaar, aan 4,6\,\% per jaar
+      antwoord: |-
+        $\im = 1{,}046^{\frac1{12}} - 1 \approx 0{,}003\,755$, $n = 60$: $B \approx 20\,380{,}09$ euro
+      nakijken: {getal: 20380.09, tol: 0.05, eenheid: euro}
+      fouten:
+        - antwoord: 22800.0
+          uitleg: |-
+            Zo vergeet je de rente: wat je later terugbetaalt, is vandaag minder waard. Neem de beginwaarde $a\,\frac{1 - u^{-n}}{i}$.
+    - opgave: |-
+        \eur 9500 per jaar, 12 jaar, aan 3,4\,\% per jaar
+      antwoord: |-
+        $n = 12$: $B \approx 92\,344{,}32$ euro
+      nakijken: {getal: 92344.32, tol: 0.05, eenheid: euro}
+      fouten:
+        - antwoord: 95484.02
+          uitleg: |-
+            Dat is prenumerando. Bij een lening valt de eerste betaling een periode na het lenen.
+    - opgave: |-
+        \eur 1150 per maand, 22 jaar, aan 3,15\,\% per jaar
+      antwoord: |-
+        $\im = 1{,}0315^{\frac1{12}} - 1 \approx 0{,}002\,588$, $n = 264$: $B \approx 219\,771{,}19$ euro
+      nakijken: {getal: 219771.19, tol: 0.1, eenheid: euro}
+    - opgave: |-
+        \eur 650 per trimester, 4 jaar, aan 5,2\,\% per jaar
+      antwoord: |-
+        $i_4 = 1{,}052^{\frac1{4}} - 1 \approx 0{,}012\,754$, $n = 16$: $B \approx 9353{,}86$ euro
+      nakijken: {getal: 9353.86, tol: 0.02, eenheid: euro}
+    - opgave: |-
+        \eur 2100 per semester, 10 jaar, aan 3,7\,\% per jaar
+      antwoord: |-
+        $i_2 = 1{,}037^{\frac1{2}} - 1 \approx 0{,}018\,332$, $n = 20$: $B \approx 34\,897{,}22$ euro
+      nakijken: {getal: 34897.22, tol: 0.05, eenheid: euro}
+    - opgave: |-
+        \eur 240 per maand, 30 maanden, aan 0,5\,\% per maand
+      antwoord: |-
+        $B = 240 \cdot \frac{1 - 1{,}005^{-30}}{0{,}005} \approx 6670{,}57$ euro
+      nakijken: {getal: 6670.57, tol: 0.02, eenheid: euro}
+
+- id: b3-termijn
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Termijnbedrag en totale rente
+  sectie: 2
+  tags: [termijnbedrag, postnumerando]
+  opgave: |-
+    Bereken het termijnbedrag. De betalingen vallen op het einde van elke periode. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \eur 18\,500 in 5 jaar, maandelijks, aan 5,3\,\% per jaar
+      antwoord: |-
+        $\im = 1{,}053^{\frac1{12}} - 1 \approx 0{,}004\,313$, $n = 60$: $a \approx 350{,}61$ euro
+      nakijken: {getal: 350.61, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 351.67
+          uitleg: |-
+            Dat is met de proportionele maandrente. Reken met de gelijkwaardige maandrente $1{,}053^{\frac1{12}} - 1$.
+    - opgave: |-
+        \eur 225\,000 in 20 jaar, maandelijks, aan 3,45\,\% per jaar
+      antwoord: |-
+        $\im = 1{,}0345^{\frac1{12}} - 1 \approx 0{,}002\,831$, $n = 240$: $a \approx 1292{,}99$ euro
+      nakijken: {getal: 1292.99, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        \eur 7400 in 3 jaar, per trimester, aan 6,4\,\% per jaar
+      antwoord: |-
+        $i_4 = 1{,}064^{\frac1{4}} - 1 \approx 0{,}015\,63$, $n = 12$: $a \approx 681{,}10$ euro
+      nakijken: {getal: 681.1, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        \eur 40\,000 in 8 jaar, jaarlijks, aan 3,9\,\% per jaar
+      antwoord: |-
+        $n = 8$: $a \approx 5916{,}61$ euro
+      nakijken: {getal: 5916.61, tol: 0.02, eenheid: euro}
+    - opgave: |-
+        \eur 3200 in 18 maanden, maandelijks, aan 7,9\,\% per jaar
+      antwoord: |-
+        $\im = 1{,}079^{\frac1{12}} - 1 \approx 0{,}006\,356$, $n = 18$: $a \approx 188{,}71$ euro
+      nakijken: {getal: 188.71, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 177.78
+          uitleg: |-
+            Zo betaal je geen rente. Het termijnbedrag is $\frac{B\,i}{1 - u^{-n}}$.
+    - opgave: |-
+        \eur 135\,000 in 25 jaar, maandelijks, aan 2,95\,\% per jaar
+      antwoord: |-
+        $\im = 1{,}0295^{\frac1{12}} - 1 \approx 0{,}002\,426$, $n = 300$: $a \approx 633{,}94$ euro
+      nakijken: {getal: 633.94, tol: 0.01, eenheid: euro}
+
+- id: b3-totrente
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Termijnbedrag en totale rente
+  sectie: 2
+  tags: [totale rente, termijnbedrag]
+  opgave: |-
+    Hoeveel rente betaal je in totaal? De betalingen vallen op het einde van elke maand. Reken met het termijnbedrag afgerond op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \eur 12\,000 over 4 jaar, aan 5,7\,\% per jaar
+      antwoord: |-
+        $a \approx 279{,}39$; $48 \cdot 279{,}39 - 12\,000 \approx 1410{,}72$ euro
+      nakijken: {getal: 1410.72, tol: 0.25, eenheid: euro}
+      fouten:
+        - antwoord: 2736.0
+          uitleg: |-
+            Zo betaal je elk jaar rente op de volledige lening. De schuld daalt, dus de rente ook: de totale rente is $n\,a - B$.
+    - opgave: |-
+        \eur 95\,000 over 15 jaar, aan 3,25\,\% per jaar
+      antwoord: |-
+        $a \approx 665{,}35$; $180 \cdot 665{,}35 - 95\,000 \approx 24\,763{,}00$ euro
+      nakijken: {getal: 24763.0, tol: 0.91, eenheid: euro}
+    - opgave: |-
+        \eur 2600 over 1 jaar, aan 8,5\,\% per jaar
+      antwoord: |-
+        $a \approx 226{,}39$; $12 \cdot 226{,}39 - 2600 \approx 116{,}68$ euro
+      nakijken: {getal: 116.68, tol: 0.07, eenheid: euro}
+    - opgave: |-
+        \eur 310\,000 over 25 jaar, aan 3,6\,\% per jaar
+      antwoord: |-
+        $a \approx 1558{,}91$; $300 \cdot 1558{,}91 - 310\,000 \approx 157\,673{,}00$ euro
+      nakijken: {getal: 157673.0, tol: 1.51, eenheid: euro}
+
+- id: b3-kan
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Looptijd
+  sectie: 2
+  tags: [looptijd, voorwaarde, waar of niet waar]
+  opgave: |-
+    Waar of niet waar: met dit vaste bedrag op het einde van elke maand is de lening ooit afgelost?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \eur 60\,000 lenen aan 4,8\,\% per jaar, met \eur 230 per maand.
+      antwoord: |-
+        niet waar: de rente van de eerste maand is $B\,\im \approx 234{,}88$ euro, meer dan 230: de schuld blijft groeien
+      nakijken: {waar: false}
+    - opgave: |-
+        \eur 60\,000 lenen aan 4,8\,\% per jaar, met \eur 240 per maand.
+      antwoord: |-
+        waar: de rente van de eerste maand is $B\,\im \approx 234{,}88$ euro, minder dan 240
+      nakijken: {waar: true}
+    - opgave: |-
+        \eur 150\,000 lenen aan 3\,\% per jaar, met \eur 375 per maand.
+      antwoord: |-
+        waar: de rente van de eerste maand is $B\,\im \approx 369{,}94$ euro, minder dan 375
+      nakijken: {waar: true}
+    - opgave: |-
+        \eur 8000 lenen aan 12\,\% per jaar, met \eur 70 per maand.
+      antwoord: |-
+        niet waar: de rente van de eerste maand is $B\,\im \approx 75{,}91$ euro, meer dan 70: de schuld blijft groeien
+      nakijken: {waar: false}
+
+- id: b3-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflossingstabel
+  sectie: 3
+  tags: [aflossingstabel, rentedeel, aflossingsdeel, restschuld]
+  opgave: |-
+    Een lening van \eur 7400 wordt in 4 jaar afgelost met een vaste annuïteit op het einde van elk jaar, aan 4,25\,\% per jaar. Reken met het termijnbedrag afgerond op de cent, en rond elk rentedeel af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het termijnbedrag.
+      antwoord: |-
+        $a = \frac{7400 \cdot 0{,}0425}{1 - 1{,}0425^{-4}} \approx 2050{,}65$ euro
+      nakijken: {getal: 2050.65, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Bereken het rentedeel $R_1$ en het aflossingsdeel $A_1$ van het eerste jaar.
+      antwoord: |-
+        $R_1 = 0{,}0425 \cdot 7400 = 314{,}50$, $A_1 = 2050{,}65 - 314{,}50 = 1736{,}15$
+      nakijken: {getallen: [314.5, 1736.15], tol: 0.01}
+    - opgave: |-
+        Bereken de restschuld $S_1$ en $S_2$.
+      antwoord: |-
+        $S_1 = 5663{,}85$; $R_2 = 240{,}71$, $A_2 = 1809{,}94$, $S_2 = 3853{,}91$
+      nakijken: {getallen: [5663.85, 3853.91], tol: 0.01}
+    - opgave: |-
+        Bereken het rentedeel en het aflossingsdeel van het derde jaar.
+      antwoord: |-
+        $R_3 = 163{,}79$, $A_3 = 1886{,}86$ (en $S_3 = 1967{,}05$)
+      nakijken: {getallen: [163.79, 1886.86], tol: 0.01}
+    - opgave: |-
+        Is de restschuld na het vierde jaar precies 0? Controleer met de laatste rij.
+      antwoord: |-
+        ja: $R_4 = 83{,}60$, $A_4 = 1967{,}05 = S_3$, dus $S_4 = 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        Hoeveel rente betaal je in totaal?
+      antwoord: |-
+        de rentedelen samen: $802{,}60$ euro, en ook $4 \cdot 2050{,}65 - 7400 = 802{,}60$
+      nakijken: {getal: 802.6, tol: 0.03, eenheid: euro}
+
+- id: b3-factor
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflossingsdelen en restschuld
+  sectie: 3
+  tags: [aflossingsdeel, factor u]
+  opgave: |-
+    Bereken het gevraagde aflossingsdeel van een lening met vaste annuïteit, zonder tabel. Rond af op de cent.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $A_{1} = 812{,}4$, $\im = 0{,}35\,\%$: $A_{13}$
+      antwoord: |-
+        $A_{13} = 812{,}4 \cdot 1{,}0035^{12} \approx 847{,}19$ euro
+      nakijken: {getal: 847.19, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 850.15
+          uitleg: |-
+            Van $A_{1}$ naar $A_{13}$ zijn het 12 stappen, dus $u^{12}$.
+    - opgave: |-
+        $A_{1} = 3150$, $i = 3{,}2\,\%$: $A_{8}$
+      antwoord: |-
+        $A_{8} = 3150 \cdot 1{,}032^{7} \approx 3927{,}07$ euro
+      nakijken: {getal: 3927.07, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        $A_{5} = 1240{,}18$, $i_4 = 1{,}1\,\%$: $A_{12}$
+      antwoord: |-
+        $A_{12} = 1240{,}18 \cdot 1{,}011^{7} \approx 1338{,}88$ euro
+      nakijken: {getal: 1338.88, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        $A_{10} = 455$, $\im = 0{,}4\,\%$: $A_{1}$
+      antwoord: |-
+        $A_{1} = 455 \cdot 1{,}004^{-9} \approx 438{,}94$ euro
+      nakijken: {getal: 438.94, tol: 0.01, eenheid: euro}
+
+- id: b3-restschuld
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflossingsdelen en restschuld
+  sectie: 3
+  tags: [restschuld]
+  opgave: |-
+    Bereken de restschuld na de gegeven tijd, met de formule. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lening van \eur 24\,000 over 6 jaar, maandelijks afgelost, aan 4,4\,\% per jaar. Restschuld na 2 jaar?
+      antwoord: |-
+        $a \approx 378{,}92$, nog $48$ betalingen: $S_{24} = a \cdot \frac{1 - u^{-48}}{i} \approx 16\,678{,}23$ euro
+      nakijken: {getal: 16678.23, tol: 0.23, eenheid: euro}
+    - opgave: |-
+        Lening van \eur 160\,000 over 25 jaar, maandelijks afgelost, aan 3,25\,\% per jaar. Restschuld na 10 jaar?
+      antwoord: |-
+        $a \approx 775{,}70$, nog $180$ betalingen: $S_{120} = a \cdot \frac{1 - u^{-180}}{i} \approx 110\,756{,}82$ euro
+      nakijken: {getal: 110756.82, tol: 0.72, eenheid: euro}
+      fouten:
+        - antwoord: 96000.0
+          uitleg: |-
+            De schuld daalt niet evenredig met de tijd: in het begin is een groot deel van elke betaling rente.
+    - opgave: |-
+        Lening van \eur 9000 over 6 jaar, jaarlijks afgelost, aan 5\,\% per jaar. Restschuld na 4 jaar?
+      antwoord: |-
+        $a \approx 1773{,}16$, nog $2$ betalingen: $S_{4} = a \cdot \frac{1 - u^{-2}}{i} \approx 3297{,}03$ euro
+      nakijken: {getal: 3297.03, tol: 0.02, eenheid: euro}
+    - opgave: |-
+        Lening van \eur 52\,000 over 10 jaar, per trimester afgelost, aan 3,8\,\% per jaar. Restschuld na 6 jaar?
+      antwoord: |-
+        $a \approx 1564{,}74$, nog $16$ betalingen: $S_{24} = a \cdot \frac{1 - u^{-16}}{i} \approx 23\,149{,}62$ euro
+      nakijken: {getal: 23149.62, tol: 0.08, eenheid: euro}
+
+- id: b3-vast
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vast aflossingsdeel
+  sectie: 4
+  tags: [vast aflossingsdeel, totale rente]
+  opgave: |-
+    Een lening van \eur 16\,800 wordt in 6 jaar afgelost met een vast aflossingsdeel, op het einde van elk jaar, aan 3,75\,\% per jaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is het aflossingsdeel?
+      antwoord: |-
+        $\frac{16\,800}{6} = 2800$ euro
+      nakijken: {getal: 2800.0, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de eerste betaling?
+      antwoord: |-
+        $2800 + 0{,}0375 \cdot 16\,800 = 2800 + 630 = 3430$ euro
+      nakijken: {getal: 3430.0, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de derde betaling?
+      antwoord: |-
+        de schuld is nog $11\,200$: $2800 + 0{,}0375 \cdot 11\,200 = 3220$ euro
+      nakijken: {getal: 3220.0, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de laatste betaling?
+      antwoord: |-
+        $2800 + 0{,}0375 \cdot 2800 = 2905$ euro
+      nakijken: {getal: 2905.0, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel rente betaal je in totaal?
+      antwoord: |-
+        $0{,}0375 \cdot 16\,800 \cdot \frac{7}{2} = 2205$ euro
+      nakijken: {getal: 2205.0, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 1890
+          uitleg: |-
+            De rentedelen vormen een rekenkundige rij van $i\,B$ tot $i\,\frac Bn$: hun som is $i\,B \cdot \frac{n + 1}{2}$, niet $i\,B \cdot \frac n2$.
+
+- id: b3-soorten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vast aflossingsdeel
+  sectie: 4
+  tags: [vast aflossingsdeel, vaste annuïteit, waar of niet waar]
+  opgave: |-
+    Een lening $B$ wordt in $n \geqslant 2$ periodes afgelost aan een rentevoet $i > 0$, met een vaste annuïteit of met een vast aflossingsdeel. Waar of niet waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De eerste betaling is groter bij een vast aflossingsdeel.
+      antwoord: |-
+        waar: $\frac Bn + i\,B$ is meer dan de annuïteit, want $A_1 < \frac Bn$
+      nakijken: {waar: true}
+    - opgave: |-
+        De laatste betaling is groter bij een vast aflossingsdeel.
+      antwoord: |-
+        niet waar: $\frac Bn\,(1 + i)$ is minder dan de annuïteit $a = u\,A_n$, want $A_n > \frac Bn$
+      nakijken: {waar: false}
+    - opgave: |-
+        De totale rente is kleiner bij een vast aflossingsdeel.
+      antwoord: |-
+        waar: de schuld daalt sneller, dus staat er minder open
+      nakijken: {waar: true}
+    - opgave: |-
+        Na de helft van de looptijd is de restschuld bij beide even groot.
+      antwoord: |-
+        niet waar: bij een vaste annuïteit staat dan nog meer dan de helft open
+      nakijken: {waar: false}
+
+- id: b3-looptijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Looptijd
+  sectie: 2
+  tags: [looptijd, laatste betaling]
+  opgave: |-
+    Je leent en betaalt een vast bedrag op het einde van elke maand. Hoeveel betalingen zijn er nodig, en hoeveel is de laatste, kleinere betaling? Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \eur 8500 aan 6,2\,\% per jaar, met \eur 250 per maand.
+      antwoord: |-
+        $n \approx 37{,}38$: 38 betalingen, 37 keer 250 euro en op het einde $94{,}73$ euro
+      nakijken: {getallen: [38, 94.73], tol: 0.02}
+    - opgave: |-
+        \eur 27\,000 aan 4,1\,\% per jaar, met \eur 450 per maand.
+      antwoord: |-
+        $n \approx 67{,}11$: 68 betalingen, 67 keer 450 euro en op het einde $47{,}59$ euro
+      nakijken: {getallen: [68, 47.59], tol: 0.02}
+    - opgave: |-
+        \eur 140\,000 aan 3,7\,\% per jaar, met \eur 920 per maand.
+      antwoord: |-
+        $n \approx 204{,}39$: 205 betalingen, 204 keer 920 euro en op het einde $362{,}98$ euro
+      nakijken: {getallen: [205, 362.98], tol: 0.02}
+
+- id: b3-aflezen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aflossingstabel
+  sectie: 3
+  tags: [aflezen, aflossingstabel, rentevoet]
+  opgave: |-
+    Het begin van de aflossingstabel van een lening met een vaste maandlast, op het einde van elke maand, in 48 maanden:
+
+    \smallskip
+    {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|c|r|r|r|r|}\hline
+    maand $k$ & termijnbedrag & rentedeel $R_k$ & aflossingsdeel $A_k$ & restschuld $S_k$ \\\hline
+    0 & & & & 16\,000,00,00 \\\hline
+    1 & 373,21 & 75,35 & 297,86 & 15\,702,14 \\\hline
+    2 & 373,21 & 73,95 & 299,26 & 15\,402,88 \\\hline
+    \end{tabular}}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de maandrente uit de tabel, in procent op drie decimalen.
+      antwoord: |-
+        $\im = \frac{R_1}{S_0} = \frac{75{,}35}{16\,000} \approx 0{,}471\,\%$
+      nakijken: {getal: 0.471, tol: 0.001, eenheid: '%'}
+    - opgave: |-
+        Welke jaarrente hoort erbij, in procent op twee decimalen?
+      antwoord: |-
+        $(1 + \im)^{12} - 1 \approx 5{,}80\,\%$
+      nakijken: {getal: 5.8, tol: 0.01, eenheid: '%'}
+    - opgave: |-
+        Bereken $A_{12}$ zonder de tabel verder in te vullen. Rond af op de cent.
+      antwoord: |-
+        $A_{12} = A_1\,\um^{11} \approx 313{,}66$ euro
+      nakijken: {getal: 313.66, tol: 0.05, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de restschuld na 24 maanden, de helft van de looptijd? Rond af op de cent.
+      antwoord: |-
+        $S_{24} = a \cdot \frac{1 - \um^{-24}}{\im} \approx 8450{,}57$ euro, meer dan de helft
+      nakijken: {getal: 8450.57, tol: 0.2, eenheid: euro}
+      fouten:
+        - antwoord: 8000
+          uitleg: |-
+            Na de helft van de looptijd is minder dan de helft afgelost: de eerste betalingen zijn voor een groot deel rente.
+
+- id: b3-factor-terug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aflossingsdelen en restschuld
+  sectie: 3
+  tags: [aflossingsdeel, factor u, rentevoet]
+  opgave: |-
+    Twee aflossingsdelen van een lening met vaste annuïteit zijn gegeven. Welke rentevoet hoort erbij?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Jaarlijkse betalingen, $A_6 = 2500$ euro en $A_7 = 2585$ euro. Geef de rentevoet per jaar in procent.
+      antwoord: |-
+        $u = \frac{A_7}{A_6} = 1{,}034$: $i = 3{,}4\,\%$
+      nakijken: {getal: 3.4, tol: 0.001, eenheid: '%'}
+    - opgave: |-
+        Maandelijkse betalingen, $A_1 = 600$ euro en $A_{13} = 625{,}26$ euro. Geef de jaarrente in procent op twee decimalen.
+      antwoord: |-
+        $\um^{12} = \frac{625{,}26}{600}$, en $\um^{12} = 1 + i$: $i \approx 4{,}21\,\%$
+      nakijken: {getal: 4.21, tol: 0.01, eenheid: '%'}
+
+- id: b3-rekenblad
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aflossingstabel
+  sectie: 3
+  tags: [rekenblad, aflossingstabel, meerkeuze]
+  opgave: |-
+    Een rekenblad bevat de aflossingstabel van een lening met een vaste maandlast. De maandrente staat in H1 en de maandlast in H2. Kolom A bevat het nummer van de maand, kolom B de restschuld op het einde van de maand, kolom C het rentedeel en kolom D het aflossingsdeel. Rij 2 is maand 0, met het geleende bedrag in B2.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke formule hoort in C3, het rentedeel van maand 1?
+      antwoord: |-
+        (B): rente op de restschuld van de vorige maand
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{=H1*B2}
+            - |-
+              \texttt{=\$H\$1*B2}
+            - |-
+              \texttt{=\$H\$1*B3}
+            - |-
+              \texttt{=\$H\$1*\$B\$2}
+    - opgave: |-
+        Welke formule hoort in D3, het aflossingsdeel?
+      antwoord: |-
+        (A): de maandlast min het rentedeel
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              \texttt{=\$H\$2-C3}
+            - |-
+              \texttt{=H2-C3}
+            - |-
+              \texttt{=C3-\$H\$2}
+            - |-
+              \texttt{=\$H\$2-\$C\$3}
+    - opgave: |-
+        Welke formule hoort in B3, de restschuld?
+      antwoord: |-
+        (A): de vorige restschuld min het aflossingsdeel
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              \texttt{=B2-D3}
+            - |-
+              \texttt{=B2-C3}
+            - |-
+              \texttt{=B2-\$H\$2}
+            - |-
+              \texttt{=B2+D3}
+    - opgave: |-
+        Je kopieert rij 3 naar beneden voor een looptijd van 120 maanden. Op welke rij staat de laatste maand?
+      antwoord: |-
+        rij 2 is maand 0, dus maand 120 staat op rij 122
+      nakijken: {getal: 122}
+      fouten:
+        - antwoord: 121
+          uitleg: |-
+            Rij 2 is maand 0, niet maand 1: maand $k$ staat op rij $k + 2$.
+
+- id: b3-vast-maand
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vast aflossingsdeel
+  sectie: 4
+  tags: [vast aflossingsdeel, totale rente, context]
+  opgave: |-
+    Een renovatielening van \eur 36\,000 wordt in 10 jaar afgelost met een vast aflossingsdeel, op het einde van elke maand, aan 3,9\,\% per jaar (gelijkwaardige maandrente). Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is het aflossingsdeel per maand?
+      antwoord: |-
+        $\frac{36\,000}{120} = 300$ euro
+      nakijken: {getal: 300.0, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de eerste maandlast?
+      antwoord: |-
+        $\im \approx 0{,}003\,193$: $300 + 36\,000\,\im \approx 414{,}96$ euro
+      nakijken: {getal: 414.96, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de maandlast van maand 61?
+      antwoord: |-
+        na 60 maanden is de schuld nog $18\,000$: $300 + 18\,000\,\im \approx 357{,}48$ euro
+      nakijken: {getal: 357.48, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel rente betaal je in totaal?
+      antwoord: |-
+        $\im \cdot 36\,000 \cdot \frac{121}{2} \approx 6955{,}04$ euro
+      nakijken: {getal: 6955.04, tol: 0.02, eenheid: euro}
+
+- id: b3-auto
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vervroegd terugbetalen
+  sectie: 5
+  tags: [vervroegd terugbetalen, restschuld, context]
+  opgave: |-
+    Ilias leent \eur 21\,000 voor een wagen, over 5 jaar, met maandelijkse betalingen op het einde van de maand en een JKP van 4,9\,\% (zonder kosten). Na 3 jaar, net na de 36ste betaling, wil hij alles terugbetalen. De vergoeding is 0,5\,\% van het bedrag dat hij vervroegd terugbetaalt. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is de maandlast?
+      antwoord: |-
+        $\im = 1{,}049^{\frac1{12}} - 1$: $a \approx 394{,}31$ euro
+      nakijken: {getal: 394.31, tol: 0.01, eenheid: euro}
+      sectie: 2
+    - opgave: |-
+        Hoeveel is de restschuld na 36 betalingen?
+      antwoord: |-
+        nog 24 betalingen: $S_{36} = a \cdot \frac{1 - \um^{-24}}{\im} \approx 9006{,}86$ euro
+      nakijken: {getal: 9006.86, tol: 0.1, eenheid: euro}
+      sectie: 3
+    - opgave: |-
+        Hoeveel is de vergoeding?
+      antwoord: |-
+        $0{,}005 \cdot 9006{,}86 \approx 45{,}03$ euro
+      nakijken: {getal: 45.03, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel betaalt hij in totaal na 3 jaar?
+      antwoord: |-
+        $9006{,}86 + 45{,}03 \approx 9051{,}89$ euro
+      nakijken: {getal: 9051.89, tol: 0.1, eenheid: euro}
+    - opgave: |-
+        Hoeveel spaart hij uit, vergeleken met de 24 betalingen die nog zouden komen?
+      antwoord: |-
+        $24 \cdot 394{,}31 - 9051{,}89 \approx 411{,}55$ euro
+      nakijken: {getal: 411.55, tol: 0.2, eenheid: euro}
+
+- id: b3-hypotheek
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vervroegd terugbetalen
+  sectie: 5
+  tags: [vervroegd terugbetalen, wederbeleggingsvergoeding, context]
+  opgave: |-
+    Een gezin heeft een hypothecaire lening van \eur 245\,000 over 25 jaar aan 3,15\,\% per jaar, met een vaste maandlast op het einde van elke maand. Na 12 jaar, net na de 144ste betaling, betalen ze alles terug. De wederbeleggingsvergoeding is drie maanden rente op de restschuld ($3\,\im$ keer de restschuld). Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is de restschuld?
+      antwoord: |-
+        $a \approx 1175{,}30$, nog 156 betalingen: $S_{144} \approx 150\,694{,}66$ euro
+      nakijken: {getal: 150694.66, tol: 0.2, eenheid: euro}
+    - opgave: |-
+        Hoeveel is de vergoeding?
+      antwoord: |-
+        $3 \cdot \im \cdot S_{144} \approx 1169{,}92$ euro
+      nakijken: {getal: 1169.92, tol: 0.05, eenheid: euro}
+
+- id: b3-waar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar. De rentevoet is telkens positief.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij een vaste annuïteit daalt het rentedeel elke periode.
+      antwoord: |-
+        waar: de restschuld daalt, en het rentedeel is $i$ keer de restschuld
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Het termijnbedrag van een lening die ooit afgelost wordt, is groter dan $B\,i$.
+      antwoord: |-
+        waar: anders blijft er na de rente niets over om af te lossen
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Als je de looptijd van een lening verdubbelt, halveert de totale rente.
+      antwoord: |-
+        niet waar: de maandlast daalt, maar je betaalt langer rente, en de totale rente stijgt
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Na de helft van de looptijd van een lening met vast aflossingsdeel is precies de helft van de schuld afgelost.
+      antwoord: |-
+        waar: de schuld daalt elke periode met $\frac Bn$
+      nakijken: {waar: true}
+      sectie: 4
+    - opgave: |-
+        De som van alle aflossingsdelen is gelijk aan het geleende bedrag.
+      antwoord: |-
+        waar: de schuld daalt van $B$ tot 0, telkens met het aflossingsdeel
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Wie \eur 20\,000 leent aan 4\,\% per jaar en \eur 100 per maand terugbetaalt, heeft na 200 maanden alles terugbetaald.
+      antwoord: |-
+        niet waar: $200 \cdot 100 = 20\,000$ betaalt alleen het geleende bedrag terug; met de rente zijn er $n \approx 325{,}4$, dus 326 betalingen nodig
+      nakijken: {waar: false}
+      sectie: 2
+
+- id: b3-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en geef het juiste antwoord. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Maandlast van een lening van \eur 14\,000 over 4 jaar aan 6\,\% per jaar: $\frac{14\,000 \cdot 0{,}06}{1 - 1{,}06^{-48}} \approx 894{,}57$ euro.
+      antwoord: |-
+        Met 48 maanden hoort een maandrente: $\im = 1{,}06^{\frac1{12}} - 1$, en $a \approx 327{,}77$ euro.
+      nakijken: {getal: 327.77, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 894.57
+          uitleg: |-
+            Dat is de jaarlast van een lening over 48 jaar. Reken met de maandrente.
+      sectie: 2
+    - opgave: |-
+        Hoeveel kun je lenen met 60 betalingen van \eur 320 op het einde van de maand, aan 5,4\,\% per jaar? Iemand rekent $60 \cdot 320 = 19\,200$ euro.
+      antwoord: |-
+        Dat vergeet de rente: neem de beginwaarde, $320 \cdot \frac{1 - \um^{-60}}{\im} \approx 16\,846{,}06$ euro.
+      nakijken: {getal: 16846.06, tol: 0.02, eenheid: euro}
+      fouten:
+        - antwoord: 19200
+          uitleg: |-
+            Een betaling later is vandaag minder waard: je kunt minder lenen dan de som van de betalingen.
+      sectie: 1
+    - opgave: |-
+        De totale rente van een lening van \eur 9000 aan 5\,\% per jaar, in 3 jaar maandelijks afgelost: $9000 \cdot 0{,}05 \cdot 3 = 1350$ euro. Reken met de maandlast afgerond op de cent.
+      antwoord: |-
+        Zo betaal je rente op de volledige lening, terwijl de schuld daalt. Juist: $a \approx 269{,}29$ en $36\,a - 9000 \approx 694{,}44$ euro.
+      nakijken: {getal: 694.44, tol: 0.19, eenheid: euro}
+      fouten:
+        - antwoord: 1350
+          uitleg: |-
+            Na elke betaling is de schuld kleiner, dus ook de rente: de totale rente is $n\,a - B$.
+      sectie: 2
+    - opgave: |-
+        De totale rente van een lening van \eur 12\,500 in 5 jaar met een vast aflossingsdeel (jaarlijks), aan 4,2\,\% per jaar: $0{,}042 \cdot 12\,500 \cdot \frac52 = 1312{,}50$ euro.
+      antwoord: |-
+        De factor is $\frac{n + 1}{2} = 3$: $0{,}042 \cdot 12\,500 \cdot 3 = 1575$ euro.
+      nakijken: {getal: 1575.0, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 1312.5
+          uitleg: |-
+            De rentedelen gaan van $i\,B$ tot $i\,\frac Bn$: hun gemiddelde is $i\,B\,\frac{n+1}{2n}$, dus de som $i\,B\,\frac{n+1}{2}$.
+      sectie: 4
+    - opgave: |-
+        Restschuld na 1 jaar van een lening van \eur 30\,000 over 10 jaar, maandelijks afgelost aan 3\,\% per jaar: \textit{na een tiende van de looptijd is een tiende afgelost, dus nog 27\,000 euro.}
+      antwoord: |-
+        Bij een vaste annuïteit is in het begin minder afgelost: $S_{12} = a \cdot \frac{1 - \um^{-108}}{\im} \approx 27\,383{,}08$ euro.
+      nakijken: {getal: 27383.08, tol: 0.05, eenheid: euro}
+      fouten:
+        - antwoord: 27000
+          uitleg: |-
+            Dat geldt bij een vast aflossingsdeel. Bij een vaste annuïteit zijn de eerste aflossingsdelen kleiner.
+      sectie: 3
+
+- id: b3-leasing
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [leasing, beginwaarde, context]
+  opgave: |-
+    Een bedrijf least een bestelwagen van \eur 32\,000. Het betaalt 48 keer een vast bedrag op het einde van de maand, en op het einde koopt het de wagen voor de restwaarde van \eur 9000. De leasemaatschappij rekent met 5,6\,\% per jaar. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de restwaarde vandaag waard?
+      antwoord: |-
+        $9000 \cdot 1{,}056^{-4} \approx 7237{,}47$ euro
+      nakijken: {getal: 7237.47, tol: 0.02, eenheid: euro}
+      sectie: 1
+    - opgave: |-
+        Bereken de maandelijkse betaling: de 48 betalingen moeten samen vandaag de prijs min de beginwaarde van de restwaarde waard zijn.
+      antwoord: |-
+        $a = \frac{(32\,000 - 7237{,}47)\,\im}{1 - \um^{-48}} \approx 575{,}45$ euro
+      nakijken: {getal: 575.45, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 534.49
+          uitleg: |-
+            De restwaarde betaal je pas over 4 jaar: trek haar beginwaarde af, niet 9000 euro.
+      sectie: 2
+    - opgave: |-
+        Hoeveel betaalt het bedrijf in totaal, met de restwaarde? Reken met de maandlast afgerond op de cent.
+      antwoord: |-
+        $48 \cdot 575{,}45 + 9000 \approx 36\,621{,}60$ euro
+      nakijken: {getal: 36621.6, tol: 0.25, eenheid: euro}
+      sectie: 2
+
+- id: b3-afbetaling
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [prenumerando, beginwaarde, denkopgave]
+  opgave: |-
+    Een winkel verkoopt een wasmachine van \eur 899 op afbetaling: 12 gelijke maandelijkse betalingen, de eerste bij de aankoop, aan 0,65\,\% per maand.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Is dat een prenumerando of een postnumerando annuïteit?
+      antwoord: |-
+        (A) prenumerando: de eerste betaling valt op tijdstip 0
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              prenumerando
+            - |-
+              postnumerando
+    - opgave: |-
+        Toon aan dat ${a\,u \cdot \frac{1 - u^{-n}}{i}}$ de beginwaarde is van $n$ prenumerando betalingen $a$.
+      antwoord: |-
+        $a + a\,u^{-1} + \cdots + a\,u^{-(n-1)} = u\,(a\,u^{-1} + \cdots + a\,u^{-n})$: $u$ keer de postnumerando beginwaarde
+    - opgave: |-
+        Bereken de maandelijkse betaling.
+      antwoord: |-
+        $a = \frac{899 \cdot 0{,}0065}{1{,}0065\,(1 - 1{,}0065^{-12})} \approx 77{,}61$ euro
+      nakijken: {getal: 77.61, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 78.12
+          uitleg: |-
+            Dat is postnumerando. Hier valt de eerste betaling bij de aankoop: deel nog door $u$.
+
+- id: b3-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave]
+  opgave: |-
+    Los op en verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat bij een vaste annuïteit $S_k = B \cdot \dfrac{u^n - u^k}{u^n - 1}$.
+      antwoord: |-
+        vul $a = \frac{B\,i}{1 - u^{-n}} = \frac{B\,i\,u^n}{u^n - 1}$ in $S_k = a\,\frac{1 - u^{-(n-k)}}{i}$ in: $S_k = B\,\frac{u^n - u^k}{u^n - 1}$
+      sectie: 3
+    - opgave: |-
+        Een lening over 20 jaar, maandelijks afgelost aan 3,5\,\% per jaar. Welk deel van de totale rente betaal je in de eerste helft van de looptijd? Geef het in procent op één decimaal.
+      antwoord: |-
+        rente in de eerste 120 maanden: $120\,a - (B - S_{120})$; totaal: $240\,a - B$. Het aandeel is ongeveer $72{,}1\,\%$ (voor elke $B$)
+      nakijken: {getal: 72.1, tol: 0.05, eenheid: '%'}
+      sectie: 3
+    - opgave: |-
+        Bij welke jaarrente is de maandlast van een lening over 20 jaar precies het dubbele van $\frac{B}{240}$? Geef ze in procent op twee decimalen.
+      antwoord: |-
+        zoek $\im$ met $\frac{\im}{1 - \um^{-240}} = \frac{2}{240}$ (tabel): per jaar ongeveer $8{,}25\,\%$
+      nakijken: {getal: 8.25, tol: 0.01, eenheid: '%'}
+      sectie: 2
+    - opgave: |-
+        Een kredietgever biedt \eur 21\,500, terug te betalen met 48 maandlasten van \eur 500 op het einde van de maand. Welk JKP is dat? Sluit de maandrente in met een tabel, en geef het JKP in procent op twee decimalen.
+      antwoord: |-
+        zoek $\im$ met $500 \cdot \frac{1 - \um^{-48}}{\im} = 21\,500$: $\im \approx 0{,}458\,\%$, JKP $\approx 5{,}64\,\%$
+      nakijken: {getal: 5.64, tol: 0.01, eenheid: '%'}
+      sectie: 2
+    - opgave: |-
+        Een lening van \eur 120\,000 over 20 jaar aan 3,4\,\% per jaar, maandelijks. Je betaalt elke maand \eur 100 meer dan de maandlast. Na hoeveel betalingen is de lening afgelost (de laatste mag kleiner zijn)?
+      antwoord: |-
+        $a \approx 686{,}62$; met $786{,}62$ per maand is $n \approx 199{,}01$: 200 betalingen
+      nakijken: {getal: 200}
+      sectie: 2

@@ -4,6 +4,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 ## 21 dec 2026
 
+- **Oefenbundel van Financiële algebra (3de graad, pakket 4)**, 21 dec 2026: 304 deelvragen in `cursussen/Financiële algebra/oefenbundel/` (90/80/89 en Gemengd 45; niveau 144/133/27), in het schema voor online, met `nakijken` bij 296 deelvragen.
 - **Oefenbundel van Lineair programmeren (3de graad, pakket 4)**, 21 dec 2026: 311 deelvragen in `cursussen/Lineair programmeren/oefenbundel/` (92/92/77 en Gemengd 50; niveau 146/134/31), in het schema voor online, met `nakijken` bij 299 deelvragen.
 - **Oefenbundel van Numerieke methodes (3de graad, pakket 4)**, 21 dec 2026: 399 deelvragen in `cursussen/Numerieke methodes/oefenbundel/` (88/93/76/93 en Gemengd 49; niveau 221/146/32), in het schema voor online, met `nakijken` bij 374 deelvragen.
 - **Oefenbundel van Eigenwaarden en eigenvectoren (3de graad, pakket 4)**, 21 dec 2026: 321 deelvragen in `cursussen/Eigenwaarden en eigenvectoren/oefenbundel/` (101/87/88 en Gemengd 45; niveau 156/145/20), in het schema voor online, met `nakijken` bij 307 deelvragen.
