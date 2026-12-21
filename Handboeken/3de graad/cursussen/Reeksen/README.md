@@ -25,6 +25,23 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel.** Handboek 62 pagina's (ongewijzigd), leerkrachtenversie 66, zelfstudie 72. Het onderdeel over Lagrange blijft samen op één pagina (`\needspace`). Logs zonder `!`, `undefined`, `??` of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
 - **Nagerekend** (script in de scratchpad, niet in de repo): alle 390 antwoorden en de 32 voorbeelden nagelopen; 191 controles met SymPy en Python dekken alle berekenbare antwoorden, de getallen in theorie en voorbeelden en de coördinaten van de figuren (sommen van reeksen, partieelsommen, limieten, integralen, Taylorveeltermen, binomiaalcoëfficiënten, restafschattingen, afrondingen strikt, de tabel met $s_n$ van de harmonische reeks, $s_{12\,366}$ en $s_{12\,367}$, $\pi$ met Machin). De bewijsopgaven zijn met de hand nagelezen. Fouten: zie hierboven (*Terug* van H3, het aantal termen voor $\pi$, `h3-o5` c, twee figuren); geen fout antwoord in de oplossingen.
 
+## Oefenbundel
+
+Eerste versie (21 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags` (in Gemengd `hoofdstukken`), en 345 van de 363 deelvragen hebben `nakijken`. Open blijven de bewijzen en de uitleg. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Aantal | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-oneindige-sommen.yaml` | 100 | 56/37/7 | 12 |
+| `02-convergentiekenmerken.yaml` | 108 | 57/45/6 | 15 |
+| `03-taylorreeksen.yaml` | 106 | 54/46/6 | 18 |
+| `gemengd.yaml` | 49 | 25/21/3 | 10 |
+| **Totaal** | **363** | **192/149/22** | |
+
+- **Soorten:** partieelsommen en termen uit $s_n$, sommen van meetkundige en telescoperende reeksen en met de rekenregels (door elkaar), partieelbreuken, repeterende decimalen, de test met de termen (meerkeuze), de harmonische reeks, convergent of divergent met elk kenmerk (door elkaar, meerkeuze), $L$ berekenen voor het quotiënt- en het wortelkenmerk, het integraalkenmerk, de rest afschatten (Leibniz, integraal, restterm van Lagrange) en het aantal termen, absoluut of voorwaardelijk convergent, welk kenmerk werkt het snelst, coëfficiënten en Taylorveeltermen (door elkaar), benaderen met een veelterm, een grafiek met haar $T_2$ (figuur), de stelling van Lagrange, gekende reeksen herkennen, substitueren, de logaritme, de binomiaalreeks en binomiaalcoëfficiënten, de boogtangens en $\pi$, convergentie-intervallen (meerkeuze met de randpunten), limieten met reeksen, parameters, contexten (giften, robotstofzuiger, kikker, geneesmiddel, driehoek van Sierpiński, boom, verzamelalbum, toren van kubussen, valversnelling op hoogte, boei achter de horizon), klassieke fouten, waar of niet waar en denkopgaven. Gemengd laat de soort reeks herkennen, mengt sommen en kenmerken, vergelijkt termen met het begin van een Taylorreeks, en vraagt convergentie-interval en som samen.
+- **Nagerekend met een script** (scratchpad, niet in de repo): elke som, limiet, coëfficiënt en Taylorveelterm met SymPy (exact of op 30 cijfers), elk oordeel convergent/divergent met `Sum.is_convergent` van SymPy (57) of met een eigen controle van de limiet of het dalen (11), elk aantal termen door de afschatting term per term te doorlopen, alle afgeronde getallen in de antwoordtekst tegen het getal in `nakijken`, en elk `nakijken` tegen het antwoord met de functies van `Opmaak/controleer-bank.py` (889 controles).
+- **Overlap met het boek:** gecontroleerd met een script op formules (hoofdstukken en `oefeningen/*.yaml`); twee opgaven die te dicht bij het boek lagen, zijn vervangen (een dominostapel naar het voorbeeld van de boekenstapel, en een uitspraak over $\sum u_n^2$ uit `h2`). Wat overblijft, is notatie en algemene vormen ($\int_1^{+\infty} f(x)\,\mathrm dx$, $\tfrac{f^{(k)}(0)}{k!}$, $\sum a_n x^n$, de restterm van Lagrange, de reeksen van $\ln(1 + x)$ en $\operatorname{bgtan} x$).
+- **Onzeker:** de straal van de aarde (6371 km) en de formule voor het verzamelalbum (gemiddeld $n\,s_n$ zakjes, in de opgave gegeven) komen uit het geheugen; de bij tussen twee fietsers is een bekend raadsel, met eigen getallen; de constanten van het geneesmiddel zijn bedacht.
+
 ## Na te kijken
 
 - **Nalezen door een leerkracht**, met eerst de open feedback op axiomath.be (skill `feedback-verwerken`).
