@@ -2,6 +2,7 @@
 
 - id: h3-start-1
   soort: start
+  tags: [voorkennis, gauss-jordan, afronden]
   opgave: |-
     \blokkop{Opwarmer}\quad Bereken of beantwoord.
   lijst: enumerate
@@ -10,18 +11,21 @@
         Los op met de methode van Gauss-Jordan: $\begin{cases} 4x + y = 9 \\ x + 3y = 5 \end{cases}$
       antwoord: |-
         $(2, 1)$
+      nakijken: {getallen: [2, 1]}
       uitwerking: |-
         $\begin{pmatrix} 4 & 1 & 9 \\ 1 & 3 & 5 \end{pmatrix}$: wissel de rijen, $R_2 - 4R_1$ geeft $-11y = -11$, dus $y = 1$ en $x = 5 - 3 = 2$.
     - opgave: |-
         $\det \begin{pmatrix} 2 & 3 \\ 2{,}02 & 3 \end{pmatrix}$
       antwoord: |-
         $-0{,}06$
+      nakijken: {getal: -0.06}
       uitwerking: |-
         $2 \cdot 3 - 3 \cdot 2{,}02 = 6 - 6{,}06 = -0{,}06$.
     - opgave: |-
         $\begin{pmatrix} 0 & -\frac14 \\ -\frac13 & 0 \end{pmatrix} \begin{pmatrix} 4 \\ 6 \end{pmatrix}$
       antwoord: |-
         $\begin{pmatrix} -1{,}5 \\ -\frac43 \end{pmatrix}$
+      nakijken: {getallen: [-1.5, -1.3333], tol: 0.001}
       uitwerking: |-
         Rij maal kolom: $0 \cdot 4 - \frac14 \cdot 6 = -1{,}5$ en $-\frac13 \cdot 4 + 0 \cdot 6 = -\frac43$.
     - opgave: |-
@@ -33,6 +37,7 @@
 
 - id: h3-verken
   soort: start
+  tags: [gauss-seidel]
   opgave: |-
     \blokkop{Verken}\quad Twee getallen $x$ en $y$ voldoen aan: $x$ is het gemiddelde van 10 en $y$, en $y$ is het gemiddelde van $x$ en 4.
   lijst: enumerate
@@ -47,6 +52,7 @@
         Gok $y = 0$. Bereken $x$ met de eerste vergelijking, daarna $y$ met die nieuwe $x$, daarna weer $x$, enzovoort. Doe drie rondes.
       antwoord: |-
         $(5;\ 4{,}5)$, $(7{,}25;\ 5{,}625)$, $(7{,}8125;\ 5{,}906)$
+      nakijken: {getallen: [5, 4.5, 7.25, 5.625, 7.8125, 5.906], tol: 0.001}
       uitwerking: |-
         $x = \frac{10 + 0}{2} = 5$, $y = \frac{5 + 4}{2} = 4{,}5$; $x = 7{,}25$, $y = 5{,}625$; $x = 7{,}8125$, $y \approx 5{,}906$.
     - opgave: |-
@@ -58,6 +64,8 @@
 
 - id: h3-ops
   soort: kort
+  sectie: 1
+  tags: [rekenwerk]
   opgave: |-
     Een computer doet $10^9$ vermenigvuldigingen per seconde. Hoe lang duurt ongeveer
   lijst: enumerate
@@ -66,6 +74,7 @@
         Gauss-Jordan voor een stelsel met 10\,000 onbekenden (ongeveer $n^3$ vermenigvuldigingen)?
       antwoord: |-
         ongeveer 17 minuten
+      nakijken: {eenheid: min, getal: 17, tol: 1.0}
       uitwerking: |-
         $(10^4)^3 = 10^{12}$ vermenigvuldigingen, dus $10^3$ seconden, ongeveer 17 minuten.
     - opgave: |-
@@ -77,6 +86,8 @@
 
 - id: h3-spil
   soort: kort
+  sectie: 1
+  tags: [spilkeuze, afronden]
   opgave: |-
     Los $\begin{cases} 0{,}0003\,x + y = 1 \\ 3x + y = 4 \end{cases}$ op met Gauss-Jordan, met elk tussenresultaat afgerond op drie beduidende cijfers.
   lijst: enumerate
@@ -96,6 +107,8 @@
 
 - id: h3-conditie
   soort: kort
+  sectie: 1
+  tags: [slecht geconditioneerd, determinant]
   opgave: |-
     Gegeven is $\begin{cases} x + 2y = 3 \\ 1{,}001\,x + 2y = 3{,}001 \end{cases}$
   lijst: enumerate
@@ -104,6 +117,7 @@
         Los het stelsel op. Los het ook op met $3{,}002$ in plaats van $3{,}001$.
       antwoord: |-
         $(1, 1)$; $(2;\ 0{,}5)$
+      nakijken: {getallen: [1, 1, 2, 0.5]}
       uitwerking: |-
         Trek af: $0{,}001\,x = 0{,}001$, dus $x = 1$ en $y = 1$. Met 3,002: $0{,}001\,x = 0{,}002$, dus $x = 2$ en $y = 0{,}5$.
     - opgave: |-
@@ -115,15 +129,20 @@
 
 - id: h3-jacobi
   soort: kort
+  sectie: 2
+  tags: [jacobi]
   opgave: |-
     Pas twee stappen van de methode van Jacobi toe vanaf $(0, 0)$ op $\begin{cases} 5x - y = 9 \\ x + 4y = 6 \end{cases}$. De oplossing is $(2, 1)$.
   antwoord: |-
     $(1{,}8;\ 1{,}5)$; $(2{,}1;\ 1{,}05)$
+  nakijken: {getallen: [1.8, 1.5, 2.1, 1.05]}
   uitwerking: |-
     $x = \frac{9 + y}{5}$ en $y = \frac{6 - x}{4}$. Stap 1: $x = 1{,}8$, $y = 1{,}5$. Stap 2: $x = \frac{9 + 1{,}5}{5} = 2{,}1$ en $y = \frac{6 - 1{,}8}{4} = 1{,}05$.
 
 - id: h3-gs
   soort: kort
+  sectie: 3
+  tags: [gauss-seidel]
   opgave: |-
     Los op met de methode van Gauss-Seidel vanaf 0.
   lijst: enumerate
@@ -132,17 +151,21 @@
         Twee stappen voor het stelsel van oefening \ref{oef:h3-jacobi}. Vergelijk met Jacobi.
       antwoord: |-
         $(1{,}8;\ 1{,}05)$; $(2{,}01;\ 0{,}9975)$
+      nakijken: {getallen: [1.8, 1.05, 2.01, 0.9975]}
       uitwerking: |-
         $x = \frac{9 + 0}{5} = 1{,}8$, $y = \frac{6 - 1{,}8}{4} = 1{,}05$; $x = \frac{9 + 1{,}05}{5} = 2{,}01$, $y = \frac{6 - 2{,}01}{4} = 0{,}9975$. De grootste fout na twee stappen is 0,01, tegen 0,1 bij Jacobi.
     - opgave: |-
         Een plaat heeft boven 80\,°C en links, rechts en onderaan 20\,°C, met vier punten binnenin zoals in voorbeeld \ref{vb:h3-terug}. Stel het stelsel op, en doe één stap Gauss-Seidel.
       antwoord: |-
         $(25;\ 31{,}25;\ 16{,}25;\ 21{,}875)$
+      nakijken: {getallen: [25, 31.25, 16.25, 21.875], tol: 0.01}
       uitwerking: |-
         $T_1 = \frac14(100 + T_2 + T_3)$, $T_2 = \frac14(100 + T_1 + T_4)$, $T_3 = \frac14(40 + T_1 + T_4)$, $T_4 = \frac14(40 + T_2 + T_3)$. Vanaf 0: $T_1 = 25$, $T_2 = \frac{125}{4} = 31{,}25$, $T_3 = \frac{65}{4} = 16{,}25$, $T_4 = \frac{87{,}5}{4} = 21{,}875$.
 
 - id: h3-dominant
   soort: kort
+  sectie: 4
+  tags: [diagonaal dominant, herschikken]
   opgave: |-
     Herschik het stelsel zodat het strikt diagonaal dominant is, en geef $q$. Lukt het niet, zeg dan waarom.
   lijst: enumerate
@@ -168,6 +191,8 @@
 
 - id: h3-garantie
   soort: kort
+  sectie: 4
+  tags: [diagonaal dominant, aantal stappen]
   opgave: |-
     Het stelsel $\begin{cases} 10x - 2y + z = 9 \\ x + 8y - 3z = 6 \\ 2x + y + 5z = 8 \end{cases}$ wordt opgelost met Gauss-Seidel vanaf 0. De oplossing ligt in $[-2, 2]$ voor elke onbekende.
   lijst: enumerate
@@ -176,12 +201,14 @@
         Bereken $q$.
       antwoord: |-
         $q = \frac35$
+      nakijken: {getal: 0.6}
       uitwerking: |-
         $\max\bigl(\frac{3}{10}, \frac48, \frac35\bigr) = \frac35$.
     - opgave: |-
         Hoeveel stappen garandeert de stelling voor een fout kleiner dan $10^{-4}$?
       antwoord: |-
         20
+      nakijken: {getal: 20}
       uitwerking: |-
         $E^{(0)} \leqslant 2$, dus volstaat $2 \cdot 0{,}6^k < 10^{-4}$: $k > \frac{\log(5 \cdot 10^{-5})}{\log 0{,}6} \approx 19{,}4$, dus 20 stappen. (In de praktijk zijn er veel minder nodig: de oplossing is $(1, 1, 1)$ en na 6 stappen is de fout al kleiner dan $10^{-4}$.)
 
@@ -190,6 +217,7 @@
   niveau: 1
   thema: |-
     Jacobi en Gauss-Seidel uitvoeren
+  tags: [diagonaal dominant, jacobi, gauss-seidel]
   opgave: |-
     Gegeven is $\begin{cases} 5x + y - z = 12 \\ x - 4y + 2z = -4 \\ -x + y + 3z = -4 \end{cases}$, met oplossing $(2, 1, -1)$.
   lijst: enumerate
@@ -204,6 +232,7 @@
         Doe twee stappen van de methode van Jacobi vanaf $(0, 0, 0)$.
       antwoord: |-
         $(2{,}4;\ 1;\ -1{,}3333)$; $(1{,}9333;\ 0{,}9333;\ -0{,}8667)$
+      nakijken: {getallen: [2.4, 1, -1.3333, 1.9333, 0.9333, -0.8667], tol: 0.001}
       uitwerking: |-
         $x = \frac{12 - y + z}{5}$, $y = \frac{4 + x + 2z}{4}$, $z = \frac{-4 + x - y}{3}$. Stap 1: $(2{,}4;\ 1;\ -1{,}3333)$. Stap 2: $x = \frac{12 - 1 - 1{,}3333}{5} \approx 1{,}9333$, $y = \frac{4 + 2{,}4 - 2{,}6667}{4} \approx 0{,}9333$, $z = \frac{-4 + 2{,}4 - 1}{3} \approx -0{,}8667$.
     - opgave: |-
@@ -218,6 +247,8 @@
   niveau: 1
   thema: |-
     Gauss-Seidel op een figuur
+  sectie: 3
+  tags: [gauss-seidel, grafiek]
   opgave: |-
     Gegeven is $\begin{cases} 5x + 2y = 12 \\ x + 4y = 6 \end{cases}$
   lijst: enumerate
@@ -226,6 +257,7 @@
         Doe drie stappen van de methode van Gauss-Seidel vanaf $(0, 0)$.
       antwoord: |-
         $(2{,}4;\ 0{,}9)$, $(2{,}04;\ 0{,}99)$, $(2{,}004;\ 0{,}999)$
+      nakijken: {getallen: [2.4, 0.9, 2.04, 0.99, 2.004, 0.999]}
       uitwerking: |-
         $x = \frac{12 - 2y}{5}$, $y = \frac{6 - x}{4}$. $(2{,}4;\ 0{,}9)$, $(2{,}04;\ 0{,}99)$, $(2{,}004;\ 0{,}999)$.
     - opgave: |-
@@ -257,6 +289,8 @@
   niveau: 1
   thema: |-
     diagonaal dominant maken
+  sectie: 4
+  tags: [diagonaal dominant, herschikken]
   opgave: |-
     Herschik zo dat het stelsel strikt diagonaal dominant is. Lukt het niet, leg dan uit waarom.
   lijst: enumerate
@@ -285,6 +319,7 @@
   niveau: 1
   thema: |-
     rekenwerk van Gauss-Jordan en Gauss-Seidel
+  tags: [rekenwerk, context]
   opgave: |-
     Een plaat wordt gemodelleerd met $m \times m$ punten binnenin. Een computer doet $10^9$ bewerkingen per seconde.
   lijst: enumerate
@@ -313,6 +348,7 @@
   niveau: 1
   thema: |-
     waar of vals: stelsels
+  tags: [waar of niet waar]
   opgave: |-
     Waar of vals? Verklaar.
   lijst: enumerate
@@ -321,30 +357,35 @@
         Bij exact rekenen geeft Gauss-Jordan na een eindig aantal stappen de exacte oplossing.
       antwoord: |-
         waar
+      nakijken: {waar: true}
       uitwerking: |-
         Het is een directe methode: het aantal rijbewerkingen ligt vast.
     - opgave: |-
         Jacobi en Gauss-Seidel geven na een eindig aantal stappen de exacte oplossing.
       antwoord: |-
         vals
+      nakijken: {waar: false}
       uitwerking: |-
         In het algemeen naderen ze de oplossing alleen: de fout wordt kleiner, maar is na een eindig aantal stappen meestal niet 0.
     - opgave: |-
         Is een stelsel niet strikt diagonaal dominant, dan convergeert Gauss-Seidel niet.
       antwoord: |-
         vals
+      nakijken: {waar: false}
       uitwerking: |-
         De voorwaarde is voldoende, niet nodig. Zie de opdrachten over de staaf en over het stelsel met parameter $a$.
     - opgave: |-
         De volgorde van de vergelijkingen kan bepalen of Gauss-Seidel convergeert.
       antwoord: |-
         waar
+      nakijken: {waar: true}
       uitwerking: |-
         Bij $4x + y = 9$, $x + 3y = 5$ convergeert ze; na het wisselen van de vergelijkingen vliegt de rij weg.
     - opgave: |-
         Met een goede spilkeuze wordt elk stelsel goed geconditioneerd.
       antwoord: |-
         vals
+      nakijken: {waar: false}
       uitwerking: |-
         De conditie is een eigenschap van het stelsel zelf, niet van de methode. Spilkeuze beperkt alleen de afrondingsfouten van het rekenen.
 
@@ -353,6 +394,8 @@
   niveau: 1
   thema: |-
     spilkeuze met afronden
+  sectie: 1
+  tags: [spilkeuze, afronden]
   opgave: |-
     Los $\begin{cases} 0{,}0002\,x + 3y = 3 \\ 2x + y = 3 \end{cases}$ op met Gauss-Jordan, en rond elk tussenresultaat af op drie beduidende cijfers.
   lijst: enumerate
@@ -381,6 +424,8 @@
   niveau: 1
   thema: |-
     een slecht geconditioneerd stelsel herkennen
+  sectie: 1
+  tags: [slecht geconditioneerd]
   opgave: |-
     Gegeven zijn twee stelsels die alleen in één coëfficiënt verschillen:
     \[ \begin{cases} 5x + 7y = 12 \\ 7x + 10y = 17 \end{cases} \qquad \text{en} \qquad \begin{cases} 5x + 7y = 12 \\ 7x + 10{,}1\,y = 17 \end{cases} \]
@@ -390,6 +435,7 @@
         Los beide op.
       antwoord: |-
         $(1, 1)$; $\bigl(\frac{22}{15}, \frac23\bigr) \approx (1{,}467;\ 0{,}667)$
+      nakijken: {getallen: [1, 1, 1.467, 0.667], tol: 0.001}
       uitwerking: |-
         Met de regel van Cramer. Eerste: $\det = 50 - 49 = 1$, $x = 12 \cdot 10 - 7 \cdot 17 = 1$, $y = 5 \cdot 17 - 7 \cdot 12 = 1$. Tweede: $\det = 50{,}5 - 49 = 1{,}5$, $x = \frac{12 \cdot 10{,}1 - 7 \cdot 17}{1{,}5} = \frac{2{,}2}{1{,}5} \approx 1{,}467$ en $y = \frac{5 \cdot 17 - 7 \cdot 12}{1{,}5} = \frac{1}{1{,}5} \approx 0{,}667$.
     - opgave: |-
@@ -410,6 +456,8 @@
   niveau: 2
   thema: |-
     een plaat met symmetrie (context)
+  sectie: 3
+  tags: [context, gauss-seidel]
   opgave: |-
     Een plaat met vier punten binnenin, zoals in voorbeeld \ref{vb:h3-terug}, heeft boven 80\,°C en links, rechts en onderaan 20\,°C.
   lijst: enumerate
@@ -430,6 +478,7 @@
         Gebruik de symmetrie om het stelsel te herleiden tot twee vergelijkingen, en los het exact op.
       antwoord: |-
         $T_1 = T_2 = 42{,}5$; $T_3 = T_4 = 27{,}5$
+      nakijken: {getallen: [42.5, 27.5]}
       uitwerking: |-
         Met $T_2 = T_1$ en $T_4 = T_3$: $4T_1 = 100 + T_1 + T_3$ en $4T_3 = 40 + T_1 + T_3$. Dus $3T_1 - T_3 = 100$ en $3T_3 - T_1 = 40$: $8T_1 = 340$, $T_1 = 42{,}5$, $T_3 = 27{,}5$.
 
@@ -438,6 +487,7 @@
   niveau: 2
   thema: |-
     snelheid van Jacobi en Gauss-Seidel vergelijken
+  tags: [jacobi, gauss-seidel, convergentiesnelheid]
   opgave: |-
     Gegeven is $\begin{cases} 3x - y = 5 \\ x + 4y = 6 \end{cases}$, met oplossing $(2, 1)$.
   lijst: enumerate
@@ -458,6 +508,7 @@
         Hoeveel stappen heeft elke methode nodig voor een fout kleiner dan $10^{-4}$ (rekentoestel of rekenblad)?
       antwoord: |-
         Jacobi 8, Gauss-Seidel 5
+      nakijken: {getallen: [8, 5]}
       uitwerking: |-
         Per stap wordt de fout bij Gauss-Seidel ongeveer met $\frac{1}{12}$ vermenigvuldigd, bij Jacobi per twee stappen. Gauss-Seidel: 5 stappen, Jacobi: 8.
 
@@ -466,6 +517,8 @@
   niveau: 2
   thema: |-
     de volgorde van de vergelijkingen
+  sectie: 4
+  tags: [gauss-seidel, herschikken, convergentie]
   opgave: |-
     Gegeven is $\begin{cases} 3x + y = 5 \\ x + 2y = 5 \end{cases}$, met oplossing $(1, 2)$.
   lijst: enumerate
@@ -474,6 +527,7 @@
         Doe drie stappen Gauss-Seidel vanaf $(0, 0)$, met de eerste vergelijking voor $x$.
       antwoord: |-
         $(1{,}6667;\ 1{,}6667)$, $(1{,}1111;\ 1{,}9444)$, $(1{,}0185;\ 1{,}9907)$
+      nakijken: {getallen: [1.6667, 1.6667, 1.1111, 1.9444, 1.0185, 1.9907], tol: 0.001}
       uitwerking: |-
         $x = \frac{5 - y}{3}$ en $y = \frac{5 - x}{2}$.
     - opgave: |-
@@ -494,6 +548,8 @@
   niveau: 2
   thema: |-
     Jacobi in matrixvorm
+  sectie: 2
+  tags: [jacobi, matrix]
   opgave: |-
     De methode van Jacobi voor $\begin{cases} 4x + y = 9 \\ x + 3y = 5 \end{cases}$ is $\mathbf{x}^{(k+1)} = M\,\mathbf{x}^{(k)} + \mathbf{c}$.
   lijst: enumerate
@@ -522,6 +578,8 @@
   niveau: 2
   thema: |-
     diagonaal dominant is niet nodig
+  sectie: 4
+  tags: [diagonaal dominant, gauss-seidel, parameter]
   opgave: |-
     Gegeven is $\begin{cases} a\,x + y = 1 \\ x + 2y = 3 \end{cases}$ met $a \neq 0$.
   lijst: enumerate
@@ -550,6 +608,8 @@
   niveau: 2
   thema: |-
     aantal stappen: garantie en praktijk
+  sectie: 4
+  tags: [aantal stappen, jacobi, gauss-seidel]
   opgave: |-
     We lossen het stelsel van opdracht \ref{oef:h3-o1} op vanaf $(0, 0, 0)$, met $q = \frac34$.
   lijst: enumerate
@@ -558,12 +618,14 @@
         Hoeveel stappen garandeert de stelling voor een fout kleiner dan $10^{-3}$? (De beginfout is $E^{(0)} = 2$.)
       antwoord: |-
         27
+      nakijken: {getal: 27}
       uitwerking: |-
         $2 \cdot 0{,}75^k < 10^{-3}$ geeft $k > \frac{\log(5 \cdot 10^{-4})}{\log 0{,}75} \approx 26{,}4$: 27 stappen.
     - opgave: |-
         Met een rekenblad: hoeveel stappen hebben Jacobi en Gauss-Seidel echt nodig?
       antwoord: |-
         Jacobi 8, Gauss-Seidel 5
+      nakijken: {getallen: [8, 5]}
       uitwerking: |-
         Jacobi is na 8 stappen binnen $10^{-3}$, Gauss-Seidel na 5.
     - opgave: |-
@@ -578,6 +640,7 @@
   niveau: 2
   thema: |-
     een methode kiezen
+  tags: [methode kiezen]
   opgave: |-
     Welke methode kies je, en waarom: Gauss-Jordan met spilkeuze, Jacobi of Gauss-Seidel?
   lijst: enumerate
@@ -612,6 +675,8 @@
   niveau: 2
   thema: |-
     foutschatting achteraf bij stelsels
+  sectie: 4
+  tags: [foutschatting achteraf, bewijs]
   opgave: |-
     Neem een strikt diagonaal dominant stelsel met $q < 1$, en $\Delta^{(k+1)} = \max_i |x_i^{(k+1)} - x_i^{(k)}|$.
   lijst: enumerate
@@ -634,6 +699,8 @@
   niveau: 2
   thema: |-
     Gauss-Seidel in een andere volgorde
+  sectie: 3
+  tags: [gauss-seidel, context]
   opgave: |-
     Pas Gauss-Seidel toe op de plaat van voorbeeld \ref{vb:h3-terug}, maar bereken de punten in de volgorde $T_4$, $T_3$, $T_2$, $T_1$.
   lijst: enumerate
@@ -656,6 +723,7 @@
   niveau: 3
   thema: |-
     bewijs: Gauss-Seidel is bij $2 \times 2$ twee keer zo snel
+  tags: [jacobi, gauss-seidel, bewijs]
   opgave: |-
     Neem $\begin{cases} ax + by = e \\ cx + dy = f \end{cases}$ met $a, d \neq 0$ en oplossing $(x^*, y^*)$. Noem \mbox{$u_k = x^{(k)} - x^*$} en \mbox{$v_k = y^{(k)} - y^*$}.
   lijst: enumerate
@@ -684,6 +752,7 @@
   niveau: 3
   thema: |-
     een staaf: niet strikt dominant, toch convergent
+  tags: [context, diagonaal dominant, gauss-seidel]
   opgave: |-
     Een metalen staaf heeft links 100\,°C en rechts 20\,°C. In vier punten ertussen is de temperatuur in evenwicht het gemiddelde van de twee buren: $T_1 = \frac{100 + T_2}{2}$, $T_2 = \frac{T_1 + T_3}{2}$, $T_3 = \frac{T_2 + T_4}{2}$, $T_4 = \frac{T_3 + 20}{2}$.
   lijst: enumerate
@@ -692,6 +761,7 @@
         Toon aan dat de temperatuur lineair daalt, en bereken ze.
       antwoord: |-
         84, 68, 52, 36
+      nakijken: {getallen: [84, 68, 52, 36]}
       uitwerking: |-
         Elk punt is het gemiddelde van zijn buren, dus $T_{i+1} - T_i = T_i - T_{i-1}$: een rekenkundige rij van 100 naar 20 in vijf stappen van $-16$.
     - opgave: |-
@@ -718,6 +788,7 @@
   niveau: 3
   thema: |-
     het midden van de plaat
+  tags: [context, denkopgave]
   opgave: |-
     In het programma van de tekst is de temperatuur in het midden van een vierkante plaat 45\,°C, het gemiddelde van de vier randen. We verklaren dat voor een rooster met een oneven aantal punten per rij.
   lijst: enumerate
@@ -746,6 +817,8 @@
   niveau: 3
   thema: |-
     overrelaxatie
+  sectie: 3
+  tags: [gauss-seidel, overrelaxatie]
   opgave: |-
     Bij \textit{overrelaxatie} schuif je bij elke onbekende iets verder dan Gauss-Seidel voorstelt: is $g$ de nieuwe waarde volgens Gauss-Seidel en $x$ de oude, dan neem je $x + \omega\,(g - x)$, met $1 < \omega < 2$.
   lijst: enumerate
@@ -774,6 +847,8 @@
   niveau: 3
   thema: |-
     een driehoekig stelsel
+  sectie: 3
+  tags: [gauss-seidel, jacobi, bewijs]
   opgave: |-
     Gegeven is $\begin{cases} 2x = 4 \\ x + 4y = 10 \\ x - y + 5z = 15 \end{cases}$
   lijst: enumerate
@@ -788,6 +863,7 @@
         Hoeveel stappen heeft Jacobi nodig? Verklaar.
       antwoord: |-
         3
+      nakijken: {getal: 3}
       uitwerking: |-
         Stap 1: $(2;\ 2{,}5;\ 3)$, stap 2: $(2;\ 2;\ 3{,}1)$, stap 3: $(2, 2, 3)$. Na stap $k$ zijn de eerste $k$ onbekenden exact, want elke onbekende hangt alleen af van de vorige.
     - opgave: |-
@@ -800,6 +876,7 @@
 - id: h3-koppel-1
   soort: koppel
   niveau: 2
+  tags: [koppel, algebra, jacobi]
   koppel:
     rubriek: algebra
     onderwerp: |-
@@ -812,12 +889,14 @@
         Los op met de inverse matrix: $\mathbf{x} = (I - A)^{-1}\mathbf{d}$.
       antwoord: |-
         $\mathbf{x} = \begin{pmatrix} 105 \\ 80 \end{pmatrix}$
+      nakijken: {getallen: [105, 80]}
       uitwerking: |-
         $I - A = \begin{pmatrix} 0{,}8 & -0{,}3 \\ -0{,}4 & 0{,}9 \end{pmatrix}$, $\det = 0{,}72 - 0{,}12 = 0{,}6$, $(I - A)^{-1} = \frac{1}{0{,}6}\begin{pmatrix} 0{,}9 & 0{,}3 \\ 0{,}4 & 0{,}8 \end{pmatrix} = \begin{pmatrix} 1{,}5 & 0{,}5 \\ \frac23 & \frac43 \end{pmatrix}$. Dus $\mathbf{x} = (90 + 15,\ 40 + 40) = (105, 80)$.
     - opgave: |-
         Itereer $\mathbf{x}^{(k+1)} = A\mathbf{x}^{(k)} + \mathbf{d}$ vanaf $\mathbf{0}$, drie stappen. Wat betekenen de stappen economisch?
       antwoord: |-
         $(60, 30)$, $(81, 57)$, $(93{,}3;\ 68{,}1)$
+      nakijken: {getallen: [60, 30, 81, 57, 93.3, 68.1], tol: 0.05}
       uitwerking: |-
         Eerst produceer je wat de consumenten vragen; daarna wat nodig was om dat te maken, en zo verder. $A(60, 30) = (21, 27)$, dus $(81, 57)$; $A(81, 57) = (33{,}3;\ 38{,}1)$, dus $(93{,}3;\ 68{,}1)$.
     - opgave: |-
@@ -830,6 +909,8 @@
 - id: h3-koppel-2
   soort: koppel
   niveau: 2
+  sectie: 3
+  tags: [koppel, data, gauss-seidel]
   koppel:
     rubriek: data
     onderwerp: |-
@@ -860,6 +941,8 @@
 - id: h3-koppel-3
   soort: koppel
   niveau: 2
+  sectie: 1
+  tags: [koppel, meetkunde, slecht geconditioneerd]
   koppel:
     rubriek: meetkunde
     onderwerp: |-
@@ -872,6 +955,7 @@
         Bereken de hoek tussen de rechten met de normaalvectoren $(1, 1)$ en $(1;\ 1{,}1)$ en het scalair product.
       antwoord: |-
         ongeveer $2{,}7^\circ$
+      nakijken: {eenheid: °, getal: 2.7, tol: 0.1}
       uitwerking: |-
         $\cos\varphi = \frac{1 + 1{,}1}{\sqrt 2 \cdot \sqrt{2{,}21}} = \frac{2{,}1}{2{,}1024} \approx 0{,}998\,87$, dus $\varphi \approx 2{,}7^\circ$.
     - opgave: |-
@@ -884,32 +968,41 @@
         Met $2{,}2$ in plaats van $2{,}1$ verschuift $b$ over $d = \frac{0{,}1}{\sqrt{2{,}21}} \approx 0{,}067$. Bereken de verschuiving van het snijpunt, en controleer met de oplossing $(0, 2)$.
       antwoord: |-
         $\sqrt 2 \approx 1{,}41$
+      nakijken: {getal: 1.41, tol: 0.01}
       uitwerking: |-
         $\frac{0{,}067}{\sin\varphi} \approx \frac{0{,}067}{0{,}0476} \approx 1{,}41$, en de afstand van $(1, 1)$ tot $(0, 2)$ is $\sqrt 2$. Hoe kleiner de hoek, hoe slechter geconditioneerd het stelsel.
 
 - id: h3-t1
   soort: test
   niveau: 1
+  sectie: 2
+  tags: [jacobi]
   opgave: |-
     Doe twee stappen van de methode van Jacobi vanaf $(0, 0, 0)$ op $\begin{cases} 4x + y = 6 \\ x + 5y - z = 10 \\ y + 2z = 4 \end{cases}$
   antwoord: |-
     $(1{,}5;\ 2;\ 2)$; $(1;\ 2{,}1;\ 1)$
+  nakijken: {getallen: [1.5, 2, 2, 1, 2.1, 1]}
   uitwerking: |-
     $x = \frac{6 - y}{4}$, $y = \frac{10 - x + z}{5}$, $z = \frac{4 - y}{2}$. Stap 1: $(1{,}5;\ 2;\ 2)$. Stap 2: $x = \frac{6 - 2}{4} = 1$, $y = \frac{10 - 1{,}5 + 2}{5} = 2{,}1$, $z = \frac{4 - 2}{2} = 1$. (De oplossing is $(1, 2, 1)$.)
 
 - id: h3-t2
   soort: test
   niveau: 1
+  sectie: 3
+  tags: [gauss-seidel]
   opgave: |-
     Doe twee stappen van de methode van Gauss-Seidel vanaf $(0, 0, 0)$ op het stelsel van testvraag \ref{oef:h3-t1}.
   antwoord: |-
     $(1{,}5;\ 1{,}7;\ 1{,}15)$; $(1{,}075;\ 2{,}015;\ 0{,}9925)$
+  nakijken: {getallen: [1.5, 1.7, 1.15, 1.075, 2.015, 0.9925]}
   uitwerking: |-
     Stap 1: $x = 1{,}5$, $y = \frac{10 - 1{,}5 + 0}{5} = 1{,}7$, $z = \frac{4 - 1{,}7}{2} = 1{,}15$. Stap 2: $x = \frac{6 - 1{,}7}{4} = 1{,}075$, $y = \frac{10 - 1{,}075 + 1{,}15}{5} = 2{,}015$, $z = \frac{4 - 2{,}015}{2} = 0{,}9925$.
 
 - id: h3-t3
   soort: test
   niveau: 1
+  sectie: 4
+  tags: [diagonaal dominant, herschikken]
   opgave: |-
     Herschik $\begin{cases} x + 2y + 7z = 3 \\ 6x - y + 2z = 1 \\ x + 4y - z = 2 \end{cases}$ zodat het strikt diagonaal dominant is, en bereken $q$.
   antwoord: |-
@@ -920,6 +1013,8 @@
 - id: h3-t4
   soort: test
   niveau: 2
+  sectie: 1
+  tags: [spilkeuze, afronden]
   opgave: |-
     Los $\begin{cases} 0{,}0002\,x + y = 1 \\ 2x + y = 3 \end{cases}$ op met Gauss-Jordan op drie beduidende cijfers, zonder en met spilkeuze. Welk resultaat is juist?
   antwoord: |-
@@ -930,6 +1025,8 @@
 - id: h3-t5
   soort: test
   niveau: 2
+  sectie: 1
+  tags: [slecht geconditioneerd, determinant]
   opgave: |-
     Los $\begin{cases} 3x + 4y = 7 \\ 3x + 4{,}01\,y = 7{,}01 \end{cases}$ op, en daarna hetzelfde stelsel met $7{,}02$ in plaats van $7{,}01$. Is het stelsel slecht geconditioneerd? Verklaar met de determinant en met de rechten.
   antwoord: |-
@@ -940,6 +1037,8 @@
 - id: h3-t6
   soort: test
   niveau: 2
+  sectie: 4
+  tags: [diagonaal dominant, herschikken]
   opgave: |-
     Iemand past Gauss-Seidel toe op $\begin{cases} x + 3y = 4 \\ 5x + y = 6 \end{cases}$, met de eerste vergelijking voor $x$, en ziet de rij wegvliegen. Verklaar, en geef een oplossing voor het probleem.
   antwoord: |-
@@ -950,6 +1049,8 @@
 - id: h3-t7
   soort: test
   niveau: 2
+  sectie: 3
+  tags: [context, gauss-seidel]
   opgave: |-
     Een plaat met vier punten binnenin heeft boven 50\,°C, links 30\,°C, rechts 10\,°C en onderaan 10\,°C. Stel het stelsel op, en doe twee stappen Gauss-Seidel vanaf 0.
   antwoord: |-

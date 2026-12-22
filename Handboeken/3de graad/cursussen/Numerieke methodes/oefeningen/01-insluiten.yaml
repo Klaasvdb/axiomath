@@ -2,6 +2,7 @@
 
 - id: h1-start-1
   soort: start
+  tags: [voorkennis, tekenwissel]
   opgave: |-
     \blokkop{Opwarmer}\quad Bereken of beantwoord.
   lijst: enumerate
@@ -16,6 +17,7 @@
         Wat is het kleinste natuurlijke getal $n$ met $2^n \geqslant 1000$?
       antwoord: |-
         $n = 10$
+      nakijken: {getal: 10}
       uitwerking: |-
         $2^9 = 512 < 1000$ en $2^{10} = 1024 \geqslant 1000$. Of: $n \geqslant \log_2 1000 = \frac{\log 1000}{\log 2} \approx 9{,}97$.
     - opgave: |-
@@ -33,6 +35,7 @@
 
 - id: h1-verken
   soort: start
+  tags: [intervalmiddens, aantal stappen]
   opgave: |-
     \blokkop{Verken}\quad Speel in duo. Eén van jullie denkt aan een geheel getal van 1 tot en met 1000. De ander mag vragen stellen als \textit{Is het groter dan 600?}, waarop alleen ja of nee geantwoord wordt.
   lijst: enumerate
@@ -53,11 +56,14 @@
         Nu zoek je de oplossing van $x^3 + 2x = 5$, die tussen 1 en 2 ligt. Je mag telkens vragen: \textit{is $x^3 + 2x - 5$ positief in dit getal?} Hoeveel vragen heb je nodig om de oplossing te kennen tot op 0,001?
       antwoord: |-
         ongeveer 10
+      nakijken: {getal: 10, tol: 1.0}
       uitwerking: |-
         Elke vraag halveert het interval waarin de oplossing ligt: na $n$ vragen heeft het lengte $\frac{1}{2^n}$. Na 10 vragen is dat $\frac{1}{1024} < 0{,}001$. (Neem je het midden van het laatste interval, dan volstaan er zelfs 9.)
 
 - id: h1-interval
   soort: kort
+  sectie: 1
+  tags: [startinterval, tekenwissel]
   opgave: |-
     Los op.
   lijst: enumerate
@@ -83,6 +89,8 @@
 
 - id: h1-bisectie
   soort: kort
+  sectie: 1
+  tags: [intervalmiddens, foutgrens]
   opgave: |-
     Pas de methode van de intervalmiddens toe. Geef telkens het laatste interval, het midden ervan en de foutgrens.
   lijst: enumerate
@@ -102,6 +110,8 @@
 
 - id: h1-foutgrens
   soort: kort
+  sectie: 1
+  tags: [aantal stappen, foutgrens]
   opgave: |-
     Methode van de intervalmiddens. Bereken.
   lijst: enumerate
@@ -110,23 +120,28 @@
         Het aantal stappen op $[1, 2]$ voor een foutgrens van 0,0005.
       antwoord: |-
         10
+      nakijken: {getal: 10}
       uitwerking: |-
         $n \geqslant \log_2 \frac{1}{0{,}0005} - 1 = \log_2 2000 - 1 \approx 9{,}97$, dus $n = 10$.
     - opgave: |-
         Het aantal stappen op $[0, 10]$ voor een foutgrens van $10^{-3}$.
       antwoord: |-
         13
+      nakijken: {getal: 13}
       uitwerking: |-
         $n \geqslant \log_2 10\,000 - 1 \approx 12{,}29$, dus $n = 13$.
     - opgave: |-
         De foutgrens na 15 stappen op $[-1, 3]$.
       antwoord: |-
         $\frac{4}{2^{16}} \approx 6{,}1 \cdot 10^{-5}$
+      nakijken: {getal: 6.1e-05, tol: 1.0e-06}
       uitwerking: |-
         $\frac{b - a}{2^{n+1}} = \frac{4}{2^{16}} = \frac{1}{16\,384} \approx 6{,}1 \cdot 10^{-5}$.
 
 - id: h1-mislopen
   soort: kort
+  sectie: 1
+  tags: [tekenwissel, continuïteit]
   opgave: |-
     Werkt de methode van de intervalmiddens op het gegeven interval? Zo niet, wat loopt er mis?
   lijst: enumerate
@@ -158,6 +173,8 @@
 
 - id: h1-regula
   soort: kort
+  sectie: 2
+  tags: [regula falsi]
   opgave: |-
     Pas twee stappen van de regula falsi toe. Geef $c_0$ en $c_1$.
   lijst: enumerate
@@ -166,17 +183,21 @@
         $x^3 = 7$ op $[1, 2]$
       antwoord: |-
         $c_0 \approx 1{,}8571$; $c_1 \approx 1{,}9104$
+      nakijken: {getallen: [1.8571, 1.9104], tol: 0.001}
       uitwerking: |-
         $f(1) = -6$, $f(2) = 1$: $c_0 = 1 - (-6) \cdot \frac{1}{7} = \frac{13}{7} \approx 1{,}8571$, met $f(c_0) \approx -0{,}595 < 0$. Op $[1{,}8571;\ 2]$: $c_1 = 1{,}8571 + 0{,}595 \cdot \frac{0{,}1429}{1{,}595} \approx 1{,}9104$. (Echte waarde: 1,9129.)
     - opgave: |-
         $\cos x = x$ op $[0, 1]$
       antwoord: |-
         $c_0 \approx 0{,}6851$; $c_1 \approx 0{,}7363$
+      nakijken: {getallen: [0.6851, 0.7363], tol: 0.001}
       uitwerking: |-
         $f(x) = \cos x - x$: $f(0) = 1$, $f(1) \approx -0{,}4597$. $c_0 = 0 - 1 \cdot \frac{1}{-1{,}4597} \approx 0{,}6851$, met $f(c_0) \approx 0{,}0893 > 0$. Op $[0{,}6851;\ 1]$: $c_1 = 0{,}6851 - 0{,}0893 \cdot \frac{0{,}3149}{-0{,}4597 - 0{,}0893} \approx 0{,}7363$. (Echte waarde: 0,7391.)
 
 - id: h1-insluiting
   soort: kort
+  sectie: 2
+  tags: [regula falsi, gewogen gemiddelde]
   opgave: |-
     Los op.
   lijst: enumerate
@@ -196,6 +217,8 @@
 
 - id: h1-vast
   soort: kort
+  sectie: 2
+  tags: [vast eindpunt, hol en bol]
   opgave: |-
     Welk eindpunt blijft staan bij de regula falsi? Verklaar met de vorm van de grafiek.
   lijst: enumerate
@@ -204,17 +227,21 @@
         $f(x) = x^3 - 7$ op $[1, 2]$
       antwoord: |-
         2
+      nakijken: {getal: 2}
       uitwerking: |-
         $f''(x) = 6x > 0$: de grafiek is hol, en de koorde ligt erboven. Waar de koorde 0 is, is $f$ dus negatief: elke $c_n$ ligt links van de nulwaarde en vervangt de linkergrens. De rechtergrens 2 blijft staan, zoals je ziet bij twee stappen regula falsi op dit interval.
     - opgave: |-
         $f(x) = \ln x - 0{,}5$ op $[1, 2]$
       antwoord: |-
         1
+      nakijken: {getal: 1}
       uitwerking: |-
         $f''(x) = -\frac{1}{x^2} < 0$: de grafiek is bol, en de koorde ligt eronder. Waar de koorde 0 is, is $f$ positief, en $f$ stijgt: $c_n$ ligt rechts van de nulwaarde en vervangt de rechtergrens. De linkergrens 1 blijft staan. Inderdaad: $c_0 \approx 1{,}7213$, $c_1 \approx 1{,}6641$, $c_2 \approx 1{,}6520$, naar $\sqrt{\e} \approx 1{,}6487$.
 
 - id: h1-kiezen
   soort: kort
+  sectie: 3
+  tags: [methode kiezen, intervalmiddens, regula falsi]
   opgave: |-
     De vergelijking $x^3 + x - 1 = 0$ heeft één oplossing, $0{,}6823\ldots$, in $[0, 1]$.
   lijst: enumerate
@@ -237,6 +264,8 @@
   niveau: 1
   thema: |-
     intervalmiddens uitvoeren
+  sectie: 1
+  tags: [intervalmiddens]
   opgave: |-
     Pas drie stappen van de methode van de intervalmiddens toe. Geef het laatste interval en het midden ervan.
   lijst: enumerate
@@ -265,6 +294,8 @@
   niveau: 1
   thema: |-
     grafiek lezen: tekenwissel, sprong, dubbele nulwaarde
+  sectie: 1
+  tags: [tekenwissel, continuïteit, aflezen]
   figuur:
     code: |-
       \begin{tikzpicture}[x=.5cm,y=.42cm,font=\scriptsize]
@@ -312,6 +343,8 @@
   niveau: 1
   thema: |-
     regula falsi: één stap
+  sectie: 2
+  tags: [regula falsi]
   opgave: |-
     Bereken $c_0$ van de regula falsi en het teken van $f(c_0)$. Welk interval houd je over?
   lijst: enumerate
@@ -340,6 +373,8 @@
   niveau: 1
   thema: |-
     aantal stappen en foutgrens
+  sectie: 1
+  tags: [aantal stappen, foutgrens]
   opgave: |-
     Methode van de intervalmiddens. Bereken.
   lijst: enumerate
@@ -348,18 +383,21 @@
         Het aantal stappen op $[0, 1]$ voor een foutgrens van 0,002.
       antwoord: |-
         8
+      nakijken: {getal: 8}
       uitwerking: |-
         $n \geqslant \log_2 500 - 1 \approx 7{,}97$, dus $n = 8$.
     - opgave: |-
         Het aantal stappen op $[2, 5]$ voor een foutgrens van 0,001.
       antwoord: |-
         11
+      nakijken: {getal: 11}
       uitwerking: |-
         $n \geqslant \log_2 3000 - 1 \approx 10{,}55$, dus $n = 11$.
     - opgave: |-
         Het aantal stappen op $[-10, 10]$ voor een foutgrens van $10^{-6}$.
       antwoord: |-
         24
+      nakijken: {getal: 24}
       uitwerking: |-
         $n \geqslant \log_2 (2 \cdot 10^7) - 1 \approx 23{,}25$, dus $n = 24$.
     - opgave: |-
@@ -374,6 +412,8 @@
   niveau: 1
   thema: |-
     startinterval en uniciteit
+  sectie: 1
+  tags: [startinterval]
   opgave: |-
     Geef een interval met lengte 1 en gehele grenzen waarin de vergelijking precies één oplossing heeft. Toon aan dat het er maar één is.
   lijst: enumerate
@@ -408,6 +448,8 @@
   niveau: 1
   thema: |-
     fouten opsporen in een tabel
+  sectie: 1
+  tags: [intervalmiddens, fout zoeken]
   opgave: |-
     Lena past de methode van de intervalmiddens toe op $f(x) = x^3 - 10$ op $[2, 3]$. Haar tabel:
     \begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{cccc}
@@ -443,6 +485,7 @@
   niveau: 1
   thema: |-
     waar of vals: voorwaarden en eigenschappen
+  tags: [waar of niet waar, voorwaarden]
   opgave: |-
     Waar of vals? Verklaar, of geef een tegenvoorbeeld.
   lijst: enumerate
@@ -451,30 +494,35 @@
         Als $f(a)$ en $f(b)$ een verschillend teken hebben, dan heeft $f$ een nulwaarde in $\left]a, b\right[$.
       antwoord: |-
         vals
+      nakijken: {waar: false}
       uitwerking: |-
         Alleen als $f$ continu is. Tegenvoorbeeld: $f(x) = \frac1x$ op $[-1, 1]$.
     - opgave: |-
         Als $f(a)$ en $f(b)$ hetzelfde teken hebben, dan heeft $f$ geen nulwaarde in $[a, b]$.
       antwoord: |-
         vals
+      nakijken: {waar: false}
       uitwerking: |-
         Tegenvoorbeeld: $f(x) = x^2 - 1$ op $[-2, 2]$ heeft twee nulwaarden, en $f(-2) = f(2) = 3$.
     - opgave: |-
         Tien stappen van de methode van de intervalmiddens maken de foutgrens ongeveer duizend keer kleiner.
       antwoord: |-
         waar
+      nakijken: {waar: true}
       uitwerking: |-
         Elke stap halveert de foutgrens, en $2^{10} = 1024 \approx 1000$.
     - opgave: |-
         De regula falsi heeft altijd minder stappen nodig dan de methode van de intervalmiddens.
       antwoord: |-
         vals
+      nakijken: {waar: false}
       uitwerking: |-
         Bij $x^{10} - 1$ op $[0;\ 1{,}5]$ is ze veel trager, omdat één eindpunt blijft staan en de koorde bijna plat ligt (zie de opdracht over $x^{10} - 1$).
     - opgave: |-
         Bij een tekenwissel ligt de schatting van de regula falsi altijd strikt tussen $a$ en $b$.
       antwoord: |-
         waar
+      nakijken: {waar: true}
       uitwerking: |-
         Ze is een gewogen gemiddelde van $a$ en $b$ met gewichten strikt tussen 0 en 1 (stelling over de insluiting).
 
@@ -483,6 +531,8 @@
   niveau: 2
   thema: |-
     een pool vermijden door te herschrijven
+  sectie: 1
+  tags: [continuïteit, herschikken, intervalmiddens]
   opgave: |-
     De vergelijking $\tan x = x$ heeft een oplossing tussen $\pi$ en $\frac{3\pi}{2}$.
   lijst: enumerate
@@ -511,6 +561,7 @@
   niveau: 2
   thema: |-
     drijvende bollen (context)
+  tags: [context, regula falsi, methode kiezen]
   opgave: |-
     Een bol met straal 10 cm en dichtheid $\rho$ (in g/cm³, met $0 < \rho < 1$) drijft in water. Hij zinkt tot hij precies zijn eigen massa aan water verplaatst, tot een diepte $h$. Het ondergedompelde deel is een bolkap met volume $\tfrac13 \pi h^2 (30 - h)$.
   lijst: enumerate
@@ -525,6 +576,7 @@
         Een bol van kurk heeft $\rho = 0{,}25$. Bereken $h$ tot op een millimeter met de regula falsi op $[0, 20]$.
       antwoord: |-
         $h \approx 6{,}53$ cm
+      nakijken: {eenheid: cm, getal: 6.53, tol: 0.05}
       uitwerking: |-
         $f(h) = h^3 - 30h^2 + 1000$: $f(0) = 1000$, $f(20) = -3000$. $c_0 = 5$ ($f = 375$), $c_1 \approx 6{,}6667$ ($f \approx -37$), $c_2 \approx 6{,}5169$ ($f \approx 2{,}7$), $c_3 \approx 6{,}5270$. Controle: $f(6{,}43) > 0$ en $f(6{,}63) < 0$. Dus $h \approx 6{,}53$ cm.
     - opgave: |-
@@ -539,6 +591,8 @@
   niveau: 2
   thema: |-
     rentevoet van een lening (context, meetkundige reeks)
+  sectie: 1
+  tags: [context, intervalmiddens, aantal stappen]
   opgave: |-
     Je leent 12\,000 euro en betaalt dat terug in 48 maandelijkse aflossingen van 270 euro. Is $i$ de rente per maand, dan geldt
     \[ 12\,000 = 270 \cdot \frac{1 - (1 + i)^{-48}}{i} . \]
@@ -566,6 +620,7 @@
         Welk jaarlijks rentepercentage komt daarmee overeen?
       antwoord: |-
         ongeveer 3,9\,\%
+      nakijken: {eenheid: '%', getal: 3.9, tol: 0.1}
       uitwerking: |-
         $(1 + i)^{12} - 1 = 1{,}003186^{12} - 1 \approx 0{,}0389$: ongeveer 3,9\,\% per jaar.
 
@@ -574,6 +629,8 @@
   niveau: 2
   thema: |-
     dubbele nulwaarde
+  sectie: 1
+  tags: [tekenwissel, dubbele nulwaarde]
   opgave: |-
     Gegeven is $f(x) = x^3 - 3x + 2$.
   lijst: enumerate
@@ -608,6 +665,7 @@
   niveau: 2
   thema: |-
     medicijn in het bloed (context)
+  tags: [context, intervalmiddens, regula falsi]
   figuur:
     code: |-
       \begin{tikzpicture}[x=.36cm,y=.25cm,font=\scriptsize]
@@ -639,6 +697,7 @@
         Bepaal het eerste tijdstip met de methode van de intervalmiddens tot op 0,01 h.
       antwoord: |-
         $t \approx 0{,}35$ h
+      nakijken: {eenheid: uur, getal: 0.35, tol: 0.01}
       uitwerking: |-
         Neem $f(t) = C(t) - 5$ op $[0, 1]$: $f(0) = -5$, $f(1) \approx 4{,}72$. $n \geqslant \log_2 100 - 1 \approx 5{,}6$: 6 stappen. Resultaat $0{,}3466\ldots$: ongeveer 0,35 h, of 21 minuten.
     - opgave: |-
@@ -653,6 +712,8 @@
   niveau: 2
   thema: |-
     regula falsi exact bij een rechte
+  sectie: 2
+  tags: [regula falsi, intervalmiddens]
   opgave: |-
     Los op.
   lijst: enumerate
@@ -681,6 +742,7 @@
   niveau: 2
   thema: |-
     afmetingen van een blik (context)
+  tags: [context, tekenwissel]
   opgave: |-
     Een cilindervormig blik heeft een inhoud van 330 cm³ en een totale oppervlakte (met deksel en bodem) van 300 cm².
   lijst: enumerate
@@ -709,6 +771,8 @@
   niveau: 2
   thema: |-
     twee methodes op een vergelijking met twee oplossingen
+  sectie: 3
+  tags: [intervalmiddens, regula falsi, methode kiezen]
   opgave: |-
     Gegeven is de vergelijking $\e^x = 3x$.
   lijst: enumerate
@@ -723,12 +787,14 @@
         Bereken de kleinste oplossing met vier stappen van de intervalmiddens.
       antwoord: |-
         $m_4 = 0{,}59375$
+      nakijken: {getal: 0.5938, tol: 0.001}
       uitwerking: |-
         $f(0{,}5) \approx 0{,}149 > 0$: $[0{,}5;\ 1]$. $f(0{,}75) \approx -0{,}133$: $[0{,}5;\ 0{,}75]$. $f(0{,}625) \approx -0{,}007$: $[0{,}5;\ 0{,}625]$. $f(0{,}5625) \approx 0{,}068$: $[0{,}5625;\ 0{,}625]$, midden 0,59375. (Echte waarde: 0,6191.)
     - opgave: |-
         Bereken de grootste oplossing met drie stappen van de regula falsi.
       antwoord: |-
         $c_2 \approx 1{,}4067$
+      nakijken: {getal: 1.4067, tol: 0.001}
       uitwerking: |-
         Op $[1, 2]$: $c_0 \approx 1{,}1686$, $c_1 \approx 1{,}3115$, $c_2 \approx 1{,}4067$, telkens met $f(c_n) < 0$. De rechtergrens 2 blijft staan.
     - opgave: |-
@@ -743,6 +809,8 @@
   niveau: 2
   thema: |-
     een maximum zoeken via de afgeleide
+  sectie: 1
+  tags: [intervalmiddens, afgeleide]
   opgave: |-
     Een balk met een rechthoekige doorsnede wordt uit een boomstam gezaagd. De sterkte hangt af van een functie die we vereenvoudigen tot $f(x) = x \cos x$, met $0 \leqslant x \leqslant \frac{\pi}{2}$.
   lijst: enumerate
@@ -763,6 +831,7 @@
         Bereken het maximum van $f$. Waarom is een kleine fout op $x$ hier niet erg?
       antwoord: |-
         $f(0{,}8603) \approx 0{,}5611$
+      nakijken: {getal: 0.5611, tol: 0.001}
       uitwerking: |-
         $f(0{,}8603) \approx 0{,}5611$, en ook $f(0{,}8594) \approx 0{,}5611$. In een maximum is de raaklijn horizontaal: een kleine fout op $x$ geeft een nog veel kleinere fout op $f(x)$.
 
@@ -771,6 +840,8 @@
   niveau: 3
   thema: |-
     regula falsi trager dan intervalmiddens
+  sectie: 3
+  tags: [regula falsi, vast eindpunt, convergentiesnelheid]
   opgave: |-
     Gegeven is $f(x) = x^{10} - 1$ op $[0;\ 1{,}5]$, met nulwaarde 1.
   lijst: enumerate
@@ -779,6 +850,7 @@
         Bereken $c_0$ en $c_1$ van de regula falsi.
       antwoord: |-
         $c_0 \approx 0{,}0260$; $c_1 \approx 0{,}0516$
+      nakijken: {getallen: [0.026, 0.0516], tol: 0.0005}
       uitwerking: |-
         $f(0) = -1$, $f(1{,}5) \approx 56{,}665$. $c_0 = 0 + 1 \cdot \frac{1{,}5}{57{,}665} \approx 0{,}0260$, met $f(c_0) \approx -1$. Op $[0{,}0260;\ 1{,}5]$: $c_1 \approx 0{,}0260 + 1 \cdot \frac{1{,}474}{57{,}665} \approx 0{,}0516$.
     - opgave: |-
@@ -791,6 +863,7 @@
         Hoeveel stappen heeft de methode van de intervalmiddens nodig voor een foutgrens van 0,001?
       antwoord: |-
         10
+      nakijken: {getal: 10}
       uitwerking: |-
         $n \geqslant \log_2 1500 - 1 \approx 9{,}55$, dus 10 stappen.
     - opgave: |-
@@ -805,6 +878,8 @@
   niveau: 3
   thema: |-
     in drie delen in plaats van twee
+  sectie: 1
+  tags: [intervalmiddens, denkopgave]
   opgave: |-
     Iemand stelt voor om het interval niet te halveren maar in drie gelijke delen te verdelen: dan houd je telkens maar een derde over. Daarvoor moet je wel $f$ berekenen in twee nieuwe punten per stap.
   lijst: enumerate
@@ -833,6 +908,8 @@
   niveau: 3
   thema: |-
     bewijs: welk eindpunt blijft staan
+  sectie: 2
+  tags: [regula falsi, hol en bol, bewijs]
   opgave: |-
     Neem $f$ stijgend en hol op $[a, b]$, met $f(a) < 0 < f(b)$. Een holle grafiek ligt op $[a, b]$ onder elke koorde tussen twee punten ervan.
   lijst: enumerate
@@ -855,6 +932,8 @@
   niveau: 3
   thema: |-
     intervalmiddens en binaire cijfers
+  sectie: 1
+  tags: [intervalmiddens, denkopgave]
   opgave: |-
     Pas de methode van de intervalmiddens toe op $f(x) = x - 0{,}7$ op $[0, 1]$. Noteer na elke stap een 0 als je de linkerhelft houdt, en een 1 als je de rechterhelft houdt.
   lijst: enumerate
@@ -863,6 +942,7 @@
         Welke rij van vijf cijfers krijg je?
       antwoord: |-
         1, 0, 1, 1, 0
+      nakijken: {getallen: [1, 0, 1, 1, 0]}
       uitwerking: |-
         $m_0 = 0{,}5$ ($f < 0$, rechts: 1), $m_1 = 0{,}75$ ($f > 0$, links: 0), $m_2 = 0{,}625$ (rechts: 1), $m_3 = 0{,}6875$ (rechts: 1), $m_4 = 0{,}71875$ (links: 0).
     - opgave: |-
@@ -877,6 +957,7 @@
   niveau: 3
   thema: |-
     een kleine functiewaarde is geen kleine fout
+  tags: [foutgrens, middelwaardestelling, bewijs]
   opgave: |-
     Iemand stopt met zoeken zodra $|f(m_n)| < 0{,}01$, en denkt dat $m_n$ dan dicht bij de nulwaarde ligt.
   lijst: enumerate
@@ -903,6 +984,8 @@
 - id: h1-koppel-1
   soort: koppel
   niveau: 3
+  sectie: 1
+  tags: [koppel, discreet, intervalmiddens, bewijs]
   koppel:
     rubriek: discreet
     onderwerp: |-
@@ -933,6 +1016,8 @@
 - id: h1-koppel-2
   soort: koppel
   niveau: 2
+  sectie: 1
+  tags: [koppel, analyse, foutgrens]
   koppel:
     rubriek: analyse
     onderwerp: |-
@@ -945,24 +1030,29 @@
         Hoeveel decimalen win je per stap? Gebruik dat een factor 10 kleiner één decimaal is.
       antwoord: |-
         $\log 2 \approx 0{,}30$
+      nakijken: {getal: 0.3, tol: 0.01}
       uitwerking: |-
         Na $n$ stappen is de foutgrens $2^n = 10^{n \log 2}$ keer kleiner: $n \log 2 \approx 0{,}30\,n$ decimalen.
     - opgave: |-
         Hoeveel stappen kost één extra juiste decimaal?
       antwoord: |-
         $\frac{1}{\log 2} = \log_2 10 \approx 3{,}32$
+      nakijken: {getal: 3.32, tol: 0.01}
       uitwerking: |-
         Een factor 10 vraagt $n$ stappen met $2^n = 10$, dus $n = \log_2 10 = \frac{1}{\log 2} \approx 3{,}32$.
     - opgave: |-
         Een rekentoestel rekent met ongeveer 12 decimalen. Hoeveel stappen op $[0, 1]$ hebben zin? Wat gebeurt er als je verder rekent?
       antwoord: |-
         ongeveer 39
+      nakijken: {getal: 39, tol: 1.0}
       uitwerking: |-
         $n \geqslant \log_2 10^{12} - 1 \approx 38{,}9$: na 39 stappen is de foutgrens kleiner dan de afrondingsfout van het toestel. Verder rekenen helpt niet: het midden van twee getallen die even groot afgerond zijn, is weer datzelfde getal, of het teken van $f$ wordt door afronding onbetrouwbaar.
 
 - id: h1-koppel-3
   soort: koppel
   niveau: 2
+  sectie: 1
+  tags: [koppel, data, intervalmiddens]
   koppel:
     rubriek: data
     onderwerp: |-
@@ -993,6 +1083,8 @@
 - id: h1-t1
   soort: test
   niveau: 1
+  sectie: 1
+  tags: [startinterval]
   opgave: |-
     Toon aan dat $x^3 + 4x - 7 = 0$ precies één oplossing heeft, en geef een interval met lengte 1 en gehele grenzen waarin ze ligt.
   antwoord: |-
@@ -1003,6 +1095,8 @@
 - id: h1-t2
   soort: test
   niveau: 1
+  sectie: 1
+  tags: [intervalmiddens, foutgrens]
   opgave: |-
     Pas drie stappen van de methode van de intervalmiddens toe op $\e^x + x - 3 = 0$ op $[0, 1]$. Geef het laatste interval, het midden en de foutgrens.
   antwoord: |-
@@ -1013,6 +1107,8 @@
 - id: h1-t3
   soort: test
   niveau: 1
+  sectie: 1
+  tags: [aantal stappen, foutgrens]
   opgave: |-
     Methode van de intervalmiddens.
   lijst: enumerate
@@ -1021,18 +1117,22 @@
         Hoeveel stappen op $[0, 3]$ zijn nodig voor een foutgrens van $10^{-4}$?
       antwoord: |-
         14
+      nakijken: {getal: 14}
       uitwerking: |-
         $n \geqslant \log_2 30\,000 - 1 \approx 13{,}87$, dus 14.
     - opgave: |-
         Wat is de foutgrens na 8 stappen op $[2, 4]$?
       antwoord: |-
         $\frac{2}{2^9} \approx 0{,}0039$
+      nakijken: {getal: 0.0039, tol: 0.0001}
       uitwerking: |-
         $\frac{b - a}{2^{n+1}} = \frac{2}{512} \approx 0{,}0039$.
 
 - id: h1-t4
   soort: test
   niveau: 2
+  sectie: 2
+  tags: [regula falsi, vast eindpunt]
   opgave: |-
     Pas twee stappen van de regula falsi toe op $x^3 = 5$ op $[1, 2]$. Welk eindpunt blijft staan, en waarom?
   antwoord: |-
@@ -1043,6 +1143,8 @@
 - id: h1-t5
   soort: test
   niveau: 2
+  sectie: 1
+  tags: [tekenwissel, continuïteit]
   opgave: |-
     Wat loopt er mis als je de methode van de intervalmiddens toepast? Hoe merk je dat tijdens het rekenen?
   lijst: enumerate
@@ -1063,6 +1165,8 @@
 - id: h1-t6
   soort: test
   niveau: 2
+  sectie: 3
+  tags: [intervalmiddens, regula falsi, methode kiezen]
   opgave: |-
     Voor $x^2 = 3$ op $[1, 2]$ geeft de methode van de intervalmiddens $m_1 = 1{,}75$, en de regula falsi $c_1 \approx 1{,}7273$. Bereken $c_0$ en controleer $c_1$. Welke schatting is na twee stappen het best? Welke foutgrens kun je bij elk zonder extra rekenwerk geven?
   antwoord: |-
@@ -1073,9 +1177,11 @@
 - id: h1-t7
   soort: test
   niveau: 2
+  tags: [context, methode kiezen]
   opgave: |-
     Een bolvormige tank met straal 1 m bevat 1 m³ water. De hoogte $h$ van het water voldoet aan $\tfrac13 \pi h^2 (3 - h) = 1$. Bepaal $h$ tot op een centimeter. Kies zelf een methode, en toon aan dat je resultaat die nauwkeurigheid heeft.
   antwoord: |-
     $h \approx 0{,}64$ m
+  nakijken: {eenheid: m, getal: 0.635, tol: 0.01}
   uitwerking: |-
     $f(h) = h^3 - 3h^2 + \frac{3}{\pi}$ op $[0, 1]$: $f(0) \approx 0{,}955$, $f(1) \approx -1{,}045$. Regula falsi: $c_0 \approx 0{,}4775$, $c_1 \approx 0{,}6168$, $c_2 \approx 0{,}6337$, $c_3 \approx 0{,}6353$. Controle: $f(0{,}6253) > 0$ en $f(0{,}6453) < 0$, dus $h \approx 0{,}635$ m met een fout van hoogstens 1 cm. (Met de intervalmiddens: $n \geqslant \log_2 100 - 1$, dus 6 stappen; $m_6 \approx 0{,}6328$.)
