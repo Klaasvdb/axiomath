@@ -4,6 +4,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 ## 22 dec 2026
 
+- **Oefenbundel van Onderzoekscompetentie (3de graad, pakket 2-4)**, 22 dec 2026: 313 deelvragen in pakket 4 en 295 in pakket 2 en 3 in `cursussen/Onderzoekscompetentie/oefenbundel/` (pakket 4: 93/93/83 en Gemengd 44; niveau 164/118/31), in het schema voor online, met `nakijken` bij 302 deelvragen in pakket 4 (289 in pakket 2, 288 in pakket 3).
 - **Oefenbundel van Affiene en projectieve meetkunde (3de graad, pakket 4)**, 22 dec 2026: 322 deelvragen in `cursussen/Affiene en projectieve meetkunde/oefenbundel/` (97/93/87 en Gemengd 45; niveau 165/127/30), in het schema voor online, met `nakijken` bij 318 deelvragen.
 - **Oefenbundel van Lineaire regressie (3de graad, pakket 4)**, 22 dec 2026: 319 deelvragen in `cursussen/Lineaire regressie/oefenbundel/` (100/85/88 en Gemengd 46; niveau 153/141/25), in het schema voor online, met `nakijken` bij 318 deelvragen.
 - **Oefenbundel van Predicatenlogica (3de graad, pakket 4)**, 22 dec 2026: 318 deelvragen in `cursussen/Predicatenlogica/oefenbundel/` (92/91/90 en Gemengd 45; niveau 154/136/28), in het schema voor online, met `nakijken` bij alle 318 deelvragen.
