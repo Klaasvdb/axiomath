@@ -1,0 +1,1039 @@
+# Oefenbundel van hoofdstuk 2, Hoe goed is het model?
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle gegevens zijn verzonnen. Alle kwadratensommen, R^2, r, residuen, standaardfouten, t-waarden, p-waarden (t-verdeling met mpmath), intervallen en nakijken zijn met een script nagerekend; de bewijzen met de hand.
+
+- id: b2-splitsing
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Drie kwadratensommen
+  sectie: 1
+  tags: [kwadratensommen, splitsing]
+  opgave: |-
+    Bereken de ontbrekende kwadratensom met $\Qt = \Qv + \Qf$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\Qt = 50$, \ $\Qf = 8$
+      antwoord: |-
+        $\Qv = 42$
+      nakijken: {getal: 42}
+    - opgave: |-
+        $\Qv = 12{,}5$, \ $\Qf = 3{,}5$
+      antwoord: |-
+        $\Qt = 16$
+      nakijken: {getal: 16}
+    - opgave: |-
+        $\Qt = 7{,}2$, \ $\Qv = 6{,}9$
+      antwoord: |-
+        $\Qf = 0{,}3$
+      nakijken: {getal: 0.3}
+    - opgave: |-
+        $\Qt = 1250$, \ $\Qv = 0$
+      antwoord: |-
+        $\Qf = 1250$
+      nakijken: {getal: 1250}
+    - opgave: |-
+        $\Qv = 84$, \ $\Qf = 0$
+      antwoord: |-
+        $\Qt = 84$
+      nakijken: {getal: 84}
+    - opgave: |-
+        $\Qt = 0{,}64$, \ $\Qf = 0{,}16$
+      antwoord: |-
+        $\Qv = 0{,}48$
+      nakijken: {getal: 0.48}
+
+- id: b2-drie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Drie kwadratensommen
+  sectie: 1
+  tags: [kwadratensommen, residu]
+  opgave: |-
+    Bereken $\Qt$, $\Qv$ en $\Qf$. Online geef je ze in die volgorde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $(1, 2),\ (2, 6),\ (3, 4),\ (4, 8)$, met regressierechte $\yhat = 1{,}6x + 1$
+      antwoord: |-
+        $\ybar = 5$; residuen $-0{,}6$; $1{,}8$; $-1{,}8$; $0{,}6$: $\Qt = 20$, $\Qv = 12{,}8$, $\Qf = 7{,}2$
+      nakijken: {getallen: [20, 12.8, 7.2]}
+    - opgave: |-
+        $(2, 9),\ (4, 6),\ (6, 6),\ (8, 3)$, met regressierechte $\yhat = -0{,}9x + 10{,}5$
+      antwoord: |-
+        $\ybar = 6$; residuen $0{,}3$; $-0{,}9$; $0{,}9$; $-0{,}3$: $\Qt = 18$, $\Qv = 16{,}2$, $\Qf = 1{,}8$
+      nakijken: {getallen: [18, 16.2, 1.8]}
+    - opgave: |-
+        $(0, 3),\ (1, 6),\ (2, 5),\ (3, 8),\ (4, 8)$, met regressierechte $\yhat = 1{,}2x + 3{,}6$
+      antwoord: |-
+        $\ybar = 6$; residuen $-0{,}6$; $1{,}2$; $-1$; $0{,}8$; $-0{,}4$: $\Qt = 18$, $\Qv = 14{,}4$, $\Qf = 3{,}6$
+      nakijken: {getallen: [18, 14.4, 3.6]}
+
+- id: b2-welke-r
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De determinatiecoëfficiënt
+  sectie: 2
+  tags: [correlatiecoëfficiënt, spreidingsdiagram, aflezen, meerkeuze]
+  opgave: |-
+    Welk spreidingsdiagram hoort bij de gegeven waarde?
+
+    \figuren{\begin{tikzpicture}[x=.3cm,y=.3cm,font=\scriptsize]
+      \diagram{0}{1}{10}{0}{1}{10}
+      \punten[inkt]{(1,9) (2,7) (3,4) (5,8) (6,5) (7,6) (8,6) (9,2)}
+      \node[below] at (5,-.3) {A};
+    \end{tikzpicture}\quad
+    \begin{tikzpicture}[x=.3cm,y=.3cm,font=\scriptsize]
+      \diagram{0}{1}{10}{0}{1}{10}
+      \punten[inkt]{(1,1) (2,1) (4,4) (5,5) (6,6) (7,9) (8,7) (9,8)}
+      \node[below] at (5,-.3) {B};
+    \end{tikzpicture}\quad
+    \begin{tikzpicture}[x=.3cm,y=.3cm,font=\scriptsize]
+      \diagram{0}{1}{10}{0}{1}{10}
+      \punten[inkt]{(1,7) (3,1) (4,3) (5,9) (6,5) (7,3) (8,8) (9,3)}
+      \node[below] at (5,-.3) {C};
+    \end{tikzpicture}\quad
+    \begin{tikzpicture}[x=.3cm,y=.3cm,font=\scriptsize]
+      \diagram{0}{1}{10}{0}{1}{10}
+      \punten[inkt]{(1,9) (2,6) (3,6) (4,7) (5,5) (7,2) (8,1) (9,1)}
+      \node[below] at (5,-.3) {D};
+    \end{tikzpicture}}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $r \approx 0{,}95$
+      antwoord: |-
+        (B) stijgend, dicht bij een rechte
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              A
+            - |-
+              B
+            - |-
+              C
+            - |-
+              D
+    - opgave: |-
+        $r \approx -0{,}95$
+      antwoord: |-
+        (D) dalend, dicht bij een rechte
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              A
+            - |-
+              B
+            - |-
+              C
+            - |-
+              D
+    - opgave: |-
+        $r \approx 0$
+      antwoord: |-
+        (C) geen lineaire samenhang
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              A
+            - |-
+              B
+            - |-
+              C
+            - |-
+              D
+    - opgave: |-
+        $r \approx -0{,}6$
+      antwoord: |-
+        (A) dalend, maar ver van een rechte
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              A
+            - |-
+              B
+            - |-
+              C
+            - |-
+              D
+    - opgave: |-
+        $R^2 \approx 0{,}36$
+      antwoord: |-
+        (A) $\abs{r} \approx 0{,}6$: alleen A
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              A
+            - |-
+              B
+            - |-
+              C
+            - |-
+              D
+
+- id: b2-r2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De determinatiecoëfficiënt
+  sectie: 2
+  tags: [determinatiecoëfficiënt]
+  opgave: |-
+    Bereken de determinatiecoëfficiënt $R^2$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\Qt = 80$, \ $\Qf = 20$
+      antwoord: |-
+        $R^2 = 0{,}75$
+      nakijken: {getal: 0.75}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is het onverklaarde deel $\frac{\Qf}{\Qt}$. $R^2 = 1 - \frac{\Qf}{\Qt}$.
+    - opgave: |-
+        $\Qv = 45$, \ $\Qf = 5$
+      antwoord: |-
+        $R^2 = 0{,}9$
+      nakijken: {getal: 0.9}
+    - opgave: |-
+        $\Qt = 12$, \ $\Qv = 3$
+      antwoord: |-
+        $R^2 = 0{,}25$
+      nakijken: {getal: 0.25}
+    - opgave: |-
+        $\Qt = 250$, \ $\Qf = 235$
+      antwoord: |-
+        $R^2 = 0{,}06$
+      nakijken: {getal: 0.06}
+    - opgave: |-
+        $\Qv = 0{,}6$, \ $\Qt = 1{,}5$
+      antwoord: |-
+        $R^2 = 0{,}4$
+      nakijken: {getal: 0.4}
+    - opgave: |-
+        $\Qf = 0$, \ $\Qt = 9$
+      antwoord: |-
+        $R^2 = 1$
+      nakijken: {getal: 1}
+
+- id: b2-r2-uit-r
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De determinatiecoëfficiënt
+  sectie: 2
+  tags: [determinatiecoëfficiënt, correlatiecoëfficiënt]
+  opgave: |-
+    Welk percentage van de variatie in $y$ verklaart het lineaire model?
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $r = 0{,}9$
+      antwoord: |-
+        $R^2 = 0{,}81$: $81~\%$
+      nakijken: {getal: 81, eenheid: "%"}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            Het verklaarde deel is $R^2 = r^2$, niet $r$.
+    - opgave: |-
+        $r = -0{,}5$
+      antwoord: |-
+        $R^2 = 0{,}25$: $25~\%$
+      nakijken: {getal: 25, eenheid: "%"}
+      fouten:
+        - antwoord: -50
+          uitleg: |-
+            Het verklaarde deel is $R^2 = r^2$, niet $r$.
+    - opgave: |-
+        $r = 0{,}3$
+      antwoord: |-
+        $R^2 = 0{,}09$: $9~\%$
+      nakijken: {getal: 9, eenheid: "%"}
+      fouten:
+        - antwoord: 30
+          uitleg: |-
+            Het verklaarde deel is $R^2 = r^2$, niet $r$.
+
+- id: b2-r-uit-r2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De determinatiecoëfficiënt
+  sectie: 2
+  tags: [correlatiecoëfficiënt, determinatiecoëfficiënt]
+  opgave: |-
+    Bepaal de correlatiecoëfficiënt $r$. Rond af op drie decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $R^2 = 0{,}64$, een stijgende rechte
+      antwoord: |-
+        $r = 0{,}8$
+      nakijken: {getal: 0.8}
+    - opgave: |-
+        $R^2 = 0{,}81$, een dalende rechte
+      antwoord: |-
+        $r = -0{,}9$
+      nakijken: {getal: -0.9}
+      fouten:
+        - antwoord: 0.9
+          uitleg: |-
+            $r$ heeft hetzelfde teken als de helling.
+    - opgave: |-
+        $R^2 = 0{,}25$, helling $a = -3$
+      antwoord: |-
+        $r = -0{,}5$
+      nakijken: {getal: -0.5}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            $r$ heeft hetzelfde teken als de helling.
+    - opgave: |-
+        $R^2 = 0{,}5$, een stijgende rechte
+      antwoord: |-
+        $r = \sqrt{0{,}5} \approx 0{,}707$
+      nakijken: {getal: 0.707, tol: 0.005}
+
+- id: b2-residuplot
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De residuplot
+  sectie: 3
+  tags: [residuplot, aflezen, meerkeuze]
+  opgave: |-
+    Wat zie je in elke residuplot?
+
+    \figuren{\begin{tikzpicture}[x=.26cm,y=.5cm,font=\scriptsize]
+      \draw[->,grijs] (0,0) -- (10,0) node[right,text=black] {$x$};
+      \draw[->,grijs] (0,-2.2) -- (0,2.4) node[above,text=black] {$e$};
+      \punten[inkt]{(1,0.5) (2,-0.8) (3,0.2) (4,1.0) (5,-0.6) (6,-0.9) (7,0.7) (8,-0.1) (9,0.0)}
+      \node[below] at (5,-2.3) {A};
+    \end{tikzpicture}\quad
+    \begin{tikzpicture}[x=.26cm,y=.5cm,font=\scriptsize]
+      \draw[->,grijs] (0,0) -- (10,0) node[right,text=black] {$x$};
+      \draw[->,grijs] (0,-2.2) -- (0,2.4) node[above,text=black] {$e$};
+      \punten[inkt]{(1,-1.3) (2,-0.5) (3,0.2) (4,0.8) (5,1.0) (6,0.8) (7,0.2) (8,-0.5) (9,-0.7)}
+      \node[below] at (5,-2.3) {B};
+    \end{tikzpicture}\quad
+    \begin{tikzpicture}[x=.26cm,y=.5cm,font=\scriptsize]
+      \draw[->,grijs] (0,0) -- (10,0) node[right,text=black] {$x$};
+      \draw[->,grijs] (0,-2.2) -- (0,2.4) node[above,text=black] {$e$};
+      \punten[inkt]{(1,0.3) (2,-0.2) (3,0.1) (4,-0.4) (5,2.1) (6,-0.3) (7,-0.5) (8,-0.6) (9,-0.5)}
+      \node[below] at (5,-2.3) {C};
+    \end{tikzpicture}\quad
+    \begin{tikzpicture}[x=.26cm,y=.5cm,font=\scriptsize]
+      \draw[->,grijs] (0,0) -- (10,0) node[right,text=black] {$x$};
+      \draw[->,grijs] (0,-2.2) -- (0,2.4) node[above,text=black] {$e$};
+      \punten[inkt]{(1,-0.1) (2,0.2) (3,-0.4) (4,0.3) (5,-0.7) (6,0.9) (7,-0.6) (8,1.6) (9,-1.5)}
+      \node[below] at (5,-2.3) {D};
+    \end{tikzpicture}}
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        residuplot A
+      antwoord: |-
+        (A) geen patroon: een rechte past
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              geen patroon: een rechte past
+            - |-
+              een boog: het verband is niet lineair
+            - |-
+              een trechter: de spreiding groeit met $x$
+            - |-
+              een uitschieter: één punt onderzoeken
+    - opgave: |-
+        residuplot B
+      antwoord: |-
+        (B) een boog: het verband is niet lineair
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              geen patroon: een rechte past
+            - |-
+              een boog: het verband is niet lineair
+            - |-
+              een trechter: de spreiding groeit met $x$
+            - |-
+              een uitschieter: één punt onderzoeken
+    - opgave: |-
+        residuplot C
+      antwoord: |-
+        (D) een uitschieter: één punt onderzoeken
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              geen patroon: een rechte past
+            - |-
+              een boog: het verband is niet lineair
+            - |-
+              een trechter: de spreiding groeit met $x$
+            - |-
+              een uitschieter: één punt onderzoeken
+    - opgave: |-
+        residuplot D
+      antwoord: |-
+        (C) een trechter: de spreiding groeit met $x$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              geen patroon: een rechte past
+            - |-
+              een boog: het verband is niet lineair
+            - |-
+              een trechter: de spreiding groeit met $x$
+            - |-
+              een uitschieter: één punt onderzoeken
+
+- id: b2-se
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Standaardfouten
+  sectie: 4
+  tags: [standaardfout]
+  opgave: |-
+    Bereken $s_e = \sqrt{\frac{\Qf}{n - 2}}$ en $s_a = \frac{s_e}{\sqrt{\Sxx}}$. Rond af op drie decimalen als het niet opgaat. Online geef je $s_e$ en dan $s_a$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $n = 6$, \ $\Qf = 16$, \ $\Sxx = 25$
+      antwoord: |-
+        $s_e = \sqrt{\frac{16}{4}} = 2$, $s_a = \frac{s_e}{\sqrt{25}} = 0{,}4$
+      nakijken: {getallen: [2, 0.4], tol: 0.005}
+      fouten:
+        - antwoord: [1.633, 0.327]
+          uitleg: |-
+            Deel door $n - 2$, niet door $n$: de residuen voldoen aan twee voorwaarden.
+    - opgave: |-
+        $n = 10$, \ $\Qf = 7{,}2$, \ $\Sxx = 40$
+      antwoord: |-
+        $s_e = \sqrt{\frac{7{,}2}{8}} \approx 0{,}949$, $s_a = \frac{s_e}{\sqrt{40}} = 0{,}15$
+      nakijken: {getallen: [0.949, 0.15], tol: 0.005}
+      fouten:
+        - antwoord: [0.849, 0.134]
+          uitleg: |-
+            Deel door $n - 2$, niet door $n$: de residuen voldoen aan twee voorwaarden.
+    - opgave: |-
+        $n = 12$, \ $\Qf = 40$, \ $\Sxx = 160$
+      antwoord: |-
+        $s_e = \sqrt{\frac{40}{10}} = 2$, $s_a = \frac{s_e}{\sqrt{160}} \approx 0{,}158$
+      nakijken: {getallen: [2, 0.158], tol: 0.005}
+      fouten:
+        - antwoord: [1.826, 0.144]
+          uitleg: |-
+            Deel door $n - 2$, niet door $n$: de residuen voldoen aan twee voorwaarden.
+    - opgave: |-
+        $n = 7$, \ $\Qf = 0{,}45$, \ $\Sxx = 2{,}5$
+      antwoord: |-
+        $s_e = \sqrt{\frac{0{,}45}{5}} = 0{,}3$, $s_a = \frac{s_e}{\sqrt{2{,}5}} \approx 0{,}190$
+      nakijken: {getallen: [0.3, 0.19], tol: 0.005}
+      fouten:
+        - antwoord: [0.254, 0.16]
+          uitleg: |-
+            Deel door $n - 2$, niet door $n$: de residuen voldoen aan twee voorwaarden.
+
+- id: b2-t
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De t-toets voor de helling
+  sectie: 4
+  tags: [t-toets, vrijheidsgraden]
+  opgave: |-
+    Bereken de toetsingsgrootheid $t = \frac{a}{s_a}$ voor $H_0\colon \alpha = 0$, en het aantal vrijheidsgraden. Online geef je $t$ en dan het aantal vrijheidsgraden.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $a = 1{,}8$, \ $s_a = 0{,}6$, \ $n = 10$
+      antwoord: |-
+        $t = \frac{1{,}8}{0{,}6} = 3$, met $8$ vrijheidsgraden
+      nakijken: {getallen: [3, 8]}
+      fouten:
+        - antwoord: [3, 9]
+          uitleg: |-
+            Bij de helling zijn er $n - 2$ vrijheidsgraden.
+    - opgave: |-
+        $a = -0{,}45$, \ $s_a = 0{,}15$, \ $n = 7$
+      antwoord: |-
+        $t = \frac{-0{,}45}{0{,}15} = -3$, met $5$ vrijheidsgraden
+      nakijken: {getallen: [-3, 5]}
+      fouten:
+        - antwoord: [-3, 6]
+          uitleg: |-
+            Bij de helling zijn er $n - 2$ vrijheidsgraden.
+    - opgave: |-
+        $a = 0{,}032$, \ $s_a = 0{,}008$, \ $n = 22$
+      antwoord: |-
+        $t = \frac{0{,}032}{0{,}008} = 4$, met $20$ vrijheidsgraden
+      nakijken: {getallen: [4, 20]}
+      fouten:
+        - antwoord: [4, 21]
+          uitleg: |-
+            Bij de helling zijn er $n - 2$ vrijheidsgraden.
+    - opgave: |-
+        $a = 12{,}5$, \ $s_a = 10$, \ $n = 15$
+      antwoord: |-
+        $t = \frac{12{,}5}{10} = 1{,}25$, met $13$ vrijheidsgraden
+      nakijken: {getallen: [1.25, 13]}
+      fouten:
+        - antwoord: [1.25, 14]
+          uitleg: |-
+            Bij de helling zijn er $n - 2$ vrijheidsgraden.
+
+- id: b2-interval
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Betrouwbaarheidsinterval
+  sectie: 4
+  tags: [betrouwbaarheidsinterval, helling]
+  opgave: |-
+    Bereken het 95~\%-betrouwbaarheidsinterval $[a - t^*s_a,\ a + t^*s_a]$ voor de helling $\alpha$. Rond de grenzen af op twee decimalen. Online geef je de linker- en dan de rechtergrens.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $a = 2{,}4$, \ $s_a = 0{,}5$, \ $n = 10$
+      antwoord: |-
+        $t^* = \texttt{invT(0.975,8)} \approx 2{,}306$: $2{,}4 \pm 1{,}153$, dus $[1{,}25;\ 3{,}55]$; 0 ligt er niet in
+      nakijken: {getallen: [1.25, 3.55], tol: 0.01}
+      fouten:
+        - antwoord: [1.42, 3.38]
+          uitleg: |-
+            Met $8$ vrijheidsgraden is $t^*$ groter dan $1{,}96$: gebruik \texttt{invT}.
+    - opgave: |-
+        $a = -0{,}8$, \ $s_a = 0{,}2$, \ $n = 12$
+      antwoord: |-
+        $t^* = \texttt{invT(0.975,10)} \approx 2{,}228$: $-0{,}8 \pm 0{,}446$, dus $[-1{,}25;\ -0{,}35]$; 0 ligt er niet in
+      nakijken: {getallen: [-1.25, -0.35], tol: 0.01}
+      fouten:
+        - antwoord: [-1.19, -0.41]
+          uitleg: |-
+            Met $10$ vrijheidsgraden is $t^*$ groter dan $1{,}96$: gebruik \texttt{invT}.
+    - opgave: |-
+        $a = 0{,}35$, \ $s_a = 0{,}25$, \ $n = 6$
+      antwoord: |-
+        $t^* = \texttt{invT(0.975,4)} \approx 2{,}776$: $0{,}35 \pm 0{,}694$, dus $[-0{,}34;\ 1{,}04]$; 0 ligt erin
+      nakijken: {getallen: [-0.34, 1.04], tol: 0.01}
+      fouten:
+        - antwoord: [-0.14, 0.84]
+          uitleg: |-
+            Met $4$ vrijheidsgraden is $t^*$ groter dan $1{,}96$: gebruik \texttt{invT}.
+
+- id: b2-p
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De t-toets voor de helling
+  sectie: 4
+  tags: [t-toets, p-waarde]
+  opgave: |-
+    Toets $H_0\colon \alpha = 0$ tegen $H_1\colon \alpha \neq 0$ met significantieniveau $0{,}05$. Bereken de p-waarde op drie decimalen, en besluit.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $a = 2{,}7$, \ $s_a = 0{,}9$, \ $n = 10$
+      antwoord: |-
+        $t = 3$, $p = 2P(T \geqslant 3) \approx 0{,}017$ met $8$ vrijheidsgraden: $H_0$ verwerpen: significant
+      nakijken: {getal: 0.017, tol: 0.001}
+      fouten:
+        - antwoord: 0.009
+          uitleg: |-
+            Dat is de oppervlakte in één staart. Bij $H_1\colon \alpha \neq 0$ verdubbel je ze.
+    - opgave: |-
+        $a = -0{,}45$, \ $s_a = 0{,}25$, \ $n = 9$
+      antwoord: |-
+        $t = -1{,}8$, $p = 2P(T \geqslant 1{,}8) \approx 0{,}115$ met $7$ vrijheidsgraden: $H_0$ niet verwerpen: niet significant
+      nakijken: {getal: 0.115, tol: 0.001}
+      fouten:
+        - antwoord: 0.057
+          uitleg: |-
+            Dat is de oppervlakte in één staart. Bij $H_1\colon \alpha \neq 0$ verdubbel je ze.
+    - opgave: |-
+        $a = 0{,}9$, \ $s_a = 0{,}3$, \ $n = 6$
+      antwoord: |-
+        $t = 3$, $p = 2P(T \geqslant 3) \approx 0{,}040$ met $4$ vrijheidsgraden: $H_0$ verwerpen: significant
+      nakijken: {getal: 0.04, tol: 0.001}
+      fouten:
+        - antwoord: 0.02
+          uitleg: |-
+            Dat is de oppervlakte in één staart. Bij $H_1\colon \alpha \neq 0$ verdubbel je ze.
+    - opgave: |-
+        $a = -2{,}1$, \ $s_a = 0{,}5$, \ $n = 20$
+      antwoord: |-
+        $t = -4{,}2$, $p = 2P(T \geqslant 4{,}2) \approx 0{,}001$ met $18$ vrijheidsgraden: $H_0$ verwerpen: significant
+      nakijken: {getal: 0.001, tol: 0.001}
+
+- id: b2-uitvoer
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Uitvoer van het rekentoestel
+  sectie: 4
+  tags: [t-toets, ict, context, betrouwbaarheidsinterval]
+  opgave: |-
+    Een leerling onderzoekt bij tien medeleerlingen het aantal uren per week dat ze een muziekinstrument bespelen ($x$) en hun score op een geheugentest ($y$, op 100). \texttt{LinRegTTest} met $\beta$ \& $\rho \neq 0$ toont:
+
+    \smallskip
+    {\centering\small\ttfamily\begin{tabular}{l@{\qquad}l@{\qquad}l}y=a+bx & t=2.352 & p=.0465 \\ df=8 & a=60.463 & b=.6602 \\ s=2.6979 & r\textsuperscript{2}=.4088 & r=.6394\end{tabular}\par}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de helling van de regressierechte, in de notatie van dit boek? Rond af op drie decimalen.
+      antwoord: |-
+        het toestel schrijft $y = a + bx$: de helling is \texttt{b}, dus $a \approx 0{,}660$ punten per uur
+      nakijken: {getal: 0.66, tol: 0.005}
+      fouten:
+        - antwoord: 60.463
+          uitleg: |-
+            Het toestel schrijft $y = a + bx$: daar is \texttt{b} de helling en \texttt{a} het snijpunt.
+    - opgave: |-
+        Bereken de standaardfout $s_a$ van de helling, op drie decimalen.
+      antwoord: |-
+        $s_a = \frac{a}{t} = \frac{0{,}6602}{2{,}352} \approx 0{,}281$
+      nakijken: {getal: 0.281, tol: 0.005}
+    - opgave: |-
+        Welk percentage van de variatie in de scores hangt lineair samen met het aantal uren? Rond af op 0,1~\%.
+      antwoord: |-
+        $R^2 = r^2 \approx 0{,}4088$: $40{,}9~\%$
+      nakijken: {getal: 40.9, tol: 0.1, eenheid: "%"}
+      fouten:
+        - antwoord: 63.9
+          uitleg: |-
+            Het verklaarde deel is $r^2$, niet $r$.
+    - opgave: |-
+        Wat besluit je over $H_0\colon \alpha = 0$?
+      antwoord: |-
+        (B) $p \approx 0{,}047$ ligt onder $0{,}05$ maar boven $0{,}01$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              verwerpen bij significantieniveau $0{,}05$ en bij $0{,}01$
+            - |-
+              verwerpen bij significantieniveau $0{,}05$, niet bij $0{,}01$
+            - |-
+              niet verwerpen bij $0{,}05$, wel bij $0{,}01$
+            - |-
+              niet verwerpen bij $0{,}05$ en ook niet bij $0{,}01$
+    - opgave: |-
+        Bereken het 95~\%-betrouwbaarheidsinterval voor de helling, op drie decimalen. Online geef je de linker- en dan de rechtergrens.
+      antwoord: |-
+        $t^* \approx 2{,}306$: $[0{,}013;\ 1{,}307]$. Het interval bevat 0 net niet, zoals de toets zei. Maar het verband is niet sterk, en de leerling deed geen experiment: dat muziek het geheugen verbetert, volgt er niet uit
+      nakijken: {getallen: [0.013, 1.307], tol: 0.005}
+
+- id: b2-wielrenners
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, ict, t-toets, betrouwbaarheidsinterval, sport]
+  opgave: |-
+    Negen wielrenners van een club doen een inspanningstest, die hun maximale zuurstofopname $x$ meet (in ml per kg per minuut). Daarna rijden ze dezelfde klim; $y$ is hun tijd (in minuten).
+
+    \smallskip
+    \kleinetabel[$x$][$y$ (min)]{9}{52 & 55 & 58 & 60 & 63 & 65 & 68 & 71 & 74}{31{,}5 & 30{,}8 & 29{,}1 & 29{,}9 & 27{,}6 & 28{,}2 & 26{,}4 & 25{,}9 & 24{,}8}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal de regressierechte met ICT, met $a$ en $b$ op drie decimalen. Online geef je $a$ en dan $b$.
+      antwoord: |-
+        $\yhat = -0{,}304x + 47{,}342$
+      nakijken: {getallen: [-0.304, 47.342], tol: 0.005}
+      sectie: 1
+    - opgave: |-
+        Bereken $R^2$ op drie decimalen, en zeg wat het betekent.
+      antwoord: |-
+        $R^2 \approx 0{,}955$: de zuurstofopname verklaart ongeveer $96~\%$ van de verschillen in klimtijd
+      nakijken: {getal: 0.955, tol: 0.005}
+      sectie: 2
+    - opgave: |-
+        Bereken $s_e$ en $s_a$, op vier decimalen. Online geef je $s_e$ en dan $s_a$.
+      antwoord: |-
+        $\Qf \approx 1{,}8631$, $s_e = \sqrt{\frac{\Qf}{7}} \approx 0{,}5159$, $\Sxx \approx 432{,}89$, $s_a \approx 0{,}0248$
+      nakijken: {getallen: [0.5159, 0.0248], tol: 0.0001}
+      sectie: 4
+    - opgave: |-
+        Bereken $t$ voor $H_0\colon \alpha = 0$, op twee decimalen. Is het verband significant bij $0{,}05$?
+      antwoord: |-
+        $t \approx -12{,}25$ met 7 vrijheidsgraden: $p \approx 0{,}000006$, ver onder $0{,}05$: significant
+      nakijken: {getal: -12.25, tol: 0.01}
+      sectie: 4
+    - opgave: |-
+        Bereken het 95~\%-betrouwbaarheidsinterval voor de helling, op drie decimalen. Hoeveel minuten sneller is een renner met 10 eenheden meer zuurstofopname ongeveer? Online geef je de grenzen.
+      antwoord: |-
+        $t^* \approx 2{,}365$: $[-0{,}362;\ -0{,}245]$ minuten per eenheid; per 10 eenheden tussen $2{,}45$ en $3{,}62$ minuten, dus ongeveer 2,5 tot 3,6 minuten sneller
+      nakijken: {getallen: [-0.362, -0.245], tol: 0.005}
+      sectie: 4
+
+- id: b2-knikker
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De residuplot
+  sectie: 3
+  tags: [residuplot, ict, context, fysica]
+  opgave: |-
+    Een knikker rolt van een hellend plankje. Een leerling meet de afgelegde weg $y$ (in dm) na $x$ seconden.
+
+    \smallskip
+    \kleinetabel[$x$ (s)][$y$ (dm)]{6}{1 & 2 & 3 & 4 & 5 & 6}{0{,}4 & 1{,}7 & 3{,}5 & 6{,}4 & 10{,}1 & 14{,}3}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal de regressierechte en $R^2$ met ICT, op drie decimalen. Online geef je $a$, $b$ en $R^2$.
+      antwoord: |-
+        $\yhat \approx 2{,}789x - 3{,}693$, $R^2 \approx 0{,}959$
+      nakijken: {getallen: [2.789, -3.693, 0.959], tol: 0.005}
+      sectie: 2
+    - opgave: |-
+        Bereken de zes residuen, op twee decimalen.
+      antwoord: |-
+        $1{,}30$; $-0{,}18$; $-1{,}17$; $-1{,}06$; $-0{,}15$; $1{,}26$
+      nakijken: {getallen: [1.3, -0.18, -1.17, -1.06, -0.15, 1.26], tol: 0.01}
+    - opgave: |-
+        Wat toont de residuplot?
+      antwoord: |-
+        (B) een boog: eerst positief, dan negatief, dan weer positief
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              geen patroon
+            - |-
+              een boog
+            - |-
+              een trechter
+            - |-
+              een uitschieter
+    - opgave: |-
+        Is een rechte een goed model, ondanks de hoge $R^2$?
+      antwoord: |-
+        (C) nee: de punten liggen systematisch op een kromme; bij een eenparig versnelde beweging is $y$ evenredig met $x^2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              ja: $R^2$ ligt dicht bij 1
+            - |-
+              ja: de som van de residuen is 0
+            - |-
+              nee: de residuen tonen dat het verband gekromd is
+
+- id: b2-invloed
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De residuplot
+  sectie: 3
+  tags: [invloedrijk punt, ict, context, economie]
+  opgave: |-
+    Een webwinkel noteert zeven weken het reclamebudget $x$ (in honderd euro) en het aantal bestellingen $y$ (in honderd).
+
+    \smallskip
+    \kleinetabel[$x$][$y$]{7}{1 & 2 & 3 & 4 & 5 & 6 & 20}{12 & 15 & 13 & 17 & 16 & 18 & 20}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de helling van de regressierechte met alle punten, op drie decimalen.
+      antwoord: |-
+        $a \approx 0{,}346$
+      nakijken: {getal: 0.346, tol: 0.005}
+    - opgave: |-
+        Bereken de helling zonder de week met $x = 20$, op drie decimalen.
+      antwoord: |-
+        $a \approx 1{,}057$: drie keer zo steil
+      nakijken: {getal: 1.057, tol: 0.005}
+    - opgave: |-
+        Waarom heeft die ene week zoveel invloed?
+      antwoord: |-
+        (A) ze ligt veel verder naar rechts dan de andere weken, en trekt de rechte naar zich toe
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ze ligt veel verder naar rechts dan de andere weken, en trekt de rechte naar zich toe
+            - |-
+              haar $y$ is de grootste
+            - |-
+              haar residu is het grootste
+    - opgave: |-
+        Voorspel met de rechte zonder die week het aantal bestellingen bij $x = 20$, op een tiende. Wat zie je?
+      antwoord: |-
+        $\yhat \approx 1{,}057 \cdot 20 + 11{,}467 \approx 32{,}6$ (honderd bestellingen), veel meer dan de gemeten 20: de rechte van de eerste zes weken mag je niet zo ver doortrekken
+      nakijken: {getal: 32.6, tol: 0.1}
+    - opgave: |-
+        Bereken $R^2 = 1 - \frac{\Qf}{\Qt}$ met alle punten en zonder die week, op drie decimalen. Online geef je ze in die volgorde.
+      antwoord: |-
+        met alle punten $R^2 \approx 0{,}642$, zonder die week $R^2 \approx 0{,}729$: de week met $x = 20$ maakt het verband zwakker
+      nakijken: {getallen: [0.642, 0.729], tol: 0.005}
+
+- id: b2-voorwaarden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Voorwaarden
+  sectie: 4
+  tags: [regressiemodel, voorwaarden, meerkeuze]
+  opgave: |-
+    Welke voorwaarde voor de toets voor de helling is niet voldaan?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij huizen van 60 tot 400~m$^2$ liggen de prijzen van kleine huizen dicht bij de regressierechte, die van grote huizen tot 100\,000 euro ervan.
+      antwoord: |-
+        (C) de spreiding hangt af van $x$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              de waarnemingen zijn niet onafhankelijk
+            - |-
+              het verband is niet lineair
+            - |-
+              de spreiding hangt af van $x$
+            - |-
+              er is een sterke uitschieter
+    - opgave: |-
+        De residuplot van de opbrengst van een akker op de hoeveelheid mest toont eerst negatieve, dan positieve en dan weer negatieve residuen.
+      antwoord: |-
+        (B) het verband is niet lineair
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de waarnemingen zijn niet onafhankelijk
+            - |-
+              het verband is niet lineair
+            - |-
+              de spreiding hangt af van $x$
+            - |-
+              er is een sterke uitschieter
+    - opgave: |-
+        Een onderzoeker meet bij 15 fietstochten de snelheid en de hartslag, maar 10 van die tochten reed dezelfde fietser.
+      antwoord: |-
+        (A) de waarnemingen zijn niet onafhankelijk
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de waarnemingen zijn niet onafhankelijk
+            - |-
+              het verband is niet lineair
+            - |-
+              de spreiding hangt af van $x$
+            - |-
+              er is een sterke uitschieter
+    - opgave: |-
+        Eén leerling vulde zijn lengte in millimeter in, de andere in centimeter.
+      antwoord: |-
+        (D) er is een sterke uitschieter
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              de waarnemingen zijn niet onafhankelijk
+            - |-
+              het verband is niet lineair
+            - |-
+              de spreiding hangt af van $x$
+            - |-
+              er is een sterke uitschieter
+
+- id: b2-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en geef het juiste antwoord.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij $\Qt = 60$ en $\Qf = 15$ is $R^2 = \frac{15}{60} = 0{,}25$.
+      antwoord: |-
+        $R^2 = 1 - \frac{\Qf}{\Qt} = 0{,}75$
+      nakijken: {getal: 0.75}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            $\frac{\Qf}{\Qt}$ is het onverklaarde deel.
+      sectie: 2
+    - opgave: |-
+        Bij een dalende rechte met $R^2 = 0{,}49$ is $r = 0{,}7$.
+      antwoord: |-
+        $r = -0{,}7$: $r$ heeft het teken van de helling
+      nakijken: {getal: -0.7}
+      fouten:
+        - antwoord: 0.7
+          uitleg: |-
+            De rechte daalt: $r$ is negatief.
+      sectie: 2
+    - opgave: |-
+        Met $n = 11$ en $\Qf = 36$ is $s_e = \sqrt{\frac{36}{11}} \approx 1{,}81$.
+      antwoord: |-
+        $s_e = \sqrt{\frac{36}{9}} = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1.81
+          uitleg: |-
+            Deel door $n - 2 = 9$.
+      sectie: 4
+    - opgave: |-
+        Bij $n = 8$ is $a = 1{,}2$ en $s_a = 0{,}4$, en dus is het 95~\%-interval $1{,}2 \pm 1{,}96 \cdot 0{,}4 = [0{,}42;\ 1{,}98]$. Rond de grenzen af op twee decimalen. Online geef je de grenzen.
+      antwoord: |-
+        met 6 vrijheidsgraden is $t^* \approx 2{,}447$: $[0{,}22;\ 2{,}18]$
+      nakijken: {getallen: [0.22, 2.18], tol: 0.01}
+      fouten:
+        - antwoord: [0.42, 1.98]
+          uitleg: |-
+            Gebruik $t^* = \texttt{invT(0.975,6)}$: bij 6 vrijheidsgraden is $t^*$ groter dan $1{,}96$.
+      sectie: 4
+
+- id: b2-waar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij $R^2 = 0{,}9$ is een rechte zeker het juiste model.
+      antwoord: |-
+        niet waar: ook bij een gekromd verband kan $R^2$ dicht bij 1 liggen; kijk naar de residuplot
+      nakijken: {waar: false}
+      sectie: 3
+    - opgave: |-
+        $R^2$ verandert niet als je $x$ en $y$ van plaats verwisselt.
+      antwoord: |-
+        waar: $R^2 = r^2$, en $r$ is symmetrisch in $x$ en $y$
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Een kleine p-waarde betekent dat de helling groot is.
+      antwoord: |-
+        niet waar: ze betekent alleen dat een helling 0 onwaarschijnlijk is
+      nakijken: {waar: false}
+      sectie: 4
+    - opgave: |-
+        Als het 95~\%-interval voor $\alpha$ het getal 0 niet bevat, verwerpt de tweezijdige toets $H_0\colon \alpha = 0$ bij $0{,}05$.
+      antwoord: |-
+        waar
+      nakijken: {waar: true}
+      sectie: 4
+    - opgave: |-
+        De onverklaarde kwadratensom $\Qf$ van de regressierechte is nooit groter dan $\Qt$.
+      antwoord: |-
+        waar: $\Qt = \Qv + \Qf$ met $\Qv \geqslant 0$
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Vervang je elke $y_i$ door $-y_i$, dan wordt $R^2$ negatief.
+      antwoord: |-
+        niet waar: $r$ verandert van teken, maar $R^2 = r^2$ blijft gelijk
+      nakijken: {waar: false}
+      sectie: 2
+
+- id: b2-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave]
+  opgave: |-
+    Denkopgaven.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem de punten $(1, 2),\ (2, 6),\ (3, 4),\ (4, 8)$ met $\Qt = 20$, en de rechte $y = 2x$ (niet de regressierechte). Bereken $\sum (\yhat_i - \ybar)^2 + \sum (y_i - \yhat_i)^2$ met $\yhat_i = 2x_i$. Geldt de splitsing?
+      antwoord: |-
+        $20 + 8 = 28 \neq 20$: de splitsing geldt alleen voor de regressierechte, want alleen daar valt het dubbel product weg
+      nakijken: {getal: 28}
+      sectie: 1
+    - opgave: |-
+        Bij $r = -0{,}6$ is $\Syy = 50$. Bereken $\Qf$ van de regressierechte.
+      antwoord: |-
+        $\Qf = (1 - R^2)\Qt = (1 - 0{,}36) \cdot 50 = 32$
+      nakijken: {getal: 32}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            $R^2 \Qt = 18$ is het verklaarde deel $\Qv$.
+      sectie: 2
+    - opgave: |-
+        Het 95~\%-betrouwbaarheidsinterval voor de helling bij $n = 12$ punten is $[0{,}2;\ 1]$. Bereken $a$ en $s_a$, op drie decimalen. Online geef je $a$ en dan $s_a$.
+      antwoord: |-
+        $a$ ligt in het midden: $0{,}6$; de foutenmarge $0{,}4 = t^*s_a$ met $t^* \approx 2{,}228$: $s_a \approx 0{,}180$
+      nakijken: {getallen: [0.6, 0.18], tol: 0.005}
+      sectie: 4
+    - opgave: |-
+        Bij twee punten met een verschillende $x$ is $\Qf = 0$. Waarom kun je dan toch geen $s_e$ berekenen?
+      antwoord: |-
+        (C) $n - 2 = 0$: de rechte gaat door beide punten, en er blijft niets over om de spreiding van de fouten te schatten
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              omdat $s_e$ dan 0 is
+            - |-
+              omdat $r$ dan niet bestaat
+            - |-
+              omdat je door $n - 2 = 0$ zou delen
+      sectie: 4
+    - opgave: |-
+        Bij een proef liggen de $x$-waarden vast, en is $s_e$ ongeveer dezelfde. Hoeveel keer zoveel metingen heb je ongeveer nodig om $s_a$ te halveren, als je elke meting even vaak herhaalt?
+      antwoord: |-
+        $\Sxx$ wordt $k$ keer zo groot bij $k$ keer zoveel metingen, en $s_a = \frac{s_e}{\sqrt{\Sxx}}$ halveert bij $k = 4$
+      nakijken: {getal: 4}
+      sectie: 4
+    - opgave: |-
+        Gebruik $t = \frac{r\sqrt{n - 2}}{\sqrt{1 - r^2}}$. Hoeveel punten zijn minstens nodig opdat $r = 0{,}4$ significant is bij een tweezijdige toets met significantieniveau $0{,}05$?
+      antwoord: |-
+        bij $n = 25$ is $t \approx 2{,}093 > t^* \approx 2{,}069$; bij $n = 24$ is $t \approx 2{,}047 < 2{,}074$
+      nakijken: {getal: 25}
+      sectie: 4
