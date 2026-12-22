@@ -3,7 +3,7 @@
     py -3.13 -P test-nakijken.py
 
 1. De rekenaar van oefen.js geeft voor elke uitdr in de hele bank (nakijken en fouten, oefeningen/ en oefenbundel/
-   van alle cursussen van de 3de graad) dezelfde waarden als de rekenaar van Opmaak/controleer-bank.py, in een
+   van alle cursussen van de 2de en de 3de graad) dezelfde waarden als de rekenaar van Opmaak/controleer-bank.py, in een
    paar punten. Waar Python geen reëel getal geeft (een fout of een complex getal), slaat controleer-bank het punt
    over; oefen.js mag daar een reële derdemachtswortel geven (x^(1/3) voor x < 0): dat telt apart.
 2. Elke controle die maak-site.py van de bank zou maken: het juiste antwoord is goed, een fout antwoord is fout,
@@ -45,8 +45,8 @@ class Kaal:
 
 
 def stukken():
-    """(plaats, stuk) voor elke oefening en deelvraag met nakijken, in de hele bank van de 3de graad."""
-    for f in sorted(glob.glob(str(HIER.parent / "Handboeken" / "3de graad" / "cursussen" / "*" / "oefen*" / "*.yaml"))):
+    """(plaats, stuk) voor elke oefening en deelvraag met nakijken, in de hele bank (2de en 3de graad)."""
+    for f in sorted(glob.glob(str(HIER.parent / "Handboeken" / "*" / "cursussen" / "*" / "oefen*" / "*.yaml"))):
         p = Path(f)
         for oef in yaml.load(p.read_text(encoding="utf-8"), Loader=bank_check.LADER) or []:
             for i, s in enumerate([oef] + list(oef.get("delen") or [])):
