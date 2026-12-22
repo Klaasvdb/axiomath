@@ -89,6 +89,8 @@ def kijk_nakijken(nk, antwoord, waar):
     if rest:
         fout.append(f"{waar}: onbekend veld in nakijken: {sorted(rest)}")
     v = nk[soort]
+    if "tol" in nk and (not isinstance(nk["tol"], (int, float)) or isinstance(nk["tol"], bool) or nk["tol"] < 0):
+        fout.append(f"{waar}: tol is geen getal ({nk['tol']!r}; schrijf 1e-6 als 0.000001)")
     if soort == "getal":
         if not isinstance(v, (int, float)) or isinstance(v, bool):
             return fout + [f"{waar}: getal is geen getal ({v!r})"]
