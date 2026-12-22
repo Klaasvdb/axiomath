@@ -2,6 +2,11 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 23 dec 2026
+
+- **Oefenbundel van Eerstegraadsvergelijkingen (2de graad, pakket 1-7)**, 23 dec 2026: 278 deelvragen in pakket 1-3, 297 in pakket 4, 303 in pakket 5 en 204 in pakket 6-7 in `cursussen/Eerstegraadsvergelijkingen/oefenbundel/` (pakket 4: 103/83/72 en Gemengd 39, niveau 133/139/25; pakket 6-7 zonder hoofdstuk 2: 96/73 en Gemengd 35, niveau 89/99/16), in het schema voor online, met `nakijken` bij 222 tot 236 deelvragen in pakket 1-5 en 198 in pakket 6-7 (oplossingen als getal, omgevormde formules als `uitdr`; intervallen blijven open, zoals in het boek). Eigen contexten, en per D/A-pakket eigen opgaven (kapster, hotel, cateraar; kabel, stenen).
+- **Oefenbundel van Reële getallen (2de graad, pakket 1-7)**, 23 dec 2026, de eerste bundel van de 2de graad: 346 deelvragen in pakket 1, 356 in pakket 2-3, 360 in pakket 4, 376 in pakket 5, 303 en 304 in pakket 6 en 7 in `cursussen/Reële getallen/oefenbundel/` (pakket 4: 101/97/113 en Gemengd 49, niveau 170/162/28; pakket 6: 93/98/75 en Gemengd 37, niveau 165/120/18), in het schema voor online, met `nakijken` bij 189 tot 195 deelvragen in pakket 1-5 en 212 en 213 in pakket 6-7. Eigen contexten, en per D/A-pakket eigen opgaven (soep, hotel, dansvloer, receptie; duim, elektronica, slinger, koperdraad). De machinerie van de bundel werkte voor de 2de graad zonder wijziging in `Opmaak/`.
+
 ## 22 dec 2026
 
 - **Oefenbundel van Vectoren (3de graad, pakket 6-8)**, 22 dec 2026: 231 deelvragen in pakket 6 en 8 en 229 in pakket 7 in `cursussen/Vectoren/oefenbundel/` (pakket 6: 95/97 en Gemengd 39; niveau 104/105/22), in het schema voor online, met `nakijken` bij 230 deelvragen in pakket 6 en 8 (228 in pakket 7). Eigen contexten per pakket (podium, lieren, stellingkraan, ILS, ladder; animatie, snijplotter, orthese, prisma's, tractie; microscoop, microfluïdica, trekkast, lamellenbezinker, rookpluim).
