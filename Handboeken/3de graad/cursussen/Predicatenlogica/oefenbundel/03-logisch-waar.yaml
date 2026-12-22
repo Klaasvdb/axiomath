@@ -1,0 +1,1026 @@
+# Oefenbundel van hoofdstuk 3, Logisch ware uitspraken.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven zijn eigen werk. Elke waarheidswaarde, elk aantal, elke verzameling, elke meerkeuze en elk nakijken is
+# met een script nagekeken: een eigen model checker die de formules uit de LaTeX leest, met de interpretaties van de
+# opgaven en met alle interpretaties met hoogstens drie (soms vier of vijf) elementen.
+
+- id: b3-logwaar
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Logisch waar of niet
+  sectie: 1
+  tags: [logisch waar, tegenvoorbeeld]
+  opgave: |-
+    Is de formule logisch waar? Zo niet, geef een interpretatie waarin ze vals is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr) \en \niet Q(c) \dan \niet P(c)$
+      antwoord: |-
+        ja: neem $x = c$: is $P(c)$ waar, dan ook $Q(c)$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr) \en Q(c) \dan P(c)$
+      antwoord: |-
+        nee: $U = \{a\}$, $c = a$, $Q(a)$ waar en $P(a)$ vals
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \forall y\, R(x, y) \dan \exists x\, R(x, c)$
+      antwoord: |-
+        ja: de $x$ met een pijl naar elk element heeft er ook een naar $c$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, R(x, x) \dan \forall x\, \exists y\, R(x, y)$
+      antwoord: |-
+        ja: neem bij elke $x$ de waarde $y = x$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y) \dan \forall x\, R(x, x)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen $a \to b$ en $b \to a$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \exists y\, R(x, y) \dan \exists x\, R(x, x)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen $a \to b$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\niet\exists x\, P(x) \dan \forall x\, \bigl(P(x) \dan Q(x)\bigr)$
+      antwoord: |-
+        ja: heeft niemand $P$, dan is elke implicatie $P(x) \dan Q(x)$ waar
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr) \of \forall x\, \bigl(Q(x) \dan P(x)\bigr)$
+      antwoord: |-
+        nee: $U = \{a, b\}$, $P$ geldt alleen voor $a$, $Q$ alleen voor $b$
+      nakijken: {waar: false}
+
+- id: b3-tautologie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Logisch waar of niet
+  sectie: 1
+  tags: [tautologie, logisch waar]
+  opgave: |-
+    Elke formule hieronder is logisch waar. Is ze ook een ingevulde tautologie? Zo ja, welke?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, R(x, x) \of \niet\exists x\, R(x, x)$
+      antwoord: |-
+        ja: $p \of \niet p$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall y\, \bigl(R(y, y) \of \niet R(y, y)\bigr)$
+      antwoord: |-
+        nee: de laatste stap is $\forall y$, geen connectief; ze is logisch waar door de betekenis van $\forall$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, P(x) \en \exists y\, Q(y) \dan \exists y\, Q(y)$
+      antwoord: |-
+        ja: $p \en q \dan q$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, P(x) \dan \exists x\, \bigl(P(x) \of Q(x)\bigr)$
+      antwoord: |-
+        nee: het zijn twee verschillende formules, en $p \dan q$ is geen tautologie
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, P(x) \dan \bigl(\exists x\, Q(x) \dan \forall x\, P(x)\bigr)$
+      antwoord: |-
+        ja: $p \dan (q \dan p)$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\bigl(\forall x\, P(x) \dan \exists x\, Q(x)\bigr) \of \bigl(\exists x\, Q(x) \dan \forall x\, P(x)\bigr)$
+      antwoord: |-
+        ja: $(p \dan q) \of (q \dan p)$
+      nakijken: {waar: true}
+
+- id: b3-gelijkwaardig
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Logisch gelijkwaardig
+  sectie: 1
+  tags: [logisch gelijkwaardig]
+  opgave: |-
+    Zijn de twee formules logisch gelijkwaardig? Zo niet, geef een interpretatie waarin ze een andere waarheidswaarde hebben.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \niet P(x)$ \ en \ $\niet\exists x\, P(x)$
+      antwoord: |-
+        ja: de negatiestelling voor $\exists$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \niet P(x)$ \ en \ $\niet\exists x\, P(x)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen $P(a)$ waar: de eerste is waar, de tweede vals
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan \niet Q(x)\bigr)$ \ en \ $\forall x\, \bigl(Q(x) \dan \niet P(x)\bigr)$
+      antwoord: |-
+        ja: achter de kwantor staat een implicatie en haar contrapositie
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$ \ en \ $\niet\exists x\, \bigl(P(x) \en \niet Q(x)\bigr)$
+      antwoord: |-
+        ja: negatiestelling, De Morgan en $\niet(p \en \niet q) \asa (p \dan q)$
+      nakijken: {waar: true}
+
+- id: b3-gelijkwaardig-2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Logisch gelijkwaardig
+  sectie: 1
+  tags: [logisch gelijkwaardig]
+  opgave: |-
+    Zijn de twee formules logisch gelijkwaardig? Zo niet, geef een interpretatie waarin ze een andere waarheidswaarde hebben.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \asa Q(x)\bigr)$ \ en \ $\forall x\, P(x) \asa \forall x\, Q(x)$
+      antwoord: |-
+        nee: $U = \{a, b\}$, $P$ alleen voor $a$, $Q$ alleen voor $b$: de eerste is vals, de tweede waar (vals $\asa$ vals)
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \dan Q(x)\bigr)$ \ en \ $\exists x\, \niet P(x) \of \exists x\, Q(x)$
+      antwoord: |-
+        ja: $P(x) \dan Q(x)$ is $\niet P(x) \of Q(x)$, en $\exists$ mag je verdelen over $\of$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \forall y\, R(x, y)$ \ en \ $\forall x\, R(x, x)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen de twee lussen
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y)$ \ en \ $\forall y\, \exists x\, R(y, x)$
+      antwoord: |-
+        ja: de tweede is de eerste met andere namen voor de gebonden variabelen
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \forall y\, R(x, y)$ \ en \ $\forall y\, \exists x\, R(x, y)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen de twee lussen: de tweede is waar, de eerste vals
+      nakijken: {waar: false}
+
+- id: b3-gevolg
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Geldige redeneringen
+  sectie: 1
+  tags: [logisch gevolg, redenering, context]
+  opgave: |-
+    Is de redenering geldig? Schrijf ze eerst met formules. Een redenering is geldig als het besluit waar is in elke interpretatie waarin de premissen waar zijn.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Alle spinnen hebben acht poten. Dit dier heeft acht poten. Dus dit dier is een spin.
+      antwoord: |-
+        ongeldig: $\forall x\, \bigl(S(x) \dan A(x)\bigr)$, $A(d)$, dus $S(d)$: neem een $d$ met $A(d)$ waar en $S(d)$ vals (een schorpioen)
+      nakijken: {waar: false}
+    - opgave: |-
+        Geen enkel reptiel heeft veren. Alle papegaaien hebben veren. Dus geen enkele papegaai is een reptiel.
+      antwoord: |-
+        geldig: is $x$ een papegaai, dan heeft $x$ veren, en dan is $x$ geen reptiel (contrapositie van de eerste premisse)
+      nakijken: {waar: true}
+    - opgave: |-
+        Sommige studenten werken in het weekend. Wie in het weekend werkt, is op maandag moe. Dus sommige studenten zijn op maandag moe.
+      antwoord: |-
+        geldig: de student $a$ die in het weekend werkt, is op maandag moe
+      nakijken: {waar: true}
+    - opgave: |-
+        Alle gitaristen zijn muzikanten. Sommige muzikanten zingen niet. Dus sommige gitaristen zingen niet.
+      antwoord: |-
+        ongeldig: de muzikanten die niet zingen, kunnen allemaal drummers zijn, terwijl elke gitarist zingt
+      nakijken: {waar: false}
+    - opgave: |-
+        Wie zijn ticket niet toont, mag niet binnen. Lars mag binnen. Dus Lars toonde zijn ticket.
+      antwoord: |-
+        geldig: neem $x = l$ en de contrapositie: $B(l) \dan T(l)$
+      nakijken: {waar: true}
+    - opgave: |-
+        Alle vierkanten zijn ruiten. Alle vierkanten zijn rechthoeken. Dus sommige ruiten zijn rechthoeken.
+      antwoord: |-
+        ongeldig: de premissen zijn ook waar in een interpretatie zonder vierkanten, bv. $U = \{a\}$ met $V$, $R$ en $H$ vals: dan is het besluit vals. Het besluit is wel waar, maar het volgt niet uit de vorm
+      nakijken: {waar: false}
+    - opgave: |-
+        Niet elke deelnemer haalde de finish. Dus er is een deelnemer die de finish niet haalde.
+      antwoord: |-
+        geldig: de negatiestelling en $\niet(p \dan q) \asa p \en \niet q$
+      nakijken: {waar: true}
+
+- id: b3-negatie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren ontkennen
+  sectie: 2
+  tags: [ontkennen, negatiestellingen, meerkeuze]
+  opgave: |-
+    Kies de ontkenning van de formule.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \en Q(x)\bigr)$
+      antwoord: |-
+        (A) $\exists x\, \bigl(\niet P(x) \of \niet Q(x)\bigr)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\exists x\, \bigl(\niet P(x) \of \niet Q(x)\bigr)$
+            - |-
+              $\exists x\, \bigl(\niet P(x) \en \niet Q(x)\bigr)$
+            - |-
+              $\forall x\, \bigl(\niet P(x) \of \niet Q(x)\bigr)$
+            - |-
+              $\exists x\, \bigl(P(x) \en \niet Q(x)\bigr)$
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \en \niet Q(x)\bigr)$
+      antwoord: |-
+        (B) $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$: $\forall x\, \bigl(\niet P(x) \of Q(x)\bigr)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\forall x\, \bigl(\niet P(x) \en Q(x)\bigr)$
+            - |-
+              $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$
+            - |-
+              $\exists x\, \bigl(\niet P(x) \of Q(x)\bigr)$
+            - |-
+              $\forall x\, \bigl(Q(x) \dan P(x)\bigr)$
+
+- id: b3-negatie-2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren ontkennen
+  sectie: 2
+  tags: [ontkennen, negatiestellingen, meerkeuze]
+  opgave: |-
+    Kies de ontkenning van de formule.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$
+      antwoord: |-
+        (C) $\exists x\, \exists y\, \bigl(R(x, y) \en \niet R(y, x)\bigr)$: een pijl die niet terug gaat
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\forall x\, \forall y\, \bigl(R(x, y) \en \niet R(y, x)\bigr)$
+            - |-
+              $\exists x\, \exists y\, \bigl(R(x, y) \dan \niet R(y, x)\bigr)$
+            - |-
+              $\exists x\, \exists y\, \bigl(R(x, y) \en \niet R(y, x)\bigr)$
+            - |-
+              $\exists x\, \forall y\, \bigl(R(x, y) \en \niet R(y, x)\bigr)$
+    - opgave: |-
+        $\exists y\, \forall x\, R(x, y)$
+      antwoord: |-
+        (B) $\forall y\, \exists x\, \niet R(x, y)$: elke kwantor wisselt, de volgorde blijft
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\exists y\, \forall x\, \niet R(x, y)$
+            - |-
+              $\forall y\, \exists x\, \niet R(x, y)$
+            - |-
+              $\forall y\, \forall x\, \niet R(x, y)$
+            - |-
+              $\forall x\, \exists y\, \niet R(x, y)$
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan \exists y\, R(x, y)\bigr)$
+      antwoord: |-
+        (A) $\exists x\, \bigl(P(x) \en \forall y\, \niet R(x, y)\bigr)$: de ontkenning van een implicatie is een $\en$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\exists x\, \bigl(P(x) \en \forall y\, \niet R(x, y)\bigr)$
+            - |-
+              $\exists x\, \bigl(P(x) \dan \forall y\, \niet R(x, y)\bigr)$
+            - |-
+              $\forall x\, \bigl(P(x) \en \forall y\, \niet R(x, y)\bigr)$
+            - |-
+              $\exists x\, \bigl(\niet P(x) \en \exists y\, R(x, y)\bigr)$
+
+- id: b3-ontken-zin
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren ontkennen
+  sectie: 2
+  tags: [ontkennen, context, meerkeuze]
+  opgave: |-
+    Kies de ontkenning van de zin.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Elke trein vertrekt op tijd.
+      antwoord: |-
+        (B) Er is een trein die niet op tijd vertrekt.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Geen enkele trein vertrekt op tijd.
+            - |-
+              Er is een trein die niet op tijd vertrekt.
+            - |-
+              Er is een trein die op tijd vertrekt, maar niet elke.
+            - |-
+              Er is een trein die op tijd vertrekt.
+    - opgave: |-
+        Er is een leerling die alle vragen juist heeft.
+      antwoord: |-
+        (A) Elke leerling heeft minstens één vraag fout.
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Elke leerling heeft minstens één vraag fout.
+            - |-
+              Elke leerling heeft alle vragen fout.
+            - |-
+              Er is een leerling met minstens één vraag fout.
+            - |-
+              Geen enkele vraag is door elke leerling juist beantwoord.
+    - opgave: |-
+        Elk land heeft een stad met meer dan een miljoen inwoners.
+      antwoord: |-
+        (A) Er is een land waarvan elke stad hoogstens een miljoen inwoners heeft.
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Er is een land waarvan elke stad hoogstens een miljoen inwoners heeft.
+            - |-
+              Geen enkel land heeft een stad met meer dan een miljoen inwoners.
+            - |-
+              Elk land heeft een stad met hoogstens een miljoen inwoners.
+            - |-
+              Er is een land met een stad van hoogstens een miljoen inwoners.
+    - opgave: |-
+        Niemand van de ploeg miste een strafschop.
+      antwoord: |-
+        (B) Iemand van de ploeg miste een strafschop. \textit{Niemand miste} is $\niet\exists x\, M(x)$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Iedereen van de ploeg miste een strafschop.
+            - |-
+              Iemand van de ploeg miste een strafschop.
+            - |-
+              Iemand van de ploeg miste geen strafschop.
+            - |-
+              Niemand van de ploeg scoorde een strafschop.
+
+- id: b3-ontken-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 2
+  tags: [ontkennen, fout zoeken, waar of vals]
+  opgave: |-
+    Een leerling schrijft de ontkenning zonder $\niet$ voor een kwantor. Is zijn ontkenning juist? Verbeter ze zo nodig.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\niet \exists x\, \forall y\, R(x, y)$ \ wordt \ $\forall x\, \exists y\, \niet R(x, y)$
+      antwoord: |-
+        juist: beide kwantoren wisselen
+      nakijken: {waar: true}
+    - opgave: |-
+        $\niet \forall x\, \bigl(P(x) \of Q(x)\bigr)$ \ wordt \ $\exists x\, \bigl(\niet P(x) \of \niet Q(x)\bigr)$
+      antwoord: |-
+        fout: De Morgan maakt van $\of$ een $\en$: $\exists x\, \bigl(\niet P(x) \en \niet Q(x)\bigr)$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\niet \exists x\, \bigl(P(x) \dan Q(x)\bigr)$ \ wordt \ $\forall x\, \bigl(P(x) \en \niet Q(x)\bigr)$
+      antwoord: |-
+        juist: $\niet(p \dan q) \asa p \en \niet q$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\niet \forall x\, \exists y\, \bigl(R(y, x) \en Q(y)\bigr)$ \ wordt \ $\exists x\, \forall y\, \bigl(Q(y) \dan \niet R(y, x)\bigr)$
+      antwoord: |-
+        juist: $\niet(p \en q) \asa (q \dan \niet p)$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\niet \exists x\, \bigl(P(x) \en \forall y\, R(x, y)\bigr)$ \ wordt \ $\forall x\, \bigl(\niet P(x) \en \exists y\, \niet R(x, y)\bigr)$
+      antwoord: |-
+        fout: De Morgan geeft een $\of$: $\forall x\, \bigl(\niet P(x) \of \exists y\, \niet R(x, y)\bigr)$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\niet \forall x\, \bigl(P(x) \dan \exists y\, R(x, y)\bigr)$ \ wordt \ $\exists x\, \bigl(P(x) \dan \forall y\, \niet R(x, y)\bigr)$
+      antwoord: |-
+        fout: de implicatie wordt een $\en$: $\exists x\, \bigl(P(x) \en \forall y\, \niet R(x, y)\bigr)$
+      nakijken: {waar: false}
+
+- id: b3-alleen-voor-alle
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwantoren ontkennen
+  sectie: 2
+  tags: [negatiestellingen, meerkeuze]
+  opgave: |-
+    Welke formule met alleen $\forall$ als kwantor is logisch gelijkwaardig met de formule?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, P(x)$
+      antwoord: |-
+        (A) $\niet\forall x\, \niet P(x)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\niet\forall x\, \niet P(x)$
+            - |-
+              $\forall x\, \niet P(x)$
+            - |-
+              $\niet\forall x\, P(x)$
+            - |-
+              $\forall x\, \niet\niet P(x)$
+    - opgave: |-
+        $\exists x\, \forall y\, R(x, y)$
+      antwoord: |-
+        (B) $\niet\forall x\, \niet\forall y\, R(x, y)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\forall x\, \niet\forall y\, R(x, y)$
+            - |-
+              $\niet\forall x\, \niet\forall y\, R(x, y)$
+            - |-
+              $\niet\forall x\, \forall y\, \niet R(x, y)$
+            - |-
+              $\forall y\, \niet\forall x\, \niet R(x, y)$
+    - opgave: |-
+        $\forall x\, \exists y\, \niet R(x, y)$
+      antwoord: |-
+        (B) $\forall x\, \niet\forall y\, R(x, y)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\niet\forall x\, \forall y\, R(x, y)$
+            - |-
+              $\forall x\, \niet\forall y\, R(x, y)$
+            - |-
+              $\forall x\, \forall y\, \niet R(x, y)$
+            - |-
+              $\niet\forall x\, \niet\forall y\, R(x, y)$
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \en \exists y\, R(x, y)\bigr)$
+      antwoord: |-
+        (C) $\niet\forall x\, \bigl(P(x) \dan \forall y\, \niet R(x, y)\bigr)$: de ontkenning van $\forall x\, \bigl(P(x) \dan \forall y\, \niet R(x, y)\bigr)$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\forall x\, \bigl(P(x) \dan \niet\forall y\, R(x, y)\bigr)$
+            - |-
+              $\niet\forall x\, \bigl(P(x) \en \forall y\, \niet R(x, y)\bigr)$
+            - |-
+              $\niet\forall x\, \bigl(P(x) \dan \forall y\, \niet R(x, y)\bigr)$
+            - |-
+              $\niet\forall x\, \niet P(x) \en \niet\forall y\, \niet R(x, y)$
+
+- id: b3-verwissel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren verwisselen
+  sectie: 2
+  tags: [verwisselstellingen, pijlenfiguur, meerkeuze]
+  figuur:
+    opties: |-
+      2.6cm
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[elt] (r1) at (0,1.3) {$1$};
+        \node[elt] (r2) at (1.3,1.3) {$2$};
+        \node[elt] (r3) at (1.3,0) {$3$};
+        \node[elt] (r4) at (0,0) {$4$};
+        \draw[pijl] (r1) -- (r2);
+        \draw[pijl] (r2) to[lusrechts] (r2);
+        \draw[pijl] (r2) to[bend left=22] (r3);
+        \draw[pijl] (r3) to[bend left=22] (r2);
+        \draw[pijl] (r4) -- (r1);
+        \draw[pijl] (r4) -- (r2);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een relatie $R$ op $U = \{1, 2, 3, 4\}$. Welke van de zinnen $\forall x\, \exists y\, \varphi$ en $\exists y\, \forall x\, \varphi$ zijn waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\varphi\colon \ R(x, y)$
+      antwoord: |-
+        (A) beide waar: $y = 2$ werkt voor elke $x$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              beide waar
+            - |-
+              alleen $\forall x\, \exists y\, \varphi$
+            - |-
+              alleen $\exists y\, \forall x\, \varphi$
+            - |-
+              beide vals
+    - opgave: |-
+        $\varphi\colon \ R(y, x)$
+      antwoord: |-
+        (D) beide vals: in 4 komt geen pijl aan
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              beide waar
+            - |-
+              alleen $\forall x\, \exists y\, \varphi$
+            - |-
+              alleen $\exists y\, \forall x\, \varphi$
+            - |-
+              beide vals
+    - opgave: |-
+        $\varphi\colon \ x \neq y \en R(x, y)$
+      antwoord: |-
+        (B) alleen $\forall x\, \exists y\, \varphi$: uit elk punt vertrekt een pijl naar een ander punt, maar met $x = y$ faalt elke $y$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              beide waar
+            - |-
+              alleen $\forall x\, \exists y\, \varphi$
+            - |-
+              alleen $\exists y\, \forall x\, \varphi$
+            - |-
+              beide vals
+    - opgave: |-
+        $\varphi\colon \ \niet R(x, y)$
+      antwoord: |-
+        (A) beide waar: $y = 4$: in 4 komt geen pijl aan
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              beide waar
+            - |-
+              alleen $\forall x\, \exists y\, \varphi$
+            - |-
+              alleen $\exists y\, \forall x\, \varphi$
+            - |-
+              beide vals
+    - opgave: |-
+        $\varphi\colon \ R(x, y) \en R(y, x)$
+      antwoord: |-
+        (D) beide vals: uit 1 vertrekt alleen een pijl naar 2, en die gaat niet terug
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              beide waar
+            - |-
+              alleen $\forall x\, \exists y\, \varphi$
+            - |-
+              alleen $\exists y\, \forall x\, \varphi$
+            - |-
+              beide vals
+    - opgave: |-
+        $\varphi\colon \ x \neq y \en \niet R(x, y)$
+      antwoord: |-
+        (B) alleen $\forall x\, \exists y\, \varphi$: bij elke $x$ is er een ander punt zonder pijl erheen, maar met $x = y$ faalt elke $y$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              beide waar
+            - |-
+              alleen $\forall x\, \exists y\, \varphi$
+            - |-
+              alleen $\exists y\, \forall x\, \varphi$
+            - |-
+              beide vals
+
+- id: b3-verwissel-logisch
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren verwisselen
+  sectie: 2
+  tags: [verwisselstellingen, logisch waar]
+  opgave: |-
+    Is de implicatie logisch waar? Zo niet, geef een interpretatie waarin ze vals is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \forall y\, R(x, y) \dan \forall y\, \forall x\, R(x, y)$
+      antwoord: |-
+        ja: twee keer $\forall$ mag je altijd verwisselen
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \forall y\, R(x, y) \dan \forall y\, \exists x\, R(x, y)$
+      antwoord: |-
+        ja: de $x$ die voor alle $y$ werkt, werkt voor elke $y$ afzonderlijk
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall y\, \exists x\, R(x, y) \dan \exists x\, \forall y\, R(x, y)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen de twee lussen
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y) \dan \forall y\, \exists x\, R(x, y)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met alleen $a \to b$ en $b \to b$: uit elk punt vertrekt een pijl, maar in $a$ komt er geen aan
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y) \dan \exists x\, \exists y\, R(x, y)$
+      antwoord: |-
+        ja: het universum is niet leeg: neem een $a$ en de $y$ die bij $a$ hoort
+      nakijken: {waar: true}
+
+- id: b3-verdelen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren verdelen
+  sectie: 3
+  tags: [verdelen, context]
+  opgave: |-
+    Het universum zijn de leerlingen van een klas, met $F(x)$: \textit{$x$ heeft een fiets} en $S(x)$: \textit{$x$ heeft een step}. Zeggen de twee zinnen hetzelfde, in elke klas?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{Iedereen heeft een fiets en een step.} \ en \ \textit{Iedereen heeft een fiets, en iedereen heeft een step.}
+      antwoord: |-
+        ja: $\forall$ mag je verdelen over $\en$
+      nakijken: {waar: true}
+    - opgave: |-
+        \textit{Iemand heeft een fiets of een step.} \ en \ \textit{Iemand heeft een fiets, of iemand heeft een step.}
+      antwoord: |-
+        ja: $\exists$ mag je verdelen over $\of$
+      nakijken: {waar: true}
+    - opgave: |-
+        \textit{Iedereen heeft een fiets of een step.} \ en \ \textit{Iedereen heeft een fiets, of iedereen heeft een step.}
+      antwoord: |-
+        nee: in een klas waar Noor alleen een fiets heeft en Ward alleen een step, is de eerste zin waar en de tweede vals
+      nakijken: {waar: false}
+    - opgave: |-
+        \textit{Iemand heeft een fiets en een step.} \ en \ \textit{Iemand heeft een fiets, en iemand heeft een step.}
+      antwoord: |-
+        nee: in dezelfde klas als bij c is de tweede zin waar en de eerste vals
+      nakijken: {waar: false}
+    - opgave: |-
+        \textit{Niemand heeft een fiets of een step.} \ en \ \textit{Niemand heeft een fiets, en niemand heeft een step.}
+      antwoord: |-
+        ja: ontken de verdeling van $\exists$ over $\of$ met De Morgan
+      nakijken: {waar: true}
+    - opgave: |-
+        \textit{Niet iedereen heeft een fiets en een step.} \ en \ \textit{Iemand heeft geen fiets, of iemand heeft geen step.}
+      antwoord: |-
+        ja: de negatiestelling, De Morgan, en $\exists$ verdelen over $\of$
+      nakijken: {waar: true}
+
+- id: b3-verdelen-2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwantoren verdelen
+  sectie: 3
+  tags: [verdelen, logisch gelijkwaardig]
+  opgave: |-
+    Is de equivalentie logisch waar? Zo niet, geef een interpretatie waarin de twee kanten verschillen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \dan Q(x)\bigr) \ \asa \ \bigl(\forall x\, P(x) \dan \exists x\, Q(x)\bigr)$
+      antwoord: |-
+        ja: links staat $\exists x\, \bigl(\niet P(x) \of Q(x)\bigr)$, dus $\exists x\, \niet P(x) \of \exists x\, Q(x)$, dus $\niet\forall x\, P(x) \of \exists x\, Q(x)$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \en \niet Q(x)\bigr) \ \asa \ \forall x\, P(x) \en \niet\exists x\, Q(x)$
+      antwoord: |-
+        ja: $\forall$ verdelen over $\en$, en $\forall x\, \niet Q(x) \asa \niet\exists x\, Q(x)$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr) \ \asa \ \bigl(\exists x\, P(x) \dan \forall x\, Q(x)\bigr)$
+      antwoord: |-
+        nee: $U = \{a, b\}$ met $P$ en $Q$ alleen voor $a$: links waar, rechts vals
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \en \niet Q(x)\bigr) \ \asa \ \exists x\, P(x) \en \niet\forall x\, Q(x)$
+      antwoord: |-
+        nee: $U = \{a, b\}$, $P$ en $Q$ alleen voor $a$: rechts waar ($a$ en $b$), links vals
+      nakijken: {waar: false}
+
+- id: b3-tegenvoorbeeld
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Logisch waar of niet
+  sectie: 1
+  tags: [tegenvoorbeeld, logisch waar, meerkeuze]
+  opgave: |-
+    De formule is niet logisch waar. In welke interpretatie is ze vals? Er is telkens precies één.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr) \dan \exists x\, Q(x)$
+      antwoord: |-
+        (A) $U = \{a\}$, $P$ en $Q$ leeg: het eerste deel is waar omdat niemand $P$ heeft, en niemand heeft $Q$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $U = \{a\}$, $P$ en $Q$ leeg
+            - |-
+              $U = \{a\}$, $P = Q = \{a\}$
+            - |-
+              $U = \{a, b\}$, $P = Q = \{a\}$
+            - |-
+              $U = \{a, b\}$, $P$ leeg, $Q = \{b\}$
+    - opgave: |-
+        $\exists x\, P(x) \dan \exists x\, \bigl(P(x) \en Q(x)\bigr)$
+      antwoord: |-
+        (B) $U = \{a, b\}$, $P = \{a\}$, $Q = \{b\}$: $a$ heeft $P$, maar wie $P$ heeft, heeft geen $Q$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $U = \{a\}$, $P = Q = \{a\}$
+            - |-
+              $U = \{a, b\}$, $P = \{a\}$, $Q = \{b\}$
+            - |-
+              $U = \{a, b\}$, $P$ leeg, $Q = \{a\}$
+            - |-
+              $U = \{a\}$, $P$ en $Q$ leeg
+    - opgave: |-
+        $\exists x\, \exists y\, R(x, y) \dan \exists x\, \exists y\, \bigl(R(x, y) \en R(y, x)\bigr)$
+      antwoord: |-
+        (B) $U = \{a, b\}$, alleen $a \to b$: er is een pijl, maar geen pijl gaat terug (een lus gaat wel terug)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $U = \{a\}$, een lus bij $a$
+            - |-
+              $U = \{a, b\}$, alleen $a \to b$
+            - |-
+              $U = \{a, b\}$, $a \to b$ en $b \to a$
+            - |-
+              $U = \{a, b\}$, geen pijlen
+    - opgave: |-
+        $\forall y\, \exists x\, R(x, y) \dan \exists x\, \forall y\, R(x, y)$
+      antwoord: |-
+        (C) $U = \{a, b, c\}$, $a \to b \to c \to a$: in elk punt komt een pijl aan, maar geen punt heeft een pijl naar elk punt
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $U = \{a\}$, een lus bij $a$
+            - |-
+              $U = \{a, b\}$, $a \to b$, $b \to a$ en een lus bij $a$
+            - |-
+              $U = \{a, b, c\}$, $a \to b \to c \to a$
+            - |-
+              $U = \{a, b\}$, alleen $a \to b$
+
+- id: b3-buiten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een deel zonder de variabele
+  sectie: 3
+  tags: [kwantor buiten, logisch gelijkwaardig]
+  opgave: |-
+    De letter $q$ is een uitspraak waarin $x$ niet staat. Is de equivalentie logisch waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, \bigl(q \dan P(x)\bigr) \ \asa \ \bigl(q \dan \exists x\, P(x)\bigr)$
+      antwoord: |-
+        ja: $q \dan P(x)$ is $\niet q \of P(x)$; $\exists$ verdelen over $\of$, en $\exists x\, \niet q \asa \niet q$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \en q\bigr) \ \asa \ \forall x\, P(x) \en q$
+      antwoord: |-
+        ja: $\forall$ verdelen over $\en$, en $\forall x\, q \asa q$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \of q\bigr) \ \asa \ \exists x\, P(x) \of q$
+      antwoord: |-
+        ja: $\exists$ verdelen over $\of$, en $\exists x\, q \asa q$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \bigl(q \dan P(x)\bigr) \ \asa \ \bigl(q \dan \forall x\, P(x)\bigr)$
+      antwoord: |-
+        nee: $q$ waar, $U = \{a, b\}$ en $P$ alleen voor $a$: links waar, rechts vals
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \bigl(q \of P(x)\bigr) \ \asa \ q \of \exists x\, P(x)$
+      antwoord: |-
+        nee: $q$ vals, $U = \{a, b\}$ en $P$ alleen voor $a$: links vals, rechts waar
+      nakijken: {waar: false}
+
+- id: b3-buiten-zin
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een deel zonder de variabele
+  sectie: 3
+  tags: [kwantor buiten, context, meerkeuze]
+  opgave: |-
+    Welke zin zegt hetzelfde als de gegeven zin, in elke situatie?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Als iemand de deur openlaat, gaat het alarm af.
+      antwoord: |-
+        (A) Voor iedereen: laat die de deur open, dan gaat het alarm af. $\exists x\, O(x) \dan a$ is $\forall x\, \bigl(O(x) \dan a\bigr)$, want $a$ bevat geen $x$.
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Voor iedereen: laat die de deur open, dan gaat het alarm af.
+            - |-
+              Er is iemand van wie geldt: laat die de deur open, dan gaat het alarm af.
+            - |-
+              Als iedereen de deur openlaat, gaat het alarm af.
+            - |-
+              Iemand laat de deur open, en het alarm gaat af.
+    - opgave: |-
+        Als het sneeuwt, blijft iedereen thuis.
+      antwoord: |-
+        (D) Voor iedereen: als het sneeuwt, blijft die thuis. $s \dan \forall x\, T(x)$ is $\forall x\, \bigl(s \dan T(x)\bigr)$.
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              Als het sneeuwt, blijft iemand thuis.
+            - |-
+              Iedereen blijft thuis, en het sneeuwt.
+            - |-
+              Er is iemand die thuisblijft als het sneeuwt.
+            - |-
+              Voor iedereen: als het sneeuwt, blijft die thuis.
+    - opgave: |-
+        Als niemand komt, gaat de vergadering niet door.
+      antwoord: |-
+        (B) Als de vergadering doorgaat, komt er iemand. Dat is de contrapositie. Keuze A is $\exists x\, \niet K(x) \dan \niet v$: als er één iemand niet komt.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Voor iedereen: komt die niet, dan gaat de vergadering niet door.
+            - |-
+              Als de vergadering doorgaat, komt er iemand.
+            - |-
+              Er is iemand die komt, en de vergadering gaat door.
+            - |-
+              Als er iemand komt, gaat de vergadering door.
+
+- id: b3-vooraan
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [kwantor buiten, meerkeuze, inzicht]
+  opgave: |-
+    Welke formule met alle kwantoren vooraan is logisch gelijkwaardig met de formule? Gebruik de stellingen over een deel zonder de variabele.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, P(x) \dan \forall y\, Q(y)$
+      antwoord: |-
+        (A) $\forall x\, \forall y\, \bigl(P(x) \dan Q(y)\bigr)$: een $\exists$ in het eerste deel wordt een $\forall$ vooraan
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\forall x\, \forall y\, \bigl(P(x) \dan Q(y)\bigr)$
+            - |-
+              $\exists x\, \forall y\, \bigl(P(x) \dan Q(y)\bigr)$
+            - |-
+              $\forall x\, \exists y\, \bigl(P(x) \dan Q(y)\bigr)$
+            - |-
+              $\exists x\, \exists y\, \bigl(P(x) \dan Q(y)\bigr)$
+    - opgave: |-
+        $\forall x\, P(x) \dan \exists y\, Q(y)$
+      antwoord: |-
+        (C) $\exists x\, \exists y\, \bigl(P(x) \dan Q(y)\bigr)$: een $\forall$ in het eerste deel wordt een $\exists$ vooraan
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\forall x\, \exists y\, \bigl(P(x) \dan Q(y)\bigr)$
+            - |-
+              $\exists x\, \forall y\, \bigl(P(x) \dan Q(y)\bigr)$
+            - |-
+              $\exists x\, \exists y\, \bigl(P(x) \dan Q(y)\bigr)$
+            - |-
+              $\forall x\, \forall y\, \bigl(P(x) \dan Q(y)\bigr)$
+    - opgave: |-
+        $\exists x\, P(x) \en \forall y\, Q(y)$
+      antwoord: |-
+        (D) $\exists x\, \forall y\, \bigl(P(x) \en Q(y)\bigr)$: bij een $\en$ blijven de kwantoren wat ze zijn
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $\forall x\, \forall y\, \bigl(P(x) \en Q(y)\bigr)$
+            - |-
+              $\exists x\, \exists y\, \bigl(P(x) \en Q(y)\bigr)$
+            - |-
+              $\forall x\, \exists y\, \bigl(P(x) \en Q(y)\bigr)$
+            - |-
+              $\exists x\, \forall y\, \bigl(P(x) \en Q(y)\bigr)$
+
+- id: b3-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [inzicht]
+  opgave: |-
+    Denk na.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het universum is $\{a, b\}$. Je kiest voor $P$ en voor $Q$ elk een deel van $U$: dat geeft $16$ interpretaties. In hoeveel daarvan is $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$ waar?
+      antwoord: |-
+        $9$: voor elk element zijn er drie goede keuzes (niet $P$ en niet $Q$, niet $P$ en wel $Q$, $P$ en $Q$), dus $3 \cdot 3$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Ook als $P(x)$ vals is, is de implicatie waar: per element zijn er drie goede keuzes, niet één.
+      sectie: 1
+    - opgave: |-
+        Is de redenering geldig? \ $\exists x\, \forall y\, R(x, y)$, \ $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$, \ dus $\forall x\, R(x, x)$.
+      antwoord: |-
+        ongeldig: $U = \{a, b\}$ met $a \to a$, $a \to b$ en $b \to a$. Uit $a$ vertrekt een pijl naar elk punt en elke pijl gaat terug, maar $b$ heeft geen lus
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        Is de redenering geldig? \ $\forall x\, \exists y\, R(x, y)$, \ $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$,\newline $\forall x\, \forall y\, \forall z\, \bigl(R(x, y) \en R(y, z) \dan R(x, z)\bigr)$, \ dus $\forall x\, R(x, x)$.
+      antwoord: |-
+        geldig: neem $x$ en een $y$ met $R(x, y)$. Dan is $R(y, x)$ waar (tweede premisse), en met $z = x$ geeft de derde premisse $R(x, x)$. Zonder de eerste premisse is ze ongeldig: een punt zonder pijlen
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Waar of vals: is $\varphi \dan \psi$ logisch waar en is $\varphi$ vervulbaar, dan is $\psi$ vervulbaar.
+      antwoord: |-
+        waar: in een model van $\varphi$ is $\varphi \dan \psi$ waar, dus ook $\psi$
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Waar of vals: is $\varphi \of \psi$ logisch waar, dan is $\varphi$ of $\psi$ logisch waar.
+      antwoord: |-
+        vals: $P(c) \of \niet P(c)$ is logisch waar, maar $P(c)$ en $\niet P(c)$ zijn het geen van beide
+      nakijken: {waar: false}
+      sectie: 1

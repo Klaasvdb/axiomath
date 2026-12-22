@@ -4,6 +4,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 ## 22 dec 2026
 
+- **Oefenbundel van Predicatenlogica (3de graad, pakket 4)**, 22 dec 2026: 318 deelvragen in `cursussen/Predicatenlogica/oefenbundel/` (92/91/90 en Gemengd 45; niveau 154/136/28), in het schema voor online, met `nakijken` bij alle 318 deelvragen.
 - **Oefenbundel van Iteraties en fractalen (3de graad, pakket 4)**, 22 dec 2026: 352 deelvragen in `cursussen/Iteraties en fractalen/oefenbundel/` (82/86/73/70 en Gemengd 41; niveau 179/148/25), in het schema voor online, met `nakijken` bij 347 deelvragen.
 
 ## 21 dec 2026
