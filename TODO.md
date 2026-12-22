@@ -46,7 +46,6 @@ Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's 
 `2g8/Wiskunde in de praktijk` (II-Wis-a), alleen 2de graad. **Eerste versie** (15 dec 2026, zie DONE.md): vijf hoofdstukken (geld en procenten; verhoudingen en maten; van 3D naar 2D met K1; grafieken, tabellen en formules; gemiddelde en mediaan) en een praktijkopdracht. Inhoud en voorkant: [Handboeken/2de graad/README.md](<Handboeken/2de graad/README.md#arbeidsmarktfinaliteit-a>). Nog:
 
 - Nalezen door een leerkracht uit de A-finaliteit, vooral de praktijkgegevens (prijzen, lonen, doseringen, maten) en het niveau; de lijst staat in de README van de bron.
-- Het eigen leerplan van GO! voor de A-finaliteit is niet nagegaan: de GO!-versie toont de minimumdoelen BV2_06.01-06.06.
 - Nog geen oefenbundel. Lestijden en een studiewijzer sinds 15 dec 2026; het boek is dun voor 4 graaduren (zie Studiewijzers hieronder).
 
 ### 3de graad: wat nog ontbreekt
@@ -89,7 +88,7 @@ Gemaakt op 1 dec 2026 (zie DONE.md en [Studiewijzers/README.md](Studiewijzers/RE
 - **De uren van KOV pakket 1** in de 3de graad (3 en 2, Humane wetenschappen 3 en 4) zijn gelezen uit de voorkant: na te gaan in de lessentabellen.
 - **De koppeling van de Opdrachten aan de lessen** is automatisch (op woorden): na te kijken per hoofdstuk.
 - **D/A in de 2de graad:** de jaarverdeling wijkt af van het voorstel van de handboeken (Statistiek naar het 4de jaar, in pakket 7 ook Telproblemen naar het 3de), want het 3de jaar paste niet. Beslissen of de site (`JAAR_VOORSTEL_FIN`) meegaat.
-- **GO! D/A:** de eigen GO!-doelen zijn niet apart ingepland (behalve het spreidingsdiagram in pakket 6); GO! D/A Basis in de 2de graad (2,5 uur) is 21 à 32 % korter; Grafische technieken (6 graaduren, alleen 06.09) volgt het STEM-profiel van 7 graaduren; Bedrijfsorganisatie (5 graaduren, financiële algebra) volgt D/A Basis. De uren van GO! voor de A-finaliteit zijn aangenomen (2 uur, zoals KOV): na te gaan.
+- **GO! D/A:** de eigen GO!-doelen zijn niet apart ingepland (behalve het spreidingsdiagram in pakket 6); GO! D/A Basis in de 2de graad (2,5 uur) is 21 à 32 % korter; Grafische technieken (6 graaduren, alleen 06.09) volgt het STEM-profiel van 7 graaduren; Bedrijfsorganisatie (5 graaduren, financiële algebra) volgt D/A Basis. De uren van GO! voor de A-finaliteit (2 uur, zoals KOV) kloppen: 4 graaduren in de lessentabel 2A (nagegaan op 22 dec 2026); in `koepels.yaml` staat nog "volgens de lessentabel van de richting" in plaats van `graaduren: 4`.
 - **A (Wiskunde in de praktijk):** het boek vult 4 graaduren met 14 tot 24 lestijden per hoofdstuk, de helft of meer oefenlessen. Meer opdrachten in het boek, of lagere lestijden met marge voor eigen opdrachten uit de richting?
 - **Praktijkopdrachten** krijgen één les; sommige leerkrachtennoten vragen er twee.
 

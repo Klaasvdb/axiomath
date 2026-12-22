@@ -168,7 +168,7 @@ Het voorgestelde jaar verschilt van de doorstroom: zonder tweedegraadsfuncties i
 
 ## Arbeidsmarktfinaliteit (A)
 
-Alleen de 2de graad, één handboek, met een eerste versie sinds 15 december 2026 (eerst gepland op aanvraag). Leerplan: II-Wis-a van KOV (4 graaduren, voor alle richtingen van de A-finaliteit). Het bouwt verder op de eerste graad B-stroom en werkt altijd vanuit betekenisvolle contexten.
+Alleen de 2de graad, één handboek, met een eerste versie sinds 15 december 2026 (eerst gepland op aanvraag). Leerplan: II-Wis-a van KOV (4 graaduren, voor alle richtingen van de A-finaliteit). GO! heeft geen eigen leerplan wiskunde voor de A-finaliteit: de basisvorming (2024/2A/BAS) heeft dezelfde zes minimumdoelen (BV2_06.01-06.06), ook met 4 graaduren (zie *GO! A-finaliteit* in [Ontwerp/koepels.md](<../../Ontwerp/koepels.md#dubbele-finaliteit-en-arbeidsmarkt>)). Het bouwt verder op de eerste graad B-stroom en werkt altijd vanuit betekenisvolle contexten.
 
 | Handboek | Leerplandoelen | Inhoud |
 |---|---|---|
