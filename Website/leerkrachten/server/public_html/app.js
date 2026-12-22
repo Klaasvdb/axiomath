@@ -221,10 +221,6 @@ const finaliteit = (x) => x?.finaliteit || "D";
 const finKort = (x) => finaliteit(x) === "D" ? "" : ` ${FINALITEITEN[finaliteit(x)]}`;
 const graadFin = (x) => `${x.graad}de graad ${FINALITEITEN[finaliteit(x)]}`;
 const finaliteitenVan = (g) => [...new Set((S.boeken?.pakketten || []).filter((p) => g === "alle" || String(p.graad) === String(g)).map(finaliteit))];
-/* Een pakket dat we maken als er vraag naar is (de arbeidsmarktfinaliteit): wie interesse heeft, laat het weten. */
-const interesse = () => h("p", { class: "interesse" }, h("b", {}, "Op aanvraag. "),
-  "Dit handboek maken we zodra er interesse is. Geef je les in de arbeidsmarktfinaliteit en wil je het gebruiken of mee maken? Laat het ons weten via ",
-  S.ik ? h("a", { href: "#/algemeen" }, "algemene feedback") : [h("a", { href: "#/aanmelden" }, "een account"), " of ", h("a", { href: GITHUB + "/issues", target: "_blank", rel: "noopener" }, "GitHub")], ".");
 
 /* opties: { paneel, beheer, toonBoek, opKlik, bijWijziging(f|null) } */
 /* Een open opmerking verhuist mee naar de nieuwe versie van het boek (herplaats.py). Het bericht zegt dat, en of de
@@ -712,7 +708,6 @@ async function toonKast() {
       return [kop, h("section", { class: "pakket" },
         h("div", { class: "pakket-kop" }, h("h2", {}, h("span", { class: "nr" }, p.nr), " ", p.naam)),
         h("p", { class: "pakket-sub" }, pakketRichtingen(p)),
-        p.op_aanvraag ? interesse() : null,
         h("a", { class: "voortgang", href: "#/voortgang", title: `${Math.round(pct)} % klaar: bekijk de voortgang` }, h("i", { style: { width: pct + "%" } })),
         h("div", { class: "kast" }, lijst.flatMap((b, i) => [  // een lijntje vóór de eerste van Extra
           b.rubriek === "Extra" && i && lijst[i - 1].rubriek !== "Extra" ? h("hr", { class: "kast-scheiding", "aria-hidden": "true" }) : null,
@@ -745,7 +740,6 @@ async function toonKast() {
         h("p", { class: "pakket-sub" }, `${naam}, ${graadFin({ graad: g, finaliteit: x.finaliteit || finaliteit(pakket) })} · ${koepelNaam()}`,
           x.leerplan ? ` · leerplan: ${x.leerplan}` : "", x.uren ? ` · ${x.uren}` : ""),
         x.opmerking ? h("p", { class: "zacht klein" }, x.opmerking) : null,
-        pakket?.op_aanvraag ? interesse() : null,
         jaren.length ? jaren.map((j) => {
           const kaarten = verplicht.filter((i) => (boek(i.sleutel).jaar_voorstel || "") === j).map(kaart).filter(Boolean);
           return kaarten.length ? [h("h3", { class: "jaar-kop" }, j ? `Voorstel: ${j}` : "Zonder voorstel van leerjaar"), h("div", { class: "kast" }, kaarten)] : null;
@@ -942,7 +936,6 @@ async function toonBoek(sleutel) {
           })(),
           (b.jaar_voorstel || b.jaar) && [h("dt", {}, "Leerjaar"), h("dd", {}, `voorstel: ${b.jaar_voorstel || b.jaar}`, h("span", { class: "zacht" }, " · je school kiest"))],
           h("dt", {}, "Status"), h("dd", {}, h("a", { href: "#/voortgang" }, statusNaam(b.status)), d.voortgang[b.status] ? h("span", { class: "zacht" }, ` · ${d.voortgang[b.status].uitleg}`) : "")),
-        p.op_aanvraag ? interesse() : null,
         b.edities.length ? h("div", { class: "edities" }, b.edities.map((e) => h("div", { class: "editie" },
           h("b", {}, e.label), h("span", { class: "zacht" }, `${e.paginas} p. · ${datum(e.gebouwd)}`),
           pdfKnop(b, e, { class: "knop licht klein", "aria-label": `${e.label} als PDF` }, icoon("download"), "PDF"),
@@ -1420,7 +1413,7 @@ function pakketGrafiek(d) {
     h("div", { class: "kolommen" }, groepen.map((g) => h("div", { class: "kol-groep", style: `flex-grow:${Math.max(g.pakketten.length, 1.8)}`, title: g.naam },
       h("div", { class: "kol-rij" }, g.pakketten.map(({ p, n }) => h("div", {
         class: "kol", tabindex: "0", style: `--h:${(n / max) * 100};--i:${k++}`,
-        "aria-label": `Pakket ${p.nr}, ${p.kort || p.naam}: ${n} handboeken`, "data-tip": `${p.nr} · ${p.kort || p.naam}: ${n} ${n === 1 ? "handboek" : "handboeken"}${p.op_aanvraag ? " (op aanvraag)" : ""}` },
+        "aria-label": `Pakket ${p.nr}, ${p.kort || p.naam}: ${n} handboeken`, "data-tip": `${p.nr} · ${p.kort || p.naam}: ${n} ${n === 1 ? "handboek" : "handboeken"}` },
         h("span", { class: "kol-staaf" }, h("span", { class: "kol-getal" }, n), h("i")), h("span", { class: "kol-nr" }, p.nr)))),
       h("span", { class: "kol-groep-naam" }, `${g.pakketten[0].p.graad}de graad`, h("br"), { D: "doorstroom", DA: "D/A", A: "A" }[finaliteit(g.pakketten[0].p)])))));
 }

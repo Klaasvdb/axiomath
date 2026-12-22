@@ -46,7 +46,6 @@ Indeling, leerplandoelen en voorkanten klaar sinds 16 nov 2026: zie de README's 
 `2g8/Wiskunde in de praktijk` (II-Wis-a), alleen 2de graad. **Eerste versie** (15 dec 2026, zie DONE.md): vijf hoofdstukken (geld en procenten; verhoudingen en maten; van 3D naar 2D met K1; grafieken, tabellen en formules; gemiddelde en mediaan) en een praktijkopdracht. Inhoud en voorkant: [Handboeken/2de graad/README.md](<Handboeken/2de graad/README.md#arbeidsmarktfinaliteit-a>). Nog:
 
 - Nalezen door een leerkracht uit de A-finaliteit, vooral de praktijkgegevens (prijzen, lonen, doseringen, maten) en het niveau; de lijst staat in de README van de bron.
-- De leerkrachtensite toont het handboek nog als "op aanvraag" met de vraag om interesse (`Website/leerkrachten/maak.py` en `app.js`, en `op_aanvraag` in `Ontwerp/voorkanten/maak-voorkanten.py`): weghalen bij de volgende uitrol.
 - Het eigen leerplan van GO! voor de A-finaliteit is niet nagegaan: de GO!-versie toont de minimumdoelen BV2_06.01-06.06.
 - Nog geen oefenbundel. Lestijden en een studiewijzer sinds 15 dec 2026; het boek is dun voor 4 graaduren (zie Studiewijzers hieronder).
 

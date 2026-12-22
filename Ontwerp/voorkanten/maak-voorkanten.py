@@ -253,10 +253,10 @@ MODULES_DA2["7"] = MODULES_DA2["6"][:8] + ["Meetkunde/Vectoren"] + MODULES_DA2["
 MOTIEF_2 = {m: n for m, n, _ in MODULES_2}
 HANDBOEKEN_DA2 = [(p, m, MOTIEF_2[m], None) for p in PAKKETTEN_DA2 for m in MODULES_DA2[p.split()[0]]]
 
-# Arbeidsmarktfinaliteit: alleen de 2de graad, één handboek, gemaakt op aanvraag (de site vraagt wie interesse heeft).
+# Arbeidsmarktfinaliteit: alleen de 2de graad, één handboek, gemaakt op aanvraag (eerste versie sinds 15 dec 2026).
 PAKKETTEN_A2 = {
     "8 Arbeidsmarktfinaliteit (A)": {
-        "finaliteit": "A", "leerplan": "II-Wis-a", "op_aanvraag": True,
+        "finaliteit": "A", "leerplan": "II-Wis-a",
         "richtingen": "alle richtingen van de arbeidsmarktfinaliteit",
         "uren": "2 uur per week",
     },
