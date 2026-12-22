@@ -80,6 +80,18 @@ Zie [Ontwerp/koepels.md](Ontwerp/koepels.md) en [Handboeken/koepels.yaml](Handbo
   - Het servicedocument voor 6 uur van KOV (III-WisS''-d, "Wiskundeplan", mei 2024) naast pakket 4 leggen.
   - GO! D/A: tien leerplannen van de 3de graad geven nu een 404 (gelezen via het Internet Archive); kijk na of er nieuwe versies komen. Richtingen die alleen GO! heeft (Elektronicatechnieken, Binnenvaart- en Maritieme technieken) staan nog niet in `koepels.yaml`. Zie "Nog na te gaan" in `Ontwerp/koepels.md`.
 
+## Europese Scholen (22 dec 2026) **[Ingmar]**
+
+Het onderzoek staat in [Ontwerp/doelen/europese-scholen.md](Ontwerp/doelen/europese-scholen.md). Het naast elkaar leggen van de leerplannen S4-S7 en Axiomath leverde dit op: S4-S5 met 4 lestijden past bij 2de graad pakket 4, met 6 lestijden bij pakket 5. In S6-S7 past de cursus van 3 lestijden bij 3de graad pakket 2, die van 5 lestijden bij pakket 4, en *Advanced* bij de uitbreidingen van pakket 4. Het grootste verschil is de volgorde: wat bij ons in de 3de graad staat, zien zij al in S5. Open vragen voor het team, in volgorde (alleen voorstellen, niets gebouwd):
+
+- **Leeswijzer per cursus van de Europese Scholen** (klein): welke handboeken en hoofdstukken, in welke volgorde. Als document, als studiewijzer uit `Studiewijzers/`, of op de site (een "koepel" in `koepels.yaml`)?
+- **Kansrekenen voor S4-S5:** een nieuw handboek in de 2de graad (twee hoofdstukken), of het handboek Kansrekenen van 3de graad pakket 1 aanraden?
+- **Oefenen in de stijl van het BAC:** een veld `hulpmiddel: geen | rekentoestel` in de oefeningenbank, en per cursus een proefexamen met een deel zonder en een deel met grafisch rekentoestel. Samen te nemen met de geplande toetsen uit de bank?
+- **Programmeren en algoritmen** (een hoofdstuk, 2de graad): verplicht in S5 bij de Europese Scholen, niet in het Vlaamse leerplan wiskunde. Doen we het, en met Python?
+- **Drie secties voor 5 lestijden, ook bruikbaar als extra in pakket 4:** het vectorieel en het gemengd product (Ruimtemeetkunde), de exponentiële vorm van een complex getal (Complexe getallen), en continue toevalsvariabelen met een dichtheidsfunctie (Statistiek of Integralen).
+- **Daarna:** voor *Advanced* een hoofdstuk verzamelingen en relaties, en secties over determinanten met cofactoren en over de klassieke stellingen van de analyse. Verder kleine secties voor S4-S5 en een woordenlijst Nederlands-Engels-Frans-Duits.
+- **Antwoord aan de leerkracht** die de vraag stelde: wie stuurt het, en met welk deel van het verslag?
+
 ## Studiewijzers
 
 Gemaakt op 1 dec 2026 (zie DONE.md en [Studiewijzers/README.md](Studiewijzers/README.md)), met de dubbele finaliteit en de arbeidsmarktfinaliteit sinds 15 dec 2026: voor elke richting (2de en 3de graad, KOV en GO!) een PDF met een graadoverzicht in een kalender met vier semesters en per hoofdstuk een studiewijzer les per les, met de nummers uit het handboek van het pakket. `python Studiewijzers/maak-studiewijzers.py`; de lestijden, uren, kalender, marge en jaarverdeling staan in `Studiewijzers/lestijden.yaml`. Na te kijken:
