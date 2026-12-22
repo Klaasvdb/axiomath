@@ -37,9 +37,13 @@ gen/oefenbundel-gesorteerd/. De andere versies veranderen daar niet door.
 Oefeningen: die staan in oefeningen/*.yaml (zie oefeningenbank.py). Een hoofdstuk bevat \\oef{id},
 en dit script vult daar de LaTeX in. LaTeX leest dus altijd gen/: draai dit script minstens een
 keer voor je `latexmk -pdf handboek.tex` gebruikt, en opnieuw na elke wijziging.
+
+Nakijken: voor LaTeX begint, kijkt controleer-bank.py de oefeningenbank van de cursus na (het schema, en
+elk nakijken naast het antwoord in het boek). Is er een fout, dan stopt het script met de lijst.
 """
 import argparse
 import hashlib
+import importlib.util
 import os
 import re
 import shutil
@@ -233,6 +237,20 @@ def bouw_oefenbundel(enkel=None):
         (MAP / f"{job}{ext}").unlink(missing_ok=True)
 
 
+def kijk_bank():
+    """Kijkt de oefeningenbank van de cursus na met controleer-bank.py; stopt bij een fout."""
+    spec = importlib.util.spec_from_file_location("controleer_bank", OPMAAK / "controleer-bank.py")
+    controle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(controle)
+    fouten, telling = controle.kijk_cursus(BRON)
+    if fouten:
+        for fout in fouten:
+            print("  FOUT", fout)
+        sys.exit(f"{len(fouten)} fouten in de oefeningenbank: verbeter ze eerst (zie Opmaak/controleer-bank.py)")
+    if telling["nakijken"]:
+        print(f"  oefeningenbank: {controle.samenvatting(telling)}")
+
+
 def bouw(job, hoofd, extra=""):
     begin = time.time()
     koepel = rf"\def\doelenkoepel{{{KOEPEL}}}" if KOEPEL != "KOV" else ""
@@ -285,6 +303,7 @@ def main():
     global KOEPEL
     KOEPEL = args.koepel
     zet_cursus(args.cursus)
+    kijk_bank()
 
     if not shutil.which("pdflatex"):
         os.environ["PATH"] = str(TEXLIVE) + os.pathsep + os.environ["PATH"]
