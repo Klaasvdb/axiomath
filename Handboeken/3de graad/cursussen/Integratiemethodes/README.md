@@ -12,6 +12,8 @@ Aantallen in het boek (Start, korte oefeningen, opdrachten, Koppel, test): H1 2,
 
 Eigen macro's in `notatie.tex`: zie de README van pakket 4. Vier prenten (ton, hangbrug, vaas, fiets), met de bron in `afbeeldingen/prenten/README.md`.
 
+**Velden voor online** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, met dezelfde labels als de oefenbundel, en `sectie` als ze bij één sectie hoort (102 van de 122). 145 van de 355 deelvragen met een antwoord hebben `nakijken`: een getal (exact, afgerond met een tolerantie of met een eenheid), een paar getallen, een uitdrukking (een ontbinding met `vorm: ontbonden`, een afgeleide, een functie met een beginvoorwaarde of met een parameter). 137 zijn met een script uit het antwoord van het boek gehaald en nagelezen, 8 met de hand. Zonder `nakijken` blijven de primitieven en onbepaalde integralen (op een constante na), het splitsen in partieelbreuken, op gelijke noemer zetten en het kwadraat afsplitsen (de opgave zelf zou ook goed zijn), antwoorden met twee soorten waarden (zoals een lengte en hoeveel langer), de antwoorden in woorden en de bewijzen. Het boek verandert er niet door.
+
 ## Tweede versie (2 dec 2026)
 
 Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 4 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van het handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel). Bestaande ids zijn ongewijzigd.
