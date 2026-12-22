@@ -110,6 +110,7 @@ def _verzorg(m):
     m = ZINLOOS.sub(" ", m)
     m = re.sub(r"\\[dt]frac(?![A-Za-z])", r"\\frac", m)
     m = re.sub(r"(\d)\{,\}(?=\d)", r"\1.", m)
+    m = re.sub(r"(\d),(?=\d)", r"\1.", m)  # icomma: 0,5 zonder spatie is een decimale komma
     vorige = None
     while vorige != m:  # groepjes cijfers: 45\,000\,000 en 0{,}632\,14
         vorige = m
