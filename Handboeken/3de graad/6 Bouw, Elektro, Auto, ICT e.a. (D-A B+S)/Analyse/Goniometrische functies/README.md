@@ -6,9 +6,9 @@ Cursus voor pakket 6 (D/A B+S, leerplan III-WisS-da), volgens de [ontwerpregels]
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 11 | eerste versie, nog na te lezen |
-| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 11-12 | eerste versie, nog na te lezen |
-| 3. Werken met sinusmodellen | `hoofdstukken/04-vergelijkingen.tex` | LPD 12 | eerste versie, nog na te lezen |
+| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 11 | tweede versie, nog na te lezen |
+| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 11-12 | tweede versie, nog na te lezen |
+| 3. Werken met sinusmodellen | `hoofdstukken/04-vergelijkingen.tex` | LPD 12 | tweede versie, nog na te lezen |
 
 De sinus staat centraal; de cosinus komt mee als uitbreiding (de grafiek, en een model met een cosinus dat je ook met een sinus kunt schrijven). Vergelijkingen los je grafisch met ICT op, in een context. Sectie 3.4 is een Extra ($\sin(ax + b) = c$ zonder grafiek): niet in het KOV-leerplan, wel in dat van GO!.
 

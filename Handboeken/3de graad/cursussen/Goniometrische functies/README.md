@@ -1,6 +1,6 @@
 # Goniometrische functies: bron voor alle pakketten
 
-De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Goniometrische functies, voor pakket 1 tot 4 (doorstroom) en 5 tot 8 (dubbele finaliteit, D/A) van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026) voor pakket 1-4 en eerste versie (8 december 2026) voor pakket 5-8, nog na te lezen door een leerkracht.
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Goniometrische functies, voor pakket 1 tot 4 (doorstroom) en 5 tot 8 (dubbele finaliteit, D/A) van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026 voor pakket 1-4, 23 december 2026 voor pakket 5-8), nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakket 1 en 2 | Pakket 3 | Pakket 4 | Pakket 5-8 (D/A) |
 |---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Na te kijken door een leerkracht:
 
 ## Dubbele finaliteit (pakket 5-8)
 
-Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 11-12 in pakket 6, 7 en 8 (III-WisS-da, III-WisS'-da, III-WisS''-da); keuzedoelen K1-K2 in pakket 5 (III-Wis-da), waar het hele handboek een keuze is. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Leerplan: LPD 11-12 in pakket 6, 7 en 8 (III-WisS-da, III-WisS'-da, III-WisS''-da); keuzedoelen K1-K2 in pakket 5 (III-Wis-da), waar het hele handboek een keuze is. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
 
 | Hoofdstuk | Secties | Voorbeelden | Oefeningen per pakket (start, kort, opdrachten, test) |
 |---|---|---|---|
@@ -105,12 +105,12 @@ Elk hoofdstuk houdt het Probleem van pakket 1 (de windturbine, de daglengte in B
 
 ### Na te kijken
 
-- **Tekst en niveau:** eerste versie, door een leerkracht D/A na te lezen, vooral het tempo van hoofdstuk 2 (het neemt de hele algemene sinusfunctie van Basis over) en of de cosinus daar mag blijven.
+- **Tekst en niveau:** tweede versie, door een leerkracht D/A na te lezen, vooral het tempo van hoofdstuk 2 (het neemt de hele algemene sinusfunctie van Basis over) en of de cosinus daar mag blijven.
 - **ICT-instructies:** de stappen voor GeoGebra en TI-84 (snijpunt, rekenblad, STAT PLOT) zijn niet in de software getest.
 - **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de zuiger als zuivere sinus (de drijfstang is verwaarloosd, `h3-o43`); de slinger met $T = 2\pi\sqrt{L/g}$, alleen voor kleine hoeken (praktijkopdracht 7); de RCF van een centrifuge als $\frac{r\omega^2}{9{,}81}$ (`h1-o36`); het getij als zuivere sinus met een periode van 12,4 uur (`h4-praktijk` in 5); de bloeddruk als sinus (`h4-o32`); de lichaamstemperatuur en het dag-nachtritme (`h3-o46`, `h4-o47`); de slijpschijf (80 m/s, `h1-o32`) en de tandartsboor (300 000 toeren per minuut, `h1-o35`).
 - **Leerkrachtenversie met GO!:** voor D/A K2 en LPD 12 is er (nog) geen GO!-doel gekoppeld; de noot toont dan het KOV-doel (melding van `maak-pdf.py`).
 - **Bladspiegel:** halve pagina's aan het einde van een sectie (een sectie begint op een nieuwe pagina), vooral de laatste korte oefening voor *Verwante hoeken* en de pagina's voor *Vergelijkingen in een context* en de Extra. Eén Overfull van 0,6 pt op de titelpagina.
-- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (zie *Oefenbundel*).
+- **Niet gedaan:** de feedback op axiomath.be (12 opmerkingen op 23 dec 2026, over pakket 1 en 4) was al verwerkt; de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (zie *Oefenbundel*).
 
 ### Controle
 

@@ -8,9 +8,9 @@ Cursus voor pakket 5 (D/A Basis, leerplan III-Wis-da), volgens de [ontwerpregels
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | K1 | eerste versie, nog na te lezen |
-| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | K1-K2 | eerste versie, nog na te lezen |
-| 3. Werken met sinusmodellen | `hoofdstukken/04-vergelijkingen.tex` | K2 | eerste versie, nog na te lezen |
+| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | K1 | tweede versie, nog na te lezen |
+| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | K1-K2 | tweede versie, nog na te lezen |
+| 3. Werken met sinusmodellen | `hoofdstukken/04-vergelijkingen.tex` | K2 | tweede versie, nog na te lezen |
 
 De sinus staat centraal; de cosinus komt mee als uitbreiding (de grafiek, en een model met een cosinus dat je ook met een sinus kunt schrijven). Vergelijkingen los je grafisch met ICT op, in een context.
 
