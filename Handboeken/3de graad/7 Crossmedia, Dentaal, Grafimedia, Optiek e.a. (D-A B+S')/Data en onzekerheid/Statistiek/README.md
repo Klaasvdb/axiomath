@@ -6,8 +6,8 @@ Cursus voor pakket 7 (D/A B+S', leerplan III-WisS'-da), volgens de [ontwerpregel
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 14 en 15 | eerste versie (8 dec 2026), nog na te lezen |
-| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 16 en 17 | eerste versie (8 dec 2026), nog na te lezen |
+| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 14 en 15 | tweede versie (23 dec 2026), nog na te lezen |
+| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 16 en 17 | tweede versie (23 dec 2026), nog na te lezen |
 
 Hoofdstuk 1: populatie en steekproef, aselect kiezen met een rekenblad, vertekende steekproeven (selectiebias, vrijwilligers, non-respons, vraagstelling), samenhang en causaliteit (verborgen variabele, omgekeerde causaliteit, toeval, experiment met een controlegroep) en reclame kritisch lezen. Hoofdstuk 2: gemiddelde en standaardafwijking met ICT, van histogram naar kromme (kans is oppervlakte), de Gausskromme met top en buigpunten, de vuistregels 68-95-99,7, kansen met een rekenblad, GeoGebra of de TI-84 en of het normale model past. Geen voorschrift, geen bewijzen, geen `invNorm`: een gemiddelde zoeken gebeurt met proberen of de vuistregels. De $z$-score is een Extra aan het einde van 2.3.
 
