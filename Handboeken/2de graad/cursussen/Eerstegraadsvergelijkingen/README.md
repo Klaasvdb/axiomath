@@ -76,7 +76,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 12 en 13 in pakket 6 (II-Wis-da, januari 2024), LPD 13 en 14 in pakket 7 (II-WisS-da, oktober 2024). Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk. Pakket 6 en 7 hebben dezelfde leerstof; ze verschillen in het probleem van H2, de eigen opdrachten en de praktijkopdracht.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Leerplan: LPD 12 en 13 in pakket 6 (II-Wis-da, januari 2024), LPD 13 en 14 in pakket 7 (II-WisS-da, oktober 2024). Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk. Pakket 6 en 7 hebben dezelfde leerstof; ze verschillen in het probleem van H2, de eigen opdrachten en de praktijkopdracht.
 
 | Hoofdstuk in D/A | Wat D/A van pakket 1 overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|
@@ -98,7 +98,8 @@ Handboek 37 pagina's, leerkrachtenversie 41 (6) en 40 (7), zelfstudie 44.
 - **Gegevens uit de praktijk,** door een vakleerkracht: de mortel- en betonverhoudingen (er is gerekend alsof het volume de som van de delen is), cement 1,4 kg per liter, de grens van 10 mm voor een zinken goot, de helling voor rolstoelen (5 %), de bakkerspercentages, de factor 3,5 voor de verkoopprijs, het kookverlies, de vuistregel voor de hartslag, de standen van de draaibank. De btw-tarieven (6, 12 en 21 %) kunnen veranderen. Alle prijzen zijn verzonnen.
 - **ICT:** de namen van de functies in het rekenblad (`AFRONDEN.NAAR.BOVEN`, `WORTEL`) zijn die van een Nederlandstalige versie; niet getest in elk programma.
 - **Schikking:** het schema *Fout? Herhaal* van hoofdstuk 1 staat alleen op een pagina.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle
 

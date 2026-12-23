@@ -10,7 +10,7 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Cursus | Jaar (voorstel) | Leerplandoelen | Status |
 | --- | --- | --- | --- |
 | Algebra/Reële getallen | 3de | LPD 5-7 | tweede versie (23 dec 2026), nog na te lezen |
-| Algebra/Eerstegraadsvergelijkingen | 3de | LPD 12-13 | eerste versie (15 dec 2026), nog na te lezen |
+| Algebra/Eerstegraadsvergelijkingen | 3de | LPD 12-13 | tweede versie (23 dec 2026), nog na te lezen |
 | Analyse/Functies | 3de | LPD 14-18 | eerste versie (15 dec 2026), nog na te lezen |
 | Meetkunde/Gelijkvormigheid | 3de | LPD 8 | eerste versie (15 dec 2026), nog na te lezen |
 | Data en onzekerheid/Statistiek | 3de | LPD 22-24 | eerste versie (15 dec 2026), nog na te lezen |
