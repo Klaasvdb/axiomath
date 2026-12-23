@@ -99,7 +99,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier hetzelfde leerplandoel, LPD 8, en dezelfde leerstof. Ze verschillen in de problemen, de eigen opdrachten en de praktijkopdracht. Het doel van de doorstroom over de kenmerken van gelijkvormige driehoeken (LPD 9 daar) bestaat in D/A niet. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier hetzelfde leerplandoel, LPD 8, en dezelfde leerstof. Ze verschillen in de problemen, de eigen opdrachten en de praktijkopdracht. Het doel van de doorstroom over de kenmerken van gelijkvormige driehoeken (LPD 9 daar) bestaat in D/A niet. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -125,7 +125,8 @@ Handboek 34 pagina's in beide pakketten, leerkrachtenversie 39 (6) en 38 (7), ze
 - **Gegevens uit de praktijk,** door een vakleerkracht. Uit het hoofd en met afgeronde getallen; alle prijzen zijn verzonnen. Pakket 6: de hoeveelheden beslag en marsepein, speculaas, gehakt (15 g bij 3 cm) en cupcake; de maten van het schort; de tennismaten (11,89 m, 6,40 m, net 0,914 m) met een rechte baan van de bal; de camera (sensor van 36 bij 24 mm, een benadering voor verre onderwerpen). Pakket 7: het gewicht van de 3D-print (volledig gevuld, ongeveer 1,24 g/cm³) en de coating; de sleutelwijdte van een M6-moer (10 mm); 150 en 300 ppi voor drukwerk; de verticale stukken en 10 % reserve bij de kabel; beton van 2400 kg/m³; een daling van 1 % voor het dimlicht; 10 m² per liter verf. Samen: de gebruikelijke schalen per soort tekening.
 - **Ware grootte.** De leerlingen meten op de plattegrond, de kaarten, het patroon van het schort (6), de gevel, het asje en het elektroplan (7). Druk af zonder "aanpassen aan pagina".
 - **ICT:** de formules in het rekenblad zijn niet getest in een echt rekenblad.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle van D/A
 
