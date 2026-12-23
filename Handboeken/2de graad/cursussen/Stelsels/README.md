@@ -97,7 +97,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 19-20) en pakket 7 (II-WisS-da, oktober 2024: LPD 20-21) hebben hier dezelfde leerstof met andere nummers. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **Alle prijzen en gegevens zijn verzonnen**, met een gewone grootte voor de sector. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 19-20) en pakket 7 (II-WisS-da, oktober 2024: LPD 20-21) hebben hier dezelfde leerstof met andere nummers. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **Alle prijzen en gegevens zijn verzonnen**, met een gewone grootte voor de sector. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -124,7 +124,8 @@ Handboek 36 pagina's, leerkrachtenversie 40, zelfstudie 41, telkens voor 6 en 7.
 - **ICT.** De stappen in GeoGebra, op de grafische rekenmachine (Y1, WINDOW, *intersect* in het menu CALC, zoals op een TI) en in een rekenblad zijn niet getest op een toestel. De uitkomsten zijn wel nagerekend.
 - **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en afgerond. Pakket 6: het vetgehalte van melk (3,5 %), room (35 %), roomijs (8 %) en gehakt, oxidatiemiddel van 3 en 12 % mengen tot 6 of 9 %, het eiwit in graan (10 %), sojaschroot (45 %) en legvoeder (20 %), de voedingswaarde van kwark en havermout, het loon van een kelner en een jobstudent. Pakket 7: de breedte van een automaat (2 modules) en een differentieelschakelaar (4), koelsmeermiddel van 4, 6 en 9 %, messing met 60, 70 en 85 % koper, koelvloeistof van 25, 40 en 50 %, ruitensproeiervloeistof en ontvetter, twee kachels van samen 14,5 A op een kring van 16 A, de prijs van lasersnijden per meter en per insteek, de formule voor de asafstand van twee tandwielen, de snelheid van een batterijlader (in het echt niet constant) en het beton van de praktijkopdracht (1800 kg zand en grind per m³, 35 % kleiner dan 4 mm, 350 kg cement). Alle prijzen zijn verzonnen.
 - **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet. In hoofdstuk 3 van het handboek is p. 29 half leeg. In de leerkrachtenversie staat op p. 8 een derde pagina, en op p. 36 bij pakket 6 één opdracht en bij pakket 7 minder dan een halve pagina.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle van D/A
 
