@@ -6,8 +6,8 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Vectoren tekenen | `hoofdstukken/01-som-en-veelvoud.tex` | LPD 12 | eerste versie, nog na te lezen |
-| 2. Vectoren ontbinden | `hoofdstukken/02-componenten.tex` | LPD 12 | eerste versie, nog na te lezen |
+| 1. Vectoren tekenen | `hoofdstukken/01-som-en-veelvoud.tex` | LPD 12 | tweede versie, nog na te lezen |
+| 2. Vectoren ontbinden | `hoofdstukken/02-componenten.tex` | LPD 12 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft (H1): een vector als verschuiving, gelijke en tegengestelde vectoren, de nulvector, de som met de kop-staartregel en de parallellogramregel, het verschil, het veelvoud, krachten en snelheden samenstellen. Anders dan in pakket 1: geen betrekking van Chasles, geen verschil vanuit één punt, geen eigenschap *vector en parallellogram*, geen bewijzen. Nieuw in H1: controleren met GeoGebra, het veelvoud als verplaatsing per seconde (een 3D-printer). Hoofdstuk 2 is anders dan in pakket 4-5: geen coördinaten, geen norm met componenten of rekenen met componenten (LPD 14 staat niet in het D/A-leerplan), wel een vector ontbinden in een horizontale en een verticale component, tekenend en met sinus en cosinus (uit Driehoeksmeting), verplaatsingen optellen in een rekenblad, en krachten ontbinden langs een helling en volgens twee schuine richtingen (stroppen en kabels). Eigen problemen: een paal met een tui voor een bovenleiding (H1), en een prefab trap die met twee stroppen gehesen wordt, binnen de werklast (H2).
 

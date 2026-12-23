@@ -105,7 +105,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Alleen pakket 7 (II-WisS-da, oktober 2024) heeft vectoren, in LPD 12; pakket 6 (II-Wis-da) niet. Hoofdstuk 1 deelt de leerstof met de doorstroom, met eigen voorbeelden en opdrachten; hoofdstuk 2 is voor pakket 7 een eigen hoofdstuk, *Vectoren ontbinden*, in hetzelfde bestand (`\alleenvoor{7}` naast `\alleenvoor{1,2,3,4,5}` rond het hele hoofdstuk). **De krachten en maten zijn verzonnen**, met een gewone grootte voor de sector; wat een vakleerkracht moet nakijken, staat onder *Na te kijken in D/A*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Alleen pakket 7 (II-WisS-da, oktober 2024) heeft vectoren, in LPD 12; pakket 6 (II-Wis-da) niet. Hoofdstuk 1 deelt de leerstof met de doorstroom, met eigen voorbeelden en opdrachten; hoofdstuk 2 is voor pakket 7 een eigen hoofdstuk, *Vectoren ontbinden*, in hetzelfde bestand (`\alleenvoor{7}` naast `\alleenvoor{1,2,3,4,5}` rond het hele hoofdstuk). **De krachten en maten zijn verzonnen**, met een gewone grootte voor de sector; wat een vakleerkracht moet nakijken, staat onder *Na te kijken in D/A*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -132,7 +132,8 @@ Handboek 39 pagina's, leerkrachtenversie 43 (GO! 44), zelfstudie 43, uitgewerkte
 - **ICT.** De stappen in GeoGebra (`u=(2,1)`, `Vector(P,P+2u)`, `v=(2.4;20°)`, `x(v)`) en de formules in het rekenblad (`=B2*COS(RADIALEN(C2))`) zijn niet getest in GeoGebra of in een rekenblad zelf; de uitkomsten zijn wel nagerekend. `RADIALEN` is de Nederlandse naam in Excel en LibreOffice; in Google Sheets met Engelse functienamen is het `RADIANS`.
 - **Gedeelde oefeningen.** De gedeelde opdrachten zonder context (`h1-o2`, `h1-o5`, ...) staan ook in pakket 7; een aanpassing in de doorstroom verandert ze dus mee.
 - **Witruimte.** Elke sectie en de opdrachten beginnen op een nieuwe pagina, dus sommige pagina's zijn half leeg.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. (De oefenbundel staat onder *Oefenbundel*.)
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. (De oefenbundel staat onder *Oefenbundel*.)
 
 ### Controle van D/A
 

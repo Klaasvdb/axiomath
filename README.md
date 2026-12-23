@@ -430,7 +430,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 **Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **37 %** van 23 handboeken
 
-🔴 5 eerste versie · 🟠 18 tweede versie
+🔴 4 eerste versie · 🟠 19 tweede versie
 
 #### Per richting
 
@@ -453,14 +453,14 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | Toerisme | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  37 % |
 | Topsport (dubbele finaliteit) | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  37 % |
 | Wellness en lifestyle | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  37 % |
-| Biotechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Bouwtechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Elektromechanische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Elektrotechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Grafische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Houttechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Mechanische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
-| Voertuigtechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  36 % |
+| Biotechnieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Bouwtechnieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Elektromechanische technieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Elektrotechnieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Grafische technieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Houttechnieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Mechanische technieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
+| Voertuigtechnieken | 7 (D/A B+S) | `████████░░░░░░░░░░░░` |  38 % |
 
 #### Per handboek
 
@@ -482,7 +482,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 4de jaar](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Kernvaardigheden 4de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 7 · D/A B+S &nbsp; `███████░░░░░░░░░░░░░` 36 %
+##### Pakket 7 · D/A B+S &nbsp; `████████░░░░░░░░░░░░` 38 %
 
 <sub>Bouwtechnieken, Elektrotechnieken, Houttechnieken, Mechanische technieken en andere</sub>
 
@@ -496,7 +496,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Driehoeksmeting](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Driehoeksmeting/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Statistiek](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Data en onzekerheid/Statistiek/README.md>) | Data en onzekerheid | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Ruimtemeetkunde](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [Vectoren](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Vectoren/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [Vectoren](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Vectoren/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Telproblemen](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Discrete wiskunde/Telproblemen/README.md>) | Discrete wiskunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 4de jaar](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Kernvaardigheden 4de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
