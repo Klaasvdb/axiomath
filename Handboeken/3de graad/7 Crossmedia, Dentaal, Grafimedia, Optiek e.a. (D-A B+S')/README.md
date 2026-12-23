@@ -14,6 +14,6 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Meetkunde/Vectoren | 5de | LPD 5 | tweede versie (23 dec 2026), nog na te lezen |
 | Kernvaardigheden 5de jaar | 5de | herhaling (drill) | eerste versie (23 dec 2026), nog na te lezen |
 | Analyse/Goniometrische functies | 6de | LPD 11-12 | tweede versie (23 dec 2026), nog na te lezen |
-| Data en onzekerheid/Kansrekenen | 6de | LPD 13 | eerste versie (8 dec 2026), nog na te lezen |
+| Data en onzekerheid/Kansrekenen | 6de | LPD 13 | tweede versie (23 dec 2026), nog na te lezen |
 | Data en onzekerheid/Statistiek | 6de | LPD 14-17 | eerste versie (8 dec 2026), nog na te lezen |
 | Kernvaardigheden 6de jaar | 6de | herhaling (drill) | eerste versie (23 dec 2026), nog na te lezen |

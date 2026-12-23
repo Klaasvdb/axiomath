@@ -13,6 +13,6 @@ De indeling en de inhoud per handboek staan in [de README van de graad](../READM
 | Analyse/Exponentiële en logaritmische functies | 5de | LPD 7-9 | tweede versie (23 dec 2026), nog na te lezen |
 | Kernvaardigheden 5de jaar | 5de | herhaling (drill) | eerste versie (23 dec 2026), nog na te lezen |
 | Analyse/Goniometrische functies | 6de | K1-K2 (keuze) | tweede versie (23 dec 2026), nog na te lezen |
-| Data en onzekerheid/Kansrekenen | 6de | LPD 10 | eerste versie (8 dec 2026), nog na te lezen |
+| Data en onzekerheid/Kansrekenen | 6de | LPD 10 | tweede versie (23 dec 2026), nog na te lezen |
 | Data en onzekerheid/Statistiek | 6de | LPD 11-14 | eerste versie (8 dec 2026), nog na te lezen |
 | Kernvaardigheden 6de jaar | 6de | herhaling (drill) | eerste versie (23 dec 2026), nog na te lezen |
