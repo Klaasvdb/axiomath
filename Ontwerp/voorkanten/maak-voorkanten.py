@@ -220,9 +220,11 @@ MODULES_DA3 = [
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch", "5678", "5de jaar"),
     ("Analyse/Tweedegraadsfuncties", "g2-tweedegraads", "68", "5de jaar"),
     ("Meetkunde/Vectoren", "g2-vectoren", "678", "5de jaar"),
+    ("Kernvaardigheden 5de jaar", "kernvaardigheden-5", "5678", "5de jaar"),
     ("Analyse/Goniometrische functies", "goniometrische-functies", "5678", "6de jaar"),
     ("Data en onzekerheid/Kansrekenen", "kansrekenen", "5678", "6de jaar"),
     ("Data en onzekerheid/Statistiek", "statistiek", "5678", "6de jaar"),
+    ("Kernvaardigheden 6de jaar", "kernvaardigheden-6", "5678", "6de jaar"),
 ]
 HANDBOEKEN_DA3 = [(p, m, n, None) for p in PAKKETTEN_DA3 for m, n, in_, _ in MODULES_DA3 if p.split()[0] in in_]
 
