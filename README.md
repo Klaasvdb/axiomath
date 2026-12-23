@@ -428,9 +428,9 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 ### 2de graad dubbele finaliteit
 
-**Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **34 %** van 23 handboeken
+**Totaal** &nbsp; `███████░░░░░░░░░░░░░` &nbsp; **35 %** van 23 handboeken
 
-🔴 9 eerste versie · 🟠 14 tweede versie
+🔴 7 eerste versie · 🟠 16 tweede versie
 
 #### Per richting
 
@@ -438,33 +438,33 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 
 | Richting | Pakket | Voortgang | |
 |---|---|---|---:|
-| Architecturale en beeldende kunsten | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Bakkerijtechnieken | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Bedrijf en organisatie | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Beeldende en audiovisuele kunsten | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Creatie en mode | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Fotografie | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Horeca | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Maatschappij en welzijn | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Plant-, dier- en milieutechnieken | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Slagerijtechnieken | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Sport | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Taal en communicatie | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Toerisme | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Topsport (dubbele finaliteit) | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Wellness en lifestyle | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  35 % |
-| Biotechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Bouwtechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Elektromechanische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Elektrotechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Grafische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Houttechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Mechanische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
-| Voertuigtechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  34 % |
+| Architecturale en beeldende kunsten | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Bakkerijtechnieken | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Bedrijf en organisatie | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Beeldende en audiovisuele kunsten | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Creatie en mode | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Fotografie | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Horeca | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Maatschappij en welzijn | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Plant-, dier- en milieutechnieken | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Slagerijtechnieken | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Sport | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Taal en communicatie | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Toerisme | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Topsport (dubbele finaliteit) | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Wellness en lifestyle | 6 (D/A Basis) | `███████░░░░░░░░░░░░░` |  36 % |
+| Biotechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Bouwtechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Elektromechanische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Elektrotechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Grafische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Houttechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Mechanische technieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
+| Voertuigtechnieken | 7 (D/A B+S) | `███████░░░░░░░░░░░░░` |  35 % |
 
 #### Per handboek
 
-##### Pakket 6 · D/A Basis &nbsp; `███████░░░░░░░░░░░░░` 35 %
+##### Pakket 6 · D/A Basis &nbsp; `███████░░░░░░░░░░░░░` 36 %
 
 <sub>Bedrijf en organisatie, Horeca, Maatschappij en welzijn, Sport, Toerisme en andere</sub>
 
@@ -477,12 +477,12 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Gelijkvormigheid](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Meetkunde/Gelijkvormigheid/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Driehoeksmeting](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Meetkunde/Driehoeksmeting/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Statistiek](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Data en onzekerheid/Statistiek/README.md>) | Data en onzekerheid | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [Ruimtemeetkunde](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [Ruimtemeetkunde](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Telproblemen](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Discrete wiskunde/Telproblemen/README.md>) | Discrete wiskunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 4de jaar](<Handboeken/2de graad/6 Bedrijf, Horeca, Maatschappij, Sport e.a. (D-A Basis)/Kernvaardigheden 4de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 
-##### Pakket 7 · D/A B+S &nbsp; `███████░░░░░░░░░░░░░` 34 %
+##### Pakket 7 · D/A B+S &nbsp; `███████░░░░░░░░░░░░░` 35 %
 
 <sub>Bouwtechnieken, Elektrotechnieken, Houttechnieken, Mechanische technieken en andere</sub>
 
@@ -495,7 +495,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Gelijkvormigheid](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Gelijkvormigheid/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Driehoeksmeting](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Driehoeksmeting/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Statistiek](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Data en onzekerheid/Statistiek/README.md>) | Data en onzekerheid | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
-| [Ruimtemeetkunde](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
+| [Ruimtemeetkunde](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Ruimtemeetkunde/README.md>) | Meetkunde | 🟠 tweede versie | `████████░░░░░░░░░░░░` |  40 % |
 | [Vectoren](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Meetkunde/Vectoren/README.md>) | Meetkunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Telproblemen](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Discrete wiskunde/Telproblemen/README.md>) | Discrete wiskunde | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |
 | [Kernvaardigheden 3de jaar](<Handboeken/2de graad/7 Bouw, Elektro, Hout, Mechanica e.a. (D-A B+S)/Kernvaardigheden 3de jaar/README.md>) | – | 🔴 eerste versie | `█████░░░░░░░░░░░░░░░` |  25 % |

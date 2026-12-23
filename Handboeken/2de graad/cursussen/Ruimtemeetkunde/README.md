@@ -102,7 +102,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier hetzelfde doel (LPD 11) en dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **De maten zijn verzonnen**, met een gewone grootte voor de sector; standaardmaten staan onder *Na te kijken*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier hetzelfde doel (LPD 11) en dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **De maten zijn verzonnen**, met een gewone grootte voor de sector; standaardmaten staan onder *Na te kijken*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -129,7 +129,8 @@ Handboek 29 (6) en 30 (7) pagina's, leerkrachtenversie 31 en 34, zelfstudie 34 e
 - **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd. Pakket 6: het volleybalnet op 2,43 m (de hoogte voor heren), de basketbalring op 3,05 m, metrotunnels op 9 en 16 m diep (verzonnen), een podium met een truss van 4 m (verzonnen; een echt podium laat je keuren door een erkende firma, zoals de leerkrachtenversie zegt). Pakket 7: een afschot van 2 cm per meter in een inloopdouche, een werkbank op 850 mm, een meetklok die 0,10 en 0,20 mm aanwijst, een printplaat van 1,6 mm, plankdragers op 320 mm (verzonnen). Beide: een oprit met 10 % helling, leidingen op 60 en 80 cm diep.
 - **ICT.** De stappen in GeoGebra 3D zijn niet getest in GeoGebra zelf; de uitkomsten (het snijpunt $(3, 2, 1{,}5)$, de touwen, de tafel) zijn wel nagerekend.
 - **Witruimte.** Elke sectie en de opdrachten beginnen op een nieuwe pagina. In het handboek staat aan het einde van een sectie op p. 20 (pakket 6) alleen oefening 5 en op p. 25 (pakket 7) alleen oefening 8; p. 24 (pakket 6) is half leeg.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel staat onder *Oefenbundel*.
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel staat onder *Oefenbundel*.
 
 ### Controle van D/A
 
