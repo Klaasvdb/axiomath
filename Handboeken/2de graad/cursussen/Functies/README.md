@@ -101,7 +101,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) heeft hoofdstuk 1-3, pakket 7 (II-WisS-da, oktober 2024) ook hoofdstuk 4: de functie $\frac cx$ staat alleen in dat leerplan. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk. Pakket 6 en 7 hebben in hoofdstuk 1-3 dezelfde leerstof; ze verschillen in de problemen, de eigen opdrachten en de praktijkopdracht.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) heeft hoofdstuk 1-3, pakket 7 (II-WisS-da, oktober 2024) ook hoofdstuk 4: de functie $\frac cx$ staat alleen in dat leerplan. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk. Pakket 6 en 7 hebben in hoofdstuk 1-3 dezelfde leerstof; ze verschillen in de problemen, de eigen opdrachten en de praktijkopdracht.
 
 | Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -129,7 +129,8 @@ Handboek 57 (6) en 74 (7) pagina's, leerkrachtenversie 62 en 83, zelfstudie 63 e
 - **ICT:** de namen van knoppen en functies (`RICHTING`, `SNIJPUNT`, `Nulpunten`, `Snijpunt`, CALC *intersect* en *zero*, `#DEEL/0!`) zijn die van een Nederlandstalig rekenblad en GeoGebra en van een veelgebruikt type rekenmachine; niet getest op een toestel.
 - **GO!** De doelen van GO! staan in de leerkrachtenversie met `--koepel GO`, behalve bij LPD 22: daarvoor geeft het bouwscript in D/A geen GO!-doel. GO! vraagt in sommige richtingen meer dan hier staat (eerstegraadsongelijkheden, verschuivingen van een grafiek): niet toegevoegd.
 - **Schikking:** door de regel *elke sectie op een nieuwe pagina* blijven halve pagina's leeg na sectie 2.1 en 4.2, en de pagina's met *Terug naar het probleem* in H3 en H4 zijn half gevuld. In H4 raken een paar breuken onder elkaar bijna (uit de doorstroom).
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen openstaande opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle
 

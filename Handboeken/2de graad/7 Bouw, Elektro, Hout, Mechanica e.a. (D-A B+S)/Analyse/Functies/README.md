@@ -6,10 +6,10 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Wat is een functie? | `hoofdstukken/01-functies.tex` | LPD 15 | eerste versie, nog na te lezen |
-| 2. Eerstegraadsfuncties | `hoofdstukken/02-eerstegraadsfuncties.tex` | LPD 16, 17 | eerste versie, nog na te lezen |
-| 3. Kenmerken en grafisch oplossen | `hoofdstukken/03-kenmerken.tex` | LPD 18, 19 | eerste versie, nog na te lezen |
-| 4. De functie $\frac cx$ | `hoofdstukken/04-omgekeerd-evenredig.tex` | LPD 22 | eerste versie, nog na te lezen |
+| 1. Wat is een functie? | `hoofdstukken/01-functies.tex` | LPD 15 | tweede versie, nog na te lezen |
+| 2. Eerstegraadsfuncties | `hoofdstukken/02-eerstegraadsfuncties.tex` | LPD 16, 17 | tweede versie, nog na te lezen |
+| 3. Kenmerken en grafisch oplossen | `hoofdstukken/03-kenmerken.tex` | LPD 18, 19 | tweede versie, nog na te lezen |
+| 4. De functie $\frac cx$ | `hoofdstukken/04-omgekeerd-evenredig.tex` | LPD 22 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: het begrip functie, de vier voorstellingen, functiewaarden aflezen (H1); rechte evenredigheid, de rico, het voorschrift uit een grafiek, twee punten of een punt en de rico, evenwijdige rechten (H2); nulwaarde, tekenschema en grafisch oplossen (H3). Hoofdstuk 4 (omgekeerd evenredig, de hyperbool) staat niet in pakket 1; het volgt de bron van pakket 2-4. Anders dan in pakket 1: geen domein en bereik, geen maximum en minimum, en geen unie van intervallen; het antwoord op een ongelijkheid is een ongelijkheid ($x > 100$), de intervalnotatie staat één keer in een tabel. Extra: ICT met een rekenblad, GeoGebra en een grafische rekenmachine (tabel en grafiek, het venster kiezen, rico en beginwaarde, nulwaarde en snijpunt), en het omslagpunt op een grafiek. Eigen problemen: een peilstok in een mazouttank (H1), een gasfles op een weegschaal (H2, ook in pakket 6), twee pompen in een bouwput (H3) en het toerental van een boor (H4).
 
