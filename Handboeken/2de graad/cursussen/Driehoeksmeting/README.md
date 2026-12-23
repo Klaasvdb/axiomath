@@ -109,7 +109,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`.
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier dezelfde doelen (LPD 9-10) en dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **De gegevens zijn verzonnen**, met een gewone grootte voor de sector; standaardmaten staan onder *Na te kijken*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024) hebben hier dezelfde doelen (LPD 9-10) en dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **De gegevens zijn verzonnen**, met een gewone grootte voor de sector; standaardmaten staan onder *Na te kijken*. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -136,7 +136,8 @@ Handboek 40 (6) en 41 (7) pagina's, leerkrachtenversie 45 en 45, zelfstudie 44 e
 - **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en afgerond. Beide pakketten: de middaghoogte van de zon in België (62° in juni, 39° in september, 15° in december; in de zomer pas rond kwart voor twee). Pakket 6: het driehoeksverband van 96 en 136 cm, de buffetbak van 53 op 32,5 cm, het honkbalveld (27,43 m), het doel (2,44 m hoog, stip op 11 m), de beeldsensoren (36 × 24 en 23,5 × 15,6 mm), een ziekenhuisbed van 2,20 op 1 m, hoogstens 8° voor een oprijplaat (verzonnen), de hoeken en de maten van de kabelbaan (3 tot 6°, verzonnen: niet gebruiken om er een te bouwen). Pakket 7: de balklengtes 4,80, 5,40 en 6,00 m, dakpannen vanaf 30° (verzonnen), de ladder op een vierde van zijn lengte of 75°, de spoed en de flankdiameter van M12 (1,75 en 10,86 mm; fijn 1,25 en 11,19 mm), de sinusliniaal van 100 mm, taluds van 60° en 45°, en hoogstens 20° voor graan en 15° voor nat zand op een transportband (verzonnen).
 - **ICT.** De rekenbladformules en de toetsen zijn niet getest in een echt rekenblad of op een toestel; de uitkomsten zijn wel nagerekend.
 - **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet. In het handboek zijn p. 29 en 31 (pakket 6) en p. 14, 30, 32 en 35 (pakket 7) ongeveer half leeg. In de leerkrachtenversie en de zelfstudie zijn er enkele meer; in de zelfstudie staat op p. 21 (6) en p. 22 (7) alleen de opdracht voor een eigen samenvatting.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle van D/A
 
