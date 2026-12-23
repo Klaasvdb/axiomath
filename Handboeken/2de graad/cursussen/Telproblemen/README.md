@@ -54,7 +54,7 @@ Getoetst aan de geldende KOV-leerplannen van de 2de graad D (november 2026): II-
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 21) en pakket 7 (II-WisS-da, oktober 2024: LPD 23) hebben hier hetzelfde doel met een ander nummer: telproblemen oplossen met boomdiagrammen en venndiagrammen (productregel, somregel, complementregel). Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **Alle aantallen en gegevens zijn verzonnen**, met een gewone grootte voor de sector. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 21) en pakket 7 (II-WisS-da, oktober 2024: LPD 23) hebben hier hetzelfde doel met een ander nummer: telproblemen oplossen met boomdiagrammen en venndiagrammen (productregel, somregel, complementregel). Ze verschillen in de problemen, de voorbeelden, de opdrachten met een context en de praktijkopdracht. **Alle aantallen en gegevens zijn verzonnen**, met een gewone grootte voor de sector. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -83,7 +83,8 @@ Handboek 34 (6) en 35 (7) pagina's, leerkrachtenversie 37 en 38, zelfstudie 38 e
 - **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd. Pakket 7: de kleurcode van weerstanden met vier ringen (zwart tot geel als vermenigvuldiger in het lokaal, goud of bruin als tolerantie) en de E12-reeks, installatiekabel met 2 tot 5 aders en 1,5 tot 6 mm², een cilinderslot met 6 lengtes per stift, E27- en GU10-fittingen, VCA en een heftruckattest, MIG en TIG, de keuring van verlichting en remmen, een L-beugel van 40 ± 0,2 mm. Pakket 6: jeansmaten (W28-W36, L30-L34), een boekingscode met hoofdletters zonder I en O en de cijfers 2-9, een computer die 1 miljard wachtwoorden per seconde probeert. Alle aantallen zijn verzonnen.
 - **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet, dus sommige pagina's zijn half leeg.
 - **Gedeelde oefening `h2-o6`:** in de uitgewerkte oplossingen loopt het woord *instrument* in het venndiagram net tot aan de rand van de rechthoek. Die oefening is ook van pakket 1-5 en is niet aangepast.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; feedback van axiomath.be. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle van D/A
 
