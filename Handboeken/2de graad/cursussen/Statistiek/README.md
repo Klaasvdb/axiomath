@@ -62,7 +62,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (15 dec 2026), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 22-24) en pakket 7 (II-WisS-da, oktober 2024: LPD 24-26) hebben hier dezelfde leerplandoelen met andere nummers, en dus dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, veel opdrachten en de praktijkopdracht. **Alle gegevens zijn verzonnen**, met een gewone grootte voor de sector; merken en bedrijven bestaan niet. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Pakket 6 (II-Wis-da, januari 2024: LPD 22-24) en pakket 7 (II-WisS-da, oktober 2024: LPD 24-26) hebben hier dezelfde leerplandoelen met andere nummers, en dus dezelfde leerstof. Ze verschillen in de problemen, de voorbeelden, veel opdrachten en de praktijkopdracht. **Alle gegevens zijn verzonnen**, met een gewone grootte voor de sector; merken en bedrijven bestaan niet. Pakket 1-5 veranderden niet: wat LaTeX leest, is vóór en na gelijk.
 
 | Hoofdstuk | Leerplan (6 / 7) | Wat D/A overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|---|
@@ -89,7 +89,8 @@ Handboek 58 pagina's (6) en 59 (7), leerkrachtenversie 64 en 65, zelfstudie 64 e
 - **Gegevens uit de praktijk,** door een vakleerkracht; uit het hoofd en afgerond, en alle prijzen en omzetten zijn verzonnen. Pakket 6: het gewicht van een burger (goed tussen 140 en 160 g), een koffie van 140 tot 160 ml, de groei van een pup. Pakket 7: de tolerantie van ±0,05 mm en het bijstellen van de draaibank, de levensduur van AA-batterijen en accu's, de laadcurve van een heftruck, beton (op 2400 kg: 1200 grind, 700 zand, 340 cement, 160 water), banden met minder dan 3 mm profiel, koelwater van 90 °C, een laklaag van 100 µm, de kracht op een lijmverbinding in kN, de levensduur van een betonboor en van banden, het verbruik van bestelwagens en van motoren, pennen van 50 mm ±0,2 mm, het gasverbruik in MWh, en in de praktijkopdracht de tolerantie van ±0,5 mm, het bijzagen van te lange latten en de prijzen van een lat en het onderhoud. Samen: de koelkastgrens van 5 °C (een restaurantkeuken in 6, een labo in 7).
 - **Witruimte.** Elke sectie begint op een nieuwe pagina en een voorbeeld breekt niet: in hoofdstuk 3 blijven enkele pagina's half leeg (snelversie: p. 10, 12 en 21).
 - **Gedeelde figuur.** In de uitwerking van `h3-o8` staan twee bijschriften van het cirkeldiagram tegen elkaar. Niet aangepast, omdat pakket 1-5 dezelfde figuur heeft.
-- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel; feedback van axiomath.be.
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** lestijden in `Studiewijzers/lestijden.yaml`; oefenbundel.
 
 ### Controle van D/A
 
