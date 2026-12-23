@@ -949,7 +949,7 @@ async function toonBoek(sleutel) {
           h("a", { class: "knop klein", href: `#/lees/${e.hash}` }, gast ? "Lees" : "Lees en geef feedback"))))
           : h("p", { class: "leeg" }, gast ? "Dit handboek is nog niet gebouwd." : "Dit handboek is nog niet gebouwd. Je kan wel al feedback geven op het plan."))),
     gast ? h("section", { class: "kaart" }, h("h2", {}, "Ben je leerkracht?"),
-      h("p", { class: "zacht", style: { marginBottom: "14px" } }, "Met een account lees je ook de leerkrachtenversie, de zelfstudie en de (uitgewerkte) oplossingen, en geef je feedback op elke pagina. Accounts zijn op uitnodiging van het Axiomath-team."),
+      h("p", { class: "zacht", style: { marginBottom: "14px" } }, "Met een account lees je ook de leerkrachtenversie, de zelfstudie, de (uitgewerkte) oplossingen en de studiewijzer (de lessen per hoofdstuk), en geef je feedback op elke pagina. Accounts zijn op uitnodiging van het Axiomath-team."),
       h("a", { class: "knop", href: "#/aanmelden" }, "Aanmelden"))
     : h("div", { class: "twee" },
       h("section", { class: "kaart" }, h("h2", {}, "Feedback op het hele handboek"),

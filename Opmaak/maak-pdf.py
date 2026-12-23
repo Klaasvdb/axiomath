@@ -52,6 +52,7 @@ OPMAAK = Path(__file__).resolve().parent
 HOOFD = OPMAAK.parent
 sys.path.insert(0, str(OPMAAK))  # py -P zoekt niet in de map van het script
 import doelen
+import kleuren
 import oefenbundel
 import oefeningenbank
 import pakketten
@@ -59,6 +60,7 @@ import pakketten
 TEXLIVE = Path(r"C:\texlive\2024\bin\windows")  # wordt aan het PATH toegevoegd als pdflatex ontbreekt
 # De map van de cursus, de bron en het pakket: zet_cursus() vult dit in
 MAP = CACHE = GEN = BRON = PAKKET = NAAM = GRAAD = None
+KLEUREN = []  # de kleur van hoofdstuk 1, 2, ... (kleuren.py)
 KOEPEL = "KOV"
 HOOFDMAP = "../../../../"
 HOOFDSTUK = re.compile(r"\\hoofdstuk\{(\d+)\}\{([^}]+)\}")
@@ -126,16 +128,17 @@ def kopieer_bron():
     return notatie
 
 
-def figuren_pdf(naam, nummer, figuren):
+def figuren_pdf(naam, kleur, figuren):
     """Maakt figuren-cache/<naam>.pdf met een pagina per figuur, als die er nog niet is (zonder figuren geen PDF).
 
-    Oude PDF's met hetzelfde begin (alles voor de laatste -) vallen weg. nummer is de kleur van het hoofdstuk.
+    Oude PDF's met hetzelfde begin (alles voor de laatste -) vallen weg. kleur is de kleur van het hoofdstuk
+    (een naam uit kleuren.py): die zit ook in de hash van naam.
     """
     if not figuren or (CACHE / f"{naam}.pdf").exists():
         return
     print(f"  figuren van {naam.rsplit('-', 1)[0]}: {len(figuren)} opnieuw maken")
     bouw = MAP / f"_figuren-{naam.rsplit('-', 1)[0]}.tex"
-    inhoud = VOORAF.replace("@@HOOFDMAP@@", HOOFDMAP) + rf"\colorlet{{accent}}{{hd{nummer}}}\colorlet{{fel}}{{hf{nummer}}}" + "\n"
+    inhoud = VOORAF.replace("@@HOOFDMAP@@", HOOFDMAP) + rf"\colorlet{{accent}}{{{kleur}-donker}}\colorlet{{fel}}{{{kleur}-fel}}" + "\n"
     inhoud += "".join(rf"\setbox0\hbox{{{f}}}\figuurpagina" + "\n" for f in figuren)
     bouw.write_text(inhoud + "\\end{document}\n", encoding="utf-8")
     pdflatex(bouw.stem, bouw.name)
@@ -155,6 +158,9 @@ def maak_figuren():
     CACHE.mkdir(exist_ok=True)
     GEN.mkdir(exist_ok=True)
     notatie = kopieer_bron()
+    kleurtekst = kleuren.tex(MAP)
+    if not (GEN / "kleuren.tex").exists() or (GEN / "kleuren.tex").read_text(encoding="utf-8") != kleurtekst:
+        (GEN / "kleuren.tex").write_text(kleurtekst, encoding="utf-8")
     basis = hashlib.sha1(notatie.encode("utf-8") + (OPMAAK / "opmaak.tex").read_bytes()).digest()
     bank = oefeningenbank.laad(BRON, PAKKET)
     gebruikt, teksten, hoofdstukken = set(), [], []
@@ -167,9 +173,10 @@ def maak_figuren():
         tekst = oefeningenbank.vul_in(tekst, bank, gebruikt)
         teksten.append(tekst)
         figuren = FIGUUR.findall(tekst)
-        code = hashlib.sha1(basis + "\0".join(figuren).encode("utf-8")).hexdigest()[:12]
+        kleur = KLEUREN[nummer - 1]
+        code = hashlib.sha1(basis + kleur.encode("utf-8") + "\0".join(figuren).encode("utf-8")).hexdigest()[:12]
         naam = f"h{nummer}-{code}"
-        figuren_pdf(naam, nummer, figuren)
+        figuren_pdf(naam, kleur, figuren)
         teller = iter(range(1, len(figuren) + 1))
         (GEN / bron.name).write_text(
             FIGUUR.sub(lambda _: rf"\grafiekbestand{{{naam}}}{{{next(teller)}}}", tekst), encoding="utf-8")
@@ -209,9 +216,10 @@ def maak_oefenbundel(hoofdstukken, basis, bank):
         teksten = {versie: oefenbundel.hoofdstuk(nummer, titel, delen[naam], versie, f"{MAP.name}/{naam}")
                    for versie in VERSIES_BUNDEL}
         figuren = sorted({f for tekst in teksten.values() for f in FIGUUR.findall(tekst)})
-        code = hashlib.sha1(basis + "\0".join(figuren).encode("utf-8")).hexdigest()[:12]
+        kleur = KLEUREN[nummer - 1]
+        code = hashlib.sha1(basis + kleur.encode("utf-8") + "\0".join(figuren).encode("utf-8")).hexdigest()[:12]
         pdf = f"b{nummer}-{code}"
-        figuren_pdf(pdf, nummer, figuren)
+        figuren_pdf(pdf, kleur, figuren)
         plaats = {f: i + 1 for i, f in enumerate(figuren)}
         for versie, tekst in teksten.items():
             tekst = FIGUUR.sub(lambda m: rf"\grafiekbestand{{{pdf}}}{{{plaats[m.group(0)]}}}", tekst)
@@ -242,7 +250,7 @@ def bouw(job, hoofd, extra=""):
 
 def zet_cursus(naam):
     """Zoekt de map van de cursus en zet de paden die ervan afhangen."""
-    global MAP, CACHE, GEN, HOOFDMAP, BRON, PAKKET, NAAM, GRAAD
+    global MAP, CACHE, GEN, HOOFDMAP, BRON, PAKKET, NAAM, GRAAD, KLEUREN
     pad = Path(naam) if naam else Path.cwd()
     if naam and not (pad / "handboek.tex").exists():
         naam_ = naam.replace("\\", "/")
@@ -257,6 +265,7 @@ def zet_cursus(naam):
         sys.exit(f"Geen cursus gevonden voor {naam or pad}: geef <pakketnummer>/<rubriek>/<cursus> "
                  "(2de graad: 2de graad/<pakketnummer>/<rubriek>/<cursus>), of het pad naar de map.")
     MAP = pad.resolve()
+    KLEUREN = kleuren.volgorde(MAP)
     CACHE, GEN = MAP / "figuren-cache", MAP / "gen"
     BRON, PAKKET, NAAM, GRAAD = MAP, None, None, None
     try:

@@ -4,7 +4,8 @@
 
 Leest:
   - Ontwerp/voorkanten/maak-voorkanten.py en voortgang.yaml: de pakketten, de handboeken en hun status;
-  - de PDF's die Opmaak/maak-pdf.py in elke cursus zet (handboek, leerkracht, zelfstudie, oplossingen).
+  - de PDF's die Opmaak/maak-pdf.py in elke cursus zet (handboek, leerkracht, zelfstudie, oplossingen), en
+    studiewijzer.pdf (Studiewijzers/maak-studiewijzers.py --per-boek).
 Schrijft:
   - server/app/boeken.json en server/app/laatste.json;
   - server/app/verwerkt.json: per versie wat uit de feedback verwerkt is (verwerkt.yaml van de cursus), met de plek;
@@ -45,7 +46,11 @@ EDITIES = [
     ("oefenbundel", "oefenbundel.pdf"),
     ("oefenbundel-gesorteerd", "oefenbundel - gesorteerd.pdf"),
     ("oefenbundel-antwoorden", "oefenbundel - antwoorden.pdf"),
+    # de studiewijzer per handboek: de lessen per hoofdstuk (Studiewijzers/maak-studiewijzers.py --per-boek), alleen
+    # voor leerkrachten (niet in PUBLIEKE_EDITIES en niet in KLAS_EDITIES in lib.php), zonder voorkant van een koepel
+    ("studiewijzer", "studiewijzer.pdf"),
 ]
+ZONDER_VOORKANT = {"studiewijzer"}  # geen voorkant: geen laag van een andere koepel (koepel_omslagen)
 
 
 # De graden die op de site staan (sinds 13 november 2026 beide). De site, de voortgang en de feedback
@@ -329,6 +334,8 @@ def koepel_omslagen(boeken, laatste):
             beelden.append((b, "handboek", naam))
             k["beeld"] = f"/omslagen/{naam}"
             for e in laatste.get(b["sleutel"], {}):
+                if e in ZONDER_VOORKANT:
+                    continue
                 naam = f"{koepel.lower()}-laag-{h(e)}.pdf"
                 lagen.append((b, e, naam))
                 k["pdf"][e] = f"/omslagen/{naam}"

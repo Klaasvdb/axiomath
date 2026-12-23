@@ -148,7 +148,7 @@ PAKKETTEN_2 = {
 Q1, Q2, Q3, Q4, Q5 = PAKKETTEN_2
 
 # De handboeken van de 2de graad, zoals in Handboeken/2de graad/README.md: klein, maar opbouwende hoofdstukken
-# uit hetzelfde jaar samen. Een reeks verwante handboeken deelt een kunstwerk (motieven/g2-<reeks>.tex).
+# uit hetzelfde jaar samen. Elk handboek heeft een eigen kunstwerk (motieven/g2-<naam>.tex): zie werk_hoogstens_een_keer().
 # (map, motief, pakketten waarin de module staat)
 MODULES_2 = [
     # 3de jaar
@@ -167,7 +167,7 @@ MODULES_2 = [
     ("Meetkunde/Goniometrie", "g2-goniometrie", "45"),
     ("Meetkunde/Ruimtemeetkunde", "g2-ruimte", "12345"),
     ("Meetkunde/Vectoren", "g2-vectoren", "12345"),
-    ("Meetkunde/Analytische meetkunde", "g2-vectoren", "5"),
+    ("Meetkunde/Analytische meetkunde", "g2-analytisch", "5"),
     ("Meetkunde/De cirkel", "g2-cirkel", "45"),
     ("Discrete wiskunde/Telproblemen", "g2-tellen", "12345"),
     ("Discrete wiskunde/Grafen", "g2-grafen", "45"),
@@ -214,12 +214,13 @@ PAKKETTEN_DA3 = {
         "uren": "3 en 2 uur per week (5 graaduren)",
     },
 }
-# 3de graad D/A: (map, motief, pakketten, voorgesteld leerjaar). De motieven van verwante handboeken worden hergebruikt.
+# 3de graad D/A: (map, motief, pakketten, voorgesteld leerjaar). De motieven van de doorstroom worden hergebruikt,
+# maar niet de werken van de 2de graad (da-<naam>.tex): zie werk_hoogstens_een_keer().
 MODULES_DA3 = [
     ("Analyse/Functies en verandering", "da-verandering", "5678", "5de jaar"),
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch", "5678", "5de jaar"),
-    ("Analyse/Tweedegraadsfuncties", "g2-tweedegraads", "68", "5de jaar"),
-    ("Meetkunde/Vectoren", "g2-vectoren", "678", "5de jaar"),
+    ("Analyse/Tweedegraadsfuncties", "da-tweedegraads", "68", "5de jaar"),
+    ("Meetkunde/Vectoren", "da-vectoren", "678", "5de jaar"),
     ("Analyse/Goniometrische functies", "goniometrische-functies", "5678", "6de jaar"),
     ("Data en onzekerheid/Kansrekenen", "kansrekenen", "5678", "6de jaar"),
     ("Data en onzekerheid/Statistiek", "statistiek", "5678", "6de jaar"),
@@ -307,7 +308,7 @@ TITELS = {
 
 # Kenmerk van het pakket rechtsboven: een regelmatige veelhoek met het pakketnummer erin. Meer zijden = meer wiskunde
 # binnen de finaliteit (Basis: driehoek). Doorstroom: gevuld; D/A: dezelfde vorm met een witte binnenrand;
-# A: een cirkel. De kleur per niveau komt uit de felle kleuren van de hoofdstukken (hf1-hf5 en hf8 in Opmaak/opmaak.tex).
+# A: een cirkel. De kleur per niveau komt uit de felle kleuren van de hoofdstukken (blauw-, groen-, oranje-, roze- en paars-fel in Opmaak/opmaak.tex; geel voor A).
 KENMERK_KLEUR = {1: "5CB8FF", 2: "2EDDA5", 3: "FFA62B", 4: "FF7DBD", 5: "BC96FF", "A": "FFD93D"}
 
 
@@ -694,7 +695,30 @@ def zet_in_cursussen():
         print("cursus bijgewerkt:", map_, f"({pakket.split(' (')[0]})")
 
 
+def werk_hoogstens_een_keer():
+    """Een richting ziet elk kunstwerk hoogstens één keer (ontwerpregels, deel Voorkant, 17 dec 2026): binnen een
+    pakket deelt geen enkel handboek zijn werk met een ander, en geen werk staat in beide graden. Stopt bij een fout."""
+    werk = {}
+    for f in (MAP / "motieven").glob("*.tex"):
+        m = re.search(r"\\def\\omslagbestand\{([^}]+)\}", f.read_text(encoding="utf-8"))
+        if m:
+            werk[f.stem] = m.group(1)
+    fouten, graden = [], {}
+    per_pakket = {}
+    for pakket, map_, motief, _ in ALLE_HANDBOEKEN:
+        if motief not in werk:
+            continue
+        per_pakket.setdefault((graad(pakket), pakket), {}).setdefault(werk[motief], []).append(map_)
+        graden.setdefault(werk[motief], set()).add(graad(pakket))
+    for (_, pakket), werken in per_pakket.items():
+        fouten += [f"{pakket}: {w} op {', '.join(mappen)}" for w, mappen in werken.items() if len(mappen) > 1]
+    fouten += [f"{w} in beide graden" for w, g in graden.items() if len(g) > 1]
+    if fouten:
+        raise SystemExit("Een kunstwerk staat twee keer bij dezelfde richting:\n  " + "\n  ".join(fouten))
+
+
 if __name__ == "__main__":
+    werk_hoogstens_een_keer()
     bouw_alles()
     bouw_alles("GO")
     zet_in_cursussen()

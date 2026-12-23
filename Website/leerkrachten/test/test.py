@@ -248,6 +248,17 @@ def api_tests(url):
         if ant:
             s, _ = x("GET", f"pdf/{ant}", ruw=True)
             meld("zonder account: geen PDF van de antwoorden van de oefenbundel", s == 401)
+    # de studiewijzer per handboek: alleen met account (niet in PUBLIEKE_EDITIES)
+    s, d = l("GET", "boeken")
+    sw = next((e["hash"] for bk in d["boeken"] for e in bk["edities"] if e["editie"] == "studiewijzer"), None) if s == 200 else None
+    if meld("met account: een handboek met een studiewijzer (maak.py)", sw is not None,
+            "maak eerst de studiewijzers: python Studiewijzers/maak-studiewijzers.py --per-boek, en draai maak.py"):
+        s, pdf = l("GET", f"pdf/{sw}", ruw=True)
+        meld("met account: PDF van de studiewijzer", s == 200 and pdf[:4] == b"%PDF", pdf[:40])
+        s, _ = x("GET", f"pdf/{sw}", ruw=True)
+        meld("zonder account: geen PDF van de studiewijzer", s == 401)
+        meld("zonder account: geen studiewijzer in de boekenkast",
+             not any(e["editie"] == "studiewijzer" for bk in gast["boeken"] for e in bk["edities"]))
     s, _ = l("GET", "versie/../../app/config")
     meld("ongeldige versie geweigerd", s == 404)
     s, f1 = l("POST", "feedback", {"niveau": "plek", "versie": h, "pagina": min(5, v["paginas"]), "rect": [0.1, 0.2, 0.6, 0.3],

@@ -27,7 +27,8 @@ const ACTIES = ['ingediend' => 'Ingediend', 'bewerkt' => 'Bewerkt', 'status' => 
 const EDITIES = ['handboek' => 'Handboek', 'leerkracht' => 'Leerkrachtenversie', 'zelfstudie' => 'Zelfstudie',
                  'oplossingen' => 'Oplossingen', 'uitwerkingen' => 'Uitgewerkte oplossingen',
                  'oefenbundel' => 'Oefenbundel', 'oefenbundel-gesorteerd' => 'Oefenbundel, gesorteerd',
-                 'oefenbundel-antwoorden' => 'Oefenbundel: antwoorden'];
+                 'oefenbundel-antwoorden' => 'Oefenbundel: antwoorden',
+                 'studiewijzer' => 'Studiewijzer'];  // alleen met account, niet voor een klas (zie hieronder)
 /* Zonder account: het handboek en de oefenbundel (beide versies). De antwoorden van de bundel, zoals de oplossingen,
    alleen met een account. */
 const PUBLIEKE_EDITIES = ['handboek', 'oefenbundel', 'oefenbundel-gesorteerd'];

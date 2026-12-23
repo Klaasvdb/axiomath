@@ -19,7 +19,7 @@ De oefeningen staan in `oefeningen/*.yaml` (zie `Opmaak/oefeningenbank.py`), de 
 
 ## Hoofdstukindeling
 
-Het voorstel in de TODO had acht vaardigheden; elk is een hoofdstuk geworden (een cursus heeft hoogstens acht kleuren). Twee aanpassingen:
+Het voorstel in de TODO had acht vaardigheden; elk is een hoofdstuk geworden (een cursus had toen hoogstens acht kleuren). Twee aanpassingen:
 
 - **De volgorde.** Gelijkvormigheid staat vóór Pythagoras en driehoeksmeting, en Stelsels achteraan. Zo volgt driehoeksmeting op gelijkvormigheid (zoals in de README van de graad), en zijn hoofdstuk 7 en 8 net de hoofdstukken die D/A in het 3de jaar niet ziet: pakket 6 en 7 krijgen hoofdstuk 1-6 met dezelfde nummers en kleuren, zonder hernummering.
 - **Titels.** "Rekenen met letters" (met de merkwaardige producten erin) en "Vergelijkingen en formules" (met de ongelijkheden erbij), omdat de volledige titels niet op de hoofdstukband passen.

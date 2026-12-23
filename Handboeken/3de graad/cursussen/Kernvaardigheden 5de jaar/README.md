@@ -93,7 +93,7 @@ De handboeken van de dubbele finaliteit (pakket 5-8) bestaan nog niet; deze bund
 - **Notatie.** Intervallen in de Vlaamse notatie, oplossingen als "$x = 2$ of $3$", onbepaalde stelsels als "$x = 2 - z$, $y = z - 1$, $z$ vrij te kiezen", de goniometrische vorm als $r(\cos\theta + i\sin\theta)$. Afgeronde waarden op drie decimalen (logaritmen, hoeken in radialen) of op $0{,}01$ (lengtes).
 - **Contexten met eigen gekozen getallen:** taxi, temperatuur, kapitaal, medicijn, gemeente, pH, geluid, bacteriën (hoofdstuk 1-2); rechthoek (3); klok, fietswiel, aarde (4); vallende steen, bal, kosten (5); bakker, verhuizen tussen twee wijken (6).
 - **Uitwerkingen.** Elke deelvraag heeft een antwoord, maar alleen een uitwerking waar een stap niet vanzelf spreekt.
-- **Voorkant.** Eigen motief `kernvaardigheden-5` bij Degas, *De dansles* (de reeks Kernvaardigheden), met de kleuren van de 3de graad: $8^{\frac23} = 4$, $\log_2 32 = 5$, $\cos\frac{\pi}{3} = \frac12$, leerstof die elk pakket in het 5de jaar ziet.
+- **Voorkant.** Eigen motief `kernvaardigheden-5` bij Degas, *Repetitie van een ballet op het toneel*, 1874 (de reeks Kernvaardigheden heeft per jaar een ander werk van Degas), met de kleuren van de 3de graad: $8^{\frac23} = 4$, $\log_2 32 = 5$, $\cos\frac{\pi}{3} = \frac12$, leerstof die elk pakket in het 5de jaar ziet.
 
 ## Controle
 

@@ -92,7 +92,7 @@ De handboeken van de dubbele finaliteit (pakket 5-8) bestaan nog niet; deze bund
 - **Notatie.** Oplossingen van goniometrische vergelijkingen als "$x = \frac{\pi}{6} + k \cdot 2\pi$ of $x = \frac{5\pi}{6} + k \cdot 2\pi$", in een interval als "$x = \ldots$ of $\ldots$" of "$x \in \{\ldots\}$"; benaderingen op vier decimalen (hoeken in radialen), kansen exact als breuk of op drie of vier decimalen (zoals Kansrekenen en Statistiek), bedragen op een cent. De standaardafwijking van gegevens deelt door $n$ (zoals in de 2de graad).
 - **Contexten met eigen gekozen getallen:** reuzenrad, getij, serre (1); bevolking, theater, botsende bal, intrest (2); vervoer naar school, honden en katten, medische test, machines, vaccinatie, rookmelders (3); vulmachine, bouten, lampen, lift, peiling (4); auto, rollende bal, vat (5); menu, pincodes, nummerplaten, jury (6).
 - **Uitwerkingen.** Elke deelvraag heeft een antwoord, maar alleen een uitwerking waar een stap niet vanzelf spreekt.
-- **Voorkant.** Eigen motief `kernvaardigheden-6` bij Degas, *De dansles* (de reeks Kernvaardigheden), met de kleuren van de 3de graad: $\operatorname{bgsin}\frac12 = \frac{\pi}{6}$, $1 + 2 + \cdots + 100 = 5050$ en $P(\overline{A}) = 1 - P(A)$, leerstof die elk pakket in het 6de jaar ziet.
+- **Voorkant.** Eigen motief `kernvaardigheden-6` bij Degas, *De dansklas*, 1874 (de reeks Kernvaardigheden heeft per jaar een ander werk van Degas), met de kleuren van de 3de graad: $\operatorname{bgsin}\frac12 = \frac{\pi}{6}$, $1 + 2 + \cdots + 100 = 5050$ en $P(\overline{A}) = 1 - P(A)$, leerstof die elk pakket in het 6de jaar ziet.
 
 ## Controle
 

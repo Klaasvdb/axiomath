@@ -89,13 +89,23 @@ SCHILDERIJEN = {
     "taeuber": ("File:Sophie Taeuber-Arp - Kompozycja r.jpg", 0.5, 0.5),
     "hoofdweg": ("File:Hauptweg und Nebenwege - Paul Klee - Museum Ludwig-7026 (cropped).jpg", 0.5, 0.5),
     "galette": ("File:Auguste Renoir - Dance at Le Moulin de la Galette - Google Art Project.jpg", 0.5, 0.5),
-    "dansles": ("File:Edgar Degas - The Ballet Class - Google Art Project.jpg", 0.5, 0.62),  # Degas, De dansles (Kernvaardigheden)
+    "dansles": ("File:Edgar Degas - The Ballet Class - Google Art Project.jpg", 0.5, 0.62),  # Degas, De dansles (Kernvaardigheden 4de jaar)
+    # Een richting ziet elk werk maar één keer (ontwerpregels, 17 dec 2026): eigen werken voor verwante handboeken.
+    "barre": ("File:Dancers Practicing at the Barre MET DT840.jpg", 0.5, 0.5),  # Degas, Danseressen aan de barre (Kernvaardigheden 3de jaar), Met CC0
+    "repetitie": ("File:Edgar Degas - Ballet Rehearsal on Stage - Google Art Project.jpg", 0.5, 0.5),  # Degas, Repetitie op het toneel (Kernvaardigheden 5de jaar)
+    "dansklas": ("File:The Dance Class MET DT46.jpg", 0.5, 0.55),  # Degas, De dansklas (Kernvaardigheden 6de jaar), Met CC0
+    "regen-stoom": ("File:Turner - Rain, Steam and Speed - National Gallery file.jpg", 0.6, 0.5),  # Turner, Regen, stoom en snelheid (Stelsels)
+    "beukenbos": ("File:Gustav Klimt - Beech Grove I - Google Art Project.jpg", 0.5, 0.5),  # Klimt, Beukenbos I (Spreidingsdiagrammen)
+    "descartes": ("File:Frans I Hals, René Descartes 1596-1650, DEP7, Statens Museum for Kunst.jpg", 0.5, 0.08),  # Hals, Descartes (Analytische meetkunde)
+    "drie-fonteinen": ("File:Bosquet des trois Fontaines-vue de face.jpg", 0.5, 0.62),  # Jean Cotelle, waterstralen als parabolen (3de graad D/A, Tweedegraadsfuncties)
+    "bries": ("File:Winslow Homer - Breezing Up (A Fair Wind) - Google Art Project.jpg", 0.5, 0.5),  # Homer, Breezing Up (3de graad D/A, Vectoren)
 }
 # deel dat rondom wegvalt: Seurat schilderde een stippelrand mee, de andere foto's tonen de lijst of de stofrand.
 # Eén getal voor alle kanten, of (links, boven, rechts, onder): bij de zeilwagen vallen de titel en de witte rand weg.
 RAND = {"grande-jatte": 0.015, "melencolia": 0.016, "bolle-spiegel": 0.245,"broadway": 0.01, "aardbeiendief": 0.05, "ideale-stad": 0.03,
         "zeilwagen": (0.01, 0.07, 0.01, 0.03), "goudweegster": (0.03, 0.01, 0.03, 0.01),
         "bui": (0.056, 0, 0.026, 0),
+        "descartes": (0.085, 0.06, 0.065, 0),  # Hals: de lijst rond het paneel
         "theekransje": (0.11, 0.09, 0.09, 0.07),  # Tenniel: het witte papier rond de prent
         "sterrenkundige": (0.035, 0, 0.035, 0.01)}  # Dou: de witte achtergrond naast de boog; Hiroshige: de papierrand en het kaderlijntje, links breder dan rechts
 

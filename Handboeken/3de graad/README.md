@@ -51,7 +51,7 @@ Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en v
 - **Kansrekenen.** Kansen met boomdiagrammen en de wet van Laplace, relatieve frequentie en kans.
 - **Statistiek.** Steekproeven en representativiteit, samenhang en causaliteit, de normale verdeling als model, het spreidingsdiagram (pakket 8; in pakket 6 een Extra, voor GO! leerstof in de STEM-richtingen).
 
-**Eén bron.** Waar de leerstof overeenkomt met de doorstroom (Exponentiële en logaritmische functies, Goniometrische functies, Kansrekenen, Statistiek), gebruikt een D/A-pakket dezelfde bron in `cursussen/` en kiest het met `\cursushoofdstukken` en `\alleenvoor{5,6,7,8}` wat erin komt. Functies en verandering, Tweedegraadsfuncties en Vectoren krijgen een eigen bron. De motieven op de voorkant komen van de verwante handboeken. Functies en verandering heeft een eigen motief: Monet, *Waterlelies*, met de koorde Δy/Δx.
+**Eén bron.** Waar de leerstof overeenkomt met de doorstroom (Exponentiële en logaritmische functies, Goniometrische functies, Kansrekenen, Statistiek), gebruikt een D/A-pakket dezelfde bron in `cursussen/` en kiest het met `\cursushoofdstukken` en `\alleenvoor{5,6,7,8}` wat erin komt. Functies en verandering, Tweedegraadsfuncties en Vectoren krijgen een eigen bron. De motieven op de voorkant komen van de verwante handboeken. Functies en verandering heeft een eigen motief: Monet, *Waterlelies*, met de koorde Δy/Δx. Tweedegraadsfuncties en Vectoren hebben het motief van de 2de graad, maar een eigen kunstwerk (Jean Cotelle, *Het bosket van de Drie Fonteinen in Versailles*, ca. 1688, en Winslow Homer, *Breezing Up (A Fair Wind)*, 1873-1876): de richtingen zagen de werken van de 2de graad al (ontwerpregels, 17 dec 2026).
 
 ## Kernvaardigheden
 

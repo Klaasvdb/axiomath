@@ -6,6 +6,8 @@ hoofdstuk een studiewijzer, les per les. Uitvoeren vanuit de hoofdmap van de rep
     python Studiewijzers/maak-studiewijzers.py --schat-nieuw   schat alleen pakketten zonder lestijden (de rest blijft)
     python Studiewijzers/maak-studiewijzers.py --alleen 3/KOV/Latijn-Wetenschappen    één richting (graad/koepel/richting)
     python Studiewijzers/maak-studiewijzers.py --controleer alleen de controles, zonder PDF's
+    python Studiewijzers/maak-studiewijzers.py --per-boek   per handboek studiewijzer.pdf naast handboek.pdf (de lessen
+                                                            per hoofdstuk, zonder weken); op axiomath.be voor leerkrachten
 
 Gegevens:
 - Handboeken/koepels.yaml en Ontwerp/voorkanten/maak-voorkanten.py: welke richting welke handboeken volgt en
@@ -39,6 +41,7 @@ OPMAAK = HOOFD / "Opmaak"
 LESTIJDEN = MAP / "lestijden.yaml"
 BOUWMAP = MAP / "bouw"  # tijdelijke LaTeX-bestanden (niet in git)
 sys.path.insert(0, str(OPMAAK))
+import kleuren as KL  # noqa: E402
 import oefeningenbank  # noqa: E402
 import pakketten  # noqa: E402
 
@@ -1154,8 +1157,13 @@ def reeks(nummers):
 
 def kleuren():
     opmaak = (OPMAAK / "opmaak.tex").read_text(encoding="utf-8")
-    regels = re.findall(r"\\definecolor\{(?:hd\d|hf\d|inkt|grijs|lijngrijs)\}\{HTML\}\{[0-9A-F]{6}\}", opmaak)
+    regels = re.findall(r"\\definecolor\{(?:\w+-donker|\w+-fel|inkt|grijs|lijngrijs)\}\{HTML\}\{[0-9A-F]{6}\}", opmaak)
     return "\n".join(regels)
+
+
+def hkleur(b):
+    """De kleur van het hoofdstuk van blok b, zoals in zijn handboek (willekeurig per handboek, Opmaak/kleuren.py)."""
+    return KL.volgorde(cursusmap(b.sleutel))[b.nummer - 1]
 
 
 def accentkleuren(graad):
@@ -1212,12 +1220,12 @@ def hoofdstukkop(b, plan, jp):
     boek = cursusnaam(b.sleutel)
     if b.sleutel.split("/")[0] != plan.pakket:
         boek += f" (handboek {MV.pakket_naam(pakket_van(b.sleutel))})"
-    n = b.nummer
+    n, k = b.nummer, hkleur(b)
     return rf"""\clearpage
 \phantomsection\addcontentsline{{toc}}{{subsection}}{{{tex(boek)} {n}: {h.titel}}}
 \noindent\begin{{tikzpicture}}
-\fill[hd{n}] (0,0) rectangle (\linewidth,1.45);
-\node[anchor=west,text=hf{n},font=\bfseries\fontsize{{30}}{{30}}\selectfont] at (.35,.72) {{{n}}};
+\fill[{k}-donker] (0,0) rectangle (\linewidth,1.45);
+\node[anchor=west,text={k}-fel,font=\bfseries\fontsize{{30}}{{30}}\selectfont] at (.35,.72) {{{n}}};
 \node[anchor=south west,text=white,font=\small] at (1.5,.78) {{{tex(boek)} \textperiodcentered\ {jaarnaam(plan.graad, jp.jaar)}}};
 \node[anchor=north west,text=white,font=\bfseries\Large,text width=15cm,align=left] at (1.5,.74) {{{h.titel}}};
 \end{{tikzpicture}}\par
@@ -1264,7 +1272,7 @@ def opdrachtentekst(kern, extra):
 
 def lesrij(i, les, b, plan):
     h = b.hoofdstuk
-    links = rf"\textbf{{Les {i}}}\newline{{\footnotesize\grijs{{week {les.week}}}}}"
+    links = rf"\textbf{{Les {i}}}" + (rf"\newline{{\footnotesize\grijs{{week {les.week}}}}}" if les.week else "")  # per boek: geen weken
     leerstof, oefenen = [], []
     if les.soort == "theorie":
         if les.probleem:
@@ -1405,7 +1413,7 @@ def kalender_tikz(plan, cfg):
                         runs.append([x0, x1, s, b, les])
                 return runs
             for x0, x1, s, b, les in stukken(lambda b, les: (id(b), les.soort == "toets") if b else None):
-                kleur = "black!6" if b is None else "inkt" if les.soort == "toets" else f"hd{b.nummer}"
+                kleur = "black!6" if b is None else "inkt" if les.soort == "toets" else f"{hkleur(b)}-donker"
                 uit.append(rf"\fill[{kleur}] ({x0:.3f},{y0 - .95:.2f}) rectangle ({x1:.3f},{y0 - 1.75:.2f});")
                 if b is None:
                     if x1 - x0 > .9:
@@ -1415,7 +1423,7 @@ def kalender_tikz(plan, cfg):
                 uit.append(rf"\draw[white,line width=.6pt] ({x0:.3f},{y0 - .95:.2f}) -- ({x0:.3f},{y0 - 1.75:.2f});")
                 label = "T" if les.soort == "toets" else str(b.nummer)
                 if x1 - x0 > .2:
-                    kleur = "white" if les.soort == "toets" else f"hf{b.nummer}"
+                    kleur = "white" if les.soort == "toets" else f"{hkleur(b)}-fel"
                     uit.append(rf"\node[font=\bfseries\footnotesize,text={kleur}] at ({(x0 + x1) / 2:.3f},"
                                rf"{y0 - 1.35:.2f}) {{{label}}};")
             boeken = stukken(lambda b, les: b.sleutel if b else None)
@@ -1514,7 +1522,7 @@ def volgorde_pagina(plan, cfg):
                 boek += f" ({MV.pakket_naam(pakket_van(b.sleutel))})"
             vorige = b.sleutel
             toets = r" + toets" if b.toets else ""
-            regels.append(rf"{tex(boek)} & \pil{{hd{b.nummer}}}{{{b.nummer}}}\ {b.hoofdstuk.titel} & "
+            regels.append(rf"{tex(boek)} & \pil{{{hkleur(b)}-donker}}{{{b.nummer}}}\ {b.hoofdstuk.titel} & "
                           rf"{b.lestijden}{toets} & {weektekst(weken)} \\" + "\n")
         regels.append(rf"\midrule & \textbf{{Samen}} & \textbf{{{jp.gebruikt}}} & van {jp.ingepland} \\ \bottomrule"
                       + "\n" + r"\end{longtable}}" + "\n")
@@ -1697,6 +1705,152 @@ def samenvatting(plannen):
 
 
 # --------------------------------------------------------------------------------------------------------------
+# --------------------------------------------------------------------------------------------------------------
+# Per handboek: studiewijzer.pdf naast handboek.pdf, met per hoofdstuk de lessen (zonder weken: die hangen van de
+# richting af). Op axiomath.be een editie van het handboek, alleen voor leerkrachten (maak.py, lib.php).
+# --------------------------------------------------------------------------------------------------------------
+BOEK_PDF = "studiewijzer.pdf"
+
+
+def boek_sleutels(tabel=None):
+    """Alle handboeken die een richting volgt (verplicht, keuze, uitbreiding, extra), zonder de bundels
+    kernvaardigheden: die hebben geen hoofdstukken met lessen."""
+    tabel = tabel or koepeltabel()
+    uit = set()
+    for g in (2, 3):
+        for k in KOEPELS:
+            for rec in tabel[g][k].values():
+                for soort in ("verplicht", "keuze", "uitbreiding", "extra"):
+                    for i in rec.get(soort) or []:
+                        s = i.get("sleutel")
+                        if s and not s.split("/", 1)[1].startswith("Kernvaardigheden"):
+                            uit.add(s)
+    return sorted(uit)
+
+
+def boek_blokken(sleutel, cfg):
+    """De hoofdstukken van één handboek als blokken met lessen en toetsen (dezelfde regels als bij een richting).
+    None als een hoofdstuk geen lestijden heeft in lestijden.yaml."""
+    blokken = []
+    for h in handboek(sleutel):
+        lt = lestijden_van(cfg, sleutel, h.nummer)
+        if lt is None:
+            return None
+        blokken.append(Blok(sleutel, h.nummer, 1, int(lt), h))
+    toetsen(blokken, cfg)
+    zet_lessen(blokken, cfg)
+    return blokken
+
+
+def boek_titel(sleutel):
+    """De titel van het handboek zoals in handboek.tex (\\cursustitel), anders de naam van de map."""
+    m = re.search(r"\\def\\cursustitel\{([^}]*)\}", (cursusmap(sleutel) / "handboek.tex").read_text(encoding="utf-8"))
+    return m.group(1) if m else cursusnaam(sleutel)
+
+
+def boek_hoofdstukkop(b):
+    h = b.hoofdstuk
+    pag = f"boek p.~{h.pagina}--{h.pagina_einde - 1}"
+    if h.pagina_opdrachten:
+        pag += f", Opdrachten vanaf p.~{h.pagina_opdrachten}"
+    n, k = b.nummer, hkleur(b)
+    return rf"""\clearpage
+\phantomsection\addcontentsline{{toc}}{{subsection}}{{Hoofdstuk {n}: {h.titel}}}
+\noindent\begin{{tikzpicture}}
+\fill[{k}-donker] (0,0) rectangle (\linewidth,1.45);
+\node[anchor=west,text={k}-fel,font=\bfseries\fontsize{{30}}{{30}}\selectfont] at (.35,.72) {{{n}}};
+\node[anchor=south west,text=white,font=\small] at (1.5,.78) {{Hoofdstuk {n}}};
+\node[anchor=north west,text=white,font=\bfseries\Large,text width=15cm,align=left] at (1.5,.74) {{{h.titel}}};
+\end{{tikzpicture}}\par
+\vspace{{1mm}}{{\small\kop{{{len(b.lessen)} lestijden}}\quad \grijs{{{pag}}}}}\par
+"""
+
+
+def boek_studiewijzer(b):
+    regels = [boek_hoofdstukkop(b), r"""{\small
+\begin{longtable}{@{}>{\RaggedRight}p{1.5cm}>{\RaggedRight}p{9.1cm}>{\RaggedRight\arraybackslash}p{6.5cm}@{}}
+\toprule \kop{Les} & \kop{Leerstof in het boek} & \kop{Oefenen} \\ \midrule \endhead
+"""]
+    for i, les in enumerate(b.lessen, 1):
+        regels.append(lesrij(i, les, b, None))
+    regels.append(r"\end{longtable}}" + "\n")
+    return "".join(regels)
+
+
+def boek_document(sleutel, blokken):
+    graad = graad_van(sleutel)
+    accent, fel = accentkleuren(graad)
+    titel, pakket = boek_titel(sleutel), MV.pakket_naam(pakket_van(sleutel))
+    voet = tex(f"{titel} · {graad}de graad · {pakket}")
+    totaal = sum(len(b.lessen) for b in blokken)
+    rijen = "".join(
+        rf"\pil{{{hkleur(b)}-donker}}{{{b.nummer}}} & {b.hoofdstuk.titel} & {len(b.lessen)}"
+        rf"{' (met toets)' if b.toets else ''} & p.~{b.hoofdstuk.pagina} \\" + "\n" for b in blokken)
+    kop = rf"""\noindent\begin{{tikzpicture}}
+\node[fill=accent,anchor=north west,inner xsep=4mm,inner ysep=3mm,text width=17.1cm,align=left,text=white]
+  at (0,0) {{{{\color{{fel}}\bfseries\small STUDIEWIJZER WISKUNDE \textperiodcentered\ {graad}DE GRAAD
+  \textperiodcentered\ {tex(pakket.upper())}}}\par\vspace{{1mm}}{{\bfseries\Large {tex(titel)}}}\par}};
+\end{{tikzpicture}}\par
+\vspace{{3mm}}
+Per hoofdstuk de lessen, les per les: welke secties, kaders en voorbeelden (met de bladzijden uit het handboek van
+dit pakket), welke korte oefeningen in de les, welke Opdrachten als klas- of huiswerk en op het eind \emph{{Test
+jezelf}} met het schema \emph{{Fout? Herhaal}}. Bij de Opdrachten staat het niveau
+(\niv{{1}}\,basis, \niv{{2}}\,gevorderd, \niv{{3}}\,uitdagend); \textbf{{vet}} is voor iedereen, de rest om verder te
+oefenen.
+
+Samen \textbf{{{totaal} lestijden}}, toetsen inbegrepen: een voorstel. Hoeveel lestijden er echt zijn, hangt af van
+de richting en de school. Reken op wat marge voor herhaling en lessen die wegvallen.
+\vspace{{2mm}}
+
+{{\small\begin{{tabular}}{{@{{}}llll@{{}}}}
+\toprule \kop{{Hfst.}} & \kop{{Titel}} & \kop{{Lestijden}} & \kop{{Boek}} \\ \midrule
+{rijen}\bottomrule
+\end{{tabular}}}}
+"""
+    delen = [VOORAF.replace("@@KLEUREN@@", kleuren()).replace("@@ACCENT@@", accent).replace("@@FEL@@", fel)
+             .replace("@@VOET@@", voet.replace("·", r"\textperiodcentered\ ")), kop]
+    delen += [boek_studiewijzer(b) for b in blokken]
+    delen.append(r"\end{document}" + "\n")
+    return "".join(delen)
+
+
+def maak_boek_pdf(sleutel, cfg):
+    """Bouwt studiewijzer.pdf in de map van het handboek. Geeft het pad, of None zonder lestijden."""
+    blokken = boek_blokken(sleutel, cfg)
+    if not blokken:
+        return None
+    BOUWMAP.mkdir(exist_ok=True)
+    naam = "boek-" + re.sub(r"[^A-Za-z0-9]+", "-", sleutel).strip("-")
+    (BOUWMAP / f"{naam}.tex").write_text(boek_document(sleutel, blokken), encoding="utf-8")
+    for _ in range(2):  # tweede ronde: longtable-breedtes
+        r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{naam}.tex"], cwd=BOUWMAP,
+                           capture_output=True, text=True, encoding="latin-1", errors="replace")
+        if r.returncode:
+            print(r.stdout[-3000:])
+            raise SystemExit(f"LaTeX-fout in {naam}.tex")
+    doel = cursusmap(sleutel) / BOEK_PDF
+    shutil.copyfile(BOUWMAP / f"{naam}.pdf", doel)
+    return doel
+
+
+def main_per_boek(args, tabel):
+    sleutels = boek_sleutels(tabel)
+    if args.alleen:
+        sleutels = [s for s in sleutels if s == args.alleen]
+        if not sleutels:
+            sys.exit(f"geen handboek {args.alleen} (sleutel zoals 4/Analyse/Integralen of 2g5/Meetkunde/Vectoren)")
+    bouw_wat_ontbreekt(sleutels, args.parallel)
+    cfg = laad_cfg()
+    if not pdflatex_in_pad():
+        sys.exit("pdflatex niet gevonden: zet TeX Live in het PATH")
+    with concurrent.futures.ThreadPoolExecutor(args.parallel) as pool:
+        paden = list(pool.map(lambda s: (s, maak_boek_pdf(s, cfg)), sleutels))
+    zonder = [s for s, p in paden if p is None]
+    print(f"{len(paden) - len(zonder)} studiewijzers per handboek ({BOEK_PDF} naast handboek.pdf)")
+    if zonder:
+        print(f"  zonder lestijden in lestijden.yaml (geen studiewijzer): {', '.join(zonder)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Maakt de studiewijzers (zie de uitleg bovenaan dit script).")
     parser.add_argument("--schat", action="store_true", help="schat de lestijden opnieuw (overschrijft lestijden.yaml)")
@@ -1705,6 +1859,8 @@ def main():
     parser.add_argument("--alleen", help="alleen deze richting: graad/koepel/richting, bv. 3/KOV/Latijn-Wetenschappen")
     parser.add_argument("--controleer", action="store_true", help="alleen controleren, geen PDF's")
     parser.add_argument("--parallel", type=int, default=6, help="zoveel handboeken of PDF's tegelijk bouwen")
+    parser.add_argument("--per-boek", action="store_true",
+                        help="per handboek studiewijzer.pdf naast handboek.pdf (met --alleen: één handboek, bv. 4/Analyse/Integralen)")
     parser.add_argument("--bouw-een", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.bouw_een:
@@ -1712,6 +1868,9 @@ def main():
         bouw_een(args.bouw_een)
         return
     tabel = koepeltabel()
+    if args.per_boek:
+        main_per_boek(args, tabel)
+        return
     bouw_wat_ontbreekt(nodige_sleutels(tabel), args.parallel)
     cfg = laad_cfg()
     if args.schat or args.schat_nieuw or not cfg["lestijden"]:
