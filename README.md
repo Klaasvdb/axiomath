@@ -534,6 +534,7 @@ Elke richting volgt één pakket, en de voortgang van de richting is het gemidde
 | [Opmaak/](Opmaak/) | De opmaak en de bouwscripts, gedeeld door alle cursussen |
 | [Ontwerp/](Ontwerp/) | [Ontwerpregels](Ontwerp/ontwerpregels.md), logo, voorkanten en de schilderijen voor de voorkaft |
 | [Studiewijzers/](Studiewijzers/) | Per richting en koepel een graadoverzicht (kalender met vier semesters) en per hoofdstuk een studiewijzer, les per les |
+| [Formularia/](Formularia/) | Per graad, jaar en pakket een formularium van één bladzijde met de kernformules van dat jaar |
 | [Website/](Website/) | Voorbeeld van de online versie (Integralen, hoofdstuk 1) |
 | `.claude/skills/` | Een skill voor wie met Claude Code een hoofdstuk schrijft |
 
@@ -546,6 +547,15 @@ python Opmaak/maak-pdf.py 4/Analyse/Integralen
 ```
 
 Dat maakt het handboek, de leerkrachtenversie, de zelfstudieversie en de lijsten met oplossingen, in de map van de cursus. De cursus is `<pakketnummer>/<rubriek>/<cursus>`. Zie [Opmaak/README.md](Opmaak/README.md) voor opties.
+
+### Formularia
+
+```
+python Formularia/maak-formularia.py
+python Formularia/maak-formularia.py --alleen "2de graad/3de jaar/5"
+```
+
+Per graad, jaar en pakket één PDF met de kernformules, uit `Formularia/<graad>/<jaar>.yaml`, in `Formularia/<graad>/<jaar>/pakket-<n>.pdf` (niet in git). `--zonder-uitleg` maakt een toetsversie zonder de uitleg bij de formules, `--controleer` controleert alleen de bronnen. Zie [Formularia/README.md](Formularia/README.md).
 
 ## Meewerken
 

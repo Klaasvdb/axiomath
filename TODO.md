@@ -228,3 +228,18 @@ Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofd
 
   De arbeidsmarktfinaliteit (pakket 8 van de 2de graad) heeft sinds 15 dec 2026 een handboek, maar nog geen bundel: eerst beslissen of ze er een krijgt. Eerst samen nakijken: de verdeling van de vaardigheden over de jaren, en welke pakketten een eigen bundel krijgen. De verdeling voor het 3de jaar is volgens het voorstel gemaakt (pakket 1-7, 1 dec 2026, getoetst aan de handboeken van het 3de jaar; wat na te kijken is, staat in de README van de bron, vooral de ongelijkheden in D/A en het aantal opgaven). De verdeling voor het 4de jaar is volgens het voorstel gemaakt (pakket 1-7, 1 dec 2026, getoetst aan wat elk pakket in zijn handboeken ziet) en blijft na te kijken, vooral de breuken in pakket 4 en het ontbinden in pakket 1 en D/A. De verdeling voor het 6de jaar (3de graad) volgt het voorstel, met rijen erbij en limieten alleen in pakket 4; te bespreken: Telproblemen in pakket 2-3 (alleen GO!) en een hoofdstuk ruimtemeetkunde voor pakket 4.
 
+## Formularia per jaar (werkplan, alleen op de site)
+
+- **Eerste versie sinds 23 dec 2026:** `Formularia/` met `maak-formularia.py`, één bron per graad en jaar en één PDF per pakket en jaar (32 PDF's, niet in git; zie de README daar). Na te lezen door een leerkracht. Nog niet op de leerkrachtensite: dat vraagt een uitrol.
+- **Te beslissen:**
+  1. *Verschillende variaties* lezen we als een versie per pakket en per jaar, met minder en eenvoudigere formules in de lichtere pakketten, plus `--zonder-uitleg` voor een toets. Was iets anders bedoeld? Bv. een compacte kaart naast een volle bladzijde, of een versie per koepel.
+  2. Waar ligt de grens tussen opzoeken en van buiten kennen? Niet op het formularium staan nu:
+     - merkwaardige producten, de exacte waarden van 30°/45°/60° en de tekenschema's;
+     - in de 3de graad: de definitie van de logaritme, de bijzondere waarden en de verwante hoeken in pakket 3-4.
+  3. Kiezen we één jaarverdeling (site of studiewijzers)? Waar die verschillen, staat een cursus nu in beide formularia, bv. Driehoeksmeting in pakket 1, 2, 4 en 5.
+  4. Moet het 4de jaar de kern van het 3de jaar herhalen? Pakket 1, 2, 3 en 6 hebben in het 4de jaar maar 12 à 13 regels.
+  5. Pakket 4 van de 3de graad is vol: 44 formules in het 5de jaar, 40 op twee bladzijden in het 6de jaar. Mag dat, of moet er nog iets uit?
+  6. Een formularium is er per pakket, niet per koepel. Leerstof die alleen GO! heeft, staat erin met "(alleen GO!)" in de titel. Volstaat dat?
+  7. Keuzehoofdstukken staan er altijd in: De cirkel, Grafen, Rationale functies in pakket 3 (KOV) en goniometrie in pakket 5. Is een optie per school nodig? En de Extra's van D/A (afgeleiden, discriminant): wel of niet?
+  8. Omtrek, oppervlakte en volume staan er alleen in D/A, omdat Gelijkvormigheid daar naar het formularium verwijst. Ook in de doorstroom?
+
