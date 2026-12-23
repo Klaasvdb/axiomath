@@ -73,7 +73,7 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Dubbele finaliteit (pakket 6-7)
 
-Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 5, 6 en 7 in pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024), met dezelfde nummers als in de doorstroom. Pakket 1-5 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor. Pakket 6 en 7 hebben dezelfde leerstof; ze verschillen alleen in de eigen opdrachten en de praktijkopdracht.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Leerplan: LPD 5, 6 en 7 in pakket 6 (II-Wis-da, januari 2024) en pakket 7 (II-WisS-da, oktober 2024), met dezelfde nummers als in de doorstroom. Pakket 1-5 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor. Pakket 6 en 7 hebben dezelfde leerstof; ze verschillen alleen in de eigen opdrachten en de praktijkopdracht.
 
 | Hoofdstuk | Wat D/A van pakket 1 overneemt | Wat D/A anders of extra krijgt | Oefeningen (start, kort, opdrachten, test) |
 |---|---|---|---|
@@ -95,12 +95,13 @@ Elk hoofdstuk heeft een eigen D/A-probleem met één keer *Terug naar het proble
 
 ### Na te kijken
 
-- **Tekst en niveau:** eerste versie, door een leerkracht D/A na te lezen, vooral of sectie 1.1 (decimale vormen met de resten) en de rekenregels in sectie 2.2 niet te zwaar zijn, en of D/A de leerstof van pakket 1 die bleef (de dichtheid valt weg, de getallenverzamelingen niet) echt nodig heeft.
+- **Tekst en niveau:** tweede versie, door een leerkracht D/A na te lezen, vooral of sectie 1.1 (decimale vormen met de resten) en de rekenregels in sectie 2.2 niet te zwaar zijn, en of D/A de leerstof van pakket 1 die bleef (de dichtheid valt weg, de getallenverzamelingen niet) echt nodig heeft.
 - **Kernvaardigheden 3de jaar** drilt in pakket 6-7 nog repeterend naar breuk, vereenvoudigen, optellen van wortels en de noemer wortelvrij: dat ziet D/A in dit handboek niet meer. Af te stemmen in die bron.
 - **Studiewijzers en lestijden:** de D/A-hoofdstukken hebben nog geen lestijden in `Studiewijzers/lestijden.yaml`.
 - **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de massa van een gistcel ($6 \cdot 10^{-11}$ g), de norm van $10^5$ bacteriën per gram en de verdubbeltijd van 20 minuten, de formules voor de lichaamsoppervlakte en het remspoor, de uitzettingscoëfficiënt van staal, de toleranties (scharnierpennen, diagonalen van een kader).
 - **ICT-instructies:** de toetsen (`EE`, `(-)`) en `=WORTEL()` verschillen per rekenmachine en rekenblad; niet getest.
-- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
+- **Feedback:** opgehaald op 23 dec 2026, geen opmerkingen over pakket 6-7.
+- **Niet gedaan:** de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (23 dec 2026, zie *Oefenbundel*).
 
 ### Controle
 
