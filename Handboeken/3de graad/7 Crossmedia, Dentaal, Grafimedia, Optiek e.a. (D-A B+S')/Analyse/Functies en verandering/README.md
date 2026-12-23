@@ -6,8 +6,8 @@ Cursus voor pakket 7 (D/A B+S', leerplan III-WisS'-da), volgens de [ontwerpregel
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Grafieken lezen in een situatie | `hoofdstukken/01-grafieken-lezen.tex` | LPD 6 | eerste versie, nog na te lezen |
-| 2. Gemiddelde verandering | `hoofdstukken/02-gemiddelde-verandering.tex` | LPD 7 (met de verkenning van de ogenblikkelijke verandering, extra) | eerste versie, nog na te lezen |
+| 1. Grafieken lezen in een situatie | `hoofdstukken/01-grafieken-lezen.tex` | LPD 6 | tweede versie, nog na te lezen |
+| 2. Gemiddelde verandering | `hoofdstukken/02-gemiddelde-verandering.tex` | LPD 7 (met de verkenning van de ogenblikkelijke verandering, extra) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** fotochromatische brillenglazen, papierrol van een drukpers, drukverloop in een steunkous, productiesnelheid van een offsetpers. De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 
