@@ -9,6 +9,7 @@ Wat er gebeurt:
   app/boeken.json, app/laatste.json   de handboeken en de jongste versie van elke editie
   app/verwerkt.json                   wat uit de feedback verwerkt is, per versie (de kaders Verwerkt in de lezer)
   app/werkplan.json                   de grote TODO's uit TODO.md (Beheer → Werkplan)
+  app/taken.json                      de taakjes bij die TODO's (taken.yaml)
   app/versies/<h>.pdf en <h>.json     alleen de versies die nog niet online staan (een versie verandert nooit)
   app/config.php                      alleen de eerste keer, of met --config
   public_html/                        de app (index.html, app.js, plannen.js, app.css), lettertypes, logo, hand.webp (Over), voorkanten, api/index.php
@@ -246,6 +247,8 @@ def main():
         upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
     if (SERVER / "app" / "werkplan.json").exists():
         upload(SERVER / "app" / "werkplan.json", "app")  # de grote TODO's (Beheer → Werkplan)
+    if (SERVER / "app" / "taken.json").exists():
+        upload(SERVER / "app" / "taken.json", "app")  # de taakjes van het Werkplan
     if (SERVER / "public_html" / "bereik.json").exists():
         upload(SERVER / "public_html" / "bereik.json", "public_html")  # #/bereik: de leerlingen per pakket (bereik.py)
     for f in sorted((SERVER / "public_html" / "fonts").iterdir()):

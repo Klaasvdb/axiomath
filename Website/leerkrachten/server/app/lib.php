@@ -96,6 +96,11 @@ function db() {
       door_naam TEXT, aangemaakt INTEGER, bijgewerkt INTEGER);
     CREATE TABLE IF NOT EXISTS werkplan_reacties(id INTEGER PRIMARY KEY, sleutel TEXT NOT NULL, tekst TEXT NOT NULL,
       wie INTEGER NOT NULL, wie_naam TEXT, tijd INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS taken(id TEXT PRIMARY KEY, status TEXT NOT NULL, sleutel_id INTEGER NOT NULL DEFAULT 0, naam TEXT,
+      tot INTEGER, pr TEXT, bijgewerkt INTEGER);
+    CREATE TABLE IF NOT EXISTS taken_eigen(id INTEGER PRIMARY KEY AUTOINCREMENT, plan TEXT NOT NULL, titel TEXT NOT NULL, tekst TEXT, aangemaakt INTEGER);
+    CREATE TABLE IF NOT EXISTS meldingen(id INTEGER PRIMARY KEY AUTOINCREMENT, tijd INTEGER NOT NULL, naam TEXT NOT NULL, pr TEXT NOT NULL,
+      taak TEXT, titel TEXT, tekst TEXT);
     CREATE TABLE IF NOT EXISTS klassen(id INTEGER PRIMARY KEY, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, token TEXT UNIQUE NOT NULL,
       koepel TEXT NOT NULL DEFAULT 'KOV', rek TEXT NOT NULL DEFAULT '[]', actief INTEGER NOT NULL DEFAULT 1, actief_tot INTEGER NOT NULL,
       aangemaakt INTEGER, bijgewerkt INTEGER);
@@ -104,9 +109,10 @@ function db() {
   // Kolommen die later kwamen. reacties.team: een antwoord van het team, ook met een sleutel. reacties.naam: wie
   // antwoordde met een sleutel (zonder account, gebruiker 0). sleutels.naam: voor wie de sleutel is.
   // feedback.oorspronkelijk: waar een opmerking eerst stond (JSON met versie, pagina, rect, hoofdstuk, sectie), sinds herplaats.py
-  // ze naar een nieuwe versie verplaatste. feedback.benaderd: 1 als die nieuwe plek bij benadering is (het citaat stond er niet meer).
+  // ze naar een nieuwe versie verplaatste. gebruikers.melding_gezien: de laatste melding (Beheer → Meldingen) die een beheerder zag. feedback.benaderd: 1 als die nieuwe plek bij benadering is (het citaat stond er niet meer).
   foreach (['reacties' => ['team' => 'INTEGER', 'naam' => 'TEXT'], 'sleutels' => ['naam' => 'TEXT'],
-            'feedback' => ['oorspronkelijk' => 'TEXT', 'benaderd' => 'INTEGER']] as $tabel => $kolommen) {
+            'feedback' => ['oorspronkelijk' => 'TEXT', 'benaderd' => 'INTEGER'],
+            'gebruikers' => ['melding_gezien' => 'INTEGER']] as $tabel => $kolommen) {
     $er = array_column($pdo->query("PRAGMA table_info($tabel)")->fetchAll(), 'name');
     foreach ($kolommen as $k => $type) if (!in_array($k, $er, true)) $pdo->exec("ALTER TABLE $tabel ADD COLUMN $k $type");
   }
@@ -504,7 +510,8 @@ function route() {
 
   $ik = ik();
   if ("$m $pad" === 'GET ik') antwoord($ik ? ['id' => (int)$ik['id'], 'naam' => $ik['naam'], 'email' => $ik['email'], 'rol' => $ik['rol'],
-                                               'profiel' => profiel_stand($ik)] : null);
+                                               'profiel' => profiel_stand($ik)]
+                                               + ($ik['rol'] === 'beheerder' ? ['meldingen' => meldingen_nieuw($ik)] : []) : null);
 
   // Zonder account: de boekenkast en de publieke edities, handboek en oefenbundel (lezen en downloaden). De andere
   // edities (leerkrachtenversie, zelfstudie, oplossingen, antwoorden van de bundel) en alle feedback alleen met een account.
@@ -582,6 +589,10 @@ function met_sleutel($sl, $m, $pad, $delen) {
     antwoord($rijen);
   }
   if ("$m $pad" === 'GET werkplan') werkplan($ik);  // de prioriteiten en de feedback van het team (alleen lezen)
+  if ("$m $pad" === 'GET taken') taken_antwoord($ik);
+  if ("$m $pad" === 'POST taken/neem') taak_neem($ik);
+  if ("$m $pad" === 'POST taken/laat') taak_laat($ik);
+  if ("$m $pad" === 'POST taken/indienen') taak_indienen($ik);
   if ("$m $pad" === 'GET claims') antwoord(claims());
   if ("$m $pad" === 'POST claim') claim_neem($ik);
   if ("$m $pad" === 'DELETE claim') claim_vrij($ik);
@@ -1221,7 +1232,7 @@ function werkplan($ik) {
   unset($it);
   $bewaard = json_decode((string)(rij("SELECT v FROM instellingen WHERE k = 'werkplan'")['v'] ?? ''), true);
   if ($bewaard && !$namen) unset($bewaard['naam']);
-  antwoord(['items' => $items, 'bewaard' => $bewaard ?: null]);
+  antwoord(['items' => $items, 'bewaard' => $bewaard ?: null] + ($namen ? [] : ['ik' => $ik['naam']]));
 }
 function werkplan_volgorde($ik, $volgorde) {
   db()->beginTransaction();
@@ -1258,6 +1269,8 @@ function werkplan_beheer($ik, $m, $delen) {
     $s = 'eigen:' . (int)$delen[1];
     q('DELETE FROM werkplan_eigen WHERE id = ?', [(int)$delen[1]]);
     foreach (['werkplan', 'werkplan_ingmar', 'werkplan_reacties'] as $tabel) q("DELETE FROM $tabel WHERE sleutel = ?", [$s]);
+    q("DELETE FROM taken WHERE id IN (SELECT 'eigen-' || id FROM taken_eigen WHERE plan = ?)", [$s]);
+    q('DELETE FROM taken_eigen WHERE plan = ?', [$s]);
   } elseif ("$m $pad" === 'POST ingmar') {
     q('INSERT INTO werkplan_ingmar(sleutel, ingmar) VALUES (?,?) ON CONFLICT(sleutel) DO UPDATE SET ingmar = excluded.ingmar',
       [werkplan_sleutel($d), empty($d['ingmar']) ? 0 : 1]);
@@ -1270,6 +1283,113 @@ function werkplan_beheer($ik, $m, $delen) {
     fout('Onbekende vraag.', 404);
   }
   werkplan($ik);
+}
+
+/* De taakjes van het Werkplan (taken.yaml → app/taken.json, en taken_eigen: op de site geschreven, id "eigen-<nr>"). Een
+   medewerker kiest er een met zijn sleutel (feedback.py neem, of #/meewerken) en krijgt het slot: niemand anders kan het dan
+   nemen. Na TAAKDUUR vervalt het slot vanzelf; opnieuw nemen verlengt het. Met een PR ingediend blijft het dicht tot het team
+   beslist: klaar of weer open. Geen rij in de tabel taken = open. */
+const TAAKDUUR = 3 * 86400;
+const PR_BEGIN = 'https://github.com/Klaasvdb/axiomath/pull/';
+function taken() {
+  q("DELETE FROM taken WHERE status = 'bezig' AND tot < ?", [time()]);
+  $lijst = (json_bestand('taken.json') ?? [])['taken'] ?? [];
+  foreach (q('SELECT * FROM taken_eigen ORDER BY id') as $r)
+    $lijst[] = ['id' => "eigen-{$r['id']}", 'plan' => $r['plan'], 'titel' => $r['titel'], 'tekst' => (string)$r['tekst'], 'graad' => null, 'cursus' => null];
+  return $lijst;
+}
+function taken_antwoord($ik) {
+  $lijst = taken();
+  $stand = [];
+  foreach (q('SELECT * FROM taken') as $r) $stand[$r['id']] = $r;
+  $plannen = array_map(fn($it) => ['sleutel' => $it['sleutel'], 'titel' => $it['titel']], werkplan_items());
+  $mij = $ik['sleutel_id'] ?? 0;
+  antwoord(['ik' => $ik['naam'], 'plannen' => $plannen, 'taken' => array_map(function ($t) use ($stand, $mij) {
+    $s = $stand[$t['id']] ?? null;
+    return $t + ['status' => $s['status'] ?? 'open', 'naam' => $s['naam'] ?? null, 'tot' => iso($s['tot'] ?? null), 'pr' => $s['pr'] ?? null,
+                 'van_mij' => $s && $mij && (int)$s['sleutel_id'] === $mij];
+  }, $lijst)]);
+}
+function taak_van($d) {
+  foreach (taken() as $t) if ($t['id'] === ($d['id'] ?? null)) return $t;
+  fout('Onbekend taakje.', 404);
+}
+function taak_neem($ik) {
+  $t = taak_van(body());
+  // Eén opdracht aan SQLite, zodat twee medewerkers op hetzelfde moment nooit allebei het slot krijgen.
+  q("INSERT INTO taken(id, status, sleutel_id, naam, tot, bijgewerkt) VALUES (?, 'bezig', ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET tot = excluded.tot, bijgewerkt = excluded.bijgewerkt
+     WHERE taken.status = 'bezig' AND taken.sleutel_id = excluded.sleutel_id", [$t['id'], $ik['sleutel_id'], $ik['naam'], time() + TAAKDUUR, time()]);
+  $s = rij('SELECT * FROM taken WHERE id = ?', [$t['id']]);
+  if ($s['status'] === 'klaar') fout('Dit taakje is al klaar. Kies een ander.', 409);
+  if ($s['status'] === 'ingediend') fout("Dit taakje is al ingediend door {$s['naam']} ({$s['pr']}). Kies een ander.", 409);
+  if ((int)$s['sleutel_id'] !== $ik['sleutel_id'])
+    fout("{$s['naam']} werkt al aan dit taakje, tot " . date('d-m-Y H:i', (int)$s['tot']) . '. Kies een ander.', 409);
+  taken_antwoord($ik);
+}
+function taak_laat($ik) {
+  $t = taak_van(body());
+  if (!q("DELETE FROM taken WHERE id = ? AND sleutel_id = ? AND status = 'bezig'", [$t['id'], $ik['sleutel_id']])->rowCount())
+    fout('Dit taakje staat niet op jouw naam.', 409);
+  taken_antwoord($ik);
+}
+/* Een PR indienen, voor een taakje of (zonder id) voor iets anders. Het team krijgt een melding op de site en een mail. */
+function taak_indienen($ik) {
+  $d = body();
+  $pr = rtrim(tekstveld($d, 'pr', 200), '/');
+  if (ctype_digit($pr)) $pr = PR_BEGIN . $pr;
+  if (!preg_match('~^' . preg_quote(PR_BEGIN, '~') . '(\d{1,7})$~i', $pr, $x)) fout('Geef het nummer of de link van een pull request op ' . PR_BEGIN . '…');
+  $pr = PR_BEGIN . $x[1];
+  $tekst = tekstveld($d, 'tekst', 2000, false);
+  $t = isset($d['id']) ? taak_van($d) : null;
+  if ($t && !q("UPDATE taken SET status = 'ingediend', tot = NULL, pr = ?, bijgewerkt = ? WHERE id = ? AND sleutel_id = ? AND status IN ('bezig', 'ingediend')",
+               [$pr, time(), $t['id'], $ik['sleutel_id']])->rowCount())
+    fout('Dit taakje staat niet op jouw naam. Neem het eerst.', 409);
+  if (!rij('SELECT 1 FROM meldingen WHERE pr = ? AND taak IS ?', [$pr, $t['id'] ?? null])) {  // twee keer indienen: één melding
+    q('INSERT INTO meldingen(tijd, naam, pr, taak, titel, tekst) VALUES (?,?,?,?,?,?)', [time(), $ik['naam'], $pr, $t['id'] ?? null, $t['titel'] ?? null, $tekst]);
+    $wat = $t['titel'] ?? 'zonder taakje';
+    $mail = "{$ik['naam']} diende een pull request in.\n\nTaakje: $wat\nPull request: $pr\n" . ($tekst !== '' ? "\n$tekst\n" : '')
+          . "\nAlle meldingen: " . site_url() . "/#/beheer/meldingen\n";
+    foreach (q("SELECT id, email FROM gebruikers WHERE rol = 'beheerder' AND actief = 1")->fetchAll() as $g)
+      if (!stuur_mail($g['email'], "Pull request #{$x[1]} van {$ik['naam']}", $mail)) error_log("axiomath: melding niet gemaild aan gebruiker {$g['id']}");
+  }
+  taken_antwoord($ik);
+}
+function taken_beheer($ik, $m, $delen) {
+  $pad = implode('/', $delen);
+  $d = $m === 'GET' ? [] : body();
+  if ("$m $pad" === 'POST stand') {
+    $t = taak_van($d);
+    if (($d['status'] ?? '') === 'open') q('DELETE FROM taken WHERE id = ?', [$t['id']]);
+    elseif (($d['status'] ?? '') === 'klaar')
+      q("INSERT INTO taken(id, status, naam, bijgewerkt) VALUES (?, 'klaar', ?, ?) ON CONFLICT(id) DO UPDATE SET status = 'klaar', tot = NULL, bijgewerkt = excluded.bijgewerkt",
+        [$t['id'], $ik['naam'], time()]);
+    else fout('Kies open of klaar.');
+  } elseif ("$m $pad" === 'POST nieuw') {
+    q('INSERT INTO taken_eigen(plan, titel, tekst, aangemaakt) VALUES (?,?,?,?)',
+      [werkplan_sleutel($d), tekstveld($d, 'titel', 200), tekstveld($d, 'tekst', 10000, false), time()]);
+  } elseif ($m === 'DELETE' && ($delen[0] ?? '') === 'eigen' && ctype_digit($delen[1] ?? '')) {
+    q('DELETE FROM taken_eigen WHERE id = ?', [(int)$delen[1]]);
+    q('DELETE FROM taken WHERE id = ?', ['eigen-' . (int)$delen[1]]);
+  } elseif ("$m $pad" !== 'GET ') {
+    fout('Onbekende vraag.', 404);
+  }
+  taken_antwoord($ik);
+}
+function meldingen_nieuw($ik) {
+  return (int)rij('SELECT COUNT(*) AS n FROM meldingen WHERE id > ?', [(int)($ik['melding_gezien'] ?? 0)])['n'];
+}
+/* Beheer → Meldingen: wie de lijst opent, heeft ze gezien (per beheerder). */
+function meldingen($ik) {
+  $gezien = (int)($ik['melding_gezien'] ?? 0);
+  $stand = [];
+  foreach (q('SELECT id, status FROM taken') as $r) $stand[$r['id']] = $r['status'];
+  $rijen = array_map(fn($r) => ['id' => (int)$r['id'], 'tijd' => iso($r['tijd']), 'naam' => $r['naam'], 'pr' => $r['pr'], 'taak' => $r['taak'],
+                                'titel' => $r['titel'], 'tekst' => $r['tekst'], 'nieuw' => (int)$r['id'] > $gezien,
+                                'status' => $r['taak'] ? ($stand[$r['taak']] ?? 'open') : null],
+                     q('SELECT * FROM meldingen ORDER BY id DESC LIMIT 200')->fetchAll());
+  if ($rijen) q('UPDATE gebruikers SET melding_gezien = ? WHERE id = ?', [$rijen[0]['id'], $ik['id']]);
+  antwoord($rijen);
 }
 
 function beheer($ik, $m, $delen) {
@@ -1293,6 +1413,8 @@ function beheer($ik, $m, $delen) {
   if ("$m $pad" === 'GET dekking') dekking();
   if ("$m $pad" === 'GET claims') antwoord(claims());  // wie verwerkt nu welk handboek (met een sleutel)
   if (($delen[0] ?? '') === 'werkplan') werkplan_beheer($ik, $m, array_slice($delen, 1));
+  if (($delen[0] ?? '') === 'taken') taken_beheer($ik, $m, array_slice($delen, 1));
+  if ("$m $pad" === 'GET meldingen') meldingen($ik);
   if ("$m $pad" === 'GET feedback') {
     [$waar, $p] = filter_sql($_GET);
     antwoord(feedback_rijen($ik, $waar, $p));
@@ -1342,6 +1464,8 @@ function beheer($ik, $m, $delen) {
   }
   if ($m === 'DELETE' && ($delen[0] ?? '') === 'sleutel' && ctype_digit($delen[1] ?? '')) {
     q('DELETE FROM sleutels WHERE id = ?', [(int)$delen[1]]);
+    q("DELETE FROM taken WHERE sleutel_id = ? AND status = 'bezig'", [(int)$delen[1]]);  // zijn taakjes komen weer vrij
+    q('UPDATE taken SET sleutel_id = 0 WHERE sleutel_id = ?', [(int)$delen[1]]);  // SQLite kan een id hergebruiken
     antwoord(['ok' => true]);
   }
   if ("$m $pad" === 'POST uitnodiging') {

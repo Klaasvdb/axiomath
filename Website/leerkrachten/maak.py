@@ -9,6 +9,7 @@ Schrijft:
   - server/app/boeken.json en server/app/laatste.json;
   - server/app/verwerkt.json: per versie wat uit de feedback verwerkt is (verwerkt.yaml van de cursus), met de plek;
   - server/app/werkplan.json: de grote TODO's uit TODO.md (Beheer → Werkplan);
+  - server/app/taken.json: de taakjes bij die TODO's (taken.yaml, zie taken.py);
   - server/app/versies/<h>.pdf en <h>.json: elke nieuwe PDF als vaste versie (h = begin van de SHA-256);
   - server/public_html/omslagen/<h>.webp: de voorkant (pagina 1 van het handboek);
   - server/public_html/fonts/, logo.svg, icoon.svg, kunst.jpg (het schilderij op de aanmeldpagina) en de iconen
@@ -27,6 +28,9 @@ from pathlib import Path
 import pymupdf
 import yaml
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import taken  # noqa: E402
 
 HIER = Path(__file__).resolve().parent
 REPO = HIER.parent.parent
@@ -365,6 +369,7 @@ def main(argv=()):
     schrijf_json(APP / "laatste.json", laatste)
     verwerkt(boeken, laatste)
     werkplan()
+    taken.schrijf()
     vaste_bestanden()
     voorbeeldcursus()
     n = sum(len(v) for v in laatste.values())

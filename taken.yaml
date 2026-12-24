@@ -1,0 +1,175 @@
+# De taakjes van het Werkplan: klein genoeg voor één medewerker met zijn eigen Claude, en voor één pull request.
+# Op axiomath.be kiest een medewerker er een (#/meewerken, of feedback.py taken); de server zet er dan zijn slot op.
+# Wie een taakje heeft en of het klaar is, staat alleen op de server, niet hier.
+#
+# Website/leerkrachten/taken.py maakt hier de lijst van (server/app/taken.json; maak.py doet dat mee):
+#   id          kort en vast: verander het nooit, want het slot en de stand hangen eraan
+#   plan        de sleutel van het punt in het Werkplan: "groep / titel" uit TODO.md (zonder [Ingmar]), of "eigen:<nr>"
+#               voor een TODO die op de site geschreven is
+#   titel       {cursus}, {hoofdstuk}, {graad} worden ingevuld; zo ook in tekst, met {map} en {bestand}
+#   per         hoofdstuk of cursus: één taakje per hoofdstuk of per cursus. Zonder per: één taakje
+#   graad       2 of 3 (zonder: beide)
+#   status      alleen cursussen met een handboek in dit stadium (voortgang.yaml). Gaat een cursus verder, dan vallen
+#               haar taakjes vanzelf weg
+#   cursussen / behalve   alleen deze cursussen, of alle behalve deze
+#   pakketten   alleen cursussen met een van deze pakketten (nummers binnen de graad)
+#   bundel      true: alleen hoofdstukken met een bestand in oefenbundel/
+
+- id: extra
+  plan: "eigen:5"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: 15 extra oefeningen"
+  per: hoofdstuk
+  bundel: true
+  tekst: |
+    Schrijf 15 nieuwe oefeningen voor de oefeningendatabank, in `{map}/oefenbundel/{bestand}.yaml`. Het handboek zelf verandert niet.
+
+    - Volg *Oefenbundel schrijven* in de skill `handboek-hoofdstuk`, met `tags` en `nakijken` waar dat kan.
+    - Kijk eerst wat er al staat: voeg soorten vragen, contexten en niveaus toe die ontbreken, geen herhaling met andere getallen.
+    - Bestaande oefeningen en hun ids blijven zoals ze zijn.
+    - Reken elk antwoord na met een script (SymPy of Python).
+    - Klaar als `python Opmaak/controleer-bank.py "{cursus}"` 0 fouten geeft.
+
+- id: derde
+  plan: "Handboeken maken / 2de graad: alle 72 handboeken (18 onderwerpen)"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: derde versie"
+  per: hoofdstuk
+  graad: 2
+  status: tweede-versie
+  tekst: &derde |
+    Breng dit hoofdstuk van de tweede naar de derde versie: klaar om door leerkrachten te laten nalezen. De bron: `{map}/hoofdstukken/{bestand}.tex` en `{map}/oefeningen/{bestand}.yaml`.
+
+    - Haal eerst alle feedback op: `feedback.py haal "{cursus}" --status alles` en `feedback.py logboek "{cursus}"`. Maak niets ongedaan wat verwerkt is.
+    - Lees het hoofdstuk als een leerling die het voor het eerst ziet: waar mist een stap, een woord uitleg, een figuur? Verbeter dat, volgens `Ontwerp/ontwerpregels.md`.
+    - Los op wat Claude zelf kan oplossen uit "Na te kijken" in `{map}/README.md` (alleen voor dit hoofdstuk).
+    - Reken elk voorbeeld en elk antwoord opnieuw na, los van wat er staat.
+    - Bouw elk pakket waarin het hoofdstuk staat en bekijk de pagina's echt.
+    - Laat `voortgang.yaml` staan: het team zet de status als alle hoofdstukken klaar zijn.
+
+- id: derde
+  plan: "Handboeken afwerken (3de graad)"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: derde versie"
+  per: hoofdstuk
+  graad: 3
+  status: tweede-versie
+  tekst: *derde
+
+- id: tweede
+  plan: "Handboeken afwerken (3de graad)"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: tweede versie"
+  per: hoofdstuk
+  graad: 3
+  status: eerste-versie
+  behalve: ["Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: &tweede |
+    Breng dit hoofdstuk van de eerste naar de tweede versie. De bron: `{map}/hoofdstukken/{bestand}.tex` en `{map}/oefeningen/{bestand}.yaml`.
+
+    - Loop het hoofdstuk na tegen `Ontwerp/ontwerpregels.md` en verbeter wat er niet aan voldoet.
+    - Bekijk elke figuur op de pagina: klopt ze, is ze leesbaar?
+    - Reken elk voorbeeld en elk antwoord na met een script.
+    - Zoek feiten, jaartallen en wetten op en zet de bron in de pull request. Vind je geen bron, meld dat dan.
+    - Bouw elk pakket waarin het hoofdstuk staat en bekijk de pagina's echt.
+    - Laat `voortgang.yaml` staan: het team zet de status als alle hoofdstukken klaar zijn.
+
+- id: tweede
+  plan: "Kernvaardigheden toevoegen per jaar"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: tweede versie"
+  per: hoofdstuk
+  status: eerste-versie
+  cursussen: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar", "Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: *tweede
+
+- id: tweede
+  plan: "Handboeken maken / Arbeidsmarktfinaliteit (A): één handboek, op aanvraag"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: tweede versie"
+  per: hoofdstuk
+  status: eerste-versie
+  cursussen: ["Wiskunde in de praktijk"]
+  tekst: *tweede
+
+- id: sector2
+  plan: "Handboeken maken / Dubbele finaliteit (D/A): 45 handboeken (14 onderwerpen)"
+  titel: "{cursus} ({graad}de graad D/A): contexten uit de sector"
+  per: cursus
+  graad: 2
+  pakketten: [6, 7]
+  behalve: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar"]
+  tekst: &sector |
+    Het team vraagt voor D/A mooie, concrete toepassingen die echt gebruikt worden in de sector. Kijk de contexten van de D/A-pakketten na in `{map}/`.
+
+    - Maak een lijst van alle contexten voor D/A (theorie, voorbeelden, opdrachten, praktijkopdracht). Komt dit zo voor in het beroep? Kloppen de maten, prijzen en normen?
+    - Zoek voor elk getal uit de praktijk een bron en zet die in de pull request.
+    - Vervang wat gekunsteld is, hoogstens tien contexten, met eigen opgaven. Reken alles na.
+    - De pakketten van de doorstroom veranderen niet (`\alleenvoor`, `pakketten:`).
+
+- id: sector3
+  plan: "Handboeken maken / Dubbele finaliteit (D/A): 45 handboeken (14 onderwerpen)"
+  titel: "{cursus} ({graad}de graad D/A): contexten uit de sector"
+  per: cursus
+  graad: 3
+  pakketten: [5, 6, 7, 8]
+  behalve: ["Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: *sector
+
+- id: lessen
+  plan: "Studiewijzers"
+  titel: "{cursus} ({graad}de graad): opdrachten bij de juiste les"
+  per: cursus
+  tekst: |
+    De studiewijzers koppelen de Opdrachten automatisch aan de lessen. Kijk dat na voor deze cursus.
+
+    - Maak de studiewijzers met `python Studiewijzers/maak-studiewijzers.py` (zie `Studiewijzers/README.md`).
+    - Ga per hoofdstuk na of elke Opdracht pas komt nadat de leerstof gezien is.
+    - Zet wat verkeerd staat in de pull request, met een voorstel. Pas alleen aan wat de README laat aanpassen.
+
+- id: koepel-wiskundeplan
+  plan: "Koepels"
+  titel: "Servicedocument 6 uur (KOV) naast pakket 4 leggen"
+  tekst: |
+    Leg het servicedocument "Wiskundeplan" van KOV voor 6 uur (de link staat in `Ontwerp/koepels.md`, *Nog na te gaan*) naast de handboeken van pakket 4 in de 3de graad.
+
+    - Maak een tabel in `Ontwerp/koepels.md`: wat het document noemt, waar het bij ons staat, wat ontbreekt.
+    - Neem geen tekst uit het document over: verwijs naar de nummers.
+
+- id: koepel-go-da-versies
+  plan: "Koepels"
+  titel: "GO! D/A: zijn er nieuwe versies van de tien leerplannen?"
+  tekst: |
+    Tien leerplannen D/A van de 3de graad gaven een 404 en zijn gelezen via het Internet Archive (`Ontwerp/koepels.md`, *Nog na te gaan*).
+
+    - Zoek op pro.g-o.be of er nieuwe versies zijn en vergelijk de doelen wiskunde.
+    - Werk `Ontwerp/koepels.md` bij, met de links en de datum.
+
+- id: koepel-go-richtingen
+  plan: "Koepels"
+  titel: "Richtingen die alleen GO! heeft in koepels.yaml"
+  tekst: |
+    Elektronicatechnieken, Binnenvaarttechnieken en Maritieme technieken staan nog niet in `Handboeken/koepels.yaml`.
+
+    - Zoek het leerplan, de uren en de clusters wiskunde op, met de bron.
+    - Voeg ze toe zoals de andere richtingen van GO! D/A, en werk `Ontwerp/koepels.md` bij.
+
+- id: koepel-a-uren
+  plan: "Studiewijzers"
+  titel: "GO! A-finaliteit: 4 graaduren in koepels.yaml"
+  tekst: |
+    Voor de A-finaliteit van GO! staat in `Handboeken/koepels.yaml` nog "volgens de lessentabel van de richting". De lessentabel 2A geeft 4 graaduren (nagegaan op 22 dec 2026).
+
+    - Zet er `graaduren: 4` en kijk na of de studiewijzers en de site er goed mee omgaan.
+
+- id: afgeleiden-opmaak
+  plan: "Na de feedback op Tweedegraadsfuncties (20 nov 2026)"
+  titel: "Afgeleiden: twee plekken in de opmaak"
+  tekst: |
+    In Afgeleiden pakket 3 (H3) blijft onderaan een pagina een kwart leeg omdat voorbeeld 2 doorschuift. In pakket 2 staan de nieuwe schetsen bovenaan de pagina, na hun inleiding.
+
+    - Los beide op in `Handboeken/3de graad/cursussen/Afgeleiden/`, zonder de andere pakketten slechter te maken.
+    - Zet een beeld van de pagina's voor en na in de pull request.
+
+- id: test-klassen
+  plan: "Klasomgeving en leerlinggegevens (plan, 26 nov 2026)"
+  titel: "Browsertest voor de klassen"
+  tekst: |
+    `Website/leerkrachten/test/browser.py` kent *Mijn klassen* en de klaslink nog niet.
+
+    - Voeg een doorloop toe: een klas maken, het rek vullen, de link openen zonder account, een datum in de toekomst toont een slotje.
+    - Wijzig de site zelf niet: vind je een fout, meld ze in de pull request.

@@ -7,6 +7,7 @@
      #/privacy          de privacyverklaring, voor iedereen
      #/plannen          toekomstige plannen, met een voorproefje van elk (plannen.js), voor iedereen
      #/klassen          mijn klassen (met account)   #/klassen/<id>, #/klassen/nieuw   een klas maken of bewerken
+     #/meewerken        de taakjes van het Werkplan, voor wie een sleutel voor Claude heeft (zonder account)
      #/klas/<token>     een klaslink: het rek van de klas, voor leerlingen zonder account
      #/klas/<token>/lees/<versie>?p=   de lezer via een klaslink (alleen wat de klas open heeft, geen feedback)
    Zonder account (S.ik = null) zie je de boekenkast en lees je de editie 'handboek' en de oefenbundel, zonder feedback.
@@ -62,14 +63,15 @@ function apiUrl(pad) {
   const [p, q] = pad.split("?");
   return `/api/index.php?r=${encodeURIComponent(p)}${q ? "&" + q : ""}`;
 }
-async function api(methode, pad, body) {
+async function api(methode, pad, body, sleutel) {  // sleutel: een sleutel voor Claude (#/meewerken), in plaats van het account
   const opties = { method: methode === "GET" ? "GET" : "POST", headers: { "X-Axiomath": "1" }, credentials: "same-origin" };
   if (methode === "PATCH" || methode === "DELETE") opties.headers["X-Methode"] = methode;
+  if (sleutel) opties.headers["X-Axiomath-Sleutel"] = sleutel;
   if (body !== undefined) { opties.headers["Content-Type"] = "application/json"; opties.body = JSON.stringify(body); }
   const r = await fetch(apiUrl(pad), opties);
   let d = null;
   try { d = await r.json(); } catch { /* geen JSON */ }
-  if (r.status === 401 && pad !== "aanmelden") {
+  if (r.status === 401 && pad !== "aanmelden" && !sleutel) {
     S.ik = null; toonWelkom();
     throw Object.assign(new Error((d && d.fout) || "Meld je aan."), { welkom: true });
   }
@@ -450,6 +452,7 @@ function themaKnop() {
   } }, icoon(isDonker() ? "zon" : "maan"));
   return thema;
 }
+const meldTeller = () => S.ik?.meldingen ? h("span", { class: "teller", title: "Nieuwe meldingen" }, S.ik.meldingen) : null;
 function kop(actief) {
   const thema = themaKnop();
   if (!S.ik) {
@@ -464,7 +467,7 @@ function kop(actief) {
   links.push(["#/plannen", "Plannen", "plannen"], ["#/over", "Over", "over"]);
   const menu = h("div", { class: "menu", hidden: true },
     h("div", { class: "kopje" }, h("b", {}, S.ik.naam), h("div", { class: "zacht klein" }, S.ik.email)),
-    h("div", { class: "menu-nav", style: { display: "none" } }, links.map(([href, l]) => h("a", { href }, l))),
+    h("div", { class: "menu-nav", style: { display: "none" } }, links.map(([href, l, k]) => h("a", { href }, l, k === "beheer" && meldTeller()))),
     h("a", { href: "#/profiel", onclick: () => { menu.hidden = true; } }, "Mijn lesopdracht"),
     h("a", { href: "#/klassen", onclick: () => { menu.hidden = true; } }, "Mijn klassen"),
     h("button", { type: "button", onclick: () => { menu.hidden = true; wachtwoordWijzigen(); } }, "Wachtwoord wijzigen"),
@@ -475,7 +478,7 @@ function kop(actief) {
   document.addEventListener("click", sluit); S.opruimen.push(() => document.removeEventListener("click", sluit));
   return h("header", { class: "kop" },
     h("a", { class: "merk", href: "#/" }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" }), h("span", {}, "Leerkrachten")),
-    h("nav", { "aria-label": "Hoofdmenu" }, links.map(([href, l, k]) => h("a", { href, "aria-current": k === actief ? "page" : null }, l))),
+    h("nav", { "aria-label": "Hoofdmenu" }, links.map(([href, l, k]) => h("a", { href, "aria-current": k === actief ? "page" : null }, l, k === "beheer" && meldTeller()))),
     h("div", { class: "rechts" }, thema, h("div", { class: "gebruiker" }, knop, menu)));
 }
 
@@ -1605,7 +1608,7 @@ async function toonOver() {
 // --- privacy: de privacyverklaring (#/privacy), voor iedereen --------------------------------------
 /* Wat hier staat, moet kloppen met lib.php: pas de tekst aan als de server iets anders gaat bewaren. De naam van de
    verantwoordelijke en het adres komen uit config.php op de server ('verantwoordelijke', 'contact'), niet uit de repo. */
-const PRIVACY_VERSIE = "2 december 2026";
+const PRIVACY_VERSIE = "24 december 2026";
 function toonPrivacy() {
   const wie = S.menu?.verantwoordelijke || "het Axiomath-team";
   const adres = S.menu?.contact;
@@ -1649,7 +1652,15 @@ function toonPrivacy() {
 - De leerkrachtenversie is nooit te lezen via een klaslink.
 `)),
 
+    sectie("Meewerken met een sleutel", md(`
+- Wie meewerkt met zijn eigen Claude, krijgt een sleutel op naam. We bewaren die naam, een onomkeerbare hash van de sleutel, wanneer hij laatst gebruikt is, welke taakjes je neemt en de pull requests die je indient.
+- Het team en de andere medewerkers met een sleutel zien je naam bij je taakjes. Dient iemand een pull request in, dan krijgt het team een mail met die naam.
+- Op de pagina *Meewerken* blijft de sleutel in je eigen browser, tot je hem daar laat vergeten.
+
+`)),
+
     sectie("Waarom we dit mogen", md(`
+- **Je naam en je taakjes als medewerker**: nodig om het werk te verdelen waarvoor je een sleutel vroeg.
 - **Je account, je feedback, je klassen en de mail met een herstellink**: nodig voor de dienst waarvoor je een account maakte.
 - **Mijn lesopdracht**: je toestemming. Je kan het leeg laten, en het later aanpassen of laten wissen.
 - **De bezoekersteller, de logbestanden en de rem op aanmeldpogingen en ongeldige klaslinks**: ons gerechtvaardigd belang om de site veilig en bruikbaar te houden.
@@ -1670,6 +1681,7 @@ Zet daarom geen persoonsgegevens van anderen, zoals namen van leerlingen, in je 
 | Je account en je lesopdracht | tot je vraagt om ze te wissen |
 | Je feedback | blijft bij de handboeken; wis je je account, dan halen we je naam eraf |
 | Een klas | tot je ze wist. Ze is actief tot 1 september na het schooljaar (gemaakt in juli of augustus: het volgende schooljaar); daarna werkt de link niet meer tot je ze opnieuw activeert. Een klas die een vol schooljaar niet meer actief was, wissen we. Wis je je account, dan wissen we ook je klassen |
+| Een sleutel voor medewerkers | tot het team hem intrekt; je naam blijft bij wat je indiende, tot je vraagt om ze te wissen |
 | De code van de bezoekersteller | tot de volgende dag |
 | Mislukte aanmeldpogingen (IP-adres) | een kwartier |
 | Ongeldige klaslinks (een onomkeerbare code van het IP-adres) | een kwartier |
@@ -1850,14 +1862,15 @@ async function toonAlgemeen() {
 async function toonBeheer(tab) {
   const d = await boeken(true);
   tab = tab || "feedback";
+  S.ik.meldingen = (await api("GET", "ik"))?.meldingen || 0;
   const tabs = h("div", { class: "tabs", role: "tablist", style: { maxWidth: "none" } },
-    [["feedback", "Feedback"], ["werkplan", "Werkplan"], ["logboek", "Logboek"], ["overzicht", "Per handboek"], ["mensen", "Leerkrachten"], ["dekking", "Dekking"], ["bezoekers", "Bezoekers"], ["pdf", "PDF's"]].map(([k, l]) =>
-      h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { location.hash = `#/beheer/${k}`; } }, l)));
+    [["feedback", "Feedback"], ["meldingen", "Meldingen"], ["werkplan", "Werkplan"], ["logboek", "Logboek"], ["overzicht", "Per handboek"], ["mensen", "Leerkrachten"], ["dekking", "Dekking"], ["bezoekers", "Bezoekers"], ["pdf", "PDF's"]].map(([k, l]) =>
+      h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { location.hash = `#/beheer/${k}`; } }, l, k === "meldingen" && meldTeller())));
   const plek = h("div", {}, h("p", { class: "laden" }, "Laden …"));
   scherm("beheer", h("div", { class: "paginakop" }, h("div", {}, h("h1", {}, "Beheer"),
     h("p", {}, "Alle feedback op één plek. Exporteer naar Markdown om ze per handboek, hoofdstuk en pagina te verwerken in de bron."))), tabs, plek);
   tabs.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });  // op een gsm schuift de rij
-  const inhoud = await ({ feedback: beheerFeedback, werkplan: beheerWerkplan, logboek: beheerLogboek, overzicht: beheerOverzicht, mensen: beheerMensen, dekking: beheerDekking, bezoekers: beheerBezoekers, pdf: beheerPdf }[tab] || beheerFeedback)(d);
+  const inhoud = await ({ feedback: beheerFeedback, meldingen: beheerMeldingen, werkplan: beheerWerkplan, logboek: beheerLogboek, overzicht: beheerOverzicht, mensen: beheerMensen, dekking: beheerDekking, bezoekers: beheerBezoekers, pdf: beheerPdf }[tab] || beheerFeedback)(d);
   plek.replaceChildren(...[inhoud].flat());
 }
 
@@ -2011,6 +2024,44 @@ async function beheerBezoekers(bk) {
   return [h("div", { class: "balk" }, bereik), plek];
 }
 
+/* Het bericht waarmee iemand met zijn eigen Claude kan beginnen (Beheer → Leerkrachten → Maak sleutel). */
+const sleutelBericht = (naam, sleutel) => `Dag ${naam}
+
+Fijn dat je wil meewerken aan Axiomath, de vrije handboeken wiskunde voor het secundair. Je kiest een taakje, je eigen Claude werkt het uit, en wij kijken het na voor het in de handboeken komt.
+
+Je persoonlijke sleutel:
+${sleutel}
+
+Hou hem geheim en zet hem nooit op GitHub. Met deze sleutel neem je taakjes, lees je de feedback van leerkrachten (zonder namen) en kan Claude die beantwoorden als team. Andere medewerkers zien je naam bij de taakjes die je neemt. Sleutel kwijt of gelekt? Laat het weten, dan maken we een nieuwe.
+
+EENMALIG KLAARZETTEN
+1. Je hebt nodig: Claude Code, een GitHub-account, git, de GitHub-CLI (gh), Python 3.13 en, om pdf's te bouwen, TeX Live.
+2. Bewaar je sleutel.
+   Windows (PowerShell):  Set-Content "$HOME\\.axiomath-sleutel" "${sleutel}"
+   Mac of Linux:          echo "${sleutel}" > ~/.axiomath-sleutel && chmod 600 ~/.axiomath-sleutel
+3. Meld je aan bij GitHub en haal je eigen kopie op:
+   gh auth login
+   gh repo fork Klaasvdb/axiomath --clone
+4. Open de map axiomath in Claude Code.
+
+EEN TAAKJE DOEN
+1. Kies een taakje op ${location.origin}/#/meewerken (plak daar je sleutel), of typ in Claude Code: "Toon de vrije taakjes".
+2. Zeg daarna: "Doe taakje …". Het staat dan drie dagen op slot voor de anderen. Meer tijd nodig? Neem het gewoon opnieuw. Toch geen zin? Geef het vrij.
+3. Claude werkt het uit, rekent alles na en toont je het resultaat. Lees het zelf ook na: jij dient het in.
+4. Zeg "Dien het in". Claude maakt een pull request en meldt die op axiomath.be. Wij krijgen een bericht en kijken alles na.
+
+AFSPRAKEN
+- Alleen eigen werk: niets overnemen uit bestaande handboeken, ook niet met andere getallen.
+- Eén taakje per pull request.
+- Geen namen van leerlingen, collega's of scholen.
+- Je bijdrage komt onder dezelfde vrije licentie als de rest (inhoud CC BY-NC-SA 4.0).
+- Een idee dat geen taakje is? Stel het eerst voor.
+
+Je Claude gebruikt je eigen abonnement. Begin dus gerust met één klein taakje.
+
+Bedankt!
+Het team van Axiomath`;
+
 async function beheerMensen() {
   const plek = h("div");
   const kopieer = async (tekst) => { try { await navigator.clipboard.writeText(tekst); melding("Gekopieerd."); } catch { prompt("Kopieer:", tekst); } };
@@ -2053,17 +2104,18 @@ async function beheerMensen() {
             }) }, "Herstelcode"),
             h("button", { class: "knop-tekst klein", type: "button", onclick: poging(async () => { await api("PATCH", `beheer/gebruiker/${g.id}`, { actief: !g.actief }); teken(); }) }, g.actief ? "Blokkeer" : "Activeer")])))))),
       h("h2", { class: "sectie-kop", style: { marginTop: "28px" } }, "Sleutels voor Claude"),
-      h("p", { class: "zacht klein", style: { marginBottom: "12px" } }, "Wie feedback verwerkt met Claude Code, heeft geen account nodig: geef die een geheime sleutel. Daarmee haalt Claude de feedback op (zonder namen), zet het een status en antwoordt het de leerkracht als team, onder de naam van de sleutel."),
+      h("p", { class: "zacht klein", style: { marginBottom: "12px" } }, "Wie meewerkt met Claude Code, heeft geen account nodig: geef die een geheime sleutel. Daarmee kan je taakjes van het Werkplan nemen en pull requests indienen. Claude haalt er ook de feedback mee op (zonder namen), zet een status en antwoordt de leerkracht als team, onder de naam van de sleutel. Bij de sleutel krijg je een bericht met alle uitleg om door te sturen."),
       h("div", { class: "balk", style: { marginBottom: "14px" } }, sleutelNaam,
         h("button", { class: "knop", type: "button", onclick: poging(async () => {
           const naam = sleutelNaam.value.trim();
           if (!naam) { sleutelNaam.focus(); return melding("Geef de sleutel een naam: voor wie is hij?", true); }
           const r = await api("POST", "beheer/sleutel", { naam });
+          const bericht = sleutelBericht(naam, r.sleutel);
           dialoog(`Sleutel voor ${naam}`, [
-            h("p", {}, "Je ziet de sleutel maar één keer. Stuur hem langs een veilige weg door (niet in een publiek kanaal of in de repo)."),
-            h("p", {}, "Bewaar hem in ", h("code", {}, "~/.axiomath-sleutel"), " en gebruik ", h("code", {}, "Website/leerkrachten/feedback.py"), " of in Claude Code ", h("code", {}, "/feedback-verwerken"), "."),
-            h("p", {}, h("code", { style: { fontSize: "1rem", wordBreak: "break-all" } }, r.sleutel))],
-            [h("button", { class: "knop", type: "button", onclick: () => kopieer(r.sleutel) }, "Kopieer"), h("button", { class: "knop licht", value: "x" }, "Sluit")]);
+            h("p", {}, "Dit bericht legt alles uit: installeren, een taakje kiezen en indienen. Stuur het alleen naar deze persoon, want de sleutel staat erin. Je ziet het maar één keer."),
+            h("textarea", { class: "sleutel-bericht", readonly: true, "aria-label": "Bericht met de sleutel" }, bericht)],
+            [h("button", { class: "knop", type: "button", onclick: () => kopieer(bericht) }, "Kopieer het bericht"),
+              h("button", { class: "knop licht", type: "button", onclick: () => kopieer(r.sleutel) }, "Alleen de sleutel"), h("button", { class: "knop licht", value: "x" }, "Sluit")]);
           teken();
         }) }, "Maak sleutel")),
       d.sleutels.length ? h("div", { class: "codes" }, d.sleutels.map((s) => h("div", { class: "code" }, h("b", {}, s.naam),
@@ -2296,8 +2348,102 @@ function sleepbaar(lijst, bijWissel) {
   });
 }
 
+// --- taakjes en meldingen -----------------------------------------------------------------------
+/* De taakjes van het Werkplan (taken.yaml, en wat het team op de site bijschrijft). Een medewerker neemt er een met zijn
+   sleutel: dan staat er een slot op, en kan niemand anders het nemen (taken in lib.php). */
+const taakStand = (t) => t.status === "open" ? h("span", { class: "pil stip st-verwerkt" }, "vrij")
+  : t.status === "klaar" ? h("span", { class: "pil" }, icoon("vink"), "klaar")
+  : t.status === "ingediend" ? h("span", { class: "pil stip st-nieuw" }, `ingediend door ${t.naam}`)
+  : h("span", { class: "pil st-behandeling" }, icoon("slot"), `${t.van_mij ? "van jou" : t.naam}, tot ${datum(t.tot)}`);
+const prLink = (pr) => h("a", { href: pr, target: "_blank", rel: "noopener" }, `Pull request #${pr.split("/").pop()}`);
+/* open: de Set met ids die openstaan, zodat hertekenen niets dichtklapt. knoppen(t): wat je met het taakje kan. */
+function taakRij(t, open, knoppen) {
+  return h("li", { class: `taak taak-${t.status}`, "data-id": t.id },
+    h("details", { open: open.has(t.id), ontoggle: (e) => e.target.open ? open.add(t.id) : open.delete(t.id) },
+      h("summary", {}, h("span", {}, t.titel), taakStand(t)),
+      h("div", { class: "taak-tekst" }, mdBlokken(t.tekst || ""), h("p", { class: "zacht klein" }, h("code", {}, t.id)))),
+    h("div", { class: "wp-acties" }, t.pr && prLink(t.pr), knoppen(t)));
+}
+
+async function beheerMeldingen() {
+  const plek = h("div");
+  const teken = async () => {
+    const rijen = await api("GET", "beheer/meldingen");
+    const zet = (m, status, tekst) => poging(async () => { await api("POST", "beheer/taken/stand", { id: m.taak, status }); await teken(); melding(tekst); })();
+    plek.replaceChildren(...(rijen.length ? rijen.map((m) => h("article", { class: "kaart melding-kaart" + (m.nieuw ? " nieuw" : "") },
+      h("div", { class: "wp-kop" }, h("b", {}, m.naam), " diende een pull request in", m.nieuw && h("span", { class: "wp-label" }, "nieuw"), h("span", { class: "ruimte" }), h("span", { class: "zacht klein" }, wanneer(m.tijd))),
+      h("p", {}, m.titel || "Zonder taakje"), m.tekst && h("p", { class: "fb-tekst zacht" }, m.tekst),
+      h("div", { class: "wp-acties" }, prLink(m.pr), m.status === "klaar" ? h("span", { class: "pil" }, icoon("vink"), "klaar") : m.status === "ingediend" && [
+        h("button", { class: "knop klein", type: "button", onclick: () => zet(m, "klaar", "Taakje klaar.") }, "Gemerged: taakje klaar"),
+        h("button", { class: "knop-tekst klein", type: "button", onclick: () => confirm("Het taakje weer openzetten? Iedereen kan het dan nemen.") && zet(m, "open", "Taakje staat weer open.") }, "Zet weer open")])))
+      : [h("p", { class: "leeg" }, "Nog geen meldingen. Dient een medewerker een pull request in, dan staat dat hier, en krijgt het team een mail.")]));
+  };
+  await teken();
+  S.ik.meldingen = 0;  // gezien; de tellers in de kop en de tab gaan weg
+  document.querySelectorAll(".teller").forEach((x) => x.remove());
+  return plek;
+}
+
+const SLEUTEL_VAK = "medewerkersleutel";
+async function toonMeewerken() {
+  const sleutel = opslag.lees(SLEUTEL_VAK);
+  const kopTekst = h("div", { class: "paginakop" }, h("div", {}, h("h1", {}, "Meewerken"),
+    h("p", {}, "Kies een taakje en laat je eigen Claude eraan werken. Het taakje staat dan drie dagen op slot, zodat niemand anders hetzelfde doet.")));
+  if (!sleutel) return toonSleutelVraag(kopTekst);
+  let d;
+  try { d = await api("GET", "taken", undefined, sleutel); } catch (e) { return toonSleutelVraag(kopTekst, e.message); }
+  const open = new Set(), lijst = h("div");
+  const filters = { zoek: "", toon: "open" };
+  const doe = (pad, body, tekst) => poging(async () => {
+    try { d = await api("POST", `taken/${pad}`, body, sleutel); melding(tekst); }
+    catch (e) { d = await api("GET", "taken", undefined, sleutel); teken(); throw e; }  // intussen bezet: toon de nieuwe stand
+    teken();
+  })();
+  const indienen = (t) => {
+    const pr = h("input", { type: "text", placeholder: "63, of de link", required: true }), tekst = h("textarea", { maxlength: 2000, placeholder: "Wat is er klaar, wat moet het team nakijken?" });
+    const dl = dialoog("Pull request indienen", [h("p", {}, t.titel), h("label", { class: "veld" }, "Nummer of link van je pull request", pr), h("label", { class: "veld" }, "Uitleg (mag leeg)", tekst)],
+      [h("button", { class: "knop", type: "button", onclick: () => { if (!pr.value.trim()) return pr.focus(); dl.close(); doe("indienen", { id: t.id, pr: pr.value, tekst: tekst.value }, "Ingediend. Het team krijgt een melding."); } }, "Dien in"),
+        h("button", { class: "knop licht", value: "x" }, "Annuleer")]);
+  };
+  const knoppen = (t) => t.status === "open" ? h("button", { class: "knop klein", type: "button", onclick: () => { open.add(t.id); doe("neem", { id: t.id }, "Het taakje is van jou."); } }, "Neem dit taakje")
+    : t.van_mij && t.status === "bezig" ? [
+      h("button", { class: "knop klein", type: "button", onclick: async () => { try { await navigator.clipboard.writeText(`Doe het Axiomath-taakje ${t.id} met de skill taak-doen.`); melding("Gekopieerd. Plak het in Claude Code."); } catch { prompt("Kopieer:", `Doe het Axiomath-taakje ${t.id} met de skill taak-doen.`); } } }, icoon("kopie"), "Kopieer voor Claude"),
+      h("button", { class: "knop klein licht", type: "button", onclick: () => indienen(t) }, "Dien pull request in"),
+      h("button", { class: "knop-tekst klein", type: "button", onclick: () => doe("neem", { id: t.id }, "Verlengd met drie dagen.") }, "Verleng"),
+      h("button", { class: "knop-tekst klein", type: "button", onclick: () => doe("laat", { id: t.id }, "Het taakje is weer vrij.") }, "Geef vrij")] : null;
+  const teken = () => {
+    const z = filters.zoek.toLowerCase();
+    const mijn = d.taken.filter((t) => t.van_mij && t.status !== "klaar");
+    const rest = d.taken.filter((t) => !mijn.includes(t) && (filters.toon === "alles" || t.status === "open") && `${t.titel} ${t.id}`.toLowerCase().includes(z));
+    const bekend = new Set(d.plannen.map((p) => p.sleutel));
+    const groepen = [...d.plannen.map((p) => [p.titel, rest.filter((t) => t.plan === p.sleutel)]), ["Andere", rest.filter((t) => !bekend.has(t.plan))]].filter(([, ts]) => ts.length);
+    const dicht = new Set([...lijst.querySelectorAll("details.taak-groep:not([open])")].map((x) => x.dataset.groep));
+    lijst.replaceChildren(...[
+      mijn.length > 0 && h("section", { class: "kaart mijn-taken" }, h("h2", { class: "sectie-kop" }, "Mijn taakjes"), h("ul", { class: "taken" }, mijn.map((t) => taakRij(t, open, knoppen)))),
+      ...groepen.map(([titel, ts], i) => h("details", { class: "taak-groep", "data-groep": titel, open: z ? true : lijst.childElementCount ? !dicht.has(titel) : i === 0 },
+        h("summary", {}, h("b", {}, titel), " ", h("span", { class: "zacht" }, `${ts.length}`)), h("ul", { class: "taken" }, ts.map((t) => taakRij(t, open, knoppen))))),
+      !groepen.length && h("p", { class: "leeg" }, "Geen taakjes gevonden.")].filter(Boolean));
+  };
+  teken();
+  scherm("meewerken", kopTekst,
+    h("p", { class: "zacht klein" }, `Je werkt met de sleutel van ${d.ik}. `, h("button", { class: "knop-tekst klein", type: "button", onclick: () => { opslag.zet(SLEUTEL_VAK, ""); route(); } }, "Vergeet de sleutel in deze browser")),
+    h("div", { class: "balk" }, h("input", { type: "search", placeholder: "Zoek op cursus …", "aria-label": "Zoek een taakje", oninput: (e) => { filters.zoek = e.target.value; teken(); } }),
+      h("select", { "aria-label": "Welke taakjes", onchange: (e) => { filters.toon = e.target.value; teken(); } }, h("option", { value: "open" }, "Alleen vrije"), h("option", { value: "alles" }, "Alle"))),
+    lijst);
+}
+function toonSleutelVraag(kopTekst, fout) {
+  const veld = h("input", { type: "password", autocomplete: "off", placeholder: "axm-…", required: true });
+  scherm("meewerken", kopTekst, h("form", { class: "kaart wp-form", style: { maxWidth: "34em" }, onsubmit: (e) => { e.preventDefault(); opslag.zet(SLEUTEL_VAK, veld.value.trim()); route(); } },
+    fout && h("p", { class: "taak-fout", role: "alert" }, fout),
+    h("label", { class: "veld" }, "Je sleutel", veld),
+    h("p", { class: "zacht klein" }, "De sleutel uit het bericht van het team. Hij blijft in deze browser: gebruik dit alleen op je eigen toestel. Nog geen sleutel? ",
+      S.menu.contact ? h("a", { href: `mailto:${S.menu.contact}` }, "Vraag er een aan het team") : "Vraag er een aan het team", "."),
+    h("div", {}, h("button", { class: "knop", type: "submit" }, "Toon de taakjes"))));
+}
+
 async function beheerWerkplan() {
-  let d = await api("GET", "beheer/werkplan");
+  let [d, tk] = await Promise.all([api("GET", "beheer/werkplan"), api("GET", "beheer/taken")]);
+  const openTaken = new Set();
   const lijst = h("ol", { class: "werkplan" });
   const stand = h("p", { class: "zacht klein", "aria-live": "polite" });
   const toonStand = () => { stand.textContent = d.bewaard ? `Volgorde bewaard door ${d.bewaard.naam}, ${wanneer(d.bewaard.tijd)}.` : "Nog geen volgorde gekozen: dit is de volgorde van TODO.md."; };
@@ -2363,12 +2509,26 @@ async function beheerWerkplan() {
       h("button", { class: "knop-tekst klein", type: "button", onclick: () => inhoud.replaceChildren(formulier(it, teken)) }, "Bewerk"),
       h("button", { class: "knop-tekst klein", type: "button", onclick: () => confirm(`"${it.titel}" verwijderen, met zijn feedback?`) && doe("DELETE", `/eigen/${it.id}`, undefined, "TODO verwijderd.") }, "Verwijder"));
 
+    // De taakjes van dit punt: wie eraan werkt, en wat het team ermee kan.
+    const doeTaak = (methode, pad, body, tekst) => poging(async () => { tk = await api(methode, `beheer/taken${pad}`, body); teken(); if (tekst) melding(tekst); })();
+    const mijnTaken = tk.taken.filter((t) => t.plan === it.sleutel);
+    const tel = (st) => mijnTaken.filter((t) => t.status === st).length;
+    const telling = [`${tel("klaar")} van ${mijnTaken.length} klaar`, tel("bezig") && `${tel("bezig")} bezig`, tel("ingediend") && `${tel("ingediend")} ingediend`].filter(Boolean).join(", ");
+    const taakTitel = h("input", { type: "text", maxlength: 200, placeholder: "Nieuw taakje: wat moet er gebeuren?", "aria-label": "Titel van het taakje" });
+    const taakUitleg = h("textarea", { maxlength: 10000, placeholder: "Uitleg voor Claude: welke bestanden, wanneer is het klaar?", "aria-label": "Uitleg bij het taakje" });
+    const taakjes = blok("taken", mijnTaken.length ? `Taakjes (${telling})` : "Taakjes toevoegen",
+      h("ul", { class: "taken" }, mijnTaken.map((t) => taakRij(t, openTaken, () => [
+        t.status !== "klaar" && h("button", { class: "knop-tekst klein", type: "button", onclick: () => doeTaak("POST", "/stand", { id: t.id, status: "klaar" }, "Taakje klaar.") }, "Klaar"),
+        t.status !== "open" && h("button", { class: "knop-tekst klein", type: "button", onclick: () => (t.status !== "bezig" || confirm(`${t.naam} werkt hieraan. Toch vrijgeven?`)) && doeTaak("POST", "/stand", { id: t.id, status: "open" }, "Taakje staat weer open.") }, "Zet weer open"),
+        t.id.startsWith("eigen-") && h("button", { class: "knop-tekst klein", type: "button", onclick: () => confirm("Dit taakje verwijderen?") && doeTaak("DELETE", `/eigen/${t.id.slice(6)}`, undefined, "Taakje verwijderd.") }, "Verwijder")]))),
+      h("div", { class: "wp-form" }, taakTitel, taakUitleg, h("div", {}, h("button", { class: "knop klein", type: "button", onclick: () => taakTitel.value.trim() ? doeTaak("POST", "/nieuw", { sleutel: it.sleutel, titel: taakTitel.value, tekst: taakUitleg.value }, "Taakje toegevoegd.") : taakTitel.focus() }, "Voeg toe"))));
+
     inhoud.append(...[
       h("div", { class: "wp-kop" }, h("span", { class: "wp-titel" }, it.titel),
         it.eigen && h("span", { class: "wp-label" }, "eigen"), it.nieuw && h("span", { class: "wp-label wp-nieuw" }, "nieuw"), h("span", { class: "ruimte" }), ingmar),
       it.groep && h("div", { class: "zacht klein" }, it.groep),
       tekst.length > 0 && blok("uitleg", "Wat er nog moet gebeuren", tekst),
-      reacties, eigenKnoppen].filter(Boolean));
+      taakjes, reacties, eigenKnoppen].filter(Boolean));
     return h("li", { "data-sleutel": it.sleutel },
       h("button", { type: "button", class: "greep", title: "Sleep, of gebruik de pijltjes", "aria-label": `Verplaats: ${it.titel} (pijltje omhoog of omlaag)` }, icoon("greep")),
       inhoud);
@@ -2382,7 +2542,7 @@ async function beheerWerkplan() {
     nieuwPlek.querySelector("input").focus();
   } }, icoon("plus"), "Nieuwe TODO");
   teken();
-  return [h("p", {}, "De grote TODO's uit ", h("code", {}, "TODO.md"), " en die je hier zelf schrijft, de belangrijkste bovenaan. Sleep ze aan de greep in de volgorde die je wil; de site bewaart alles meteen, voor het hele team. Een nieuwe TODO uit ", h("code", {}, "TODO.md"), " komt achteraan (na ", h("code", {}, "maak.py"), " en ", h("code", {}, "uitrol.py"), "). Met de sleutel voor Claude leest Claude dezelfde volgorde, de keuze voor Ingmar en de feedback."),
+  return [h("p", {}, "De grote TODO's uit ", h("code", {}, "TODO.md"), " en die je hier zelf schrijft, de belangrijkste bovenaan. Sleep ze aan de greep in de volgorde die je wil; de site bewaart alles meteen, voor het hele team. Een nieuwe TODO uit ", h("code", {}, "TODO.md"), " komt achteraan (na ", h("code", {}, "maak.py"), " en ", h("code", {}, "uitrol.py"), "). Met de sleutel voor Claude leest Claude dezelfde volgorde, de keuze voor Ingmar en de feedback. Onder elk punt staan de taakjes die medewerkers kunnen nemen op ", h("a", { href: "#/meewerken" }, "Meewerken"), "."),
     h("div", { class: "balk" }, nieuwKnop, stand), nieuwPlek, lijst];
 }
 
@@ -2606,6 +2766,7 @@ async function route() {
     else if (delen[0] === "voortgang") await toonVoortgang();
     else if (delen[0] === "plannen") toonPlannen();
     else if (delen[0] === "privacy") toonPrivacy();
+    else if (delen[0] === "meewerken") await toonMeewerken();
     else if (delen[0] === "beheer" && S.ik.rol === "beheerder") await toonBeheer(delen[1]);
     else await toonKast();
   } catch (e) {
