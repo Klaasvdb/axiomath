@@ -7,7 +7,8 @@
 #   plan        de sleutel van het punt in het Werkplan: "groep / titel" uit TODO.md (zonder [Ingmar]), of "eigen:<nr>"
 #               voor een TODO die op de site geschreven is
 #   titel       {cursus}, {hoofdstuk}, {graad} worden ingevuld; zo ook in tekst, met {map} en {bestand}
-#   per         hoofdstuk of cursus: één taakje per hoofdstuk of per cursus. Zonder per: één taakje
+#   per         hoofdstuk of cursus: één taakje per hoofdstuk of per cursus. Zonder per: één taakje. Een hoofdstuk dat in
+#               geen enkel handboek staat, krijgt geen taakje
 #   graad       2 of 3 (zonder: beide)
 #   status      alleen cursussen met een handboek in dit stadium (voortgang.yaml). Gaat een cursus verder, dan vallen
 #               haar taakjes vanzelf weg
@@ -40,7 +41,7 @@
 
     - Haal eerst alle feedback op: `feedback.py haal "{cursus}" --status alles` en `feedback.py logboek "{cursus}"`. Maak niets ongedaan wat verwerkt is.
     - Lees het hoofdstuk als een leerling die het voor het eerst ziet: waar mist een stap, een woord uitleg, een figuur? Verbeter dat, volgens `Ontwerp/ontwerpregels.md`.
-    - Los op wat Claude zelf kan oplossen uit "Na te kijken" in `{map}/README.md` (alleen voor dit hoofdstuk).
+    - Los op wat Claude zelf kan oplossen uit "Na te kijken" in `{map}/README.md`, als die er is (alleen voor dit hoofdstuk).
     - Reken elk voorbeeld en elk antwoord opnieuw na, los van wat er staat.
     - Bouw elk pakket waarin het hoofdstuk staat en bekijk de pagina's echt.
     - Laat `voortgang.yaml` staan: het team zet de status als alle hoofdstukken klaar zijn.
@@ -96,6 +97,7 @@
   tekst: &sector |
     Het team vraagt voor D/A mooie, concrete toepassingen die echt gebruikt worden in de sector. Kijk de contexten van de D/A-pakketten na in `{map}/`.
 
+    - Dit taakje raakt alle hoofdstukken van de cursus. Kijk eerst met `feedback.py taken "{cursus}" --alles` of iemand anders aan een hoofdstuk ervan werkt, en spreek dan af.
     - Maak een lijst van alle contexten voor D/A (theorie, voorbeelden, opdrachten, praktijkopdracht). Komt dit zo voor in het beroep? Kloppen de maten, prijzen en normen?
     - Zoek voor elk getal uit de praktijk een bron en zet die in de pull request.
     - Vervang wat gekunsteld is, hoogstens tien contexten, met eigen opgaven. Reken alles na.
@@ -114,6 +116,12 @@
   plan: "Studiewijzers"
   titel: "{cursus} ({graad}de graad): opdrachten bij de juiste les"
   per: cursus
+  # Kernvaardigheden en de uitbreidingen van pakket 4 krijgen geen lessen in de studiewijzers
+  behalve: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar", "Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar",
+            "Affiene en projectieve meetkunde", "Differentiaalvergelijkingen", "Eigenwaarden en eigenvectoren",
+            "Financiële algebra", "Groepentheorie", "Integratiemethodes", "Iteraties en fractalen", "Kansverdelingen",
+            "Krommen en meetkundige plaatsen", "Lineair programmeren", "Lineaire regressie", "Multivariate statistiek",
+            "Numerieke methodes", "Oppervlakken", "Predicatenlogica", "Reeksen", "Vectorruimten"]
   tekst: |
     De studiewijzers koppelen de Opdrachten automatisch aan de lessen. Kijk dat na voor deze cursus.
 
@@ -136,14 +144,14 @@
   tekst: |
     Tien leerplannen D/A van de 3de graad gaven een 404 en zijn gelezen via het Internet Archive (`Ontwerp/koepels.md`, *Nog na te gaan*).
 
-    - Zoek op pro.g-o.be of er nieuwe versies zijn en vergelijk de doelen wiskunde.
+    - Zoek op pro.g-o.be of er nieuwe versies zijn en vergelijk de doelen wiskunde. De versies "wijzigingen" vragen een GO!-login: heb je die niet, meld dan welke je niet kon lezen.
     - Werk `Ontwerp/koepels.md` bij, met de links en de datum.
 
 - id: koepel-go-richtingen
   plan: "Koepels"
   titel: "Richtingen die alleen GO! heeft in koepels.yaml"
   tekst: |
-    Elektronicatechnieken, Binnenvaarttechnieken en Maritieme technieken staan nog niet in `Handboeken/koepels.yaml`.
+    Elektronicatechnieken (3de graad), en Binnenvaarttechnieken en Maritieme technieken dek en motoren (2de en 3de graad) staan nog niet in `Handboeken/koepels.yaml`.
 
     - Zoek het leerplan, de uren en de clusters wiskunde op, met de bron.
     - Voeg ze toe zoals de andere richtingen van GO! D/A, en werk `Ontwerp/koepels.md` bij.
