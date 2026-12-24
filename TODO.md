@@ -243,3 +243,21 @@ Maak er irritant veel, gevarieerd in moeilijkheid en zet ze bij elkaar per hoofd
   7. Keuzehoofdstukken staan er altijd in: De cirkel, Grafen, Rationale functies in pakket 3 (KOV) en goniometrie in pakket 5. Is een optie per school nodig? En de Extra's van D/A (afgeleiden, discriminant): wel of niet?
   8. Omtrek, oppervlakte en volume staan er alleen in D/A, omdat Gelijkvormigheid daar naar het formularium verwijst. Ook in de doorstroom?
 
+## Extra studiemateriaal
+
+Beslist op 24 dec 2026. Het materiaal laat leerlingen later terughalen wat ze leerden, geeft snel feedback en toont de leerkracht wat fout loopt (zie `Ontwerp/ideale-cursus.md`, deel 2). Eerst van elke soort een proef op één cursus, Functies (2de graad), en een leerkracht die ze uitprobeert. Pas daarna taakjes voor de andere cursussen in `taken.yaml`.
+
+- **Lesstarters:** vier korte vragen per les (vorige les, vorige week, vorige maand, voorkennis), om te projecteren.
+- **Instaptest per hoofdstuk:** acht vragen over de voorkennis, met per fout een herhaalblad van één bladzijde.
+- **Online oefenen met uitleg bij de fout:** alleen een test, bij Natuurwetenschappen (2de graad, KOV, pakket 5), zonder login en zonder gegevens van leerlingen.
+- **Denkvragen:** meerkeuzevragen waarbij elk fout antwoord een denkfout verraadt, met A/B/C/D-kaartjes.
+- **Afbouwbladen:** een volledig voorbeeld, dan half ingevuld, dan zelf.
+- **Toetsen in twee gelijkwaardige reeksen**, met verbetersleutel en foutenanalyse. Te beslissen door het team: waar ze staan, want leerlingen mogen ze niet kunnen vinden.
+
+## Fysica
+
+Beslist op 24 dec 2026: handboeken fysica zoals die van wiskunde, met dezelfde opmaak, bank en site, in een eigen map `Fysica/`. Veel eigen tekeningen: zachte, ingekleurde lijntekeningen die deels echt lijken, maar vooral getekend. Volgorde: leerplannen en indeling, ontwerpregels en tekenstijl, één proefhoofdstuk, nalezen door een leerkracht fysica. Pas daarna taakjes per hoofdstuk.
+
+## Chemie
+
+Beslist op 24 dec 2026: handboeken chemie zoals die van wiskunde, met dezelfde opmaak, bank en site, in een eigen map `Chemie/`. Veel eigen tekeningen, in de tekenstijl van fysica, en veel actualiteit in aparte dossiers met bron en datum. Zelfde volgorde als bij Fysica.

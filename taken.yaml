@@ -173,3 +173,181 @@
 
     - Voeg een doorloop toe: een klas maken, het rek vullen, de link openen zonder account, een datum in de toekomst toont een slotje.
     - Wijzig de site zelf niet: vind je een fout, meld ze in de pull request.
+
+# Extra studiemateriaal, Fysica en Chemie (24 dec 2026). Van elke soort eerst een proef: de taakjes voor de andere
+# cursussen komen erbij als de proef goedgekeurd is.
+
+- id: lesstarters-proef
+  plan: "Extra studiemateriaal"
+  titel: "Lesstarters: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Een lesstarter is één scherm met vier korte vragen voor de eerste vijf minuten van de les, zonder boek: één uit de vorige les, één van een week geleden, één van een maand geleden en één over voorkennis die vandaag nodig is. Op het tweede scherm staan de antwoorden.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/lesstarters/`, met een README, één YAML-bron en een script dat er een PDF van maakt (liggend, 16:9, leesbaar achteraan in de klas, in de stijl van `Opmaak/opmaak.tex`).
+    - Volg de lessen van `Studiewijzers/lestijden.yaml` en de jaarverdeling: een vraag gaat nooit over leerstof die nog niet gezien is.
+    - Verwijs waar het kan met het `id` naar een oefening uit de bank (lees eerst `Handboeken/2de graad/cursussen/Functies/`); schrijf anders een eigen vraag. Elke vraag is in ongeveer een minuut op te lossen.
+    - Maak de lesstarters voor alle lessen van Functies, pakket 4. Reken elk antwoord na.
+    - Bekijk elke pagina echt, en zet een paar beelden in de pull request.
+
+- id: instaptest-proef
+  plan: "Extra studiemateriaal"
+  titel: "Instaptest en herhaalbladen: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Een instaptest toont vóór een hoofdstuk welke voorkennis ontbreekt: acht vragen, een kwartier, geen punten. Bij elke vraag hoort een herhaalblad.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/instaptesten/`, met een README, een YAML-bron en een script voor de PDF's (test, antwoorden, herhaalbladen).
+    - Maak voor elk van de vier hoofdstukken van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4) één test over de voorkennis, niet over de nieuwe leerstof. De Start van het hoofdstuk toont welke voorkennis nodig is.
+    - De antwoorden hebben een tabel zoals *Fout? Herhaal*: welke fout, welk herhaalblad.
+    - Een herhaalblad is één bladzijde: de kern in enkele regels, een uitgewerkt voorbeeld, zes oefeningen van makkelijk naar gewoon, en de antwoorden omgekeerd onderaan. Hoofdstukken delen een herhaalblad waar dat kan.
+    - Eigen opgaven, elk antwoord nagerekend, elke pagina bekeken.
+
+- id: online-test-site
+  plan: "Extra studiemateriaal"
+  titel: "Online oefenen (test): een oefenpagina voor Natuurwetenschappen (2de graad)"
+  tekst: |
+    Een test bij één richting: Natuurwetenschappen, 2de graad, KOV, pakket 5. Een leerling kiest een hoofdstuk, krijgt oefeningen uit de bank en ziet meteen of het klopt.
+
+    - Bouw voort op wat er is: `Website/maak-site.py`, `Website/assets/oefen.js` en `Website/README.md`. Maak geen tweede nakijkmotor.
+    - Neem vijf cursussen: Reële getallen, Eerstegraadsvergelijkingen, Functies, Stelsels en Driehoeksmeting. Gebruik alleen deelvragen met `nakijken`, en alleen wat pakket 5 ziet (`pakketten:`).
+    - Na een fout: eerst de uitleg uit `fouten` als die er is, dan een nieuwe poging, en pas daarna het antwoord.
+    - Bied ook een reeks *Door elkaar* aan, met vragen uit verschillende hoofdstukken.
+    - Geen login, geen gegevens naar een server, geen externe scripts, geen punten of badges. De voortgang blijft in de browser van de leerling.
+    - Test met `Website/test-nakijken.py` en bekijk de pagina op gsm-breedte. Niet uitrollen: dat doet het team.
+
+- id: online-fouten
+  plan: "Extra studiemateriaal"
+  titel: "{cursus}, {hoofdstuk}: uitleg bij typische fouten (online test)"
+  per: hoofdstuk
+  graad: 2
+  bundel: true
+  cursussen: ["Reële getallen", "Eerstegraadsvergelijkingen", "Functies", "Stelsels", "Driehoeksmeting"]
+  tekst: |
+    Voor de online test bij Natuurwetenschappen (2de graad, pakket 5): een leerling die een typische fout maakt, krijgt meteen uitleg die bij die fout past. De bron: `{map}/oefeningen/{bestand}.yaml` en `{map}/oefenbundel/{bestand}.yaml`.
+
+    - Voeg het veld `fouten` toe bij minstens dertig deelvragen met `nakijken` die pakket 5 ziet, verspreid over het hoofdstuk. Het schema staat in *Oefeningenbank voor online* in `Ontwerp/ontwerpregels.md`.
+    - Vertrek van echte denkfouten (een teken vergeten, bewerkingen omgekeerd, grootheden verwisseld) en bereken met een script welk fout antwoord daaruit komt. Geen willekeurige foute getallen.
+    - De uitleg is één of twee zinnen: wat er waarschijnlijk misliep en wat de leerling opnieuw bekijkt. Verklap het antwoord niet.
+    - Een fout antwoord mag nooit gelijk zijn aan het juiste, ook niet binnen `tol`.
+    - Opgaven, antwoorden en ids blijven zoals ze zijn. Klaar als `python Opmaak/controleer-bank.py "{cursus}"` 0 fouten geeft.
+
+- id: denkvragen-proef
+  plan: "Extra studiemateriaal"
+  titel: "Denkvragen met A/B/C/D-kaartjes: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Een denkvraag is een meerkeuzevraag over één begrip, waarbij elk fout antwoord een andere denkfout verraadt. De klas steekt tegelijk een kaartje op, en de leerkracht ziet in een minuut wat ze denkt.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/denkvragen/`: een README, een YAML-bron en een script voor drie PDF's: de vragen om te projecteren (één per scherm), een blad met A/B/C/D-kaartjes om af te drukken, en de leerkrachtenversie.
+    - Gebruik voor de vragen de velden van de bank (`nakijken: keuze`, `fouten`), zodat ze later ook online kunnen.
+    - Maak per hoofdstuk van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4) acht vragen: vier antwoorden, precies één juist, weinig rekenwerk, waar het kan met een grafiek.
+    - De leerkrachtenversie zegt per fout antwoord welke denkfout erachter zit en wat je dan doet: een tegenvoorbeeld, een tekening of een vervolgvraag.
+    - Kijk na dat je niet door een foute redenering toch bij het juiste antwoord uitkomt.
+
+- id: afbouw-proef
+  plan: "Extra studiemateriaal"
+  titel: "Afbouwbladen: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Een afbouwblad helpt wie vastloopt bij een werkwijze: van een volledig voorbeeld naar zelf doen.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/afbouwbladen/`, met een README, een bron per blad en een script voor de PDF's.
+    - Eén blad is hoogstens twee bladzijden over één werkwijze: een volledig uitgewerkt voorbeeld, een tweede waarin de laatste stap ontbreekt, een derde waarin meer stappen ontbreken, en dan drie oefeningen zonder hulp. De antwoorden staan apart.
+    - De stappen heten en staan zoals in het handboek. De opgaven lijken op elkaar, zodat alleen de hulp verdwijnt.
+    - Maak de bladen voor de belangrijkste werkwijzen van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4), twee of drie per hoofdstuk.
+    - Laat genoeg plaats om te schrijven. Reken alles na en bekijk elke pagina.
+
+- id: toetsen-proef
+  plan: "Extra studiemateriaal"
+  titel: "Toetsen in twee reeksen: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Twee gelijkwaardige toetsen (A en B) per hoofdstuk, met een verbetersleutel en een foutenanalyse waarmee de leerling na de toets verder werkt.
+
+    - **Toetsen horen niet in de publieke repo**: leerlingen zouden ze vinden. Zet in de pull request alleen het formaat, het script en een kort voorbeeld met opgaven die geen toets worden. Vraag het team vóór je begint waar de echte toetsen komen, en hoe je ze bezorgt.
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/toetsen/`, met een README.
+    - Maak een toets A en B voor hoofdstuk 1 en 2 van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4), voor één lesuur. Vraag per vraag hetzelfde doel en dezelfde moeilijkheid in A en B, met andere getallen en contexten.
+    - Zet er een tabel bij: per vraag het leerplandoel (alleen het nummer), de punten en het soort vraag (kennen, toepassen, inzicht).
+    - De verbetersleutel geeft punten per stap en zegt wat je doet met een rekenfout die doorloopt.
+    - De foutenanalyse is één bladzijde voor de leerling: waar verloor ik punten, wat voor fout was het, en welke oefeningen uit het boek maak ik nu opnieuw.
+
+- id: fysica-indeling
+  plan: "Fysica"
+  titel: "Fysica, stap 1: leerplannen en indeling in handboeken"
+  tekst: |
+    Zoek uit wat er nodig is voor fysica in de 2de en 3de graad, en stel een indeling voor zoals die van wiskunde (`Handboeken/README.md` en `Ontwerp/koepels.md` zijn het voorbeeld).
+
+    - Zoek de geldende leerplannen van KOV en GO! per finaliteit en graad, met de versie, de link en de datum waarop je ze las. Kijk ook na welke richtingen fysica als apart vak hebben en welke het samen met andere wetenschappen krijgen.
+    - Maak `Fysica/README.md`: welke pakketten, welke richtingen en uren, welke handboeken per pakket, en in welk jaar. Noem bij elk handboek de nummers van de leerplandoelen; neem geen leerplantekst over.
+    - Toon de wiskunde die een hoofdstuk nodig heeft, en of die op dat moment al gezien is.
+    - Zet bij twijfel een vraag voor het team, met jouw voorstel. Nog geen hoofdstukken schrijven.
+
+- id: fysica-ontwerpregels
+  plan: "Fysica"
+  titel: "Fysica, stap 2: ontwerpregels"
+  tekst: |
+    Neem dit pas als stap 1 van Fysica in `main` staat. Schrijf `Fysica/ontwerpregels.md`: alleen wat verschilt van `Ontwerp/ontwerpregels.md`, met een verwijzing voor de rest.
+
+    - Hoe een begrip begint: met een waarneming of een proef, eerst voorspellen, dan kijken, dan verklaren.
+    - Vaste stappen voor een vraagstuk: schets met krachten, gegeven en gevraagd, formule, invullen met eenheden, en nagaan of het antwoord kan.
+    - Notaties: grootheden, eenheden, vectoren en beduidende cijfers, in overeenstemming met de handboeken wiskunde (Vectoren).
+    - Hoe typische misvattingen aan bod komen (bv. *een beweging heeft altijd een kracht nodig*), en hoe een proef beschreven wordt.
+    - Leg vast wat de gedeelde opmaak (`Opmaak/`) en de bank mist voor fysica, met een voorstel. Pas de gedeelde bestanden nog niet aan: de handboeken wiskunde hangen eraan.
+
+- id: fysica-proef
+  plan: "Fysica"
+  titel: "Fysica, stap 3: een proefhoofdstuk"
+  tekst: |
+    Neem dit pas als stap 1 en 2 van Fysica en de tekenstijl (taakje `fysica-tekenstijl`) in `main` staan. Voorstel voor het onderwerp: krachten en evenwicht in de 2de graad, want daar horen veel tekeningen bij. Wijkt de indeling daarvan af, volg dan de indeling.
+
+    - Volg `Fysica/ontwerpregels.md` en de indeling in `Fysica/README.md`, met een handboek-, leerkrachten- en zelfstudieversie en de oefeningen in de bank.
+    - Werk in één bron onder `Fysica/`, en verander niets aan de handboeken wiskunde.
+    - Alle tekeningen zijn eigen werk, in de vastgelegde stijl. Teken na wat er in het echt gebeurt, niet wat in een ander handboek staat.
+    - Reken elk antwoord na, met eenheden en beduidende cijfers. Zoek elke waarde uit de werkelijkheid op, met de bron in de pull request.
+    - Zet bij elke proef de veiligheidsafspraken, en meld dat een leerkracht fysica ze moet nakijken.
+    - Bouw de PDF en bekijk elke pagina.
+
+- id: chemie-indeling
+  plan: "Chemie"
+  titel: "Chemie, stap 1: leerplannen en indeling in handboeken"
+  tekst: |
+    Zoek uit wat er nodig is voor chemie in de 2de en 3de graad, en stel een indeling voor zoals die van wiskunde (`Handboeken/README.md` en `Ontwerp/koepels.md` zijn het voorbeeld).
+
+    - Zoek de geldende leerplannen van KOV en GO! per finaliteit en graad, met de versie, de link en de datum waarop je ze las. Kijk ook na welke richtingen chemie als apart vak hebben en welke het samen met andere wetenschappen krijgen.
+    - Maak `Chemie/README.md`: welke pakketten, welke richtingen en uren, welke handboeken per pakket, en in welk jaar. Noem bij elk handboek de nummers van de leerplandoelen; neem geen leerplantekst over.
+    - Toon de wiskunde die een hoofdstuk nodig heeft, en of die op dat moment al gezien is.
+    - Zet bij twijfel een vraag voor het team, met jouw voorstel. Nog geen hoofdstukken schrijven.
+
+- id: chemie-ontwerpregels
+  plan: "Chemie"
+  titel: "Chemie, stap 2: ontwerpregels"
+  tekst: |
+    Neem dit pas als stap 1 van Chemie in `main` staat. Schrijf `Chemie/ontwerpregels.md`: alleen wat verschilt van `Ontwerp/ontwerpregels.md`, met een verwijzing voor de rest.
+
+    - De drie niveaus samen, telkens in deze volgorde: wat je ziet, wat de deeltjes doen, en hoe je het in symbolen schrijft. De tekeningen tonen ze naast elkaar.
+    - **Actualiteit in aparte dossiers** van één of twee bladzijden, los van de kern, zodat je ze kunt vervangen. Elk dossier heeft een bron, een datum en een vraag die de chemie van het hoofdstuk gebruikt. Mogelijke onderwerpen: PFAS, batterijen, waterstof, geneesmiddelen, stikstof, plastic.
+    - Een dossier geeft feiten en verschillende standpunten, geen reclame en geen paniek.
+    - Notaties: formules, reactievergelijkingen, naamgeving, eenheden en gevarensymbolen, en hoe een proef met haar veiligheid beschreven wordt.
+    - Leg vast wat de gedeelde opmaak (`Opmaak/`) en de bank mist voor chemie, met een voorstel. Pas de gedeelde bestanden nog niet aan: de handboeken wiskunde hangen eraan.
+
+- id: chemie-proef
+  plan: "Chemie"
+  titel: "Chemie, stap 3: een proefhoofdstuk"
+  tekst: |
+    Neem dit pas als stap 1 en 2 van Chemie en de tekenstijl (taakje `fysica-tekenstijl`) in `main` staan. Voorstel voor het onderwerp: chemische reacties en deeltjes in de 2de graad, met één dossier over de actualiteit. Wijkt de indeling daarvan af, volg dan de indeling.
+
+    - Volg `Chemie/ontwerpregels.md` en de indeling in `Chemie/README.md`, met een handboek-, leerkrachten- en zelfstudieversie en de oefeningen in de bank.
+    - Werk in één bron onder `Chemie/`, en verander niets aan de handboeken wiskunde.
+    - Alle tekeningen zijn eigen werk, in de vastgelegde stijl. Teken na wat er in het echt gebeurt, niet wat in een ander handboek staat.
+    - Reken elk antwoord na, met eenheden en beduidende cijfers. Zoek elke waarde uit de werkelijkheid op, met de bron in de pull request.
+    - Zet bij elke proef de veiligheidsafspraken, en meld dat een leerkracht chemie ze moet nakijken.
+    - Bouw de PDF en bekijk elke pagina.
+
+- id: fysica-tekenstijl
+  plan: "Fysica"
+  titel: "Fysica en Chemie: de tekenstijl, met tien voorbeelden"
+  tekst: |
+    Leg de tekenstijl vast voor Fysica en Chemie. Dit kan meteen, naast stap 1. De stijl: zachte, ingekleurde lijntekeningen die deels echt lijken, maar vooral getekend zijn.
+
+    - Dunne, donkere lijnen met daarbinnen zachte kleuren en een licht verloop dat volume geeft: een oranje blok, een metalen katrol, een lichtgeel hellend vlak, een beige gearceerde rand als muur of plafond. Een witte achtergrond, geen schaduw op de pagina, cursieve letters voor de grootheden, en (a), (b), (c) onder deeltekeningen.
+    - Schrijf een kleine bibliotheek van herbruikbare onderdelen (in TikZ, tenzij je goed uitlegt waarom iets anders beter is). Fysica: blok, bol, katrol, touw, veer, dynamometer, hellend vlak, karretje, krachtpijl. Chemie: beker, erlenmeyer, maatcilinder, buret, brander, deeltjes in drie toestanden.
+    - Maak er tien voorbeelden mee, zes voor fysica en vier voor chemie, op één overzichtsblad.
+    - Kijk na dat ze leesbaar blijven in grijs op een schoolkopie en klein (6 cm breed), en dat kleur nooit de enige aanduiding is.
+    - Alles is eigen werk: teken geen figuur na uit een bestaand handboek, en gebruik geen beeldgenerator.
+    - Zet het in `Ontwerp/tekenstijl/`, met een README. Het team keurt de stijl goed vóór er hoofdstukken komen.
