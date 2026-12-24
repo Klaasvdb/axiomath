@@ -2,6 +2,10 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 24 dec 2026
+
+- **Oefenbundel van Functies en verandering (3de graad D/A, pakket 5-8)** (werkplan, "Oefeningenbundels per handboek voorzien"), 24 dec 2026: 488 deelvragen in pakket 5 en 7, 648 in pakket 6 en 645 in pakket 8 in `cursussen/Functies en verandering/oefenbundel/` (pakket 6: 230/162/149 en Gemengd 107; niveau 295/299/54), in het schema voor online, met `nakijken` bij 656 van de 741 deelvragen en 49 `fouten` met uitleg. Eigen contexten per pakket (melkkoeltank, friteuse, rollator; chape, accu, server; porseleinoven, polarisatiefilter; bioreactor, reagens, tablet). Daarmee heeft elke cursus een oefenbundel, behalve Kernvaardigheden (die is al drill). *Opmaak:* de schatting van de hoogte van een bundeloefening (`Opmaak/oefenbundel.py`) telt nu ook de gedeelde keuzes onder de opgave en de figuurtjes in een reeks mee, zodat zo'n oefening niet meer over twee pagina's breekt. Dat geldt voor alle bundels; bij zes andere bleef het aantal pagina's gelijk
+
 ## 23 dec 2026
 
 - **Vectoren (2de graad D/A, pakket 7): tweede versie** (werkplan, "Dubbele finaliteit (D/A)"), 23 dec 2026: nagelopen tegen de ontwerpregels; `gen/` van pakket 1-5 blijft gelijk. De onderdelen beginnen met een vraag. Bij de rollenbaan staat nu dat een stopper de 104 N tegenhoudt als de kist stil ligt, en dat de klap groter is als ze ertegen rolt. `h2-o36` vergelijkt met een minder steil dak, niet met een plat dak. Geen rekenfouten gevonden (167 gelijkheden nagerekend met een script), `controleer-bank.py`: 0 fouten. Voor een vakleerkracht: de hijsgegevens (werklast en hoek van de stroppen). Daarmee hebben alle D/A-handboeken een tweede versie, behalve Kernvaardigheden (een apart punt)
