@@ -220,9 +220,11 @@ MODULES_DA3 = [
     ("Analyse/Exponentiële en logaritmische functies", "exponentieel-logaritmisch", "5678", "5de jaar"),
     ("Analyse/Tweedegraadsfuncties", "g2-tweedegraads", "68", "5de jaar"),
     ("Meetkunde/Vectoren", "g2-vectoren", "678", "5de jaar"),
+    ("Kernvaardigheden 5de jaar", "kernvaardigheden-5", "5678", "5de jaar"),
     ("Analyse/Goniometrische functies", "goniometrische-functies", "5678", "6de jaar"),
     ("Data en onzekerheid/Kansrekenen", "kansrekenen", "5678", "6de jaar"),
     ("Data en onzekerheid/Statistiek", "statistiek", "5678", "6de jaar"),
+    ("Kernvaardigheden 6de jaar", "kernvaardigheden-6", "5678", "6de jaar"),
 ]
 HANDBOEKEN_DA3 = [(p, m, n, None) for p in PAKKETTEN_DA3 for m, n, in_, _ in MODULES_DA3 if p.split()[0] in in_]
 
@@ -253,10 +255,10 @@ MODULES_DA2["7"] = MODULES_DA2["6"][:8] + ["Meetkunde/Vectoren"] + MODULES_DA2["
 MOTIEF_2 = {m: n for m, n, _ in MODULES_2}
 HANDBOEKEN_DA2 = [(p, m, MOTIEF_2[m], None) for p in PAKKETTEN_DA2 for m in MODULES_DA2[p.split()[0]]]
 
-# Arbeidsmarktfinaliteit: alleen de 2de graad, één handboek, gemaakt op aanvraag (de site vraagt wie interesse heeft).
+# Arbeidsmarktfinaliteit: alleen de 2de graad, één handboek, gemaakt op aanvraag (eerste versie sinds 15 dec 2026).
 PAKKETTEN_A2 = {
     "8 Arbeidsmarktfinaliteit (A)": {
-        "finaliteit": "A", "leerplan": "II-Wis-a", "op_aanvraag": True,
+        "finaliteit": "A", "leerplan": "II-Wis-a",
         "richtingen": "alle richtingen van de arbeidsmarktfinaliteit",
         "uren": "2 uur per week",
     },

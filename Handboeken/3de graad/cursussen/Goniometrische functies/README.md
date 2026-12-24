@@ -1,6 +1,6 @@
 # Goniometrische functies: bron voor alle pakketten
 
-De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Goniometrische functies, voor pakket 1 tot 4 (doorstroom) en 5 tot 8 (dubbele finaliteit, D/A) van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026) voor pakket 1-4 en eerste versie (8 december 2026) voor pakket 5-8, nog na te lezen door een leerkracht.
+De hoofdstukken (`hoofdstukken/`), de oefeningenbank (`oefeningen/`) en `notatie.tex` van de cursus Goniometrische functies, voor pakket 1 tot 4 (doorstroom) en 5 tot 8 (dubbele finaliteit, D/A) van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md). Wat maar voor sommige pakketten geldt, staat in `\alleenvoor` en in het veld `pakketten:` van de oefeningen (zie "Eén bron per cursus" in [Opmaak/README.md](<../../../../Opmaak/README.md>)). Alle opgaven, contexten en figuren zijn eigen werk. Status: tweede versie (2 december 2026 voor pakket 1-4, 23 december 2026 voor pakket 5-8), nog na te lezen door een leerkracht.
 
 | Hoofdstuk | Bestand | Pakket 1 en 2 | Pakket 3 | Pakket 4 | Pakket 5-8 (D/A) |
 |---|---|---|---|---|---|
@@ -18,6 +18,8 @@ De afstemming op de leerplannen en de verschillen per pakket staan in de README 
 - [pakket 5 (D/A Basis)](<../../5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Analyse/Goniometrische functies/README.md>), [6 (D/A B+S)](<../../6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Analyse/Goniometrische functies/README.md>), [7 (D/A B+S')](<../../7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Analyse/Goniometrische functies/README.md>) en [8 (D/A B+S'')](<../../8 Biotechnologische en chemische technieken (D-A B+S'')/Analyse/Goniometrische functies/README.md>): de keuzes voor D/A staan hieronder, in *Dubbele finaliteit*.
 
 Eigen macro's in `notatie.tex`: `\rooster` en `\roosterleeg` (assenstelsel met rooster; de getallen van `\rooster` staan sinds de tweede versie op een witte achtergrond in een voorgrondlaag, zodat een kromme ze niet doorkruist), `\kromme`, `\vol`, `\open`, `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij`, `\tekentabel`, `\bgsin`, `\bgcos`, `\bgtan`, `\Z` en `\eenheidscirkel`.
+
+**Velden voor online in het handboek** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, met dezelfde labels als de oefenbundel, ook elke variant per pakket, en `sectie` als ze bij één sectie hoort (70 van de 333; alleen in hoofdstuk 1: in hoofdstuk 2, 3 en 4 verschilt de nummering van de secties per pakket). 595 van de 1158 deelvragen met een antwoord hebben `nakijken`: exacte waarden van sinus, cosinus en tangens als getal (een irrationale waarde met een tolerantie van 0,001, zoals in de oefenbundel), hoeken in graden met `eenheid: °` en in radialen zoals de opgave vraagt, amplitude, periode, faseverschuiving en evenwichtslijn elk als getal, de oplossingen in een interval met `volgorde: vrij`, meerdere waarden als `getallen` in de volgorde van de vraag, afgeronde waarden en grootheden in een context met een tolerantie en een eenheid, een voorschrift als uitdrukking (alleen als de gegevens of de grafiek het vastleggen; `vorm: uitgewerkt` bij *werk uit*), en waar of niet waar (ook bij een grafiek). 386 zijn met een script uit het antwoord van het boek gehaald en nagelezen, 209 met de hand (208 nieuw, 1 verbeterd: `vorm: uitgewerkt`), alle herrekend in Python (de oplossingen in een interval met een numerieke zoektocht naar alle nulpunten). 32 voorstellen zijn geschrapt: herschrijf- en vereenvoudigvragen die de opgave zelf zouden goedkeuren, antwoorden die in de opgave staan, een periode waarvoor elk veelvoud juist is, een parameter die van de vorm van het model afhangt, en algemene oplossingen met $k \in \Z$. Zonder `nakijken` blijven de algemene oplossingen met $k \in \Z$, voorschriften waarvan de opgave de vorm niet vastlegt, identiteiten en bewijzen, schetsen, tekentabellen en intervallen, en de antwoorden in woorden. Het boek verandert er niet door.
 
 ## Tweede versie (2 dec 2026)
 
@@ -43,6 +45,8 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 ## Oefenbundel
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 357 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (alleen in hoofdstuk 1: in de andere verschilt de nummering van de secties per pakket); 415 van de 1232 deelvragen hebben `nakijken` (een getal, ook in graden of afgerond met een tolerantie, een punt als `getallen`, een voorschrift als uitdrukking, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven de algemene oplossingen met $k \in \Z$ (het schema heeft daar nog geen soort voor), de intervallen, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | 1 en 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|
@@ -79,7 +83,7 @@ Na te kijken door een leerkracht:
 
 ## Dubbele finaliteit (pakket 5-8)
 
-Status: eerste versie (8 dec 2026), nog na te lezen door een leerkracht. Leerplan: LPD 11-12 in pakket 6, 7 en 8 (III-WisS-da, III-WisS'-da, III-WisS''-da); keuzedoelen K1-K2 in pakket 5 (III-Wis-da), waar het hele handboek een keuze is. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
+Status: tweede versie (23 dec 2026: nagelopen tegen de ontwerpregels, nagerekend, gebouwd met GO!, het handboek bekeken; wat veranderd is, staat in `DONE.md`), nog na te lezen door een leerkracht. Leerplan: LPD 11-12 in pakket 6, 7 en 8 (III-WisS-da, III-WisS'-da, III-WisS''-da); keuzedoelen K1-K2 in pakket 5 (III-Wis-da), waar het hele handboek een keuze is. Pakket 1-4 veranderden daarbij niet: na het werk geven ze dezelfde `gen/`-bestanden als ervoor.
 
 | Hoofdstuk | Secties | Voorbeelden | Oefeningen per pakket (start, kort, opdrachten, test) |
 |---|---|---|---|
@@ -101,12 +105,12 @@ Elk hoofdstuk houdt het Probleem van pakket 1 (de windturbine, de daglengte in B
 
 ### Na te kijken
 
-- **Tekst en niveau:** eerste versie, door een leerkracht D/A na te lezen, vooral het tempo van hoofdstuk 2 (het neemt de hele algemene sinusfunctie van Basis over) en of de cosinus daar mag blijven.
+- **Tekst en niveau:** tweede versie, door een leerkracht D/A na te lezen, vooral het tempo van hoofdstuk 2 (het neemt de hele algemene sinusfunctie van Basis over) en of de cosinus daar mag blijven.
 - **ICT-instructies:** de stappen voor GeoGebra en TI-84 (snijpunt, rekenblad, STAT PLOT) zijn niet in de software getest.
 - **Gegevens uit de praktijk, door een vakleerkracht na te kijken:** de zuiger als zuivere sinus (de drijfstang is verwaarloosd, `h3-o43`); de slinger met $T = 2\pi\sqrt{L/g}$, alleen voor kleine hoeken (praktijkopdracht 7); de RCF van een centrifuge als $\frac{r\omega^2}{9{,}81}$ (`h1-o36`); het getij als zuivere sinus met een periode van 12,4 uur (`h4-praktijk` in 5); de bloeddruk als sinus (`h4-o32`); de lichaamstemperatuur en het dag-nachtritme (`h3-o46`, `h4-o47`); de slijpschijf (80 m/s, `h1-o32`) en de tandartsboor (300 000 toeren per minuut, `h1-o35`).
 - **Leerkrachtenversie met GO!:** voor D/A K2 en LPD 12 is er (nog) geen GO!-doel gekoppeld; de noot toont dan het KOV-doel (melding van `maak-pdf.py`).
 - **Bladspiegel:** halve pagina's aan het einde van een sectie (een sectie begint op een nieuwe pagina), vooral de laatste korte oefening voor *Verwante hoeken* en de pagina's voor *Vergelijkingen in een context* en de Extra. Eén Overfull van 0,6 pt op de titelpagina.
-- **Niet gedaan:** feedback van axiomath.be is niet opgehaald; de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (zie *Oefenbundel*).
+- **Niet gedaan:** de feedback op axiomath.be (12 opmerkingen op 23 dec 2026, over pakket 1 en 4) was al verwerkt; de afdruk en het gebruik in de klas zijn niet getest. De oefenbundel kwam later (zie *Oefenbundel*).
 
 ### Controle
 

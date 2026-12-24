@@ -6,9 +6,9 @@ Handboek voor pakket 6 (D/A Basis, dubbele finaliteit) van de 2de graad, leerpla
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | LPD 19 | eerste versie, nog na te lezen |
-| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | LPD 20 | eerste versie, nog na te lezen |
-| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | LPD 20 en 2, met 19 bij de tarieven | eerste versie, nog na te lezen |
+| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | LPD 19 | tweede versie, nog na te lezen |
+| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | LPD 20 | tweede versie, nog na te lezen |
+| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | LPD 20 en 2, met 19 bij de tarieven | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: een vergelijking met twee onbekenden en haar rechte, het snijpunt van twee rechten, een afgelezen benadering (H1); substitutie, met gelijkstellen als eenvoudigste geval (H2); mengsels, procenten en twee tarieven (H3). Anders dan in pakket 1: combinatie en stelsels zonder oplossing of met oneindig veel oplossingen zijn een korte Extra; geen haakjes of breuken in de vergelijkingen, geen getallenraadsels, beweging of hoeken. Extra: het snijpunt met GeoGebra, een grafische rekenmachine of een rekenblad, en rekeningen controleren met een rekenblad. Eigen problemen: een restaurant dat 80 gasten verdeelt over 12 ronde en vierkante tafels (H1), de prijs van handschoenen en handgel uit twee rekeningen van een woonzorgcentrum (H2) en een mengsel voor roomijs met 8 % vet (H3).
 

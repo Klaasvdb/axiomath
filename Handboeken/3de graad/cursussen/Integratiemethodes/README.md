@@ -12,6 +12,8 @@ Aantallen in het boek (Start, korte oefeningen, opdrachten, Koppel, test): H1 2,
 
 Eigen macro's in `notatie.tex`: zie de README van pakket 4. Vier prenten (ton, hangbrug, vaas, fiets), met de bron in `afbeeldingen/prenten/README.md`.
 
+**Velden voor online** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, met dezelfde labels als de oefenbundel, en `sectie` als ze bij één sectie hoort (102 van de 122). 145 van de 355 deelvragen met een antwoord hebben `nakijken`: een getal (exact, afgerond met een tolerantie of met een eenheid), een paar getallen, een uitdrukking (een ontbinding met `vorm: ontbonden`, een afgeleide, een functie met een beginvoorwaarde of met een parameter). 137 zijn met een script uit het antwoord van het boek gehaald en nagelezen, 8 met de hand. Zonder `nakijken` blijven de primitieven en onbepaalde integralen (op een constante na), het splitsen in partieelbreuken, op gelijke noemer zetten en het kwadraat afsplitsen (de opgave zelf zou ook goed zijn), antwoorden met twee soorten waarden (zoals een lengte en hoeveel langer), de antwoorden in woorden en de bewijzen. Het boek verandert er niet door.
+
 ## Tweede versie (2 dec 2026)
 
 Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 4 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van het handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel). Bestaande ids zijn ongewijzigd.
@@ -33,6 +35,8 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 ## Oefenbundel
 
 Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 119 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 158 van de 581 deelvragen hebben `nakijken` (een getal, een uitdrukking, een ontbinding met `vorm: ontbonden`, of waar of niet waar; een afgerond antwoord met een tolerantie). Die zijn met een script uit het antwoord van het boek gehaald; 42 ervan zijn daarna nog eens uit de opgave herrekend met SymPy, de rest is nagelezen. Zonder `nakijken` blijven vooral de primitieven (het schema kan nog niet nakijken op een constante na), het splitsen in partieelbreuken (de opgave zelf zou ook goed zijn), de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|

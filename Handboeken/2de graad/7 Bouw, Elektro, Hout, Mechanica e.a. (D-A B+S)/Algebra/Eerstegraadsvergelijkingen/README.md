@@ -6,8 +6,8 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Vergelijkingen en vraagstukken | `hoofdstukken/01-vergelijkingen.tex` | LPD 13 | eerste versie, nog na te lezen |
-| 2. Formules omvormen | `hoofdstukken/03-formules-omvormen.tex` | LPD 14 | eerste versie, nog na te lezen |
+| 1. Vergelijkingen en vraagstukken | `hoofdstukken/01-vergelijkingen.tex` | LPD 13 | tweede versie, nog na te lezen |
+| 2. Formules omvormen | `hoofdstukken/03-formules-omvormen.tex` | LPD 14 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: de balans en de rekenregels, herleiden tot $ax = b$, haakjes en breuken, strijdige en identieke vergelijkingen (H1); omvormen in één en twee stappen, met een breuk, de letter in de noemer en een kwadraat (H2). Anders dan in pakket 1: geen hoofdstuk over ongelijkheden en intervallen (het leerplan D/A lost ongelijkheden alleen grafisch op, bij Functies). Extra: prijzen met en zonder btw, het omslagpunt van twee prijzen, afronden in de goede richting, en een formule in een rekenblad. Eigen problemen: een factuur met onleesbare cijfers (H1) en de stroom van toestellen op één zekering (H2).
 

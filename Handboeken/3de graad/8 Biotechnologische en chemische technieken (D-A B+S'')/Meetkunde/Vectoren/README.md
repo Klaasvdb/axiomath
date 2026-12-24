@@ -6,8 +6,8 @@ Cursus voor pakket 8 (D/A B+S'', leerplan III-WisS''-da), volgens de [ontwerpreg
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met vectoren | `hoofdstukken/01-rekenen-met-vectoren.tex` | LPD 5 (coördinaten, som, verschil, veelvoud, resultante) | eerste versie, nog na te lezen |
-| 2. Norm en componenten | `hoofdstukken/02-norm-en-componenten.tex` | LPD 5 (norm, grootte en richtingshoek, ontbinden, evenwicht) | eerste versie, nog na te lezen |
+| 1. Rekenen met vectoren | `hoofdstukken/01-rekenen-met-vectoren.tex` | LPD 5 (coördinaten, som, verschil, veelvoud, resultante) | tweede versie, nog na te lezen |
+| 2. Norm en componenten | `hoofdstukken/02-norm-en-componenten.tex` | LPD 5 (norm, grootte en richtingshoek, ontbinden, evenwicht) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** een pipetteerrobot boven een plaat met 96 putjes, een meetboei die afdrijft op een rivier, tweedimensionale dunnelaagchromatografie (hoofdstuk 1); een centrifuge met vaste hoek, een staalnamefles in de stroming, een vat op een oprijplaat (hoofdstuk 2). De rest van de contexten komt uit de richtingen van de drie pakketten.
 

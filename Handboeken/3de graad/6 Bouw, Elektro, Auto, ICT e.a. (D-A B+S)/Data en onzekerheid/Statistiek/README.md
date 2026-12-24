@@ -6,9 +6,9 @@ Cursus voor pakket 6 (D/A B+S, leerplan III-WisS-da), volgens de [ontwerpregels]
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 20 en 21 | eerste versie (8 dec 2026), nog na te lezen |
-| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 22 en 23 | eerste versie (8 dec 2026), nog na te lezen |
-| 3. Extra: spreidingsdiagrammen | `hoofdstukken/03-spreidingsdiagrammen.tex` | Extra (KOV); leerstof voor GO! (STEM-richtingen, WD3_06.03) | eerste versie (8 dec 2026), nog na te lezen |
+| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 20 en 21 | tweede versie (23 dec 2026), nog na te lezen |
+| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 22 en 23 | tweede versie (23 dec 2026), nog na te lezen |
+| 3. Extra: spreidingsdiagrammen | `hoofdstukken/03-spreidingsdiagrammen.tex` | Extra (KOV); leerstof voor GO! (STEM-richtingen, WD3_06.03) | tweede versie (23 dec 2026), nog na te lezen |
 
 Hoofdstuk 1: populatie en steekproef, aselect kiezen met een rekenblad, vertekende steekproeven (selectiebias, vrijwilligers, non-respons, vraagstelling), samenhang en causaliteit (verborgen variabele, omgekeerde causaliteit, toeval, experiment met een controlegroep) en reclame kritisch lezen. Hoofdstuk 2: gemiddelde en standaardafwijking met ICT, van histogram naar kromme (kans is oppervlakte), de Gausskromme met top en buigpunten, de vuistregels 68-95-99,7, kansen met een rekenblad, GeoGebra of de TI-84 en of het normale model past. Geen voorschrift, geen bewijzen, geen `invNorm`: een gemiddelde zoeken gebeurt met proberen of de vuistregels. De $z$-score is een Extra aan het einde van 2.3. Hoofdstuk 3 (Extra): het spreidingsdiagram, de correlatiecoëfficiënt, de trendlijn met ICT, interpoleren en extrapoleren (Extra), en lineair, omgekeerd evenredig of kwadratisch verband. Het KOV-leerplan vraagt het niet: kies het als er tijd is, of als de praktijkvakken het nodig hebben. Voor GO! hoort het bij de leerstof van de STEM-richtingen (eigen doelen bij WD3_06.03): de noot voor de leerkracht zegt dat.
 

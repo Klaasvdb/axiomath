@@ -6,9 +6,9 @@ Handboek voor pakket 6 (D/A Basis, dubbele finaliteit) van de 2de graad, leerpla
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Van rationale naar reële getallen | `hoofdstukken/01-reele-getallen.tex` | LPD 5, 6 | eerste versie, nog na te lezen |
-| 2. Machten met gehele exponenten | `hoofdstukken/02-machten.tex` | LPD 7 | eerste versie, nog na te lezen |
-| 3. Vierkantswortels | `hoofdstukken/03-vierkantswortels.tex` | LPD 7 | eerste versie, nog na te lezen |
+| 1. Van rationale naar reële getallen | `hoofdstukken/01-reele-getallen.tex` | LPD 5, 6 | tweede versie, nog na te lezen |
+| 2. Machten met gehele exponenten | `hoofdstukken/02-machten.tex` | LPD 7 | tweede versie, nog na te lezen |
+| 3. Vierkantswortels | `hoofdstukken/03-vierkantswortels.tex` | LPD 7 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: decimale vormen van breuken, $\sqrt2$ en de reële getallen, ordenen en de absolute waarde (H1); machten met gehele exponenten, de rekenregels, de wetenschappelijke notatie, grootteorde en afronden (H2); de vierkantswortel, schatten, $x^2 = a$ en de regels voor een product en een quotiënt (H3). Anders dan in pakket 1: geen bewijs (dat $\sqrt2$ geen breuk is, wordt aanschouwelijk), geen omzetting van een repeterend decimaal getal naar een breuk, geen rekenregels met letters in lange uitdrukkingen, niet vereenvoudigen, optellen of de noemer wortelvrij maken. Extra: breuken en afronden in de praktijk, een tolerantie en de afwijking als absolute waarde, voorvoegsels (giga tot nano), de E-notatie op de rekenmachine, afronden naar boven of naar beneden, formules met een wortel, en vergroten en verkleinen.
 

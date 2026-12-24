@@ -27,6 +27,8 @@ Aantallen in het boek (Start, korte oefeningen, opdrachten, Koppel, test):
 | 2. Combinaties | 2, 10, 28, 2, 8 | 2, 10, 21, 1, 8 | 2, 10, 21, 1, 8 |
 | 3. Binomium | 2, 10, 26, 3, 7 | 2, 6, 16, 2, 6 | 2, 6, 16, 3, 6 |
 
+**Velden voor online in het handboek** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, met dezelfde labels als de oefenbundel, ook elke variant per pakket, en `sectie` als ze bij één sectie hoort (133 van de 152). 332 van de 387 deelvragen met een antwoord hebben `nakijken`: een aantal als exact getal (ook binomiaalcoëfficiënten, faculteiten, coëfficiënten en termen), meerdere aantallen of een rij van de driehoek van Pascal als `getallen` in de volgorde van de vraag, de waarden van een parameter met `volgorde: vrij`, een benadering met het binomium met een tolerantie, een vereenvoudiging in $n$ (`letter: n`) of een uitwerking met `vorm: uitgewerkt`, en waar of niet waar. 290 zijn met een script uit het antwoord van het boek gehaald en nagelezen, 42 met de hand (36 nieuwe, 6 verbeterd: `vorm: uitgewerkt` bij het verbeteren van een foute uitwerking, $a$ en $b$ van $a + b\sqrt2$ in plaats van de decimale waarde, een kleinere tolerantie bij $1{,}1^5$); alle getallen zijn herrekend in Python, de meeste door alle gevallen op te sommen. 5 voorstellen zijn geschrapt: een controle van een vorige deelvraag, twee opdrachten om alle mogelijkheden op te schrijven (het boek geeft alleen hun aantal), een vraag naar de combinatie in plaats van haar waarde en een herschrijfvraag die de opgave zelf zou goedkeuren. Zonder `nakijken` blijven de formules met het sommatieteken, uitwerkingen in twee letters, termen als $924a^6b^6$, antwoorden in woorden, de uitleg bij *waarom* en de bewijzen. Het boek verandert er niet door.
+
 ## Tweede versie (2 dec 2026)
 
 Herwerkt na een eerste controle: ontwerpregels, figuren, oefeningen nagerekend. Feedback van leerkrachten kon niet opgehaald worden (geen sleutel); wat in `verwerkt.yaml` staat, is behouden, net als de aanpassing van `h1-o16` en `h3-o10` van 1 dec 2026.
@@ -44,6 +46,8 @@ Herwerkt na een eerste controle: ontwerpregels, figuren, oefeningen nagerekend. 
 ## Oefenbundel
 
 Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 146 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 347 van de 615 deelvragen hebben `nakijken` (een getal, een uitdrukking, met `vorm: uitgewerkt` bij *werk uit*, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen; bij een antwoord als $\binom{9}{4} = 126$ rekent het script elke stap na. Zonder `nakijken` blijven de antwoorden in woorden, met meerdere getallen of met eigen notatie ($\Var{n}{k}$), en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 2 | Pakket 3 | Pakket 4 |
 |---|---|---|---|

@@ -20,6 +20,7 @@ Vrije, niet-commerciële handboeken wiskunde voor de 2de en 3de graad secundair 
 - `Ontwerp/`: ontwerpregels, `logo/`, `voorkanten/` (gedeeld door alle handboeken) en `omslagen/` (schilderijen).
 - `Website/`: voorbeeld van de online versie; `maak-site.py` leest de oefeningenbank van Integralen.
 - `Studiewijzers/`: per richting en koepel een graadoverzicht (kalender met vier semesters) en per hoofdstuk een studiewijzer les per les, uit `koepels.yaml`, de handboeken (`handboek.aux`) en `lestijden.yaml`. `python Studiewijzers/maak-studiewijzers.py`; de PDF's horen niet in git. Zie de README daar.
+- `Formularia/`: per graad, jaar en pakket een formularium (kernformules, liefst één bladzijde), uit `Formularia/<graad>/<jaar>.yaml` en de handboeken van het pakket in dat jaar. `python Formularia/maak-formularia.py` (`--controleer`, `--alleen`, `--zonder-uitleg`); de PDF's horen niet in git. Zie de README daar.
 - `Website/leerkrachten/`: de leerkrachtensite op axiomath.be (PHP en SQLite op Vimexx, zoals Puntmuts): lezen en feedback geven. `maak.py`, `test/test.py`, `uitrol.py`; zie de README daar. Uitrollen alleen met toestemming van de gebruiker.
 
 ## Bouwen

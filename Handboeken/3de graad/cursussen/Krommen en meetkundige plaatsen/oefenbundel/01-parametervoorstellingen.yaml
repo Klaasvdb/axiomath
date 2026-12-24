@@ -1,0 +1,1045 @@
+# Oefenbundel van het hoofdstuk Parametervoorstellingen (pakket 4).
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven zijn eigen werk; de antwoorden en elk nakijken zijn met een script (SymPy en NumPy) nagerekend.
+
+- id: b1-punt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Punten van een kromme
+  sectie: 1
+  tags: [punt berekenen]
+  opgave: |-
+    Bereken het punt van de kromme bij de gegeven $t$. Online geef je $x$ en dan $y$; rond af op twee decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = 2t + 3$, $y = t^2 - 1$; $t = -2$
+      antwoord: |-
+        $(-1, 3)$
+      nakijken: {getallen: [-1, 3]}
+    - opgave: |-
+        $x = t^3$, $y = 4 - t$; $t = 2$
+      antwoord: |-
+        $(8, 2)$
+      nakijken: {getallen: [8, 2]}
+    - opgave: |-
+        $x = 5\cos t$, $y = 2\sin t$; $t = \tfrac{\pi}{3}$
+      antwoord: |-
+        $\bigl(\tfrac52, \sqrt3\bigr) \approx (2{,}5;\ 1{,}73)$
+      nakijken: {getallen: [2.5, 1.7321], tol: 0.01}
+    - opgave: |-
+        $x = \tfrac1t$, $y = t^2 + t$; $t = -\tfrac12$
+      antwoord: |-
+        $(-2;\ -0{,}25)$
+      nakijken: {getallen: [-2, -0.25]}
+
+- id: b1-figuur
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Krommen herkennen
+  sectie: 1
+  tags: [kromme herkennen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{3mm}}c@{}}
+      \begin{tikzpicture}[scale=.4,font=\scriptsize]
+        \roosterleeg{-2}{1}{2}{-2}{1}{2}
+        \begin{scope}\clip (-2.5,-2.5) rectangle (2.5,2.5);\pkromme{-2.1}{2.1}{2-\t*\t}{\t}\end{scope}
+        \node at (0,-3.1) {figuur 1};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.4,font=\scriptsize]
+        \roosterleeg{-2}{1}{2}{-2}{1}{2}
+        \begin{scope}\clip (-2.5,-2.5) rectangle (2.5,2.5);\pkromme{0}{360}{2*cos(\t)}{sin(\t)}\end{scope}
+        \node at (0,-3.1) {figuur 2};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[scale=.4,font=\scriptsize]
+        \roosterleeg{-2}{1}{2}{-2}{1}{2}
+        \begin{scope}\clip (-2.5,-2.5) rectangle (2.5,2.5);\pkromme{-2.1}{2.1}{\t}{\t*\t-2}\end{scope}
+        \node at (0,-3.1) {figuur 3};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.4,font=\scriptsize]
+        \roosterleeg{-2}{1}{2}{-2}{1}{2}
+        \begin{scope}\clip (-2.5,-2.5) rectangle (2.5,2.5);\pkromme{0}{360}{cos(\t)}{2*sin(\t)}\end{scope}
+        \node at (0,-3.1) {figuur 4};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Welke figuur hoort bij de parametervoorstelling, met $t \in \R$? Elimineer de parameter of reken een paar punten uit.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = \cos t$, $y = 2\sin t$
+      antwoord: |-
+        (D) figuur 4: de ellips met halve assen 1 en 2
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = 2 - t^2$, $y = t$
+      antwoord: |-
+        (A) figuur 1: de parabool $x = 2 - y^2$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = t$, $y = t^2 - 2$
+      antwoord: |-
+        (C) figuur 3: de parabool $y = x^2 - 2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = 2\sin t$, $y = \cos t$
+      antwoord: |-
+        (B) figuur 2: $\tfrac{x^2}{4} + y^2 = 1$, met $\sin^2 t + \cos^2 t = 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = -t$, $y = t^2 - 2$
+      antwoord: |-
+        (C) figuur 3: dezelfde parabool als c, in de andere zin doorlopen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+
+- id: b1-cirkel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cirkels
+  sectie: 1
+  tags: [cirkel, middelpunt en straal]
+  opgave: |-
+    Een punt beweegt over een cirkel. Geef het middelpunt en de straal. Online geef je de coördinaten van het middelpunt en dan de straal.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = 4 + 3\cos t$, $y = -1 + 3\sin t$
+      antwoord: |-
+        middelpunt $(4, -1)$, straal 3
+      nakijken: {getallen: [4, -1, 3]}
+    - opgave: |-
+        $x = 6\sin t$, $y = 2 - 6\cos t$
+      antwoord: |-
+        middelpunt $(0, 2)$, straal 6
+      nakijken: {getallen: [0, 2, 6]}
+    - opgave: |-
+        $x = 1 - 2\cos 3t$, $y = 2\sin 3t$
+      antwoord: |-
+        middelpunt $(1, 0)$, straal 2
+      nakijken: {getallen: [1, 0, 2]}
+    - opgave: |-
+        $x = \tfrac12\cos t - 3$, $y = \tfrac12\sin t + 5$
+      antwoord: |-
+        middelpunt $(-3, 5)$, straal $\tfrac12$
+      nakijken: {getallen: [-3, 5, 0.5]}
+
+- id: b1-zin
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cirkels
+  sectie: 1
+  tags: [cirkel, zin van doorlopen, meerkeuze]
+  opgave: |-
+    Het punt doorloopt een cirkel, met $t$ van $0$ tot $2\pi$. Draait het tegen de klok in of met de klok mee?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = 2 + 3\cos t$, $y = 3\sin t$
+      antwoord: |-
+        (A) tegen de klok in: start in $(5, 0)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              tegen de klok in
+            - |-
+              met de klok mee
+    - opgave: |-
+        $x = 3\sin t$, $y = 3\cos t$
+      antwoord: |-
+        (B) met de klok mee: start bovenaan, in $(0, 3)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              tegen de klok in
+            - |-
+              met de klok mee
+    - opgave: |-
+        $x = -\sin 2t$, $y = \cos 2t$
+      antwoord: |-
+        (A) tegen de klok in: start in $(0, 1)$ en gaat eerst naar links; twee toeren
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              tegen de klok in
+            - |-
+              met de klok mee
+    - opgave: |-
+        $x = 4\cos 2t$, $y = -4\sin 2t$
+      antwoord: |-
+        (B) met de klok mee: start in $(4, 0)$ en gaat eerst naar onder; twee toeren
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              tegen de klok in
+            - |-
+              met de klok mee
+
+- id: b1-elim
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Parameter elimineren
+  sectie: 1
+  tags: [parameter elimineren]
+  opgave: |-
+    Elimineer de parameter en schrijf $y$ als functie van $x$. Online geef je het voorschrift van $y$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = t + 2$, $y = 3t - 1$
+      antwoord: |-
+        $t = x - 2$: $y = 3x - 7$
+      nakijken: {uitdr: 3*x - 7}
+    - opgave: |-
+        $x = 2t$, $y = t^2 + 1$
+      antwoord: |-
+        $t = \tfrac x2$: $y = \tfrac14x^2 + 1$
+      nakijken: {uitdr: x^2/4 + 1}
+      fouten:
+        - antwoord: x^2/2 + 1
+          uitleg: |-
+            $\bigl(\tfrac x2\bigr)^2 = \tfrac{x^2}{4}$: kwadrateer ook de noemer.
+    - opgave: |-
+        $x = t - 3$, $y = t^2 - t$
+      antwoord: |-
+        $t = x + 3$: $y = x^2 + 5x + 6$
+      nakijken: {uitdr: x^2 + 5*x + 6}
+    - opgave: |-
+        $x = 4 - 2t$, $y = 6t$
+      antwoord: |-
+        $t = \tfrac{4 - x}{2}$: $y = 12 - 3x$
+      nakijken: {uitdr: 12 - 3*x}
+      fouten:
+        - antwoord: 3*x - 12
+          uitleg: |-
+            Let op het teken: $t = \tfrac{4 - x}{2}$, niet $\tfrac{x - 4}{2}$.
+    - opgave: |-
+        $x = \e^t$, $y = \e^{3t}$
+      antwoord: |-
+        $\e^{3t} = (\e^t)^3$: $y = x^3$, met $x > 0$
+      nakijken: {uitdr: x^3}
+
+- id: b1-elimgonio
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Parameter elimineren
+  sectie: 1
+  tags: [parameter elimineren, grondformule, ellips]
+  opgave: |-
+    Elimineer de parameter met $\cos^2 t + \sin^2 t = 1$. Het is een ellips of een cirkel: online geef je het middelpunt, dan de halve as langs de $x$-as en de halve as langs de $y$-as.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x = 5 + 2\cos t$, $y = -3 + 5\sin t$
+      antwoord: |-
+        $\dfrac{(x - 5)^2}{4} + \dfrac{(y + 3)^2}{25} = 1$: ellips met middelpunt $(5, -3)$, halve assen 2 en 5
+      nakijken: {getallen: [5, -3, 2, 5]}
+    - opgave: |-
+        $x = 4\cos t$, $y = 4\sin t - 2$
+      antwoord: |-
+        $x^2 + (y + 2)^2 = 16$: cirkel met middelpunt $(0, -2)$, halve assen 4 en 4
+      nakijken: {getallen: [0, -2, 4, 4]}
+    - opgave: |-
+        $x = -2 + 3\sin t$, $y = 1 + \cos t$
+      antwoord: |-
+        $\dfrac{(x + 2)^2}{9} + (y - 1)^2 = 1$: ellips met middelpunt $(-2, 1)$, halve assen 3 en 1
+      nakijken: {getallen: [-2, 1, 3, 1]}
+    - opgave: |-
+        $x = 1 - \cos t$, $y = 2 + 3\sin t$
+      antwoord: |-
+        $(x - 1)^2 + \dfrac{(y - 2)^2}{9} = 1$: ellips met middelpunt $(1, 2)$, halve assen 1 en 3
+      nakijken: {getallen: [1, 2, 1, 3]}
+
+- id: b1-lissatel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lissajousfiguren
+  sectie: 2
+  tags: [lissajousfiguur, frequenties]
+  opgave: |-
+    Voor hoeveel waarden van $t$ in $[0, 2\pi[$ bereikt de Lissajousfiguur de bovenzijde $y = 1$ van het vierkant, en voor hoeveel de rechterzijde $x = 1$? Online geef je de twee aantallen, in die volgorde.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = \sin 3t$, $y = \sin 5t$
+      antwoord: |-
+        bovenzijde 5 keer, rechterzijde 3 keer
+      nakijken: {getallen: [5, 3]}
+    - opgave: |-
+        $x = \sin t$, $y = \sin\bigl(4t + \tfrac{\pi}{3}\bigr)$
+      antwoord: |-
+        bovenzijde 4 keer, rechterzijde 1 keer
+      nakijken: {getallen: [4, 1]}
+    - opgave: |-
+        $x = \sin 4t$, $y = \cos 3t$
+      antwoord: |-
+        bovenzijde 3 keer, rechterzijde 4 keer (want $\cos 3t = \sin\bigl(3t + \tfrac{\pi}{2}\bigr)$)
+      nakijken: {getallen: [3, 4]}
+    - opgave: |-
+        $x = \sin 6t$, $y = \sin 7t$
+      antwoord: |-
+        bovenzijde 7 keer, rechterzijde 6 keer
+      nakijken: {getallen: [7, 6]}
+
+- id: b1-cyclpunt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De cycloïde
+  sectie: 3
+  tags: [cycloïde, punt berekenen]
+  opgave: |-
+    Een cirkel met straal $R$ rolt zonder glijden over de $x$-as, en het punt $P$ van de cirkel vertrekt in de oorsprong. Waar is $P$ als de cirkel over de hoek $t$ gedraaid is? Online geef je $x$ en dan $y$, op twee decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $R = 6$, $t = \pi$
+      antwoord: |-
+        $(6\pi, 12) \approx (18{,}85;\ 12)$
+      nakijken: {getallen: [18.8496, 12], tol: 0.01}
+    - opgave: |-
+        $R = 3$, $t = \tfrac{\pi}{2}$
+      antwoord: |-
+        $\bigl(\tfrac{3\pi}{2} - 3, 3\bigr) \approx (1{,}71;\ 3)$
+      nakijken: {getallen: [1.7124, 3], tol: 0.01}
+    - opgave: |-
+        $R = 4$, $t = \tfrac{3\pi}{2}$
+      antwoord: |-
+        $(6\pi + 4, 4) \approx (22{,}85;\ 4)$
+      nakijken: {getallen: [22.8496, 4], tol: 0.01}
+    - opgave: |-
+        $R = 2$, $t = \tfrac{5\pi}{6}$
+      antwoord: |-
+        $\bigl(\tfrac{5\pi}{3} - 1,\ 2 + \sqrt3\bigr) \approx (4{,}24;\ 3{,}73)$
+      nakijken: {getallen: [4.236, 3.7321], tol: 0.01}
+
+- id: b1-snelheid
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Snelheid
+  sectie: 4
+  tags: [snelheidsvector, snelheid]
+  opgave: |-
+    Bereken de snelheid $|\vec v(t)|$ op het gegeven tijdstip. Rond af op twee decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = 3t$, $y = 4t - 1$; $t = 7$
+      antwoord: |-
+        $\vec v = (3, 4)$: $5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        $x = t^2$, $y = 2t$; $t = 1$
+      antwoord: |-
+        $\vec v(1) = (2, 2)$: $2\sqrt2 \approx 2{,}83$
+      nakijken: {getal: 2.8284, tol: 0.01}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Neem nog de vierkantswortel: $|\vec v| = \sqrt{x'^2 + y'^2}$.
+        - antwoord: 4
+          uitleg: |-
+            De snelheid is niet de som $x' + y'$, maar $\sqrt{x'^2 + y'^2}$.
+    - opgave: |-
+        $x = 2\cos 3t$, $y = 2\sin 3t$; $t = 1$
+      antwoord: |-
+        $\vec v = (-6\sin 3t,\ 6\cos 3t)$: $6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Vergeet de binnenafgeleide 3 niet (kettingregel).
+    - opgave: |-
+        $x = 4\cos t$, $y = 3\sin t$; $t = \tfrac{\pi}{3}$
+      antwoord: |-
+        $\vec v = \bigl(-2\sqrt3, \tfrac32\bigr)$: $\sqrt{14{,}25} \approx 3{,}77$
+      nakijken: {getal: 3.7749, tol: 0.01}
+
+- id: b1-rico
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Raaklijn
+  sectie: 4
+  tags: [raaklijn, richtingscoëfficiënt]
+  opgave: |-
+    Bereken de richtingscoëfficiënt $m$ van de raaklijn in het punt met de gegeven $t$. Rond af op drie decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = t^2 + 1$, $y = t^3$; $t = 2$
+      antwoord: |-
+        $\vec v(2) = (4, 12)$: $m = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 0.333
+          uitleg: |-
+            Je deelde $x'$ door $y'$. De richtingscoëfficiënt is $\tfrac{y'}{x'}$.
+    - opgave: |-
+        $x = 3\cos t$, $y = 2\sin t$; $t = \tfrac{\pi}{4}$
+      antwoord: |-
+        $\vec v = \bigl(-\tfrac{3\sqrt2}{2}, \sqrt2\bigr)$: $m = -\tfrac23 \approx -0{,}667$
+      nakijken: {getal: -0.6667, tol: 0.001}
+      fouten:
+        - antwoord: -1.5
+          uitleg: |-
+            Je deelde $x'$ door $y'$. De richtingscoëfficiënt is $\tfrac{y'}{x'}$.
+    - opgave: |-
+        $x = t^3$, $y = t^2 - t$; $t = 1$
+      antwoord: |-
+        $\vec v(1) = (3, 1)$: $m = \tfrac13 \approx 0{,}333$
+      nakijken: {getal: 0.3333, tol: 0.001}
+    - opgave: |-
+        $x = \sin t$, $y = \cos 2t$; $t = \tfrac{\pi}{6}$
+      antwoord: |-
+        $\vec v = \bigl(\tfrac{\sqrt3}{2}, -\sqrt3\bigr)$: $m = -2$
+      nakijken: {getal: -2}
+
+- id: b1-bereik
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Welk deel van de kromme
+  sectie: 1
+  tags: [parameter elimineren, bereik, "fout: hele figuur"]
+  opgave: |-
+    Elimineer de parameter, met $t \in \R$. De kromme is maar een deel van de figuur die je vindt: online geef je de kleinste en de grootste $x$ van de kromme.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x = 2\cos t$, $y = \cos^2 t$
+      antwoord: |-
+        $y = \tfrac14x^2$, met $-2 \leqslant x \leqslant 2$
+      nakijken: {getallen: [-2, 2]}
+    - opgave: |-
+        $x = \sin t$, $y = 3 - 2\cos 2t$
+      antwoord: |-
+        met $\cos 2t = 1 - 2\sin^2 t$: $y = 4x^2 + 1$, met $-1 \leqslant x \leqslant 1$
+      nakijken: {getallen: [-1, 1]}
+    - opgave: |-
+        $x = 1 + \sin t$, $y = \sin^2 t$
+      antwoord: |-
+        $y = (x - 1)^2$, met $0 \leqslant x \leqslant 2$
+      nakijken: {getallen: [0, 2]}
+    - opgave: |-
+        $x = 2 - \cos t$, $y = 3 - 3\cos t$
+      antwoord: |-
+        $\cos t = 2 - x$: $y = 3x - 3$, het lijnstuk met $1 \leqslant x \leqslant 3$
+      nakijken: {getallen: [1, 3]}
+
+- id: b1-reuzenrad
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, cirkel, parameter als tijd]
+  opgave: |-
+    Een reuzenrad heeft een straal van 18~m, en zijn as staat 20~m hoog. Een gondel start onderaan en draait tegen de klok in, één toer in 12 minuten. Met de oorsprong op de grond onder de as is ze na $t$ minuten in $x = 18\sin\tfrac{\pi t}{6}$, $y = 20 - 18\cos\tfrac{\pi t}{6}$ (in meter).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar is de gondel na 2 minuten? Online geef je $x$ en dan $y$, op twee decimalen.
+      antwoord: |-
+        $(9\sqrt3, 11) \approx (15{,}59;\ 11)$
+      nakijken: {getallen: [15.5885, 11], tol: 0.01}
+    - opgave: |-
+        Na hoeveel minuten is ze voor het eerst 29~m hoog?
+      antwoord: |-
+        $\cos\tfrac{\pi t}{6} = -\tfrac12$: $\tfrac{\pi t}{6} = \tfrac{2\pi}{3}$, dus na $4$ minuten
+      nakijken: {getal: 4}
+    - opgave: |-
+        Hoeveel minuten per toer is ze hoger dan 29~m?
+      antwoord: |-
+        van $t = 4$ tot $t = 8$: $4$ minuten
+      nakijken: {getal: 4}
+
+- id: b1-lissafig
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Lissajousfiguren
+  sectie: 2
+  tags: [lissajousfiguur, figuur, frequenties, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{3mm}}c@{}}
+      \begin{tikzpicture}[scale=.75,font=\scriptsize]
+        \draw[lijngrijs] (-1,-1) rectangle (1,1);
+        \draw[accent,thick] plot[domain=0:360,samples=300,smooth,variable=\t] ({sin(1*\t)},{sin(3*\t+45)});
+        \node at (0,-1.4) {figuur 1};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.75,font=\scriptsize]
+        \draw[lijngrijs] (-1,-1) rectangle (1,1);
+        \draw[accent,thick] plot[domain=0:360,samples=300,smooth,variable=\t] ({sin(3*\t)},{sin(1*\t+45)});
+        \node at (0,-1.4) {figuur 2};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[scale=.75,font=\scriptsize]
+        \draw[lijngrijs] (-1,-1) rectangle (1,1);
+        \draw[accent,thick] plot[domain=0:360,samples=300,smooth,variable=\t] ({sin(2*\t)},{sin(3*\t+60)});
+        \node at (0,-1.4) {figuur 3};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.75,font=\scriptsize]
+        \draw[lijngrijs] (-1,-1) rectangle (1,1);
+        \draw[accent,thick] plot[domain=0:360,samples=300,smooth,variable=\t] ({sin(3*\t)},{sin(2*\t+45)});
+        \node at (0,-1.4) {figuur 4};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Welke figuur hoort bij de Lissajousfiguur? Tel de raakpunten met de bovenzijde en met de rechterzijde van het vierkant.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x = \sin 2t$, $y = \sin\bigl(3t + \tfrac{\pi}{3}\bigr)$
+      antwoord: |-
+        (C) figuur 3: 3 keer bovenaan, 2 keer rechts
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = \sin t$, $y = \sin\bigl(3t + \tfrac{\pi}{4}\bigr)$
+      antwoord: |-
+        (A) figuur 1: 3 keer bovenaan, 1 keer rechts
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = \sin 3t$, $y = \sin\bigl(2t + \tfrac{\pi}{4}\bigr)$
+      antwoord: |-
+        (D) figuur 4: 2 keer bovenaan, 3 keer rechts
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+    - opgave: |-
+        $x = \sin 3t$, $y = \sin\bigl(t + \tfrac{\pi}{4}\bigr)$
+      antwoord: |-
+        (B) figuur 2: 1 keer bovenaan, 3 keer rechts
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+
+- id: b1-oscilloscoop
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [lissajousfiguur, frequenties, context]
+  opgave: |-
+    Op een oscilloscoop verschijnt een Lissajousfiguur $x = \sin(at)$, $y = \sin(bt + \varphi)$, met $a$ en $b$ zonder gemeenschappelijke deler. De frequentie van de horizontale trilling staat tot die van de verticale als $a$ tot $b$. Bereken de gevraagde frequentie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De figuur raakt de bovenzijde 3 keer en de rechterzijde 2 keer. De horizontale trilling heeft 440~Hz. Hoeveel Hz heeft de verticale?
+      antwoord: |-
+        $a = 2$, $b = 3$: $440 \cdot \tfrac32 = 660$~Hz
+      nakijken: {getal: 660, eenheid: Hz}
+      fouten:
+        - antwoord: 293.33
+          uitleg: |-
+            De bovenzijde telt $b$, de rechterzijde $a$: de verticale trilling is hier de snelste.
+    - opgave: |-
+        De figuur raakt de bovenzijde 5 keer en de rechterzijde 4 keer. De horizontale trilling heeft 200~Hz. Hoeveel Hz heeft de verticale?
+      antwoord: |-
+        $a = 4$, $b = 5$: $200 \cdot \tfrac54 = 250$~Hz
+      nakijken: {getal: 250, eenheid: Hz}
+      fouten:
+        - antwoord: 160
+          uitleg: |-
+            De bovenzijde telt $b$, de rechterzijde $a$.
+    - opgave: |-
+        De figuur raakt de bovenzijde 1 keer en de rechterzijde 3 keer. De verticale trilling heeft 150~Hz. Hoeveel Hz heeft de horizontale?
+      antwoord: |-
+        $a = 3$, $b = 1$: $150 \cdot 3 = 450$~Hz
+      nakijken: {getal: 450, eenheid: Hz}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            De rechterzijde telt $a$: de horizontale trilling is drie keer zo snel.
+
+- id: b1-plakband
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [cycloïde, context]
+  opgave: |-
+    Een rol plakband met een straal van 5~cm rolt zonder glijden over de tafel. Een punt $P$ van de rand raakt bij de start de tafel. Neem de oorsprong in dat beginpunt, en $t$ de hoek waarover de rol gedraaid is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe hoog komt $P$ boven de tafel, in cm?
+      antwoord: |-
+        $2R = 10$~cm
+      nakijken: {getal: 10, eenheid: cm}
+    - opgave: |-
+        Hoe ver rolt de rol in één toer? Rond af op twee decimalen.
+      antwoord: |-
+        $2\pi R = 10\pi \approx 31{,}42$~cm
+      nakijken: {getal: 31.4159, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 15.71
+          uitleg: |-
+            Eén toer is $t = 2\pi$, en de afstand is $Rt$.
+    - opgave: |-
+        Waar is $P$ na drie kwart toer? Online geef je $x$ en dan $y$ in cm, op twee decimalen.
+      antwoord: |-
+        $t = \tfrac{3\pi}{2}$: $\bigl(5\bigl(\tfrac{3\pi}{2} + 1\bigr), 5\bigr) \approx (28{,}56;\ 5)$
+      nakijken: {getallen: [28.5619, 5], tol: 0.01}
+    - opgave: |-
+        Bij welke hoek $t$ is $P$ voor het eerst 7,5~cm hoog? Geef $t$ in radialen, op twee decimalen.
+      antwoord: |-
+        $5(1 - \cos t) = 7{,}5$: $\cos t = -\tfrac12$, $t = \tfrac{2\pi}{3} \approx 2{,}09$
+      nakijken: {getal: 2.0944, tol: 0.01}
+      fouten:
+        - antwoord: 120
+          uitleg: |-
+            Geef de hoek in radialen: $120^\circ = \tfrac{2\pi}{3}$.
+        - antwoord: 1.05
+          uitleg: |-
+            $1 - \cos t = 1{,}5$ geeft $\cos t = -\tfrac12$, niet $\tfrac12$.
+
+- id: b1-mt
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Raaklijn
+  sectie: 4
+  tags: [raaklijn, richtingscoëfficiënt]
+  opgave: |-
+    Geef de richtingscoëfficiënt $m = \tfrac{y'(t)}{x'(t)}$ van de raaklijn als uitdrukking in $t$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = t^2$, $y = t^3 + t$
+      antwoord: |-
+        $m = \dfrac{3t^2 + 1}{2t}$
+      nakijken: {uitdr: (3*t^2 + 1)/(2*t), letter: t}
+      fouten:
+        - antwoord: 2*t/(3*t^2 + 1)
+          uitleg: |-
+            Je deelde $x'$ door $y'$. De richtingscoëfficiënt is $\tfrac{y'}{x'}$.
+    - opgave: |-
+        $x = 2\cos t$, $y = 5\sin t$
+      antwoord: |-
+        $m = -\dfrac{5\cos t}{2\sin t}$
+      nakijken: {uitdr: -5*cos(t)/(2*sin(t)), letter: t}
+      fouten:
+        - antwoord: 5*cos(t)/(2*sin(t))
+          uitleg: |-
+            De afgeleide van $\cos t$ is $-\sin t$: let op het teken.
+    - opgave: |-
+        $x = \e^t$, $y = \e^{3t}$
+      antwoord: |-
+        $m = \dfrac{3\e^{3t}}{\e^t} = 3\e^{2t}$
+      nakijken: {uitdr: 3*exp(2*t), letter: t}
+    - opgave: |-
+        $x = t - t^2$, $y = 4t$
+      antwoord: |-
+        $m = \dfrac{4}{1 - 2t}$
+      nakijken: {uitdr: 4/(1 - 2*t), letter: t}
+
+- id: b1-raaklijn
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Raaklijn
+  sectie: 4
+  tags: [raaklijn]
+  opgave: |-
+    Geef een vergelijking $y = mx + q$ van de raaklijn in het punt met de gegeven $t$. Online geef je $mx + q$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $x = t^2 - 1$, $y = 2t^3$; $t = 1$
+      antwoord: |-
+        $P(0, 2)$, $\vec v = (2, 6)$: $y = 3x + 2$
+      nakijken: {uitdr: 3*x + 2}
+    - opgave: |-
+        $x = 2t + 1$, $y = t^2 - 3$; $t = 2$
+      antwoord: |-
+        $P(5, 1)$, $\vec v = (2, 4)$: $y = 2x - 9$
+      nakijken: {uitdr: 2*x - 9}
+    - opgave: |-
+        $x = \e^t$, $y = \e^{-t}$; $t = 0$
+      antwoord: |-
+        $P(1, 1)$, $\vec v = (1, -1)$: $y = -x + 2$
+      nakijken: {uitdr: -x + 2}
+    - opgave: |-
+        $x = t + 1$, $y = \tfrac4t$; $t = 2$
+      antwoord: |-
+        $P(3, 2)$, $\vec v = (1, -1)$: $y = -x + 5$
+      nakijken: {uitdr: -x + 5}
+
+- id: b1-horver
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Raaklijn
+  sectie: 4
+  tags: [raaklijn, horizontale raaklijn, verticale raaklijn]
+  opgave: |-
+    Zoek het punt waar de raaklijn horizontaal of verticaal is, zoals gevraagd. Online geef je $x$ en dan $y$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        horizontaal: $x = 2t + 1$, $y = t^2 - 6t$
+      antwoord: |-
+        $y' = 2t - 6 = 0$ bij $t = 3$, en $x' = 2$: $(7, -9)$
+      nakijken: {getallen: [7, -9]}
+    - opgave: |-
+        verticaal: $x = t^2 - 4t$, $y = t^3$
+      antwoord: |-
+        $x' = 2t - 4 = 0$ bij $t = 2$, en $y'(2) = 12$: $(-4, 8)$
+      nakijken: {getallen: [-4, 8]}
+    - opgave: |-
+        horizontaal: $x = t^3$, $y = t^2 - 2t$
+      antwoord: |-
+        $y' = 2t - 2 = 0$ bij $t = 1$, en $x'(1) = 3$: $(1, -1)$
+      nakijken: {getallen: [1, -1]}
+
+- id: b1-kanon
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, snelheid, hoek]
+  opgave: |-
+    Een speelgoedkanon schiet een balletje weg vanaf de grond. Na $t$ seconden is het op $x = 15t$ meter van het kanon en op $y = 20t - 5t^2$ meter hoogte.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke snelheid vertrekt het balletje, in m/s?
+      antwoord: |-
+        $\vec v(0) = (15, 20)$: $25$~m/s
+      nakijken: {getal: 25, eenheid: m/s}
+      fouten:
+        - antwoord: 35
+          uitleg: |-
+            De snelheid is $\sqrt{x'^2 + y'^2}$, niet $x' + y'$.
+    - opgave: |-
+        Onder welke hoek met de grond vertrekt het? Geef de hoek in graden, op twee decimalen.
+      antwoord: |-
+        $\tan\alpha = \tfrac{20}{15}$: $\alpha \approx 53{,}13^\circ$
+      nakijken: {getal: 53.1301, tol: 0.01, eenheid: °}
+      fouten:
+        - antwoord: 36.87
+          uitleg: |-
+            $\tan\alpha = \tfrac{y'}{x'}$: de verticale component staat in de teller.
+        - antwoord: 0.93
+          uitleg: |-
+            Geef de hoek in graden.
+    - opgave: |-
+        Hoe snel gaat het balletje in zijn hoogste punt?
+      antwoord: |-
+        $y' = 0$ bij $t = 2$: $\vec v(2) = (15, 0)$, dus $15$~m/s
+      nakijken: {getal: 15, eenheid: m/s}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In het hoogste punt is alleen de verticale snelheid 0.
+    - opgave: |-
+        Hoe snel gaat het als het de grond raakt?
+      antwoord: |-
+        $y = 0$ bij $t = 4$: $\vec v(4) = (15, -20)$, dus $25$~m/s
+      nakijken: {getal: 25, eenheid: m/s}
+
+- id: b1-waar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De parametervoorstellingen $x = \cos t$, $y = \sin t$ en $x = \cos 3t$, $y = \sin 3t$, met $t \in [0, 2\pi]$, beschrijven dezelfde kromme.
+      antwoord: |-
+        waar: allebei de eenheidscirkel; de tweede doorloopt hem drie keer
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        De kromme $x = t^2$, $y = t^2$ met $t \in \R$ is de rechte $y = x$.
+      antwoord: |-
+        niet waar: $x = t^2 \geqslant 0$, het is alleen de halfrechte met $x \geqslant 0$
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        Elke Lissajousfiguur $x = \sin(at)$, $y = \sin(bt + \varphi)$ ligt in het vierkant $[-1, 1] \times [-1, 1]$.
+      antwoord: |-
+        waar: een sinus ligt altijd in $[-1, 1]$
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        De cycloïde $x = 5(t - \sin t)$, $y = 5(1 - \cos t)$ komt tot op hoogte 5.
+      antwoord: |-
+        niet waar: tot op $2R = 10$
+      nakijken: {waar: false}
+      sectie: 3
+    - opgave: |-
+        Is $x'(t_0) = 0$ en $y'(t_0) \neq 0$, dan is de raaklijn in $P(t_0)$ horizontaal.
+      antwoord: |-
+        niet waar: de richtingsvector $(0, y'(t_0))$ is verticaal, dus de raaklijn ook
+      nakijken: {waar: false}
+      sectie: 4
+    - opgave: |-
+        Een punt dat beweegt volgens $x = 3\cos t$, $y = 3\sin t$ heeft een constante snelheid.
+      antwoord: |-
+        waar: $|\vec v| = \sqrt{9\sin^2 t + 9\cos^2 t} = 3$
+      nakijken: {waar: true}
+      sectie: 4
+
+- id: b1-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en geef het juiste antwoord.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De raaklijn aan $x = t^2$, $y = 4t$ in het punt met $t = 1$ heeft $m = \tfrac{x'(1)}{y'(1)} = \tfrac24 = 0{,}5$.
+      antwoord: |-
+        $m = \tfrac{y'(1)}{x'(1)} = \tfrac42 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            De richtingscoëfficiënt is $\tfrac{y'}{x'}$: verticaal gedeeld door horizontaal.
+      sectie: 4
+    - opgave: |-
+        $x = 3\cos t$, $y = 2 + 3\sin t$ geeft $x^2 + y^2 = 9$: een cirkel met middelpunt $(0, 0)$. Online geef je het juiste middelpunt.
+      antwoord: |-
+        $\sin t = \tfrac{y - 2}{3}$: $x^2 + (y - 2)^2 = 9$, middelpunt $(0, 2)$
+      nakijken: {getallen: [0, 2]}
+      sectie: 1
+    - opgave: |-
+        De snelheid van $x = 2t$, $y = t^2$ op $t = 3$ is $2 + 6 = 8$. Rond af op twee decimalen.
+      antwoord: |-
+        $|\vec v(3)| = \sqrt{2^2 + 6^2} = \sqrt{40} \approx 6{,}32$
+      nakijken: {getal: 6.3246, tol: 0.01}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            De snelheid is de lengte $\sqrt{x'^2 + y'^2}$ van de snelheidsvector.
+      sectie: 4
+    - opgave: |-
+        De Lissajousfiguur $x = \sin 2t$, $y = \sin 5t$ raakt de bovenzijde van het vierkant op 2 plaatsen.
+      antwoord: |-
+        de bovenzijde hoort bij $y$: $5$ plaatsen (en de rechterzijde 2)
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De bovenzijde is $y = 1$: tel met de frequentie van $y$.
+      sectie: 2
+
+- id: b1-stil
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [snelheidsvector, spits, denkopgave]
+  opgave: |-
+    Neem de kromme $x = t^2 - 2t + 3$, $y = t^3 - 3t^2 + 3t$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op welk tijdstip is $\vec v(t) = \vec 0$?
+      antwoord: |-
+        $\vec v = \bigl(2t - 2,\ 3(t - 1)^2\bigr)$: bij $t = 1$
+      nakijken: {getal: 1}
+    - opgave: |-
+        In welk punt staat het bewegende punt dan stil? Online geef je $x$ en dan $y$.
+      antwoord: |-
+        $(2, 1)$
+      nakijken: {getallen: [2, 1]}
+    - opgave: |-
+        Schrijf $x$ en $y$ met $u = t - 1$. Wat heeft de kromme in dat punt?
+      antwoord: |-
+        (B) een spits: $x = u^2 + 2$, $y = u^3 + 1$ is de kromme $x = u^2$, $y = u^3$ verschoven, met de spits in $(2, 1)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              een dubbelpunt
+            - |-
+              een spits
+            - |-
+              een horizontale raaklijn
+            - |-
+              een verticale raaklijn
+
+- id: b1-dubbel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [dubbelpunt, denkopgave]
+  opgave: |-
+    De kromme $x = t^2 + t$, $y = t^3 - 7t$ gaat twee keer door hetzelfde punt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke twee waarden van $t$? Online geef je ze allebei.
+      antwoord: |-
+        $x(t_1) = x(t_2)$ met $t_1 \neq t_2$ geeft $t_1 + t_2 = -1$, en $y(t_1) = y(t_2)$ geeft $t_1^2 + t_1t_2 + t_2^2 = 7$, dus $t_1t_2 = -6$: $t = -3$ en $t = 2$
+      nakijken: {getallen: [-3, 2], volgorde: vrij}
+    - opgave: |-
+        Welk punt is dat dubbelpunt? Online geef je $x$ en dan $y$.
+      antwoord: |-
+        $(6, -6)$
+      nakijken: {getallen: [6, -6]}
+
+- id: b1-param
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [parameter, denkopgave]
+  opgave: |-
+    Voor welke $k$ gaat de kromme $x = t^2 + k$, $y = t^3 - 3t$ door het punt $(5, 2)$?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij welke $t$ is $y = 2$? Online geef je alle oplossingen.
+      antwoord: |-
+        $t^3 - 3t - 2 = (t + 1)^2(t - 2) = 0$: $t = -1$ of $t = 2$
+      nakijken: {getallen: [-1, 2], volgorde: vrij}
+    - opgave: |-
+        Welke waarden van $k$ zijn er dan? Online geef je ze allebei.
+      antwoord: |-
+        $1 + k = 5$ of $4 + k = 5$: $k = 4$ of $k = 1$
+      nakijken: {getallen: [1, 4], volgorde: vrij}

@@ -63,6 +63,8 @@ GO = [
 # Zijn wiskundedoelen BV2_06.01-06.06 dragen de nummers van de minimumdoelen MD 06.01-06.06 van de A-finaliteit, dus de
 # koppeling graad2 in go.yaml geeft al het juiste GO!-nummer. Maar de lijst van de A-finaliteit is een andere dan die van de
 # doorstroom (MD 06.07 en verder zijn daar wetenschappen): inlezen zou graad2 vervuilen. Nagegaan op 15 december 2026.
+# Op 22 december 2026 ook de leerplannen per A-richting en per duale opleiding (OK2) van GO!: geen wiskunde, en de
+# basisvorming heeft bij wiskunde geen GO!-doelen. Zie "GO! A-finaliteit" in Ontwerp/koepels.md.
 # Ter controle gelezen: de andere richtingen van dezelfde cluster nummeren hun doelen wiskunde net zo
 # (3de graad: Economie-wiskunde, Latijn-wetenschappen, Bedrijfswetenschappen; 2de graad: Economische wetenschappen).
 

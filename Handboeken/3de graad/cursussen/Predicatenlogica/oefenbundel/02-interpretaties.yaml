@@ -1,0 +1,1033 @@
+# Oefenbundel van hoofdstuk 2, Interpretaties.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven zijn eigen werk. Elke waarheidswaarde, elk aantal, elke verzameling, elke meerkeuze en elk nakijken is
+# met een script nagekeken: een eigen model checker die de formules uit de LaTeX leest, met de interpretaties van de
+# opgaven en met alle interpretaties met hoogstens drie (soms vier of vijf) elementen.
+
+- id: b2-pijlen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Pijlenfiguren
+  sectie: 2
+  tags: [pijlenfiguur, waarheidswaarde]
+  figuur:
+    opties: |-
+      2.6cm
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[elt] (a) at (0,1.4) {$a$};
+        \node[elt] (b) at (1.4,1.4) {$b$};
+        \node[elt] (c) at (1.4,0) {$c$};
+        \node[elt] (d) at (0,0) {$d$};
+        \draw[pijl] (a) to[bend left=22] (b);
+        \draw[pijl] (a) -- (c);
+        \draw[pijl] (b) to[bend left=22] (a);
+        \draw[pijl] (b) -- (c);
+        \draw[pijl] (c) to[lusrechts] (c);
+        \draw[pijl] (d) -- (c);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een relatie $R$ op $U = \{a, b, c, d\}$: een pijl van $x$ naar $y$ betekent dat $R(x, y)$ waar is. Is de zin waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, R(x, x)$
+      antwoord: |-
+        vals: alleen $c$ heeft een lus
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y)$
+      antwoord: |-
+        waar: uit elk punt vertrekt een pijl
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall y\, \exists x\, R(x, y)$
+      antwoord: |-
+        vals: in $d$ komt geen pijl aan
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists y\, \forall x\, R(x, y)$
+      antwoord: |-
+        waar: in $c$ komt een pijl aan uit $a$, $b$, $d$ en uit $c$ zelf
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \forall y\, R(x, y)$
+      antwoord: |-
+        vals: geen punt heeft een pijl naar elk punt, ook naar zichzelf
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$
+      antwoord: |-
+        vals: de pijl van $b$ naar $c$ gaat niet terug
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \forall y\, \niet R(y, x)$
+      antwoord: |-
+        waar: $x = d$: in $d$ komt geen enkele pijl aan
+      nakijken: {waar: true}
+
+- id: b2-pijlen-2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Pijlenfiguren
+  sectie: 2
+  tags: [pijlenfiguur, waarheidswaarde, gelijkheid]
+  figuur:
+    opties: |-
+      3cm
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[elt] (p1) at (0.0,1.3) {$1$};
+        \node[elt] (p2) at (1.24,0.4) {$2$};
+        \node[elt] (p3) at (0.76,-1.05) {$3$};
+        \node[elt] (p4) at (-0.76,-1.05) {$4$};
+        \node[elt] (p5) at (-1.24,0.4) {$5$};
+        \draw[pijl] (p1) -- (p2);
+        \draw[pijl] (p1) to[bend left=22] (p3);
+        \draw[pijl] (p1) -- (p4);
+        \draw[pijl] (p1) -- (p5);
+        \draw[pijl] (p2) -- (p3);
+        \draw[pijl] (p3) to[bend left=22] (p1);
+        \draw[pijl] (p4) -- (p3);
+        \draw[pijl] (p5) -- (p4);
+        \draw[pijl] (p5) to[luslinks] (p5);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een relatie $R$ op $U = \{1, 2, 3, 4, 5\}$. Is de zin waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \exists y\, \bigl(x \neq y \en R(x, y)\bigr)$
+      antwoord: |-
+        waar: uit elk punt vertrekt een pijl naar een ander punt, ook uit 5 (naar 4)
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \forall y\, \bigl(x \neq y \dan R(x, y)\bigr)$
+      antwoord: |-
+        waar: $x = 1$: uit 1 vertrekt een pijl naar elk ander punt
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists y\, \forall x\, \bigl(x \neq y \dan R(x, y)\bigr)$
+      antwoord: |-
+        vals: in 3 komen pijlen aan uit 1, 2 en 4, maar niet uit 5; in de andere punten nog minder
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \niet R(x, x)$
+      antwoord: |-
+        vals: 5 heeft een lus
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \forall y\, \forall z\, \bigl(R(x, y) \en R(y, z) \dan R(x, z)\bigr)$
+      antwoord: |-
+        vals: $2 \to 3$ en $3 \to 1$, maar er is geen pijl van 2 naar 1
+      nakijken: {waar: false}
+
+- id: b2-aflezen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Pijlenfiguren
+  sectie: 2
+  tags: [pijlenfiguur, vrije variabelen, aflezen]
+  figuur:
+    opties: |-
+      3.4cm
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[elt] (q1) at (0,1.3) {$1$};
+        \node[elt] (q2) at (1.3,1.3) {$2$};
+        \node[elt] (q3) at (2.6,1.3) {$3$};
+        \node[elt] (q4) at (0,0) {$4$};
+        \node[elt] (q5) at (1.3,0) {$5$};
+        \node[elt] (q6) at (2.6,0) {$6$};
+        \draw[pijl] (q1) -- (q2);
+        \draw[pijl] (q2) to[bend left=22] (q4);
+        \draw[pijl] (q2) -- (q5);
+        \draw[pijl] (q3) to[lusrechts] (q3);
+        \draw[pijl] (q3) -- (q5);
+        \draw[pijl] (q4) to[bend left=22] (q2);
+        \draw[pijl] (q4) -- (q6);
+        \draw[pijl] (q5) -- (q6);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een relatie $R$ op $U = \{1, 2, 3, 4, 5, 6\}$. Voor welke waarden van $x$ is de formule waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists y\, R(x, y)$
+      antwoord: |-
+        $1$, $2$, $3$, $4$ en $5$: uit die punten vertrekt een pijl, uit 6 niet
+      nakijken: {getallen: [1, 2, 3, 4, 5], volgorde: vrij}
+    - opgave: |-
+        $\forall y\, \niet R(y, x)$
+      antwoord: |-
+        $1$: in 1 komt geen pijl aan
+      nakijken: {getallen: [1], volgorde: vrij}
+    - opgave: |-
+        $\exists y\, \bigl(R(x, y) \en R(y, x)\bigr)$
+      antwoord: |-
+        $2$, $3$ en $4$: de pijlen tussen 2 en 4 gaan heen en terug, en 3 heeft een lus ($y = x$ mag)
+      nakijken: {getallen: [2, 3, 4], volgorde: vrij}
+    - opgave: |-
+        $\forall y\, \bigl(R(y, x) \dan y = x\bigr)$
+      antwoord: |-
+        $1$ en $3$: in 1 komt geen pijl aan, in 3 alleen zijn eigen lus
+      nakijken: {getallen: [1, 3], volgorde: vrij}
+    - opgave: |-
+        $\forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$
+      antwoord: |-
+        $6$: uit 6 vertrekt geen pijl, dus elke implicatie is waar; bij de andere punten gaat een pijl niet terug
+      nakijken: {getallen: [6], volgorde: vrij}
+
+- id: b2-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een eindig universum
+  sectie: 1
+  tags: [eindig universum, tabel, waarheidswaarde, context]
+  opgave: |-
+    Het universum zijn vijf leerlingen. De tabel toont welke talen ze spreken: $E(x)$: \textit{$x$ spreekt Engels}, en zo ook $F(x)$, $D(x)$ en $S(x)$ voor Frans, Duits en Spaans. Is de zin waar?
+    \figuren{\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{l|cccc}
+     & Engels & Frans & Duits & Spaans \\ \hline
+    Amira & $\bullet$ & $\bullet$ &  &  \\
+    Bram & $\bullet$ &  & $\bullet$ &  \\
+    Chloé & $\bullet$ & $\bullet$ &  & $\bullet$ \\
+    Daan &  &  & $\bullet$ &  \\
+    Elif & $\bullet$ &  &  & $\bullet$ \\
+    \end{tabular}}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, E(x)$
+      antwoord: |-
+        vals: Daan spreekt geen Engels
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \bigl(F(x) \en S(x)\bigr)$
+      antwoord: |-
+        waar: Chloé
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(S(x) \dan E(x)\bigr)$
+      antwoord: |-
+        waar: Chloé en Elif spreken Spaans, en allebei ook Engels
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \bigl(D(x) \dan E(x)\bigr)$
+      antwoord: |-
+        vals: Daan spreekt Duits en geen Engels
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \bigl(E(x) \en \niet F(x) \en \niet S(x)\bigr)$
+      antwoord: |-
+        waar: Bram
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \exists y\, \bigl(x \neq y \en D(x) \en D(y)\bigr)$
+      antwoord: |-
+        waar: Bram en Daan
+      nakijken: {waar: true}
+
+- id: b2-hotels
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een eindig universum
+  sectie: 1
+  tags: [eindig universum, tabel, vrije variabelen, context]
+  opgave: |-
+    Een reiswebsite toont zes hotels, met $Z(x)$: \textit{hotel $x$ heeft een zwembad}, $P(x)$: \textit{$x$ heeft een parking} en $H(x)$: \textit{$x$ laat huisdieren toe}. Het universum is $\{1, 2, 3, 4, 5, 6\}$. Voor hoeveel hotels $x$ is de formule waar?
+    \figuren{\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{l|ccc}
+     & zwembad & parking & huisdieren \\ \hline
+    1 & $\bullet$ & $\bullet$ &  \\
+    2 &  & $\bullet$ & $\bullet$ \\
+    3 & $\bullet$ &  &  \\
+    4 & $\bullet$ & $\bullet$ & $\bullet$ \\
+    5 &  &  & $\bullet$ \\
+    6 &  &  &  \\
+    \end{tabular}}
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $Z(x) \en \niet P(x)$
+      antwoord: |-
+        $1$: hotel 3
+      nakijken: {getal: 1}
+    - opgave: |-
+        $P(x) \dan H(x)$
+      antwoord: |-
+        $5$: alle hotels behalve 1: een hotel zonder parking voldoet altijd
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De implicatie is ook waar als $P(x)$ vals is: de hotels 3, 5 en 6 zonder parking tellen ook mee.
+    - opgave: |-
+        $\niet\bigl(Z(x) \of H(x)\bigr)$
+      antwoord: |-
+        $1$: hotel 6
+      nakijken: {getal: 1}
+    - opgave: |-
+        $Z(x) \asa P(x)$
+      antwoord: |-
+        $4$: de hotels 1 en 4 (allebei), en 5 en 6 (geen van beide)
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Een equivalentie is ook waar als beide delen vals zijn: ook de hotels 5 en 6 tellen mee.
+
+- id: b2-nz
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Waarheidswaarde in een interpretatie
+  sectie: 1
+  tags: [waarheidswaarde, universum, meerkeuze]
+  opgave: |-
+    De tekens $+$, $<$ en $\leqslant$ hebben hun gewone betekenis. In welk universum is de zin waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, \forall y\, (x \leqslant y)$
+      antwoord: |-
+        (B) alleen in $\N$: in $\N$ is $0$ het kleinste getal; in $\Z$ is $x - 1$ altijd kleiner
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\forall x\, \exists y\, (y < x)$
+      antwoord: |-
+        (C) alleen in $\Z$: in $\Z$ werkt $y = x - 1$; in $\N$ is er niets kleiner dan $0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\exists x\, (x + x = x)$
+      antwoord: |-
+        (A) in $\N$ en in $\Z$: $x = 0$ ligt in beide
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\exists x\, (x + 3 = 1)$
+      antwoord: |-
+        (C) alleen in $\Z$: $x = -2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\forall x\, \exists y\, (x = y + y)$
+      antwoord: |-
+        (D) in geen van beide: voor $x = 1$ is er geen $y$, ook niet in $\Z$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\exists x\, \forall y\, (y \leqslant x)$
+      antwoord: |-
+        (D) in geen van beide: er is geen grootste getal
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\forall x\, \exists y\, (x < y \en y < x + 2)$
+      antwoord: |-
+        (A) in $\N$ en in $\Z$: $y = x + 1$ werkt in beide
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              in $\N$ en in $\Z$
+            - |-
+              alleen in $\N$
+            - |-
+              alleen in $\Z$
+            - |-
+              in geen van beide
+
+- id: b2-invullen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vrije variabelen invullen
+  sectie: 1
+  tags: [vrije variabelen, waarheidswaarde]
+  opgave: |-
+    Het universum is $\Z$, met $\varphi(x)\colon \ \exists y\, \bigl(x = y \cdot (y + 1)\bigr)$ en $\psi(x, y)\colon \ \exists z\, (y = x \cdot z)$. Is de uitspraak waar?
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\varphi(12)$
+      antwoord: |-
+        waar: $12 = 3 \cdot 4$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\varphi(10)$
+      antwoord: |-
+        vals: $2 \cdot 3 = 6$ en $3 \cdot 4 = 12$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\varphi(0)$
+      antwoord: |-
+        waar: $0 = 0 \cdot 1$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\varphi(-2)$
+      antwoord: |-
+        vals: $y(y + 1) \geqslant 0$ voor elke $y \in \Z$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\psi(3, -12)$
+      antwoord: |-
+        waar: $-12 = 3 \cdot (-4)$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\psi(-12, 3)$
+      antwoord: |-
+        vals: $3 = -12z$ heeft geen oplossing in $\Z$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\psi(5, 0)$
+      antwoord: |-
+        waar: $0 = 5 \cdot 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\psi(0, 5)$
+      antwoord: |-
+        vals: $0 \cdot z = 0 \neq 5$
+      nakijken: {waar: false}
+
+- id: b2-interpretatie
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waarheidswaarde in een interpretatie
+  sectie: 1
+  tags: [interpretatie, waarheidswaarde]
+  opgave: |-
+    Bepaal de waarheidswaarde van de zin \quad $\forall x\, \exists y\, \bigl(R(x, y) \en P(y)\bigr)$ \quad in de interpretatie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $U = \N$, $R(x, y)$: $x < y$, $P(y)$: \textit{$y$ is priem}
+      antwoord: |-
+        waar: boven elk getal ligt nog een priemgetal
+      nakijken: {waar: true}
+    - opgave: |-
+        $U = \N$, $R(x, y)$: $y < x$, $P(y)$: \textit{$y$ is even}
+      antwoord: |-
+        vals: voor $x = 0$ is er geen kleiner natuurlijk getal
+      nakijken: {waar: false}
+    - opgave: |-
+        $U = \Z$, $R(x, y)$: $y < x$, $P(y)$: \textit{$y$ is even}
+      antwoord: |-
+        waar: onder elk geheel getal ligt een even getal
+      nakijken: {waar: true}
+    - opgave: |-
+        $U = \{1, 2, 3, 4, 5, 6\}$, $R(x, y)$: $x \deelt y$, $P(y)$: $y > 4$
+      antwoord: |-
+        vals: $x = 4$ heeft geen veelvoud groter dan 4 in $U$
+      nakijken: {waar: false}
+    - opgave: |-
+        $U = \{1, 2, 3, 4, 5, 6\}$, $R(x, y)$: $x + y = 7$, $P(y)$: $y > 1$
+      antwoord: |-
+        vals: voor $x = 6$ is $y = 1$ de enige keuze
+      nakijken: {waar: false}
+    - opgave: |-
+        $U = \R$, $R(x, y)$: $y = x^2$, $P(y)$: $y \geqslant 0$
+      antwoord: |-
+        waar: neem $y = x^2$, dat is nooit negatief
+      nakijken: {waar: true}
+    - opgave: |-
+        $U = \Q$, $R(x, y)$: $y \cdot y = x$, $P(y)$: $y > 0$
+      antwoord: |-
+        vals: voor $x = 2$ is er geen rationaal getal $y$ met $y^2 = 2$
+      nakijken: {waar: false}
+
+- id: b2-gebied
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gebieden in het vlak
+  sectie: 2
+  tags: [gebied, volgorde kwantoren]
+  opgave: |-
+    Het universum is $\R$. Teken het gebied van de punten $(x, y)$ waarvoor de formule tussen haakjes waar is, en lees af: is de zin waar?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\forall x\, \exists y\, (y > x^3)$
+      antwoord: |-
+        waar: $y = x^3 + 1$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists y\, \forall x\, (y > x^3)$
+      antwoord: |-
+        vals: $x^3$ wordt groter dan elke $y$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists y\, \forall x\, (x \cdot y \geqslant 0)$
+      antwoord: |-
+        waar: $y = 0$, de $x$-as ligt in het gebied
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \exists y\, (x = y^2 + 1)$
+      antwoord: |-
+        vals: voor $x = 0$ is $y^2 = -1$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall y\, \exists x\, (x = y^2 + 1)$
+      antwoord: |-
+        waar: $x = y^2 + 1$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall y\, \exists x\, (y \leqslant 1 - x^2)$
+      antwoord: |-
+        vals: voor $y = 2$ is $1 - x^2 \leqslant 1 < 2$
+      nakijken: {waar: false}
+
+- id: b2-parabool
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gebieden in het vlak
+  sectie: 2
+  tags: [gebied, aflezen, volgorde kwantoren]
+  figuur:
+    opties: |-
+      3cm
+    code: |-
+      \begin{tikzpicture}[x=.55cm,y=.45cm,font=\small]
+        \fill[gebiedstijl] plot[domain=-2.3:2.3,samples=50] (\x,{2-(\x)^2}) -- (2.3,-3.3) -- (-2.3,-3.3) -- cycle;
+        \rooster{-2}{1}{2}{-3}{1}{3}
+        \draw[accent,thick,domain=-2.3:2.3,samples=50] plot (\x,{2-(\x)^2});
+      \end{tikzpicture}
+  opgave: |-
+    Het universum is $\R$, met $P(x, y)\colon \ y \leqslant 2 - x^2$. Het gebied waar $P(x, y)$ waar is, staat rechts (het loopt naar onder door). Is de zin waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \exists y\, P(x, y)$
+      antwoord: |-
+        waar: elke verticale rechte loopt het gebied in, bv. $y = 2 - x^2$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists y\, \forall x\, P(x, y)$
+      antwoord: |-
+        vals: geen horizontale rechte ligt helemaal in het gebied, want $2 - x^2$ daalt onder elke $y$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall y\, \exists x\, P(x, y)$
+      antwoord: |-
+        vals: voor $y = 3$ is $2 - x^2 \leqslant 2 < 3$
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, \forall y\, P(x, y)$
+      antwoord: |-
+        vals: elke verticale rechte komt boven de parabool uit het gebied
+      nakijken: {waar: false}
+    - opgave: |-
+        Wat is de grootste $y$ waarvoor $\exists x\, P(x, y)$ waar is?
+      antwoord: |-
+        $2$: de top van de parabool, met $x = 0$
+      nakijken: {getal: 2}
+
+- id: b2-model
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Modellen
+  sectie: 3
+  tags: [model, pijlenfiguur, meerkeuze]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{2mm}}c@{}}
+      \begin{tikzpicture}[scale=0.8]
+        \node[elt] (Aa) at (0,0.9) {$a$};
+        \node[elt] (Ab) at (-0.8,0) {$b$};
+        \node[elt] (Ac) at (0.8,0) {$c$};
+        \draw[pijl] (Aa) -- (Ab);
+        \draw[pijl] (Ab) -- (Ac);
+        \draw[pijl] (Ac) -- (Aa);
+        \node[font=\footnotesize] at (0,-.85) {figuur A};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=0.8]
+        \node[elt] (Ba) at (0,0.9) {$a$};
+        \node[elt] (Bb) at (-0.8,0) {$b$};
+        \node[elt] (Bc) at (0.8,0) {$c$};
+        \draw[pijl] (Ba) to[lus] (Ba);
+        \draw[pijl] (Bb) to[luslinks] (Bb);
+        \draw[pijl] (Bc) to[lusrechts] (Bc);
+        \node[font=\footnotesize] at (0,-.85) {figuur B};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[scale=0.8]
+        \node[elt] (Ca) at (0,0.9) {$a$};
+        \node[elt] (Cb) at (-0.8,0) {$b$};
+        \node[elt] (Cc) at (0.8,0) {$c$};
+        \draw[pijl] (Ca) -- (Cb);
+        \draw[pijl] (Ca) -- (Cc);
+        \draw[pijl] (Cb) -- (Cc);
+        \node[font=\footnotesize] at (0,-.85) {figuur C};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=0.8]
+        \node[elt] (Da) at (0,0.9) {$a$};
+        \node[elt] (Db) at (-0.8,0) {$b$};
+        \node[elt] (Dc) at (0.8,0) {$c$};
+        \draw[pijl] (Da) -- (Dc);
+        \draw[pijl] (Db) -- (Dc);
+        \draw[pijl] (Dc) to[lusrechts] (Dc);
+        \node[font=\footnotesize] at (0,-.85) {figuur D};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    De figuren tonen vier relaties $R$ op $\{a, b, c\}$. Welke figuur is een model van de zin? Er is telkens precies één.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, R(x, x)$
+      antwoord: |-
+        (B) figuur B: alleen in B heeft elk punt een lus
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              figuur A
+            - |-
+              figuur B
+            - |-
+              figuur C
+            - |-
+              figuur D
+    - opgave: |-
+        $\exists y\, \forall x\, R(x, y)$
+      antwoord: |-
+        (D) figuur D: in $c$ komt een pijl aan uit elk punt, ook uit $c$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              figuur A
+            - |-
+              figuur B
+            - |-
+              figuur C
+            - |-
+              figuur D
+    - opgave: |-
+        $\forall x\, \exists y\, \bigl(x \neq y \en R(x, y)\bigr) \en \forall x\, \niet R(x, x)$
+      antwoord: |-
+        (A) figuur A: in C vertrekt uit $c$ geen pijl, B en D hebben lussen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              figuur A
+            - |-
+              figuur B
+            - |-
+              figuur C
+            - |-
+              figuur D
+    - opgave: |-
+        $\forall x\, \niet R(x, x) \en \forall x\, \forall y\, \forall z\, \bigl(R(x, y) \en R(y, z) \dan R(x, z)\bigr)$
+      antwoord: |-
+        (C) figuur C: in A is $a \to b \to c$ zonder $a \to c$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              figuur A
+            - |-
+              figuur B
+            - |-
+              figuur C
+            - |-
+              figuur D
+    - opgave: |-
+        $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$
+      antwoord: |-
+        (B) figuur B: een lus is zijn eigen pijl terug
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              figuur A
+            - |-
+              figuur B
+            - |-
+              figuur C
+            - |-
+              figuur D
+    - opgave: |-
+        $\exists x\, \forall y\, \niet R(y, x) \en \exists x\, \forall y\, \niet R(x, y)$
+      antwoord: |-
+        (C) figuur C: in $a$ komt niets aan, uit $c$ vertrekt niets; in D vertrekt uit elk punt een pijl
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              figuur A
+            - |-
+              figuur B
+            - |-
+              figuur C
+            - |-
+              figuur D
+
+- id: b2-vervulbaar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vervulbaar of niet
+  sectie: 3
+  tags: [vervulbaar, model]
+  opgave: |-
+    Is de zin vervulbaar? Zoek een klein model, of toon aan dat er geen is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, R(x, x) \en \forall x\, \forall y\, \bigl(R(x, y) \dan \niet R(y, x)\bigr)$
+      antwoord: |-
+        vals: neem in het tweede deel $y = x$: dan is $R(x, x) \dan \niet R(x, x)$, dus geen enkel punt heeft een lus
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y) \en \forall x\, \exists y\, \niet R(x, y)$
+      antwoord: |-
+        waar: $U = \{a, b\}$ met alleen de lussen bij $a$ en $b$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\exists x\, \forall y\, R(x, y) \en \exists y\, \forall x\, \niet R(x, y)$
+      antwoord: |-
+        vals: het eerste deel geeft een $a$ met een pijl naar elk punt, ook naar de $b$ uit het tweede deel, en daar komt geen pijl aan
+      nakijken: {waar: false}
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \asa \niet Q(x)\bigr) \en \exists x\, P(x) \en \exists x\, Q(x)$
+      antwoord: |-
+        waar: $U = \{a, b\}$, $P$ geldt alleen voor $a$, $Q$ alleen voor $b$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\forall x\, \forall y\, (x = y) \en \exists x\, P(x) \en \exists x\, \niet P(x)$
+      antwoord: |-
+        vals: het eerste deel zegt dat $U$ één element heeft, en dat kan niet $P$ hebben en niet hebben
+      nakijken: {waar: false}
+    - opgave: |-
+        $\exists x\, P(x) \en \forall x\, \Bigl(P(x) \dan \exists y\, \bigl(R(x, y) \en \niet P(y)\bigr)\Bigr)$
+      antwoord: |-
+        waar: $U = \{a, b\}$, $P$ geldt alleen voor $a$, en een pijl van $a$ naar $b$
+      nakijken: {waar: true}
+
+- id: b2-klein
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [model, inzicht]
+  opgave: |-
+    Hoeveel elementen heeft een model van de zin minstens? Geef een model met zo weinig elementen, en toon aan dat het niet met minder kan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, \forall y\, \niet R(x, y) \en \forall x\, \exists y\, \bigl(R(y, x) \en y \neq x\bigr)$
+      antwoord: |-
+        $3$: $b \to a$, $b \to c$ en $c \to b$. Met twee elementen $a$ en $b$, waarbij uit $a$ niets vertrekt, moet de pijl naar $b$ uit $a$ komen
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Met $\{a, b\}$ en niets dat uit $a$ vertrekt, moet in $b$ een pijl aankomen uit een ander punt dan $b$: dat is $a$.
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y) \en \forall x\, \forall y\, \bigl(R(x, y) \dan \niet R(y, x)\bigr)$
+      antwoord: |-
+        $3$: een driehoek $a \to b \to c \to a$. Er mogen geen lussen zijn ($y = x$) en geen pijlen heen en terug, dus met twee elementen loopt het vast
+      nakijken: {getal: 3}
+    - opgave: |-
+        $\forall x\, \exists y\, \exists z\, \exists w\, \bigl(y \neq z \en y \neq w \en z \neq w \en R(x, y) \en R(x, z) \en R(x, w)\bigr) \en \forall x\, \niet R(x, x)$
+      antwoord: |-
+        $4$: uit elk punt vertrekken pijlen naar drie verschillende andere punten. Met vier elementen: alle pijlen tussen verschillende punten
+      nakijken: {getal: 4}
+    - opgave: |-
+        $\forall x\, \exists y\, \exists z\, \bigl(y \neq z \en R(y, x) \en R(z, x)\bigr) \en \forall x\, \forall y\, \bigl(R(x, y) \dan \niet R(y, x)\bigr)$
+      antwoord: |-
+        $5$: in elk punt komen minstens twee pijlen aan, dus er zijn minstens $2n$ pijlen, en tussen twee punten ligt hoogstens één pijl: $2n \leqslant \tfrac{n(n - 1)}{2}$ geeft $n \geqslant 5$. Een model: $0, 1, 2, 3, 4$ met een pijl van $i$ naar $i + 1$ en $i + 2$ (na 4 weer 0)
+      nakijken: {getal: 5}
+
+- id: b2-stamboom
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Pijlenfiguren
+  sectie: 2
+  tags: [pijlenfiguur, vrije variabelen, context]
+  figuur:
+    opties: |-
+      2.8cm
+    code: |-
+      \begin{tikzpicture}[scale=0.9]
+        \node[elt] (a) at (0.7,2.4) {$a$};
+        \node[elt] (b) at (2.1,2.4) {$b$};
+        \node[elt] (e) at (-0.7,1.2) {$e$};
+        \node[elt] (c) at (0.7,1.2) {$c$};
+        \node[elt] (d) at (2.1,1.2) {$d$};
+        \node[elt] (f) at (-0.7,0) {$f$};
+        \node[elt] (g) at (0.7,0) {$g$};
+        \node[elt] (h) at (2.1,0) {$h$};
+        \draw[pijl] (a) -- (c);
+        \draw[pijl] (a) -- (d);
+        \draw[pijl] (b) -- (c);
+        \draw[pijl] (b) -- (d);
+        \draw[pijl] (c) -- (f);
+        \draw[pijl] (c) -- (g);
+        \draw[pijl] (d) -- (h);
+        \draw[pijl] (e) -- (f);
+        \draw[pijl] (e) -- (g);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een stamboom van acht personen $a$ tot $h$. Het universum zijn die acht personen, met $O(x, y)$: \textit{$x$ is een ouder van $y$}, getekend als een pijl van $x$ naar $y$. Voor hoeveel personen $x$ is de formule waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists y\, O(y, x)$
+      antwoord: |-
+        $5$: $c$, $d$, $f$, $g$ en $h$ hebben een ouder in de figuur
+      nakijken: {getal: 5}
+    - opgave: |-
+        $\forall y\, \niet O(x, y)$
+      antwoord: |-
+        $3$: $f$, $g$ en $h$ hebben geen kinderen
+      nakijken: {getal: 3}
+    - opgave: |-
+        $\exists y\, \exists z\, \bigl(O(x, y) \en O(y, z)\bigr)$
+      antwoord: |-
+        $2$: de grootouders $a$ en $b$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $\exists y\, \Bigl(x \neq y \en \exists z\, \bigl(O(z, x) \en O(z, y)\bigr)\Bigr)$
+      antwoord: |-
+        $4$: $c$ en $d$, $f$ en $g$: wie een broer of zus heeft
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $h$ heeft een ouder ($d$), maar die heeft geen ander kind: $x \neq y$ sluit $h$ zelf uit.
+    - opgave: |-
+        $\exists y\, \Bigl(O(y, x) \en \forall z\, \bigl(O(z, x) \dan z = y\bigr)\Bigr)$
+      antwoord: |-
+        $1$: alleen $h$ heeft precies één ouder in de figuur
+      nakijken: {getal: 1}
+
+- id: b2-klok
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Interpretaties uit elkaar houden
+  sectie: 3
+  tags: [interpretatie, eindig universum, meerkeuze]
+  opgave: |-
+    Twee interpretaties met dezelfde tekens: $U_5 = \{0, 1, 2, 3, 4\}$ en $U_6 = \{0, 1, \ldots, 5\}$, waarin $x + y$ en $x \cdot y$ de rest zijn bij deling door $5$ of door $6$ van de gewone som en het gewone product. Zo is in $U_5$: $3 + 4 = 2$ en $3 \cdot 4 = 2$. In welke interpretatie is de zin waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \exists y\, (x + y = 0)$
+      antwoord: |-
+        (A) in $U_5$ en in $U_6$: bij $x$ hoort $y = 5 - x$ of $6 - x$ (en $0$ bij $0$)
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              in $U_5$ en in $U_6$
+            - |-
+              alleen in $U_5$
+            - |-
+              alleen in $U_6$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\forall x\, \bigl(x \neq 0 \dan \exists y\, (x \cdot y = 2)\bigr)$
+      antwoord: |-
+        (B) alleen in $U_5$: in $U_6$ is $3 \cdot y$ altijd $0$ of $3$, nooit $2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              in $U_5$ en in $U_6$
+            - |-
+              alleen in $U_5$
+            - |-
+              alleen in $U_6$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\forall x\, \forall y\, (x \cdot y = 0 \dan x = 0 \of y = 0)$
+      antwoord: |-
+        (B) alleen in $U_5$: in $U_6$ is $2 \cdot 3 = 0$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              in $U_5$ en in $U_6$
+            - |-
+              alleen in $U_5$
+            - |-
+              alleen in $U_6$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\exists x\, (x \neq 0 \en x + x = 0)$
+      antwoord: |-
+        (C) alleen in $U_6$: in $U_6$ is $3 + 3 = 0$; in $U_5$ is $x + x$ alleen $0$ voor $x = 0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              in $U_5$ en in $U_6$
+            - |-
+              alleen in $U_5$
+            - |-
+              alleen in $U_6$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\exists x\, (x \cdot x = 2)$
+      antwoord: |-
+        (D) in geen van beide: de kwadraten zijn $0, 1, 4$ in $U_5$ en $0, 1, 3, 4$ in $U_6$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              in $U_5$ en in $U_6$
+            - |-
+              alleen in $U_5$
+            - |-
+              alleen in $U_6$
+            - |-
+              in geen van beide
+    - opgave: |-
+        $\forall x\, (x \cdot x \cdot x = x)$
+      antwoord: |-
+        (C) alleen in $U_6$: in $U_5$ is $2 \cdot 2 \cdot 2 = 3$; in $U_6$ klopt het voor elk van de zes elementen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              in $U_5$ en in $U_6$
+            - |-
+              alleen in $U_5$
+            - |-
+              alleen in $U_6$
+            - |-
+              in geen van beide
+
+- id: b2-tellen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [model, pijlenfiguur, inzicht]
+  opgave: |-
+    Het universum is $\{a, b, c\}$. Je tekent een relatie $R$ met pijlen (een lus telt ook als pijl) zodat de zin waar is. Hoeveel pijlen heb je minstens of hoogstens nodig?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        minstens, voor $\forall x\, \exists y\, R(x, y) \en \forall y\, \exists x\, R(x, y)$
+      antwoord: |-
+        $3$: uit elk punt vertrekt een pijl, bv. drie lussen of een driehoek
+      nakijken: {getal: 3}
+    - opgave: |-
+        minstens, voor $\forall x\, \exists y\, \bigl(x \neq y \en R(x, y) \en R(y, x)\bigr)$
+      antwoord: |-
+        $4$: elk punt hoort bij een paar pijlen heen en terug; met drie punten zijn dat twee paren, bv. $a \leftrightarrow b$ en $a \leftrightarrow c$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Een driehoek $a \to b \to c \to a$ gaat niet terug: elk punt heeft een ander punt nodig met pijlen in beide richtingen.
+    - opgave: |-
+        hoogstens, voor $\forall x\, \forall y\, \bigl(R(x, y) \dan \niet R(y, x)\bigr)$
+      antwoord: |-
+        $3$: geen lussen ($y = x$), en tussen twee punten hoogstens één pijl
+      nakijken: {getal: 3}
+    - opgave: |-
+        hoogstens, voor $\exists x\, \forall y\, \niet R(x, y) \en \exists y\, \forall x\, \niet R(x, y)$
+      antwoord: |-
+        $4$: uit één punt vertrekt niets en in één punt komt niets aan; dat verbiedt minstens $3 + 3 - 1 = 5$ van de $9$ pijlen
+      nakijken: {getal: 4}

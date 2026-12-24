@@ -1,0 +1,781 @@
+# Oefenbundel van hoofdstuk 1, Iteraties en dekpunten.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven zijn eigen werk. Elke baan, elk dekpunt en elke cyclus, de stabiliteit, de dimensies, de aantallen,
+# lengtes en oppervlaktes, de complexe iteraties en elk nakijken zijn met een script (fractions, mpmath, SymPy) nagerekend.
+
+- id: b1-baan
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een baan berekenen
+  sectie: 1
+  tags: [baan, itereren]
+  opgave: |-
+    Bereken $x_1$, $x_2$ en $x_3$ van de baan $x_n = f(x_{n-1})$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = 3x - 4$, \ $x_0 = 1$
+      antwoord: |-
+        $-1$; $-7$; $-25$
+      nakijken: {getallen: [-1, -7, -25]}
+    - opgave: |-
+        $f(x) = x^2 - 3x$, \ $x_0 = 1$
+      antwoord: |-
+        $-2$; $10$; $70$
+      nakijken: {getallen: [-2, 10, 70]}
+      fouten:
+        - antwoord: [-2, -2, -2]
+          uitleg: |-
+            $x_2 = f(-2) = (-2)^2 - 3 \cdot (-2) = 4 + 6 = 10$: let op het teken van $x_1$.
+    - opgave: |-
+        $f(x) = 0{,}5x + 1$, \ $x_0 = 6$
+      antwoord: |-
+        $4$; $3$; $2{,}5$
+      nakijken: {getallen: [4, 3, 2.5]}
+    - opgave: |-
+        $f(x) = 5 - \tfrac12 x^2$, \ $x_0 = 2$
+      antwoord: |-
+        $3$; $0{,}5$; $4{,}875$
+      nakijken: {getallen: [3, 0.5, 4.875]}
+      fouten:
+        - antwoord: [4, 1, 4.75]
+          uitleg: |-
+            $\tfrac12 x^2$ is $\tfrac12 \cdot x^2$, niet $\bigl(\tfrac12 x\bigr)^2$: $x_1 = 5 - \tfrac12 \cdot 4 = 3$.
+    - opgave: |-
+        $f(x) = 2x^2 - 1$, \ $x_0 = 0{,}5$
+      antwoord: |-
+        $-0{,}5$; $-0{,}5$; $-0{,}5$ (na één stap in het dekpunt $-0{,}5$)
+      nakijken: {getallen: [-0.5, -0.5, -0.5]}
+
+- id: b1-baan-rt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een baan berekenen
+  sectie: 1
+  tags: [baan, itereren, rekentoestel]
+  opgave: |-
+    Bereken $x_1$, $x_2$ en $x_3$ met je rekentoestel (in radialen), op drie decimalen. Rond tussenresultaten niet af.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = \sqrt{x + 5}$, \ $x_0 = 0$
+      antwoord: |-
+        $2{,}236$; $2{,}690$; $2{,}773$
+      nakijken: {getallen: [2.236, 2.69, 2.773], tol: 0.001}
+    - opgave: |-
+        $f(x) = 1 + \sin x$, \ $x_0 = 0$
+      antwoord: |-
+        $1$; $1{,}841$; $1{,}964$
+      nakijken: {getallen: [1, 1.841, 1.964], tol: 0.001}
+    - opgave: |-
+        $f(x) = \e^x - 2$, \ $x_0 = 0$
+      antwoord: |-
+        $-1$; $-1{,}632$; $-1{,}804$
+      nakijken: {getallen: [-1, -1.632, -1.804], tol: 0.001}
+    - opgave: |-
+        $f(x) = \dfrac{2}{1 + x^2}$, \ $x_0 = 0$
+      antwoord: |-
+        $2$; $0{,}4$; $1{,}724$
+      nakijken: {getallen: [2, 0.4, 1.724], tol: 0.001}
+
+- id: b1-iter
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Itereren als voorschrift
+  sectie: 1
+  tags: [iteratie, samenstellen]
+  opgave: |-
+    Geef het voorschrift van $\iter f2 = f \circ f$, zo eenvoudig mogelijk.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = 2x + 3$
+      antwoord: |-
+        $4x + 9$
+      nakijken: {uitdr: '4*x+9'}
+    - opgave: |-
+        $f(x) = 5x - 1$
+      antwoord: |-
+        $25x - 6$
+      nakijken: {uitdr: '25*x-6'}
+    - opgave: |-
+        $f(x) = x^2 + 3$
+      antwoord: |-
+        $(x^2 + 3)^2 + 3 = x^4 + 6x^2 + 12$
+      nakijken: {uitdr: '(x^2+3)^2+3'}
+      fouten:
+        - antwoord: '(x^2+3)^2'
+          uitleg: |-
+            Dat is $\bigl(f(x)\bigr)^2$. Voor $\iter f2(x) = f\bigl(f(x)\bigr)$ vul je $f(x)$ in in $f$: kwadrateer en tel er 3 bij.
+    - opgave: |-
+        $f(x) = \dfrac{x}{x + 1}$
+      antwoord: |-
+        $\dfrac{x}{2x + 1}$
+      nakijken: {uitdr: 'x/(2*x+1)'}
+    - opgave: |-
+        $f(x) = \dfrac{1}{x - 2}$
+      antwoord: |-
+        $\dfrac{x - 2}{5 - 2x}$
+      nakijken: {uitdr: '(x-2)/(5-2*x)'}
+
+- id: b1-dekpunt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Dekpunten bepalen
+  sectie: 2
+  tags: [dekpunt]
+  opgave: |-
+    Bepaal alle dekpunten van $f$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = 4x - 9$
+      antwoord: |-
+        $3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        $f(x) = x^2 - 4x + 4$
+      antwoord: |-
+        $4$ en $1$
+      nakijken: {getallen: [4, 1], volgorde: vrij}
+    - opgave: |-
+        $f(x) = x^2 + 2x - 6$
+      antwoord: |-
+        $2$ en $-3$
+      nakijken: {getallen: [2, -3], volgorde: vrij}
+    - opgave: |-
+        $f(x) = \dfrac{10}{x + 3}$
+      antwoord: |-
+        $2$ en $-5$
+      nakijken: {getallen: [2, -5], volgorde: vrij}
+    - opgave: |-
+        $f(x) = \sqrt{x + 12}$
+      antwoord: |-
+        $x^2 - x - 12 = 0$ geeft 4 en $-3$, maar $f(-3) = 3$: alleen 4
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            Controleer: $f(-3) = \sqrt 9 = 3 \neq -3$. Bij het kwadrateren kwam er een oplossing bij.
+    - opgave: |-
+        $f(x) = x^3 - 8x$
+      antwoord: |-
+        $3$, $0$ en $-3$
+      nakijken: {getallen: [3, 0, -3], volgorde: vrij}
+
+- id: b1-aantal
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Dekpunten bepalen
+  sectie: 2
+  tags: [dekpunt, meerkeuze]
+  opgave: |-
+    Hoeveel dekpunten heeft $f$? Denk aan de snijpunten van de grafiek met de rechte $y = x$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = x^2 + 2$
+      antwoord: |-
+        (A) $x^2 - x + 2 = 0$ heeft discriminant $-7$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['0', '1', '2', '3']
+    - opgave: |-
+        $f(x) = x^2 + \tfrac14$
+      antwoord: |-
+        (B) $x^2 - x + \tfrac14 = \bigl(x - \tfrac12\bigr)^2$: alleen $\tfrac12$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['0', '1', '2', '3']
+    - opgave: |-
+        $f(x) = x^3 - x + 1$
+      antwoord: |-
+        (D) $x^3 - 2x + 1 = (x - 1)(x^2 + x - 1)$: $1$ en $\tfrac{-1 \pm \sqrt5}{2}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: ['0', '1', '2', '3']
+    - opgave: |-
+        $f(x) = 2\sin x$
+      antwoord: |-
+        (D) $0$ en twee tegengestelde getallen, ongeveer $\pm 1{,}895$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: ['0', '1', '2', '3']
+    - opgave: |-
+        $f(x) = x^2 - 8$
+      antwoord: |-
+        (C) $x^2 - x - 8 = 0$: $\tfrac{1 \pm \sqrt{33}}{2}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['0', '1', '2', '3']
+
+- id: b1-aflezen1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het spinnenwebdiagram
+  tags: [spinnenwebdiagram, aflezen]
+  figuur:
+    opties: |-
+      3.4cm
+    code: |-
+      \begin{tikzpicture}[scale=.62,font=\scriptsize]
+        \draw[black!7,very thin,step=.5] (0,0) grid (5,5);
+        \rooster{0}{1}{5}{0}{1}{5}
+        \eerstebissectrice{0}{5.2}
+        \kromme{0}{5.2}{3-\x/2}
+        \spinnenweb{3-\x/2}{4}{4}
+        \node[accent,above] at (.5,2.75) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een functie $f$, de rechte $y = x$ en het spinnenwebdiagram van de baan van $x_0 = 4$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $x_1$ en $x_2$ af.
+      antwoord: |-
+        $x_1 = 1$, $x_2 = 2{,}5$
+      nakijken: {getallen: [1, 2.5], tol: 0.1}
+      sectie: 1
+    - opgave: |-
+        Lees het dekpunt af.
+      antwoord: |-
+        $2$: het snijpunt van de grafiek met $y = x$
+      nakijken: {getal: 2, tol: 0.1}
+      sectie: 2
+    - opgave: |-
+        Gaat de baan naar het dekpunt? Als een trap of als een spinnenweb?
+      antwoord: |-
+        (B) aantrekkend, spinnenweb: de baan springt om 2 heen en komt dichterbij (de helling is $-\tfrac12$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+      sectie: 3
+
+- id: b1-aflezen2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het spinnenwebdiagram
+  tags: [spinnenwebdiagram, aflezen, aantrekkend, afstotend]
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[scale=1.25,font=\scriptsize]
+        \draw[black!7,very thin,step=.25] (0,0) grid (3,3);
+        \rooster{0}{1}{3}{0}{1}{3}
+        \eerstebissectrice{0}{3.1}
+        \begin{scope}
+        \clip (0,0) rectangle (3.15,3.15);
+        \kromme{0}{2.75}{(\x*\x+2)/3}
+        \spinnenweb{(\x*\x+2)/3}{0}{6}
+        \spinnenweb{(\x*\x+2)/3}{2.3}{4}
+        \end{scope}
+        \node[accent,left] at (2.7,3.05) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van $f(x) = \tfrac13(x^2 + 2)$, de rechte $y = x$ en de spinnenwebdiagrammen van de banen van $0$ en $2{,}3$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees de dekpunten af.
+      antwoord: |-
+        $1$ en $2$
+      nakijken: {getallen: [1, 2], volgorde: vrij}
+      sectie: 2
+    - opgave: |-
+        Bereken $f'(p)$ in elk dekpunt, eerst in het kleinste, op drie decimalen.
+      antwoord: |-
+        $f'(x) = \tfrac23 x$: $f'(1) \approx 0{,}667$ (aantrekkend), $f'(2) \approx 1{,}333$ (afstotend)
+      nakijken: {getallen: [0.667, 1.333], tol: 0.001}
+      sectie: 3
+    - opgave: |-
+        Waar gaat de baan van $0$ heen? En die van $2{,}3$?
+      antwoord: |-
+        (B) de baan van $0$ loopt als een trap naar 1, die van $2{,}3$ loopt als een trap weg naar $+\infty$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [beide naar 1, 'naar 1 en naar $+\infty$', 'naar 2 en naar $+\infty$', beide naar 2]
+      sectie: 3
+
+- id: b1-soort
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aantrekken of afstoten
+  sectie: 3
+  tags: [aantrekkend, afstotend, afgeleide, meerkeuze]
+  opgave: |-
+    Het getal $p$ is een dekpunt van $f$. Is het aantrekkend of afstotend? Loopt een baan vlak bij $p$ als een trap of als een spinnenweb?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = x^2 - 12$, \ $p = 4$
+      antwoord: |-
+        (C) $f'(4) = 8$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+    - opgave: |-
+        $f(x) = x^2 - 12$, \ $p = -3$
+      antwoord: |-
+        (D) $f'(-3) = -6$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+    - opgave: |-
+        $f(x) = \dfrac{10}{x + 3}$, \ $p = 2$
+      antwoord: |-
+        (B) $f'(2) = -0{,}4$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+    - opgave: |-
+        $f(x) = \sqrt{x + 12}$, \ $p = 4$
+      antwoord: |-
+        (A) $f'(4) = 0{,}125$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+    - opgave: |-
+        $f(x) = 0{,}25x^2 + 0{,}75$, \ $p = 1$
+      antwoord: |-
+        (A) $f'(1) = 0{,}5$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+    - opgave: |-
+        $f(x) = 0{,}25x^2 + 0{,}75$, \ $p = 3$
+      antwoord: |-
+        (C) $f'(3) = 1{,}5$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+
+- id: b1-crit
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aantrekken of afstoten
+  sectie: 3
+  tags: [aantrekkend, afstotend, criterium, meerkeuze]
+  opgave: |-
+    In een dekpunt $p$ van $f$ is de afgeleide gegeven. Wat zegt het criterium met de afgeleide?
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $f'(p) = 0{,}95$
+      antwoord: |-
+        (A) $|f'(p)| < 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        $f'(p) = -1{,}05$
+      antwoord: |-
+        (B) $|f'(p)| > 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        $f'(p) = -0{,}2$
+      antwoord: |-
+        (A) $|f'(p)| < 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        $f'(p) = 1$
+      antwoord: |-
+        (C) $|f'(p)| = 1$: kijk verder, zoals bij $\sin x$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        $f'(p) = 3$
+      antwoord: |-
+        (B) $|f'(p)| > 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+
+- id: b1-dekpunt2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Dekpunten bepalen
+  sectie: 2
+  tags: [dekpunt]
+  opgave: |-
+    Bepaal alle dekpunten van $f$, en controleer ze.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = \tfrac15(x^2 + 6)$
+      antwoord: |-
+        $3$ en $2$
+      nakijken: {getallen: [3, 2], volgorde: vrij}
+    - opgave: |-
+        $f(x) = \dfrac{x}{x - 2}$
+      antwoord: |-
+        $3$ en $0$
+      nakijken: {getallen: [3, 0], volgorde: vrij}
+    - opgave: |-
+        $f(x) = \sqrt{4x - 3}$
+      antwoord: |-
+        $3$ en $1$ (beide voldoen: $f(1) = 1$, $f(3) = 3$)
+      nakijken: {getallen: [3, 1], volgorde: vrij}
+    - opgave: |-
+        $f(x) = x^3 + x^2 - x$
+      antwoord: |-
+        $1$, $0$ en $-2$
+      nakijken: {getallen: [1, 0, -2], volgorde: vrij}
+    - opgave: |-
+        $f(x) = 3 + \dfrac4x$
+      antwoord: |-
+        $4$ en $-1$
+      nakijken: {getallen: [4, -1], volgorde: vrij}
+
+- id: b1-aantrek
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aantrekken of afstoten
+  sectie: 3
+  tags: [dekpunt, aantrekkend, afgeleide]
+  opgave: |-
+    Precies één dekpunt van $f$ is aantrekkend. Bepaal het, exact of op drie decimalen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = x^2 - 0{,}5$
+      antwoord: |-
+        $\tfrac{1}{2} - \tfrac{\sqrt{3}}{2} \approx -0{,}366$, met $f'(p) \approx -0{,}732$ (het andere dekpunt $1{,}366$ heeft $f' \approx 2{,}732$)
+      nakijken: {getal: -0.366, tol: 0.001}
+    - opgave: |-
+        $f(x) = x^2 + 0{,}21$
+      antwoord: |-
+        $0{,}3$, met $f'(p) = 0{,}6$ (het andere dekpunt $0{,}7$ heeft $f' = 1{,}4$)
+      nakijken: {getal: 0.3}
+    - opgave: |-
+        $f(x) = x^2 - 0{,}56$
+      antwoord: |-
+        $-0{,}4$, met $f'(p) = -0{,}8$ (het andere dekpunt $1{,}4$ heeft $f' = 2{,}8$)
+      nakijken: {getal: -0.4}
+    - opgave: |-
+        $f(x) = 2{,}5x - x^2$
+      antwoord: |-
+        $1{,}5$, met $f'(p) = -0{,}5$ (het andere dekpunt $0$ heeft $f' = 2{,}5$)
+      nakijken: {getal: 1.5}
+    - opgave: |-
+        $f(x) = \dfrac{4}{x + 3}$
+      antwoord: |-
+        $1$, met $f'(p) = -0{,}25$ (het andere dekpunt $-4$ heeft $f' = -4$)
+      nakijken: {getal: 1}
+    - opgave: |-
+        $f(x) = \sqrt{3x + 10}$
+      antwoord: |-
+        $5$, met $f'(p) = 0{,}3$ (het enige dekpunt)
+      nakijken: {getal: 5}
+
+- id: b1-dosis
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, dekpunt, lineaire iteratie]
+  opgave: |-
+    Een patiënt neemt elke ochtend een pil met 60 mg van een geneesmiddel. Tegen de volgende ochtend is 40\,\% van wat in het lichaam zit, afgebroken. Noem $D_n$ de hoeveelheid in het lichaam vlak na de $n$-de pil, met $D_1 = 60$, zodat $D_n = 0{,}6\,D_{n-1} + 60$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $D_2$, $D_3$ en $D_4$.
+      antwoord: |-
+        $96$; $117{,}6$; $130{,}56$ mg
+      nakijken: {getallen: [96, 117.6, 130.56]}
+      sectie: 1
+    - opgave: |-
+        Bepaal het dekpunt. Wat betekent het?
+      antwoord: |-
+        $D = 0{,}6D + 60$ geeft $D = 150$ mg: op lange termijn zit er vlak na een pil 150 mg in het lichaam
+      nakijken: {getal: 150, eenheid: mg}
+      sectie: 2
+    - opgave: |-
+        Is het dekpunt aantrekkend? Loopt de baan als een trap of als een spinnenweb?
+      antwoord: |-
+        (A) aantrekkend, trap: $f'(D) = 0{,}6$, de hoeveelheid stijgt naar 150 mg
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['aantrekkend, trap', 'aantrekkend, spinnenweb', 'afstotend, trap', 'afstotend, spinnenweb']
+      sectie: 3
+    - opgave: |-
+        Na de hoeveelste pil zit er voor het eerst meer dan 140 mg in het lichaam?
+      antwoord: |-
+        $150 - D_n = 90 \cdot 0{,}6^{\,n-1} < 10$: $n - 1 > 4{,}3$, dus na de 6de pil ($D_5 \approx 138{,}3$, $D_6 \approx 143{,}0$)
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $D_5 = 150 - 90 \cdot 0{,}6^4 \approx 138{,}3$: nog net geen 140 mg. Let op: $D_1 = 60$, dus de exponent is $n - 1$.
+      sectie: 3
+
+- id: b1-thee
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, dekpunt, lineaire iteratie]
+  opgave: |-
+    Een kop thee van 90\,°C koelt af in een kamer van 20\,°C. Een eenvoudig model geeft de temperatuur na $n$ minuten: $T_n = 0{,}9\,T_{n-1} + 2$, met $T_0 = 90$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $T_1$, $T_2$ en $T_3$.
+      antwoord: |-
+        $83$; $76{,}7$; $71{,}03$ °C
+      nakijken: {getallen: [83, 76.7, 71.03]}
+      sectie: 1
+    - opgave: |-
+        Bepaal het dekpunt. Wat betekent het?
+      antwoord: |-
+        $T = 0{,}9T + 2$ geeft $T = 20$: de thee nadert de kamertemperatuur
+      nakijken: {getal: 20, eenheid: '°C'}
+      sectie: 2
+    - opgave: |-
+        Na hoeveel minuten is de thee voor het eerst kouder dan 40\,°C?
+      antwoord: |-
+        $T_n - 20 = 70 \cdot 0{,}9^n < 20$: $n > 11{,}9$, dus na 12 minuten ($T_{12} \approx 39{,}8$\,°C)
+      nakijken: {getal: 12, eenheid: min}
+      sectie: 3
+
+- id: b1-param
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een parameter bepalen
+  sectie: 2
+  tags: [dekpunt, parameter]
+  opgave: |-
+    Bepaal de parameter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $a$ als 2 een dekpunt is van $f(x) = x^2 + ax - 4$
+      antwoord: |-
+        $4 + 2a - 4 = 2$: $a = 1$
+      nakijken: {getal: 1}
+    - opgave: |-
+        $b$ als 3 een dekpunt is van $f(x) = \dfrac{b}{x + 1}$
+      antwoord: |-
+        $\tfrac b4 = 3$: $b = 12$
+      nakijken: {getal: 12}
+    - opgave: |-
+        $a$ als 4 het dekpunt is van $f(x) = ax + 6$
+      antwoord: |-
+        $4a + 6 = 4$: $a = -0{,}5$
+      nakijken: {getal: -0.5}
+    - opgave: |-
+        $c$ als 2 een dekpunt is van $f(x) = x^2 + c$
+      antwoord: |-
+        $4 + c = 2$: $c = -2$ (en dan is $f'(2) = 4$: afstotend)
+      nakijken: {getal: -2}
+    - opgave: |-
+        $a > 0$ als 9 een dekpunt is van $f(x) = a\sqrt x$
+      antwoord: |-
+        $3a = 9$: $a = 3$
+      nakijken: {getal: 3}
+
+- id: b1-waar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Elke functie heeft minstens één dekpunt.
+      antwoord: |-
+        niet waar: $f(x) = x + 1$ heeft er geen
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Het getal $p$ is een dekpunt van $f$ als het punt $(p, p)$ op de grafiek van $f$ ligt.
+      antwoord: |-
+        waar: dan is $f(p) = p$
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Is $f'(p) = -0{,}99$ in een dekpunt $p$, dan is $p$ aantrekkend.
+      antwoord: |-
+        waar: $|f'(p)| < 1$ (en de baan springt om $p$ heen)
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Een afstotend dekpunt wordt door geen enkele baan bereikt, behalve door de baan die erin start.
+      antwoord: |-
+        niet waar: bij $f(x) = x^2$ komt $-1$ in één stap in het afstotende dekpunt 1
+      nakijken: {waar: false}
+      sectie: 3
+    - opgave: |-
+        Is $f(x) > x$ op een interval, dan stijgt een baan zolang ze in dat interval blijft.
+      antwoord: |-
+        waar: $x_n = f(x_{n-1}) > x_{n-1}$
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Het aantrekkingsgebied van een aantrekkend dekpunt is altijd begrensd.
+      antwoord: |-
+        niet waar: bij $f(x) = 0{,}5x + 1$ gaat elke baan naar 2
+      nakijken: {waar: false}
+      sectie: 3
+
+- id: b1-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ilse bepaalt de dekpunten van $f(x) = \sqrt{2x + 8}$: uit $x^2 = 2x + 8$ volgt $x = 4$ of $x = -2$. Online geef je de juiste dekpunten.
+      antwoord: |-
+        Controleer in $f(x) = x$: $f(-2) = \sqrt 4 = 2 \neq -2$. Alleen 4 is een dekpunt.
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: -2
+          uitleg: |-
+            $f(-2) = 2$, niet $-2$: na het kwadrateren moet je elke oplossing controleren.
+      sectie: 2
+    - opgave: |-
+        Tom: $f(x) = 3 - \tfrac12 x^2$ heeft het dekpunt $p = -1 + \sqrt7 \approx 1{,}646$, met $f'(p) = -p \approx -1{,}646$. Omdat $f'(p) < 1$, is $p$ aantrekkend.
+      antwoord: |-
+        (B) Het criterium gaat over $|f'(p)|$: $|{-1{,}646}| > 1$, dus $p$ is afstotend.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+      sectie: 3
+    - opgave: |-
+        Lien: voor $f(x) = x^2$ en $x_0 = 3$ is $x_3 = 3^{2 \cdot 3} = 729$. Online geef je het juiste $x_3$.
+      antwoord: |-
+        De exponent verdubbelt bij elke stap: $x_3 = 3^{2^3} = 3^8 = 6561$.
+      nakijken: {getal: 6561}
+      fouten:
+        - antwoord: 729
+          uitleg: |-
+            $x_n = x_0^{\,2^n}$: de exponent is $2^3 = 8$, niet $2 \cdot 3$.
+      sectie: 1
+    - opgave: |-
+        Noor: voor $f(x) = 0{,}5x + 4$ en $x_0 = 0$ is $x_2 = f(0) + f(4) = 4 + 6 = 10$. Online geef je het juiste $x_2$.
+      antwoord: |-
+        $x_1 = f(0) = 4$ en $x_2 = f(x_1) = f(4) = 6$: je vult de vorige uitkomst in, je telt niet op.
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            $x_2 = f(x_1)$: vul $x_1 = 4$ in, en tel niets op.
+      sectie: 1
+
+- id: b1-gebied
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Het aantrekkingsgebied
+  sectie: 3
+  tags: [aantrekkingsgebied]
+  opgave: |-
+    Het aantrekkingsgebied van het dekpunt is een open interval $]a, b[$. Bepaal $a$ en $b$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x) = 0{,}25x^2 + 0{,}75$, dekpunt 1
+      antwoord: |-
+        $]-3, 3[$: tussen de dekpunten 1 en 3 daalt de baan naar 1, voor $|x_0| > 3$ loopt ze weg, en $f(-x) = f(x)$
+      nakijken: {getallen: [-3, 3]}
+    - opgave: |-
+        $f(x) = (x - 1)^2 + 1$, dekpunt 1
+      antwoord: |-
+        $]0, 2[$: met $y_n = x_n - 1$ is $y_n = y_{n-1}^2$, en dat gaat naar 0 als $|y_0| < 1$
+      nakijken: {getallen: [0, 2]}
+    - opgave: |-
+        $f(x) = 4x^3$, dekpunt 0
+      antwoord: |-
+        $\left]-\tfrac12, \tfrac12\right[$: met $y_n = 2x_n$ is $y_n = y_{n-1}^3$, en dat gaat naar 0 als $|y_0| < 1$
+      nakijken: {getallen: [-0.5, 0.5]}
+
+- id: b1-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, parameter, bewijs]
+  opgave: |-
+    Denk na en verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $h > 0$ is 2 een aantrekkend dekpunt van $f(x) = x + h\,(4 - x^2)$? Geef de grenzen van het interval.
+      antwoord: |-
+        $f(2) = 2$ en $f'(2) = 1 - 4h$. $|1 - 4h| < 1$ geeft $0 < h < \tfrac12$.
+      nakijken: {getallen: [0, 0.5]}
+      sectie: 3
+    - opgave: |-
+        Vlak bij een aantrekkend dekpunt $p$ is $f'(p) = 0{,}5$. Een baan start op afstand 0,1 van $p$. Na hoeveel stappen ligt ze (ongeveer) op minder dan $10^{-6}$ van $p$?
+      antwoord: |-
+        $0{,}1 \cdot 0{,}5^n < 10^{-6}$ geeft $2^n > 10^5$: $n > 16{,}6$, dus na 17 stappen
+      nakijken: {getal: 17}
+      sectie: 3
+    - opgave: |-
+        Voor welke $a \neq 0$ heeft $f(x) = a x^2$ een aantrekkend dekpunt dat niet 0 is?
+      antwoord: |-
+        (A) Het dekpunt is $p = \tfrac1a$, en $f'(p) = 2ap = 2$: het stoot altijd af.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['voor geen enkele $a$', 'voor $0 < a < 1$', 'voor $a > 1$', 'voor elke $a \neq 0$']
+      sectie: 3
+    - opgave: |-
+        Neem $f(x) = ax + b$ met $a \neq 1$ en dekpunt $p$. Toon aan dat $x_n - p = a^n(x_0 - p)$. Voor welke $a$ trekt $p$ aan?
+      antwoord: |-
+        $x_n - p = f(x_{n-1}) - f(p) = a(x_{n-1} - p)$, en zo verder tot $a^n(x_0 - p)$. Dat gaat naar 0 voor elke $x_0$ als $|a| < 1$: dan trekt $p$ aan (en het aantrekkingsgebied is $\R$).
+      sectie: 3

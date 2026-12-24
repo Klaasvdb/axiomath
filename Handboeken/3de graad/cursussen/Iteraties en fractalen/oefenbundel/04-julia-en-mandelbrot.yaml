@@ -1,0 +1,654 @@
+# Oefenbundel van hoofdstuk 4, Julia- en Mandelbrotverzamelingen.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven zijn eigen werk. Elke baan, elk dekpunt en elke cyclus, de stabiliteit, de dimensies, de aantallen,
+# lengtes en oppervlaktes, de complexe iteraties en elk nakijken zijn met een script (fractions, mpmath, SymPy) nagerekend.
+
+- id: b4-kwadraat
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwadrateren
+  sectie: 1
+  tags: [complex getal, kwadrateren, baan]
+  opgave: |-
+    Bereken $z_2$ van de baan van $z_0$ onder $f(z) = z^2$. Geef het reëel en het imaginair deel, in die volgorde.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $z_0 = 1 + 2i$
+      antwoord: |-
+        $z_1 = -3 + 4i$, $z_2 = -7 - 24i$
+      nakijken: {getallen: [-7, -24]}
+      fouten:
+        - antwoord: [9, 0]
+          uitleg: |-
+            $(1 + 2i)^2 = 1 + 4i + 4i^2 = -3 + 4i$: vergeet het dubbel product niet.
+    - opgave: |-
+        $z_0 = 1 - i$
+      antwoord: |-
+        $z_1 = -2i$, $z_2 = -4$
+      nakijken: {getallen: [-4, 0]}
+    - opgave: |-
+        $z_0 = 0{,}5i$
+      antwoord: |-
+        $z_1 = -0{,}25$, $z_2 = 0{,}0625$
+      nakijken: {getallen: [0.0625, 0]}
+    - opgave: |-
+        $z_0 = 3 + i$
+      antwoord: |-
+        $z_1 = 8 + 6i$, $z_2 = 28 + 96i$
+      nakijken: {getallen: [28, 96]}
+
+- id: b4-modulus
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwadrateren
+  sectie: 1
+  tags: [complex getal, modulus]
+  opgave: |-
+    Neem $f(z) = z^2$. Bereken de modulus zonder de baan te berekenen: $|z_n| = |z_0|^{2^n}$.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $|z_3|$ als $z_0 = 3 - i$
+      antwoord: |-
+        $|z_0| = \sqrt{10}$: $(\sqrt{10})^{8} = 10^4 = 10\,000$
+      nakijken: {getal: 10000}
+      fouten:
+        - antwoord: 1000
+          uitleg: |-
+            De exponent verdubbelt bij elke stap: $|z_3| = |z_0|^{2^3} = (\sqrt{10})^8$, niet $(\sqrt{10})^6$.
+    - opgave: |-
+        $|z_2|$ als $z_0 = 0{,}9i$
+      antwoord: |-
+        $0{,}9^4 = 0{,}6561$
+      nakijken: {getal: 0.6561}
+    - opgave: |-
+        $|z_3|$ als $z_0 = 2 - 2i$
+      antwoord: |-
+        $|z_0| = \sqrt8$: $(\sqrt8)^8 = 8^4 = 4096$
+      nakijken: {getal: 4096}
+
+- id: b4-argument
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwadrateren
+  sectie: 1
+  tags: [complex getal, argument, de moivre]
+  opgave: |-
+    Neem $z_0 = \cos\alpha + i\sin\alpha$ en $f(z) = z^2$. Geef het argument van $z_n$ in $[0^\circ, 360^\circ[$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\alpha = 40^\circ$, \ $n = 3$
+      antwoord: |-
+        $8 \cdot 40^\circ = 320^\circ$, dus $320^\circ$
+      nakijken: {getal: 320, eenheid: '°'}
+    - opgave: |-
+        $\alpha = 100^\circ$, \ $n = 2$
+      antwoord: |-
+        $4 \cdot 100^\circ = 400^\circ$, dus $40^\circ$
+      nakijken: {getal: 40, eenheid: '°'}
+    - opgave: |-
+        $\alpha = 135^\circ$, \ $n = 3$
+      antwoord: |-
+        $8 \cdot 135^\circ = 1080^\circ$, dus $0^\circ$
+      nakijken: {getal: 0, eenheid: '°'}
+    - opgave: |-
+        $\alpha = 50^\circ$, \ $n = 4$
+      antwoord: |-
+        $16 \cdot 50^\circ = 800^\circ$, dus $80^\circ$
+      nakijken: {getal: 80, eenheid: '°'}
+
+- id: b4-zc
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Itereren in het complexe vlak
+  sectie: 1
+  tags: [complex getal, baan, itereren]
+  opgave: |-
+    Bereken $z_2$ van de baan van $z_0 = 0$ onder $f(z) = z^2 + c$. Geef het reëel en het imaginair deel, in die volgorde.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $c = 0{,}5i$
+      antwoord: |-
+        $z_1 = 0{,}5i$, $z_2 = -0{,}25 + 0{,}5i$
+      nakijken: {getallen: [-0.25, 0.5]}
+    - opgave: |-
+        $c = 2 + 0{,}5i$
+      antwoord: |-
+        $z_1 = 2 + 0{,}5i$, $z_2 = 5{,}75 + 2{,}5i$
+      nakijken: {getallen: [5.75, 2.5]}
+    - opgave: |-
+        $c = 0{,}2 + 0{,}4i$
+      antwoord: |-
+        $z_1 = 0{,}2 + 0{,}4i$, $z_2 = 0{,}08 + 0{,}56i$
+      nakijken: {getallen: [0.08, 0.56]}
+    - opgave: |-
+        $c = -0{,}3i$
+      antwoord: |-
+        $z_1 = -0{,}3i$, $z_2 = -0{,}09 - 0{,}3i$
+      nakijken: {getallen: [-0.09, -0.3]}
+    - opgave: |-
+        $c = 1 + 2i$
+      antwoord: |-
+        $z_1 = 1 + 2i$, $z_2 = -2 + 6i$
+      nakijken: {getallen: [-2, 6]}
+
+- id: b4-ontsnapt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De baan van 0
+  sectie: 3
+  tags: [mandelbrotverzameling, ontsnappen, baan van 0]
+  opgave: |-
+    Itereer $z_n = z_{n-1}^2 + c$ vanaf $z_0 = 0$. Na hoeveel stappen is $|z_n|$ voor het eerst groter dan 2?
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $c = 0{,}4$
+      antwoord: |-
+        $7$ (moduli ongeveer $0{,}4$; $0{,}56$; $0{,}71$; $0{,}91$; $1{,}23$; $1{,}90$; $4{,}03$)
+      nakijken: {getal: 7}
+    - opgave: |-
+        $c = -2{,}1$
+      antwoord: |-
+        $1$ (moduli ongeveer $2{,}1$)
+      nakijken: {getal: 1}
+    - opgave: |-
+        $c = 1{,}5i$
+      antwoord: |-
+        $2$ (moduli ongeveer $1{,}5$; $2{,}70$)
+      nakijken: {getal: 2}
+    - opgave: |-
+        $c = -1{,}5 + 0{,}5i$
+      antwoord: |-
+        $3$ (moduli ongeveer $1{,}58$; $1{,}12$; $2{,}30$)
+      nakijken: {getal: 3}
+    - opgave: |-
+        $c = -0{,}8 + 0{,}6i$
+      antwoord: |-
+        $5$ (moduli ongeveer $1$; $0{,}63$; $1{,}18$; $1{,}48$; $2{,}44$)
+      nakijken: {getal: 5}
+
+- id: b4-julia
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Julia-verzamelingen
+  sectie: 2
+  tags: [julia-verzameling, ontsnappen, meerkeuze]
+  opgave: |-
+    Ligt $z_0$ in de gevulde Julia-verzameling $K_c$?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $c = 0$, \ $z_0 = 0{,}6 + 0{,}7i$
+      antwoord: |-
+        (A) $|z_0| = \sqrt{0{,}85} < 1$: $K_0$ is de schijf $|z| \leqslant 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+    - opgave: |-
+        $c = 0$, \ $z_0 = 1{,}1i$
+      antwoord: |-
+        (B) $|z_0| = 1{,}1 > 1$: $|z_n| = 1{,}1^{2^n} \to +\infty$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+    - opgave: |-
+        $c = -1$, \ $z_0 = 0{,}5 + 0{,}6i$
+      antwoord: |-
+        (B) $-1{,}11 + 0{,}6i$, $-0{,}1279 - 1{,}332i$, $z_3 \approx -2{,}76 + 0{,}34i$ met $|z_3| > 2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+    - opgave: |-
+        $c = -1$, \ $z_0 = -1{,}6$
+      antwoord: |-
+        (A) reëel, en $|z_0| \leqslant \tfrac{1 + \sqrt5}{2}$: de baan blijft in $\bigl[-\tfrac{1 + \sqrt5}{2}, \tfrac{1 + \sqrt5}{2}\bigr]$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+    - opgave: |-
+        $c = 2$, \ $z_0 = 0$
+      antwoord: |-
+        (B) $0$, $2$, $6$: $|z_2| > 2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+
+- id: b4-inM
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De Mandelbrotverzameling
+  sectie: 3
+  tags: [mandelbrotverzameling, meerkeuze]
+  opgave: |-
+    Ligt $c$ in de Mandelbrotverzameling $M$? Gebruik $|c| \leqslant 2$, de schijf met periode 2 of wat je weet over reële $c$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $c = 1{,}5 + 1{,}5i$
+      antwoord: |-
+        (B) $|c| = \sqrt{4{,}5} > 2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+    - opgave: |-
+        $c = -0{,}85$
+      antwoord: |-
+        (A) $|c + 1| = 0{,}15 < \tfrac14$: in de schijf met periode 2
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+    - opgave: |-
+        $c = 0{,}2$
+      antwoord: |-
+        (A) reëel, tussen $-2$ en $\tfrac14$ (het dekpunt $\tfrac{1 - \sqrt{0{,}2}}{2}$ trekt aan)
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+    - opgave: |-
+        $c = -2{,}05$
+      antwoord: |-
+        (B) $|c| > 2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+    - opgave: |-
+        $c = -0{,}95 + 0{,}15i$
+      antwoord: |-
+        (A) $|c + 1| = |0{,}05 + 0{,}15i| \approx 0{,}158 < \tfrac14$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+
+- id: b4-schijf
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De Mandelbrotverzameling
+  sectie: 3
+  tags: [mandelbrotverzameling, schijf met periode 2, cyclus]
+  opgave: |-
+    Bereken $|c + 1|$, op drie decimalen waar nodig. Heeft $z^2 + c$ een aantrekkende 2-cyclus?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $c = -1{,}2 + 0{,}1i$
+      antwoord: |-
+        $|-0{,}2 + 0{,}1i| \approx 0{,}224$: ja
+      nakijken: {getal: 0.224, tol: 0.001}
+    - opgave: |-
+        $c = -0{,}9 - 0{,}1i$
+      antwoord: |-
+        $|0{,}1 - 0{,}1i| \approx 0{,}141$: ja
+      nakijken: {getal: 0.141, tol: 0.001}
+    - opgave: |-
+        $c = -1{,}25 + 0{,}1i$
+      antwoord: |-
+        $|-0{,}25 + 0{,}1i| \approx 0{,}269$: nee
+      nakijken: {getal: 0.269, tol: 0.001}
+    - opgave: |-
+        $c = -1 + 0{,}24i$
+      antwoord: |-
+        $|0{,}24i| = 0{,}24$: ja
+      nakijken: {getal: 0.24}
+
+- id: b4-Mfig
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De Mandelbrotverzameling
+  sectie: 3
+  tags: [mandelbrotverzameling, aflezen, meerkeuze]
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[x=1.25cm,y=1.25cm,font=\scriptsize]
+        \node[anchor=south west,inner sep=0] at (-2.2,-1.25) {\includegraphics[width=3.75cm,height=3.125cm]{mandelbrot.png}};
+        \draw[grijs] (-2.2,-1.25) rectangle (.8,1.25);
+        \draw[grijs,thin] (-2.2,0) -- (.8,0) (0,-1.25) -- (0,1.25);
+        \foreach \t in {-1.5,-.5,.5}{\draw[grijs] (\t,-1.25) -- (\t,-1.29);}
+        \foreach \t in {-2,-1,0}{\draw[grijs] (\t,-1.25) -- (\t,-1.31) node[below,text=black] {$\t$};}
+        \foreach \t in {-.5,.5}{\draw[grijs] (-2.2,\t) -- (-2.24,\t);}
+        \foreach \t in {-1,0,1}{\draw[grijs] (-2.2,\t) -- (-2.26,\t) node[left,text=black] {$\t$};}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de Mandelbrotverzameling $M$ in het zwart. Ligt $c$ in $M$? Zoek het punt op in de figuur.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $c = -0{,}5$
+      antwoord: |-
+        (A) in de hartvorm
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+    - opgave: |-
+        $c = 0{,}7$
+      antwoord: |-
+        (B) rechts van de inkeping bij $\tfrac14$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+    - opgave: |-
+        $c = 0{,}3i$
+      antwoord: |-
+        (A) in de hartvorm
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ja, nee]
+    - opgave: |-
+        $c = -1{,}5 + 0{,}5i$
+      antwoord: |-
+        (B) links boven de cirkel, buiten $M$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ja, nee]
+
+- id: b4-dekpunt
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Dekpunten en cycli
+  sectie: 1
+  tags: [dekpunt, aantrekkend, complex getal]
+  opgave: |-
+    Bepaal de dekpunten van $f(z) = z^2 + c$, en geef het reëel en het imaginair deel van het dekpunt dat aantrekt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $c = 0{,}16$
+      antwoord: |-
+        $z^2 - z + 0{,}16 = 0$: $0{,}8$ en $0{,}2$, met $|2p| = 1{,}6$ en $0{,}4$: $p = 0{,}2$
+      nakijken: {getallen: [0.2, 0]}
+    - opgave: |-
+        $c = -0{,}24$
+      antwoord: |-
+        $z^2 - z - 0{,}24 = 0$: $1{,}2$ en $-0{,}2$, met $|2p| = 2{,}4$ en $0{,}4$: $p = -0{,}2$
+      nakijken: {getallen: [-0.2, 0]}
+    - opgave: |-
+        $c = 0{,}22 - 0{,}04i$ (gebruik dat $(0{,}4 + 0{,}2i)^2 = 0{,}12 + 0{,}16i$)
+      antwoord: |-
+        $1 - 4c = 0{,}12 + 0{,}16i$, dus $p = \tfrac{1 \pm (0{,}4 + 0{,}2i)}{2}$: $0{,}7 + 0{,}1i$ ($|2p| \approx 1{,}41$) en $0{,}3 - 0{,}1i$ ($|2p| \approx 0{,}63$): $p = 0{,}3 - 0{,}1i$
+      nakijken: {getallen: [0.3, -0.1]}
+
+- id: b4-cuitp
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De hoofdcardioïde
+  sectie: 3
+  tags: [hoofdcardioïde, dekpunt, parameter]
+  opgave: |-
+    Welke $c$ geeft $z^2 + c$ het dekpunt $p$? Geef het reëel en het imaginair deel van $c$. Ligt $c$ in de hoofdcardioïde?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $p = 0{,}1 + 0{,}3i$
+      antwoord: |-
+        $c = p - p^2 = 0{,}18 + 0{,}24i$; $|2p| \approx 0{,}63$: ja, in de hoofdcardioïde
+      nakijken: {getallen: [0.18, 0.24]}
+    - opgave: |-
+        $p = -0{,}25$
+      antwoord: |-
+        $c = p - p^2 = -0{,}3125$; $|2p| = 0{,}5$: ja, in de hoofdcardioïde
+      nakijken: {getallen: [-0.3125, 0]}
+    - opgave: |-
+        $p = 0{,}45$
+      antwoord: |-
+        $c = p - p^2 = 0{,}2475$; $|2p| = 0{,}9$: ja, in de hoofdcardioïde
+      nakijken: {getallen: [0.2475, 0]}
+    - opgave: |-
+        $p = -0{,}2 + 0{,}4i$
+      antwoord: |-
+        $c = p - p^2 = -0{,}08 + 0{,}56i$; $|2p| \approx 0{,}89$: ja, in de hoofdcardioïde
+      nakijken: {getallen: [-0.08, 0.56]}
+    - opgave: |-
+        $p = 0{,}6i$
+      antwoord: |-
+        $c = p - p^2 = 0{,}36 + 0{,}6i$; $|2p| = 1{,}2$: het dekpunt stoot af (en het andere dekpunt $1 - p$ ook), dus niet in de hoofdcardioïde
+      nakijken: {getallen: [0.36, 0.6]}
+
+- id: b4-w
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De hoofdcardioïde
+  sectie: 3
+  tags: [hoofdcardioïde, complex getal]
+  opgave: |-
+    Voor $|w| < 1$ heeft $z^2 + c$ met $c = \tfrac w2 - \tfrac{w^2}{4}$ het aantrekkende dekpunt $\tfrac w2$. Bereken $c$; geef het reëel en het imaginair deel.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $w = 0{,}5$
+      antwoord: |-
+        $w^2 = 0{,}25$, $c = 0{,}1875$
+      nakijken: {getallen: [0.1875, 0]}
+    - opgave: |-
+        $w = -0{,}8$
+      antwoord: |-
+        $w^2 = 0{,}64$, $c = -0{,}56$
+      nakijken: {getallen: [-0.56, 0]}
+    - opgave: |-
+        $w = 0{,}6i$
+      antwoord: |-
+        $w^2 = -0{,}36$, $c = 0{,}09 + 0{,}3i$
+      nakijken: {getallen: [0.09, 0.3]}
+    - opgave: |-
+        $w = 0{,}5 + 0{,}5i$
+      antwoord: |-
+        $w^2 = 0{,}5i$, $c = 0{,}25 + 0{,}125i$
+      nakijken: {getallen: [0.25, 0.125]}
+
+- id: b4-cyclus
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Dekpunten en cycli
+  sectie: 1
+  tags: [cyclus, complex getal, stabiliteit]
+  opgave: |-
+    Bepaal de 2-cyclus van $f(z) = z^2 + c$ met $z^2 + z + c + 1 = 0$. Geef eerst het reëel en het imaginair deel van het punt met het grootste reëel deel, dan die van het andere punt. Is de cyclus aantrekkend?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $c = -0{,}99 - 0{,}1i$ (gebruik dat $(1 + 0{,}2i)^2 = 0{,}96 + 0{,}4i$)
+      antwoord: |-
+        $z^2 + z + c + 1 = 0$ met discriminant $0{,}96 + 0{,}4i$: $\{0{,}1i;\ -1 - 0{,}1i\}$. $4(c + 1) = 0{,}04 - 0{,}4i$ met modulus $\approx 0{,}402$: aantrekkend
+      nakijken: {getallen: [0, 0.1, -1, -0.1]}
+    - opgave: |-
+        $c = -0{,}75 - 0{,}5i$ (gebruik dat $(1 + i)^2 = 2i$)
+      antwoord: |-
+        $z^2 + z + c + 1 = 0$ met discriminant $2i$: $\{0{,}5i;\ -1 - 0{,}5i\}$. $4(c + 1) = 1 - 2i$ met modulus $\approx 2{,}236$: afstotend
+      nakijken: {getallen: [0, 0.5, -1, -0.5]}
+
+- id: b4-straal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ontsnappen
+  sectie: 2
+  tags: [ontsnappingsstraal, ongelijkheid]
+  opgave: |-
+    Is $|z| > 2$ en $|z| \geqslant |c|$, dan is $|z_n| \geqslant \lambda^n\,|z|$ met $\lambda = |z| - 1$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $|z_0| = 3$ en $|c| \leqslant 3$. Welke ondergrens geeft de stelling voor $|z_5|$?
+      antwoord: |-
+        $\lambda = 2$: $|z_5| \geqslant 2^5 \cdot 3 = 96$
+      nakijken: {getal: 96}
+    - opgave: |-
+        Neem $|z_0| = 2{,}5$ en $|c| \leqslant 2{,}5$. Welke ondergrens geeft de stelling voor $|z_4|$? Op twee decimalen.
+      antwoord: |-
+        $\lambda = 1{,}5$: $|z_4| \geqslant 1{,}5^4 \cdot 2{,}5 \approx 12{,}66$
+      nakijken: {getal: 12.65625, tol: 0.01}
+    - opgave: |-
+        Na hoeveel stappen is dan zeker $|z_n| > 1000$?
+      antwoord: |-
+        $1{,}5^n \cdot 2{,}5 > 1000$ geeft $n > 14{,}8$: na 15 stappen
+      nakijken: {getal: 15}
+
+- id: b4-waar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ligt $c$ in $M$, dan ligt ook $\bar c$ in $M$.
+      antwoord: |-
+        waar: de baan van 0 bij $\bar c$ is de toegevoegde van die bij $c$, met dezelfde moduli
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Elke $c$ met $|c + 1| < \tfrac14$ ligt in $M$.
+      antwoord: |-
+        waar: dan trekt een 2-cyclus aan, en de baan van 0 gaat ernaartoe
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Ontsnapt de baan van 0, dan is $K_c$ uit één stuk.
+      antwoord: |-
+        niet waar: dan is $K_c$ stof (Fatou en Julia)
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Ligt $c$ in $M$, dan is $|c| \leqslant 2$.
+      antwoord: |-
+        waar: voor $|c| > 2$ is al $|z_1| = |c| > 2$
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Bij $f(z) = z^2$ blijft een baan die op de eenheidscirkel start, op de eenheidscirkel.
+      antwoord: |-
+        waar: $|z^2| = |z|^2 = 1$
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Een computer die 1000 stappen itereert, vindt elke $c$ die niet in $M$ ligt.
+      antwoord: |-
+        niet waar: vlak bij de rand ontsnapt de baan soms pas na meer stappen
+      nakijken: {waar: false}
+      sectie: 3
+    - opgave: |-
+        Een dekpunt $p$ van $z^2 + c$ met $|2p| = 0{,}9$ is aantrekkend.
+      antwoord: |-
+        waar: $|2p| < 1$
+      nakijken: {waar: true}
+      sectie: 1
+
+- id: b4-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ella: $(1 + 2i)^2 = 1 + 4i^2 = -3$. Online geef je het reëel en het imaginair deel van het juiste kwadraat.
+      antwoord: |-
+        $(a + b)^2 = a^2 + 2ab + b^2$: $(1 + 2i)^2 = 1 + 4i + 4i^2 = -3 + 4i$.
+      nakijken: {getallen: [-3, 4]}
+      fouten:
+        - antwoord: [-3, 0]
+          uitleg: |-
+            Vergeet het dubbel product $2 \cdot 1 \cdot 2i = 4i$ niet.
+      sectie: 1
+    - opgave: |-
+        Voor $c = -1{,}1 + 0{,}2i$ berekent Wout $|c + 1| = |-2{,}1 + 0{,}2i| \approx 2{,}11$, en hij besluit dat er geen aantrekkende 2-cyclus is. Online geef je de juiste $|c + 1|$ op drie decimalen.
+      antwoord: |-
+        $c + 1 = -0{,}1 + 0{,}2i$, met modulus $\sqrt{0{,}05} \approx 0{,}224 < \tfrac14$: er is wel een aantrekkende 2-cyclus.
+      nakijken: {getal: 0.224, tol: 0.001}
+      fouten:
+        - antwoord: 2.11
+          uitleg: |-
+            Tel 1 op bij $c$: $-1{,}1 + 1 = -0{,}1$.
+      sectie: 3
+    - opgave: |-
+        Zoë: $c = 1{,}5$ ligt in $M$, want $|c| < 2$. Online geef je na hoeveel stappen $|z_n| > 2$.
+      antwoord: |-
+        $|c| \leqslant 2$ is nodig, maar niet genoeg: $0$, $1{,}5$, $3{,}75$, en $|z_2| > 2$. Dus $c$ ligt niet in $M$.
+      nakijken: {getal: 2}
+      sectie: 3
+    - opgave: |-
+        Arne itereert $z^2 + 1 - i$ vanaf 0: $z_1 = 1 - i$ en $z_2 = (1 - i)^2 + 1 - i = 2 - 2i + 1 - i = 3 - 3i$. Online geef je het reëel en het imaginair deel van het juiste $z_2$.
+      antwoord: |-
+        $(1 - i)^2 = 1 - 2i + i^2 = -2i$, dus $z_2 = -2i + 1 - i = 1 - 3i$.
+      nakijken: {getallen: [1, -3]}
+      fouten:
+        - antwoord: [3, -3]
+          uitleg: |-
+            $i^2 = -1$: $(1 - i)^2 = 1 - 2i - 1 = -2i$.
+      sectie: 1
+
+- id: b4-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, hoofdcardioïde, cyclus, bewijs]
+  opgave: |-
+    Denk na en verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De rand van de hoofdcardioïde is $c = \tfrac{\cos t + i\sin t}{2} - \tfrac{\cos 2t + i\sin 2t}{4}$. Waar snijdt hij de positieve imaginaire as? Geef het imaginair deel op drie decimalen.
+      antwoord: |-
+        $\Re c = 0$ geeft $2\cos t - (2\cos^2 t - 1) = 0$, dus $\cos t = \tfrac{1 - \sqrt3}{2}$. Dan is $\Im c = \tfrac{\sin t\,(1 - \cos t)}{2} \approx 0{,}636$.
+      nakijken: {getal: 0.636, tol: 0.001}
+      sectie: 3
+    - opgave: |-
+        Voor welke $c$ is $\{2i, -1 - 2i\}$ een 2-cyclus van $z^2 + c$? Geef het reëel en het imaginair deel van $c$. Is de cyclus aantrekkend? Ligt $c$ in $M$?
+      antwoord: |-
+        $(2i)^2 + c = -1 - 2i$ geeft $c = 3 - 2i$ (en $(-1 - 2i)^2 + 3 - 2i = 2i$ klopt). $|4(c + 1)| = |16 - 8i| \approx 17{,}89$: afstotend. En $|c| = \sqrt{13} > 2$: $c$ ligt niet in $M$.
+      nakijken: {getallen: [3, -2]}
+      sectie: 1
+    - opgave: |-
+        Toon aan dat de baan van 0 onder $z^2 + \bar c$ de toegevoegde is van de baan onder $z^2 + c$. Wat betekent dat voor de figuur van $M$?
+      antwoord: |-
+        Met inductie: is $w_{n-1} = \overline{z_{n-1}}$, dan is $w_n = \overline{z_{n-1}}^{\,2} + \bar c = \overline{z_{n-1}^2 + c} = \overline{z_n}$. Toegevoegde getallen hebben dezelfde modulus, dus $c \in M \iff \bar c \in M$: $M$ is symmetrisch ten opzichte van de reële as.
+      sectie: 3

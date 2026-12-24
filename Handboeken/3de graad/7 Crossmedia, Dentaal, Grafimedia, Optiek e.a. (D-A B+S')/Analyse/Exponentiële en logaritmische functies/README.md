@@ -6,8 +6,8 @@ Cursus voor pakket 7 (D/A B+S', leerplan III-WisS'-da), volgens de [ontwerpregel
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 8-10 | eerste versie, nog na te lezen |
-| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 8 en 10 | eerste versie, nog na te lezen |
+| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 8-10 | tweede versie, nog na te lezen |
+| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 8 en 10 | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** de reeks diafragmagetallen van een objectief, getint glas in een zonnebril (hoofdstuk 1); sterilisatie in een autoclaaf, een viraal filmpje (hoofdstuk 2). De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 

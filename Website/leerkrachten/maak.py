@@ -89,7 +89,7 @@ def laad_lijst(graden=None):
     # naam: zonder het nummer, met D/A in plaats van D-A (een map kan geen / bevatten); kort: de naam van het leerplan.
     pakketten = [{"id": m.pakket_id(p), "graad": m.graad(p), "finaliteit": m.finaliteit(p), "nr": int(p.split()[0]),
                   "naam": p.split(" ", 1)[1].replace("D-A", "D/A"), "kort": m.pakket_naam(p), "map": p,
-                  "leerplan": v.get("leerplan"), "op_aanvraag": bool(v.get("op_aanvraag")),
+                  "leerplan": v.get("leerplan"),
                   "richtingen": v["richtingen"], "uren": v["uren"].replace("\\&", "&"),
                   "richtingenlijst": v.get("alle_richtingen") or v["richtingen"].split(", ")}
                  for g in sorted(graden, reverse=True) for p, v in m.ALLE_PAKKETTEN.items() if m.graad(p) == g]

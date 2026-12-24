@@ -13,6 +13,8 @@ Aantallen in het boek (Start, korte oefeningen, opdrachten, Koppel, test): H1 2,
 
 Eigen macro's in `notatie.tex`: zie de README van pakket 4. Zes prenten (bever, koffie, ton, trechter, veer, auto), met de bron in `afbeeldingen/prenten/README.md`.
 
+**Velden voor online** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, met dezelfde labels als de oefenbundel, en `sectie` als ze bij één sectie hoort (128 van de 159). 153 van de 458 deelvragen met een antwoord hebben `nakijken`: een getal (exact, afgerond met een tolerantie, met een eenheid, ook "na hoeveel jaar" en een percentage), een rij getallen (termen van een rij, twee parameters), een uitdrukking (een particuliere oplossing met beginvoorwaarden, een afgeleide, een expliciet voorschrift in $n$) of waar of niet waar. 130 zijn met een script uit het antwoord van het boek gehaald en nagelezen (de particuliere oplossingen ook ingevuld in de vergelijking en de beginvoorwaarden), 23 met de hand. Zonder `nakijken` blijven de algemene oplossingen (met $C$ of $C_1$ en $C_2$) en de primitieven, antwoorden met twee delen (zoals een oplossing en een functiewaarde, of een evenwicht en of het stabiel is), stabiel of onstabiel, ja of nee en een grafiek kiezen (een `keuze` zou het boek veranderen), $x(t)$ van een veer zonder vastgelegde zin, de antwoorden in woorden en de bewijzen. Het boek verandert er niet door.
+
 ## Tweede versie (2 dec 2026)
 
 Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 4 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van het handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel). Bestaande ids zijn ongewijzigd.
@@ -25,6 +27,24 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 - **Bladspiegel.** Korte oefening 4 van H2 (`h2-particulier`), 9 van H2 (`h2-euler`) en 3 van H4 (`h4-trilling`) stonden elk alleen op een pagina; in H1 en H2 waren telkens drie halflege pagina's rond *Terug naar het probleem* (1.3 en 2.3); `h4-o6` (grafieken kiezen) brak tussen de figuren en de deelvragen (staat nu vóór `h4-o5`); in vier reeksen braken formules (`h1-evenwicht`, `h2-o1`, de opwarmer van H4). Handboek 67 pagina's (was 72), leerkrachtenversie 74 (was 78), zelfstudie 82 (was 83). Logs zonder `!`, `undefined`, `??` of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
 - **Nagerekend** (scripts in de scratchpad, niet in de repo): 765 controles met SymPy. Elke oplossing van een differentiaalvergelijking ingevuld in de vergelijking en de beginvoorwaarden, en waar het kan vergeleken met `dsolve`; elke recursievergelijking met exacte breuken tegen haar expliciete voorschrift; alle tabellen van de methode van Euler; alle afgeronde getallen (lening, geneesmiddel, herten, app, koolstof-14, thee, parachutist, logistische groei, kogel, mengvat, schokdemper, slinger, Lotka-Volterra); de krommen in de figuren. Fouten: de drie hierboven (`h2-o17`, `h3-o9`, de 1,3 s in H4).
 - **Feiten en jaartallen** nagekeken (Wikipedia): Verhulst, Belgisch, 1838; Euler beschreef de methode in *Institutiones calculi integralis* (1768-1770); Newton publiceerde de afkoelingswet in 1701. Uit het geheugen en niet online nagekeken, maar algemeen bekend: de halveringstijden van koolstof-14 (5730 jaar), jodium-131 (8 dagen), cesium-137 (30 jaar) en polonium-210 (138 dagen), de wet van Lambert, de wet van Torricelli.
+
+## Oefenbundel
+
+Eerste versie (21 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags` (in Gemengd `hoofdstukken`), en 388 van de 411 deelvragen hebben `nakijken`. Open blijven de bewijzen en de uitleg. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+
+| Bestand | Aantal | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-discrete-processen.yaml` | 92 | 46/38/8 | 16 |
+| `02-continue-processen.yaml` | 96 | 49/40/7 | 16 |
+| `03-eerste-orde.yaml` | 87 | 39/41/7 | 12 |
+| `04-tweede-orde.yaml` | 89 | 46/36/7 | 18 |
+| `gemengd.yaml` | 47 | 25/19/3 | 9 |
+| **Totaal** | **411** | **205/174/32** | |
+
+- **Soorten:** termen en expliciete voorschriften van recursievergelijkingen (door elkaar, met de letter $n$), evenwicht en stabiliteit (meerkeuze), spinnenwebdiagrammen lezen, differentievergelijkingen, oplossingen controleren, beginwaardeproblemen door elkaar (primitieve, exponentieel, naar een evenwicht, scheiden, integrerende factor, tweede orde met reële, dubbele en complexe wortels, niet-homogeen), halveringstijd en verdubbelingstijd, opstellen (meerkeuze), richtingsvelden en grafieken koppelen aan een vergelijking, de methode van Euler, logistische groei, constante en singuliere oplossingen, mengvaten, de karakteristieke vergelijking, particuliere oplossingen, de vorm van de algemene oplossing en de soort demping (meerkeuze), parameters, contexten met eenheden (afkoeling, verval, parachutist, slib, vis, zonnepanelen, gist, CO$_2$ in een klaslokaal, veer, boei, deurdranger, meetnaald, rente, vijver), klassieke fouten, waar of niet waar en denkopgaven. Gemengd koppelt discreet en continu (Euler als recursievergelijking, jaarlijkse en continue rente, hetzelfde proces in beide modellen) en laat de methode kiezen.
+- **Nagerekend met een script** (scratchpad, niet in de repo): elke oplossing met SymPy ingevuld in de vergelijking en de beginvoorwaarden, elke recursievergelijking exact doorgerekend en vergeleken met het voorschrift, de tabellen van Euler met exacte breuken, alle afgeronde getallen en waar/niet waar met een controle, en elk `nakijken` tegen het antwoord met de functies van `Opmaak/controleer-bank.py` (1741 controles).
+- **Overlap met het boek:** gecontroleerd met een script op formules (hoofdstukken en `oefeningen/*.yaml`); vergelijkingen die er toch in stonden, zijn vervangen. Wat overblijft, is notatie en algemene vormen ($t_n = a\,t_{n-1} + b$, $y' = k\,(y - A)$, de drie vormen van de algemene oplossing).
+- **Onzeker:** de halveringstijd van technetium-99m (6 uur) komt uit het geheugen; de constanten van de gist, de zonnebloem, het CO$_2$ in het klaslokaal, de deurdranger en de meetnaald zijn bedacht.
 
 ## Na te kijken
 

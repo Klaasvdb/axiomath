@@ -6,8 +6,8 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De stelling van Pythagoras | `hoofdstukken/01-pythagoras.tex` | LPD 9 | eerste versie, nog na te lezen |
-| 2. Sinus, cosinus en tangens | `hoofdstukken/02-goniometrische-getallen.tex` | LPD 10 | eerste versie, nog na te lezen |
+| 1. De stelling van Pythagoras | `hoofdstukken/01-pythagoras.tex` | LPD 9 | tweede versie, nog na te lezen |
+| 2. Sinus, cosinus en tangens | `hoofdstukken/02-goniometrische-getallen.tex` | LPD 10 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: de vierkanten op een rooster, de stelling in woorden, een zijde berekenen, diagonalen en hoogtes, de afstand tussen twee punten (H1); de drie verhoudingen, een zijde en een hoek berekenen, de grondformule, hoogtehoek, dieptehoek en helling (H2). Anders dan in pakket 1: geen bewijzen (wel een korte uitleg), geen wortels vereenvoudigen, geen graden, minuten en seconden. Alleen als Extra: de omgekeerde stelling met de 3-4-5-regel en de diagonaal van een balk. Nieuw: afstanden, zijden en hoeken in een rekenblad, met `RADIALEN` en `GRADEN`. Eigen problemen: de kepers van een zadeldak (H1) en de afstand tussen twee rijen zonnepanelen op een plat dak (H2).
 

@@ -6,8 +6,8 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Onderlinge ligging van twee rechten | `hoofdstukken/01-twee-rechten.tex` | LPD 11 | eerste versie, nog na te lezen |
-| 2. Onderlinge ligging van vlakken | `hoofdstukken/02-vlakken.tex` | LPD 11 | eerste versie, nog na te lezen |
+| 1. Onderlinge ligging van twee rechten | `hoofdstukken/01-twee-rechten.tex` | LPD 11 | tweede versie, nog na te lezen |
+| 2. Onderlinge ligging van vlakken | `hoofdstukken/02-vlakken.tex` | LPD 11 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: een doos $ABCD.EFGH$ lezen, snijdende, evenwijdige (strikt of samenvallend) en kruisende rechten, de ligging onderzoeken, loodrechte rechten (H1); de liggingen van een rechte en een vlak en van twee vlakken, een rechte loodrecht op een vlak, evenwijdige en loodrechte vlakken, de kenmerken zonder bewijs (H2). Anders dan in pakket 1: geen bewijzen, geen snijpunten of snijlijnen tekenen, geen doorsneden, geen "een vlak bepalen" als leerstof, loodrecht alleen bij snijdende rechten. Alleen als Extra: zelf een doos tekenen in cavalièreperspectief en aanzichten. Nieuw: controleren met GeoGebra 3D, en de werkwijzen met een waterpas, een schietlood, een winkelhaak en een meetlint. Eigen problemen: drie leidingen in een technische ruimte, die op het plan elkaar snijden maar op verschillende hoogtes lopen (H1), en een deurkozijn waarvan de stijl in één richting waterpas staat (H2).
 

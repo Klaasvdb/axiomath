@@ -5,53 +5,280 @@
   const rust = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --- een antwoord lezen ------------------------------------------------------------------- */
-  function leesGetal(ruw, eenheid = '') {
-    let s = String(ruw).toLowerCase().trim();
-    if (!s) return NaN;
-    s = s.replace(/^[^=]*=/, '').replace(/≈/g, '').replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/:/g, '/').replace(/√/g, 'sqrt').replace(/,/g, '.').replace(/\s+/g, '');
-    if (eenheid) s = s.replace(new RegExp(eenheid.toLowerCase().replace('/', '\\/') + '$'), '');
+  /* Een kleine rekenmachine voor wat de leerling typt, en voor nakijken.uitdr uit de bank. Dezelfde namen en
+     dezelfde betekenis als de rekenaar van Opmaak/controleer-bank.py: in de bank is log de natuurlijke logaritme, net als ln.
+     Wat de leerling typt, leest het zoals op school (leerling: true): log en log10( zijn log met grondtal 10, ln is ln,
+     log_2(x), log_{2} x en log2(x) zijn log met grondtal 2. Een getal als 1.2e-7 is wetenschappelijke notatie, zoals in Python. Extra voor de leerling: impliciet vermenigvuldigen (2x, xe^x, 2sin x), functies zonder haakjes (sin 2x is
+     sin(2x), ln x^2 is ln(x^2), sin x cos x is sin(x)·cos(x)), sin^2 x, |x|, π, √, ², decimale komma, x = ... */
+  const FUNCTIES = {
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, exp: Math.exp, log: Math.log, ln: Math.log, sqrt: Math.sqrt, abs: Math.abs,
+  };
+  const CONSTANTEN = { pi: Math.PI, e: Math.E };
+  const GRIEKS = { 'θ': 'theta', 'δ': 'delta', 'α': 'alpha', 'β': 'beta', 'φ': 'phi', 'ω': 'omega', 'μ': 'mu', 'σ': 'sigma', 'τ': 'tau', 'ρ': 'rho', 'λ': 'lam' };
+  const LEES = 'Dat kan ik niet lezen.';
+  class Onleesbaar extends Error {}
+
+  /* Een macht. Een negatief grondtal met exponent p/q, q oneven, geeft de reële wortel: x^(1/3) voor x < 0. */
+  function macht(b, p) {
+    const w = Math.pow(b, p);
+    if (!isNaN(w) || !(b < 0) || !isFinite(p)) return w;
+    for (let q = 3; q <= 15; q += 2) {
+      const t = p * q;
+      if (Math.abs(t - Math.round(t)) < 1e-9) return (Math.round(t) % 2 ? -1 : 1) * Math.pow(-b, p);
+    }
+    return NaN;
+  }
+
+  function normaliseer(ruw, eenheid, leerling) {
+    let s = String(ruw).trim();
+    if (eenheid) s = s.replace(new RegExp('\\s*' + eenheid.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'i'), '');
+    s = s.replace(/≈/g, '=');
+    s = s.slice(s.lastIndexOf('=') + 1);  // x = 3, f'(x) = 2x
+    s = s.replace(/π/g, 'pi').replace(/[−–]/g, '-').replace(/[×·∙]/g, '*').replace(/\*\*/g, '^').replace(/:/g, '/')
+      .replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3').replace(/,/g, '.').replace(/[[{]/g, '(').replace(/[\]}]/g, ')')
+      .replace(/[θδαβφωμστρλ]/g, g => GRIEKS[g]);
+    if (leerling) {  // een grondtal: log_2, log_{2}, log_(2), en log2( of log10( vlak voor een haakje
+      s = s.replace(/log_\(?(\d+(?:\.\d+)?)\)?/gi, 'log_$1').replace(/log(\d+(?:\.\d+)?)(?=\s*\()/gi, 'log_$1');
+    }
+    return s.replace(/\s+/g, '');
+  }
+
+  /* De langste naam die op plaats i begint: een functie, een constante of een van de letters. */
+  const LEERLING = { ...FUNCTIES, log: Math.log10 };
+  function naamOp(s, i, letters, leerling) {
+    let best = null;
+    const kandidaat = (lengte, token, voorrang) => {
+      if (!best || lengte > best.lengte || (lengte === best.lengte && voorrang > best.voorrang)) best = { lengte, token, voorrang };
+    };
+    const klein = s.toLowerCase();
+    const functies = leerling ? LEERLING : FUNCTIES;
+    for (const n in functies) if (klein.startsWith(n, i)) kandidaat(n.length, { t: 'functie', f: functies[n] }, 1);
+    const grondtal = leerling && /^log_(\d+(?:\.\d+)?)/i.exec(s.slice(i));
+    if (grondtal) { const b = Math.log(+grondtal[1]); kandidaat(grondtal[0].length, { t: 'functie', f: x => Math.log(x) / b }, 4); }
+    for (const n in CONSTANTEN) if (klein.startsWith(n, i)) kandidaat(n.length, { t: 'getal', w: CONSTANTEN[n], constante: true }, 1);
+    for (const n of letters) {
+      if (s.startsWith(n, i)) kandidaat(n.length, { t: 'letter', naam: n }, 3);
+      else if (klein.startsWith(n.toLowerCase(), i) && letters.filter(m => m.toLowerCase() === n.toLowerCase()).length === 1) kandidaat(n.length, { t: 'letter', naam: n }, 2);
+    }
+    return best;
+  }
+
+  function tokens(s, letters, leerling) {
+    const uit = [];
     let i = 0;
-    const kijk = () => s[i];
+    while (i < s.length) {
+      const c = s[i];
+      const g = /^(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?/.exec(s.slice(i));  // 1.2e-7 zoals in Python; 2e^x is 2·e^x
+      if (g) { uit.push({ t: 'getal', w: parseFloat(g[0]) }); i += g[0].length; continue; }
+      if ('+-*/^()|'.includes(c)) { uit.push({ t: c }); i++; continue; }
+      if (/[A-Za-z_]/.test(c)) {
+        const n = naamOp(s, i, letters, leerling);
+        if (!n) {
+          throw new Onleesbaar(letters.length ? `Ik ken „${c}” hier niet: gebruik alleen ${letters.join(', ')}.`
+            : `Ik ken „${c}” hier niet: typ een getal, zoals 4,5 of 9pi/2 of 3/4.`);
+        }
+        uit.push(n.token); i += n.lengte; continue;
+      }
+      throw new Onleesbaar(LEES);
+    }
+    return uit;
+  }
+
+  /* Ontleedt de tokens tot een functie van een punt ({x: 1.3}). */
+  function ontleed(lijst) {
+    let i = 0, abs = 0;
+    const kijk = () => lijst[i] && lijst[i].t;
+    const neem = t => { if (kijk() !== t) throw new Onleesbaar(LEES); i++; };
+    const begint = t => t === 'getal' || t === 'letter' || t === 'functie' || t === '(' || (t === '|' && abs === 0);
+    const naNaam = () => kijk() === 'letter' || (kijk() === 'getal' && lijst[i].constante);
     function som() {
       let w = term();
-      while (kijk() === '+' || kijk() === '-') { const o = s[i++]; const r = term(); w = o === '+' ? w + r : w - r; }
+      while (kijk() === '+' || kijk() === '-') {
+        const plus = lijst[i++].t === '+', a = w, b = term();
+        w = plus ? p => a(p) + b(p) : p => a(p) - b(p);
+      }
       return w;
     }
     function term() {
-      let w = macht();
+      let w = teken();
       for (;;) {
-        if (kijk() === '*') { i++; w *= macht(); }
-        else if (kijk() === '/') { i++; w /= macht(); }
-        else if (kijk() === '(' || /[a-z]/.test(kijk() || '')) w *= macht();
-        else return w;
+        const t = kijk();
+        if (t === '*' || t === '/') {
+          i++;
+          const a = w, b = teken();
+          w = t === '*' ? p => a(p) * b(p) : p => a(p) / b(p);
+          if (t === '/' && begint(kijk())) throw new Onleesbaar('Zet haakjes: na / weet ik niet waar de noemer stopt. Schrijf bijvoorbeeld 1/(2x) of (1/2)x.');
+        } else if (begint(t)) {
+          if (t === 'getal' && !lijst[i].constante) throw new Onleesbaar(LEES);  // x2, (x+1)2
+          const a = w, b = machtVan();
+          w = p => a(p) * b(p);
+        } else return w;
       }
     }
-    function macht() { const b = een(); if (kijk() === '^') { i++; return Math.pow(b, macht()); } return b; }
-    function een() {
-      if (kijk() === '-') { i++; return -een(); }
-      if (kijk() === '+') { i++; return een(); }
-      if (kijk() === '(') { i++; const w = som(); if (kijk() !== ')') throw 0; i++; return w; }
-      if (s.startsWith('pi', i)) { i += 2; return Math.PI; }
-      if (s.startsWith('sqrt', i)) { i += 4; return Math.sqrt(een()); }
-      if (s.startsWith('ln', i)) { i += 2; return Math.log(een()); }
-      if (kijk() === 'e') { i++; return Math.E; }
-      const t = /^\d*\.?\d+/.exec(s.slice(i));
-      if (!t) throw 0;
-      i += t[0].length;
-      return parseFloat(t[0]);
+    function teken() {
+      if (kijk() === '-') { i++; const a = teken(); return p => -a(p); }
+      if (kijk() === '+') { i++; return teken(); }
+      return machtVan();
     }
-    try { const w = som(); return i === s.length ? w : NaN; } catch (e) { return NaN; }
+    function machtVan() {
+      const b = atoom();
+      if (kijk() !== '^') return b;
+      i++;
+      const kaal = kijk() !== '(';
+      const e = teken();
+      if (kaal && (kijk() === 'letter' || (kijk() === 'getal' && !lijst[i].constante))) {
+        throw new Onleesbaar('Zet haakjes rond de exponent: e^(2x) of e^2·x.');  // e^2x
+      }
+      return p => macht(b(p), e(p));
+    }
+    function atoom() {
+      const t = lijst[i];
+      if (!t) throw new Onleesbaar(LEES);
+      if (t.t === 'getal') { i++; const w = t.w; return () => w; }
+      if (t.t === 'letter') { i++; const n = t.naam; return p => p[n]; }
+      if (t.t === '(') { i++; const w = som(); neem(')'); return w; }
+      if (t.t === '|' && abs === 0) { i++; abs++; const w = som(); neem('|'); abs--; return p => Math.abs(w(p)); }
+      if (t.t === 'functie') return functie();
+      throw new Onleesbaar(LEES);
+    }
+    function functie() {
+      const f = lijst[i++].f;
+      let m = null;
+      if (kijk() === '^') { i++; m = atoom(); }  // sin^2 x
+      let arg;
+      if (kijk() === '(' || f === Math.sqrt) arg = atoom();  // √2x is √2 · x
+      else {
+        arg = machtVan();  // sin 2x, ln x^2: het argument loopt tot een bewerking, een haakje of een functie
+        while (naNaam()) {
+          if (lijst[i].w === Math.E) throw new Onleesbaar('Zet haakjes rond het argument van de functie: sin(x)e^x of sin(xe^x).');
+          const a = arg, b = machtVan();
+          arg = p => a(p) * b(p);
+        }
+      }
+      return m ? p => macht(f(arg(p)), m(p)) : p => f(arg(p));
+    }
+    const w = som();
+    if (i !== lijst.length) throw new Onleesbaar(LEES);
+    return w;
   }
-  AX.leesGetal = leesGetal;
 
-  function beoordeel(veld, ruw) {
-    const w = leesGetal(ruw, veld.eenheid);
-    if (!isFinite(w)) return { staat: 'onleesbaar' };
-    const d = Math.abs(w - veld.waarde);
-    if (d <= (veld.tol ?? 1e-6) + 1e-9) return { staat: 'goed' };
-    if (veld.exact && d <= 0.011 && !/[/π]|pi|sqrt/.test(ruw)) return { staat: 'goed', opmerking: 'Klopt, maar geef ook de exacte waarde.' };
-    return { staat: 'fout' };
+  /* Leest een antwoord. Geeft { f, decimaal }: f rekent het uit in een punt, decimaal zegt of de leerling een
+     gewoon decimaal getal typte (dan krijgt een exact antwoord een opmerking). Gooit Onleesbaar met de reden.
+     leerling: true voor wat de leerling typt (log = grondtal 10), anders de schrijfwijze van de bank (log = ln). */
+  function lees(ruw, { letters = [], eenheid = '', leerling = false } = {}) {
+    const s = normaliseer(ruw, eenheid, leerling);
+    if (!s) throw new Onleesbaar('');
+    return { f: ontleed(tokens(s, letters, leerling)), decimaal: /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s) };
   }
+
+  function leesGetal(ruw, eenheid = '') {
+    try { return lees(ruw, { eenheid, leerling: true }).f({}); } catch (e) { if (e instanceof Onleesbaar) return NaN; throw e; }
+  }
+
+  /* Vaste punten per lijst letters (zoals controleer-bank: willekeurig tussen 0,3 en 2,7), met daarna de gehele
+     getallen 1 tot 12 voor rijen als (-1)^n, die tussen de gehele getallen niet bestaan. */
+  const PUNTEN = {};
+  function punten(letters) {
+    const sleutel = letters.join(' ');
+    if (PUNTEN[sleutel]) return PUNTEN[sleutel];
+    let z = 7;
+    const toeval = () => { z = (z + 0x6D2B79F5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const lijst = [];
+    for (let k = 0; k < 40; k++) lijst.push(Object.fromEntries(letters.map(l => [l, 0.3 + 2.4 * toeval()])));
+    for (let k = 1; k <= 12; k++) lijst.push(Object.fromEntries(letters.map((l, j) => [l, k + j])));
+    return (PUNTEN[sleutel] = lijst);
+  }
+
+  /* Zijn twee uitdrukkingen gelijk? Vergelijkt in de punten waar de eerste (het juiste antwoord) bestaat:
+     true, false, of null als dat nergens is. Een uitdrukking zonder letters is één punt. */
+  function zelfde(juist, ander, letters) {
+    let getest = 0;
+    for (const p of letters.length ? punten(letters) : [{}]) {
+      const a = juist(p);
+      if (!isFinite(a)) continue;
+      const b = ander(p);
+      if (!isFinite(b) || Math.abs(a - b) > 1e-7 * Math.max(1, Math.abs(a), Math.abs(b))) return false;
+      if (++getest >= 12) break;
+    }
+    return getest ? true : null;
+  }
+
+  const BANK = {};  // nakijken.uitdr en de foute antwoorden: één keer ontleden
+  const uitBank = (tekst, letters) => (BANK[tekst + '|' + letters.join(' ')] ??= lees(tekst, { letters }).f);
+
+  const EXACT = 'Klopt, maar geef ook de exacte waarde.';
+  /* Eén getalveld: { waarde, tol, eenheid, exact }. exact: het antwoord is exact (met π, een breuk of een wortel) en
+     waarde is afgerond (tol > 0); een decimaal getal binnen tol is dan goed, met een opmerking. */
+  function beoordeel(veld, ruw) {
+    let gelezen;
+    try { gelezen = lees(ruw, { eenheid: veld.eenheid, leerling: true }); } catch (e) { if (e instanceof Onleesbaar) return { staat: 'onleesbaar', reden: e.message }; throw e; }
+    const w = gelezen.f({});
+    if (!isFinite(w)) return { staat: 'onleesbaar' };
+    const tol = veld.tol ?? 1e-6, d = Math.abs(w - veld.waarde);
+    const decimaal = veld.exact && gelezen.decimaal;
+    if (d > tol + 1e-9 * Math.max(1, Math.abs(veld.waarde))) return { staat: 'fout', w };
+    return decimaal && tol > 0 ? { staat: 'goed', opmerking: EXACT, w } : { staat: 'goed', w };
+  }
+
+  /* Koppelt getallen aan velden in eender welke volgorde (volgorde: vrij). Geeft per getal het veld, of -1. */
+  function koppel(waarden, velden) {
+    const past = (w, v) => Math.abs(w - v.waarde) <= (v.tol ?? 1e-6) + 1e-9 * Math.max(1, Math.abs(v.waarde));
+    const bij = velden.map(() => -1);
+    const probeer = (i, gezien) => velden.some((v, j) => {
+      if (gezien.has(j) || !past(waarden[i], v)) return false;
+      gezien.add(j);
+      if (bij[j] < 0 || probeer(bij[j], gezien)) { bij[j] = i; return true; }
+      return false;
+    });
+    waarden.forEach((w, i) => { if (isFinite(w)) probeer(i, new Set()); });
+    return waarden.map((_, i) => bij.indexOf(i));
+  }
+
+  const VORM = { ontbonden: 'ontbonden', uitgewerkt: 'uitgewerkt', product: 'als product', topvorm: 'in de topvorm' };
+  /* Kijkt een antwoord na (zonder de pagina): ctrl is de controle uit oefeningen.js, invoer de getypte teksten.
+     Geeft { staat: goed | fout | onleesbaar, velden: de staat per veld, opmerking, uitleg (bij een gekende fout), reden }. */
+  function kijkNa(ctrl, invoer) {
+    if (ctrl.uitdr != null) {
+      const letters = ctrl.letters || [];
+      let student;
+      try { student = lees(invoer[0], { letters, leerling: true }).f; } catch (e) {
+        if (e instanceof Onleesbaar) return { staat: 'onleesbaar', velden: ['onleesbaar'], reden: e.message };
+        throw e;
+      }
+      if (zelfde(uitBank(ctrl.uitdr, letters), student, letters)) {
+        return { staat: 'goed', velden: ['goed'], opmerking: ctrl.vorm ? `Juist, de waarde klopt. Of je het ${VORM[ctrl.vorm] || ctrl.vorm} schreef, kijk je zelf na.` : '' };
+      }
+      const fout = (ctrl.fouten || []).find(f => zelfde(uitBank(f.antwoord, letters), student, letters));
+      return { staat: 'fout', velden: ['fout'], uitleg: fout && fout.uitleg };
+    }
+    const uitslagen = ctrl.velden.map((v, i) => beoordeel(v, invoer[i]));
+    const waarden = uitslagen.map(u => u.w);
+    let staten = uitslagen.map(u => u.staat);
+    if (ctrl.vrij) {
+      const bij = koppel(waarden, ctrl.velden);
+      staten = staten.map((s, i) => s === 'onleesbaar' ? s : bij[i] >= 0 ? 'goed' : 'fout');
+    }
+    const onleesbaar = uitslagen.find(u => u.staat === 'onleesbaar');
+    const uit = { velden: staten, opmerking: uitslagen.map(u => u.opmerking).find(Boolean) || '' };
+    if (staten.every(s => s === 'goed')) return { ...uit, staat: 'goed' };
+    if (onleesbaar) return { ...uit, staat: 'onleesbaar', reden: onleesbaar.reden };
+    /* Een gekend fout antwoord: een getal, of een lijst getallen in dezelfde volgorde (of vrij). */
+    const fout = (ctrl.fouten || []).find(f => {
+      const lijst = [].concat(f.antwoord);
+      if (lijst.length !== waarden.length) return false;
+      const velden = lijst.map((w, i) => ({ waarde: w, tol: Math.max(ctrl.velden[i].tol ?? 0, 1e-4 * Math.max(1, Math.abs(w))) }));
+      return ctrl.vrij ? koppel(waarden, velden).every(j => j >= 0) : velden.every((v, i) => koppel([waarden[i]], [v])[0] === 0);
+    });
+    return { ...uit, staat: 'fout', uitleg: fout && fout.uitleg };
+  }
+
+  /* Een meerkeuzevraag: k is het nummer van de gekozen knop. */
+  function kijkKeuze(ctrl, k) {
+    const fout = (ctrl.fouten || []).find(f => f.antwoord === k);
+    return k === ctrl.juist ? { staat: 'goed' } : { staat: 'fout', uitleg: fout && fout.uitleg };
+  }
+  Object.assign(AX, { leesGetal, lees, zelfde, beoordeel, kijkNa, kijkKeuze, Onleesbaar });
 
   function schud(e) {
     if (rust()) return;
@@ -84,54 +311,63 @@
 
   /* --- antwoordvelden ----------------------------------------------------------------------- */
   let teller = 0;
+  const TYP = { getal: 'Typ bijvoorbeeld 4,5 of 9pi/2 of 3/4.', uitdr: 'Typ bijvoorbeeld 2x e^(x^2) of sin(3x)/x.' };
   /* Bouwt invulvelden of keuzeknoppen. op(uitslag) krijgt 'goed' of 'fout'. */
   function controleBlok(ctrl, op) {
     const b = document.createElement('div');
     b.className = 'ctrl';
+    const meldIn = (bericht, html, soort) => { bericht.innerHTML = html; bericht.className = 'ctrl-bericht' + (soort ? ' ' + soort : ''); toonIn(bericht); };
     if (ctrl.keuze) {
-      b.innerHTML = `<div class="keuzes">${ctrl.keuze.map(k => `<button type="button" class="knop-keuze">${k}</button>`).join('')}</div>`;
+      b.innerHTML = `<div class="keuzes">${ctrl.keuze.map((k, i) => `<button type="button" class="knop-keuze" data-i="${i}">${wiskunde(k)}</button>`).join('')}</div><p class="ctrl-bericht" role="status" hidden></p>`;
+      const bericht = $('.ctrl-bericht', b);
       $$('button', b).forEach(k => k.addEventListener('click', () => {
-        if (k.textContent === ctrl.juist) {
+        const u = kijkKeuze(ctrl, +k.dataset.i);
+        if (u.staat === 'goed') {
           k.classList.add('goed'); $$('button', b).forEach(x => { x.disabled = true; });
+          bericht.hidden = true;
           Geluid.goed(); op('goed');
-        } else { k.classList.add('fout'); k.disabled = true; schud(k); Geluid.fout(); op('fout'); }
+        } else {
+          k.classList.add('fout'); k.disabled = true; schud(k); Geluid.fout();
+          if (u.uitleg) meldIn(bericht, wiskunde(u.uitleg), 'nee'); else bericht.hidden = true;
+          op('fout');
+        }
       }));
       return b;
     }
-    const velden = ctrl.velden.map(v => {
+    const soort = ctrl.uitdr != null ? 'uitdr' : 'getal';
+    const velden = soort === 'uitdr'
+      ? [{ label: '', placeholder: `uitdrukking in ${(ctrl.letters || []).join(', ') || 'x'}` }]
+      : ctrl.velden.map((v, i) => ({ ...v, label: v.label || (ctrl.velden.length > 1 ? `${i + 1}e waarde` : ''), placeholder: 'antwoord' }));
+    const html = velden.map(v => {
       const id = 'veld-' + (++teller);
-      const label = v.label || (ctrl.velden.length > 1 ? `${ctrl.velden.indexOf(v) + 1}e waarde` : '');
-      return `<label class="veld" for="${id}">${label ? `<span>${wiskunde(label)}</span>` : ''}<input id="${id}" autocomplete="off" spellcheck="false" inputmode="text" aria-label="${label ? label.replace(/[$\\{}]/g, '') : 'Antwoord'}" placeholder="antwoord">${v.eenheid ? `<em>${v.eenheid}</em>` : ''}</label>`;
+      return `<label class="veld${soort === 'uitdr' ? ' veld-uitdr' : ''}" for="${id}">${v.label ? `<span>${wiskunde(v.label)}</span>` : ''}<input id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="${v.label ? v.label.replace(/[$\\{}]/g, '') : 'Antwoord'}" placeholder="${v.placeholder}">${v.eenheid ? `<em>${v.eenheid}</em>` : ''}</label>`;
     }).join('');
-    b.innerHTML = `<form class="invul" novalidate>${velden}<button class="knop" type="submit">Controleer</button></form><p class="ctrl-bericht" role="status" hidden></p>`;
+    const vrij = ctrl.vrij ? '<p class="ctrl-hint">De volgorde maakt niet uit.</p>' : '';
+    b.innerHTML = `${vrij}<form class="invul" novalidate>${html}<button class="knop" type="submit">Controleer</button></form><p class="ctrl-bericht" role="status" hidden></p>`;
     const invoer = $$('input', b), bericht = $('.ctrl-bericht', b);
     $('form', b).addEventListener('submit', e => {
       e.preventDefault();
-      let alles = true, onleesbaar = false, opm = '';
-      ctrl.velden.forEach((v, i) => {
-        const u = beoordeel(v, invoer[i].value);
-        invoer[i].classList.toggle('goed', u.staat === 'goed');
-        invoer[i].classList.toggle('fout', u.staat === 'fout');
-        if (u.staat !== 'goed') alles = false;
-        if (u.staat === 'onleesbaar') onleesbaar = true;
-        if (u.opmerking) opm = u.opmerking;
+      const u = kijkNa(ctrl, invoer.map(x => x.value));
+      invoer.forEach((x, i) => {
+        x.classList.toggle('goed', u.velden[i] === 'goed');
+        x.classList.toggle('fout', u.velden[i] === 'fout');
       });
-      if (alles) {
+      if (u.staat === 'goed') {
         Geluid.goed();
         invoer.forEach(x => { x.readOnly = true; });
         $('.knop', b).hidden = true;
-        bericht.textContent = opm || 'Juist.';
-        bericht.className = 'ctrl-bericht ok'; toonIn(bericht);
+        meldIn(bericht, '', 'ok');
+        bericht.textContent = u.opmerking || 'Juist.';
         spat($('.invul', b), 8);
         op('goed');
-      } else if (onleesbaar) {
+      } else if (u.staat === 'onleesbaar') {
         Geluid.tik(.2);
-        bericht.textContent = 'Dat kan ik niet lezen. Typ bijvoorbeeld 4,5 of 9pi/2 of 3/4.';
-        bericht.className = 'ctrl-bericht'; toonIn(bericht);
+        meldIn(bericht, '');
+        bericht.textContent = u.reden && u.reden !== LEES ? u.reden : `${LEES} ${TYP[soort]}`;
       } else {
         Geluid.fout(); schud($('.invul', b));
-        bericht.textContent = 'Nog niet. Reken het na, of bekijk de uitwerking.';
-        bericht.className = 'ctrl-bericht nee'; toonIn(bericht);
+        if (u.uitleg) meldIn(bericht, `Nog niet. ${wiskunde(u.uitleg)}`, 'nee');
+        else { meldIn(bericht, '', 'nee'); bericht.textContent = 'Nog niet. Reken het na, of bekijk de uitwerking.'; }
         op('fout');
       }
     });
@@ -222,7 +458,7 @@
       delenEl.appendChild(r);
     });
     /* Antwoord of uitwerking voor de hele oefening. */
-    if (oef.controle && !(oef.delen || []).length) { voet.appendChild(controleBlok(oef.controle, meld('heel'))); nodig++; }
+    if (oef.controle) { voet.appendChild(controleBlok(oef.controle, meld('heel'))); nodig++; }
     if (oef.antwoord || oef.uitwerking) {
       const antwoordVelden = (oef.delen || []).some(d => d.controle);
       const zelf = !oef.controle && !antwoordVelden;
