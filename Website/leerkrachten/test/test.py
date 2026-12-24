@@ -335,6 +335,7 @@ def api_tests(url):
     an = next((g for g in d["gebruikers"] if g["email"] == "an@voorbeeld.be"), None) if s == 200 else None
     meld("beheer: accounts en open codes", bool(an) and len(d["codes"]) == 1, d)
     werkplan_tests(b, l)
+    studiemateriaal_tests(b, l, x)
     profiel_tests(b, l, x, bks)
     sleutel_tests(url, b, l, f1, f2)
     claim_tests(url, b, l, f1)
@@ -525,6 +526,46 @@ def werkplan_tests(b, l):
     rid = next(i for i in d["items"] if i["sleutel"] == eerste)["reacties"][-1]["id"]
     s, d = b("DELETE", f"beheer/werkplan/reactie/{rid}")
     meld("werkplan: feedback verwijderen", s == 200 and len(next(i for i in d["items"] if i["sleutel"] == eerste)["reacties"]) == 1, d)
+
+
+def studiemateriaal_tests(b, l, x):
+    """Beheer → Nieuw studiemateriaal: alleen beheerders zien iets, want er zit een toets met sleutel bij."""
+    map_ = SERVER / "app" / "studiemateriaal"
+    if not (map_ / "lijst.json").is_file():
+        print("  --    studiemateriaal niet gebouwd (studiemateriaal.py): overgeslagen")
+        return
+    for pad in ["", "/pdf/toets", "/oefenen"]:
+        s1, d1 = l("GET", "beheer/studiemateriaal" + pad)
+        s2, d2 = x("GET", "beheer/studiemateriaal" + pad)
+        meld(f"studiemateriaal{pad}: niet voor een leerkracht of zonder account", s1 == 403 and s2 == 401, (s1, s2))
+    s, d = l("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": "goed"})
+    meld("studiemateriaal: een leerkracht geeft geen oordeel", s == 403, d)
+    s, d = b("GET", "beheer/studiemateriaal")
+    meld("studiemateriaal: de lijst voor een beheerder", s == 200 and len(d["stukken"]) == 6 and all(not i["oordelen"] and not i["opmerkingen"] for i in d["stukken"]), d)
+    for i in d["stukken"]:
+        for deel in i["delen"]:
+            s, pdf = b("GET", f"beheer/studiemateriaal/pdf/{deel['id']}", ruw=True)
+            meld(f"studiemateriaal: PDF {deel['id']}", s == 200 and pdf[:5] == b"%PDF-", s)
+    s, html = b("GET", "beheer/studiemateriaal/oefenen", ruw=True)
+    meld("studiemateriaal: de oefenpagina is één bestand", s == 200 and b"window.OEFENEN" in html and b"<script src" not in html and b"<link" not in html, s)
+    s, d = b("GET", "beheer/studiemateriaal/pdf/..%2f..%2fconfig")
+    meld("studiemateriaal: geen andere bestanden", s == 404, d)
+    stuk = lambda d, i: next(k for k in d["stukken"] if k["id"] == i)
+    b("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": "goed"})
+    s, d = b("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": "aanpassen"})
+    meld("studiemateriaal: één oordeel per beheerder", s == 200 and [o["oordeel"] for o in stuk(d, "toets")["oordelen"]] == ["aanpassen"], d)
+    s, d = b("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": None})
+    meld("studiemateriaal: oordeel weer weg", s == 200 and not stuk(d, "toets")["oordelen"], d)
+    s, d = b("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": "misschien"})
+    s2, d2 = b("POST", "beheer/studiemateriaal/oordeel", {"stuk": "bestaat-niet", "oordeel": "goed"})
+    meld("studiemateriaal: onbekend oordeel of stuk geweigerd", s == 400 and s2 == 404, (d, d2))
+    s, d = b("POST", "beheer/studiemateriaal/opmerking", {"stuk": "toets", "deel": "toets", "pagina": 2, "tekst": "Vraag 3 is te lang."})
+    o = stuk(d, "toets")["opmerkingen"] if s == 200 else []
+    meld("studiemateriaal: opmerking bij een pagina", len(o) == 1 and o[0]["pagina"] == 2 and o[0]["van_mij"], d)
+    fouten = [b("POST", "beheer/studiemateriaal/opmerking", {"stuk": "toets", "tekst": "x", **w})[0] for w in ({"deel": "toets", "pagina": 99}, {"deel": "lesstarters", "pagina": 1}, {"tekst": " "})]
+    meld("studiemateriaal: onbekende pagina of lege tekst geweigerd", fouten == [400] * 3, fouten)
+    s, d = b("DELETE", f"beheer/studiemateriaal/opmerking/{o[0]['id'] if o else 0}")
+    meld("studiemateriaal: eigen opmerking verwijderen", s == 200 and not stuk(d, "toets")["opmerkingen"], d)
 
 
 def profiel_tests(b, l, x, bks):

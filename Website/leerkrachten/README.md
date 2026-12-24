@@ -58,6 +58,7 @@ Feedback die het team zelf geeft, is meteen goedgekeurd (`feedback_nieuw` in `li
 - **Logboek** (*Beheer → Logboek*): één lijst met elke stap van elke opmerking, nooit gewist (ook niet als de opmerking verwijderd wordt): ingediend, bewerkt, goed- of afgekeurd, verwerkt, antwoorden, notities, met wie, wanneer en waarom. Filter op handboek, soort stap en tekst; exporteer als Markdown. Per opmerking staat een inklapbaar *Logboek van deze opmerking*. Een leerkracht ziet het niet.
 - **Export**: de selectie als **Markdown zonder namen** (per handboek, hoofdstuk en pagina, met citaat en afvinkvakjes, klaar om naast de cursus te leggen of aan Claude te geven) of als **CSV** voor Excel (met namen).
 - **Werkplan** (*Beheer → Werkplan*): de grote TODO's uit `TODO.md` (elke `###`, en elke `##` zonder `###`), met de uitleg eronder om open te klappen. Sleep ze aan de greep (of met de pijltjes op de greep) in de volgorde van prioriteit; de site bewaart die meteen, voor het hele team. De inhoud blijft in `TODO.md`: `maak.py` schrijft ze naar `app/werkplan.json`, de server bewaart alleen de volgorde. Een nieuwe TODO komt achteraan met het label *nieuw*; een andere titel geldt als een nieuwe TODO. Per TODO zet de knop *Ingmar* of hij voor Ingmar is (zonder keuze geldt `[Ingmar]` in `TODO.md`), en onder *Feedback* schrijft het team wat het erover denkt. Met *Nieuwe TODO* schrijf je zelf een TODO op de site (label *eigen*, bovenaan, te bewerken en te verwijderen); die staat alleen in de databank, niet in `TODO.md`. Met de sleutel voor Claude leest `GET werkplan` alles (volgorde, Ingmar, eigen TODO's en feedback), zonder namen, maar wijzigen kan niet.
+- **Nieuw studiemateriaal** (*Beheer → Nieuw studiemateriaal*, alleen beheerders): het voorbeeldmateriaal uit `Studiemateriaal/`, met per stuk een oordeel (goed, aanpassen, niet doen) en opmerkingen per pagina; *Kopieer alles voor Claude* geeft ze als tekst zonder namen. `studiemateriaal.py` zet de PDF's en de oefenpagina klaar in `app/studiemateriaal/` (`maak.py` doet dat mee). Er zit een toets met verbetersleutel bij: de bestanden staan buiten `public_html`, en de server geeft ze alleen aan een beheerder.
 - **Taakjes** (onder elk punt van het Werkplan, en voor medewerkers op `#/meewerken`): het werk, klein genoeg voor één pull request. Ze staan in `taken.yaml` in de hoofdmap; `taken.py` schrijft ze uit per cursus of per hoofdstuk naar `app/taken.json` (`maak.py` doet dat mee), en een cursus die in `voortgang.yaml` verder gaat, verliest vanzelf de taakjes van haar vorige stadium. Het team kan er ook op de site bijschrijven (tabel `taken_eigen`). Een medewerker neemt een taakje met zijn sleutel: het staat dan drie dagen op slot (`TAAKDUUR` in `lib.php`), opnieuw nemen verlengt, en de server laat nooit twee mensen hetzelfde nemen. Na het indienen blijft het dicht tot het team *Klaar* of *Zet weer open* kiest. Een sleutel intrekken maakt de taakjes waaraan die persoon werkt weer vrij.
 - **Meldingen** (*Beheer → Meldingen*): dient een medewerker een pull request in (`feedback.py indienen` of *Meewerken*), dan staat dat hier, met een teller in de kop, en krijgt elke beheerder een mail. Een pull request die alleen op GitHub gemaakt is en niet gemeld wordt, staat er niet bij: daarvan mailt GitHub zelf.
 - **Per handboek**: een tabel met de open feedback per handboek en per soort.
@@ -92,6 +93,8 @@ py -3.13 -P maak.py --graden 2,3   # idem, met de 2de graad erbij (lokaal kijken
 py -3.13 -P test/test.py     # de testreeks (PHP lokaal, lege databank); --browser voor een doorloop in Edge
 py -3.13 -P uitrol.py        # draait de testreeks en zet alles online; faalt er iets, dan gaat er niets online
 ```
+
+Alleen de site gewijzigd? `py -3.13 -P uitrol.py --zonder-boeken` laat de handboeken en de feedback ongemoeid.
 
 Een handboek opnieuw gebouwd met `Opmaak/maak-pdf.py`? Draai `maak.py` en `uitrol.py`: alleen de nieuwe versies gaan online.
 
@@ -130,6 +133,7 @@ Nee. De handboeken zijn vrij (CC BY-NC-SA). Wat privé moet blijven, staat niet 
 | `maak.py` | bouwt `boeken.json`, `laatste.json`, `versies/`, `omslagen/`, en kopieert lettertype, logo en schilderij |
 | `uitrol.py` | zet alles online via de DirectAdmin-API |
 | `feedback.py` | de feedback ophalen en verwerken met een sleutel voor Claude (alleen lokaal, niet online) |
+| `studiemateriaal.py` | zet `Studiemateriaal/` klaar in `app/studiemateriaal/` (alleen voor beheerders) |
 | `taken.py` | schrijft `taken.yaml` uit naar `app/taken.json` |
 | `test/test.py`, `test/browser.py` | de testreeks |
 

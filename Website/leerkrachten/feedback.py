@@ -222,7 +222,7 @@ def werkplan(a):
               "Werk nooit aan een taakje dat bezet is, en maak niets dat geen taakje is zonder het eerst aan het team voor te stellen.")
         return
     ingmar = ben_ingmar()
-    voor_mij = [it for it in items if bool(it["ingmar"]) == ingmar]
+    voor_mij = items  # alles staat open voor iedereen met een sleutel (24 dec 2026); [Ingmar] is alleen nog een label
 
     def kop(i, it):
         merk = (" [Ingmar]" if it["ingmar"] else "") + (" (alleen op de site)" if it["eigen"] else "") + (" (nieuw)" if it["nieuw"] else "")

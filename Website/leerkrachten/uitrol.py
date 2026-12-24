@@ -10,6 +10,7 @@ Wat er gebeurt:
   app/verwerkt.json                   wat uit de feedback verwerkt is, per versie (de kaders Verwerkt in de lezer)
   app/werkplan.json                   de grote TODO's uit TODO.md (Beheer → Werkplan)
   app/taken.json                      de taakjes bij die TODO's (taken.yaml)
+  app/studiemateriaal/                Beheer → Nieuw studiemateriaal (studiemateriaal.py), alleen voor beheerders
   app/versies/<h>.pdf en <h>.json     alleen de versies die nog niet online staan (een versie verandert nooit)
   app/config.php                      alleen de eerste keer, of met --config
   public_html/                        de app (index.html, app.js, plannen.js, app.css), lettertypes, logo, hand.webp (Over), voorkanten, api/index.php
@@ -18,6 +19,7 @@ Wat er gebeurt:
                                       (public_html/uitsneden/); zonder sleutel voor Claude alleen een melding
 
     py -3.13 -P uitrol.py --zonder-test   zonder de testreeks vooraf (alleen in nood)
+    py -3.13 -P uitrol.py --zonder-boeken alleen de site zelf: geen handboeken, geen voorkanten, en de feedback blijft staan
     py -3.13 -P uitrol.py --config        app/config.php opnieuw uploaden
     py -3.13 -P uitrol.py --opruimen      wis online de oudere versies zonder feedback (eerst met --droog: alleen tonen)
 
@@ -183,6 +185,27 @@ def config_maken():
     return config
 
 
+def uitrol_boeken():
+    print("versies (alleen nieuwe)")
+    online = lijst(f"{DOMEIN}/app/versies")
+    laatste = json.loads((SERVER / "app" / "laatste.json").read_text(encoding="utf-8"))
+    nodig = sorted({e["hash"] for ed in laatste.values() for e in ed.values()})
+    nieuw = [h for h in nodig if f"{DOMEIN}/app/versies/{h}.json" not in online]
+    print(f"  {len(nodig) - len(nieuw)} staan er al, {len(nieuw)} nieuw")
+    for i, h in enumerate(nieuw):
+        voortgang(f"Uitrol: versies {i}/{len(nieuw)} online")
+        upload(SERVER / "app" / "versies" / f"{h}.pdf", "app/versies")
+        upload(SERVER / "app" / "versies" / f"{h}.json", "app/versies")  # de .json als laatste: dan is de versie compleet
+
+    print("voorkanten (alleen nieuwe)")
+    online = lijst(f"{DOMEIN}/public_html/omslagen")
+    alle = sorted(p for p in (SERVER / "public_html" / "omslagen").iterdir() if p.suffix in (".webp", ".pdf"))  # .pdf: voorkant per koepel
+    nieuwe = [f for f in alle if f"{DOMEIN}/public_html/omslagen/{f.name}" not in online]
+    for i, f in enumerate(nieuwe):
+        voortgang(f"Uitrol: voorkanten {i}/{len(nieuwe)} online")
+        upload(f, "public_html/omslagen")
+
+
 def main():
     if "--opruimen" in sys.argv:
         opruimen("--droog" in sys.argv)
@@ -220,35 +243,26 @@ def main():
 
     cron_klaarzetten()
 
-    print("versies (alleen nieuwe)")
-    online = lijst(f"{DOMEIN}/app/versies")
-    laatste = json.loads((SERVER / "app" / "laatste.json").read_text(encoding="utf-8"))
-    nodig = sorted({e["hash"] for ed in laatste.values() for e in ed.values()})
-    nieuw = [h for h in nodig if f"{DOMEIN}/app/versies/{h}.json" not in online]
-    print(f"  {len(nodig) - len(nieuw)} staan er al, {len(nieuw)} nieuw")
-    for i, h in enumerate(nieuw):
-        voortgang(f"Uitrol: versies {i}/{len(nieuw)} online")
-        upload(SERVER / "app" / "versies" / f"{h}.pdf", "app/versies")
-        upload(SERVER / "app" / "versies" / f"{h}.json", "app/versies")  # de .json als laatste: dan is de versie compleet
-
-    print("voorkanten (alleen nieuwe)")
-    online = lijst(f"{DOMEIN}/public_html/omslagen")
-    alle = sorted(p for p in (SERVER / "public_html" / "omslagen").iterdir() if p.suffix in (".webp", ".pdf"))  # .pdf: voorkant per koepel
-    nieuwe = [f for f in alle if f"{DOMEIN}/public_html/omslagen/{f.name}" not in online]
-    for i, f in enumerate(nieuwe):
-        voortgang(f"Uitrol: voorkanten {i}/{len(nieuwe)} online")
-        upload(f, "public_html/omslagen")
+    boeken = "--zonder-boeken" not in sys.argv
+    if boeken:
+        uitrol_boeken()
     voortgang("Uitrol: site-bestanden en controle")
 
     print("site")
-    upload(SERVER / "app" / "boeken.json", "app")
-    upload(SERVER / "app" / "laatste.json", "app")  # pas na de versies: leerkrachten zien de nieuwe edities nu
-    if (SERVER / "app" / "verwerkt.json").exists():
-        upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
+    if boeken:
+        upload(SERVER / "app" / "boeken.json", "app")
+        upload(SERVER / "app" / "laatste.json", "app")  # pas na de versies: leerkrachten zien de nieuwe edities nu
+        if (SERVER / "app" / "verwerkt.json").exists():
+            upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
     if (SERVER / "app" / "werkplan.json").exists():
         upload(SERVER / "app" / "werkplan.json", "app")  # de grote TODO's (Beheer → Werkplan)
     if (SERVER / "app" / "taken.json").exists():
         upload(SERVER / "app" / "taken.json", "app")  # de taakjes van het Werkplan
+    studie = SERVER / "app" / "studiemateriaal"
+    if (studie / "lijst.json").exists():
+        map_maken(f"{DOMEIN}/app", "studiemateriaal")
+        for f in sorted(studie.iterdir(), key=lambda p: p.name == "lijst.json"):  # de lijst als laatste
+            upload(f, "app/studiemateriaal")
     if (SERVER / "public_html" / "bereik.json").exists():
         upload(SERVER / "public_html" / "bereik.json", "public_html")  # #/bereik: de leerlingen per pakket (bereik.py)
     for f in sorted((SERVER / "public_html" / "fonts").iterdir()):
@@ -277,17 +291,18 @@ def main():
         upload(SERVER / "public_html" / naam, "public_html")
 
     # De open feedback verhuist mee naar de nieuwe versies (pas nu: de server moet ze kennen). Zonder sleutel: melden.
-    print("feedback herplaatsen")
-    voortgang("Uitrol: open feedback naar de nieuwe versies")
-    try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("herplaats", HIER / "herplaats.py")
-        herplaats = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(herplaats)
-        if not herplaats.main([]):
-            print("  LET OP: niet alle open feedback kon verplaatst worden (zie feedback/herplaatst.md)")
-    except SystemExit as e:
-        print(f"  LET OP: niet herplaatst ({e}). Draai later py -3.13 -P herplaats.py.")
+    if boeken:
+        print("feedback herplaatsen")
+        voortgang("Uitrol: open feedback naar de nieuwe versies")
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("herplaats", HIER / "herplaats.py")
+            herplaats = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(herplaats)
+            if not herplaats.main([]):
+                print("  LET OP: niet alle open feedback kon verplaatst worden (zie feedback/herplaatst.md)")
+        except SystemExit as e:
+            print(f"  LET OP: niet herplaatst ({e}). Draai later py -3.13 -P herplaats.py.")
 
     print("controle")
     try:

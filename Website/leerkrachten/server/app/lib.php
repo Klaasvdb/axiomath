@@ -101,6 +101,10 @@ function db() {
     CREATE TABLE IF NOT EXISTS taken_eigen(id INTEGER PRIMARY KEY AUTOINCREMENT, plan TEXT NOT NULL, titel TEXT NOT NULL, tekst TEXT, aangemaakt INTEGER);
     CREATE TABLE IF NOT EXISTS meldingen(id INTEGER PRIMARY KEY AUTOINCREMENT, tijd INTEGER NOT NULL, naam TEXT NOT NULL, pr TEXT NOT NULL,
       taak TEXT, titel TEXT, tekst TEXT);
+    CREATE TABLE IF NOT EXISTS studiemateriaal(stuk TEXT NOT NULL, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, oordeel TEXT NOT NULL,
+      tijd INTEGER NOT NULL, PRIMARY KEY(stuk, gebruiker));
+    CREATE TABLE IF NOT EXISTS studiemateriaal_opmerkingen(id INTEGER PRIMARY KEY AUTOINCREMENT, stuk TEXT NOT NULL, deel TEXT, pagina INTEGER,
+      tekst TEXT NOT NULL, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, tijd INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS klassen(id INTEGER PRIMARY KEY, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, token TEXT UNIQUE NOT NULL,
       koepel TEXT NOT NULL DEFAULT 'KOV', rek TEXT NOT NULL DEFAULT '[]', actief INTEGER NOT NULL DEFAULT 1, actief_tot INTEGER NOT NULL,
       aangemaakt INTEGER, bijgewerkt INTEGER);
@@ -1392,8 +1396,66 @@ function meldingen($ik) {
   antwoord($rijen);
 }
 
+/* Beheer → Nieuw studiemateriaal: het voorbeeldmateriaal uit Studiemateriaal/ (app/studiemateriaal/, studiemateriaal.py),
+   alleen voor beheerders. Per stuk één oordeel per beheerder, en opmerkingen bij het stuk of bij een pagina. Een toets mag
+   nooit uitlekken: de bestanden staan buiten public_html en gaan alleen langs hier, zonder cache. */
+const OORDELEN = ['goed' => 'Goed', 'aanpassen' => 'Aanpassen', 'niet' => 'Niet doen'];
+function studiemateriaal($ik, $m, $delen) {
+  $lijst = json_bestand('studiemateriaal/lijst.json') ?? ['waarvoor' => '', 'stukken' => []];
+  $stukken = array_column($lijst['stukken'], null, 'id');
+  $pad = implode('/', $delen);
+  if ($m === 'GET' && ($delen[0] ?? '') === 'pdf' && count($delen) === 2) {
+    foreach ($stukken as $s) foreach ($s['delen'] as $x)
+      if ($x['id'] === $delen[1]) studiemateriaal_stuur("{$x['id']}.pdf", 'application/pdf', "Axiomath {$s['titel']} - {$x['label']}.pdf");
+    fout('Onbekend bestand.', 404);
+  }
+  if ("$m $pad" === 'GET oefenen') studiemateriaal_stuur('oefenen.html', 'text/html; charset=utf-8');
+  $d = $m === 'POST' ? body() : [];
+  $stuk = $stukken[is_string($d['stuk'] ?? null) ? $d['stuk'] : ''] ?? null;
+  if ($m === 'POST' && !$stuk) fout('Onbekend stuk.', 404);
+  if ("$m $pad" === 'POST oordeel') {
+    $o = $d['oordeel'] ?? null;
+    if ($o === null) q('DELETE FROM studiemateriaal WHERE stuk = ? AND gebruiker = ?', [$stuk['id'], $ik['id']]);
+    elseif (!is_string($o) || !isset(OORDELEN[$o])) fout('Kies goed, aanpassen of niet doen.');
+    else q('INSERT OR REPLACE INTO studiemateriaal(stuk, gebruiker, naam, oordeel, tijd) VALUES (?,?,?,?,?)', [$stuk['id'], $ik['id'], $ik['naam'], $o, time()]);
+  } elseif ("$m $pad" === 'POST opmerking') {
+    $deel = array_column($stuk['delen'], null, 'id')[is_string($d['deel'] ?? null) ? $d['deel'] : ''] ?? null;
+    $pagina = $deel ? (int)($d['pagina'] ?? 0) : null;
+    if ((isset($d['deel']) && !$deel) || ($deel && ($pagina < 1 || $pagina > $deel['paginas']))) fout('Onbekende pagina.');
+    q('INSERT INTO studiemateriaal_opmerkingen(stuk, deel, pagina, tekst, gebruiker, naam, tijd) VALUES (?,?,?,?,?,?,?)',
+      [$stuk['id'], $deel['id'] ?? null, $pagina, tekstveld($d, 'tekst', 5000), $ik['id'], $ik['naam'], time()]);
+  } elseif ($m === 'DELETE' && ($delen[0] ?? '') === 'opmerking' && ctype_digit($delen[1] ?? '')) {
+    if (!q('DELETE FROM studiemateriaal_opmerkingen WHERE id = ? AND gebruiker = ?', [(int)$delen[1], $ik['id']])->rowCount())
+      fout('Je kan alleen je eigen opmerking verwijderen.', 403);
+  } elseif ("$m $pad" !== 'GET ') {
+    fout('Onbekende vraag.', 404);
+  }
+  foreach ($lijst['stukken'] as &$s) {
+    $s['oordelen'] = array_map(fn($r) => ['naam' => $r['naam'], 'oordeel' => $r['oordeel'], 'van_mij' => (int)$r['gebruiker'] === (int)$ik['id']],
+                               q('SELECT * FROM studiemateriaal WHERE stuk = ? ORDER BY tijd', [$s['id']])->fetchAll());
+    $s['opmerkingen'] = array_map(fn($r) => ['id' => (int)$r['id'], 'deel' => $r['deel'], 'pagina' => $r['pagina'] === null ? null : (int)$r['pagina'],
+                                             'tekst' => $r['tekst'], 'naam' => $r['naam'], 'tijd' => iso($r['tijd']), 'van_mij' => (int)$r['gebruiker'] === (int)$ik['id']],
+                                  q('SELECT * FROM studiemateriaal_opmerkingen WHERE stuk = ? ORDER BY id', [$s['id']])->fetchAll());
+  }
+  unset($s);
+  antwoord($lijst + ['namen' => OORDELEN]);
+}
+function studiemateriaal_stuur($bestand, $type, $naam = null) {
+  $pad = __DIR__ . "/studiemateriaal/$bestand";
+  if (!is_file($pad)) fout('Dit bestand staat niet op de server.', 404);
+  header("Content-Type: $type");
+  header('Content-Length: ' . filesize($pad));
+  header('Cache-Control: private, no-store');
+  header('X-Content-Type-Options: nosniff');
+  header('X-Robots-Tag: noindex');
+  if ($naam) header("Content-Disposition: inline; filename*=UTF-8''" . rawurlencode($naam));
+  readfile($pad);
+  exit;
+}
+
 function beheer($ik, $m, $delen) {
   $pad = implode('/', $delen);
+  if (($delen[0] ?? '') === 'studiemateriaal') studiemateriaal($ik, $m, array_slice($delen, 1));
   if ("$m $pad" === 'GET bezoekers') {
     $n = min(max((int)($_GET['dagen'] ?? 30), 7), 365);
     $per = [];

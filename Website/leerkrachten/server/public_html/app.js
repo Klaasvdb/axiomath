@@ -1864,13 +1864,13 @@ async function toonBeheer(tab) {
   tab = tab || "feedback";
   S.ik.meldingen = (await api("GET", "ik"))?.meldingen || 0;
   const tabs = h("div", { class: "tabs", role: "tablist", style: { maxWidth: "none" } },
-    [["feedback", "Feedback"], ["meldingen", "Meldingen"], ["werkplan", "Werkplan"], ["logboek", "Logboek"], ["overzicht", "Per handboek"], ["mensen", "Leerkrachten"], ["dekking", "Dekking"], ["bezoekers", "Bezoekers"], ["pdf", "PDF's"]].map(([k, l]) =>
+    [["feedback", "Feedback"], ["meldingen", "Meldingen"], ["werkplan", "Werkplan"], ["studiemateriaal", "Nieuw studiemateriaal"], ["logboek", "Logboek"], ["overzicht", "Per handboek"], ["mensen", "Leerkrachten"], ["dekking", "Dekking"], ["bezoekers", "Bezoekers"], ["pdf", "PDF's"]].map(([k, l]) =>
       h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { location.hash = `#/beheer/${k}`; } }, l, k === "meldingen" && meldTeller())));
   const plek = h("div", {}, h("p", { class: "laden" }, "Laden …"));
   scherm("beheer", h("div", { class: "paginakop" }, h("div", {}, h("h1", {}, "Beheer"),
     h("p", {}, "Alle feedback op één plek. Exporteer naar Markdown om ze per handboek, hoofdstuk en pagina te verwerken in de bron."))), tabs, plek);
   tabs.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });  // op een gsm schuift de rij
-  const inhoud = await ({ feedback: beheerFeedback, meldingen: beheerMeldingen, werkplan: beheerWerkplan, logboek: beheerLogboek, overzicht: beheerOverzicht, mensen: beheerMensen, dekking: beheerDekking, bezoekers: beheerBezoekers, pdf: beheerPdf }[tab] || beheerFeedback)(d);
+  const inhoud = await ({ feedback: beheerFeedback, meldingen: beheerMeldingen, werkplan: beheerWerkplan, studiemateriaal: beheerStudiemateriaal, logboek: beheerLogboek, overzicht: beheerOverzicht, mensen: beheerMensen, dekking: beheerDekking, bezoekers: beheerBezoekers, pdf: beheerPdf }[tab] || beheerFeedback)(d);
   plek.replaceChildren(...[inhoud].flat());
 }
 
@@ -2544,6 +2544,96 @@ async function beheerWerkplan() {
   teken();
   return [h("p", {}, "De grote TODO's uit ", h("code", {}, "TODO.md"), " en die je hier zelf schrijft, de belangrijkste bovenaan. Sleep ze aan de greep in de volgorde die je wil; de site bewaart alles meteen, voor het hele team. Een nieuwe TODO uit ", h("code", {}, "TODO.md"), " komt achteraan (na ", h("code", {}, "maak.py"), " en ", h("code", {}, "uitrol.py"), "). Met de sleutel voor Claude leest Claude dezelfde volgorde, de keuze voor Ingmar en de feedback. Onder elk punt staan de taakjes die medewerkers kunnen nemen op ", h("a", { href: "#/meewerken" }, "Meewerken"), "."),
     h("div", { class: "balk" }, nieuwKnop, stand), nieuwPlek, lijst];
+}
+
+/* Beheer → Nieuw studiemateriaal: alles op één pagina om er snel door te gaan. Per stuk de PDF's (pdf.js tekent ze pas bij het
+   openen), één oordeel per beheerder, en opmerkingen bij het stuk of bij een pagina. */
+async function beheerStudiemateriaal() {
+  let d = await api("GET", "beheer/studiemateriaal");
+  if (!d.stukken.length) return [h("p", { class: "leeg" }, "Er staat nog geen studiemateriaal klaar.")];
+  const pad = (deel) => apiUrl(`beheer/studiemateriaal/pdf/${deel.id}`);
+  const docs = {};
+  const open = (deel) => docs[deel.id] ??= laadPdfjs().then((l) => l.getDocument({ url: pad(deel), disableRange: true, disableStream: true, isEvalSupported: false }).promise);
+  async function teken(deel, nr, breed) {
+    const p = await (await open(deel)).getPage(nr), v1 = p.getViewport({ scale: 1 });
+    const v = p.getViewport({ scale: (breed * Math.min(devicePixelRatio || 1, 2)) / v1.width });
+    const c = h("canvas", { width: Math.round(v.width), height: Math.round(v.height), role: "img", "aria-label": `${deel.label}, pagina ${nr}` });
+    await p.render({ canvasContext: c.getContext("2d"), viewport: v }).promise;
+    return c;
+  }
+  const stand = h("p", { class: "zacht", "aria-live": "polite" });
+  const mijn = (s) => s.oordelen.find((o) => o.van_mij)?.oordeel;
+  const toonStand = () => { const n = d.stukken.filter(mijn).length; stand.textContent = n === d.stukken.length ? "Je hebt alles beoordeeld." : `${n} van de ${d.stukken.length} beoordeeld.`; };
+  const stukNu = (id) => d.stukken.find((x) => x.id === id);
+
+  function kaart(s0) {
+    const vernieuw = [], id = s0.id;
+    const doe = (methode, p, body, tekst) => poging(async () => { d = await api(methode, `beheer/studiemateriaal/${p}`, body); vernieuw.forEach((f) => f()); toonStand(); if (tekst) melding(tekst); return true; })();
+
+    const oordeel = h("div", { class: "segment", role: "group", "aria-label": `Je oordeel over ${s0.titel}` }, Object.entries(d.namen).map(([k, l]) =>
+      h("button", { type: "button", "data-k": k, onclick: () => doe("POST", "oordeel", { stuk: id, oordeel: mijn(stukNu(id)) === k ? null : k }) }, l)));
+    const anderen = h("p", { class: "zacht klein" });
+    vernieuw.push(() => {
+      const s = stukNu(id), a = s.oordelen.filter((o) => !o.van_mij);
+      oordeel.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === mijn(s))));
+      anderen.hidden = !a.length;
+      anderen.textContent = a.map((o) => `${o.naam}: ${d.namen[o.oordeel].toLowerCase()}`).join(" · ");
+    });
+
+    // Opmerkingen bij een pagina (deel, nr) of bij het hele stuk (zonder deel)
+    function opmerkingen(deel, nr) {
+      const lijst = h("div", { class: "sm-lijst" });
+      const veld = h("textarea", { maxlength: 5000, "aria-label": deel ? `Opmerking bij ${deel.label}, pagina ${nr}` : `Opmerking bij ${s0.titel}`, placeholder: deel ? `Opmerking bij pagina ${nr} …` : "Opmerking bij het geheel …" });
+      vernieuw.push(() => lijst.replaceChildren(...stukNu(id).opmerkingen.filter((o) => o.deel === (deel?.id ?? null) && o.pagina === (nr ?? null)).map((o) =>
+        h("div", { class: "reactie team" }, h("b", {}, o.naam, " · ", wanneer(o.tijd)),
+          o.van_mij && h("button", { class: "knop-tekst klein", type: "button", style: { float: "right" }, onclick: () => confirm("Deze opmerking verwijderen?") && doe("DELETE", `opmerking/${o.id}`) }, "Verwijder"),
+          h("div", { class: "fb-tekst" }, o.tekst)))));
+      return h("div", { class: "sm-opm" }, lijst, h("div", { class: "reageer" }, veld, h("button", { class: "knop klein licht", type: "button", onclick: async () => {
+        if (!veld.value.trim()) return veld.focus();
+        if (await doe("POST", "opmerking", { stuk: id, tekst: veld.value, ...(deel ? { deel: deel.id, pagina: nr } : {}) }, "Opmerking bewaard.")) veld.value = "";
+      } }, "Bewaar")));
+    }
+
+    const bladen = h("div", { class: "sm-bladen", hidden: true });
+    let getoond = null;
+    const knoppen = s0.delen.map((deel) => h("button", { class: "knop klein licht", type: "button", "aria-expanded": "false", onclick: poging(async () => {
+      const dicht = getoond === deel.id;
+      getoond = dicht ? null : deel.id;
+      knoppen.forEach((b, i) => b.setAttribute("aria-expanded", String(s0.delen[i].id === getoond)));
+      bladen.hidden = dicht;
+      if (dicht) return bladen.replaceChildren();
+      const vakken = Array.from({ length: deel.paginas }, (_, i) => h("section", { class: "sm-blad" }, h("div", { class: "sm-pagina" }, h("p", { class: "laden" }, "Laden …")), opmerkingen(deel, i + 1)));
+      bladen.replaceChildren(...vakken);
+      vernieuw.forEach((f) => f());
+      const breed = vakken[0].querySelector(".sm-pagina").clientWidth;
+      for (let i = 0; i < vakken.length && getoond === deel.id; i++) vakken[i].querySelector(".sm-pagina").replaceChildren(await teken(deel, i + 1, breed));
+    }) }, `${deel.label} (${deel.paginas} p.)`));
+
+    const beeld = h("div", { class: "sm-beeld" });
+    if (s0.delen.length) teken(s0.delen[0], 1, 260).then((c) => beeld.replaceChildren(c)).catch((e) => beeld.replaceChildren(h("p", { class: "zacht klein" }, e.message)));
+    const oefenUrl = apiUrl("beheer/studiemateriaal/oefenen");
+    const el = h("article", { class: "kaart sm-kaart", "data-stuk": id },
+      h("div", { class: "sm-kop" }, s0.delen.length > 0 && beeld,
+        h("div", { class: "sm-tekst" }, h("h2", { class: "sectie-kop" }, s0.titel), h("p", {}, s0.wat),
+          h("div", { class: "knoppen" }, s0.online && h("a", { class: "knop klein", href: oefenUrl, target: "_blank", rel: "noopener" }, "Probeer het"), knoppen,
+            s0.delen.length === 1 && h("a", { class: "knop-tekst klein", href: pad(s0.delen[0]), target: "_blank", rel: "noopener" }, "PDF in een nieuw tabblad")),
+          oordeel, anderen)),
+      opmerkingen(), bladen);
+    vernieuw.forEach((f) => f());
+    return el;
+  }
+
+  // Alles als tekst, om aan Claude te geven
+  const kopieer = async () => {
+    const t = [`# Oordelen over het nieuwe studiemateriaal`, d.waarvoor, ...d.stukken.map((s) => [`## ${s.titel}`,
+      s.oordelen.map((o) => `- ${d.namen[o.oordeel]}`).join("\n") || "- Nog geen oordeel",
+      ...s.opmerkingen.map((o) => `- ${o.deel ? `${s.delen.find((x) => x.id === o.deel)?.label || o.deel}, p. ${o.pagina}` : "Geheel"}: ${o.tekst}`)].join("\n"))].join("\n\n");
+    try { await navigator.clipboard.writeText(t); melding("Gekopieerd. Plak het in Claude Code."); } catch { prompt("Kopieer:", t); }
+  };
+  toonStand();
+  return [h("p", {}, d.waarvoor, ". Alleen beheerders zien dit. Het is een eerste versie: geef per stuk je oordeel, en open het om per pagina iets op te merken."),
+    h("div", { class: "balk" }, stand, h("button", { class: "knop klein licht", type: "button", onclick: kopieer }, icoon("kopie"), "Kopieer alles voor Claude")),
+    h("div", { class: "sm-stukken" }, d.stukken.map(kaart))];
 }
 
 async function beheerPdf(d) {
