@@ -21,8 +21,14 @@ BRON = HIER.parent.parent / "Studiemateriaal"
 DOEL = HIER / "server" / "app" / "studiemateriaal"
 WISKUNDE = "Wiskunde: Eerstegraadsfuncties (Functies, hoofdstuk 2), Natuurwetenschappen, 2de graad"
 NIEUW = "Fysica en chemie: een eerste proef, 2de graad"
-ONLINE = {"oefenen": "online-oefenen/index.html", "fysica": "proeven/fysica.html", "chemie": "proeven/chemie.html"}  # stuk: de pagina
-STUKKEN = [  # id, titel, wat het is, delen: (id, label, pdf in voorbeelden/pdf/ of proeven/pdf/)
+BOEKEN = "Handboeken fysica en chemie, Natuurwetenschappen, 2de graad"
+KRACHTEN = BRON.parent / "Fysica" / "2de graad" / "Krachten"  # gebouwd met Opmaak/maak-pdf.py
+ONLINE = {"oefenen": "online-oefenen/index.html", "fysica": "proeven/fysica.html", "chemie": "proeven/chemie.html",
+          "krachten": "../Fysica/2de graad/Krachten/online/hoofdstuk-1.html"}  # stuk: de pagina
+STUKKEN = [  # id, titel, wat het is, delen: (id, label, pdf in voorbeelden/pdf/ of proeven/pdf/, of het hele pad)
+    ("krachten", "Fysica: Krachten, hoofdstuk 1", "Het eerste echte hoofdstuk: krachten tekenen en optellen. Online zijn er twee proeven bij. De voorkant is voorlopig.",
+     [("krachten-handboek", "Handboek", KRACHTEN / "handboek.pdf"), ("krachten-leerkracht", "Voor de leerkracht", KRACHTEN / "leerkracht.pdf"),
+      ("krachten-zelfstudie", "Zelfstudie", KRACHTEN / "zelfstudie.pdf"), ("krachten-oplossingen", "Uitgewerkte oplossingen", KRACHTEN / "handboek - uitgewerkte oplossingen.pdf")]),
     ("fysica", "Fysica: krachten meten", "Een veer, een katrol en een helling. Online voorspel je eerst, dan doe je de proef.", [("fysica", "Les en opdrachten", "fysica")]),
     ("chemie", "Chemie: zuur of basisch?", "Rodekoolsap, de pH-schaal en een dossier over de zuurdere zee, op papier en met proeven online.", [("chemie", "Les, opdrachten en dossier", "chemie")]),
     ("lesstarters", "Lesstarters", "Vier korte vragen om elke les mee te beginnen, over de vorige les, vorige week en vorige maand.",
@@ -65,7 +71,7 @@ def pagina(pad):
 
 
 def schrijf():
-    pdfs = {i: BRON / ("proeven" if i in ONLINE else "voorbeelden") / "pdf" / f"{naam}.pdf" for *_, delen in STUKKEN for i, _, naam in delen}
+    pdfs = {i: naam if isinstance(naam, Path) else BRON / ("proeven" if i in ONLINE else "voorbeelden") / "pdf" / f"{naam}.pdf" for *_, delen in STUKKEN for i, _, naam in delen}
     weg = [p.name for p in pdfs.values() if not p.is_file()]
     if weg:
         print(f"  studiemateriaal: overgeslagen, op deze computer ontbreekt {', '.join(weg)}")
@@ -79,7 +85,7 @@ def schrijf():
     for i, pad in ONLINE.items():
         (DOEL / f"{i}.html").write_text(pagina(pad), encoding="utf-8")
     lijst = {"stukken": [
-        {"id": i, "titel": titel, "wat": wat, "online": i in ONLINE, "groep": NIEUW if i in ("fysica", "chemie") else WISKUNDE,
+        {"id": i, "titel": titel, "wat": wat, "online": i in ONLINE, "groep": BOEKEN if i == "krachten" else NIEUW if i in ("fysica", "chemie") else WISKUNDE,
          "delen": [{"id": d, "label": label, "paginas": paginas[d]} for d, label, _ in delen]} for i, titel, wat, delen in STUKKEN]}
     (DOEL / "lijst.json").write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"  studiemateriaal: {len(STUKKEN)} stukken, {sum(paginas.values())} pagina's")

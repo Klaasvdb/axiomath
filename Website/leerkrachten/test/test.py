@@ -541,7 +541,7 @@ def studiemateriaal_tests(b, l, x):
     s, d = l("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": "goed"})
     meld("studiemateriaal: een leerkracht geeft geen oordeel", s == 403, d)
     s, d = b("GET", "beheer/studiemateriaal")
-    meld("studiemateriaal: de lijst voor een beheerder", s == 200 and len(d["stukken"]) == 8 and all(not i["oordelen"] and not i["opmerkingen"] for i in d["stukken"]), d)
+    meld("studiemateriaal: de lijst voor een beheerder", s == 200 and len(d["stukken"]) == 9 and all(not i["oordelen"] and not i["opmerkingen"] for i in d["stukken"]), d)
     for i in d["stukken"]:
         for deel in i["delen"]:
             s, pdf = b("GET", f"beheer/studiemateriaal/pdf/{deel['id']}", ruw=True)
