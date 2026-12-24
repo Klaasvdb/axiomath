@@ -8,6 +8,7 @@ Draai eerst maak.py: de test gebruikt server/app/boeken.json, laatste.json en ve
 configuratie van de test staan in een tijdelijke map (AXIOMATH_CONFIG), nooit in server/app/.
 PHP: winget install PHP.PHP.8.3.
 """
+import contextlib
 import glob
 import http.cookiejar
 import json
@@ -458,7 +459,7 @@ def klas_tests(url, b, l, x, bks):
     s, d = l("POST", f"klassen/{k['id']}/actief", {"actief": True})
     s2, _ = x("GET", f"klas/{t}")
     meld("klas: weer actief", s == 200 and d["status"] == "actief" and s2 == 200, d)
-    with sqlite3.connect(DBPAD[0]) as db:
+    with contextlib.closing(sqlite3.connect(DBPAD[0])) as db, db:
         db.execute("UPDATE klassen SET actief_tot = ? WHERE id = ?", (int(time.time()) - 60, k["id"]))
     s, d = l("GET", f"klassen/{k['id']}")
     s2, _ = x("GET", f"klas/{t}")
@@ -469,7 +470,7 @@ def klas_tests(url, b, l, x, bks):
     s, kk = l("POST", f"klassen/{k['id']}/kopie")
     meld("klas: kopiëren, met hetzelfde rek en een eigen link", s == 200 and kk["id"] != k["id"] and kk["token"] != t
          and kk["rek"] == d["rek"] and kk["naam"] == "5B wiskunde (kopie)", kk)
-    with sqlite3.connect(DBPAD[0]) as db:
+    with contextlib.closing(sqlite3.connect(DBPAD[0])) as db, db:
         db.execute("UPDATE klassen SET actief_tot = ? WHERE id = ?", (int(time.time()) - 366 * 86400, kk["id"]))
     s, d = l("GET", "klassen")
     meld("klas: een vol schooljaar inactief wordt gewist", s == 200 and [x2["id"] for x2 in d] == [k["id"]], d)
@@ -665,7 +666,7 @@ def taken_tests(url, b, l):
         codes = [r[0] for r in pool.map(lambda k: k("POST", "taken/neem", {"id": c}), klanten)]
     meld("taken: acht tegelijk, één krijgt het slot", sorted(codes) == [200] + [409] * 7, codes)
     import sqlite3
-    with sqlite3.connect(DBPAD[0], timeout=5) as db:
+    with contextlib.closing(sqlite3.connect(DBPAD[0], timeout=5)) as db, db:
         db.execute("UPDATE taken SET tot = 1 WHERE id = ?", (c,))
     s, d = k2("POST", "taken/neem", {"id": c})
     meld("taken: een vervallen slot is weer vrij", s == 200 and van(d, c)["naam"] == "Medewerker Twee", str(d)[:300])
