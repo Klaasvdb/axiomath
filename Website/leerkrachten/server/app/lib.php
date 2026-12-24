@@ -1401,7 +1401,7 @@ function meldingen($ik) {
    nooit uitlekken: de bestanden staan buiten public_html en gaan alleen langs hier, zonder cache. */
 const OORDELEN = ['goed' => 'Goed', 'aanpassen' => 'Aanpassen', 'niet' => 'Niet doen'];
 function studiemateriaal($ik, $m, $delen) {
-  $lijst = json_bestand('studiemateriaal/lijst.json') ?? ['waarvoor' => '', 'stukken' => []];
+  $lijst = json_bestand('studiemateriaal/lijst.json') ?? ['stukken' => []];
   $stukken = array_column($lijst['stukken'], null, 'id');
   $pad = implode('/', $delen);
   if ($m === 'GET' && ($delen[0] ?? '') === 'pdf' && count($delen) === 2) {
@@ -1409,7 +1409,10 @@ function studiemateriaal($ik, $m, $delen) {
       if ($x['id'] === $delen[1]) studiemateriaal_stuur("{$x['id']}.pdf", 'application/pdf', "Axiomath {$s['titel']} - {$x['label']}.pdf");
     fout('Onbekend bestand.', 404);
   }
-  if ("$m $pad" === 'GET oefenen') studiemateriaal_stuur('oefenen.html', 'text/html; charset=utf-8');
+  if ($m === 'GET' && ($delen[0] ?? '') === 'online' && count($delen) === 2) {
+    if (empty($stukken[$delen[1]]['online'])) fout('Onbekend bestand.', 404);
+    studiemateriaal_stuur("{$stukken[$delen[1]]['id']}.html", 'text/html; charset=utf-8');
+  }
   $d = $m === 'POST' ? body() : [];
   $stuk = $stukken[is_string($d['stuk'] ?? null) ? $d['stuk'] : ''] ?? null;
   if ($m === 'POST' && !$stuk) fout('Onbekend stuk.', 404);

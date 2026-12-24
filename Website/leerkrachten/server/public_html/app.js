@@ -2611,11 +2611,10 @@ async function beheerStudiemateriaal() {
 
     const beeld = h("div", { class: "sm-beeld" });
     if (s0.delen.length) teken(s0.delen[0], 1, 260).then((c) => beeld.replaceChildren(c)).catch((e) => beeld.replaceChildren(h("p", { class: "zacht klein" }, e.message)));
-    const oefenUrl = apiUrl("beheer/studiemateriaal/oefenen");
     const el = h("article", { class: "kaart sm-kaart", "data-stuk": id },
       h("div", { class: "sm-kop" }, s0.delen.length > 0 && beeld,
         h("div", { class: "sm-tekst" }, h("h2", { class: "sectie-kop" }, s0.titel), h("p", {}, s0.wat),
-          h("div", { class: "knoppen" }, s0.online && h("a", { class: "knop klein", href: oefenUrl, target: "_blank", rel: "noopener" }, "Probeer het"), knoppen,
+          h("div", { class: "knoppen" }, s0.online && h("a", { class: "knop klein", href: apiUrl(`beheer/studiemateriaal/online/${id}`), target: "_blank", rel: "noopener" }, "Probeer het online"), knoppen,
             s0.delen.length === 1 && h("a", { class: "knop-tekst klein", href: pad(s0.delen[0]), target: "_blank", rel: "noopener" }, "PDF in een nieuw tabblad")),
           oordeel, anderen)),
       opmerkingen(), bladen);
@@ -2625,15 +2624,15 @@ async function beheerStudiemateriaal() {
 
   // Alles als tekst, om aan Claude te geven
   const kopieer = async () => {
-    const t = [`# Oordelen over het nieuwe studiemateriaal`, d.waarvoor, ...d.stukken.map((s) => [`## ${s.titel}`,
+    const t = [`# Oordelen over het nieuwe studiemateriaal`, ...d.stukken.map((s) => [`## ${s.titel}`,
       s.oordelen.map((o) => `- ${d.namen[o.oordeel]}`).join("\n") || "- Nog geen oordeel",
       ...s.opmerkingen.map((o) => `- ${o.deel ? `${s.delen.find((x) => x.id === o.deel)?.label || o.deel}, p. ${o.pagina}` : "Geheel"}: ${o.tekst}`)].join("\n"))].join("\n\n");
     try { await navigator.clipboard.writeText(t); melding("Gekopieerd. Plak het in Claude Code."); } catch { prompt("Kopieer:", t); }
   };
   toonStand();
-  return [h("p", {}, d.waarvoor, ". Alleen beheerders zien dit. Het is een eerste versie: geef per stuk je oordeel, en open het om per pagina iets op te merken."),
+  return [h("p", {}, "Alleen beheerders zien dit. Het is een eerste versie: geef per stuk je oordeel, en open het om per pagina iets op te merken."),
     h("div", { class: "balk" }, stand, h("button", { class: "knop klein licht", type: "button", onclick: kopieer }, icoon("kopie"), "Kopieer alles voor Claude")),
-    h("div", { class: "sm-stukken" }, d.stukken.map(kaart))];
+    [...new Set(d.stukken.map((s) => s.groep))].map((g) => [h("h2", { class: "sm-groep" }, g), h("div", { class: "sm-stukken" }, d.stukken.filter((s) => s.groep === g).map(kaart))]).flat()].flat();
 }
 
 async function beheerPdf(d) {

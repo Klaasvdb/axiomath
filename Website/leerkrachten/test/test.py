@@ -534,20 +534,23 @@ def studiemateriaal_tests(b, l, x):
     if not (map_ / "lijst.json").is_file():
         print("  --    studiemateriaal niet gebouwd (studiemateriaal.py): overgeslagen")
         return
-    for pad in ["", "/pdf/toets", "/oefenen"]:
+    for pad in ["", "/pdf/toets", "/online/oefenen"]:
         s1, d1 = l("GET", "beheer/studiemateriaal" + pad)
         s2, d2 = x("GET", "beheer/studiemateriaal" + pad)
         meld(f"studiemateriaal{pad}: niet voor een leerkracht of zonder account", s1 == 403 and s2 == 401, (s1, s2))
     s, d = l("POST", "beheer/studiemateriaal/oordeel", {"stuk": "toets", "oordeel": "goed"})
     meld("studiemateriaal: een leerkracht geeft geen oordeel", s == 403, d)
     s, d = b("GET", "beheer/studiemateriaal")
-    meld("studiemateriaal: de lijst voor een beheerder", s == 200 and len(d["stukken"]) == 6 and all(not i["oordelen"] and not i["opmerkingen"] for i in d["stukken"]), d)
+    meld("studiemateriaal: de lijst voor een beheerder", s == 200 and len(d["stukken"]) == 8 and all(not i["oordelen"] and not i["opmerkingen"] for i in d["stukken"]), d)
     for i in d["stukken"]:
         for deel in i["delen"]:
             s, pdf = b("GET", f"beheer/studiemateriaal/pdf/{deel['id']}", ruw=True)
             meld(f"studiemateriaal: PDF {deel['id']}", s == 200 and pdf[:5] == b"%PDF-", s)
-    s, html = b("GET", "beheer/studiemateriaal/oefenen", ruw=True)
-    meld("studiemateriaal: de oefenpagina is één bestand", s == 200 and b"window.OEFENEN" in html and b"<script src" not in html and b"<link" not in html, s)
+    for i in [i["id"] for i in d["stukken"] if i["online"]]:
+        s, html = b("GET", f"beheer/studiemateriaal/online/{i}", ruw=True)
+        meld(f"studiemateriaal: de pagina {i} is één bestand", s == 200 and b"</html>" in html and b"<script src" not in html and b"<link" not in html, s)
+    s, d2 = b("GET", "beheer/studiemateriaal/online/toets")
+    meld("studiemateriaal: geen pagina voor een stuk zonder online versie", s == 404, d2)
     s, d = b("GET", "beheer/studiemateriaal/pdf/..%2f..%2fconfig")
     meld("studiemateriaal: geen andere bestanden", s == 404, d)
     stuk = lambda d, i: next(k for k in d["stukken"] if k["id"] == i)

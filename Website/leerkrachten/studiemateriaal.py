@@ -3,8 +3,8 @@
     py -3.13 -P studiemateriaal.py     (maak.py doet dit ook)
 
 Schrijft server/app/studiemateriaal/ (buiten public_html, niet in git): de PDF's, oefenen.html (de oefenpagina als één
-bestand, want de server geeft ze alleen aan een beheerder) en lijst.json. Bouw de PDF's eerst met
-Studiemateriaal/voorbeelden/maak-voorbeelden.py. Ontbreekt er een, dan verandert er niets: de toets staat maar op enkele
+bestand, want de server geeft ze alleen aan een beheerder; net zo voor fysica en chemie) en lijst.json. Bouw de PDF's
+eerst met Studiemateriaal/voorbeelden/maak-voorbeelden.py en Studiemateriaal/proeven/maak-proeven.py. Ontbreekt er een, dan verandert er niets: de toets staat maar op enkele
 computers, en een uitrol van een andere computer mag ze niet van de site halen.
 """
 import base64
@@ -19,8 +19,12 @@ import pymupdf
 HIER = Path(__file__).resolve().parent
 BRON = HIER.parent.parent / "Studiemateriaal"
 DOEL = HIER / "server" / "app" / "studiemateriaal"
-WAARVOOR = "Bij Eerstegraadsfuncties (Functies, hoofdstuk 2), voor Natuurwetenschappen, 2de graad"
-STUKKEN = [  # id, titel, wat het is, delen: (id, label, pdf in voorbeelden/pdf/)
+WISKUNDE = "Wiskunde: Eerstegraadsfuncties (Functies, hoofdstuk 2), Natuurwetenschappen, 2de graad"
+NIEUW = "Fysica en chemie: een eerste proef, 2de graad"
+ONLINE = {"oefenen": "online-oefenen/index.html", "fysica": "proeven/fysica.html", "chemie": "proeven/chemie.html"}  # stuk: de pagina
+STUKKEN = [  # id, titel, wat het is, delen: (id, label, pdf in voorbeelden/pdf/ of proeven/pdf/)
+    ("fysica", "Fysica: krachten meten", "Een veer, een katrol en een helling. Online voorspel je eerst, dan doe je de proef.", [("fysica", "Les en opdrachten", "fysica")]),
+    ("chemie", "Chemie: zuur of basisch?", "Rodekoolsap, de pH-schaal en een dossier over de zuurdere zee, op papier en met proeven online.", [("chemie", "Les, opdrachten en dossier", "chemie")]),
     ("lesstarters", "Lesstarters", "Vier korte vragen om elke les mee te beginnen, over de vorige les, vorige week en vorige maand.",
      [("lesstarters", "Projectie", "1 lesstarters")]),
     ("instaptest", "Instaptest met herhaalbladen", "Toont vóór het hoofdstuk welke voorkennis ontbreekt, met een herhaalblad per zwak punt.",
@@ -51,17 +55,17 @@ def stijl(pad):
     return re.sub(r"url\(([^)]+)\)", erin, css)
 
 
-def oefenpagina():
-    """Studiemateriaal/online-oefenen/index.html met alle stijlen en scripts erin."""
-    map_ = BRON / "online-oefenen"
-    html = (map_ / "index.html").read_text(encoding="utf-8")
+def pagina(pad):
+    """Een pagina uit Studiemateriaal/ met alle stijlen en scripts erin."""
+    map_ = (BRON / pad).parent
+    html = (BRON / pad).read_text(encoding="utf-8")
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: f"<style>{stijl((map_ / m.group(1)).resolve())}</style>", html)
     return re.sub(r'<script src="([^"]+)"></script>',
                   lambda m: "<script>" + (map_ / m.group(1)).read_text(encoding="utf-8").replace("</script", "<\\/script") + "</script>", html)
 
 
 def schrijf():
-    pdfs = {i: BRON / "voorbeelden" / "pdf" / f"{naam}.pdf" for *_, delen in STUKKEN for i, _, naam in delen}
+    pdfs = {i: BRON / ("proeven" if i in ONLINE else "voorbeelden") / "pdf" / f"{naam}.pdf" for *_, delen in STUKKEN for i, _, naam in delen}
     weg = [p.name for p in pdfs.values() if not p.is_file()]
     if weg:
         print(f"  studiemateriaal: overgeslagen, op deze computer ontbreekt {', '.join(weg)}")
@@ -72,9 +76,10 @@ def schrijf():
         shutil.copyfile(p, DOEL / f"{i}.pdf")
         with pymupdf.open(p) as d:
             paginas[i] = len(d)
-    (DOEL / "oefenen.html").write_text(oefenpagina(), encoding="utf-8")
-    lijst = {"waarvoor": WAARVOOR, "stukken": [
-        {"id": i, "titel": titel, "wat": wat, "online": i == "oefenen",
+    for i, pad in ONLINE.items():
+        (DOEL / f"{i}.html").write_text(pagina(pad), encoding="utf-8")
+    lijst = {"stukken": [
+        {"id": i, "titel": titel, "wat": wat, "online": i in ONLINE, "groep": NIEUW if i in ("fysica", "chemie") else WISKUNDE,
          "delen": [{"id": d, "label": label, "paginas": paginas[d]} for d, label, _ in delen]} for i, titel, wat, delen in STUKKEN]}
     (DOEL / "lijst.json").write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"  studiemateriaal: {len(STUKKEN)} stukken, {sum(paginas.values())} pagina's")

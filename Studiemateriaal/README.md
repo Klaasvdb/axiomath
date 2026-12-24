@@ -26,6 +26,15 @@ CHROME=... node Studiemateriaal/online-oefenen/test-oefenen.js kijkt elke vraag 
 
 Open daarna `online-oefenen/index.html` met een dubbelklik. De nummers van voorbeelden en oefeningen in de foutenanalyse en het afbouwblad zijn die van het handboek van pakket 5: kijk ze na als het hoofdstuk verandert.
 
+## Fysica en chemie: een eerste proef
+
+`proeven/` bevat per vak een korte les met opdrachten (PDF) en een pagina met drie proeven, 24 december 2026, nog niet nagekeken door een leerkracht. Bij chemie hoort een dossier over de actualiteit, met bron en datum.
+
+- **Eén tekening voor papier en scherm:** `teken.js` (onderdelen: veer, veerunster, katrol, bekerglas …) en `tonelen.js` (opstellingen) geven SVG bij de maten die je meegeeft. `figuren.js` maakt er de figuren voor de PDF van, en op de pagina bewegen dezelfde tekeningen.
+- **Vaste stappen op het scherm** (`proef.js`): voorspellen, de proef doen, vergelijken, toepassen. De proef gaat pas open na een voorspelling, en het oordeel komt pas na de waarneming.
+- Bouwen: `CHROME=... python Studiemateriaal/proeven/maak-proeven.py`. Nakijken: `CHROME=... node Studiemateriaal/proeven/test-proeven.js`.
+- De tekenstijl zelf wordt vastgelegd in het taakje `fysica-tekenstijl`; dit is een voorstel.
+
 ## Online oefenen
 
 Na een eerste fout krijgt de leerling uitleg (uit `fouten` in de bank, als die er is) en een nieuwe poging, na een tweede fout het antwoord. De vraag komt achteraan in de reeks één keer terug. De voortgang blijft in de browser; er gaat niets naar een server. Alleen Functies, hoofdstuk 2 heeft al veel uitleg bij typische fouten. Vragen met een figuur staan er nog niet in.
