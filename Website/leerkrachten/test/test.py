@@ -62,7 +62,7 @@ def statisch():
         for js in ["app.js", "plannen.js", "sw.js"]:
             r = subprocess.run([node, "--check", str(SERVER / "public_html" / js)], capture_output=True, text=True)
             meld(f"node --check {js}", r.returncode == 0, r.stderr)
-    for naam in ["boeken.json", "laatste.json"]:
+    for naam in ["boeken.json", "laatste.json", "taken.json"]:
         meld(f"app/{naam} bestaat (maak.py)", (SERVER / "app" / naam).is_file())
     # de app op het beginscherm: het manifest en zijn iconen (maak.py), de service worker en de link in index.html
     try:
@@ -338,6 +338,7 @@ def api_tests(url):
     profiel_tests(b, l, x, bks)
     sleutel_tests(url, b, l, f1, f2)
     claim_tests(url, b, l, f1)
+    taken_tests(url, b, l)
     klas_token = klas_tests(url, b, l, x, bks)
     s, d = b("POST", f"beheer/herstel/{an['id']}")
     herstel = d.get("code") if s == 200 else None
@@ -630,6 +631,103 @@ def claim_tests(url, b, l, f1):
     shutil.rmtree(uit, ignore_errors=True)
     for x in b("GET", "beheer/gebruikers")[1].get("sleutels", []):
         b("DELETE", f"beheer/sleutel/{x['id']}")
+
+
+def taken_tests(url, b, l):
+    """De taakjes van het Werkplan: nemen (op slot), vrijgeven, een PR indienen (melding en mail) en wat het team beslist."""
+    from concurrent.futures import ThreadPoolExecutor
+    maak = lambda naam: Klant(url, b("POST", "beheer/sleutel", {"naam": naam})[1].get("sleutel"))
+    k1, k2 = maak("Medewerker Een"), maak("Medewerker Twee")
+    s, d = k1("GET", "taken")
+    if not meld("taken: de lijst uit taken.json, alles vrij", s == 200 and len(d["taken"]) > 3 and all(t["status"] == "open" for t in d["taken"]), str(d)[:300]):
+        return
+    plannen = {p["sleutel"] for p in d["plannen"]}
+    los = {t["plan"] for t in d["taken"]} - plannen
+    meld("taken: elk punt uit taken.yaml bestaat in het Werkplan", all(p.startswith("eigen:") for p in los), los)
+    a, c = d["taken"][0]["id"], d["taken"][1]["id"]
+    van = lambda d, i: next(t for t in d["taken"] if t["id"] == i)
+    s, d = l("GET", "beheer/taken")
+    meld("taken: een leerkracht zonder sleutel ziet ze niet", s == 403, d)
+    s, d = k1("POST", "taken/neem", {"id": a})
+    meld("taken: nemen zet het op slot", s == 200 and van(d, a)["status"] == "bezig" and van(d, a)["van_mij"] and van(d, a)["tot"], str(d)[:300])
+    s, d = k2("POST", "taken/neem", {"id": a})
+    meld("taken: een ander krijgt het niet, en hoort door wie", s == 409 and "Medewerker Een" in d["fout"], d)
+    s, d = k2("POST", "taken/laat", {"id": a})
+    meld("taken: een ander geeft het niet vrij", s == 409, d)
+    s, d = k2("POST", "taken/indienen", {"id": a, "pr": "63"})
+    meld("taken: een ander dient het niet in", s == 409 and not b("GET", "beheer/meldingen")[1], d)
+    s, d = k1("POST", "taken/neem", {"id": a})
+    meld("taken: opnieuw nemen verlengt", s == 200 and van(d, a)["van_mij"], str(d)[:300])
+    s, d = k1("POST", "taken/neem", {"id": "bestaat-niet"})
+    meld("taken: onbekend taakje", s == 404, d)
+    klanten = [maak(f"Tegelijk {i}") for i in range(8)]
+    with ThreadPoolExecutor(8) as pool:
+        codes = [r[0] for r in pool.map(lambda k: k("POST", "taken/neem", {"id": c}), klanten)]
+    meld("taken: acht tegelijk, één krijgt het slot", sorted(codes) == [200] + [409] * 7, codes)
+    import sqlite3
+    with sqlite3.connect(DBPAD[0], timeout=5) as db:
+        db.execute("UPDATE taken SET tot = 1 WHERE id = ?", (c,))
+    s, d = k2("POST", "taken/neem", {"id": c})
+    meld("taken: een vervallen slot is weer vrij", s == 200 and van(d, c)["naam"] == "Medewerker Twee", str(d)[:300])
+    s, d = k2("POST", "taken/laat", {"id": c})
+    meld("taken: vrijgeven", s == 200 and van(d, c)["status"] == "open", str(d)[:300])
+
+    # indienen: een melding op de site en een mail aan het team
+    for slecht in ("https://voorbeeld.be/pull/3", "https://github.com/iemand/anders/pull/3", "x", ""):
+        s, d = k1("POST", "taken/indienen", {"id": a, "pr": slecht})
+        meld(f"indienen: geen PR van Axiomath geweigerd ({slecht or 'leeg'})", s == 400, d)
+    voor = len(mails())
+    s, d = k1("POST", "taken/indienen", {"id": a, "pr": "63", "tekst": "Alles nagerekend."})
+    t = van(d, a) if s == 200 else {}
+    meld("indienen: het taakje blijft dicht, met de PR", t.get("status") == "ingediend" and t["pr"].endswith("/axiomath/pull/63"), t or d)
+    m = mails()[voor:]
+    meld("indienen: één mail aan het team, met de link", [x["aan"] for x in m] == ["team@voorbeeld.be"] and "/pull/63" in m[0]["tekst"]
+         and "Medewerker Een" in m[0]["onderwerp"], m)
+    k1("POST", "taken/indienen", {"id": a, "pr": "https://github.com/Klaasvdb/axiomath/pull/63/"})
+    meld("indienen: twee keer dezelfde PR geeft geen tweede mail", len(mails()) == voor + 1)
+    s, d = k2("POST", "taken/neem", {"id": a})
+    meld("indienen: niemand neemt een ingediend taakje", s == 409, d)
+    s, d = k2("POST", "taken/indienen", {"pr": "64"})
+    s, d = b("GET", "ik")
+    meld("meldingen: de teller voor de beheerder", s == 200 and d["meldingen"] == 2, d)
+    s, d = l("GET", "ik")
+    meld("meldingen: niet voor een leerkracht", "meldingen" not in d and l("GET", "beheer/meldingen")[0] == 403, d)
+    s, d = b("GET", "beheer/meldingen")
+    meld("meldingen: de lijst, ook een PR zonder taakje", s == 200 and [(x["titel"] is None, x["nieuw"], x["status"]) for x in d] == [(True, True, None), (False, True, "ingediend")], d)
+    meld("meldingen: daarna gezien", b("GET", "ik")[1]["meldingen"] == 0)
+    s, d = b("POST", "beheer/taken/stand", {"id": a, "status": "klaar"})
+    meld("taken: het team zet het op klaar", s == 200 and van(d, a)["status"] == "klaar", str(d)[:300])
+    meld("taken: klaar is niet meer te nemen", k1("POST", "taken/neem", {"id": a})[0] == 409)
+
+    # een taakje dat alleen op de site staat
+    punt = next(iter(plannen))
+    s, d = b("POST", "beheer/taken/nieuw", {"sleutel": punt, "titel": "Los taakje", "tekst": "- doe iets"})
+    eigen = next((t for t in d["taken"] if t["titel"] == "Los taakje"), None) if s == 200 else None
+    meld("taken: het team schrijft er een bij", bool(eigen) and eigen["plan"] == punt, str(d)[:300])
+    # feedback.py
+    sl = b("POST", "beheer/sleutel", {"naam": "Script"})[1]["sleutel"]
+    env = dict(os.environ, AXIOMATH_URL=url, AXIOMATH_SLEUTEL=sl, PYTHONIOENCODING="utf-8")
+    fb = lambda *a: subprocess.run([sys.executable, "-P", str(HIER.parent / "feedback.py"), *a], env=env, capture_output=True, text=True, encoding="utf-8")
+    r = fb("taken", "Los taakje")
+    meld("feedback.py taken", r.returncode == 0 and eigen["id"] in r.stdout, r.stdout + r.stderr)
+    r = fb("neem", eigen["id"])
+    meld("feedback.py neem: met de tekst", r.returncode == 0 and "- doe iets" in r.stdout, r.stdout + r.stderr)
+    r = fb("neem", a)
+    meld("feedback.py neem: weigert wat klaar is", r.returncode != 0 and "klaar" in r.stderr, r.stdout + r.stderr)
+    r = fb("indienen", eigen["id"], "--pr", "65", "--tekst", "Klaar")
+    meld("feedback.py indienen", r.returncode == 0 and b("GET", "beheer/meldingen")[1][0]["pr"].endswith("/65"), r.stdout + r.stderr)
+    r = fb("werkplan", "--start")
+    meld("feedback.py werkplan --start: een medewerker krijgt taakjes, niet het werk van Klaas", "taak-doen" in r.stdout and "Voor Klaas" not in r.stdout, r.stdout + r.stderr)
+    # een ingetrokken sleutel laat geen slot achter
+    k2("POST", "taken/neem", {"id": c})
+    for x in b("GET", "beheer/gebruikers")[1]["sleutels"]:
+        b("DELETE", f"beheer/sleutel/{x['id']}")
+    s, d = b("GET", "beheer/taken")
+    meld("taken: een ingetrokken sleutel geeft zijn taakjes vrij", van(d, c)["status"] == "open" and van(d, eigen["id"])["status"] == "ingediend", van(d, c))
+    s, d = b("DELETE", f"beheer/taken/eigen/{eigen['id'][6:]}")
+    meld("taken: een eigen taakje verwijderen", s == 200 and all(t["id"] != eigen["id"] for t in d["taken"]), str(d)[:200])
+    for f in MAILMAP[0].glob("*.eml"):  # de tests hierna beginnen met een lege mailmap
+        f.unlink()
 
 
 def boek_van(b, sleutel):
