@@ -24,6 +24,7 @@ Een figuur zegt op welk niveau ze staat. Een tekening van deeltjes is een model:
 - Actualiteit staat in een **los dossier** van twee bladzijden per boek, niet in het hoofdstuk zelf. Zo veroudert het boek niet.
 - Elk dossier heeft een **bron per cijfer** en de datum waarop we ze lazen. Liefst een overheid, een onderzoeksinstelling of het artikel zelf.
 - Een dossier stelt een **vraag die je met de leerstof van het boek kunt beantwoorden**, en scheidt feiten van meningen.
+- Het dossier staat in `dossier/` bij het boek, met een eigen script (`maak-dossier.py`). Voorbeeld: Stoffen en mengsels.
 
 ## Veiligheid
 

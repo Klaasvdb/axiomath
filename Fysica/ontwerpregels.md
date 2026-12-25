@@ -51,6 +51,17 @@ Een kort vraagstuk toont niet alle vijf de stappen, maar slaat de schets en de c
 - Bouwen: `python Opmaak/maak-pdf.py "Fysica/2de graad/Krachten"`.
 - Voorkant: **nog niet beslist**. Medewerkers doen voorstellen (taakje `voorkant-fysica-chemie`). Tot dan heeft een boek een voorlopige voorkant.
 
+## Een handboek schrijven als taakje
+
+Voor wie een taakje `fysica-boek-...` neemt. **Het voorbeeld is `Fysica/2de graad/Krachten/`, hoofdstuk 1**: bouw het eerst en lees het helemaal, met de noten in de leerkrachtenversie.
+
+1. **Zet het boek klaar.** Kopieer uit Krachten `handboek.tex`, `leerkracht.tex`, `zelfstudie.tex`, `voorkant-gegevens.tex` en `notatie.tex`, en pas ze aan. De voorkant blijft voorlopig. De titels van de hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`: wijk er niet van af zonder het te vragen.
+2. **Schrijf eerst één hoofdstuk** en dien het in met een pull request. Wacht op het oordeel van het team voor je de andere schrijft. Neem het taakje opnieuw als de drie dagen om zijn.
+3. **Per hoofdstuk:** Probleem, Start met een voorspelling, leerstof, ongeveer 18 opdrachten door elkaar met stijgend niveau, Test jezelf met het schema *Fout? Herhaal*, noten voor de leerkracht (doelen, denkfouten, materiaal en veiligheid) en een interactieve proef in `online/` met een `test.js`.
+4. **Tekeningen** maak je in `tekeningen/`, met de onderdelen uit `Studiemateriaal/proeven/teken.js`. Ontbreekt er een onderdeel, teken het dan in je eigen `tonelen.js`: anderen gebruiken `teken.js` tegelijk.
+5. **Kijk na:** reken elk antwoord na met een script, bouw alle versies, bekijk elke pagina, en draai `node test.js`. Schrijf in de pull request wat je niet kon nakijken.
+6. **Alleen eigen werk:** neem geen opgaven, teksten of figuren over uit een handboek, ook niet met andere getallen, en geen tekst uit het leerplan.
+
 ## Wat de gedeelde bestanden nog missen
 
 - `Opmaak/doelen.py` kent alleen de leerplannen wiskunde: de leerkrachtenversie voor GO! toont voorlopig de nummers van KOV.

@@ -1,6 +1,6 @@
 # Handboeken fysica
 
-**Goedgekeurd op 24 december 2026.** Klaar voor nalezing: Krachten, hoofdstuk 1. De regels staan in [ontwerpregels.md](ontwerpregels.md). Deze indeling geldt alleen voor de richting **Natuurwetenschappen, 2de graad doorstroom** (3de en 4de jaar). De andere richtingen en de 3de graad volgen later.
+**Goedgekeurd op 24 december 2026.** Krachten, hoofdstuk 1 is het voorbeeld; de rest zijn taakjes op axiomath.be (Werkplan, Fysica). De regels staan in [ontwerpregels.md](ontwerpregels.md). Deze indeling geldt alleen voor de richting **Natuurwetenschappen, 2de graad doorstroom** (3de en 4de jaar). De andere richtingen en de 3de graad volgen later.
 
 ## Leerplannen
 

@@ -1,6 +1,6 @@
 # Handboeken chemie
 
-**Goedgekeurd op 24 december 2026.** Er zijn nog geen hoofdstukken. De regels staan in [ontwerpregels.md](ontwerpregels.md). Deze indeling geldt alleen voor de richting **Natuurwetenschappen, 2de graad doorstroom** (3de en 4de jaar). De andere richtingen en de 3de graad volgen later.
+**Goedgekeurd op 24 december 2026.** Klaar voor nalezing: Stoffen en mengsels, hoofdstuk 1, met het dossier. De regels staan in [ontwerpregels.md](ontwerpregels.md). Deze indeling geldt alleen voor de richting **Natuurwetenschappen, 2de graad doorstroom** (3de en 4de jaar). De andere richtingen en de 3de graad volgen later.
 
 ## Leerplannen
 
@@ -62,7 +62,7 @@ Elk handboek krijgt een los dossier van twee bladzijden, met bron en datum. Het 
 
 | Handboek | Dossier |
 |---|---|
-| Stoffen en mengsels | PFAS uit water halen |
+| Stoffen en mengsels | Hoe zuiver is kraanwater? (PFAS, klaar voor nalezing) |
 | Chemische reacties | Waterstof als brandstof |
 | Atoombouw | Zeldzame metalen in een smartphone |
 | Chemische bindingen | Batterijen: van lithium naar natrium |

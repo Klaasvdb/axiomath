@@ -8,6 +8,7 @@ eerst met Studiemateriaal/voorbeelden/maak-voorbeelden.py en Studiemateriaal/pro
 computers, en een uitrol van een andere computer mag ze niet van de site halen.
 """
 import base64
+import io
 import json
 import re
 import shutil
@@ -15,6 +16,7 @@ import sys
 from pathlib import Path
 
 import pymupdf
+from PIL import Image
 
 HIER = Path(__file__).resolve().parent
 BRON = HIER.parent.parent / "Studiemateriaal"
@@ -23,12 +25,24 @@ WISKUNDE = "Wiskunde: Eerstegraadsfuncties (Functies, hoofdstuk 2), Natuurwetens
 NIEUW = "Fysica en chemie: een eerste proef, 2de graad"
 BOEKEN = "Handboeken fysica en chemie, Natuurwetenschappen, 2de graad"
 KRACHTEN = BRON.parent / "Fysica" / "2de graad" / "Krachten"  # gebouwd met Opmaak/maak-pdf.py
+STOFFEN = BRON.parent / "Chemie" / "2de graad" / "Stoffen en mengsels"
+PRENTEN = BRON.parent / "Biologie" / "afbeeldingen"
+TEKENSTIJL = "Biologie: een voorstel voor de tekenstijl"
+NIET_ECHT = "Niet op schaal, en de kleuren zijn gekozen. Nog niet nagekeken door een leerkracht biologie."
+BLADEN = [("cel", "Een dierlijke cel"), ("cel-blind", "Een dierlijke cel, om zelf in te vullen"),
+          ("lichaam", "Hoofd en romp met de organen"), ("lichaam-blind", "Hoofd en romp met de organen, om zelf in te vullen")]  # prent, titel
 ONLINE = {"oefenen": "online-oefenen/index.html", "fysica": "proeven/fysica.html", "chemie": "proeven/chemie.html",
-          "krachten": "../Fysica/2de graad/Krachten/online/hoofdstuk-1.html"}  # stuk: de pagina
+          "krachten": "../Fysica/2de graad/Krachten/online/hoofdstuk-1.html",
+          "stoffen": "../Chemie/2de graad/Stoffen en mengsels/online/hoofdstuk-1.html"}  # stuk: de pagina
 STUKKEN = [  # id, titel, wat het is, delen: (id, label, pdf in voorbeelden/pdf/ of proeven/pdf/, of het hele pad)
     ("krachten", "Fysica: Krachten, hoofdstuk 1", "Het eerste echte hoofdstuk: krachten tekenen en optellen. Online zijn er twee proeven bij. De voorkant is voorlopig.",
      [("krachten-handboek", "Handboek", KRACHTEN / "handboek.pdf"), ("krachten-leerkracht", "Voor de leerkracht", KRACHTEN / "leerkracht.pdf"),
       ("krachten-zelfstudie", "Zelfstudie", KRACHTEN / "zelfstudie.pdf"), ("krachten-oplossingen", "Uitgewerkte oplossingen", KRACHTEN / "handboek - uitgewerkte oplossingen.pdf")]),
+    ("stoffen", "Chemie: Stoffen en mengsels, hoofdstuk 1", "Het voorbeeld voor chemie: zuivere stoffen en mengsels, met een los dossier over PFAS in kraanwater. Online zijn er twee proeven bij. De voorkant is voorlopig.",
+     [("stoffen-handboek", "Handboek", STOFFEN / "handboek.pdf"), ("stoffen-dossier", "Dossier: hoe zuiver is kraanwater?", STOFFEN / "dossier" / "pfas.pdf"), ("stoffen-leerkracht", "Voor de leerkracht", STOFFEN / "leerkracht.pdf"),
+      ("stoffen-zelfstudie", "Zelfstudie", STOFFEN / "zelfstudie.pdf"), ("stoffen-oplossingen", "Uitgewerkte oplossingen", STOFFEN / "handboek - uitgewerkte oplossingen.pdf")]),
+    ("biologie", "Biologie: twee proefprenten", "Een dierlijke cel en het lichaam met de organen, telkens met en zonder namen. De nieren, de wervelkolom en de geslachtsorganen staan er niet op.",
+     [("biologie-prenten", "Vier bladen", PRENTEN)]),
     ("fysica", "Fysica: krachten meten", "Een veer, een katrol en een helling. Online voorspel je eerst, dan doe je de proef.", [("fysica", "Les en opdrachten", "fysica")]),
     ("chemie", "Chemie: zuur of basisch?", "Rodekoolsap, de pH-schaal en een dossier over de zuurdere zee, op papier en met proeven online.", [("chemie", "Les, opdrachten en dossier", "chemie")]),
     ("lesstarters", "Lesstarters", "Vier korte vragen om elke les mee te beginnen, over de vorige les, vorige week en vorige maand.",
@@ -70,22 +84,40 @@ def pagina(pad):
                   lambda m: "<script>" + (map_ / m.group(1)).read_text(encoding="utf-8").replace("</script", "<\\/script") + "</script>", html)
 
 
+def prentenblad(doel):
+    """De prenten van Biologie/ als PDF: een liggend A4-blad per prent, met een titel en een kanttekening."""
+    with pymupdf.open() as d:
+        for naam, titel in BLADEN:
+            beeld = Image.open(PRENTEN / f"{naam}.png").convert("RGB")
+            beeld.thumbnail((2400, 2400))
+            buf = io.BytesIO()
+            beeld.save(buf, "JPEG", quality=90)
+            b = d.new_page(width=842, height=595)
+            b.insert_text((40, 40), titel, fontsize=17, fontname="hebo")
+            b.insert_image(pymupdf.Rect(40, 52, 802, 560), stream=buf.getvalue())
+            b.insert_text((40, 580), NIET_ECHT, fontsize=9, fontname="helv", color=(.4, .4, .4))
+        d.save(doel, garbage=3, deflate=True)
+
+
 def schrijf():
     pdfs = {i: naam if isinstance(naam, Path) else BRON / ("proeven" if i in ONLINE else "voorbeelden") / "pdf" / f"{naam}.pdf" for *_, delen in STUKKEN for i, _, naam in delen}
-    weg = [p.name for p in pdfs.values() if not p.is_file()]
+    weg = [p.name for p in pdfs.values() if not p.exists()]
     if weg:
         print(f"  studiemateriaal: overgeslagen, op deze computer ontbreekt {', '.join(weg)}")
         return False
     DOEL.mkdir(parents=True, exist_ok=True)
     paginas = {}
     for i, p in pdfs.items():
-        shutil.copyfile(p, DOEL / f"{i}.pdf")
-        with pymupdf.open(p) as d:
+        if p == PRENTEN:
+            prentenblad(DOEL / f"{i}.pdf")
+        else:
+            shutil.copyfile(p, DOEL / f"{i}.pdf")
+        with pymupdf.open(DOEL / f"{i}.pdf") as d:
             paginas[i] = len(d)
     for i, pad in ONLINE.items():
         (DOEL / f"{i}.html").write_text(pagina(pad), encoding="utf-8")
     lijst = {"stukken": [
-        {"id": i, "titel": titel, "wat": wat, "online": i in ONLINE, "groep": BOEKEN if i == "krachten" else NIEUW if i in ("fysica", "chemie") else WISKUNDE,
+        {"id": i, "titel": titel, "wat": wat, "online": i in ONLINE, "groep": BOEKEN if i in ("krachten", "stoffen") else TEKENSTIJL if i == "biologie" else NIEUW if i in ("fysica", "chemie") else WISKUNDE,
          "delen": [{"id": d, "label": label, "paginas": paginas[d]} for d, label, _ in delen]} for i, titel, wat, delen in STUKKEN]}
     (DOEL / "lijst.json").write_text(json.dumps(lijst, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"  studiemateriaal: {len(STUKKEN)} stukken, {sum(paginas.values())} pagina's")
