@@ -9,6 +9,14 @@ const F = {
   'h1-evenwicht': [660, 104, bij(0, -72, S.kartussen(3, 3))],
   'h1-aflezen': [360, 236, S.metschaal(60, 28, 4, 10) + S.metschaal(180, 28, 7, 10) + S.metschaal(300, 28, 1.5, 5) + abc(20, 226, '(a)') + abc(140, 226, '(b)') + abc(260, 226, '(c)')],
   'h1-ketting': [240, 640, S.ketting()],
+  'h2-pakje': [492, 280, S.pakjeproef(6, 'aarde', 3) + S.pakjeproef(258, 'maan', 3) + abc(120, 268, '(a) op aarde') + abc(372, 268, '(b) op de maan')],
+  'h2-aarde': [460, 304, S.plaatsproef('aarde', .5)],
+  'h2-maan': [460, 304, S.plaatsproef('maan', .5)],
+  'h2-steun': [682, 206, S.steunen()],
+  'h2-koffer': [300, 306, S.kofferproef(18, 50)],
+  'h2-veer': [476, 356, S.veermeting(12, 40, .3)],
+  'h2-verveer': [494, 200, bij(28, 0, S.verveer())],
+  'h2-aflezen': [300, 330, S.veeraflezen(8, 35, .25) + abc(62, 318, '(a)') + abc(222, 318, '(b)')],
   omslag: [1260, 1180, S.omslag()],
 };
 (async () => {
