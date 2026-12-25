@@ -1,4 +1,5 @@
-/* Zet de tekeningen voor de PDF's klaar als PNG in bouw/ (300 dpi of meer). Gebruik: CHROME=... node figuren.js */
+/* Zet de tekeningen voor de PDF's klaar als PNG in bouw/ (300 dpi of meer). Gebruik: CHROME=... node figuren.js
+   Voor andere tekeningen in dezelfde vorm: node figuren.js pad/naar/tekeningen.js pad/naar/map */
 const { launch } = require('puppeteer-core'), path = require('path'), fs = require('fs'), T = require('./teken.js'), S = require('./tonelen.js');
 const { hand, tekst } = T, M = T.molecule, abc = (x, y, t) => tekst(x, y, t, { maat: 17 });
 const tussen = (x, y, s) => T.g(s, `translate(${x} ${y})`), maat = (x, y1, y2, t) => `<path d="M${x} ${y1}V${y2}M${x - 4} ${y1}h8M${x - 4} ${y2}h8" stroke="${T.INKT}" fill="none"/>` + tekst(x - 8, (y1 + y2) / 2 + 5, t, { anker: 'end', schuin: 1 });
@@ -16,14 +17,15 @@ const F = {
 };
 module.exports = F;
 if (require.main === module) (async () => {
+  const [bron, uit = path.join(__dirname, 'bouw')] = process.argv.slice(2), tekeningen = bron ? require(path.resolve(bron)) : F;
   const b = await launch({ executablePath: process.env.CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] }), p = await b.newPage();
   const font = fs.readFileSync(path.join(__dirname, '../../Website/assets/fonts', process.env.FONT || 'source-sans-3.woff2')).toString('base64');
-  fs.mkdirSync(path.join(__dirname, 'bouw'), { recursive: true });
-  for (const [n, [w, h, s]] of Object.entries(F)) {
+  fs.mkdirSync(uit, { recursive: true });
+  for (const [n, [w, h, s]] of Object.entries(tekeningen)) {
     await p.setViewport({ width: w, height: h, deviceScaleFactor: 3 });
     await p.setContent(`<style>@font-face{font-family:"Source Sans 3";font-weight:200 900;src:url(data:font/woff2;base64,${font})}body{margin:0}svg{display:block;width:${w}px;height:${h}px}</style>${T.svg(w, h, T.defs() + s, n)}`);
     await p.evaluate(() => document.fonts.ready);
-    await p.screenshot({ path: path.join(__dirname, 'bouw', `fig-${n}.png`) });
+    await p.screenshot({ path: path.join(uit, `fig-${n}.png`) });
   }
   await b.close();
 })();

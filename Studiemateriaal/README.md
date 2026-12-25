@@ -33,7 +33,7 @@ Open daarna `online-oefenen/index.html` met een dubbelklik. De nummers van voorb
 - **Eén tekening voor papier en scherm:** `teken.js` (onderdelen: veer, veerunster, katrol, bekerglas …) en `tonelen.js` (opstellingen) geven SVG bij de maten die je meegeeft. `figuren.js` maakt er de figuren voor de PDF van, en op de pagina bewegen dezelfde tekeningen.
 - **Vaste stappen op het scherm** (`proef.js`): voorspellen, de proef doen, vergelijken, toepassen. De proef gaat pas open na een voorspelling, en het oordeel komt pas na de waarneming.
 - Bouwen: `CHROME=... python Studiemateriaal/proeven/maak-proeven.py`. Nakijken: `CHROME=... node Studiemateriaal/proeven/test-proeven.js`.
-- De tekenstijl zelf wordt vastgelegd in het taakje `fysica-tekenstijl`; dit is een voorstel.
+- De stijlregels en de uitleg bij elk onderdeel van `teken.js` staan in [Ontwerp/tekenstijl](../Ontwerp/tekenstijl/README.md).
 
 ## Online oefenen
 
