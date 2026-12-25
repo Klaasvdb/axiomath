@@ -1,183 +1,249 @@
 # Europese Scholen: de syllabus wiskunde en de handboeken van Axiomath
 
-Wat de Europese Scholen in wiskunde vragen van S4 tot S7 (14-18 jaar), welke handboeken van Axiomath daarbij passen en wat ontbreekt. Aanleiding: een leerkracht van de Nederlandstalige afdeling van een Europese School meldde zich op axiomath.be. De school mag eigen materiaal gebruiken, de Vlaamse handboeken dekken niet alles, en een uitgever geeft geen digitale licentie buiten België. Stand van 8 december 2026.
+Wat de Europese Scholen in wiskunde vragen van S4 tot S7 (14-18 jaar), welke handboeken van Axiomath daarbij passen, wat ontbreekt en wat het team moet beslissen. Aanleiding: een leerkracht van de Nederlandstalige afdeling van een Europese School meldde zich op axiomath.be. De school mag eigen materiaal gebruiken, de Vlaamse handboeken dekken niet alles, en een uitgever geeft geen digitale licentie buiten België. Eerste versie van 8 december 2026. Op 24 december 2026 is elke bron opnieuw geopend en elke rij nagekeken, in de syllabus en in de handboeken.
 
 Er staat hier geen syllabustekst: alleen de referenties van de documenten, de namen van de onderwerpen en een eigen korte omschrijving. Lees de syllabi zelf bij de Europese Scholen (bronnen onderaan).
 
 ## Kort
 
-- **Vijf syllabi voor S4-S7.** S4-S5 heeft twee cursussen, 4 en 6 lestijden per week. S6-S7 heeft wiskunde 3 lestijden (3P), 5 lestijden (5P) en een verdiepingscursus van 3 lestijden (*Advanced Mathematics*, in de NL-afdeling "Verdiepingscursus wiskunde"). De syllabi bestaan alleen in het Engels, Frans en Duits; Engels is het origineel.
-- **De doelen hebben geen nummers.** Een doel is een zin in de tabel per jaar, onderwerp en deelonderwerp. Verwijzen gaat dus met het document, het jaar en het onderwerp, bv. "2021-01-D-53, S7, Analysis / Integration". De zes vakcompetenties zijn wel genummerd (1 kennis en begrip, 2 methoden, 3 probleemoplossen, 4 interpretatie, 5 communicatie, 6 digitale competentie).
-- **Axiomath dekt het grootste deel al.** S4-S5 valt grotendeels samen met de 2de graad, maar S5 haalt al leerstof uit ons 5de jaar (logaritmen, radialen, voorwaardelijke kans). 5P is ongeveer ons pakket 4 (B+S'') zonder matrices; 3P is ongeveer pakket 2 (B+S) met een binomiale toets erbij. De verdiepingscursus valt bijna volledig in de uitbreidende handboeken van pakket 4 (logica, getaltheorie, vectorruimten, reeksen, differentiaalvergelijkingen), wat geen enkele uitgever biedt.
-- **Wat echt ontbreekt, is klein en goed af te bakenen** (zie [Wat ontbreekt](#wat-ontbreekt)): kansrekenen in S4, programmeren in S5, oppervlakte en volume van ruimtefiguren, het vectorproduct en het gemengd product in de ruimte, de exponentiële vorm van complexe getallen, en voor de verdiepingscursus verzamelingen en aftelbaarheid, het duivenhokprincipe, Rolle en Lipschitz.
-- **Het examen deelt elke toets in twee:** een helft zonder en een helft met een grafische rekenmachine (sinds 2026 geen GeoGebra of CAS op het examen). Onze oefeningen zeggen niet of een hulpmiddel mag: dat is het nuttigste dat we kunnen toevoegen.
-- **Voorstel:** de Europese School als eigen keuze op de site, met per cursus een lijst bestaande handboeken (verplicht en uitbreiding), zoals een koepel. Eerst bespreken, daarna bouwen (zie [Voorstel](#voorstel-te-beslissen)).
+- **Vijf syllabi voor S4-S7, en geen nieuwere versie.** S4-S5 heeft twee cursussen, met 4 en 6 lestijden per week. S6-S7 heeft wiskunde met 3 lestijden (3P) of 5 lestijden (5P), en naast 5P een verdiepingscursus van 3 lestijden (*Advanced Mathematics*).
+- **Axiomath dekt het grootste deel al**, als je handboeken van verschillende pakketten combineert (zie [Welke handboeken per cursus](#welke-handboeken-per-cursus)). S5 haalt al leerstof uit onze 3de graad: logaritmen, radialen, voorwaardelijke kans.
+- **Wat ontbreekt, is af te bakenen** (zie [Wat ontbreekt](#wat-ontbreekt)): kans in S4, programmeren in S5, oppervlakte en volume in S5 met 4 lestijden, enkele stukken van 5P (vectorproduct en gemengd product, de exponentiële vorm van een complex getal, de continue toevalsvariabele met integralen) en enkele begrippen in de verdieping.
+- **Het examen heeft een deel zonder en een deel met een grafische rekenmachine.** Onze oefeningen zeggen niet of een hulpmiddel mag.
+- **Voorstel:** vraag eerst aan de leerkracht welke cursus het dringendst is, en zet dan de Europese School als eigen keuze op de site, met bestaande handboeken. Een eigen pakket is niet nodig. Er zijn [negen beslissingen](#voorstel-te-beslissen); er is niets gebouwd.
 
 ## De Europese Scholen
 
-Dertien Europese Scholen en een reeks geaccrediteerde scholen leiden op tot het Europees Baccalaureaat (EB). Het EB is geen IB: elke school heeft taalafdelingen, en een leerling volgt wiskunde in de taal van zijn afdeling. De jaren heten S1-S7; S4-S7 komen overeen met ons 3de tot 6de jaar.
+Dertien Europese Scholen en 24 geaccrediteerde scholen leiden op tot het Europees Baccalaureaat (EB). Het EB is geen IB. Elke school heeft taalafdelingen met dezelfde syllabi, en wiskunde wordt in de regel gegeven in de taal van de afdeling. De jaren heten S1-S7; S4-S7 komen overeen met ons 3de tot 6de jaar.
 
-**Nederlandstalige afdelingen in het secundair** (lijst van de taalafdelingen, 26 augustus 2026): Bergen (Noord-Holland), Brussel II, Brussel III, Brussel IV, Luxemburg I, Mol, München en Varese, en de geaccrediteerde school in Den Haag. Brussel I, Frankfurt, Karlsruhe, Luxemburg II en Alicante hebben er geen.
+**Nederlandstalige afdelingen in het secundair** (lijst van 26 augustus 2026): Bergen (Noord-Holland), Brussel II, Brussel III, Brussel IV, Luxemburg I, Mol, München en Varese. Van de geaccrediteerde scholen heeft alleen die in Den Haag er een (lijst van 18 november 2026).
 
-**Handboeken in de NL-afdelingen.** Een Nederlandstalige reeks voor de syllabus van de Europese Scholen hebben we niet gevonden. Uit de boekenlijsten die online staan: in S4 een Vlaams handboek (2024-2025, Brussel IV) of materiaal van de leerkracht (2026-2027, Brussel III); in S5-S7 geen handboek, alleen een grafische rekenmachine. De andere afdelingen gebruiken een nationaal of een IB-handboek. Leerkrachten van de NL-afdeling werken dus grotendeels met eigen materiaal: daar kan Axiomath helpen.
+**Handboeken.** Een Nederlandstalige reeks voor deze syllabi hebben we niet gevonden. Van vijf afdelingen staat de boekenlijst 2026-2027 online: twee gebruiken Vlaamse handboeken (de ene in S4, de andere van S4 tot S7), één een Nederlandse reeks, en in twee zorgt de leerkracht voor het materiaal.
 
 ## De syllabi
 
-| Cursus | Referentie | In voege | Wekelijks | Lijkt op |
-|---|---|---|---|---|
-| S4-S5, 4 lestijden | 2019-01-D-48-en-4 | S4 sinds 1 sep 2019, S5 sinds 1 sep 2020 | 4 | 2de graad, pakket 2-3 |
-| S4-S5, 6 lestijden | 2019-01-D-49-en-4 | idem | 6 | 2de graad, pakket 5 |
-| S6-S7, 3 lestijden (3P) | 2021-01-D-52-en-3 | S6 sinds 1 sep 2021, S7 sinds 1 sep 2022, eerste EB juni 2023 | 3 | 3de graad, pakket 2 |
-| S6-S7, 5 lestijden (5P) | 2021-01-D-53-en-3 | idem | 5 | 3de graad, pakket 4 |
-| S6-S7, verdieping (Advanced, 3P) | 2021-01-D-54-en-3 | idem | 3, naast 5P | 3de graad, uitbreiding van pakket 4 |
+| Cursus | Referentie | In voege | Lijkt op |
+|---|---|---|---|
+| S4-S5, 4 lestijden | 2019-01-D-48-en-4 | S4 sinds 1 sep 2019, S5 sinds 1 sep 2020 | 2de graad, pakket 4 |
+| S4-S5, 6 lestijden | 2019-01-D-49-en-4 | idem | 2de graad, pakket 5 |
+| S6-S7, 3 lestijden (3P) | 2021-01-D-52-en-3 | S6 sinds 1 sep 2021, S7 sinds 1 sep 2022, eerste EB juni 2023 | 3de graad, pakket 2, met stukken uit pakket 3 en 4 |
+| S6-S7, 5 lestijden (5P) | 2021-01-D-53-en-3 | idem | 3de graad, pakket 4 zonder matrices |
+| S6-S7, verdieping, 3 lestijden naast 5P | 2021-01-D-54-en-3 | idem | 3de graad, uitbreiding van pakket 4 |
 
-Elke syllabus is opgebouwd per jaar, onderwerp (*topic*), deelonderwerp en inhoud, met de doelen en een kolom met contexten en activiteiten die niet verplicht zijn. De syllabus geeft per onderwerp een richtaantal weken.
-
-De keuze in S5 bepaalt de weg: 4 lestijden in S5 leidt naar 3P, 6 lestijden naar 5P. De verdiepingscursus veronderstelt 5P: haar analyse begint pas als de afgeleiden in 5P gezien zijn, en in S7 steunt ze op de integralen van 5P.
+- **Opbouw.** Per jaar, onderwerp (*topic*) en deelonderwerp staan de doelen, een richtaantal weken en een kolom met activiteiten die niet verplicht zijn. De syllabi bestaan in het Engels, Frans en Duits; Engels is het origineel.
+- **De doelen hebben geen nummers.** Verwijs met het document, het jaar en het onderwerp, bv. "2021-01-D-53, S7, Analysis / Integration". Alleen de zes vakcompetenties zijn genummerd.
+- **De weg.** 4 lestijden in S5 leidt naar 3P, 6 lestijden naar 5P. De verdieping kan alleen naast 5P en steunt erop: ze gebruikt in S6 de afgeleiden en in S7 de integralen van 5P.
+- **Herziening.** De Europese Scholen herzien een syllabus in de regel om de tien jaar en beginnen eraan in het zevende jaar. Voor S4-S5 (2019) is dat nu, voor S6-S7 (2021) rond 2028. Een aankondiging voor wiskunde vonden we niet. In oktober 2025 is wel een lijst van te herziene syllabi goedgekeurd, maar die is niet openbaar.
 
 ## Aansluiting per cursus
 
-Per onderwerp van de syllabus het handboek van Axiomath dat het dekt. 2g = 2de graad, 3g = 3de graad; H = hoofdstuk. **Vet** = ontbreekt of maar gedeeltelijk.
+2g4 = 2de graad, pakket 4; 3g2 = 3de graad, pakket 2; zonder cijfer erachter = in elk doorstroompakket dat het hoofdstuk heeft. H = hoofdstuk, met het nummer uit het handboek van dat pakket. *4:* en *6:* = alleen in de cursus met 4 of 6 lestijden. **Vet** = ontbreekt of maar gedeeltelijk.
 
-### S4, 4 en 6 lestijden (ons 3de jaar)
+### Welke handboeken per cursus
 
-| Onderwerp (eigen omschrijving) | Axiomath | |
+Dit is meteen de lijst voor de site ([beslissing 2](#voorstel-te-beslissen)). Zonder hoofdstuk is het hele handboek bedoeld. Voor enkele losse stukken noemen de tabellen hieronder nog een ander handboek.
+
+| Cursus | Handboeken |
+|---|---|
+| S4, 4 lestijden | 2g4: Reële getallen, Eerstegraadsvergelijkingen, Functies, Stelsels, Gelijkvormigheid H1-H2, Driehoeksmeting, Statistiek, Kernvaardigheden 3de jaar en 4de jaar H2-H3. 3g5 (D/A): Kansrekenen |
+| S4, 6 lestijden | dezelfde, met 2g5 in plaats van 2g4, en ook Veeltermen H1, De cirkel, Vectoren, Tweedegraadsfuncties H1 en H3 |
+| S5, 4 lestijden | 2g4: Tweedegraadsfuncties, Goniometrie H1, Statistiek H2-H3, Reële getallen H2, Eerstegraadsvergelijkingen H3, Driehoeksmeting H1. 2g5: Veeltermen H1. 3g1: Exponentiële en logaritmische functies H1, Goniometrische functies H1-H2, Statistiek H1. 3g4: Kansrekenen H1-H2 |
+| S5, 6 lestijden | 2g5: Tweedegraadsfuncties, Goniometrie, Vectoren, Analytische meetkunde, Statistiek H2-H3, Driehoeksmeting H1. 3g4: Exponentiële en logaritmische functies, Goniometrische functies, Kansrekenen H1-H2, Statistiek H1, Onderzoekscompetentie H1 |
+| 3P | 3g2: Algemene functies H1, Afgeleiden, Goniometrische functies H1-H2, Exponentiële en logaritmische functies, Telproblemen H1-H2, Onderzoekscompetentie H2. 3g3: Integralen H1, H2 en H4. 3g4: Kansrekenen, Statistiek H2-H3. 2g4: Spreidingsdiagrammen |
+| 5P | 3g4: Algemene functies, Rationale functies, Limieten en afgeleiden, Exponentiële en logaritmische functies, Integralen, Complexe getallen, Rijen, Telproblemen, Kansrekenen, Statistiek H2, Lineaire regressie, Ruimtemeetkunde. 2g5: Analytische meetkunde |
+| Verdieping | 3g4: Logica en bewijzen, Predicatenlogica, Getaltheorie, Vectorruimten, Matrices, Eigenwaarden en eigenvectoren H3, Reeksen H3, Integratiemethodes H1, Differentiaalvergelijkingen H3-H4, Numerieke methodes H2, Iteraties en fractalen H1 |
+
+### S4 (ons 3de jaar)
+
+| Onderwerp (eigen omschrijving) | Handboek | Opmerking |
 |---|---|---|
-| Rekenen in ℚ, exact en benaderd, ggd en kgv, machten en wortels, wortels vereenvoudigen | 2g Reële getallen; Kernvaardigheden 3de jaar | |
-| Recht en omgekeerd evenredig, functies, eerstegraadsfuncties en -vergelijkingen | 2g Functies H1-H2 en H4; Eerstegraadsvergelijkingen | |
+| Rekenen in ℚ, exact en benaderd, wortels, noemer wortelvrij maken | 2g Reële getallen H1 en H3; Kernvaardigheden 3de jaar H1-H3 | |
+| ggd en kgv; *6:* priemontbinding | 3g4 Getaltheorie H1-H2 | **in de 2de graad gebruikt, niet uitgelegd** |
+| *6:* breuk en repeterend decimaal getal, √2 irrationaal, wetenschappelijke notatie | 2g5 Reële getallen H1-H2 | |
+| *6:* Σ en Π in eenvoudige voorbeelden | 3g4 Telproblemen H3; Rijen H3 | **Σ pas in de 3de graad, Π nergens** |
+| Recht en omgekeerd evenredig, functies, eerstegraadsfuncties en -vergelijkingen; *6:* loodrechte rechten | 2g Functies; Eerstegraadsvergelijkingen | |
 | Stelsels van twee vergelijkingen | 2g Stelsels | |
-| Veeltermen en tweedegraadsuitdrukkingen | 2g Kernvaardigheden 3de jaar H4; Veeltermen (pakket 5) | |
+| Veeltermen, merkwaardige producten, ontbinden; *6:* driehoek van Pascal | 2g Kernvaardigheden 3de jaar H4, 4de jaar H2-H3; 2g5 Veeltermen H1 | Pascal: 3g4 Telproblemen H2-H3 |
 | Pythagoras, sinus, cosinus en tangens | 2g Driehoeksmeting | |
-| Vergroten, schaalfactor, congruente en gelijkvormige driehoeken, Thales | 2g Gelijkvormigheid H1-H2 | |
-| Meetniveaus, frequentietabellen, centrum- en spreidingsmaten, diagrammen, boxplot | 2g Statistiek | |
-| **Kans: uitkomstenruimte, Venn- en boomdiagram, complement, onafhankelijke en uitsluitende gebeurtenissen** | 3g Kansrekenen H1; 2g Telproblemen (boom en Venn, zonder kans) | **De 2de graad heeft geen kansrekenen** |
-| *Alleen 6P:* priemgetallen, Σ- en Π-notatie | 3g Getaltheorie H2; Σ in 3g Rijen | gedeeltelijk, op het niveau van de 3de graad |
-| *Alleen 6P:* machtsfuncties *y = axⁿ*, eenvoudige tweedegraadsvergelijkingen | 2g Tweedegraadsfuncties H1 en H3 | **machtsfuncties met n > 2 ontbreken in de 2de graad** |
-| *Alleen 6P:* de cirkel: boog, sector, raaklijn, rechthoekige driehoek in een cirkel | 2g De cirkel | |
-| *Alleen 6P:* vectoren in het vlak: plaats- en vrije vectoren, verschuiving, lineaire combinatie | 2g Vectoren | |
-| *Alleen 6P:* dichtheid in een histogram | 3g Statistiek H2 | **niet in de 2de graad** |
+| Vergroten, schaalfactor, congruente en gelijkvormige driehoeken, Thales | 2g Gelijkvormigheid H1-H2 | Thales staat alleen in 2g4 en 2g5; congruentie is voorkennis |
+| Meetniveaus, frequentietabellen, diagrammen, boxplot, centrum- en spreidingsmaten | 2g Statistiek | **geen cumulatieve frequentiepolygoon; van de meetniveaus alleen nominaal en ordinaal, in 2g5** |
+| **Kans: uitkomstenruimte, Venn- en boomdiagram, complement, onafhankelijke en uitsluitende gebeurtenissen** | 3g5 Kansrekenen | **niet in de 2de graad**; 3g5 is onze eenvoudigste versie, zonder combinaties |
+| *6:* ax² = b, ax² + bx = 0, machtsfuncties *y = axⁿ* | 2g5 Tweedegraadsfuncties H1 en H3 | **n > 2 pas in 3g Algemene functies H1-H2** |
+| *6:* de cirkel: boog, sector, raaklijn, rechthoekige driehoek in een cirkel | 2g5 De cirkel | **sector alleen in 3g4 Goniometrische functies H1** |
+| *6:* vectoren in het vlak: verschuiving, veelvoud, lineaire combinatie | 2g5 Vectoren | |
+| *6:* dichtheid in een histogram met ongelijke klassen | 2g5 Statistiek H1 | **alleen twee oefeningen**; theorie in 3g Statistiek H2 |
 
-### S5, 4 en 6 lestijden (ons 4de jaar, met stukken uit het 5de)
+### S5 (ons 4de jaar, met stukken uit de 3de graad)
 
-| Onderwerp | Axiomath | |
+| Onderwerp | Handboek | Opmerking |
 |---|---|---|
-| Negatieve en rationale exponenten, wetenschappelijke notatie | 2g Reële getallen H2; 3g Exponentiële en logaritmische functies H1 | |
-| Tweedegraadsfuncties en -vergelijkingen (6P: drie vormen, kwadraat afsplitsen, tekenonderzoek, snijpunt van rechte en parabool) | 2g Tweedegraadsfuncties | |
-| Veeltermen van hogere graad, driehoek van Pascal | 2g Veeltermen; 3g Telproblemen H3 | |
-| Exponentiële groei en verval; 6P ook logaritmen en eenvoudige exponentiële en logaritmische vergelijkingen | 3g Exponentiële en logaritmische functies | uit ons 5de jaar |
-| Sinus en cosinus op de eenheidscirkel, radialen, exacte waarden; 6P ook tangens, verwante hoeken, som- en verdubbelingsformules, sinus- en cosinusregel, oppervlakte van een driehoek | 2g Goniometrie; 3g Goniometrische functies H1-H2 | radialen en formules uit ons 5de jaar |
-| **Eenvoudig programmeren: stroomdiagram, variabelen, voorwaarden, lussen** | — | **ontbreekt** |
-| **Lengtes in ruimtefiguren, oppervlakte en volume** | 2g Driehoeksmeting H1 (Pythagoras in de ruimte) | **oppervlakte en volume ontbreken** (1ste graad in Vlaanderen) |
-| *6P:* vectoren met basis, scalair product, loodrechte stand, afstand | 2g Vectoren; Analytische meetkunde H2 | |
-| Voorwaardelijke kans en onafhankelijkheid, kansregels | 3g Kansrekenen H1-H2 | uit ons 6de jaar |
-| Enquêtes en vertekening, steekproeven (ook gestratificeerd), simulatie, informele inferentie | 3g Statistiek H1 | |
-| Standaardafwijking, datasets vergelijken; 6P ook het effect van een lineaire transformatie, de cyclus van een statistisch onderzoek | 2g Statistiek H2-H3; 3g Onderzoekscompetentie | |
+| Negatieve en rationale exponenten, wetenschappelijke notatie | 2g Reële getallen H2; 3g Exponentiële en logaritmische functies H1 | *4:* **SI-voorvoegsels alleen in de D/A** (2g6, 2g7) |
+| *4:* formules omvormen | 2g4 Eerstegraadsvergelijkingen H3 | |
+| Tweedegraadsfuncties en -vergelijkingen; *6:* drie vormen, kwadraat afsplitsen, rechte en parabool | 2g Tweedegraadsfuncties | |
+| *4:* veeltermen van graad > 2, *(a ± b)³*, driehoek van Pascal, machtsverbanden | 2g5 Veeltermen H1; 3g Telproblemen H2-H3; Onderzoekscompetentie H2 | *(a ± b)³* alleen in oefeningen |
+| Exponentiële groei; *6:* logaritmen, exponentiële en logaritmische vergelijkingen, ongelijkheden | 3g Exponentiële en logaritmische functies | ons 5de jaar |
+| Eenheidscirkel, radialen, exacte waarden, grafieken van sinus, cosinus en tangens | 2g Goniometrie H1; 3g Goniometrische functies | radialen in ons 5de jaar; **grafiek van de tangens alleen in 3g4** |
+| *6:* verwante hoeken, sinus- en cosinusregel, som- en verdubbelingsformules, goniometrische vergelijkingen | 2g5 Goniometrie; 3g4 Goniometrische functies H2 en H4 | |
+| **Eenvoudig programmeren: stroomdiagram, variabelen, voorwaarden, lussen** | — | **ontbreekt**; 3g4 Numerieke methodes heeft alleen kant-en-klare Python |
+| Lengtes in ruimtefiguren | 2g Driehoeksmeting H1 | |
+| *4:* **oppervlakte en volume van prisma, piramide, cilinder, kegel en bol** | 2g4 Gelijkvormigheid H1: alleen het effect van een schaalfactor | **ontbreekt** |
+| *6:* vectoren met basis, scalair product, loodrechte stand, afstand | 2g5 Vectoren H2; Analytische meetkunde H2 | |
+| Kansregels, voorwaardelijke kans, onafhankelijkheid | 3g4 Kansrekenen H1-H2, zonder *Tellen met combinaties* | ons 6de jaar; **de formules staan alleen in pakket 4**, pakket 1-3 rekent met een tabel of een boom |
+| Steekproeven, simulatie, informele inferentie; *4:* enquêtes, vertekening, gestratificeerde steekproef | 3g Statistiek H1 | |
+| Standaardafwijking, datasets vergelijken; *6:* lineaire transformatie, cyclus van een onderzoek | 2g Statistiek H2-H3; 3g Onderzoekscompetentie H1 | wij delen door *n*; delen door *n − 1* staat er als opmerking |
 
 ### S6-S7, 3 lestijden (3P)
 
-Een toegepaste cursus, vooral modelleren met technologie.
+Een toegepaste cursus, vooral modelleren met technologie. Geen vectoren, meetkunde, complexe getallen of rijen.
 
-| Onderwerp | Axiomath | |
+| Onderwerp | Handboek | Opmerking |
 |---|---|---|
-| Functies uit een grafiek, gemiddelde en ogenblikkelijke verandering | 3g Algemene functies H1; Afgeleiden H1-H2 | D/A Functies en verandering is nog niet geschreven |
-| Afgeleide van veeltermen, raaklijn, stijgen en dalen, extrema | 3g Afgeleiden (pakket 1-3) | |
-| Sinusmodellen *a · sin(b(x − c)) + d* | 3g Goniometrische functies H3 | |
-| Tellen: variaties, permutaties, combinaties | 3g Telproblemen H1-H2 | |
-| Kansregels, regel van Bayes | 3g Kansrekenen H1-H2 | |
-| Discrete toevalsvariabelen, Bernoulli-experiment, binomiale verdeling | 3g Kansrekenen H3-H4 | |
-| Een model kiezen: lineair, kwadratisch, periodiek, exponentieel | 3g Onderzoekscompetentie H2; Lineaire regressie H3 | |
-| eˣ en ln x, exponentiële en logaritmische modellen | 3g Exponentiële en logaritmische functies | |
-| Oppervlakte met rechthoeken, primitieve (met technologie), bepaalde integraal, toepassingen | 3g Integralen H1-H2, H4 | |
-| Spreidingsdiagram, correlatiecoëfficiënt, regressielijn | 2g Spreidingsdiagrammen; 3g Lineaire regressie H1 | |
-| Continue toevalsvariabele, normale verdeling (met technologie) | 3g Statistiek H2 | |
-| Hypothesetoets bij een binomiaal model: fout van de eerste en tweede soort, p-waarde | 3g Statistiek H3 | **de binomiale toets staat er alleen voor pakket 4** |
-
-Geen vectoren, meetkunde, complexe getallen of rijen; afgeleiden alleen van veeltermen.
+| S6: functies uit een grafiek, gemiddelde en ogenblikkelijke verandering | 3g2 Algemene functies H1; Afgeleiden H1 | eenvoudiger: Functies en verandering (3g6, D/A) |
+| S6: afgeleide van veeltermen, raaklijn, stijgen en dalen, extrema | 3g2 Afgeleiden H1 en H3 | |
+| S6: sinusmodellen *a · sin(b(x − c)) + d* | 3g2 Goniometrische functies H2 | |
+| S6: variaties, permutaties, combinaties | 3g2 Telproblemen H1-H2 | |
+| S6: kansregels, onafhankelijkheid, regel van Bayes | 3g4 Kansrekenen H1-H2 | **de formules alleen in pakket 4**, zoals bij S5 |
+| S6: discrete toevalsvariabelen, Bernoulli-experiment, binomiale verdeling | 3g4 Kansrekenen H3-H4 | **alleen in pakket 4** |
+| S6: een model kiezen: lineair, kwadratisch, periodiek, exponentieel | 3g2 Onderzoekscompetentie H2 | |
+| S7: eˣ en ln x met hun afgeleide, exponentiële en logaritmische modellen | 3g2 Exponentiële en logaritmische functies; Afgeleiden H2 | |
+| S7: oppervlakte met rechthoeken, bepaalde integraal, primitieve (met technologie), toepassingen | 3g3 Integralen H1, H2 en H4 | **3g2 heeft alleen primitieven van veeltermen**, de syllabus vraagt ook die van eˣ en 1/x |
+| S7: spreidingsdiagram, correlatiecoëfficiënt, regressielijn | 2g4 Spreidingsdiagrammen; 3g2 Onderzoekscompetentie H2 | |
+| S7: continue toevalsvariabele, normale verdeling (met technologie) | 3g4 Statistiek H2 | |
+| S7: hypothesetoets bij een binomiaal model: fout van de eerste en tweede soort, p-waarde | 3g4 Statistiek H3 | **pakket 1-3 toetst alleen met de normale benadering** |
 
 ### S6-S7, 5 lestijden (5P)
 
-| Onderwerp | Axiomath | |
+Alles uit 3g4, tenzij het anders vermeld is. Geen hypothesetoetsen (die zitten in 3P), matrices, kegelsneden of formele logica. Numerieke methodes (Newton, bisectie, Euler), de Poissonverdeling en de exponentiële verdeling staan alleen bij de activiteiten.
+
+| Onderwerp | Handboek | Opmerking |
 |---|---|---|
-| S6: complexe getallen *a + bi*, tweedegraadsvergelijkingen met Δ < 0 | 3g Complexe getallen H1-H2 | |
-| S6: rijen (expliciet en recursief, monotonie, limiet) | 3g Rijen | |
-| S6: functies: domein, even en oneven, periodiek, samenstellen, inverse, transformaties van grafieken | 3g Algemene functies | |
-| S6: limieten en asymptoten, afgeleide uit de definitie, rekenregels en kettingregel, tweede afgeleide, buigpunten, optimaliseren | 3g Limieten en afgeleiden; Rationale functies | |
-| S6: exponentiële en logaritmische functies, vergelijkingen en ongelijkheden | 3g Exponentiële en logaritmische functies | |
-| S6: analytische meetkunde in het vlak: vector-, parameter- en cartesiaanse vergelijking, cirkel, scalair product, hoek, projectie, afstand | 2g Analytische meetkunde; 3g Krommen en meetkundige plaatsen H1 | 2de graad, pakket 5 |
-| S6: combinatoriek met herhaling, driehoek van Pascal, binomium, Σ-notatie | 3g Telproblemen | |
-| S6: voorwaardelijke kans, totale kans, Bayes, discrete toevalsvariabelen, binomiale verdeling | 3g Kansrekenen | |
-| **S7: complexe getallen in algebraïsche, goniometrische en exponentiële vorm, n-de machtswortels** | 3g Complexe getallen H3-H4 | **de exponentiële vorm r · e^(iθ) ontbreekt** |
-| S7: rekenkundige en meetkundige rijen en reeksen, interest | 3g Rijen H2-H3; Financiële algebra | |
-| S7: onbepaalde vormen, schuine asymptoten | 3g Limieten en afgeleiden; Rationale functies | |
-| S7: partiële integratie en substitutie, oneigenlijke integralen, oppervlakte, omwentelingsvolume | 3g Integralen H3-H4; Integratiemethodes H3 | |
-| **S7: rechten en vlakken in de ruimte, vectorproduct, gemengd product, snijpunten, projecties, afstanden** | 3g Ruimtemeetkunde | **vectorproduct en gemengd product ontbreken** (het vectorproduct staat alleen als rekenregel in Affiene en projectieve meetkunde H2) |
-| S7: regressie en correlatie | 3g Lineaire regressie | |
-| S7: continue toevalsvariabelen (dichtheid, verdelingsfunctie, verwachting, variantie), normale verdeling, standaardiseren | 3g Statistiek H2; Kansverdelingen | |
+| S6: complexe getallen *a + bi*, tweedegraadsvergelijkingen met Δ < 0 | Complexe getallen H1-H2 | |
+| S6: rijen: expliciet en recursief, monotonie, limiet | Rijen H1 en H4 | |
+| S6: functies: domein, even en oneven, periodiek, samenstellen, inverse, transformaties van grafieken | Algemene functies | |
+| S6: limieten en asymptoten, afgeleide uit de definitie, rekenregels, verloop, optimaliseren | Limieten en afgeleiden; Rationale functies H1-H2 | |
+| S6: exponentiële en logaritmische functies, vergelijkingen en ongelijkheden | Exponentiële en logaritmische functies | |
+| S6: analytische meetkunde in het vlak; snelheid van een bewegend punt | 2g5 Analytische meetkunde; 3g4 Krommen en meetkundige plaatsen H1 | |
+| S6: combinatoriek met herhaling, driehoek van Pascal, binomium, Σ | Telproblemen | |
+| S6: voorwaardelijke en totale kans, Bayes, toevalsvariabelen, binomiale verdeling | Kansrekenen | |
+| S7: **complexe getallen in algebraïsche, goniometrische en exponentiële vorm**, n-de machtswortels | Complexe getallen H3-H4 | **de exponentiële vorm r · e^(iθ) ontbreekt** |
+| S7: rekenkundige en meetkundige rijen en reeksen, interest | Rijen H2-H3 | |
+| S7: onbepaalde vormen, schuine asymptoten | Limieten en afgeleiden H1 en H4; Rationale functies H2 | |
+| S7: partiële integratie, substitutie, oneigenlijke integralen, oppervlakte, omwentelingsvolume | Integralen H2-H4 | |
+| S7: rechten en vlakken in de ruimte, projecties, afstanden, hoeken, **vectorproduct, gemengd product** | Ruimtemeetkunde | **vectorproduct en gemengd product ontbreken**; het vectorproduct staat alleen als rekenregel in Affiene en projectieve meetkunde H2 |
+| S7: regressie en correlatie, uitschieters, andere modellen | Lineaire regressie | |
+| S7: normale verdeling; **continue toevalsvariabelen: dichtheid, verdelingsfunctie, verwachting, variantie** | Statistiek H2 | **verdelingsfunctie, verwachting en variantie met een integraal alleen in Koppel-oefeningen** |
 
-Geen hypothesetoetsen (die zitten in 3P), geen matrices, kegelsneden of formele logica. Numerieke methodes (Newton, bisectie, Euler) en de Poisson- en exponentiële verdeling staan alleen bij de activiteiten.
+### Verdiepingscursus (Advanced Mathematics)
 
-### Verdiepingscursus (Advanced Mathematics, 3 lestijden naast 5P)
+Alles uit 3g4. Een theoretische cursus waarin veel bewezen wordt.
 
-Een theoretische cursus waarin veel bewezen wordt. Het examen is mondeling.
-
-| Onderwerp | Axiomath | |
+| Onderwerp | Handboek | Opmerking |
 |---|---|---|
-| **S6: verzamelingen, kardinaliteit, aftelbaarheid** | — | **ontbreekt** |
-| S6: propositie- en predicatenlogica, kwantoren | 3g Logica en bewijzen H1; Predicatenlogica | |
-| S6: bewijsmethoden: contrapositie, ongerijmde, gevallen, inductie, tegenvoorbeeld | 3g Logica en bewijzen H2-H3 | |
-| S6: relaties; injectief, surjectief, bijectief | 3g Algemene functies H3; Predicatenlogica H1 (relatie als predicaat) | **eigenschappen van relaties (reflexief, symmetrisch, equivalentierelatie) ontbreken** |
-| **S6: het duivenhokprincipe** | — | **ontbreekt** |
-| S6: getaltheorie: deling met rest, congruenties, priemgetallen, ggd en kgv, Bézout, lemma van Euclides, kleine stelling van Fermat | 3g Getaltheorie | |
-| S6: vectorruimten, deelruimten, basis, dimensie, rang; matrices; Gauss-eliminatie | 3g Vectorruimten H1-H2; Matrices | |
-| S6: continuïteit en afleidbaarheid, tussenwaardestelling, middelwaardestelling | 3g Limieten en afgeleiden; Numerieke methodes H1 | |
-| **S6: afgeleide van een inverse functie (ook de inverse goniometrische functies), stelling van Rolle, Lipschitz-functies en dekpunten** | 3g Iteraties en fractalen H1 (dekpunten) | **Rolle, Lipschitz en de afgeleide van Bgsin, Bgcos, Bgtan ontbreken** |
-| S7: lineaire afbeeldingen, kern en beeld, matrix van een afbeelding, basisverandering | 3g Vectorruimten H3; Eigenwaarden en eigenvectoren | |
-| S7: determinanten, regel van Cramer, Rouché-Fröbenius | 3g Matrices H2-H3 | **Rouché-Fröbenius bij naam: na te gaan** |
-| S7: n-de afgeleide, Taylor- en Maclaurinreeksen | 3g Reeksen H3 | |
-| S7: integratietechnieken, differentiaalvergelijkingen | 3g Integratiemethodes; Differentiaalvergelijkingen | |
-| S7: twee keuzeonderwerpen uit een lijst van 28 | o.a. 3g Groepen en Groepentheorie, 2g Grafen, 3g Kegelsneden, Statistiek H4 en Kansverdelingen (betrouwbaarheidsintervallen, χ²), Lineair programmeren, Krommen en meetkundige plaatsen (poolcoördinaten), Iteraties en fractalen | veel keuzes al gedekt |
+| S6: **verzamelingen: De Morgan, machtsverzameling, cartesisch product, aantal elementen** | — | **ontbreekt**; aftelbaarheid is in de syllabus alleen een activiteit |
+| S6: propositie- en predicatenlogica, bewijsmethoden, inductie | Logica en bewijzen; Predicatenlogica | |
+| S6: **relaties: orde en equivalentie**; injectief, surjectief, bijectief | Predicatenlogica H1-H2; Algemene functies H3; Groepentheorie H3 | **eigenschappen van relaties (reflexief, symmetrisch, transitief) ontbreken** |
+| S6: **het duivenhokprincipe** | — | **ontbreekt** |
+| S6: getaltheorie: congruenties, priemgetallen, ggd en kgv, Bézout, kleine stelling van Fermat | Getaltheorie | |
+| S6: vectorruimten, basis, dimensie, rang; matrices; Gauss-eliminatie | Vectorruimten H1-H2; Matrices H1-H3 | |
+| S6: continuïteit, tussenwaardestelling, middelwaardestelling, Rolle, Lipschitz-functies, dekpunten | Limieten en afgeleiden H1-H2; Numerieke methodes H2; Iteraties en fractalen H1 | **Rolle en Lipschitz niet bij naam**; hun idee zit in twee bewijzen van Numerieke methodes H2 |
+| S6: **afgeleide van een inverse functie, ook Bgsin, Bgcos en Bgtan** | Limieten en afgeleiden H3 | **alleen één oefening** (de regel, met Bgtan) |
+| S7: lineaire afbeeldingen, kern en beeld, basisverandering | Vectorruimten H3; Eigenwaarden en eigenvectoren H3 | |
+| S7: determinanten, regel van Cramer, Rouché-Fröbenius, stelsels met een parameter | Matrices H2-H3 | Rouché-Fröbenius staat er met bewijs (*Rang en stelsels*), niet bij naam; **de inverse met de adjunct ontbreekt** |
+| S7: n-de afgeleide, Taylor- en Maclaurinveeltermen met restterm | Reeksen H3 | alleen de restterm van Lagrange |
+| S7: integratietechnieken, lineaire differentiaalvergelijkingen van orde 1 en 2 | Integratiemethodes H1; Differentiaalvergelijkingen H3-H4 | |
+| S7: twee keuzeonderwerpen uit een lijst van 28 | Acht hebben een eigen hoofdstuk: algebraïsche structuren, toepassingen van integralen, betrouwbaarheidsintervallen en toetsen, kegelsneden, niet-lineaire systemen, parameter- en poolkrommen, veeltermen, reeksen | tien gedeeltelijk, **tien niet** |
 
 ## Wat ontbreekt
 
-In volgorde van belang (hoeveel leerlingen het raakt):
+In volgorde van belang (hoeveel leerlingen het raakt). Elk punt is op 24 december 2026 opnieuw gezocht in alle 220 hoofdstukken en alle 17063 oefeningen. De laatste kolom verwijst naar het [voorstel](#voorstel-te-beslissen).
 
-1. **Kans in S4.** De 2de graad heeft geen kansrekenen; 3g Kansrekenen H1 gaat verder dan nodig en veronderstelt de 3de graad. Een kort hoofdstuk kans (uitkomstenruimte, Venn en boom, complement, onafhankelijk en uitsluitend) zou ook in Vlaanderen bruikbaar zijn, bv. als H3 van 2g Telproblemen.
-2. **Het examen met en zonder rekenmachine.** Geen inhoud, maar de manier van oefenen: elke oefening zou moeten zeggen of een hulpmiddel mag (zie [Examens](#examens-en-ict)).
-3. **Vectorproduct en gemengd product** in 3g Ruimtemeetkunde (5P, S7), bv. als uitbreiding na het scalair product in H4.
-4. **De exponentiële vorm van complexe getallen** in 3g Complexe getallen H3 (5P, S7), met het argument in ]−π, π].
-5. **Programmeren** (S5, 4 en 6 lestijden): stroomdiagrammen, variabelen, voorwaarden en lussen, een paar weken. Kan als klein eigen handboek, of als bijlage bij Numerieke methodes. Ook voor Vlaanderen te bekijken (STEM-richtingen).
-6. **Oppervlakte en volume van ruimtefiguren** (S5): in Vlaanderen leerstof van de 1ste graad, dus een herhaling, bv. in Kernvaardigheden 4de jaar.
-7. **De binomiale toets voor 3P:** staat in 3g Statistiek H3 alleen voor pakket 4; voor 3P zou pakket 2 hem ook nodig hebben.
-8. **Verdiepingscursus:** verzamelingen en aftelbaarheid, eigenschappen van relaties, het duivenhokprincipe, de stelling van Rolle, Lipschitz-functies, de afgeleide van de inverse goniometrische functies. Elk een paragraaf of een kort hoofdstuk in een bestaand handboek (Logica en bewijzen, Limieten en afgeleiden).
-9. **Kleinere punten in S4 (6P):** machtsfuncties *y = axⁿ* en dichtheid in een histogram, nu pas in de 3de graad.
+| Wat | Cursus | Wat er al is | Beslissing |
+|---|---|---|---|
+| Bij elke oefening: met of zonder rekenmachine | alle | tags bij 538 oefeningen | 3 |
+| Kans | S4 | 3g5 Kansrekenen; het boom- en het venndiagram in 2g Telproblemen | 4 |
+| Programmeren | S5 | Python-voorbeelden in 3g4 Numerieke methodes | 5 |
+| Oppervlakte en volume van ruimtefiguren | S5, 4 lestijden | oefeningen waarin de formule gegeven is | 6 |
+| De binomiale verdeling en de binomiale toets buiten pakket 4 | 3P | 3g4 Kansrekenen H3-H4 en Statistiek H3 | 7 |
+| Vectorproduct en gemengd product; de exponentiële vorm van een complex getal; verdelingsfunctie, verwachting en variantie met een integraal | 5P, S7 | het vectorproduct als rekenregel in Affiene en projectieve meetkunde; de rest alleen in oefeningen, het gemengd product nergens | 8 |
+| Verzamelingen, eigenschappen van relaties, het duivenhokprincipe; de afgeleide van Bgsin, Bgcos en Bgtan | verdieping | één oefening over Bgtan | 9 |
+| Klein: cirkelsector, *y = axⁿ*, dichtheid in een histogram, cumulatieve frequentiepolygoon, uitleg bij ggd en kgv, SI-voorvoegsels, Π | S4-S5 | deels in de 3de graad of de D/A | — |
 
 ## Examens en ICT
 
-- **Schriftelijk EB voor 3P en 5P:** twee delen van 120 minuten die elk de helft tellen, het ene zonder, het andere met een hulpmiddel. 3P: deel A met tien korte vragen, deel B met twee lange vragen in een context. 5P: deel A met korte en twee uitgebreide vragen, deel B met minder, langere vragen. De interne examens van S5 en S6 volgen dezelfde verdeling (2021-09-D-49-en-2). De syllabi hebben voorbeeldexamens in een bijlage.
-- **Het hulpmiddel is een grafische rekenmachine zonder CAS** (memorandum 2026-04-M-2, dat 2025-06-M-2 vervangt): een wetenschappelijke rekenmachine in S4, een grafische in S5-S7, met numeriek oplossen, numeriek afleiden en integreren, de binomiale en de normale verdeling, statistiek met één en twee variabelen en grafieken. GeoGebra en andere apps alleen in de les. In de NL-boekenlijsten staat de TI-83 Premium CE Python of TI-84 Plus CE Python.
-- **Verdiepingscursus:** geen schriftelijk EB, een mondeling examen; per vraag staat of een hulpmiddel mag.
-- **Formularium:** de Europese Scholen hebben een eigen formularium voor 3P (2021-10-D-22) en 5P (2021-10-D-23), in het Frans, Engels en Duits. Bij het werkplanpunt *Formularia per jaar* is het een goed vergelijkingspunt.
+| Cursus | Examen | Zonder en met rekenmachine |
+|---|---|---|
+| S4 | geen, wel een toets (*B-test*) per semester | |
+| S5, 4 lestijden | einde S5: 2 lestijden | 1 + 1, elk de helft van de punten |
+| S5, 6 lestijden | einde S5: 3 lestijden | 1 zonder (35 %) + 2 met (65 %) |
+| 3P | einde S6: 3 lestijden | 1 zonder (35 %) + 2 met (65 %) |
+| | EB: 2 × 120 minuten | elk de helft: tien korte vragen zonder, twee lange vragen met |
+| 5P | einde S6: 4 lestijden | 2 + 2, elk de helft |
+| | EB: 2 × 120 minuten | elk de helft: zes korte en twee langere vragen zonder, minder maar langere vragen met |
+| Verdieping | in S7 een kort schriftelijk examen per semester; EB: mondeling, 20 minuten na 20 minuten voorbereiding | bij elke vraag vermeld |
 
-Gevolg voor de handboeken: de rekenvaardigheid zonder rekenmachine blijft (deel A), de stappen met de grafische rekenmachine staan erbij (deel B), en lange vraagstukken in een context over meer onderwerpen samen zijn nuttig. Dat volgt al de ontwerpregel "ICT hoort erbij"; alleen het kenmerk per oefening ontbreekt.
+- **De rekenmachine** (memorandum 2026-04-M-2 van april 2026): een wetenschappelijke in S4, een grafische zonder CAS in S5-S7, dezelfde voor wiskunde, wetenschappen, economie en aardrijkskunde. GeoGebra en andere apps zijn voor de les, niet voor de toetsen en examens hierboven. CAS was al voor 2026 verboden.
+- **Het formularium** mag bij beide delen van het EB en bij het mondeling. Er is er een voor 3P (2021-10-D-22) en een voor 5P (2021-10-D-23). Dat van 5P heeft het vectorproduct, *r · e^(iθ)* en de verwachting en variantie van een continue toevalsvariabele; ons [formularium](../Formularia/README.md) van het 6de jaar heeft die niet.
 
 ## Voorstel (te beslissen)
 
-1. **De Europese School op de site** als eigen keuze naast KOV, GO! en POV: geen richtingen, maar zeven profielen (S4 en S5 met 4 of 6 lestijden, S6-S7 3P, 5P en verdieping), elk met de bestaande handboeken uit de tabellen hierboven als verplicht en de rest als uitbreiding. Dat kan in `Handboeken/koepels.yaml` zoals een koepel, met S4-S5 in de 2de graad en S6-S7 in de 3de. Geen nieuwe voorkanten: de leerkracht kiest de handboeken op de site. Leerplanverwijzingen in de leerkrachtennoten alleen als het team dat wil (de doelen hebben geen nummers; een verwijzing per onderwerp volstaat).
-2. **Een kenmerk per oefening: met of zonder rekenmachine**, bv. een veld `hulpmiddel:` in de oefeningenbank, met een symbool in de marge. Nuttig voor alle scholen, en voor de Europese School nodig. Eerst op één cursus proberen.
-3. **De ontbrekende stukken invullen** in de volgorde van [Wat ontbreekt](#wat-ontbreekt), in de bestaande bronnen met `\alleenvoor` waar het alleen voor de Europese School is. Een eigen pakketnummer is dan nodig (bv. `ES`); na te gaan in `Opmaak/pakketten.py`.
-4. **Taal:** alleen Nederlands, voor de NL-afdelingen. Een vertaling valt buiten het project.
-5. **Contact:** de leerkracht die zich meldde, vragen welke cursus (4 of 6 lestijden, 3P of 5P) en welke stukken het eerst nodig zijn, en of collega's van andere NL-afdelingen willen meelezen.
+Niets hiervan is gebouwd. De haalbaarheid is op 24 december 2026 nagekeken in de code, voor beslissing 2 met een proef op een kopie van `koepels.yaml`. *Kost* = wat er verandert; *eerst* = wat er vooraf moet gebeuren.
 
-Eerst bespreken met het team; niets hiervan is gebouwd.
+1. **Met welke cursus beginnen we?**
+   - *Opties:* alle vijf samen, of eerst de cursus van de leerkracht die zich meldde.
+   - *Aanbeveling:* vragen welke cursus het is, welke stukken het eerst nodig zijn, of S4-S5 herzien wordt, en of collega's van andere NL-afdelingen willen meelezen. Beslissing 4 tot 9 gaan elk over één jaar of één cursus: het antwoord bepaalt de volgorde.
+   - *Kost:* één bericht. *Eerst:* niets.
+2. **Hoe komt de Europese School op de site?**
+   - *Opties:* (a) als eigen keuze naast KOV en GO!, met zeven lijsten van bestaande handboeken; (b) met een eigen pakket; (c) niet, alleen dit document.
+   - *Aanbeveling:* (a), zonder eigen voorkanten, en zonder leerplanverwijzingen in de leerkrachtennoten (de doelen hebben geen nummers). De [lijst](#welke-handboeken-per-cursus) hierboven bestaat uit 63 handboeken die er al zijn. Een eigen pakket is veel duurder. Een pakket is een getal in `Opmaak/pakketten.py`, dus een naam als `ES` kan niet, en je moet elke keuze per pakket nakijken: voor 5P 424 plaatsen met `\alleenvoor` en 780 oefeningen met `pakketten:`, voor 3P 513 en 749.
+   - *Kost:* een koepel `ES` met zeven profielen in `Handboeken/koepels.yaml`; `Ontwerp/voorkanten/maak-voorkanten.py`; en in `Website/leerkrachten/`: `maak.py`, `server/app/lib.php`, `server/public_html/app.js` en de tests. Let op bij `koepeltabel()` en `koepel_voorkant()` in `maak-voorkanten.py`. Zonder aanpassing komen de zeven profielen als lege richtingen bij KOV, GO! en POV, stopt het script van de studiewijzers, en veranderen 20 van de 163 GO!-voorkanten. In de proef loste één regel in `koepeltabel()` de eerste twee op; `koepel_voorkant()` heeft dezelfde filter nodig.
+   - *Eerst:* beslissing 1, en samen met dezelfde vraag voor het tweedekansonderwijs ([tko.md](tko.md)).
+3. **Krijgt elke oefening een kenmerk "met of zonder rekenmachine"?**
+   - *Opties:* (a) een tag; (b) een veld `hulpmiddel:` met vaste waarden en een symbool in de marge; (c) niets.
+   - *Aanbeveling:* (b), eerst op één cursus: Integralen, 371 oefeningen, gebruikt in 3P en 5P. Nu zijn er alleen drie losse tags (`ict`, `rekenblad`, `rekentoestel`), bij 538 oefeningen, terwijl 1048 opgaven een toestel of ICT noemen. Vaste waarden kan een script nakijken, vrije tags niet. Ook wie in Vlaanderen een toets zonder toestel maakt, heeft er iets aan.
+   - *Kost:* `Opmaak/oefeningenbank.py`, `Opmaak/opmaak.tex`, `Opmaak/controleer-bank.py`, `Website/maak-site.py` (geeft nu alleen `sectie` en `tags` door), `Ontwerp/ontwerpregels.md`, en de 371 oefeningen, met de hand.
+   - *Eerst:* de waarden en het symbool kiezen, en wat geldt als het veld er niet staat.
+4. **Komt er een hoofdstuk kans in de 2de graad?**
+   - *Opties:* (a) een H3 in 2g Telproblemen; (b) een eigen handboek; (c) verwijzen naar 3g5 Kansrekenen.
+   - *Aanbeveling:* nu (c), daarna (a), want het boom- en het venndiagram staan daar al. Het tweedekansonderwijs vraagt hetzelfde hoofdstuk ([tko.md](tko.md)).
+   - *Kost:* één hoofdstuk met oefeningen en bundel, en `handboek.tex` van de pakketten die het krijgen. *Eerst:* die pakketten kiezen.
+5. **Komt er een handboek programmeren?**
+   - *Opties:* (a) een kort handboek in Python; (b) een bijlage bij Numerieke methodes; (c) niets.
+   - *Aanbeveling:* (a), en zo dat een leerling van het 4de jaar (S5) het kan volgen: Numerieke methodes steunt op afgeleiden. Hetzelfde handboek kan dienen voor de Examencommissie, die Python vraagt ([tko.md](tko.md) denkt daarvoor aan de 3de graad, pakket 4). De rekenmachines op de boekenlijsten kennen Python.
+   - *Kost:* een nieuwe, kleine cursus. *Eerst:* samen beslissen met de vraag over Python in tko.md.
+6. **Komen oppervlakte en volume in de 2de graad?**
+   - *Opties:* (a) een hoofdstuk in 2g Ruimtemeetkunde; (b) alleen de formules in het formularium van de doorstroom; (c) niets.
+   - *Aanbeveling:* (b), en (a) als de leerkracht S5 met 4 lestijden geeft. Dit is geen herhaling: in de 1ste graad zijn alleen kubus, balk en cilinder verplicht. Ook onze eigen 3de graad mist het: Integralen rekent bij de toepassingen op het volume van een kegel.
+   - *Kost:* (b) `Formularia/2de graad/`: de volumeformules staan al in `3de jaar.yaml`, maar alleen voor de D/A en zonder de bol; S5 is ons 4de jaar. (a) één hoofdstuk. *Eerst:* vraag 8 bij de formularia in [TODO.md](../TODO.md) beantwoorden.
+7. **Waar haalt 3P de binomiale verdeling en de binomiale toets?**
+   - *Opties:* (a) uit pakket 4; (b) die hoofdstukken ook in pakket 2 en 3 zetten.
+   - *Aanbeveling:* (a): `koepels.yaml` kan al naar losse hoofdstukken van een ander pakket verwijzen, en doet dat voor GO!. Weglaten kan niet: in het voorbeeldexamen van 3P gaan 23 van de 100 punten over het binomiale model. Optie (b) staat voor GO! al open in [TODO.md](../TODO.md) (*Telproblemen voor pakket 2 en 3*); 3P is een reden erbij.
+   - *Kost:* (a) niets boven op beslissing 2; (b) `handboek.tex` van Kansrekenen in pakket 2 en 3, en de exacte toets in Statistiek H3 openstellen. *Eerst:* beslissing 2.
+8. **Komen de ontbrekende stukken van 5P in pakket 4?**
+   - *Opties:* (a) als uitbreiding in de bestaande hoofdstukken; (b) in een aparte bijlage voor de Europese School; (c) niet.
+   - *Aanbeveling:* (a). Het voorbeeldexamen van 5P vraagt de exponentiële vorm en een continue toevalsvariabele met een integraal, samen 10 van de 100 punten. Andere cursussen van pakket 4 raken de stukken al aan: het vectorproduct in Affiene en projectieve meetkunde, e^(ix) in Reeksen, de verwachting met een integraal in Kansverdelingen.
+   - *Kost:* in 3g de hoofdstukken `Ruimtemeetkunde/04-scalair-product`, `Complexe getallen/03-goniometrische-vorm` en `Statistiek/02-normale-verdeling`, elk met oefeningen en bundel, en `Formularia/3de graad/6de jaar.yaml`. *Eerst:* beslissing 1.
+9. **Wat doen we voor de verdiepingscursus?**
+   - *Opties:* (a) kleine aanvullingen in bestaande hoofdstukken; (b) ook een hoofdstuk *Verzamelingen en relaties*, met het duivenhokprincipe; (c) niets.
+   - *Aanbeveling:* nu (a): de afgeleide van Bgsin, Bgcos en Bgtan als leerstof in Limieten en afgeleiden H3, en de namen Rolle en Rouché-Fröbenius waar hun inhoud al staat. Die afgeleiden heeft pakket 4 zelf nodig: GO! vraagt ze ([koepels.md](koepels.md)), en Integralen en Integratiemethodes gebruiken ze. Optie (b) pas als iemand de cursus gebruikt.
+   - *Kost:* (a) in 3g de hoofdstukken `Limieten en afgeleiden/03-kettingregel`, `Numerieke methodes/02-itereren` en `Matrices/03-inverse-determinant-rang`; (b) één hoofdstuk in Logica en bewijzen. *Eerst:* niets voor (a), beslissing 1 voor (b).
+
+Geen beslissing nodig: alles blijft in het Nederlands, voor de NL-afdelingen, en de kleine punten uit de tabel neemt wie het hoofdstuk bewerkt, mee.
 
 ## Bronnen
 
-Alle syllabi staan op `https://www.eursc.eu/Syllabuses/<referentie>.pdf`; het overzicht per graad op eursc.eu, *Studies > Syllabuses > Secondary*.
+Alles is gelezen op 24 december 2026.
 
-- Mathematics Syllabus S4-S5, 4 Periods: 2019-01-D-48-en-4. Idem, 6 Periods: 2019-01-D-49-en-4.
-- Mathematics Syllabus S6-S7, 3 Periods: 2021-01-D-52-en-3. 5 Periods: 2021-01-D-53-en-3. Advanced Mathematics (3 Periods): 2021-01-D-54-en-3.
-- Structuur van de examens van S5 en S6: 2021-09-D-49-en-2.
-- Formularia 3P en 5P: 2021-10-D-22-de-en-fr-3 en 2021-10-D-23-de-en-fr-3.
-- Rekenmachines: memorandum 2026-04-M-2 (vervangt 2025-06-M-2 en 2023-05-M-10), op de sites van de scholen.
-- Taalafdelingen: eursc.eu, *SECTIONS_LINGUISTIQUES-en.pdf* (26 augustus 2026); geaccrediteerde scholen: *European Schools List 26-27*.
-- Boekenlijsten: Brussel IV (S4, 2024-2025) en Brussel III (S6, 2026-2027), op de sites van die scholen.
+| Bron | Oordeel |
+|---|---|
+| Syllabi S4-S5: [2019-01-D-48-en-4](https://www.eursc.eu/Syllabuses/2019-01-D-48-en-4.pdf) (4 lestijden), [2019-01-D-49-en-4](https://www.eursc.eu/Syllabuses/2019-01-D-49-en-4.pdf) (6 lestijden) | juist; de [officiële lijst](https://www.eursc.eu/en/european-schools/studies/syllabuses/secondary-2-mathematics/) heeft geen nieuwere versie |
+| Syllabi S6-S7: [2021-01-D-52-en-3](https://www.eursc.eu/Syllabuses/2021-01-D-52-en-3.pdf) (3P), [2021-01-D-53-en-3](https://www.eursc.eu/Syllabuses/2021-01-D-53-en-3.pdf) (5P), [2021-01-D-54-en-3](https://www.eursc.eu/Syllabuses/2021-01-D-54-en-3.pdf) (verdieping) | juist; geen nieuwere versie voor [3P en 5P](https://www.eursc.eu/en/european-schools/studies/syllabuses/secondary-3-mathematics/) en voor de [verdieping](https://www.eursc.eu/en/european-schools/studies/syllabuses/secondary-3-advanced-mathematics/) |
+| Toetsen en examens in S4-S6: [2022-12-D-19-en-5](https://seeh.eu/images/documents/2022-12-D-19-en-5-Summative%20Assessment%20s4-s5-s6.pdf) (gewijzigd in februari 2025) | nieuw hier; vervangt voor S5 en S6 de [2021-09-D-49-en-2](https://www.eursc.eu/Syllabuses/2021-09-D-49-en-2.pdf); gelezen op de site van een school, op eursc.eu niet gevonden |
+| Het EB van 2027: [2015-05-D-12-en-51](https://es-karlsruhe.eu/wp-content/uploads/2026/09/2015-05-D-12-en-51.pdf) (regels), [handboek](https://www.eursc.eu/Documents/Handbook%20EB%202027_EN.pdf) (30 november 2026) | nieuw hier |
+| Formularia: [2021-10-D-22](https://www.eursc.eu/Syllabuses/2021-10-D-22-de-en-fr-3.pdf) (3P), [2021-10-D-23](https://www.eursc.eu/Syllabuses/2021-10-D-23-de-en-fr-3.pdf) (5P), versie 3 van december 2022 | juist |
+| Rekenmachines: memorandum [2026-04-M-2](https://www.eeb1.com/app/uploads/2026/07/2026-04-M-2-EN-Technological-support.pdf) | juist; vervangt alleen [2025-06-M-2](https://secondaria.eurscva.eu/wp-content/uploads/sites/6/2025/11/2025-06-M-2-EN-Calculators.pdf), [2023-05-M-10](https://www.eeb1.com/app/uploads/2023/12/2023-05-M-10-en-2.pdf) was toen al vervangen |
+| [Taalafdelingen](https://www.eursc.eu/Documents/SECTIONS_LINGUISTIQUES-en.pdf) (26 augustus 2026); geaccrediteerde scholen: [2026-10-D-36](https://www.eursc.eu/Documents/2026-10-D-36-en-1.pdf) (18 november 2026) | juist; het tweede document vervangt de lijst 26-27 |
+| Herziening van syllabi: [Welcome Guide 2026](https://cpd.eursc.eu/pluginfile.php/42568/mod_folder/content/0/welcome_guides/Welcome-Guide-for-new-Educational-Staff-Edition-2026.pdf), besluit [2025-10-D-37](https://www.eursc.eu/Documents/2025-10-D-37-en-1.pdf) | nieuw hier |
+| Boekenlijsten 2026-2027: [Brussel III](https://www.eeb3.eu/en/book-lists/), [Brussel IV](https://eeb4.be/sec-books-supplies/), [Luxemburg I](https://www.euroschool.lu/list-of-books/), [München](https://esmunich.de/hoehere-schule/dokumente.html), [Varese](https://secondaria.eurscva.eu/pedagogia/libri-di-testo/) | vervangen de twee lijsten van de eerste versie |
+| Oppervlakte en volume in de 1ste graad: [KOV I-Wis-a](https://pro.katholiekonderwijs.vlaanderen/download/content/4809e37e-eeea-45e6-a2f3-82bd1799eb24/attachments/I-Wis-a_oktober_24.pdf) (LPD 27), [GO! A-stroom](https://pro.g-o.be/download/GOPRO-1830562155-27333/GO!%20SO%201ste%20graad%20A-stroom%20-%20leerplan%20Basisvorming) (BV1_06.10) | alleen kubus, balk en cilinder verplicht |
+
+**Niet nagekeken:** de boekenlijsten van Bergen en Mol (niet gevonden), Den Haag (de site weigert) en Brussel II (achter een zoekformulier), en of wiskunde op de lijst van te herziene syllabi staat.
