@@ -10,12 +10,18 @@
      #/meewerken        de taakjes van het Werkplan, voor wie een sleutel voor Claude heeft (zonder account)
      #/klas/<token>     een klaslink: het rek van de klas, voor leerlingen zonder account
      #/klas/<token>/lees/<versie>?p=   de lezer via een klaslink (alleen wat de klas open heeft, geen feedback)
+   De apps van fysica en chemie (/fysica/ en /chemie/, vakken.py) draaien op dezelfde code, met <html data-vak="fysica">:
+   VAK is dan "fysica", en het menu, de boekenkast en de proeven staan in vak.js. Aanmelden, een handboek, de lezer, mijn
+   feedback en privacy zijn gedeeld; al de rest (over, klassen, beheer ...) opent de site van wiskunde.
    Zonder account (S.ik = null) zie je de boekenkast en lees je de editie 'handboek' en de oefenbundel, zonder feedback.
    Alle tekst komt via textContent op de pagina (functie h), nooit via innerHTML, behalve de vaste iconen. */
 "use strict";
 
 const S = { ik: null, menu: null, boeken: null, opruimen: [] };
 const $app = document.getElementById("app");
+const VAK = document.documentElement.dataset.vak || null;  // "fysica", "chemie" of null (wiskunde)
+const THUIS = VAK ? `/${VAK}/` : "/";
+const APPNAAM = VAK ? `Axiomath ${VAK[0].toUpperCase()}${VAK.slice(1)}` : "Axiomath";
 const GITHUB = "https://github.com/Klaasvdb/axiomath";
 const KOFFIE = "https://ko-fi.com/axiomath"; // link naar de 'Koop mij een koffie'-pagina; leeg = geen knop op Over
 
@@ -128,9 +134,9 @@ const APP = { vraag: null };
 const alsApp = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const opGsm = () => matchMedia("(pointer: coarse)").matches;
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => { /* zonder service worker werkt de site gewoon */ });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${THUIS}sw.js`).catch(() => { /* zonder service worker werkt de site gewoon */ });
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); APP.vraag = e; });
-addEventListener("appinstalled", () => { APP.vraag = null; document.querySelectorAll(".app-tip").forEach((t) => t.remove()); melding("Axiomath staat op je beginscherm."); });
+addEventListener("appinstalled", () => { APP.vraag = null; document.querySelectorAll(".app-tip").forEach((t) => t.remove()); melding(`${APPNAAM} staat op je beginscherm.`); });
 
 async function installeer() {
   if (APP.vraag) {
@@ -140,23 +146,24 @@ async function installeer() {
     return;
   }
   const stappen = (titel, ...s) => h("div", { class: "app-stappen" }, h("h3", {}, titel), h("ol", {}, s.map((x) => h("li", {}, x))));
-  const iphone = stappen("iPhone of iPad", "Open axiomath.be in Safari.", ["Tik op de deelknop ", h("b", {}, "(het vierkant met de pijl omhoog)"), "."],
+  const iphone = stappen("iPhone of iPad", `Open axiomath.be${VAK ? `/${VAK}` : ""} in Safari.`, ["Tik op de deelknop ", h("b", {}, "(het vierkant met de pijl omhoog)"), "."],
     ["Kies ", h("b", {}, "Zet op beginscherm"), " en tik op ", h("b", {}, "Voeg toe"), "."]);
-  const android = stappen("Android", "Open axiomath.be in Chrome.", ["Tik op het menu ", h("b", {}, "⋮"), " rechtsboven."],
+  const android = stappen("Android", `Open axiomath.be${VAK ? `/${VAK}` : ""} in Chrome.`, ["Tik op het menu ", h("b", {}, "⋮"), " rechtsboven."],
     ["Kies ", h("b", {}, "App installeren"), " of ", h("b", {}, "Toevoegen aan startscherm"), "."]);
   const computer = stappen("Computer", ["In Chrome of Edge: klik op het installatie-icoon rechts in de adresbalk, of kies in het menu ", h("b", {}, "App installeren"), "."]);
-  dialoog("Axiomath als app", [h("p", { class: "zacht" }, "Je vindt Axiomath dan op je beginscherm, en het opent schermvullend, zoals een app. Je hebt geen appwinkel nodig."),
+  dialoog(`${APPNAAM} als app`, [h("p", { class: "zacht" }, `Je vindt ${APPNAAM} dan op je beginscherm, en het opent schermvullend, zoals een app. Je hebt geen appwinkel nodig.`),
     isIos() ? [iphone, android] : opGsm() ? [android, iphone] : [computer, android, iphone]], [h("button", { class: "knop", value: "x" }, "Begrepen")]);
 }
 
 /* Een kaartje bovenaan de boekenkast, alleen op een gsm of tablet in de browser. Weggeklikt = weg (per toestel). */
+const TIP = VAK ? `app-tip-${VAK}` : "app-tip";
 function appTip() {
-  if (alsApp() || !opGsm() || opslag.lees("app-tip") === "weg") return null;
-  const tip = h("aside", { class: "app-tip", "aria-label": "Axiomath als app" },
-    h("img", { src: "/icoon-192.png", alt: "", width: 44, height: 44 }),
-    h("div", {}, h("b", {}, "Axiomath als app"), h("p", {}, "Zet de handboeken op het beginscherm van je gsm of tablet.")),
+  if (alsApp() || !opGsm() || opslag.lees(TIP) === "weg") return null;
+  const tip = h("aside", { class: "app-tip", "aria-label": `${APPNAAM} als app` },
+    h("img", { src: `${THUIS}icoon-192.png`, alt: "", width: 44, height: 44 }),
+    h("div", {}, h("b", {}, `${APPNAAM} als app`), h("p", {}, "Zet de handboeken op het beginscherm van je gsm of tablet.")),
     h("button", { class: "knop klein", type: "button", onclick: installeer }, "Installeer"),
-    h("button", { class: "knop-icoon", type: "button", "aria-label": "Niet meer tonen", onclick: () => { opslag.zet("app-tip", "weg"); tip.remove(); } }, icoon("kruis")));
+    h("button", { class: "knop-icoon", type: "button", "aria-label": "Niet meer tonen", onclick: () => { opslag.zet(TIP, "weg"); tip.remove(); } }, icoon("kruis")));
   return tip;
 }
 
@@ -204,8 +211,21 @@ function plaatsTekst(f) {
   if (f.niveau === "handboek") return "Hele handboek";
   return f.sleutel ? "Algemeen, over dit handboek" : "Algemeen";
 }
+/* Het vak van een sleutel: "fysica/2/Krachten" hoort bij fysica, een sleutel van wiskunde bij geen vak (null). */
+const vakVan = (sleutel) => { const v = String(sleutel || "").split("/")[0]; return S.menu?.vakken?.[v] ? v : null; };
+/* Een handboek van een ander vak opent in de app van dat vak, op dezelfde plek. Geeft true als de pagina verhuist. */
+function andereApp(sleutel) {
+  const v = vakVan(sleutel);
+  if (v === VAK) return false;
+  location.replace((v ? `/${v}/` : "/") + location.hash);
+  return true;
+}
+/* De handboeken van alle vakken als [sleutel, titel], voor de lijsten in Beheer: feedback komt er van alle vakken samen. */
+const vakTitels = () => Object.values(S.menu.vakken || {}).flatMap((v) => Object.keys(v.titels)).map((s) => [s, boekTitel(s)]);
 function boekTitel(sleutel) {
   const b = S.boeken && S.boeken.boeken.find((x) => x.sleutel === sleutel);
+  const vak = vakVan(sleutel);
+  if (vak) return `${S.menu.vakken[vak].titels[sleutel] || sleutel} · ${S.menu.vakken[vak].naam}`;
   return b ? `${b.titel} · ${meerGraden() ? `${b.graad}de graad${finKort(b)}, ` : ""}pakket ${b.pakketnr}` : sleutel;
 }
 // Graden en pakketten. Een pakket heeft een id ("4" in de 3de graad, "2g5" in de 2de); een boek verwijst ernaar met pakketid.
@@ -435,7 +455,7 @@ function toonWelkom() {
     h("div", { class: "welkom-paneel" },
       h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" }),
       h("h1", {}, "Voor leerkrachten"),
-      h("p", { class: "intro" }, "Vrije handboeken wiskunde voor de 2de en 3de graad secundair. Lees mee, markeer wat beter kan en zeg het ons: op de pagina, over een heel handboek of over het hele idee. ",
+      h("p", { class: "intro" }, `Vrije handboeken ${VAK || "wiskunde"} voor ${VAK ? "het secundair" : "de 2de en 3de graad secundair"}. Lees mee, markeer wat beter kan en zeg het ons: op de pagina, over een heel handboek of over het hele idee.${VAK ? " Je account is hetzelfde als bij wiskunde." : ""} `,
         h("a", { href: "#/over" }, "Waar we naartoe willen")),
       tabs, plek,
       h("p", { class: "zacht klein", style: { marginTop: "22px" } }, "Geen account? De handboeken kan iedereen lezen. ",
@@ -457,14 +477,14 @@ function kop(actief) {
   const thema = themaKnop();
   if (!S.ik) {
     return h("header", { class: "kop" },
-      h("a", { class: "merk", href: "#/" }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" })),
-      h("nav", { "aria-label": "Hoofdmenu" }, [["#/", "Handboeken", "boeken"], ["#/voortgang", "Voortgang", "voortgang"], ["#/plannen", "Plannen", "plannen"], ["#/over", "Over Axiomath", "over"]].map(([href, l, k]) =>
+      VAK ? vakMerk() : h("a", { class: "merk", href: "#/" }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" })),
+      h("nav", { "aria-label": "Hoofdmenu" }, (VAK ? vakLinks() : [["#/", "Handboeken", "boeken"], ["#/voortgang", "Voortgang", "voortgang"], ["#/plannen", "Plannen", "plannen"], ["#/over", "Over Axiomath", "over"]]).map(([href, l, k]) =>
         h("a", { href, "aria-current": k === actief ? "page" : null }, l))),
       h("div", { class: "rechts" }, thema, h("a", { class: "knop klein", href: "#/aanmelden" }, "Aanmelden")));
   }
-  const links = [["#/", "Handboeken", "boeken"], ["#/voortgang", "Voortgang", "voortgang"], ["#/mijn", "Mijn feedback", "mijn"], ["#/algemeen", "Algemene feedback", "algemeen"]];
+  const links = VAK ? vakLinks() : [["#/", "Handboeken", "boeken"], ["#/voortgang", "Voortgang", "voortgang"], ["#/mijn", "Mijn feedback", "mijn"], ["#/algemeen", "Algemene feedback", "algemeen"]];
   if (S.ik.rol === "beheerder") links.push(["#/beheer", "Beheer", "beheer"]);
-  links.push(["#/plannen", "Plannen", "plannen"], ["#/over", "Over", "over"]);
+  if (!VAK) links.push(["#/plannen", "Plannen", "plannen"], ["#/over", "Over", "over"]);
   const menu = h("div", { class: "menu", hidden: true },
     h("div", { class: "kopje" }, h("b", {}, S.ik.naam), h("div", { class: "zacht klein" }, S.ik.email)),
     h("div", { class: "menu-nav", style: { display: "none" } }, links.map(([href, l, k]) => h("a", { href }, l, k === "beheer" && meldTeller()))),
@@ -477,7 +497,7 @@ function kop(actief) {
   const sluit = () => (menu.hidden = true);
   document.addEventListener("click", sluit); S.opruimen.push(() => document.removeEventListener("click", sluit));
   return h("header", { class: "kop" },
-    h("a", { class: "merk", href: "#/" }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" }), h("span", {}, "Leerkrachten")),
+    VAK ? vakMerk() : h("a", { class: "merk", href: "#/" }, h("img", { class: "logo", src: "/logo.svg", alt: "Axiomath" }), h("span", {}, "Leerkrachten")),
     h("nav", { "aria-label": "Hoofdmenu" }, links.map(([href, l, k]) => h("a", { href, "aria-current": k === actief ? "page" : null }, l, k === "beheer" && meldTeller()))),
     h("div", { class: "rechts" }, thema, h("div", { class: "gebruiker" }, knop, menu)));
 }
@@ -497,7 +517,7 @@ function scherm(actief, ...inhoud) {
 }
 function opruimen() { S.opruimen.splice(0).forEach((f) => f()); }
 async function boeken(opnieuw = false) {
-  if (!S.boeken || opnieuw) S.boeken = await api("GET", "boeken");
+  if (!S.boeken || opnieuw) S.boeken = await api("GET", VAK ? `vak/${VAK}` : "boeken");
   return S.boeken;
 }
 
@@ -891,6 +911,7 @@ async function toonVoortgang() {
 async function toonBoek(sleutel) {
   const d = await boeken();
   const b = d.boeken.find((x) => x.sleutel === sleutel);
+  if (!b && andereApp(sleutel)) return;
   if (!b) return scherm("boeken", h("p", { class: "leeg" }, "Dit handboek bestaat niet."));
   const p = pakketVan(d, b);
   const gast = !S.ik;
@@ -919,11 +940,11 @@ async function toonBoek(sleutel) {
       // de voorkant opent altijd de editie 'handboek' in de lezer (zolang die er is)
       b.omslag ? (() => { const e = b.edities.find((x) => x.editie === "handboek");
         const img = h("img", { src: b.omslag, alt: `Voorkant van ${b.titel}` });
-        return e ? h("a", { class: "omslag", href: `#/lees/${e.hash}`, title: "Lees het handboek" }, img) : h("div", { class: "omslag" }, img); })() : h("div", { class: "boek" }, h("div", { class: "omslag geen" }, h("b", {}, b.titel), h("span", {}, "Nog geen PDF"))),
+        return e ? h("a", { class: "omslag", href: `#/lees/${e.hash}`, title: "Lees het handboek" }, img) : h("div", { class: "omslag" }, img); })() : VAK ? vakOmslag(b) : h("div", { class: "boek" }, h("div", { class: "omslag geen" }, h("b", {}, b.titel), h("span", {}, "Nog geen PDF"))),
       h("div", {},
         b.rubriek && h("div", { class: "boek" }, h("span", { class: `rubriek` }, b.rubriek)),
         h("h1", {}, b.titel),
-        h("dl", { class: "gegevens" },
+        VAK ? vakGegevens(d, b) : h("dl", { class: "gegevens" },
           h("dt", {}, "Graad"), h("dd", {}, `${p.graad}de graad ${FINALITEIT_VOLUIT[finaliteit(p)]}`),
           h("dt", {}, "Pakket"), h("dd", {}, `${p.nr} · ${p.naam}`),
           ...(() => {
@@ -944,6 +965,7 @@ async function toonBoek(sleutel) {
           pdfKnop(b, e, { class: "knop licht klein", "aria-label": `${e.label} als PDF` }, icoon("download"), "PDF"),
           h("a", { class: "knop klein", href: `#/lees/${e.hash}` }, gast ? "Lees" : "Lees en geef feedback"))))
           : h("p", { class: "leeg" }, gast ? "Dit handboek is nog niet gebouwd." : "Dit handboek is nog niet gebouwd. Je kan wel al feedback geven op het plan."))),
+    VAK && vakInhoud(b),
     gast ? h("section", { class: "kaart" }, h("h2", {}, "Ben je leerkracht?"),
       h("p", { class: "zacht", style: { marginBottom: "14px" } }, "Met een account lees je ook de leerkrachtenversie, de zelfstudie en de (uitgewerkte) oplossingen, en geef je feedback op elke pagina. Accounts zijn op uitnodiging van het Axiomath-team."),
       h("a", { class: "knop", href: "#/aanmelden" }, "Aanmelden"))
@@ -970,6 +992,7 @@ async function toonLezer(hash, q, klas = null) {
   docBelofte.catch(() => melding("Deze PDF kon niet laden.", true));
   let alle = alle0;
   const b = d.boeken.find((x) => x.sleutel === v.sleutel);
+  if (!b && !klas && andereApp(v.sleutel)) return;
   api("POST", "bezoek/lees", { versie: hash, klas: klas?.token }).catch(() => {});  // bezoekersteller, zie lib.php: nooit per klas
   document.body.classList.add("lezend");
 
@@ -1321,7 +1344,7 @@ async function toonLezer(hash, q, klas = null) {
 // --- mijn feedback -----------------------------------------------------------------------------
 async function toonMijn() {
   await boeken();
-  let alle = await api("GET", "feedback?van=ik"), filter = "alle";
+  let alle = (await api("GET", "feedback?van=ik")).filter((f) => !VAK || vakVan(f.sleutel) === VAK), filter = "alle";
   const lijst = h("div", { class: "lijst" });
   const teken = () => {
     const rs = alle.filter((f) => filter === "alle" || (filter === "open" ? ["nieuw", "behandeling"].includes(f.status) : !["nieuw", "behandeling"].includes(f.status)));
@@ -1880,7 +1903,7 @@ async function beheerFeedback(d) {
   let sorteer = "verwerk", rijen = [];
   const sel = (naam, opties) => h("select", { "aria-label": naam, onchange: (e) => { filters[naam] = e.target.value; laad(); } },
     opties.map(([k, l]) => h("option", { value: k, selected: filters[naam] === k }, l)));
-  const boekSel = sel("sleutel", [["", "Alle handboeken"], ...d.boeken.map((b) => [b.sleutel, `${pakketKort(b)} · ${b.titel}`])]);
+  const boekSel = sel("sleutel", [["", "Alle handboeken"], ...d.boeken.map((b) => [b.sleutel, `${pakketKort(b)} · ${b.titel}`]), ...vakTitels()]);
   const balk = h("div", { class: "balk" },
     sel("status", [["open", "Open (nieuw + goedgekeurd)"], ["", "Alle statussen"], ...Object.entries(S.menu.statussen)]),
     sel("pakket", [["", "Alle pakketten"], ...d.pakketten.map((p) => [p.id, `Pakket ${pakketKort(p)}`])]),
@@ -1897,7 +1920,7 @@ async function beheerFeedback(d) {
     e.preventDefault(); const p = new URLSearchParams({ formaat, ...Object.fromEntries(Object.entries(filters).filter(([, w]) => w)) });
     location.href = apiUrl(`beheer/export?${p}`);
   } }, icoon("download"), formaat === "md" ? "Markdown (zonder namen)" : "CSV voor Excel");
-  const volgorde = d.boeken.map((b) => b.sleutel);
+  const volgorde = [...d.boeken.map((b) => b.sleutel), ...vakTitels().map(([k]) => k)];
   const ernstOrde = { dringend: 0, belangrijk: 1, klein: 2 };
   function teken() {
     let rs = [...rijen];
@@ -1942,7 +1965,7 @@ async function beheerLogboek(d) {
   await laad();
   const exp = h("a", { class: "knop licht klein", href: "#", onclick: (e) => { e.preventDefault(); location.href = apiUrl(`beheer/logboek?formaat=md&max=5000`); } }, icoon("download"), "Hele logboek als Markdown");
   return [h("p", {}, "Elke stap van elke opmerking, nooit gewist: ingediend, goed- of afgekeurd, verwerkt, antwoorden en verwijderingen, met wie en wanneer. Zo zie je wat er beslist werd voor je iets aanpast."),
-    h("div", { class: "balk" }, sel("sleutel", [["", "Alle handboeken"], ...d.boeken.map((b) => [b.sleutel, `${pakketKort(b)} · ${b.titel}`])]),
+    h("div", { class: "balk" }, sel("sleutel", [["", "Alle handboeken"], ...d.boeken.map((b) => [b.sleutel, `${pakketKort(b)} · ${b.titel}`]), ...vakTitels()]),
       sel("actie", [["", "Elke stap"], ["ingediend", "Ingediend"], ["status", "Goed-/afgekeurd/verwerkt"], ["reactie", "Antwoorden"], ["bewerkt", "Bewerkt"], ["notitie", "Notities"], ["verwijderd", "Verwijderd"], ["verplaatst", "Verplaatst naar een nieuwe versie"]]),
       h("input", { type: "search", placeholder: "Zoek", onchange: (e) => { filters.zoek = e.target.value; laad(); } }), exp), tel, lijst];
 }
@@ -1966,7 +1989,7 @@ async function beheerOverzicht(d) {
     return h("tr", {}, h("td", {}, h("a", { href: `#/beheer/feedback?sleutel=${encodeURIComponent(k)}&status=open` }, titel)),
       h("td", { class: "getal" }, h("b", {}, p.open)), h("td", { class: "getal" }, p.dringend || ""), gebruikt.map((s) => cel(p.soort[s], s)), h("td", { class: "getal zacht" }, p.af));
   };
-  const rijen = [rij("", "Algemeen"), ...d.boeken.map((b) => rij(b.sleutel, `${pakketKort(b)} · ${b.titel}`))].filter(Boolean);
+  const rijen = [rij("", "Algemeen"), ...d.boeken.map((b) => rij(b.sleutel, `${pakketKort(b)} · ${b.titel}`)), ...vakTitels().map(([k, t]) => rij(k, t))].filter(Boolean);
   if (!rijen.length) return h("p", { class: "leeg" }, "Nog geen feedback.");
   return [h("p", { class: "zacht", style: { marginBottom: "12px" } }, "Open feedback per handboek en per soort. Klik op een handboek om die feedback te zien."),
     h("div", { class: "tabel-houder" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Handboek"), h("th", { class: "getal" }, "Open"), h("th", { class: "getal" }, "Dringend"),
@@ -1978,7 +2001,7 @@ async function beheerBezoekers(bk) {
   const sv = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...kids); return e; };
   const bereik = h("select", { style: { width: "auto" } }, [[30, "Laatste 30 dagen"], [90, "Laatste 90 dagen"], [365, "Laatste jaar"]].map(([v, l]) => h("option", { value: v }, l)));
   const plek = h("div", {});
-  const titelVan = (k) => { const b = bk.boeken.find((x) => x.sleutel === k); return b ? `${pakketKort(b)} · ${b.titel}` : k; };
+  const titelVan = (k) => { const b = bk.boeken.find((x) => x.sleutel === k); return b ? `${pakketKort(b)} · ${b.titel}` : boekTitel(k); };
   const dag = (s) => new Date(s + "T12:00:00").toLocaleDateString("nl-BE", { day: "numeric", month: "short" });
   async function laad() {
     const d = await api("GET", `beheer/bezoekers?dagen=${bereik.value}`);
@@ -2841,6 +2864,7 @@ async function route() {
   const q = new URLSearchParams(query || "");
   const delen = pad.split("/").filter(Boolean);
   try {
+    if (VAK && await routeVak(delen, q)) return;
     if (delen[0] === "aanmelden" || (!S.ik && ["mijn", "algemeen", "beheer", "klassen"].includes(delen[0]))) toonWelkom();
     else if (delen[0] === "klas" && delen[1]) await toonKlas(delen[1], delen[2] === "lees" ? delen[3] : null, q);
     else if (delen[0] === "klassen" && delen[1]) await toonKlasBewerk(delen[1]);
