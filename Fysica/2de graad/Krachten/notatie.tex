@@ -60,3 +60,23 @@
   \node[right,inner sep=3pt,font=\scriptsize] at (#1+#3,#2) {#4};}
 % Een aangrijpingspunt
 \newcommand{\punt}[2]{\fill[inkt] (#1,#2) circle (1.7pt);}
+
+%----------------------------------------------------------------------------------------
+% HOOFDSTUK 2: GEWICHT, VEREN EN GRAFIEKEN
+%----------------------------------------------------------------------------------------
+% Het gewicht heeft de index gew: \gr{\gew}. Niet de letter G: die staat in Vectoren (wiskunde) voor de zwaartekracht.
+\newcommand{\gew}{gew}
+% Grafiek met een rooster vanaf de oorsprong: \assen{xstap}{xmax}{ystap}{ymax}{naam x-as}{naam y-as}. Zet de schaal met x=... en y=...
+\newcommand{\assen}[6]{%
+  \draw[black!16,line width=.3pt,xstep=#1,ystep=#3] (0,0) grid (#2,#4);
+  \draw[->,grijs] (0,0) -- ({#2+.5*#1},0) node[right,inner sep=2pt,text=black] {#5};
+  \draw[->,grijs] (0,0) -- (0,{#4+.5*#3}) node[above,inner sep=2pt,text=black] {#6};}
+% Getallen bij de assen, telkens plaats/tekst: \bijx{.2/{0,2},.4/{0,4}} en \bijy{2/2,4/4}
+\newcommand{\bijx}[1]{\foreach \t/\l in {#1}{\node[below,inner sep=2.5pt] at (\t,0) {$\l$};}}
+\newcommand{\bijy}[1]{\foreach \t/\l in {#1}{\node[left,inner sep=2.5pt] at (0,\t) {$\l$};}}
+% Meetpunten: \metingen{.2/2.0,.4/3.9}. De rechte erdoor krijgt de stijl verband, een aflezing de stijl aflees
+\newcommand{\metingen}[2][accent]{\foreach \a/\b in {#2}{\fill[#1] (\a,\b) circle (2.1pt);}}
+\tikzset{verband/.style={accent,line width=1.1pt},tweedeverband/.style={inkt,line width=1.1pt,densely dashed},
+  aflees/.style={inkt,line width=.7pt,densely dotted}}
+% Een veer in een schets: \veertje{x}{bovenkant}{onderkant}
+\newcommand{\veertje}[3]{\draw[inkt,line width=.8pt] (#1,#2) -- (#1,{#2-.12}) plot[domain=0:2700,samples=160] ({#1+.15*sin(\x)},{#2-.12-(#2-#3-.24)*\x/2700}) -- (#1,{#3+.12}) -- (#1,#3);}
