@@ -24,6 +24,14 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
+def gekozen(graad, naam):
+    """De hoofdstukken die minstens één handboek van de cursus kiest (\\hoofdstuk{nr}{bestand} in handboek.tex)."""
+    uit = set()
+    for f in (REPO / "Handboeken" / f"{graad}de graad").glob(f"**/{naam}/handboek.tex"):
+        uit |= set(re.findall(r"^[^%\n]*\\hoofdstuk\{\d+\}\{([^}]+)\}", f.read_text(encoding="utf-8"), re.M))
+    return uit
+
+
 def cursussen():
     """Elke cursus met haar map, hoofdstukken, pakketten (nummers binnen de graad) en stadia (voortgang.yaml)."""
     stand = {}
@@ -37,7 +45,9 @@ def cursussen():
     for graad in (2, 3):
         for m in sorted((REPO / "Handboeken" / f"{graad}de graad" / "cursussen").iterdir()):
             if (m / "hoofdstukken").is_dir():
-                uit.append({"graad": graad, "naam": m.name, "map": m, "hoofdstukken": sorted((m / "hoofdstukken").glob("*.tex")),
+                kies = gekozen(graad, m.name)
+                uit.append({"graad": graad, "naam": m.name, "map": m,
+                            "hoofdstukken": [h for h in sorted((m / "hoofdstukken").glob("*.tex")) if h.stem in kies],
                             **stand.get((graad, m.name), {"pakketten": set(), "stadia": set()})})
     return uit
 
