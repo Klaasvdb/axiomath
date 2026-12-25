@@ -1,8 +1,144 @@
 """Doorloop in Edge met Playwright, voor test.py --browser. Schermafbeeldingen komen in test/uit/ (niet in git).
 PDF.js komt van cdnjs: deze test heeft internet nodig."""
+import re
+from datetime import date
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+
+def go_voorkant(dl):
+    """Heeft de gedownloade PDF de voorkant van GO!? (Zonder pymupdf: alleen de bestandsnaam.)"""
+    try:
+        import pymupdf
+    except ImportError:
+        return dl.value.suggested_filename.endswith("(GO!).pdf"), dl.value.suggested_filename
+    with pymupdf.open(dl.value.path()) as doc:
+        tekst = doc[0].get_text()
+    return "Richtingen met wiskunde voor economie" in tekst, tekst[-200:]
+
+
+def klassen(nieuw, l, url, uit, check):
+    """Mijn klassen en de klaslink. l: de leerkracht, al aangemeld. De leerling (x) zit op een gsm, zonder account."""
+    boeken = l.evaluate("fetch('/api/index.php?r=boeken').then(r => r.json()).then(d => d.boeken.map(b => [b.sleutel, b.titel, b.edities.map(e => e.editie)]))")
+    c = next(b for b in boeken if b[0].endswith("2/Analyse/Integralen"))  # de PDF met de voorkant van GO!
+    a, b = [x for x in boeken if {"handboek", "oplossingen", "uitwerkingen"} <= set(x[2]) and x != c][:2]
+    A, B, C = a[0], b[0], c[0]
+    straks = date(date.today().year + 1, 12, 31).isoformat()
+    rijen, kaart = l.locator(".rek-lijst > li"), l.locator(".klas-kaart").first
+    volgorde = lambda: rijen.evaluate_all("l => l.map(x => x.dataset.sleutel)")
+    datum = rijen.nth(0).locator(".rek-editie:has([data-editie=oplossingen]) input[type=date]")
+    knop = lambda tekst: kaart.locator(f".klas-acties button:has-text('{tekst}')")
+    past = lambda pg: pg.evaluate("document.documentElement.scrollWidth") <= 390
+    l.on("dialog", lambda d: d.accept())  # de vragen bij Nieuwe link en Wis
+
+    # een klas maken: naam, koepel en het rek
+    l.goto(url + "/#/klassen")
+    l.wait_for_selector(".klassen .leeg")
+    l.click("a:has-text('Nieuwe klas')")
+    l.fill(".klas-form input[type=text]", "5B wiskunde")
+    l.select_option(".klas-form label:has-text('Koepel') select", "GO")
+    for sleutel in (A, B, C):
+        l.select_option("select[aria-label=Handboek]", sleutel)
+        l.click(".rek-toevoegen button")
+    aan = l.locator(".rek-lijst input[data-editie]:checked").evaluate_all("l => l.map(x => x.dataset.editie)")
+    check("browser: een nieuw boek in het rek heeft alleen het handboek aan", aan == ["handboek"] * 3, aan)
+    check("browser: de leerkrachtenversie is niet te kiezen", l.locator("[data-editie=leerkracht]").count() == 0)
+    greep, doel = rijen.nth(2).locator(".greep").bounding_box(), rijen.nth(0).bounding_box()
+    l.mouse.move(greep["x"] + 16, greep["y"] + 16)
+    l.mouse.down()
+    l.mouse.move(greep["x"] + 16, doel["y"] + 5, steps=10)
+    l.mouse.up()
+    check("browser: het rek slepen aan de greep", volgorde() == [C, A, B], volgorde())
+    rijen.nth(0).locator(".greep").focus()
+    l.keyboard.press("ArrowDown")
+    check("browser: het rek met de pijltjes", volgorde() == [A, C, B], volgorde())
+    rijen.nth(2).locator("button[aria-label='Hoger in het rek']").click()
+    check("browser: het rek met de knop omhoog", volgorde() == [A, B, C], volgorde())
+    rijen.nth(0).locator("[data-editie=oplossingen]").check()
+    datum.fill(straks)
+    rijen.nth(1).locator("[data-editie=uitwerkingen]").check()
+    l.screenshot(path=uit / "09b-klas-rek.png", full_page=True)
+    l.click("button:has-text('Maak de klas')")
+    kaart.wait_for()
+    link = kaart.locator("input").input_value()
+    check("browser: klas gemaakt, actief en met een lange link", "Actief tot 1 sep" in kaart.inner_text()
+          and re.fullmatch(re.escape(url) + r"/#/klas/[0-9a-f]{32}", link), (kaart.inner_text(), link))
+    l.evaluate("navigator.clipboard.writeText = async (t) => { window.gekopieerd = t; }")  # niet het echte klembord
+    kaart.locator(".klas-link button").click()
+    check("browser: klaslink kopieren", l.evaluate("window.gekopieerd") == link)
+
+    # de leerling, op een gsm en zonder account
+    cx, x = nieuw(negeer="404", viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    x.goto(link)
+    x.wait_for_selector(".klas-rek")
+    boek, tekst = x.locator(".klas-boek"), x.locator("body").inner_text()
+    check("browser: leerling ziet de klas en het rek in volgorde", x.locator("h1").inner_text() == "5B wiskunde"
+          and boek.locator("h2").all_inner_texts() == [a[1], b[1], c[1]], tekst[:300])
+    check("browser: leerling ziet een editie met een slotje tot de datum", boek.nth(0).locator(".editie.dicht").count() == 1
+          and f"opent op 31 december {straks[:4]}" in boek.nth(0).inner_text(), boek.nth(0).inner_text())
+    check("browser: leerling ziet niets over de leerkracht en krijgt geen koekjes",
+          "An Leerkracht" not in tekst and "voorbeeld.be" not in tekst and cx.cookies() == [], cx.cookies())
+    check("browser: klaslink zonder horizontaal scrollen op gsm", past(x))
+    x.screenshot(path=uit / "09c-leerling-klas.png", full_page=True)
+    open_edities = boek.nth(1).locator(".editie b").all_inner_texts()
+    boek.nth(1).locator("a:has-text('Lees')").last.click()
+    x.wait_for_selector(".blad canvas.geladen", timeout=30000)
+    keuze = x.locator("select[aria-label=Editie] option").all_inner_texts()
+    check("browser: leerling leest zonder markeerstift, alleen de open edities", len(open_edities) == 2 and keuze == open_edities
+          and x.locator("button.markeer").count() == 0, (open_edities, keuze))
+    x.screenshot(path=uit / "09d-leerling-lezer.png")
+    x.click("a[aria-label='Terug naar de klas']")
+    x.wait_for_selector(".klas-rek")
+    with x.expect_download(timeout=90000) as dl:
+        boek.nth(2).locator("button[aria-label^=Download]").first.click()
+    check("browser: PDF via de klaslink met de voorkant van GO!", *go_voorkant(dl))
+
+    # uitzetten, activeren en een nieuwe link
+    def leerling(adres, klasse):
+        x.goto("about:blank")
+        x.goto(adres)
+        x.wait_for_selector(".klas-rek, .klas-weg")
+        return x.locator(klasse).count() == 1
+    knop("Zet uit").click()
+    kaart.locator(".klas-uit").wait_for()
+    check("browser: klas uitgezet, de link werkt niet", leerling(link, ".klas-weg"))
+    x.screenshot(path=uit / "09e-leerling-uit.png")
+    knop("Activeer").click()
+    kaart.locator(".klas-aan").wait_for()
+    check("browser: klas weer actief", leerling(link, ".klas-rek"))
+    knop("Nieuwe link").click()
+    l.wait_for_function("oud => document.querySelector('.klas-kaart input').value !== oud", arg=link)
+    oud, link = link, kaart.locator("input").input_value()
+    check("browser: nieuwe link, de oude werkt niet meer", leerling(oud, ".klas-weg") and leerling(link, ".klas-rek"))
+
+    # bewerken: naam, datum weg en een boek uit het rek
+    kaart.locator("a:has-text('Bewerk')").click()
+    rijen.nth(2).wait_for()
+    check("browser: bewerken toont het rek en de datum", volgorde() == [A, B, C] and datum.input_value() == straks, volgorde())
+    l.set_viewport_size({"width": 390, "height": 844})
+    check("browser: klas bewerken zonder horizontaal scrollen op gsm", past(l))
+    l.screenshot(path=uit / "09f-klas-bewerken-gsm.png", full_page=True)
+    l.set_viewport_size({"width": 1400, "height": 900})
+    l.fill(".klas-form input[type=text]", "5B gevorderd")
+    datum.fill("")
+    rijen.nth(2).locator("button[aria-label$='uit het rek halen']").click()
+    check("browser: een boek uit het rek is weer te kiezen", l.locator(f"select[aria-label=Handboek] option[value='{C}']").count() == 1)
+    l.click("button:has-text('Bewaar')")
+    kaart.wait_for()
+    check("browser: leerling ziet de wijziging", leerling(link, ".klas-rek") and x.locator("h1").inner_text() == "5B gevorderd"
+          and boek.count() == 2 and boek.nth(0).locator(".editie:not(.dicht)").count() == 2, x.locator("body").inner_text()[:300])
+    cx.close()
+
+    # een kopie heeft een eigen link; daarna wissen
+    knop("Kopieer de klas").click()
+    l.wait_for_function("document.querySelectorAll('.klas-kaart').length === 2")
+    links = l.locator(".klas-kaart input").evaluate_all("l => l.map(x => x.value)")
+    check("browser: kopie van de klas met een eigen link", link in links and len(set(links)) == 2, links)
+    l.screenshot(path=uit / "09g-klassen.png", full_page=True)
+    knop("Wis").click()
+    l.wait_for_function("document.querySelectorAll('.klas-kaart').length === 1")
+    check("browser: klas gewist", l.locator(".klas-kaart").count() == 1)
 
 
 def doorloop(url, startcode, uit: Path):
@@ -16,11 +152,12 @@ def doorloop(url, startcode, uit: Path):
     with sync_playwright() as p:
         br = p.chromium.launch(channel="msedge")
 
-        def nieuw(**kw):
-            c = br.new_context(viewport={"width": 1400, "height": 900}, **kw)
+        def nieuw(negeer=None, **kw):
+            """negeer: een consolefout die erbij hoort, zoals de 404 van een klaslink die niet meer werkt."""
+            c = br.new_context(**{"viewport": {"width": 1400, "height": 900}, **kw})
             pg = c.new_page()
             pg.on("pageerror", lambda e: fouten.append(str(e)))
-            pg.on("console", lambda m: m.type == "error" and fouten.append(m.text))
+            pg.on("console", lambda m: m.type == "error" and not (negeer and negeer in m.text) and fouten.append(m.text))
             return c, pg
 
         # zonder account: de boekenkast en het handboek lezen, geen feedback
@@ -32,7 +169,9 @@ def doorloop(url, startcode, uit: Path):
         check("browser: zonder account de boekenkast", g.locator(".boek img").count() > 20)
         g.click("a.boek:has(img) >> nth=0")
         g.wait_for_selector(".boekkop")
-        check("browser: zonder account alleen het handboek", g.locator(".editie").count() == 1 and g.locator(".fb, textarea").count() == 0)
+        edities = g.locator(".editie b").all_inner_texts()
+        check("browser: zonder account alleen het handboek en de oefenbundel", edities[0] == "Handboek"
+              and all(e.startswith("Oefenbundel") for e in edities[1:]) and g.locator(".fb, textarea").count() == 0, edities)
         g.screenshot(path=uit / "00-gast-boek.png")
         g.click("a:has-text('Lees') >> nth=0")
         g.wait_for_selector(".blad canvas.geladen", timeout=30000)
@@ -83,30 +222,24 @@ def doorloop(url, startcode, uit: Path):
         check("browser: richtingen volgens GO! op het boek", "Grieks-Latijn" in g.locator(".gegevens").inner_text())
         with g.expect_download(timeout=90000) as dl:
             g.click(".editie button:has-text('PDF')")
-        try:
-            import pymupdf
-            with pymupdf.open(dl.value.path()) as doc:
-                tekst = doc[0].get_text()
-            check("browser: PDF met de voorkant van GO!", "Richtingen met wiskunde voor economie" in tekst, tekst[-200:])
-        except ImportError:
-            check("browser: PDF met de voorkant van GO!", dl.value.suggested_filename.endswith("(GO!).pdf"), dl.value.suggested_filename)
+        check("browser: PDF met de voorkant van GO!", *go_voorkant(dl))
         g.screenshot(path=uit / "00-gast-go-boek.png")
-        # dubbele finaliteit en arbeidsmarkt: een D/A-richting (KOV) en het handboek op aanvraag
+        # dubbele finaliteit en arbeidsmarkt: een D/A-richting (KOV) en het handboek van A
         g.goto(url + "/#/")
         g.wait_for_selector(".koepel-rij")
         g.click(".koepel-rij button:has-text('Katholiek')")
         g.select_option(".richting-keuze", "3|Bouwtechnieken")
         g.wait_for_selector("h2:has-text('Verplichte handboeken')")
-        check("browser: D/A Bouwtechnieken met de 7 handboeken van pakket 6",
-              g.locator(".kast a.boek[href*='6%2F']").count() == 7 and "dubbele finaliteit" in g.locator(".pakket-sub").first.inner_text())
+        check("browser: D/A Bouwtechnieken met de 7 verplichte handboeken van pakket 6",
+              g.locator(".pakket:has(h2:has-text('Verplichte handboeken')) a.boek[href*='6%2F']").count() == 7 and "dubbele finaliteit" in g.locator(".pakket-sub").first.inner_text())
         g.screenshot(path=uit / "00-gast-da-richting.png", full_page=True)
         g.click("button:has-text('Toon weer alles')")
         g.click(".chips button:has-text('2de graad')")
         g.click(".fin-rij button:has-text('Arbeidsmarktfinaliteit')")
-        g.wait_for_selector(".interesse")
-        check("browser: arbeidsmarkt op aanvraag, met de vraag om interesse",
-              g.locator(".pakket").count() == 1 and g.locator(".interesse").count() == 1)
-        g.screenshot(path=uit / "00-gast-a-interesse.png", full_page=True)
+        g.wait_for_function("document.querySelectorAll('.pakket').length === 1")
+        check("browser: arbeidsmarkt met Wiskunde in de praktijk", [x.split("%2F")[-1] for x in g.locator(".pakket a.boek").evaluate_all(
+              "l => l.map(x => x.getAttribute('href'))")] == ["Wiskunde%20in%20de%20praktijk"])
+        g.screenshot(path=uit / "00-gast-a.png", full_page=True)
         g.click(".fin-rij button:has-text('Alle finaliteiten')")
         g.click(".chips button:has-text('Alle graden')")
         cg.close()
@@ -144,9 +277,10 @@ def doorloop(url, startcode, uit: Path):
         check("browser: uitnodigingscode gemaakt", len(code) == 14, code)
         b.fill("input[placeholder^='Voor wie']", "Ingmar")
         b.click("button:has-text('Maak sleutel')")
-        b.wait_for_selector("dialog[open] code")
-        sl = b.locator("dialog[open] code").last.inner_text()
-        check("browser: sleutel voor Claude", sl.startswith("axm-"), sl)
+        b.wait_for_selector("dialog[open] .sleutel-bericht")
+        bericht = b.locator("dialog[open] .sleutel-bericht").input_value()
+        check("browser: sleutel voor Claude, in een bericht met alle uitleg", bericht.startswith("Dag Ingmar")
+              and re.search(r"^axm-[0-9a-f]{48}$", bericht, re.M) and "#/meewerken" in bericht, bericht[:60])
         b.screenshot(path=uit / "02b-sleutel.png")
         b.click("dialog[open] button:has-text('Sluit')")
         b.wait_for_selector("button:has-text('Intrekken')")
@@ -316,6 +450,9 @@ def doorloop(url, startcode, uit: Path):
         l.goto(url + "/#/mijn")
         l.wait_for_selector(".reactie.team")
         check("browser: leerkracht ziet het antwoord", True)
+        klassen(nieuw, l, url, uit, check)
+        l.goto(url + "/#/mijn")
+        l.wait_for_selector(".reactie.team")
         l.emulate_media(color_scheme="dark")
         l.screenshot(path=uit / "09-mijn-donker.png", full_page=True)
 
