@@ -7,6 +7,7 @@ Wat er gebeurt:
   app/lib.php, app/.htaccess          de serverlogica, BUITEN public_html
   app/reservekopie.php                de reservekopie van de databank, elke nacht via cron (één keer klaargezet)
   app/boeken.json, app/laatste.json   de handboeken en de jongste versie van elke editie
+  app/vakken.json                     de handboeken fysica en chemie (vakken.py)
   app/verwerkt.json                   wat uit de feedback verwerkt is, per versie (de kaders Verwerkt in de lezer)
   app/werkplan.json                   de grote TODO's uit TODO.md (Beheer → Werkplan)
   app/taken.json                      de taakjes bij die TODO's (taken.yaml)
@@ -14,6 +15,7 @@ Wat er gebeurt:
   app/versies/<h>.pdf en <h>.json     alleen de versies die nog niet online staan (een versie verandert nooit)
   app/config.php                      alleen de eerste keer, of met --config
   public_html/                        de app (index.html, app.js, plannen.js, app.css), lettertypes, logo, hand.webp (Over), voorkanten, api/index.php
+  public_html/fysica/, chemie/        de apps van die vakken (vakken.py), telkens helemaal; vak.js en vak.css staan ernaast
   public_html/voorbeeld/integralen/   de voorbeeldcursus uit Website/ (maak.py kopieert ze), telkens helemaal
   daarna herplaats.py                 de open feedback naar de nieuwe versies, met een uitsnede van de oude plek
                                       (public_html/uitsneden/); zonder sleutel voor Claude alleen een melding
@@ -254,6 +256,8 @@ def main():
         upload(SERVER / "app" / "laatste.json", "app")  # pas na de versies: leerkrachten zien de nieuwe edities nu
         if (SERVER / "app" / "verwerkt.json").exists():
             upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
+    if (SERVER / "app" / "vakken.json").exists():
+        upload(SERVER / "app" / "vakken.json", "app")  # fysica en chemie; hun PDF's gaan mee met de versies
     if (SERVER / "app" / "werkplan.json").exists():
         upload(SERVER / "app" / "werkplan.json", "app")  # de grote TODO's (Beheer → Werkplan)
     if (SERVER / "app" / "taken.json").exists():
@@ -278,16 +282,19 @@ def main():
                 upload(f, f"public_html/lib/{m.name}")
     map_maken(f"{DOMEIN}/public_html", ".well-known")
     upload(SERVER / "public_html" / ".well-known" / "security.txt", "public_html/.well-known")
-    print("voorbeeldcursus")
-    voorbeeld = SERVER / "public_html" / "voorbeeld"
-    map_maken(f"{DOMEIN}/public_html", "voorbeeld")
-    for m in sorted(p for p in voorbeeld.rglob("*") if p.is_dir()):
-        rel = m.relative_to(SERVER / "public_html").as_posix()
-        map_maken(f"{DOMEIN}/public_html/{rel.rpartition('/')[0]}", m.name)
-    for f in sorted(p for p in voorbeeld.rglob("*") if p.is_file()):
-        upload(f, "public_html/" + f.parent.relative_to(SERVER / "public_html").as_posix())
+    for map_, wat in [("voorbeeld", "voorbeeldcursus"), ("fysica", "fysica"), ("chemie", "chemie")]:
+        bron = SERVER / "public_html" / map_
+        if not bron.is_dir():
+            continue
+        print(wat)
+        map_maken(f"{DOMEIN}/public_html", map_)
+        for m in sorted(p for p in bron.rglob("*") if p.is_dir()):
+            rel = m.relative_to(SERVER / "public_html").as_posix()
+            map_maken(f"{DOMEIN}/public_html/{rel.rpartition('/')[0]}", m.name)
+        for f in sorted(p for p in bron.rglob("*") if p.is_file()):
+            upload(f, "public_html/" + f.parent.relative_to(SERVER / "public_html").as_posix())
     for naam in ["logo.svg", "icoon.svg", "icoon-180.png", "icoon-192.png", "icoon-512.png", "icoon-maskeerbaar-512.png",
-                 "kunst.jpg", "hand.webp", "og-image.jpg", "manifest.webmanifest", "app.css", "plannen.js", "app.js", "sw.js", ".htaccess", "index.html"]:
+                 "kunst.jpg", "hand.webp", "og-image.jpg", "manifest.webmanifest", "app.css", "vak.css", "plannen.js", "vak.js", "app.js", "sw.js", ".htaccess", "index.html"]:
         upload(SERVER / "public_html" / naam, "public_html")
 
     # De open feedback verhuist mee naar de nieuwe versies (pas nu: de server moet ze kennen). Zonder sleutel: melden.

@@ -66,4 +66,4 @@ Voor wie een taakje `fysica-boek-...` neemt. **Het voorbeeld is `Fysica/2de graa
 
 - `Opmaak/doelen.py` kent alleen de leerplannen wiskunde: de leerkrachtenversie voor GO! toont voorlopig de nummers van KOV.
 - `Opmaak/controleer-bank.py` kijkt eenheden niet na. Een antwoord van 50 cm waar 0,50 m staat, telt online nu als fout.
-- De leerkrachtensite en `voortgang.yaml` kennen alleen `Handboeken/`.
+- `voortgang.yaml` kent alleen `Handboeken/`. De site leest de stand van fysica en chemie uit `indeling.yaml` en `handboek.tex`.

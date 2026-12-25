@@ -6,6 +6,7 @@
 
    Wat maak.py hier zet (en uitrol.py online):
      boeken.json        de pakketten, de handboeken en hun status (uit maak-voorkanten.py en voortgang.yaml)
+     vakken.json        de handboeken en richtingen van fysica en chemie (vakken.py), voor /fysica/ en /chemie/
      laatste.json       per handboek en per editie de jongste versie
      versies/<h>.pdf    elke PDF als vaste versie (h = begin van de SHA-256), met versies/<h>.json ernaast
                         (aantal pagina's, paginamaten, inhoudstafel). Een versie wordt nooit overschreven:
@@ -250,8 +251,16 @@ function boekdata() {
   if ($b === null) $b = json_bestand('boeken.json') ?? fout('De site is nog niet gebouwd: boeken.json ontbreekt (maak.py).', 500);
   return $b;
 }
+/* De handboeken fysica en chemie (vakken.py), voor /fysica/ en /chemie/: {vak: zoals boeken.json}. Apart van boeken.json,
+   zodat de kast, de klassen en de cijfers van wiskunde alleen wiskunde tellen. */
+function vakdata() {
+  static $v = null;
+  if ($v === null) $v = json_bestand('vakken.json') ?? [];
+  return $v;
+}
 function boek($sleutel) {
   foreach (boekdata()['boeken'] as $b) if ($b['sleutel'] === $sleutel) return $b;
+  foreach (vakdata() as $v) foreach ($v['boeken'] as $b) if ($b['sleutel'] === $sleutel) return $b;
   return null;
 }
 function laatste() {
@@ -401,6 +410,7 @@ function oudere_versie($r) {
 
 function titel_van($sleutel) {
   $b = boek($sleutel);
+  if (isset($b['vak'])) return "{$b['titel']} (" . vakdata()[$b['vak']]['naam'] . ", {$b['graad']}de graad)";
   return $b ? "{$b['titel']} ({$b['graad']}de graad, pakket {$b['pakketnr']})" : ($sleutel ?: 'Algemeen');
 }
 
@@ -501,7 +511,8 @@ function route() {
   // zonder aanmelden
   if ("$m $pad" === 'GET menu') antwoord(['soorten' => SOORTEN, 'soorten_algemeen' => SOORTEN_ALGEMEEN, 'ernst' => ERNST,
                                            'statussen' => STATUSSEN, 'edities' => EDITIES, 'klas_edities' => KLAS_EDITIES, 'contact' => cfg()['contact'] ?? null,
-                                           'verantwoordelijke' => cfg()['verantwoordelijke'] ?? null]);
+                                           'verantwoordelijke' => cfg()['verantwoordelijke'] ?? null,
+                                           'vakken' => (object)array_map(fn($v) => ['naam' => $v['naam'], 'titels' => array_column($v['boeken'], 'titel', 'sleutel')], vakdata())]);
   if ("$m $pad" === 'POST bezoek') bezoek();
   if ("$m $pad" === 'POST bezoek/lees') bezoek_boek(ik());
   if ("$m $pad" === 'POST aanmelden') aanmelden();
@@ -519,7 +530,8 @@ function route() {
 
   // Zonder account: de boekenkast en de publieke edities, handboek en oefenbundel (lezen en downloaden). De andere
   // edities (leerkrachtenversie, zelfstudie, oplossingen, antwoorden van de bundel) en alle feedback alleen met een account.
-  if ("$m $pad" === 'GET boeken') boeken($ik);
+  if ("$m $pad" === 'GET boeken') boeken($ik, boekdata());
+  if ($m === 'GET' && $delen[0] === 'vak' && count($delen) === 2) boeken($ik, vakdata()[$delen[1]] ?? fout('Onbekend vak.', 404));
   if ("$m $pad" === 'GET meelezers') meelezers();  // alleen aantallen per handboek, voor Over
   if ($m === 'GET' && $delen[0] === 'versie' && count($delen) === 2) {
     $v = versie($delen[1], $ik);
@@ -714,8 +726,7 @@ function herstel_vraag() {
 }
 
 /* Zonder account: alleen de publieke edities (handboek en oefenbundel) en geen tellingen van de feedback ('feedback' => null). */
-function boeken($ik) {
-  $bd = boekdata();
+function boeken($ik, $bd) {
   $tel = [];
   if ($ik) foreach (q("SELECT sleutel, COUNT(*) AS totaal, SUM(status IN ('nieuw','behandeling')) AS open, SUM(gebruiker = ?) AS mijn
               FROM feedback WHERE sleutel IS NOT NULL GROUP BY sleutel", [$ik['id']]) as $r) {

@@ -7,6 +7,7 @@ Leest:
   - de PDF's die Opmaak/maak-pdf.py in elke cursus zet (handboek, leerkracht, zelfstudie, oplossingen).
 Schrijft:
   - server/app/boeken.json en server/app/laatste.json;
+  - server/app/vakken.json en server/public_html/fysica/ en chemie/: de apps van die vakken (vakken.py);
   - server/app/verwerkt.json: per versie wat uit de feedback verwerkt is (verwerkt.yaml van de cursus), met de plek;
   - server/app/werkplan.json: de grote TODO's uit TODO.md (Beheer → Werkplan);
   - server/app/taken.json: de taakjes bij die TODO's (taken.yaml, zie taken.py);
@@ -32,6 +33,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import studiemateriaal  # noqa: E402
 import taken  # noqa: E402
+import vakken  # noqa: E402
 
 HIER = Path(__file__).resolve().parent
 REPO = HIER.parent.parent
@@ -367,15 +369,17 @@ def main(argv=()):
     koepel_omslagen(boeken, laatste)
     schrijf_json(APP / "boeken.json", {"pakketten": pakketten, "boeken": boeken, "voortgang": voortgang,
                                        "koepels": koepels(graden or GRADEN_OP_SITE)})
+    vaste_bestanden()  # vóór de vakken: die kleuren de iconen
+    vakken.schrijf(sys.modules[__name__], laatste)
     schrijf_json(APP / "laatste.json", laatste)
     verwerkt(boeken, laatste)
     werkplan()
     taken.schrijf()
     studiemateriaal.schrijf()
-    vaste_bestanden()
     voorbeeldcursus()
-    n = sum(len(v) for v in laatste.values())
-    print(f"{len(laatste)} van de {len(boeken)} handboeken hebben een PDF ({n} edities). Klaar: server/ (uitrollen met uitrol.py).")
+    wiskunde = [laatste[b["sleutel"]] for b in boeken if b["sleutel"] in laatste]
+    n = sum(len(v) for v in wiskunde)
+    print(f"{len(wiskunde)} van de {len(boeken)} handboeken hebben een PDF ({n} edities). Klaar: server/ (uitrollen met uitrol.py).")
 
 
 if __name__ == "__main__":

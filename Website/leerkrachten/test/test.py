@@ -60,10 +60,10 @@ def statisch():
         meld("php -l " + f.relative_to(SERVER).as_posix(), r.returncode == 0, r.stdout + r.stderr)
     node = shutil.which("node")
     if node:
-        for js in ["app.js", "plannen.js", "sw.js"]:
+        for js in ["app.js", "plannen.js", "vak.js", "sw.js"]:
             r = subprocess.run([node, "--check", str(SERVER / "public_html" / js)], capture_output=True, text=True)
             meld(f"node --check {js}", r.returncode == 0, r.stderr)
-    for naam in ["boeken.json", "laatste.json", "taken.json"]:
+    for naam in ["boeken.json", "vakken.json", "laatste.json", "taken.json"]:
         meld(f"app/{naam} bestaat (maak.py)", (SERVER / "app" / naam).is_file())
     # de app op het beginscherm: het manifest en zijn iconen (maak.py), de service worker en de link in index.html
     try:
@@ -76,6 +76,31 @@ def statisch():
         meld("manifest.webmanifest en de iconen", False, e)
     index = (SERVER / "public_html" / "index.html").read_text(encoding="utf-8")
     meld("index.html linkt het manifest", 'rel="manifest" href="/manifest.webmanifest"' in index)
+    vakken_statisch()
+
+
+def vakken_statisch():
+    """De apps van fysica en chemie (vakken.py): elk een eigen webapp, en elke proef heeft al haar bestanden."""
+    import re
+    vakken = json.loads((SERVER / "app" / "vakken.json").read_text(encoding="utf-8"))
+    for vak, v in vakken.items():
+        map_ = SERVER / "public_html" / vak
+        m = json.loads((map_ / "manifest.webmanifest").read_text(encoding="utf-8"))
+        weg = [i["src"] for i in m["icons"] if not (SERVER / "public_html" / i["src"].lstrip("/")).is_file()]
+        meld(f"{vak}: een eigen app (manifest, iconen, service worker)", m["scope"] == m["id"] == f"/{vak}/" and not weg
+             and f'AXIOMATH_VAK = "{vak}"' in (map_ / "sw.js").read_text(encoding="utf-8")
+             and f'data-vak="{vak}"' in (map_ / "index.html").read_text(encoding="utf-8"), weg)
+        fout = []
+        for b in v["boeken"]:
+            for p in b["proeven"]:
+                html = (map_ / "proeven" / f"{p['id']}.html").read_text(encoding="utf-8")
+                fout += [f for f in re.findall(r'(?:src|href)="([^"]+)"', html) if not (map_ / "proeven" / f).is_file()]
+                fout += ["inline script"] if re.search(r"<script>|\son\w+=", html) else []  # de Content-Security-Policy weigert dat
+            fout += [d["url"] for d in b["dossiers"] if not (SERVER / "public_html" / d["url"].lstrip("/")).is_file()]
+        meld(f"{vak}: proeven en dossiers compleet", not fout, fout)
+        boeken = json.loads((SERVER / "app" / "boeken.json").read_text(encoding="utf-8"))["koepels"]["graden"]
+        zelfde = {g: {k: set(r) for k, r in x.items()} for g, x in boeken.items()} == {g: {k: set(r) for k, r in x.items()} for g, x in v["koepels"]["graden"].items()}
+        meld(f"{vak}: alle graden, koepels en richtingen van de site van wiskunde", zelfde)
 
 
 def vrije_poort():
@@ -208,6 +233,7 @@ def api_tests(url):
     code = d["codes"][0]
     s, d = l("POST", "registreer", {"code": code, "naam": "An Leerkracht", "email": "an@voorbeeld.be", "wachtwoord": "nog-een-wachtwoord"})
     meld("leerkracht registreert met code", s == 200, d)
+    vak_tests(b, l, x)
     s, d = x("POST", "registreer", {"code": code, "naam": "Z", "email": "z@voorbeeld.be", "wachtwoord": "lang-genoeg-ww"})
     meld("code werkt maar één keer", s == 400, d)
     s, d = l("GET", "beheer/gebruikers")
@@ -362,6 +388,34 @@ def api_tests(url):
         x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "fout"})
     s, d = x("POST", "aanmelden", {"email": "team@voorbeeld.be", "wachtwoord": "geheim-wachtwoord"})
     meld("snelheidsrem na 10 mislukte aanmeldingen", s == 429, d)
+
+
+def vak_tests(b, l, x):
+    """De apps van fysica en chemie: dezelfde regels voor edities en feedback als bij wiskunde. Ruimt de feedback weer op."""
+    s, menu = x("GET", "menu")
+    meld("vakken: in het menu", s == 200 and set(menu["vakken"]) == {"fysica", "chemie"}, menu.get("vakken"))
+    s, d = x("GET", "vak/geschiedenis")
+    meld("vakken: onbekend vak geeft 404", s == 404, d)
+    s, wis = x("GET", "boeken")
+    meld("vakken: niet tussen de boeken van wiskunde", not any(bk["sleutel"].startswith(("fysica/", "chemie/")) for bk in wis["boeken"]))
+    for vak in ("fysica", "chemie"):
+        s, gast = x("GET", f"vak/{vak}")
+        s2, ik = l("GET", f"vak/{vak}")
+        met = [bk for bk in ik["boeken"] if bk["edities"]]
+        meld(f"{vak}: zonder account alleen het handboek", s == 200 and all(e["editie"] == "handboek" for bk in gast["boeken"] for e in bk["edities"]), gast if s != 200 else "")
+        meld(f"{vak}: met account ook de leerkrachtenversie", s2 == 200 and met and all(any(e["editie"] == "leerkracht" for e in bk["edities"]) for bk in met))
+        if not met:
+            continue
+        bk = met[0]
+        leerkracht = next(e["hash"] for e in bk["edities"] if e["editie"] == "leerkracht")
+        meld(f"{vak}: leerkrachtenversie geweigerd zonder account", x("GET", f"pdf/{leerkracht}", ruw=True)[0] == 401)
+        s, pdf = x("GET", f"pdf/{bk['edities'][0]['hash']}", ruw=True)
+        meld(f"{vak}: PDF van het handboek", s == 200 and pdf[:4] == b"%PDF", pdf[:40])
+        s, f = l("POST", "feedback", {"niveau": "handboek", "sleutel": bk["sleutel"], "soort": "pluim", "ernst": "klein", "tekst": "Test van een vak."})
+        s2, md = b("GET", f"beheer/export?formaat=md&sleutel={urllib.parse.quote(bk['sleutel'])}", ruw=True)
+        meld(f"{vak}: feedback, met de naam van het vak in de export", s == 200 and s2 == 200 and f"{bk['titel']} ({vak.capitalize()}, 2de graad)" in md.decode(), (f, md[:200]))
+        s, d = l("DELETE", f"feedback/{f.get('id')}")
+        meld(f"{vak}: feedback verwijderd", s == 200, d)
 
 
 def klas_tests(url, b, l, x, bks):

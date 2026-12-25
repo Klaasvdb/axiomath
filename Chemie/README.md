@@ -17,6 +17,8 @@ Gelezen op 24 december 2026. We noemen alleen de nummers van de doelen; de tekst
 
 ## Handboeken
 
+De site ([axiomath.be/chemie](https://axiomath.be/chemie)) leest de handboeken, de hoofdstukken en de richtingen uit [indeling.yaml](indeling.yaml): pas dat bestand mee aan.
+
 Twee lesuren per week geeft volgens de regels van de [studiewijzers](../Studiewijzers/README.md) 50 lestijden per jaar, toetsen inbegrepen. De lestijden zijn een schatting.
 
 | Jaar | Handboek | Lestijden | KOV | GO! of minimumdoel |

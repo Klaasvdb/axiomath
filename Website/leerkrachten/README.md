@@ -26,6 +26,19 @@ Iedereen ziet de boekenkast en kan van elk handboek de editie **Handboek** lezen
 - **Mijn feedback**: alles wat je gaf, met de status en de antwoorden van het team. Zolang het team een opmerking nog niet oppakte, kan je ze bewerken of verwijderen.
 - **Mijn klassen** (`#/klassen`, via het accountmenu): klassen maken en een klaslink delen met je leerlingen. Zie hieronder.
 
+## Fysica en chemie: eigen apps
+
+**https://axiomath.be/fysica** en **https://axiomath.be/chemie** zijn elk een eigen webapp, met een eigen naam, icoon, kleur, manifest en service worker: je zet ze apart op je beginscherm. Ze draaien op dezelfde server en dezelfde code als de site van wiskunde: één account, dezelfde lezer, dezelfde feedback. Alleen het menu, de boekenkast en de proeven zijn anders.
+
+- **Het menu** (`vak.js`): kies de leerplannen (KOV of GO!), de graad, de finaliteit en je richting. Alle richtingen uit `Handboeken/koepels.yaml` staan erin. Is voor een richting nog niet uitgezocht welke handboeken ze nodig heeft, dan zegt de site dat. Elke richting heeft een link om te delen (`#/richting/KOV/2/Natuurwetenschappen`).
+- **De gegevens** staan in `Fysica/indeling.yaml` en `Chemie/indeling.yaml`: de handboeken, hun hoofdstukken, en welke richting ze volgt. Welke hoofdstukken al geschreven zijn, leest `vakken.py` uit `handboek.tex`.
+- **Bouwen:** `py -3.13 -P vakken.py` bouwt alleen de vakken (snel); `maak.py` doet het mee. Het schrijft `app/vakken.json` en `public_html/<vak>/` (niet in git). Bouw de PDF's eerst met `Opmaak/maak-pdf.py`.
+- **Proeven:** de pagina's in `online/` van een handboek gaan mee naar `public_html/<vak>/proeven/`, voor iedereen. In de app staan ze op `#/proeven`.
+- **Een handboek van een ander vak** opent vanzelf in zijn eigen app (`andereApp()` in `app.js`), en Over, Mijn klassen, Mijn lesopdracht en Beheer openen op de site van wiskunde.
+- **Nog niet:** handboeken fysica en chemie in een klas (Mijn klassen), voorkanten per koepel, en een link vanaf de site van wiskunde.
+- **Let op bij installeren:** `/fysica/` ligt binnen het bereik van de app van wiskunde (`/`). Wie die al installeerde, krijgt van de browser misschien geen vraag om ook Fysica te installeren. Een eigen subdomein (fysica.axiomath.be) lost dat op, maar vraagt een eigen aanmelding of een gedeeld koekje.
+- **Testen in de browser:** `test/vakken.js` (Chromium, met puppeteer-core).
+
 ## Klassen
 
 Trap 1 van de klasomgeving (`TODO.md`, "Klasomgeving en leerlinggegevens"): een klaslink, zonder accounts voor leerlingen.
@@ -127,6 +140,8 @@ Nee. De handboeken zijn vrij (CC BY-NC-SA). Wat privé moet blijven, staat niet 
 | `server/public_html/api/index.php` | de enige ingang: `api/index.php?r=<pad>`. Wijzigen gaat met POST en de kop `X-Axiomath` (tegen CSRF); PATCH en DELETE reizen mee als `X-Methode`. |
 | `server/public_html/index.html`, `app.css`, `app.js` | de app in één pagina, routering via de hash (`#/boek/<sleutel>`, `#/lees/<versie>?p=12&f=34`, `#/mijn`, `#/algemeen`, `#/beheer/<tab>`, `#/klassen`, `#/klas/<token>`). PDF.js 3.11.174 en pdf-lib staan zelf gehost in `public_html/lib/` (zie de README daar). |
 | `server/public_html/manifest.webmanifest`, `sw.js` | de site als **app op het beginscherm** van een gsm of tablet. Het manifest geeft naam, kleuren en iconen (`icoon-*.png`, die maakt `maak.py`); de service worker haalt altijd eerst het net en valt zonder verbinding terug op de app in de cache, met de melding dat ze offline is. De API en de PDF's gaan nooit door de cache. Wijzig je de lijst `SCHIL` in `sw.js`, verhoog dan `CACHE`. Op een gsm toont de boekenkast een kaartje *Axiomath als app* (wegklikbaar), en *Over* legt uit hoe het werkt: Android en Chrome/Edge vragen het zelf, op een iPhone gaat het met de deelknop van Safari. |
+| `server/public_html/vak.js`, `vak.css` | het menu, de boekenkast en de proeven van de apps fysica en chemie, en hun kleuren. `vak.js` laadt vóór `app.js`. |
+| `vakken.py` | bouwt die apps uit `Fysica/indeling.yaml` en `Chemie/indeling.yaml` |
 | `server/public_html/plannen.js` | de pagina **Plannen** (`#/plannen`, ook zonder account): toekomstige plannen met van elk een werkend voorproefje (differentiërend oefenen, interactieve theorie, automatisch nakijken met Fout? Herhaal, toetsen in versie A en B, het handboek als webpagina, de open oefeningenbank). De opgaven zijn eigen voorbeelden met willekeurige getallen. Laadt vóór `app.js` en gebruikt er `h()` en `scherm()` uit. |
 | `server/public_html/voorbeeld/integralen/` | een kopie van de voorbeeldcursus in `Website/` (niet in git; `maak.py` kopieert ze, `uitrol.py` zet ze telkens helemaal online). Pas ze aan in `Website/`. |
 | `server/public_html/.htaccess` | altijd `https://axiomath.be` zonder www, geen mapoverzichten |
