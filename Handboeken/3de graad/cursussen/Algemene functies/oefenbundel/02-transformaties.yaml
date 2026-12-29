@@ -204,6 +204,64 @@
         $(-3, 18)$
       nakijken: {getallen: [-3, 18]}
 
+- id: b2-tweedepunt
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een punt volgen
+  tags: [transformatie, punt]
+  opgave: |-
+    Een transformatie brengt het punt $(2, 6)$ van de grafiek van $f$ naar het punt $(1, 6)$ van de grafiek van $g$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel dat $g(x) = f(x - c)$. Welk getal is $c$ dan?
+      antwoord: |-
+        $c = -1$: het punt schuift $1$ naar links
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan is $g(x) = f(x - 1)$, en gaat het punt naar rechts.
+    - opgave: |-
+        Stel dat $g(x) = f(bx)$. Welk getal is $b$ dan?
+      antwoord: |-
+        $b = 2$, want $\frac22 = 1$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            De $x$-coördinaat halveert, maar binnen de haakjes werkt een factor omgekeerd: $g(1) = f(b \cdot 1)$ moet $f(2)$ zijn.
+    - opgave: |-
+        Dezelfde transformatie brengt ook $(6, -2)$ naar $(3, -2)$. Welk voorschrift heeft $g$?
+      antwoord: |-
+        $f(2x)$: beide $x$-coördinaten halveren; bij $f(x + 1)$ zou $(6, -2)$ naar $(5, -2)$ gaan
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $f(x + 1)$
+            - |-
+              $f(2x)$
+            - het kan allebei
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan gaat $(6, -2)$ naar $(5, -2)$.
+        - antwoord: 2
+          uitleg: |-
+            Met één punt kon het allebei. Kijk nu wat er met het tweede punt gebeurt.
+    - opgave: |-
+        Bij $h(x) = a f(x) + d$ gaat $(2, 6)$ naar $(2, 2)$, en $(6, -2)$ naar $(6, 6)$. Geef eerst $a$, dan $d$.
+      antwoord: |-
+        $a = -\frac12$ en $d = 5$, uit $6a + d = 2$ en $-2a + d = 6$
+      nakijken: {getallen: [-0.5, 5]}
+      fouten:
+        - antwoord: [1, -4]
+          uitleg: |-
+            Dat klopt voor het eerste punt, maar $(6, -2)$ zou dan naar $(6, -6)$ gaan.
+
 - id: b2-bijz
   soort: bundel
   niveau: 1
@@ -656,6 +714,528 @@
       antwoord: |-
         $(-3, -2)$, $(-1, 2)$, $(2, -4)$, $(4, 4)$; $\dom = [-3, 4]$; $\ber = [-4, 4]$
 
+- id: b2-oppervlakte
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Gebroken lijnen
+  sectie: 3
+  tags: [transformatie, grafiek, denkopgave]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.6cm,y=0.6cm,font=\scriptsize]
+        \fill[accent!15] (0,0) -- (2,3) -- (6,0) -- cycle;
+        \roosterleeg{-1}{1}{7}{-1}{1}{4}
+        \foreach \t in {-1,1,2,3,4,5,6,7}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {-1,1,2,3,4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+        \draw[accent,thick] (0,0) -- (2,3) -- (6,0);
+        \vol{(0,0)} \vol{(2,3)} \vol{(6,0)}
+        \node[above right,inner sep=2pt,text=accent] at (3,2.25) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek van $f$ gaat van $(0, 0)$ over $(2, 3)$ naar $(6, 0)$. De driehoek tussen de grafiek en de $x$-as heeft oppervlakte $9$. Transformeer de grafiek, en kijk wat er met die oppervlakte gebeurt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot is ze bij $f(3x)$?
+      antwoord: |-
+        $3$: de basis wordt drie keer zo klein, de hoogte blijft
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 27
+          uitleg: |-
+            De factor $3$ staat binnen de haakjes: de driehoek wordt drie keer smaller, niet breder.
+        - antwoord: 9
+          uitleg: |-
+            De hoogte blijft dezelfde, maar de basis niet.
+    - opgave: |-
+        Hoe groot is ze bij $4f\bigl(\frac{x}{2}\bigr)$?
+      antwoord: |-
+        $72$: vier keer zo hoog en twee keer zo breed
+      nakijken: {getal: 72}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Bij $f\bigl(\frac{x}{2}\bigr)$ wordt de driehoek twee keer zo breed, niet half zo breed.
+        - antwoord: 36
+          uitleg: |-
+            Niet alleen de hoogte verandert, ook de basis.
+    - opgave: |-
+        Hoe groot is de oppervlakte tussen de grafiek van $f(x) + 1$ en de $x$-as, voor $x \in [0, 6]$?
+      antwoord: |-
+        $15$: onder de driehoek komt een rechthoek van $6$ bij $1$ erbij
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Elk punt komt $1$ hoger, over de hele breedte van $6$. Teken de grafiek.
+        - antwoord: 12
+          uitleg: |-
+            Dat is de oppervlakte van een driehoek met hoogte $4$. De grafiek begint en eindigt nu op hoogte $1$.
+    - opgave: |-
+        Hoe groot is ze bij $k f(kx)$, met $k > 0$? Verklaar waarom het antwoord niet van $k$ afhangt.
+      antwoord: |-
+        $9$: de hoogte wordt $k$ keer zo groot en de basis $k$ keer zo klein
+      nakijken: {getal: 9}
+    - opgave: |-
+        Bij $k f\bigl(\frac{x}{k}\bigr)$, met $k > 0$, is ze $81$. Welk getal is $k$?
+      antwoord: |-
+        $k = 3$: hoogte en basis worden $k$ keer zo groot, dus $9k^2 = 81$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Hoogte en basis worden allebei $k$ keer zo groot. De oppervlakte wordt dus $k^2$ keer zo groot.
+
+- id: b2-welkegrafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Grafieken vergelijken
+  sectie: 3
+  tags: [transformatie, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.27cm,y=0.4cm,font=\scriptsize]
+        \begin{scope}
+          \roosterleeg{-4}{1}{8}{-2}{1}{4}
+          \foreach \t in {4,8}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {-4}{\node[above,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \foreach \t in {-2}{\node[right,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \draw[accent,thick] (-2,-1) -- (0,2) -- (4,0);
+          \vol{(-2,-1)} \vol{(0,2)} \vol{(4,0)}
+          \node[text=black] at (5.5,3) {grafiek van $f$};
+        \end{scope}
+        \begin{scope}[yshift=-3.6cm]
+          \roosterleeg{-4}{1}{8}{-2}{1}{4}
+          \foreach \t in {4,8}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {-4}{\node[above,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \foreach \t in {-2}{\node[right,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \draw[accent,thick] (-4,-1) -- (0,2) -- (8,0);
+          \vol{(-4,-1)} \vol{(0,2)} \vol{(8,0)}
+          \node[text=black] at (5.5,3) {grafiek 1};
+        \end{scope}
+        \begin{scope}[xshift=4.3cm,yshift=-3.6cm]
+          \roosterleeg{-4}{1}{8}{-2}{1}{4}
+          \foreach \t in {4,8}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {-4}{\node[above,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \foreach \t in {-2}{\node[right,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \draw[accent,thick] (-2,-0.5) -- (0,1) -- (4,0);
+          \vol{(-2,-0.5)} \vol{(0,1)} \vol{(4,0)}
+          \node[text=black] at (5.5,3) {grafiek 2};
+        \end{scope}
+        \begin{scope}[yshift=-7.2cm]
+          \roosterleeg{-4}{1}{8}{-2}{1}{4}
+          \foreach \t in {4,8}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {-4}{\node[above,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \foreach \t in {-2}{\node[right,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \draw[accent,thick] (-2,-2) -- (0,4) -- (4,0);
+          \vol{(-2,-2)} \vol{(0,4)} \vol{(4,0)}
+          \node[text=black] at (5.5,3) {grafiek 3};
+        \end{scope}
+        \begin{scope}[xshift=4.3cm,yshift=-7.2cm]
+          \roosterleeg{-4}{1}{8}{-2}{1}{4}
+          \foreach \t in {4,8}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {-4}{\node[above,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+          \foreach \t in {4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \foreach \t in {-2}{\node[right,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+          \draw[accent,thick] (-1,-1) -- (0,2) -- (2,0);
+          \vol{(-1,-1)} \vol{(0,2)} \vol{(2,0)}
+          \node[text=black] at (5.5,3) {grafiek 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Bovenaan staat de grafiek van $f$: de gebroken lijn van $(-2, -1)$ over $(0, 2)$ naar $(4, 0)$. Welke van de vier andere grafieken hoort bij het voorschrift?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(2x)$
+      antwoord: |-
+        grafiek 4: twee keer zo smal, even hoog
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [grafiek 1, grafiek 2, grafiek 3, grafiek 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een factor binnen de haakjes werkt omgekeerd: $f(2x)$ is twee keer smaller, niet breder.
+        - antwoord: 2
+          uitleg: |-
+            Dat is $2f(x)$: daar verdubbelen de hoogten.
+    - opgave: |-
+        $2f(x)$
+      antwoord: |-
+        grafiek 3: twee keer zo hoog, even breed
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [grafiek 1, grafiek 2, grafiek 3, grafiek 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De factor staat buiten $f$: hij verandert de hoogten, niet de breedte.
+        - antwoord: 3
+          uitleg: |-
+            Dat is $f(2x)$. Hier staat de factor buiten $f$.
+    - opgave: |-
+        $\frac12 f(x)$
+      antwoord: |-
+        grafiek 2: half zo hoog, even breed
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [grafiek 1, grafiek 2, grafiek 3, grafiek 4]
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Daar halveert de breedte. De factor $\frac12$ staat buiten $f$, dus de hoogten halveren.
+    - opgave: |-
+        $f\bigl(\frac{x}{2}\bigr)$
+      antwoord: |-
+        grafiek 1: twee keer zo breed, even hoog
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [grafiek 1, grafiek 2, grafiek 3, grafiek 4]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is $\frac12 f(x)$: daar halveren de hoogten.
+        - antwoord: 3
+          uitleg: |-
+            Delen binnen de haakjes maakt de grafiek breder, niet smaller.
+
+- id: b2-tweegrafieken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Grafieken vergelijken
+  sectie: 2
+  tags: [transformatie, grafiek, punt]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize]
+        \roosterleeg{-5}{1}{5}{-3}{1}{4}
+        \foreach \t in {-5,-4,-3,-2,-1,1,5}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {3,4}{\node[above,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {-3,-2,-1,1,3,4}{\node[left,inner sep=3.5pt,text=black] at (0,\t) {$\t$};}
+        \draw[accent,thick] (-4,0) -- (-3,3) -- (-1,1) -- (0,2);
+        \vol{(-4,0)} \vol{(-3,3)} \vol{(-1,1)} \vol{(0,2)}
+        \draw[thick,dashed] (0,-2) -- (1,1) -- (3,-1) -- (4,0);
+        \fill (0,-2) circle (2.2pt) (1,1) circle (2.2pt) (3,-1) circle (2.2pt) (4,0) circle (2.2pt);
+        \node[above right,inner sep=2pt,text=accent] at (-2.5,2.5) {$f$};
+        \node[above right,inner sep=2pt] at (1.5,0.5) {$g$};
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek van $g$ (streepjes) is die van $f$ (volle lijn), verschoven.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $g(x) = f(x - c) + d$. Geef eerst $c$, dan $d$.
+      antwoord: |-
+        $c = 4$ en $d = -2$: $4$ naar rechts en $2$ naar onder
+      nakijken: {getallen: [4, -2]}
+      fouten:
+        - antwoord: [-4, -2]
+          uitleg: |-
+            $f(x - c)$ met $c = -4$ is $f(x + 4)$: dat schuift naar links.
+        - antwoord: [4, 2]
+          uitleg: |-
+            Het punt $(-3, 3)$ gaat naar $(1, 1)$: de grafiek zakt.
+    - opgave: |-
+        Nu omgekeerd: schrijf $f(x) = g(x - p) + q$. Geef eerst $p$, dan $q$.
+      antwoord: |-
+        $p = -4$ en $q = 2$: $4$ naar links en $2$ naar boven
+      nakijken: {getallen: [-4, 2]}
+      fouten:
+        - antwoord: [4, -2]
+          uitleg: |-
+            Dat brengt $f$ naar $g$. Van $g$ terug naar $f$ schuif je de andere kant op.
+        - antwoord: [4, 2]
+          uitleg: |-
+            Je schuift $4$ naar links, en dan is $p$ negatief: $x - p = x + 4$.
+    - opgave: |-
+        Naar welk punt van $g$ schuift het punt $(-2, 2)$ van $f$?
+      antwoord: |-
+        $(2, 0)$
+      nakijken: {getallen: [2, 0]}
+    - opgave: |-
+        Bij $h(x) = f(x - c) + d$ komt het punt $(-3, 3)$ van $f$ in de oorsprong terecht. Geef eerst $c$, dan $d$.
+      antwoord: |-
+        $c = 3$ en $d = -3$
+      nakijken: {getallen: [3, -3]}
+      fouten:
+        - antwoord: [-3, 3]
+          uitleg: |-
+            Dat zijn de coördinaten van het punt zelf. Je moet $3$ naar rechts en $3$ naar onder.
+        - antwoord: [-3, -3]
+          uitleg: |-
+            Met $c = -3$ staat er $f(x + 3)$, en dat schuift naar links.
+
+- id: b2-tweegrafieken2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Grafieken vergelijken
+  sectie: 3
+  tags: [transformatie, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.55cm,y=0.5cm,font=\scriptsize]
+        \roosterleeg{-5}{1}{5}{-3}{1}{5}
+        \foreach \t in {-5,-4,-3,-1,2,5}{\node[below,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {-2,3,4}{\node[above,inner sep=3.5pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {-3,2,3,4,5}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+        \foreach \t in {-2,-1}{\node[right,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+        \draw[accent,thick] (-4,0) -- (-2,4) -- (2,-2) -- (4,0);
+        \vol{(-4,0)} \vol{(-2,4)} \vol{(2,-2)} \vol{(4,0)}
+        \draw[thick,dashed] (-2,0) -- (-1,-2) -- (1,1) -- (2,0);
+        \fill (-2,0) circle (2.2pt) (-1,-2) circle (2.2pt) (1,1) circle (2.2pt) (2,0) circle (2.2pt);
+        \node[above right,inner sep=2pt,text=accent] at (-1.7,3.4) {$f$};
+        \node[above right,inner sep=2pt] at (1.2,0.8) {$g$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafieken van $f$ (volle lijn) en $g(x) = a f(bx)$ (streepjes), met $b > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $a$ en $b$. Geef eerst $a$, dan $b$.
+      antwoord: |-
+        $a = -\frac12$ en $b = 2$: het punt $(-2, 4)$ gaat naar $(-1, -2)$
+      nakijken: {getallen: [-0.5, 2]}
+      fouten:
+        - antwoord: [0.5, 2]
+          uitleg: |-
+            Let op het teken: de grafiek is ook gespiegeld om de $x$-as.
+        - antwoord: [-0.5, 0.5]
+          uitleg: |-
+            De grafiek is twee keer zo smal. Een factor binnen de haakjes werkt omgekeerd.
+        - antwoord: [-2, 2]
+          uitleg: |-
+            De hoogte $4$ wordt $-2$: met welk getal is ze vermenigvuldigd?
+    - opgave: |-
+        Omgekeerd is $f(x) = p\,g(qx)$, met $q > 0$. Geef eerst $p$, dan $q$.
+      antwoord: |-
+        $p = -2$ en $q = \frac12$
+      nakijken: {getallen: [-2, 0.5]}
+      fouten:
+        - antwoord: [-0.5, 2]
+          uitleg: |-
+            Dat brengt $f$ naar $g$. Van $g$ naar $f$ maak je beide stappen ongedaan.
+        - antwoord: [0.5, 0.5]
+          uitleg: |-
+            De hoogte $-2$ van $g$ moet weer $4$ worden.
+    - opgave: |-
+        Tussen welke grenzen ligt het domein van $f\bigl(\frac{x}{4}\bigr)$? Geef de kleinste grens eerst.
+      antwoord: |-
+        $-16$ en $16$
+      nakijken: {getallen: [-16, 16]}
+      fouten:
+        - antwoord: [-1, 1]
+          uitleg: |-
+            Delen binnen de haakjes maakt de grafiek breder: $\frac{x}{4}$ ligt tussen $-4$ en $4$.
+    - opgave: |-
+        Tussen welke grenzen ligt het bereik van ${1 - f(x)}$? Geef de kleinste grens eerst.
+      antwoord: |-
+        $-3$ en $3$: het bereik $[-2, 4]$ klapt om naar $[-4, 2]$ en schuift $1$ op
+      nakijken: {getallen: [-3, 3]}
+      fouten:
+        - antwoord: [-5, 1]
+          uitleg: |-
+            Je spiegelt na het verschuiven. Hier komt eerst het minteken en dan $+1$.
+        - antwoord: [3, -3]
+          uitleg: |-
+            Het zijn de juiste getallen, maar geef de kleinste grens eerst.
+
+- id: b2-zelfde
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Grafieken vergelijken
+  tags: [transformatie]
+  opgave: |-
+    Soms geven twee verschillende transformaties dezelfde grafiek.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De rechte $y = 2x + 1$ schuift $3$ naar rechts. Hoeveel moet je de rechte $y = 2x + 1$ naar onder schuiven om dezelfde rechte te krijgen?
+      antwoord: |-
+        $6$, want $2(x - 3) + 1 = 2x + 1 - 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Vul $x - 3$ in: de $3$ wordt nog met $2$ vermenigvuldigd.
+        - antwoord: 5
+          uitleg: |-
+            De nieuwe rechte is $y = 2x - 5$. Hoeveel lager ligt $-5$ dan $1$?
+    - opgave: |-
+        De grafiek van $\sqrt{x}$ wordt verticaal uitgerekt met factor $5$. Welke factor geeft horizontaal dezelfde grafiek?
+      antwoord: |-
+        $\frac{1}{25}$, want $5\sqrt{x} = \sqrt{25x}$
+      nakijken: {getal: 0.04}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Inderdaad is $5\sqrt{x} = \sqrt{25x}$, maar $f(25x)$ is horizontaal uitrekken met factor $\frac{1}{25}$.
+        - antwoord: 0.2
+          uitleg: |-
+            Als je $5$ onder de wortel brengt, wordt het een kwadraat.
+    - opgave: |-
+        De grafiek van $|x - 4|$ wordt gespiegeld om de $y$-as. Hoeveel moet je de grafiek van $|x - 4|$ naar links schuiven om dezelfde grafiek te krijgen?
+      antwoord: |-
+        $8$: de knik gaat van $(4, 0)$ naar $(-4, 0)$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dan ligt de knik op de $y$-as. Het spiegelbeeld van $(4, 0)$ is $(-4, 0)$.
+    - opgave: |-
+        Bij welke functie geeft spiegelen om de $x$-as dezelfde grafiek als spiegelen om de $y$-as?
+      antwoord: |-
+        $x^3 - x$: die is oneven, dus $f(-x) = -f(x)$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $x^2 - 1$
+            - |-
+              $x^3 + 1$
+            - |-
+              $x^3 - x$
+            - |-
+              $|x|$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Die functie is even: spiegelen om de $y$-as verandert niets, spiegelen om de $x$-as wel.
+        - antwoord: 1
+          uitleg: |-
+            Om de $x$-as krijg je $-x^3 - 1$, om de $y$-as $-x^3 + 1$.
+        - antwoord: 3
+          uitleg: |-
+            Die functie is even: spiegelen om de $y$-as verandert niets, spiegelen om de $x$-as wel.
+
+- id: b2-tabel1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Tabel met functiewaarden
+  tags: [transformatie, tabel, functiewaarde]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.2}$\begin{array}{c|cccccc} x & -4 & -2 & 0 & 2 & 4 & 6 \\\hline f(x) & 3 & 5 & 1 & -2 & -1 & 4 \end{array}$}
+  opgave: |-
+    Van een functie $f$ ken je enkel de waarden in de tabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $g(x) = f(x) - 3$. Bereken $g(2)$.
+      antwoord: |-
+        $f(2) - 3 = -5$
+      nakijken: {getal: -5}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $f(2)$ is $-2$. Trek er nog $3$ van af.
+    - opgave: |-
+        Neem $g(x) = f(x - 2)$. Bereken $g(4)$.
+      antwoord: |-
+        $f(4 - 2) = f(2) = -2$
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is $f(6)$. Vul $x = 4$ in: $x - 2$ is dan $2$.
+        - antwoord: -3
+          uitleg: |-
+            Dat is $f(4) - 2$. De $-2$ staat binnen de haakjes.
+    - opgave: |-
+        Neem $g(x) = f(2x)$. Bereken $g(2)$.
+      antwoord: |-
+        $f(2 \cdot 2) = f(4) = -1$
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: -4
+          uitleg: |-
+            Dat is $2f(2)$. De factor $2$ staat binnen de haakjes: zoek $f(4)$.
+    - opgave: |-
+        Neem $g(x) = f(-x)$. Bereken $g(4)$.
+      antwoord: |-
+        $f(-4) = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is $-f(4)$. Hier staat het minteken binnen de haakjes.
+    - opgave: |-
+        Neem $g(x) = f\bigl(\frac{x}{2}\bigr)$. Voor welke $x$ weet je zeker dat ${g(x) = 5}$?
+      antwoord: |-
+        $x = -4$, want $f(-2) = 5$ en $\frac{-4}{2} = -2$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            $\frac{x}{2}$ moet $-2$ zijn. Dan is $x$ het dubbele van $-2$, niet de helft.
+        - antwoord: -2
+          uitleg: |-
+            In $-2$ is $f$ gelijk aan $5$. Maar $g(-2) = f(-1)$.
+
+- id: b2-tabel2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Tabel met functiewaarden
+  tags: [transformatie, tabel, functiewaarde]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.2}$\begin{array}{c|cccccc} x & 0 & 1 & 2 & 3 & 4 & 5 \\\hline f(x) & 2 & 7 & 3 & 8 & 1 & 4 \\ g(x) & 9 & 5 & 10 & 3 & 6 & ? \\ h(x) & 6 & 9 & 3 & ? & ? & ? \end{array}$}
+  opgave: |-
+    De grafieken van $g$ en $h$ ontstaan uit die van $f$. In de tabel staan enkele functiewaarden. Bij een vraagteken is de waarde niet bekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $g(x) = f(x - c) + d$, met $c$ een van de getallen $-2$, $-1$, $1$ en $2$. Geef eerst $c$, dan $d$.
+      antwoord: |-
+        $c = -1$ en $d = 2$: $9, 5, 10, 3, 6$ zijn de waarden $7, 3, 8, 1, 4$, telkens met $2$ erbij en één plaats naar links
+      nakijken: {getallen: [-1, 2]}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            De waarden schuiven één plaats naar links: $g(0) = f(1) + 2$. Dan is $x - c = x + 1$.
+    - opgave: |-
+        Voor welke $x$ buiten de tabel weet je zeker dat ${g(x) = 4}$?
+      antwoord: |-
+        $x = -1$, want $g(-1) = f(0) + 2 = 4$
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $f(0) = 2$ is inderdaad nodig, maar $f(0)$ hoort bij $g(-1)$.
+        - antwoord: 1
+          uitleg: |-
+            $g(1)$ staat in de tabel: het is $5$.
+    - opgave: |-
+        $h(x) = a f(bx)$, met $b$ een van de getallen $1$, $2$, $3$, $4$ en $5$. Geef eerst $a$, dan $b$.
+      antwoord: |-
+        $a = 3$ en $b = 2$: $h(0) = a f(0)$ geeft $6 = 2a$, en $h(1) = 3f(b) = 9$ geeft $f(b) = 3$
+      nakijken: {getallen: [3, 2]}
+    - opgave: |-
+        Bereken $h(2{,}5)$.
+      antwoord: |-
+        $3f(5) = 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is $f(5)$. Vermenigvuldig nog met $a = 3$.
+
 - id: b2-graf1
   soort: bundel
   niveau: 1
@@ -705,6 +1285,92 @@
       antwoord: |-
         $g(x) = \dfrac{1}{x - 3} - 1$
       nakijken: {uitdr: -1 + 1/(x - 3)}
+
+- id: b2-tekens
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Voorschrift uit een grafiek
+  sectie: 4
+  tags: [transformatie, voorschrift opstellen, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.36cm,y=0.4cm,font=\scriptsize]
+        \begin{scope}
+          \draw[->,grijs] (-5.8,0) -- (2,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,-3) -- (0,4) node[above,text=black] {$y$};
+          \kromme{-5.162}{1.162}{3-0.6*((\x)+2)*((\x)+2)}
+          \node[text=black] at (-4.8,3) {$P$};
+        \end{scope}
+        \begin{scope}[xshift=2.5cm]
+          \draw[->,grijs] (-1.8,0) -- (6,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,-3) -- (0,4) node[above,text=black] {$y$};
+          \draw[grijs,dashed] (2,-3) -- (2,4);
+          \kromme{-1.8}{1.5}{-2/((\x)-2)}
+          \kromme{2.667}{5.7}{-2/((\x)-2)}
+          \node[text=black] at (5,3) {$Q$};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De grafieken $P$ en $Q$ staan in assen zonder getallen. $P$ is de parabool ${y = a(x - c)^2 + d}$. $Q$ is ${y = \tfrac{a}{x - c} + d}$, met de $x$-as en de streepjeslijn als asymptoten. Is het getal positief, negatief of nul?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        het getal $a$ bij $P$
+      antwoord: |-
+        negatief: de parabool is gespiegeld om de $x$-as
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [positief, negatief, nul]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan zou de top het laagste punt zijn, zoals bij $x^2$.
+    - opgave: |-
+        het getal $c$ bij $P$
+      antwoord: |-
+        negatief: de top ligt links van de $y$-as
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [positief, negatief, nul]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In het voorschrift zie je $x + \ldots$, maar dat is $x - c$ met $c$ negatief. De top ligt bij $x = c$.
+    - opgave: |-
+        het getal $d$ bij $P$
+      antwoord: |-
+        positief: de top ligt boven de $x$-as
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [positief, negatief, nul]
+    - opgave: |-
+        het getal $a$ bij $Q$
+      antwoord: |-
+        negatief: rechts van de verticale asymptoot ligt $Q$ onder de $x$-as, en bij $\frac1x$ is dat erboven
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [positief, negatief, nul]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk met $\frac1x$: daar ligt het rechterdeel boven de horizontale asymptoot.
+    - opgave: |-
+        het getal $d$ bij $Q$
+      antwoord: |-
+        nul: de horizontale asymptoot is de $x$-as
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [positief, negatief, nul]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het getal $d$ is de hoogte van de horizontale asymptoot, niet het snijpunt met de $y$-as.
 
 - id: b2-graf2
   soort: bundel
@@ -877,6 +1543,77 @@
         $y = (x - 2)^2 - 9$
       nakijken: {uitdr: (x - 2)^2 - 9}
 
+- id: b2-rivier
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [transformatie, context]
+  opgave: |-
+    Na zware regen stijgt een rivier. Bij brug A is het waterpeil $p(t)$ cm, $t$ uur na middernacht. Het hoogste peil daar is $340$ cm, om $14$ uur. Bij brug B gebeurt telkens hetzelfde $5$ uur later, en is het peil $20$ cm lager.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk voorschrift geeft het peil $q(t)$ bij brug B?
+      antwoord: |-
+        $q(t) = p(t - 5) - 20$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $p(t + 5) - 20$
+            - |-
+              $p(t - 20) - 5$
+            - |-
+              $p(t - 5) - 20$
+            - |-
+              $p(t - 5) + 20$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan gebeurt alles bij brug B vijf uur vroeger. Test het met $t = 19$.
+        - antwoord: 1
+          uitleg: |-
+            De tijd hoort binnen de haakjes, het peil erbuiten.
+        - antwoord: 3
+          uitleg: |-
+            Bij brug B is het peil lager.
+    - opgave: |-
+        Om hoeveel uur is het peil bij brug B het hoogst, en hoeveel cm is het dan?
+      antwoord: |-
+        om $19$ uur; $320$ cm
+      nakijken: {getallen: [19, 320]}
+      fouten:
+        - antwoord: [9, 320]
+          uitleg: |-
+            Bij brug B gebeurt alles later, niet vroeger.
+        - antwoord: [19, 360]
+          uitleg: |-
+            Het peil is bij brug B $20$ cm lager.
+    - opgave: |-
+        Bij brug B begint een fietspad onder water te lopen bij een peil van $300$ cm. Welk peil (in cm) meet men $5$ uur eerder bij brug A?
+      antwoord: |-
+        $320$ cm
+      nakijken: {getal: 320}
+      fouten:
+        - antwoord: 280
+          uitleg: |-
+            Bij brug A staat het water hoger dan bij brug B.
+    - opgave: |-
+        Om $11$ uur is het peil bij brug B $230$ cm. Welke functiewaarde van $p$ ken je dan? Geef eerst het uur, dan het peil.
+      antwoord: |-
+        $p(6) = 250$
+      nakijken: {getallen: [6, 250]}
+      fouten:
+        - antwoord: [16, 210]
+          uitleg: |-
+            Je gaat van B terug naar A: vijf uur vroeger en $20$ cm hoger.
+        - antwoord: [6, 210]
+          uitleg: |-
+            Het uur klopt, maar bij brug A is het peil hoger.
+
 - id: b2-kangoeroe
   soort: bundel
   niveau: 2
@@ -949,6 +1686,161 @@
         Een app geeft de afstand in mijl ($1$ mijl $\approx 1{,}6$ km): $m(x) = h(1{,}6x)$. Na hoeveel mijl ligt de top?
       antwoord: |-
         na $26{,}25$ mijl, want $1{,}6x = 42$
+
+- id: b2-podcast
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [transformatie, context, volgorde]
+  opgave: |-
+    Een podcast duurt $48$ minuten. Bij minuut $t$ is het geluid $f(t)$ decibel luid. Op minuut $18$ begint een interview. Je luistert aan snelheid $1{,}5$: na $x$ minuten luisteren hoor je minuut $1{,}5x$ van de podcast. Je hoort dan $g(x) = f(1{,}5x)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke factor wordt de grafiek van $f$ horizontaal uitgerekt?
+      antwoord: |-
+        $\frac23$, want $\frac{1}{1{,}5} = \frac23$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\frac23$
+            - |-
+              $\frac32$
+            - |-
+              $\frac12$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan zou je langer luisteren dan $48$ minuten.
+        - antwoord: 2
+          uitleg: |-
+            Dat hoort bij snelheid $2$.
+    - opgave: |-
+        Na hoeveel minuten luisteren begint het interview?
+      antwoord: |-
+        na $12$ minuten, want $1{,}5x = 18$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 27
+          uitleg: |-
+            Je luistert sneller, dus het interview komt vroeger.
+    - opgave: |-
+        Je begint pas bij minuut $3$, en luistert dan aan snelheid $1{,}5$. Welk voorschrift past daarbij?
+      antwoord: |-
+        $f(1{,}5x + 3)$: voor $x = 0$ hoor je minuut $3$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $f\bigl(1{,}5(x + 3)\bigr)$
+            - |-
+              $f(1{,}5x + 3)$
+            - |-
+              $f(1{,}5x - 3)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Voor $x = 0$ hoor je dan minuut $4{,}5$ in plaats van minuut $3$.
+        - antwoord: 2
+          uitleg: |-
+            Voor $x = 0$ staat er dan $f(-3)$.
+    - opgave: |-
+        Na hoeveel minuten luisteren begint het interview nu?
+      antwoord: |-
+        na $10$ minuten, want $1{,}5x + 3 = 18$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            De $3$ minuten die je overslaat, zou je ook sneller beluisterd hebben: je wint maar $2$ minuten.
+
+- id: b2-schaalmodel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [transformatie, context, denkopgave]
+  opgave: |-
+    Een skatepark plant een helling. Op $x$ meter van het begin is ze $f(x)$ meter hoog, voor ${x \in [0, 6]}$. Het hoogste punt is $(4;\ 1{,}5)$. De ontwerper maakt een schaalmodel op schaal $1 : 20$. Daar is de helling $g(x)$ cm hoog op $x$ cm van het begin.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met hoeveel cm in het model komt $1$ m van de echte helling overeen?
+      antwoord: |-
+        $5$ cm, want $\frac{100}{20} = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            Zet $1$ m eerst om naar $100$ cm, en deel dan door $20$.
+        - antwoord: 0.05
+          uitleg: |-
+            Dat is in meter. Zet nog om naar cm.
+    - opgave: |-
+        Geef het hoogste punt van de grafiek van $g$.
+      antwoord: |-
+        $(20;\ 7{,}5)$
+      nakijken: {getallen: [20, 7.5]}
+      fouten:
+        - antwoord: [80, 30]
+          uitleg: |-
+            Vermenigvuldig met het aantal cm per meter, niet met $20$.
+    - opgave: |-
+        Welk voorschrift heeft $g$?
+      antwoord: |-
+        $5f\bigl(\frac{x}{5}\bigr)$: beide richtingen worden uitgerekt met factor $5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $5f(5x)$
+            - |-
+              $5f\bigl(\frac{x}{5}\bigr)$
+            - |-
+              $\frac15 f(5x)$
+            - |-
+              $f\bigl(\frac{x}{5}\bigr)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Test met $x = 20$: dan staat er $5f(100)$, en $100$ ligt buiten het domein van $f$.
+        - antwoord: 2
+          uitleg: |-
+            Test met $x = 20$: daar moet $f(4)$ staan, en de hoogte wordt vijf keer zo groot.
+        - antwoord: 3
+          uitleg: |-
+            Dan is het model $1{,}5$ cm hoog. Ook de hoogte verandert.
+    - opgave: |-
+        Voor $x \in [0, 2]$ is $f(x) = 0{,}1x^2$. Geef het voorschrift van $g$ voor dat eerste stuk.
+      antwoord: |-
+        $g(x) = 5 \cdot 0{,}1 \cdot \bigl(\frac{x}{5}\bigr)^2 = 0{,}02x^2$
+      nakijken: {uitdr: 0.02*x^2}
+      fouten:
+        - antwoord: 0.5*x^2
+          uitleg: |-
+            Je vermenigvuldigt de hoogte met $5$, maar vervangt $x$ niet door $\frac{x}{5}$.
+        - antwoord: 0.1*x^2
+          uitleg: |-
+            Een schaalmodel van een parabool heeft niet hetzelfde voorschrift. Reken $5f\bigl(\frac{x}{5}\bigr)$ uit.
+        - antwoord: 12.5*x^2
+          uitleg: |-
+            Dat is $5f(5x)$. Vervang $x$ door $\frac{x}{5}$.
+    - opgave: |-
+        De zijkant van de echte helling heeft oppervlakte $4{,}8$ m$^2$. Hoeveel cm$^2$ is dat in het model?
+      antwoord: |-
+        $25 \cdot 4{,}8 = 120$ cm$^2$
+      nakijken: {getal: 120}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            De breedte en de hoogte worden allebei met $5$ vermenigvuldigd.
 
 - id: b2-ict1
   soort: bundel
@@ -1054,6 +1946,92 @@
         niet waar: $3x = 6$ geeft $(2, 1)$
       nakijken: {waar: false}
 
+- id: b2-altijdsoms
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [transformatie, waar of niet waar]
+  opgave: |-
+    Neem een functie $f$. Is de uitspraak altijd, soms of nooit waar? Zoek bij \textit{soms} een voorbeeld waarvoor ze waar is en een waarvoor ze niet waar is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x)$ en $f(x + 3)$ hebben evenveel nulwaarden.
+      antwoord: |-
+        altijd: elke nulwaarde schuift $3$ naar links
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De nulwaarden veranderen, maar hun aantal niet: ze schuiven allemaal mee.
+        - antwoord: 2
+          uitleg: |-
+            De nulwaarden veranderen, maar hun aantal niet: ze schuiven allemaal mee.
+    - opgave: |-
+        $f(x)$ en $f(x) + 3$ hebben evenveel nulwaarden.
+      antwoord: |-
+        soms: bij $x^3$ wel (telkens één), bij $x^2$ niet (één en geen)
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Probeer $x^2$: die heeft één nulwaarde. En $x^2 + 3$?
+        - antwoord: 2
+          uitleg: |-
+            Probeer $x^3$.
+    - opgave: |-
+        $f$ heeft domein $[0, 6]$, en $c \neq 0$. Dan heeft $f(x - c)$ ook domein $[0, 6]$.
+      antwoord: |-
+        nooit: het domein is $[c, 6 + c]$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het bereik blijft hetzelfde, maar het domein schuift mee.
+        - antwoord: 1
+          uitleg: |-
+            Het domein is $[c, 6 + c]$. Kan dat $[0, 6]$ zijn als $c \neq 0$?
+    - opgave: |-
+        $f$ is stijgend op $\R$, en $a \neq 0$. Dan is $a f(x)$ ook stijgend op $\R$.
+      antwoord: |-
+        soms: voor $a > 0$ wel, voor $a < 0$ is ze dalend
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Denk ook aan een negatieve $a$: dan wordt de grafiek gespiegeld om de $x$-as.
+        - antwoord: 2
+          uitleg: |-
+            Probeer $a = 2$.
+    - opgave: |-
+        $f$ is stijgend op $\R$. Dan is $f(-x)$ ook stijgend op $\R$.
+      antwoord: |-
+        nooit: spiegelen om de $y$-as maakt van stijgend dalend
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Spiegel een stijgende rechte om de $y$-as. Wat zie je?
+        - antwoord: 1
+          uitleg: |-
+            Is $x_1 < x_2$, dan is $-x_1 > -x_2$, dus $f(-x_1) > f(-x_2)$. Dat geldt voor elke stijgende functie.
+
 - id: b2-fout
   soort: bundel
   niveau: 2
@@ -1084,6 +2062,66 @@
         Ilias: \textit{bij $3(x - 1)^2$ gaat het punt $(2, 4)$ van $x^2$ naar $(3, 4)$.}
       antwoord: |-
         ook de hoogte wordt drie keer zo groot: $(3, 12)$
+
+- id: b2-stappen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 4
+  tags: [transformatie, fout zoeken, volgorde]
+  opgave: |-
+    Kato maakt de grafiek van $g(x) = 3 - |2x + 6|$ uit die van $|x|$. Ze schrijft $|2x + 6| = |2(x + 3)|$, en zet dan vier stappen. \textbf{Stap 1:} horizontaal $\times \frac12$. \textbf{Stap 2:} $3$ naar links. \textbf{Stap 3:} $3$ naar boven. \textbf{Stap 4:} spiegelen om de $x$-as.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Twee stappen na elkaar staan in de verkeerde volgorde. Welke? Geef de nummers van de stappen.
+      antwoord: |-
+        stap $3$ en $4$: eerst spiegelen, dan $3$ naar boven
+      nakijken: {getallen: [3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            Die staan goed: Kato zette de $2$ buiten haakjes, dus eerst uitrekken en dan $3$ naar links.
+        - antwoord: [2, 3]
+          uitleg: |-
+            Die mag je wisselen zonder dat er iets verandert: de ene is horizontaal, de andere verticaal.
+    - opgave: |-
+        De stappen van Kato geven een andere functie $k$. Bereken $k(0)$.
+      antwoord: |-
+        $k(x) = -\bigl(|2x + 6| + 3\bigr)$, dus $k(0) = -9$
+      nakijken: {getal: -9}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            Dat is $g(0)$. Kato spiegelt na het verschuiven, dus ook de $3$ verandert van teken.
+        - antwoord: 9
+          uitleg: |-
+            Vergeet de laatste stap niet: spiegelen om de $x$-as.
+    - opgave: |-
+        Waar ligt de knik van $g$?
+      antwoord: |-
+        $(-3, 3)$
+      nakijken: {getallen: [-3, 3]}
+      fouten:
+        - antwoord: [-3, -3]
+          uitleg: |-
+            Dat is de knik met de stappen van Kato.
+        - antwoord: [-6, 3]
+          uitleg: |-
+            Zet eerst $2$ buiten haakjes: $2x + 6 = 2(x + 3)$.
+        - antwoord: [3, 3]
+          uitleg: |-
+            Bij $x + 3$ schuift de grafiek naar links.
+    - opgave: |-
+        Bereken de nulwaarden van $g$.
+      antwoord: |-
+        $-4{,}5$ en $-1{,}5$, uit $|2x + 6| = 3$
+      nakijken: {getallen: [-4.5, -1.5], volgorde: vrij}
+      fouten:
+        - antwoord: [-6, 0]
+          uitleg: |-
+            De grafiek is twee keer zo smal als die van $|x|$: vanaf de knik ga je $1{,}5$ opzij, niet $3$.
 
 - id: b2-symm
   soort: bundel
@@ -1141,6 +2179,70 @@
       antwoord: |-
         de punten $\bigl(2 + h, g(2 + h)\bigr)$ en $\bigl(2 - h, g(2 - h)\bigr)$ liggen symmetrisch om $(2, 1)$: de grafiek is puntsymmetrisch om $(2, 1)$
 
+- id: b2-spiegelrechte
+  soort: bundel
+  pakketten: [3, 4]
+  niveau: 3
+  thema: |-
+    Symmetrie en transformaties
+  tags: [transformatie, symmetrie, bewijs]
+  opgave: |-
+    Neem een functie $f$ met domein $\R$, en $g(x) = f(6 - x)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het punt $(1, 4)$ ligt op de grafiek van $f$. Welk punt ligt dan zeker op die van $g$?
+      antwoord: |-
+        $(5, 4)$, want $6 - 5 = 1$
+      nakijken: {getallen: [5, 4]}
+      fouten:
+        - antwoord: [-7, 4]
+          uitleg: |-
+            Zoek de $x$ waarvoor $6 - x = 1$. Of: eerst spiegelen om de $y$-as, dan $6$ naar rechts.
+        - antwoord: [7, 4]
+          uitleg: |-
+            Dan is $6 - x = -1$, niet $1$.
+        - antwoord: [-1, 4]
+          uitleg: |-
+            Dat is alleen het spiegelbeeld om de $y$-as. Schuif nog $6$ naar rechts.
+    - opgave: |-
+        Bewijs dat de grafieken van $f$ en $g$ elkaars spiegelbeeld zijn om de rechte $x = 3$.
+      antwoord: |-
+        bij elk punt $(u, v)$ van $f$ hoort $(6 - u, v)$ van $g$, en omgekeerd: ze liggen even hoog, en hun midden heeft $x$-coördinaat $\frac{u + (6 - u)}{2} = 3$
+    - opgave: |-
+        Voor welk getal $p$ is de grafiek van $f(p - x)$ het spiegelbeeld van die van $f$ om de rechte ${x = -2}$?
+      antwoord: |-
+        $p = -4$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: -2
+          uitleg: |-
+            Bij $f(6 - x)$ was de rechte $x = 3$: de helft van $6$.
+        - antwoord: 4
+          uitleg: |-
+            Let op het teken: het midden van $u$ en $p - u$ is $\frac{p}{2}$.
+    - opgave: |-
+        Neem $f(x) = x^2 - 10x + 7$. Voor welk getal $p$ is $f(p - x) = f(x)$ voor elke $x$?
+      antwoord: |-
+        $p = 10$: de parabool is symmetrisch om de rechte $x = 5$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is de as van de parabool. Die ligt bij $\frac{p}{2}$.
+        - antwoord: -10
+          uitleg: |-
+            De as van de parabool is $x = 5$, dus $\frac{p}{2} = 5$.
+    - opgave: |-
+        Voor welk getal $q$ is de grafiek van $q - f(x)$ het spiegelbeeld van die van $f$ om de rechte ${y = 4}$?
+      antwoord: |-
+        $q = 8$: het midden van de hoogten $v$ en $q - v$ is $\frac{q}{2}$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Het midden van $v$ en $q - v$ is $\frac{q}{2}$, niet $q$.
+
 - id: b2-abs
   soort: bundel
   pakketten: [4]
@@ -1168,6 +2270,66 @@
         Is $f(|x|)$ even? En $|f(x)|$?
       antwoord: |-
         ja: $f(|-x|) = f(|x|)$; nee: $|f(1)| = 4$ en $|f(-1)| = 0$
+
+- id: b2-abslijn
+  soort: bundel
+  pakketten: [4]
+  niveau: 3
+  thema: |-
+    Symmetrie en transformaties
+  tags: [transformatie, symmetrie, absolute waarde, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize]
+        \roosterleeg{-5}{1}{5}{-4}{1}{4}
+        \foreach \t in {-5,-4,-3,1,2}{\node[above,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {-1,3,4,5}{\node[below,inner sep=3pt,text=black] at (\t,0) {$\t$};}
+        \foreach \t in {-4,-3,-2,1,2,3,4}{\node[left,inner sep=3pt,text=black] at (0,\t) {$\t$};}
+        \draw[accent,thick] (-4,-2) -- (-1,1) -- (1,-3) -- (4,3);
+        \vol{(-4,-2)} \vol{(-1,1)} \vol{(1,-3)} \vol{(4,3)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van $f$: de gebroken lijn van $(-4, -2)$ over $(-1, 1)$ en $(1, -3)$ tot $(4, 3)$. Schets eerst zelf de grafieken van $|f(x)|$ en $f(|x|)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de nulwaarden van $f(|x|)$.
+      antwoord: |-
+        $-2{,}5$ en $2{,}5$: alleen het deel rechts van de $y$-as telt, met nulwaarde $2{,}5$
+      nakijken: {getallen: [-2.5, 2.5], volgorde: vrij}
+    - opgave: |-
+        Hoeveel oplossingen heeft $|f(x)| = 2$?
+      antwoord: |-
+        $4$: $f(x) = 2$ heeft er één, $f(x) = -2$ heeft er drie ($-4$, $0{,}5$ en $1{,}5$)
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is het aantal oplossingen van $f(x) = 2$. Ook $f(x) = -2$ telt mee.
+        - antwoord: 3
+          uitleg: |-
+            Vergeet het randpunt $(-4, -2)$ niet, en ook niet de oplossing van $f(x) = 2$.
+    - opgave: |-
+        In welke twee getallen bereikt $|f(x)|$ haar grootste waarde?
+      antwoord: |-
+        in $1$ en in $4$: daar is $|f(x)| = 3$
+      nakijken: {getallen: [1, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [-1, 4]
+          uitleg: |-
+            In $-1$ is de waarde maar $1$. Kijk ook naar wat onder de $x$-as ligt.
+    - opgave: |-
+        Tussen welke grenzen ligt het domein van $f(|x - 2|)$? Geef de kleinste grens eerst.
+      antwoord: |-
+        $-2$ en $6$: het domein $[-4, 4]$ van $f(|x|)$ schuift $2$ naar rechts
+      nakijken: {getallen: [-2, 6]}
+      fouten:
+        - antwoord: [-6, 2]
+          uitleg: |-
+            Bij $x - 2$ schuift de grafiek naar rechts.
+        - antwoord: [2, 6]
+          uitleg: |-
+            Ook links van $2$ bestaat de functie: $|x - 2|$ moet hoogstens $4$ zijn.
 
 - id: b2-ontwerp
   soort: bundel
@@ -1197,6 +2359,59 @@
         Uit $|x|$, met bereik $\left]-\infty, 3\right]$ en nulwaarden $-1$ en $5$.
       antwoord: |-
         $y = -|x - 2| + 3$
+
+- id: b2-terugzoeken
+  soort: bundel
+  pakketten: [1, 2]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [transformatie, domein, bereik, denkopgave]
+  opgave: |-
+    Een functie $f$ heeft domein $[0, 4]$ en bereik $[-1, 3]$. De functie $g(x) = a f(x - c) + d$ ontstaat uit $f$, en heeft domein $[5, 9]$ en bereik $[-2, 10]$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $c$.
+      antwoord: |-
+        $c = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: -5
+          uitleg: |-
+            Het domein schuift $5$ naar rechts, en $f(x + 5)$ schuift naar links.
+    - opgave: |-
+        Neem $a > 0$. Geef eerst $a$, dan $d$.
+      antwoord: |-
+        $a = 3$ en $d = 1$: het bereik wordt $12$ lang in plaats van $4$, en $[-3, 9]$ schuift $1$ naar boven
+      nakijken: {getallen: [3, 1]}
+      fouten:
+        - antwoord: [3, -1]
+          uitleg: |-
+            Met factor $3$ wordt het bereik $[-3, 9]$. Hoe kom je dan bij $[-2, 10]$?
+    - opgave: |-
+        Neem $a < 0$. Geef eerst $a$, dan $d$.
+      antwoord: |-
+        $a = -3$ en $d = 7$: $[-1, 3]$ wordt $[-9, 3]$, en dat schuift $7$ naar boven
+      nakijken: {getallen: [-3, 7]}
+      fouten:
+        - antwoord: [-3, 1]
+          uitleg: |-
+            Met factor $-3$ klapt het bereik om naar $[-9, 3]$. Schuif dat naar $[-2, 10]$.
+    - opgave: |-
+        Er is gegeven dat $f(1) = 3$. Bereken $g(6)$, eerst voor $a > 0$, dan voor $a < 0$.
+      antwoord: |-
+        $3 \cdot 3 + 1 = 10$ en $-3 \cdot 3 + 7 = -2$
+      nakijken: {getallen: [10, -2]}
+    - opgave: |-
+        De functie $h(x) = f(bx)$ heeft domein $[0, 10]$. Bepaal $b$.
+      antwoord: |-
+        $b = 0{,}4$, want $\frac4b = 10$
+      nakijken: {getal: 0.4}
+      fouten:
+        - antwoord: 2.5
+          uitleg: |-
+            De grafiek wordt $2{,}5$ keer breder, en dat is $\frac1b$.
 
 - id: b2-denk
   soort: bundel
