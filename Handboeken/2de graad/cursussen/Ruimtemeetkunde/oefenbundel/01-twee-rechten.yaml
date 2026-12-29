@@ -71,6 +71,76 @@
         8~cm
       nakijken: {getal: 8, eenheid: cm}
 
+- id: b1-tekenfout
+  pakketten: [1, 2, 3, 4, 5]
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Tekenen
+  sectie: 1
+  tags: [tekenen, fout zoeken]
+  figuur:
+    opties: |-
+      7.2cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.44,font=\scriptsize]
+        \def\namen{\foreach \p/\q in {A/below left,B/below right,C/right,D/left,E/left,F/above left,G/above right,H/above left}
+          {\node[\q,inner sep=1.8pt] at (\p) {$\p$};}}
+        \begin{scope}
+          \balkpunten{4}{2}{4}
+          \fill[accent!5] (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+          \draw[verborgen] (C) -- (B) (C) -- (D) (C) -- (G);
+          \draw[ribbe] (A) -- (B) -- (F) -- (E) -- cycle (F) -- (G) -- (H) -- (E) (A) -- (D) -- (H);
+          \namen \node at (2,-1.1,0) {\textbf{tekening 1}};
+        \end{scope}
+        \begin{scope}[xshift=8.6cm]
+          \draadbalk{4}{2}{4}
+          \namen \node at (2,-1.1,0) {\textbf{tekening 2}};
+        \end{scope}
+        \begin{scope}[yshift=-7.9cm]
+          \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (F) at (4,2); \coordinate (E) at (0,2);
+          \coordinate (D) at (1.9,1.2); \coordinate (C) at (5,1.2); \coordinate (G) at (5,2.8); \coordinate (H) at (1.9,2.8);
+          \fill[accent!5] (A) -- (B) -- (C) -- (G) -- (H) -- (E) -- cycle;
+          \draw[verborgen] (D) -- (A) (D) -- (C) (D) -- (H);
+          \draw[ribbe] (A) -- (B) -- (F) -- (E) -- cycle (B) -- (C) -- (G) -- (F) (E) -- (H) -- (G);
+          \namen \node at (2,-1.1) {\textbf{tekening 3}};
+        \end{scope}
+        \begin{scope}[xshift=8.6cm,yshift=-7.9cm]
+          \draadbalk{4}{2}{8}
+          \namen \node at (2,-1.1,0) {\textbf{tekening 4}};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Vier leerlingen tekenen dezelfde balk $ABCD.EFGH$ in cavalièreperspectief, met $\lengte{AB} = 4$~cm, $\lengte{AD} = 4$~cm en $\lengte{AE} = 2$~cm. Het voorvlak is $ABFE$. De tekeningen zijn hier allemaal evenveel verkleind. Eén tekening is juist. Wat is er fout aan de andere?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        tekening 1
+      antwoord: |-
+        de verkeerde ribben staan in stippellijn: niet $C$ is verborgen, wel $D$
+      nakijken: {keuze: {opties: ['niets, de tekening is juist', de ribben naar achter zijn te lang, de verkeerde ribben staan in stippellijn, evenwijdige ribben zijn niet evenwijdig getekend], juist: 2}}
+    - opgave: |-
+        tekening 2
+      antwoord: |-
+        niets: het voorvlak in ware verhouding, de ribben naar achter half zo lang en de ribben door $D$ in stippellijn
+      nakijken: {keuze: {opties: ['niets, de tekening is juist', de ribben naar achter zijn te lang, de verkeerde ribben staan in stippellijn, evenwijdige ribben zijn niet evenwijdig getekend], juist: 0}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Hoe lang teken je een ribbe naar achter die in werkelijkheid even lang is als $[AB]$?'
+    - opgave: |-
+        tekening 3
+      antwoord: |-
+        evenwijdige ribben zijn niet evenwijdig getekend: $[AD]$ en $[BC]$ bijvoorbeeld
+      nakijken: {keuze: {opties: ['niets, de tekening is juist', de ribben naar achter zijn te lang, de verkeerde ribben staan in stippellijn, evenwijdige ribben zijn niet evenwijdig getekend], juist: 3}}
+    - opgave: |-
+        tekening 4
+      antwoord: |-
+        de ribben naar achter zijn te lang: $[AD]$ moet half zo lang getekend zijn als $[AB]$
+      nakijken: {keuze: {opties: ['niets, de tekening is juist', de ribben naar achter zijn te lang, de verkeerde ribben staan in stippellijn, evenwijdige ribben zijn niet evenwijdig getekend], juist: 1}}
+      fouten:
+        - antwoord: 0
+          uitleg: '$[AD]$ en $[AB]$ zijn in werkelijkheid even lang. Zijn ze dat ook in de tekening?'
+
 - id: b1-notatie
   pakketten: [1, 2, 3, 4, 5]
   soort: bundel
@@ -424,6 +494,51 @@
       antwoord: |-
         $HD$
 
+- id: b1-viervlak
+  pakketten: [1, 2, 3, 4, 5]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Evenwijdige rechten
+  sectie: 2
+  tags: [evenwijdig, kruisend, bewijs]
+  figuur:
+    opties: |-
+      3.6cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.78,font=\scriptsize]
+        \coordinate (A) at (0,0,0); \coordinate (B) at (4,0,0); \coordinate (C) at (3,0,4); \coordinate (T) at (1.5,3.5,1.5);
+        \coordinate (P) at ($(T)!.5!(A)$); \coordinate (Q) at ($(A)!.5!(B)$); \coordinate (R) at ($(B)!.5!(C)$); \coordinate (S) at ($(T)!.5!(C)$);
+        \fill[accent!5] (A) -- (B) -- (C) -- (T) -- cycle;
+        \draw[verborgen] (A) -- (C);
+        \draw[ribbe] (A) -- (B) -- (C) -- (T) -- cycle (B) -- (T);
+        \draw[accent,thick] (P) -- (Q) (R) -- (S); \draw[accent,thick,dashed] (Q) -- (R) (P) -- (S);
+        \pnt[left]{P}{$P$} \pnt[below]{Q}{$Q$} \pnt[below right]{R}{$R$} \pnt[above right]{S}{$S$}
+        \node[below left,inner sep=1.5pt] at (A) {$A$}; \node[below right,inner sep=1.5pt] at (B) {$B$}; \node[right,inner sep=2pt] at (C) {$C$}; \node[above,inner sep=2pt] at (T) {$T$};
+      \end{tikzpicture}
+  opgave: |-
+    $T.ABC$ is een piramide met een driehoekig grondvlak. $P$, $Q$, $R$ en $S$ zijn de middens van $[TA]$, $[AB]$, $[BC]$ en $[TC]$. Tip: het lijnstuk tussen de middens van twee zijden van een driehoek is evenwijdig met de derde zijde, en half zo lang.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $PS$ en $QR$ evenwijdig zijn, ook al liggen ze in verschillende zijvlakken.
+      antwoord: |-
+        $PS \parallel AC$ (driehoek $TAC$) en $QR \parallel AC$ (driehoek $ABC$), dus $PS \parallel QR$: evenwijdig met een derde rechte
+    - opgave: |-
+        Toon aan dat $PQRS$ een parallellogram is.
+      antwoord: |-
+        $PS \parallel QR$, dus de vier punten liggen in één vlak; $\lengte{PS} = \lengte{QR} = \tfrac12 \lengte{AC}$: twee overstaande zijden zijn evenwijdig en even lang
+    - opgave: |-
+        Snijden de rechten $PR$ en $QS$ elkaar?
+      antwoord: |-
+        ja: het zijn de diagonalen van het parallellogram $PQRS$
+      nakijken: {waar: true}
+    - opgave: |-
+        Zijn de rechten $PQ$ en $TC$ kruisend?
+      antwoord: |-
+        ja: $PQ$ ligt in het vlak $TAB$, $TC$ heeft daar alleen $T$ mee gemeen, en $T$ ligt niet op $PQ$; ze zijn ook niet evenwijdig, want $PQ \parallel TB$ en $TB$ snijdt $TC$
+      nakijken: {waar: true}
+
 - id: b1-telribben
   pakketten: [1, 2, 3, 4, 5]
   soort: bundel
@@ -505,6 +620,75 @@
       antwoord: |-
         ja, loodrecht kruisend: $EF \parallel HG$ en $HG \perp AH$ ($HG$ staat loodrecht op het linkerzijvlak)
       nakijken: {waar: true}
+
+- id: b1-loodprisma
+  pakketten: [1, 2, 3, 4, 5]
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Loodrechte rechten
+  sectie: 2
+  tags: [loodrecht]
+  figuur:
+    opties: |-
+      3.6cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.72,font=\scriptsize]
+        \coordinate (B) at (0,0,0); \coordinate (A) at (4,0,0); \coordinate (C) at (4,0,3);
+        \coordinate (E) at (0,2,0); \coordinate (D) at (4,2,0); \coordinate (F) at (4,2,3);
+        \fill[accent!5] (B) -- (A) -- (C) -- (F) -- (E) -- cycle;
+        \draw[verborgen] (B) -- (C);
+        \draw[ribbe] (B) -- (A) -- (D) -- (E) -- cycle (A) -- (C) -- (F) -- (D) (E) -- (F);
+        \rhoek{B}{A}{C} \rhoek{E}{D}{F}
+        \node[below left,inner sep=1.5pt] at (B) {$B$}; \node[below right,inner sep=1.5pt] at (A) {$A$}; \node[right,inner sep=2pt] at (C) {$C$};
+        \node[left,inner sep=2pt] at (E) {$E$}; \node[below right,inner sep=1.5pt] at (D) {$D$}; \node[above right,inner sep=1.5pt] at (F) {$F$};
+      \end{tikzpicture}
+  opgave: |-
+    $ABC.DEF$ is een recht prisma. Het grondvlak $ABC$ is een driehoek met een rechte hoek in $A$. De opstaande ribben $[AD]$, $[BE]$ en $[CF]$ staan loodrecht op het grondvlak. Hoe staan de rechten ten opzichte van elkaar?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $AB$ en $AC$
+      antwoord: |-
+        loodrecht snijdend
+      nakijken: {keuze: {opties: [loodrecht snijdend, loodrecht kruisend, niet loodrecht], juist: 0}}
+    - opgave: |-
+        $AB$ en $DF$
+      antwoord: |-
+        loodrecht kruisend: $DF \parallel AC$
+      nakijken: {keuze: {opties: [loodrecht snijdend, loodrecht kruisend, niet loodrecht], juist: 1}}
+    - opgave: |-
+        $BC$ en $DE$
+      antwoord: |-
+        niet loodrecht: $DE \parallel AB$, en de hoek in $B$ is scherp
+      nakijken: {keuze: {opties: [loodrecht snijdend, loodrecht kruisend, niet loodrecht], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Vervang $DE$ door een evenwijdige rechte die $BC$ snijdt. Is die hoek recht?'
+    - opgave: |-
+        $BC$ en $CF$
+      antwoord: |-
+        loodrecht snijdend
+      nakijken: {keuze: {opties: [loodrecht snijdend, loodrecht kruisend, niet loodrecht], juist: 0}}
+    - opgave: |-
+        $BC$ en $AD$
+      antwoord: |-
+        loodrecht kruisend: $AD \parallel CF$
+      nakijken: {keuze: {opties: [loodrecht snijdend, loodrecht kruisend, niet loodrecht], juist: 1}}
+      fouten:
+        - antwoord: 0
+          uitleg: 'Hebben $BC$ en $AD$ een punt gemeen?'
+        - antwoord: 2
+          uitleg: 'Vervang $AD$ door een evenwijdige rechte die $BC$ snijdt. Is die hoek recht?'
+    - opgave: |-
+        $AC$ en $EF$
+      antwoord: |-
+        niet loodrecht: $EF \parallel BC$, en de hoek in $C$ is scherp
+      nakijken: {keuze: {opties: [loodrecht snijdend, loodrecht kruisend, niet loodrecht], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Vervang $EF$ door een evenwijdige rechte die $AC$ snijdt. Is die hoek recht?'
 
 - id: b1-waarniet
   pakketten: [1, 2, 3, 4, 5]
@@ -597,6 +781,69 @@
       antwoord: |-
         ja
       nakijken: {waar: true}
+
+- id: b1-toren
+  pakketten: [1, 2, 3, 4, 5]
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De ligging onderzoeken
+  sectie: 2
+  tags: [ligging, snijpunt]
+  figuur:
+    opties: |-
+      2.9cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.6,font=\scriptsize]
+        \balkpunten{3}{3}{3}
+        \coordinate (T) at (1.5,6,1.5); \coordinate (M) at ($(T)!.5!(E)$); \coordinate (N) at ($(T)!.5!(G)$);
+        \fill[accent!5] (A) -- (B) -- (C) -- (G) -- (T) -- (E) -- cycle;
+        \draw[verborgen] (D) -- (A) (D) -- (C) (D) -- (H) (E) -- (H) -- (G) (H) -- (T);
+        \draw[ribbe] (A) -- (B) -- (F) -- (E) -- cycle (B) -- (C) -- (G) -- (F) (E) -- (T) -- (G) (F) -- (T);
+        \pnt[above left]{M}{$M$} \pnt[above right]{N}{$N$}
+        \node[below left,inner sep=1.5pt] at (A) {$A$}; \node[below right,inner sep=1.5pt] at (B) {$B$}; \node[right,inner sep=2pt] at (C) {$C$};
+        \node[left,inner sep=1.5pt] at (D) {$D$}; \node[left,inner sep=2pt] at (E) {$E$}; \node[below right,inner sep=1.5pt] at (F) {$F$};
+        \node[right,inner sep=2pt] at (G) {$G$}; \node[above right,inner sep=1pt] at (H) {$H$}; \node[above,inner sep=2pt] at (T) {$T$};
+      \end{tikzpicture}
+  opgave: |-
+    Een toren is een kubus $ABCD.EFGH$ met een piramide $T.EFGH$ erop. De top $T$ ligt recht boven het midden van de kubus. $M$ is het midden van $[TE]$ en $N$ het midden van $[TG]$. Hoe liggen de rechten? Denk eraan: een rechte loopt ook buiten de toren door.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $TE$ en $AC$
+      antwoord: |-
+        snijdend: ze liggen allebei in het vlak $ACGE$ en zijn niet evenwijdig; ze snijden elkaar op het verlengde van $[CA]$, voorbij $A$
+      nakijken: {keuze: {opties: [snijdend, strikt evenwijdig, kruisend], juist: 0}}
+      fouten:
+        - antwoord: 2
+          uitleg: 'Zoek een vlak door de kubus waarin $T$, $E$, $A$ en $C$ alle vier liggen.'
+    - opgave: |-
+        $TF$ en $EG$
+      antwoord: |-
+        kruisend: $TF$ heeft met het bovenvlak van de kubus alleen $F$ gemeen, en $F$ ligt niet op $EG$
+      nakijken: {keuze: {opties: [snijdend, strikt evenwijdig, kruisend], juist: 2}}
+      fouten:
+        - antwoord: 0
+          uitleg: 'In welk punt prikt $TF$ door het bovenvlak van de kubus? Ligt dat punt op $EG$?'
+    - opgave: |-
+        $MN$ en $AC$
+      antwoord: |-
+        strikt evenwijdig: $MN \parallel EG$ (middenparallel in de driehoek $TEG$) en $EG \parallel AC$
+      nakijken: {keuze: {opties: [snijdend, strikt evenwijdig, kruisend], juist: 1}}
+    - opgave: |-
+        $TG$ en $AE$
+      antwoord: |-
+        snijdend: ze liggen allebei in het vlak $ACGE$ en zijn niet evenwijdig; ze snijden elkaar boven de toren
+      nakijken: {keuze: {opties: [snijdend, strikt evenwijdig, kruisend], juist: 0}}
+      fouten:
+        - antwoord: 2
+          uitleg: 'Zoek een vlak door de kubus waarin $T$, $G$, $A$ en $E$ alle vier liggen.'
+    - opgave: |-
+        $MN$ en $TH$
+      antwoord: |-
+        kruisend: $TH$ heeft met het vlak $TEG$ alleen $T$ gemeen, en $T$ ligt niet op $MN$
+      nakijken: {keuze: {opties: [snijdend, strikt evenwijdig, kruisend], juist: 2}}
 
 - id: b1-context
   pakketten: [1, 2, 3, 4, 5]
@@ -768,6 +1015,63 @@
         $64{,}9^\circ$: $AE \parallel CG$, $\lengte{AC} = \sqrt{41}$, $\tan \alpha = \tfrac{\sqrt{41}}{3}$ in de driehoek $CGE$
       nakijken: {getal: 64.9, eenheid: °, tol: 0.01}
 
+- id: b1-hoekpiramide
+  pakketten: [5]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    De hoek tussen twee rechten
+  sectie: 2
+  tags: [hoek]
+  figuur:
+    opties: |-
+      3cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.78,font=\scriptsize]
+        \draadpiramide{4}{2.8284}
+        \draw[verborgen] (A) -- (C);
+        \coordinate (P) at ($(T)!.5!(B)$); \draw[accent,thick] (A) -- (P);
+        \pnt[right]{P}{$P$}
+        \node[below left,inner sep=1.5pt] at (A) {$A$}; \node[below right,inner sep=1.5pt] at (B) {$B$}; \node[right,inner sep=2pt] at (C) {$C$};
+        \node[above right,inner sep=2.5pt] at (D) {$D$}; \node[above,inner sep=2pt] at (T) {$T$};
+      \end{tikzpicture}
+  opgave: |-
+    $T.ABCD$ is een piramide met een vierkant grondvlak. Alle acht ribben zijn 6~cm lang. $P$ is het midden van $[TB]$. Bepaal de hoek tussen de rechten, zonder rekenmachine.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $TA$ en $BC$
+      antwoord: |-
+        $60^\circ$: $BC \parallel AD$, en $TAD$ is een gelijkzijdige driehoek
+      nakijken: {getal: 60, eenheid: °}
+      fouten:
+        - antwoord: 90
+          uitleg: 'Vervang $BC$ door een evenwijdige rechte door $A$. In welke driehoek staat de hoek dan?'
+    - opgave: |-
+        $TA$ en $TC$
+      antwoord: |-
+        $90^\circ$: $\lengte{AC} = 6\sqrt2$ en $6^2 + 6^2 = (6\sqrt2)^2$, dus de driehoek $TAC$ is rechthoekig in $T$
+      nakijken: {getal: 90, eenheid: °}
+      fouten:
+        - antwoord: 60
+          uitleg: 'De driehoek $TAC$ is niet gelijkzijdig: $[AC]$ is een diagonaal van het grondvlak. Hoe lang is die?'
+    - opgave: |-
+        $TA$ en $AC$
+      antwoord: |-
+        $45^\circ$: de driehoek $TAC$ is rechthoekig en gelijkbenig
+      nakijken: {getal: 45, eenheid: °}
+      fouten:
+        - antwoord: 60
+          uitleg: 'De driehoek $TAC$ is niet gelijkzijdig: $[AC]$ is een diagonaal van het grondvlak. Hoe lang is die?'
+    - opgave: |-
+        $AP$ en $CD$
+      antwoord: |-
+        $30^\circ$: $CD \parallel AB$, en $AP$ deelt de hoek $\hoek{TAB}$ van $60^\circ$ in de gelijkzijdige driehoek $TAB$ middendoor
+      nakijken: {getal: 30, eenheid: °}
+      fouten:
+        - antwoord: 60
+          uitleg: 'Dat is de hoek tussen $TA$ en $AB$. Waar ligt $P$ ten opzichte van die hoek?'
+
 - id: b1-vlakrechten
   pakketten: [1, 2, 3, 4, 5]
   soort: bundel
@@ -811,6 +1115,75 @@
       antwoord: |-
         nee, ze zijn kruisend
       nakijken: {waar: false}
+
+- id: b1-hoeveelvlakken
+  pakketten: [1, 2, 3, 4, 5]
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een vlak bepalen
+  sectie: 3
+  tags: [vlak bepalen, coplanair]
+  figuur:
+    opties: |-
+      2.9cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.66,font=\scriptsize]
+        \draadkubus{3}
+        \pnt[below]{1.5,0,0}{$M$}
+        \pnt[below right]{3,0,1.5}{$K$}
+        \pnt[right]{3,1.5,3}{$L$}
+        \pnt[above]{1.5,3,0}{$N$}
+        \pnt[below]{1.5,0,1.5}{$O$}
+        \balknamen
+      \end{tikzpicture}
+  opgave: |-
+    In de kubus $ABCD.EFGH$ zijn $K$, $L$, $M$ en $N$ de middens van $[BC]$, $[CG]$, $[AB]$ en $[EF]$. $O$ is het midden van het grondvlak. Hoeveel vlakken gaan er door de gegeven punten en rechten samen?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        de rechte $EF$ en $L$
+      antwoord: |-
+        precies één: $L$ ligt niet op $EF$
+      nakijken: {keuze: {opties: [geen, precies één, oneindig veel], juist: 1}}
+    - opgave: |-
+        de punten $B$, $K$ en $C$
+      antwoord: |-
+        oneindig veel: ze zijn collineair
+      nakijken: {keuze: {opties: [geen, precies één, oneindig veel], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Drie punten bepalen een vlak als ze niet op één rechte liggen. Hoe zit dat hier?'
+    - opgave: |-
+        de rechten $AE$ en $KL$
+      antwoord: |-
+        geen: ze zijn kruisend
+      nakijken: {keuze: {opties: [geen, precies één, oneindig veel], juist: 0}}
+    - opgave: |-
+        de rechten $MN$ en $DH$
+      antwoord: |-
+        precies één: ze zijn strikt evenwijdig
+      nakijken: {keuze: {opties: [geen, precies één, oneindig veel], juist: 1}}
+      fouten:
+        - antwoord: 0
+          uitleg: 'In welke richting lopen $MN$ en $DH$?'
+    - opgave: |-
+        de rechte $BD$ en $O$
+      antwoord: |-
+        oneindig veel: $O$ ligt op $BD$
+      nakijken: {keuze: {opties: [geen, precies één, oneindig veel], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Een rechte en een punt bepalen een vlak als het punt niet op de rechte ligt. Hoe zit dat hier?'
+    - opgave: |-
+        de punten $A$, $C$, $E$ en $F$
+      antwoord: |-
+        geen: $A$, $E$ en $F$ liggen in het voorvlak, $C$ niet
+      nakijken: {keuze: {opties: [geen, precies één, oneindig veel], juist: 0}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'In welk vlak liggen $A$, $E$ en $F$? Ligt $C$ daar ook in?'
 
 - id: b1-hoekpunten
   pakketten: [1, 2, 3, 4, 5]
@@ -1036,6 +1409,67 @@
         nee: achteraan in het midden staan er al 3
       nakijken: {waar: false}
 
+- id: b1-da-tweestaven
+  pakketten: [6, 7]
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aanzichten
+  sectie: 1
+  tags: [aanzichten, ligging]
+  figuur:
+    opties: |-
+      8.9cm
+    code: |-
+      \begin{tikzpicture}[scale=.42,font=\scriptsize]
+        \foreach \i/\av/\aw/\bv/\bw/\ax/\ay/\bx/\by in {%
+          0/.5/2.5/1.25/.25/2.6/1.4/.2/2.2,
+          1/.5/2.5/2.5/.5/2/1/.5/2.5,
+          2/.4/1.6/1.4/2.6/2.2/.6/2.9/1.3,
+          3/.5/2.5/2/1/.5/2.1/1.2/2.8} {
+          \begin{scope}[xshift=\i*4.4cm]
+            \draw[lijngrijs,very thin] (1,-4.2) -- (1,3) (2,-4.2) -- (2,3) (3,-4.2) -- (3,3);
+            \draw[grijs] (0,0) rectangle (4,3) (0,-4.2) rectangle (4,-1.2);
+            \fill[white] (.1,-1.05) rectangle (3.9,-.15);
+            \draw[accent,line width=1.3pt] (0,\av) -- (4,\aw) (0,{-4.2+\ax}) -- (4,{-4.2+\ay});
+            \draw[inkt,line width=1.3pt,dashed] (0,\bv) -- (4,\bw) (0,{-4.2+\bx}) -- (4,{-4.2+\by});
+            \node[above] at (2,3) {\textbf{\the\numexpr\i+1\relax}};
+          \end{scope}}
+        \node[rotate=90,above] at (0,1.5) {voor}; \node[rotate=90,above] at (0,-2.7) {boven};
+      \end{tikzpicture}
+  opgave: |-
+    \textit{Extra.} In een magazijn hangen twee rechte staven: $a$ (volle lijn) en $b$ (streeplijn). Je ziet vier situaties, telkens met het vooraanzicht en eronder het bovenaanzicht. Hoe liggen de rechten $a$ en $b$ echt? Tip: raken ze elkaar, dan ligt het snijpunt op beide aanzichten even ver van links.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        situatie 1
+      antwoord: |-
+        kruisend: de snijpunten op de twee aanzichten liggen niet even ver van links
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Hoe ver van links ligt het snijpunt op het vooraanzicht? En op het bovenaanzicht?'
+    - opgave: |-
+        situatie 2
+      antwoord: |-
+        snijdend: de snijpunten op de twee aanzichten liggen even ver van links
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 1}}
+    - opgave: |-
+        situatie 3
+      antwoord: |-
+        evenwijdig: op de twee aanzichten lopen ze evenwijdig
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+    - opgave: |-
+        situatie 4
+      antwoord: |-
+        kruisend: op het bovenaanzicht lopen ze evenwijdig, dus raken ze elkaar nergens; op het vooraanzicht zie je dat hun richting verschilt
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+      fouten:
+        - antwoord: 0
+          uitleg: 'Het bovenaanzicht alleen volstaat niet. Lopen de staven ook op het vooraanzicht evenwijdig?'
+        - antwoord: 1
+          uitleg: 'Raken de staven elkaar ook op het bovenaanzicht?'
+
 - id: b1-da-ligging
   pakketten: [6, 7]
   soort: bundel
@@ -1201,6 +1635,61 @@
       antwoord: |-
         kruisend
 
+- id: b1-da-kabelbaan
+  pakketten: [6, 7]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Liggingen op een plan
+  sectie: 2
+  tags: [ligging, kruisend, context]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      \begin{tikzpicture}[scale=.058,font=\scriptsize]
+        \draw[accent,line width=1.4pt] (0,0) -- (80,0);
+        \draw[grijs,line width=1.4pt] (20,-16) -- (20,16);
+        \filldraw[fill=black!10,draw=grijs] (-3,-3) rectangle (3,3) (77,-3) rectangle (83,3);
+        \node[above] at (0,3) {14 m}; \node[above] at (80,3) {10 m};
+        \node[above] at (20,16) {11 m}; \node[below] at (20,-16) {11 m};
+        \node[accent,above] at (52,0) {kabel}; \node[grijs,right] at (20,-11) {touwbrug};
+        \draw[<->,grijs] (0,-29) -- (20,-29) node[midway,below] {20 m};
+        \draw[<->,grijs] (0,-42) -- (80,-42) node[midway,below] {80 m};
+      \end{tikzpicture}
+  opgave: |-
+    In een avonturenpark hangt een kabel, strak als een rechte, tussen twee torens. Het plan toont alles van boven. Bij elk uiteinde staat hoe hoog de kabel en de touwbrug vastzitten. De touwbrug is ook recht, en horizontaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel cm daalt de kabel per meter op het plan?
+      antwoord: |-
+        5~cm: 4~m over 80~m
+      nakijken: {getal: 5, eenheid: cm}
+    - opgave: |-
+        Hoe hoog hangt de kabel op de plaats waar hij op het plan de touwbrug snijdt?
+      antwoord: |-
+        13~m: na 20~m is hij 1~m gedaald
+      nakijken: {getal: 13, eenheid: m}
+      fouten:
+        - antwoord: 12
+          uitleg: 'Op 12~m hangt de kabel halverwege, op 40~m van de hoogste toren. De brug hangt dichter bij die toren.'
+        - antwoord: 11
+          uitleg: 'Dat is de hoogte van de brug. Hoeveel is de kabel gedaald na 20~m?'
+    - opgave: |-
+        Hoe liggen de kabel en de touwbrug? Hoeveel meter zit er op die plaats tussen?
+      antwoord: |-
+        kruisend; 2~m
+      nakijken: {getal: 2, eenheid: m}
+    - opgave: |-
+        De bouwer wil de touwbrug verplaatsen, evenwijdig en even hoog. Op hoeveel meter van de hoogste toren zou de kabel de brug raken?
+      antwoord: |-
+        60~m: de kabel moet 3~m dalen, en $300 : 5 = 60$
+      nakijken: {getal: 60, eenheid: m}
+      fouten:
+        - antwoord: 20
+          uitleg: 'Dat is de afstand tot de laagste toren. Reken vanaf de hoogste toren.'
+
 - id: b1-da-context6
   pakketten: [6]
   soort: bundel
@@ -1234,6 +1723,69 @@
       antwoord: |-
         kruisend
 
+- id: b1-da-kicker
+  pakketten: [6]
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [ligging, context]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.66,font=\scriptsize]
+        \draw[grijs,line width=2pt] (6,-2.4,4) -- (6,0,4) (0,-2.4,4) -- (0,0,4);
+        \filldraw[fill=accent!12,draw=grijs,semithick,line join=round] (0,1.3,0) -- (6,1.3,0) -- (6,1.3,4) -- (0,1.3,4) -- cycle;
+        \draw[accent,line width=1.8pt] (2.2,.9,1.13) -- (2.2,.9,4) (4.6,.9,1.13) -- (4.6,.9,4);
+        \filldraw[fill=accent!22,draw=grijs,semithick,line join=round] (0,0,0) -- (6,0,0) -- (6,1.3,0) -- (0,1.3,0) -- cycle;
+        \filldraw[fill=accent!32,draw=grijs,semithick,line join=round] (6,0,0) -- (6,0,4) -- (6,1.3,4) -- (6,1.3,0) -- cycle;
+        \draw[grijs,line width=2pt] (6,-2.4,0) -- (6,0,0);
+        \draw[inkt,line width=1.8pt,line cap=round] (0,1.3,0) -- (6,1.3,0) -- (6,1.3,4) (0,1.3,0) -- (0,-2.4,0);
+        \draw[accent,line width=1.8pt,line cap=round] (2.2,.9,0) -- (2.2,.9,-3.6) (4.6,.9,0) -- (4.6,.9,-3.6);
+        \node[accent,below left,inner sep=1.5pt] at (2.2,.9,-3.6) {$s$}; \node[accent,below left,inner sep=1.5pt] at (4.6,.9,-3.6) {$t$};
+        \node[above,inner sep=3pt] at (1.2,1.3,0) {$v$}; \node[below right,inner sep=3pt] at (6,1.3,2) {$k$}; \node[left,inner sep=4pt] at (0,-1.2,0) {$p$};
+      \end{tikzpicture}
+  opgave: |-
+    In een jeugdhuis staat een tafelvoetbalspel, in de vorm van een doos op poten. De stangen $s$ en $t$ lopen horizontaal van voor naar achter, iets lager dan de bovenrand van de kast. $v$ is de lange bovenrand vooraan, $k$ de korte bovenrand rechts en $p$ de verticale hoekrand met de poot links vooraan. Hoe liggen de rechten?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $s$ en $t$
+      antwoord: |-
+        evenwijdig
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+    - opgave: |-
+        $s$ en $v$
+      antwoord: |-
+        kruisend: $s$ loopt onder $v$ door
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'De stang loopt lager dan de bovenrand. Raken ze elkaar dan?'
+    - opgave: |-
+        $s$ en $k$
+      antwoord: |-
+        evenwijdig: allebei horizontaal, van voor naar achter
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+    - opgave: |-
+        $v$ en $p$
+      antwoord: |-
+        snijdend, in de hoek
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 1}}
+    - opgave: |-
+        $t$ en $p$
+      antwoord: |-
+        kruisend
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+    - opgave: |-
+        $k$ en $p$
+      antwoord: |-
+        kruisend
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+
 - id: b1-da-context7
   pakketten: [7]
   soort: bundel
@@ -1266,6 +1818,72 @@
         de as van een boormachine die verticaal boort, en een rand van de werkbank eronder
       antwoord: |-
         kruisend als de as niet door die rand gaat
+
+- id: b1-klapkruk
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [ligging, context]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.92,font=\scriptsize]
+        \draw[grijs,line width=1.8pt,line cap=round] (0,0,3) -- (4,2,3) (4,0,3) -- (0,2,3);
+        \fill[accent!18] (0,2,0) -- (4,2,0) -- (4,2,3) -- (0,2,3) -- cycle;
+        \draw[accent,line width=1.8pt,line cap=round] (0,0,0) -- (4,2,0) (4,0,0) -- (0,2,0);
+        \draw[inkt,line width=1.8pt,line cap=round] (4,2,0) -- (4,2,3) (0,2,0) -- (0,2,3);
+        \fill (2,1,0) circle (2pt);
+        \node[accent,above left,inner sep=2pt] at (.9,.4,0) {$a$}; \node[accent,above right,inner sep=2pt] at (3.1,.4,0) {$b$};
+        \node[grijs,above right,inner sep=2pt] at (3.6,.2,3) {$d$};
+        \node[grijs,above,inner sep=3pt] at (.95,.45,3) {$c$};
+        \node[below right,inner sep=3pt] at (4,2,1.5) {$e$}; \node[above left,inner sep=3pt] at (0,2,1.5) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    Een klapkruk heeft vooraan twee even lange poten $a$ en $b$, die in het midden met een scharnier aan elkaar vastzitten. Achteraan staat hetzelfde paar nog eens: $c$ recht achter $a$, en $d$ recht achter $b$. De staaf $e$ verbindt de bovenkanten van $a$ en $c$, de staaf $f$ die van $b$ en $d$. Tussen $e$ en $f$ zit de stof. Hoe liggen de rechten waarop de poten en de staven liggen?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $a$ en $b$
+      antwoord: |-
+        snijdend, in het scharnier
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 1}}
+    - opgave: |-
+        $a$ en $c$
+      antwoord: |-
+        evenwijdig
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+    - opgave: |-
+        $a$ en $d$
+      antwoord: |-
+        kruisend: $a$ zit vooraan, $d$ achteraan, en ze lopen in een andere richting
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Welke van de twee poten zit vooraan, en welke achteraan?'
+    - opgave: |-
+        $b$ en $e$
+      antwoord: |-
+        kruisend
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Aan welke twee poten zit $e$ vast?'
+    - opgave: |-
+        $e$ en $f$
+      antwoord: |-
+        evenwijdig
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+    - opgave: |-
+        $a$ en $d$, als de kruk helemaal plat is dichtgeklapt
+      antwoord: |-
+        evenwijdig: de vier poten staan dan in dezelfde richting
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+      fouten:
+        - antwoord: 2
+          uitleg: 'In welke richting wijzen de vier poten als de kruk plat is?'
 
 - id: b1-da-raken
   pakketten: [6, 7]
@@ -1305,6 +1923,61 @@
         nee, ze zijn kruisend
       nakijken: {waar: false}
 
+- id: b1-da-boringen
+  pakketten: [7]
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kruisende rechten
+  sectie: 2
+  tags: [ligging, kruisend, context]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.052,font=\scriptsize]
+        \draadbalk{80}{40}{60}
+        \draw[accent,semithick] (30,15) circle (5);
+        \draw[accent,semithick] plot[domain=0:360,samples=40,smooth cycle] (80,{28+5*sin(\x)},{20+5*cos(\x)});
+        \draw[accent,dash pattern=on 6pt off 2pt on 1pt off 2pt] (30,15,-62) -- (30,15,60) (-12,28,20) -- (100,28,20);
+        \node[accent,right,inner sep=5pt] at (30,15,-60) {gat 1}; \node[accent,right,inner sep=2pt] at (100,28,20) {gat 2};
+      \end{tikzpicture}
+  opgave: |-
+    Een machine boort twee gaten met een diameter van 10~mm door een stalen blok van 40~mm hoog. Gat~1 loopt van voor naar achter, met de as op 15~mm boven het grondvlak. Gat~2 loopt van links naar rechts, met de as op 28~mm boven het grondvlak. Beide assen zijn horizontaal (de streeplijnen in de figuur).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe liggen de twee assen?
+      antwoord: |-
+        kruisend: ze lopen in een andere richting, op een verschillende hoogte
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [evenwijdig, snijdend, kruisend]
+      fouten:
+        - antwoord: 1
+          uitleg: 'Op de tekening snijden de streeplijnen elkaar. Vergelijk de hoogte van de twee assen.'
+    - opgave: |-
+        Hoeveel mm zit er tussen de assen, op de plaats waar ze recht boven elkaar lopen?
+      antwoord: |-
+        13~mm: $28 - 15 = 13$
+      nakijken: {getal: 13, eenheid: mm}
+    - opgave: |-
+        Hoeveel mm staal blijft er op die plaats over tussen de twee gaten?
+      antwoord: |-
+        3~mm: elk gat neemt 5~mm weg vanaf zijn as, $13 - 5 - 5 = 3$
+      nakijken: {getal: 3, eenheid: mm}
+      fouten:
+        - antwoord: 13
+          uitleg: 'Dat is de afstand tussen de assen. Elk gat neemt ook staal weg rond zijn as.'
+        - antwoord: 8
+          uitleg: 'Je hebt maar één gat meegeteld. Ook het andere gat neemt 5~mm weg.'
+    - opgave: |-
+        Op welke hoogte boven het grondvlak moet de as van gat~2 komen, zodat de assen elkaar snijden?
+      antwoord: |-
+        15~mm, even hoog als de as van gat~1
+      nakijken: {getal: 15, eenheid: mm}
+
 - id: b1-da-waarniet
   pakketten: [6, 7]
   soort: bundel
@@ -1338,6 +2011,54 @@
         niet waar: kruisende rechten lijken op het plan ook te snijden
       nakijken: {waar: false}
 
+- id: b1-altijdsoms
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  sectie: 2
+  tags: [ligging, waar of niet waar]
+  opgave: |-
+    Altijd, soms of nooit waar? Geef bij \emph{soms} een voorbeeld waarbij het klopt en een waarbij het niet klopt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een horizontale rechte en een verticale rechte snijden elkaar.
+      antwoord: |-
+        soms: in een kubus $ABCD.EFGH$ snijdt $AB$ de rechte $AE$, maar $AB$ en $CG$ zijn kruisend
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 1}}
+    - opgave: |-
+        Twee snijdende rechten liggen in één vlak.
+      antwoord: |-
+        altijd
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 0}}
+    - opgave: |-
+        Twee rechten in hetzelfde zijvlak van een kubus zijn kruisend.
+      antwoord: |-
+        nooit: kruisende rechten liggen niet in één vlak
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 2}}
+    - opgave: |-
+        Een rechte in het grondvlak en een rechte in het bovenvlak van een kubus zijn kruisend.
+      antwoord: |-
+        soms: $AB$ en $FG$ zijn kruisend, maar $AB$ en $EF$ zijn evenwijdig
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 1}}
+      fouten:
+        - antwoord: 0
+          uitleg: 'Ze hebben inderdaad geen punt gemeen. Maar kunnen ze ook evenwijdig zijn?'
+    - opgave: |-
+        Twee rechten met twee verschillende gemeenschappelijke punten vallen samen.
+      antwoord: |-
+        altijd: door twee verschillende punten gaat maar één rechte
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 0}}
+    - opgave: |-
+        De rechten $a$ en $b$ zijn kruisend, en $c$ snijdt ze allebei. Dan liggen $a$, $b$ en $c$ in één vlak.
+      antwoord: |-
+        nooit: $a$ en $b$ liggen al niet in één vlak
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 2}}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Kunnen $a$ en $b$ in één vlak liggen als ze kruisend zijn?'
+
 - id: b1-da-tent
   pakketten: [6, 7]
   soort: bundel
@@ -1370,6 +2091,65 @@
       antwoord: |-
         12: $36 - 6 - 18 = 12$
       nakijken: {getal: 12}
+
+- id: b1-pralinedoos
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Tellen
+  sectie: 2
+  tags: [ligging, tellen]
+  figuur:
+    opties: |-
+      3.7cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=1.02,font=\scriptsize]
+        \foreach \l/\m/\x/\z in {A/G/.7/0,B/H/2.1/0,C/I/2.8/1.2124,D/J/2.1/2.4249,E/K/.7/2.4249,F/L/0/1.2124} {
+          \coordinate (\l) at (\x,0,\z); \coordinate (\m) at (\x,1.9,\z);}
+        \fill[accent!5] (F) -- (A) -- (B) -- (C) -- (I) -- (J) -- (K) -- (L) -- cycle;
+        \draw[verborgen] (C) -- (D) -- (E) -- (F) (D) -- (J) (E) -- (K);
+        \draw[ribbe] (F) -- (A) -- (B) -- (C) -- (I) -- (J) -- (K) -- (L) -- cycle (L) -- (G) -- (H) -- (I) (A) -- (G) (B) -- (H);
+        \draw[nadruk] (A) -- (B);
+        \node[below left,inner sep=1.5pt] at (A) {$A$}; \node[below right,inner sep=1.5pt] at (B) {$B$};
+      \end{tikzpicture}
+  opgave: |-
+    Een doos voor pralines is een recht prisma: het grondvlak en het bovenvlak zijn regelmatige zeshoeken. In een regelmatige zeshoek zijn overstaande zijden evenwijdig. Bekijk de rechten waarop de ribben liggen. Zo'n rechte loopt aan beide kanten door, ook buiten de doos.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel ribben heeft de doos?
+      antwoord: |-
+        18: 6 onderaan, 6 bovenaan en 6 opstaande
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 12
+          uitleg: 'Heb je de opstaande ribben ook geteld?'
+    - opgave: |-
+        Hoeveel andere ribben zijn evenwijdig met $AB$?
+      antwoord: |-
+        3: de overstaande zijde in het grondvlak en twee ribben in het bovenvlak
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: 'Kijk ook in het bovenvlak.'
+    - opgave: |-
+        Hoeveel ribben liggen op een rechte die $AB$ snijdt?
+      antwoord: |-
+        6: de vier andere ribben van het grondvlak die niet evenwijdig zijn met $AB$ (twee ervan snijden $AB$ pas buiten de doos), en de opstaande ribben in $A$ en in $B$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 4
+          uitleg: 'Je telde alleen de ribben die in $A$ of in $B$ toekomen. Verleng in het grondvlak ook de andere ribben.'
+    - opgave: |-
+        Hoeveel ribben zijn kruisend met $AB$? Controleer met je vorige antwoorden.
+      antwoord: |-
+        8: vier ribben van het bovenvlak en vier opstaande ribben; $18 - 1 - 3 - 6 = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 10
+          uitleg: 'Twee van die ribben liggen in het grondvlak, net als $AB$. Kunnen rechten in hetzelfde vlak kruisend zijn?'
+        - antwoord: 9
+          uitleg: 'Tel $AB$ zelf niet mee.'
 
 - id: b1-da-evenwijdig
   pakketten: [6, 7]
@@ -1414,6 +2194,81 @@
       antwoord: |-
         ja
       nakijken: {waar: true}
+
+- id: b1-besluiten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 2
+  tags: [ligging, fout zoeken]
+  figuur:
+    opties: |-
+      2.9cm
+    code: |-
+      \begin{tikzpicture}[schuin,scale=.66,font=\scriptsize]
+        \draadkubus{3}
+        \draw[accent,thick,dashed] (B) -- (H);
+        \balknamen
+      \end{tikzpicture}
+  opgave: |-
+    Bekijk de kubus $ABCD.EFGH$. Elke redenering eindigt met een fout besluit. Wat loopt er mis? Hoe liggen de rechten echt?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $BE$ en $CG$ hebben geen punt gemeen, dus ze zijn evenwijdig.
+      antwoord: |-
+        kruisend: evenwijdige rechten lopen ook in dezelfde richting, en dat doen $BE$ en $CG$ niet
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+    - opgave: |-
+        $AG$ en $BH$ liggen niet samen in een zijvlak, dus ze zijn kruisend.
+      antwoord: |-
+        snijdend, in het midden van de kubus: ze liggen samen in het schuine vlak $ABGH$
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 1}}
+    - opgave: |-
+        $M$ is het midden van $[CD]$ en $N$ het midden van $[GH]$. $MN$ ligt in het achtervlak en $AE$ niet, dus $MN$ en $AE$ zijn kruisend.
+      antwoord: |-
+        evenwijdig: ze lopen allebei van onder naar boven
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 0}}
+    - opgave: |-
+        In de tekening snijden $BH$ en $EF$ elkaar, dus ze zijn snijdend.
+      antwoord: |-
+        kruisend: $BH$ komt pas in $H$ in het bovenvlak, en $H$ ligt niet op $EF$
+      nakijken: {keuze: {opties: [evenwijdig, snijdend, kruisend], juist: 2}}
+
+- id: b1-staaf
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [ligging, kruisend, denkopgave]
+  opgave: |-
+    Een kunstenaar maakt een kunstwerk: een metalen staaf, gebogen langs de ribben van een kubus $ABCD.EFGH$. Elk recht stuk is een volledige ribbe. In elk hoekpunt knikt de staaf naar een andere ribbe, en ze volgt geen ribbe twee keer. Een staaf van drie stukken is bijvoorbeeld $A$--$B$--$C$--$D$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De staaf heeft drie stukken. Kunnen het eerste en het derde stuk op kruisende rechten liggen? Geef een voorbeeld, of leg uit waarom het niet kan.
+      antwoord: |-
+        ja, bijvoorbeeld $A$--$B$--$C$--$G$: $AB$ en $CG$ zijn kruisend
+      nakijken: {waar: true}
+    - opgave: |-
+        De staaf heeft weer drie stukken. Kunnen het eerste en het derde stuk op snijdende rechten liggen? Geef een voorbeeld, of leg uit waarom het niet kan.
+      antwoord: |-
+        nee: is $[BC]$ het tweede stuk, dan is het eerste $[AB]$ of $[FB]$ en het derde $[CD]$ of $[CG]$; $AB \parallel CD$, $FB \parallel CG$, en de twee andere paren zijn kruisend
+      nakijken: {waar: false}
+    - opgave: |-
+        Een langere staaf begint in $A$ en eindigt weer in $A$. Drie stukken na elkaar liggen nooit in één vlak. Hoeveel stukken heeft de staaf?
+      antwoord: |-
+        6, bijvoorbeeld $A$--$B$--$C$--$G$--$H$--$E$--$A$: na twee stukken ligt elk volgend stuk vast
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 4
+          uitleg: 'Met vier stukken loop je rond een zijvlak. Liggen drie stukken na elkaar dan niet in één vlak?'
+    - opgave: |-
+        Door welke hoekpunten gaat die gesloten staaf niet? Hoe liggen die twee hoekpunten in de kubus?
+      antwoord: |-
+        bij $A$--$B$--$C$--$G$--$H$--$E$--$A$ door $D$ en $F$: het zijn altijd twee hoekpunten recht tegenover elkaar, de uiteinden van een diagonaal van de kubus
 
 - id: b1-da-touwen
   pakketten: [6, 7]
