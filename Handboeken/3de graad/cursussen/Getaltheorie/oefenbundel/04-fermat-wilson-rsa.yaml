@@ -75,6 +75,138 @@
         $8^{28} \equiv 1$ en $333 = 28 \cdot 11 + 25$: $26$
       nakijken: {getal: 26}
 
+- id: b4-klok
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rekenen met de stelling van Fermat
+  sectie: 1
+  tags: [fermat, machten, orde, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \klokmod[1.75]{13}
+        \foreach \a/\b in {1/5,5/12,12/8,8/1}{%
+          \draw[->,fel!85!black,thick,shorten >=3pt,shorten <=3pt] ({90-360*\a/13}:1.75) -- ({90-360*\b/13}:1.75);}
+      \end{tikzpicture}
+  opgave: |-
+    Op de klok staan de getallen modulo 13. Elke pijl is een vermenigvuldiging met hetzelfde getal $a$, met $0 < a < 13$. Vertrek je bij 1, dan kom je zo langs $a$, $a^2$, $a^3$, \ldots
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal is $a$?
+      antwoord: |-
+        de pijl uit 1 gaat naar $1 \cdot a$: $a = 5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        Wat is de kleinste $k \geqslant 1$ met $a^k \equiv 1 \md{13}$?
+      antwoord: |-
+        $4$: na vier pijlen ben je terug bij 1
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            $a^{12} \equiv 1$ klopt volgens Fermat, maar je bent al vroeger terug bij 1.
+    - opgave: |-
+        Lees de rest van $a^{51}$ bij deling door 13 af.
+      antwoord: |-
+        $51 = 4 \cdot 12 + 3$: na drie pijlen sta je op $8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Je vertrekt nu bij 2 en vermenigvuldigt telkens met dezelfde $a$. Langs welke getallen kom je, met 2 erbij?
+      antwoord: |-
+        $2$, $10$, $11$, $3$, en dan weer $2$
+      nakijken: {getallen: [2, 10, 11, 3], volgorde: vrij}
+
+- id: b4-machttabel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rekenen met de stelling van Fermat
+  sectie: 1
+  tags: [fermat, machten, omgekeerde]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}\small\begin{tabular}{@{}l|cccccccc@{}}
+        $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+        $3^k$ & 3 & 9 & 10 & $A$ & 5 & 15 & 11 & 16 \\ \hline
+        $k$ & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+        $3^k$ & 14 & $B$ & 7 & 4 & 12 & 2 & 6 & 1
+      \end{tabular}
+  opgave: |-
+    De tabel geeft de rest van $3^k$ bij deling door 17. Twee resten zijn vervangen door een letter. Gebruik de tabel en Fermat in plaats van grote machten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $A$ en $B$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $A = 13$ ($3 \cdot 10 = 30$) en $B = 8$ ($3 \cdot 14 = 42$)
+      nakijken: {getallen: [13, 8]}
+    - opgave: |-
+        Voor welke $k$ van 40 tot 60 is $3^k \equiv 12 \md{17}$?
+      antwoord: |-
+        $k = 13 + 16 \cdot 2 = 45$
+      nakijken: {getal: 45}
+      fouten:
+        - antwoord: 47
+          uitleg: |-
+            De resten herhalen zich om de $17 - 1 = 16$ stappen, niet om de 17.
+    - opgave: |-
+        Schrijf 5 als macht van 3, en bepaal zo de rest van $5^{30}$ bij deling door 17.
+      antwoord: |-
+        $5 \equiv 3^5$, dus $5^{30} \equiv 3^{150}$, en $150 = 16 \cdot 9 + 6$: rest $15$
+      nakijken: {getal: 15}
+    - opgave: |-
+        Voor welke $k$ van 1 tot 16 is $3^k$ het omgekeerde van 14 modulo 17?
+      antwoord: |-
+        $14 \equiv 3^9$ en $3^9 \cdot 3^7 = 3^{16} \equiv 1$: $k = 7$. Controle: $14 \cdot 11 = 154 = 9 \cdot 17 + 1$.
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 11
+          uitleg: |-
+            11 is het omgekeerde zelf. Gevraagd is de exponent $k$ met $3^k \equiv 11$.
+
+- id: b4-omgekeerde
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het omgekeerde met Fermat
+  sectie: 1
+  tags: [fermat, omgekeerde, lineaire congruentie]
+  opgave: |-
+    Is $p$ priem en $p \ndeelt a$, dan is $a \cdot a^{p - 2} = a^{p - 1} \equiv 1 \md{p}$. Zo geeft Fermat het omgekeerde van $a$ modulo $p$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $k$ van 1 tot 18 is $2^k$ het omgekeerde van 2 modulo 19?
+      antwoord: |-
+        $k = 19 - 2 = 17$
+      nakijken: {getal: 17}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            $2^{18} \equiv 1$. Voor het omgekeerde van 2 heb je één factor 2 minder.
+    - opgave: |-
+        Bepaal de rest van $8^{17}$ bij deling door 19, zonder een grote macht uit te rekenen.
+      antwoord: |-
+        het omgekeerde van 8: $12$, want $8 \cdot 12 = 96 = 5 \cdot 19 + 1$
+      nakijken: {getal: 12}
+    - opgave: |-
+        Los op: $8x \equiv 5 \md{19}$. Online geef je de oplossing van 0 tot 18.
+      antwoord: |-
+        $x \equiv 12 \cdot 5 = 60 \equiv 3 \md{19}$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Los op: $7^{40} \cdot x \equiv 1 \md{43}$. Online geef je de oplossing van 0 tot 42.
+      antwoord: |-
+        $7^{42} \equiv 1$, dus $x \equiv 7^2 = 49 \equiv 6 \md{43}$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Waar of niet waar: modulo 10 is $3^{8}$ het omgekeerde van 3.
+      antwoord: |-
+        niet waar: 10 is geen priemgetal. $3^8 = 6561 \equiv 1$, en het omgekeerde van 3 is 7.
+      nakijken: {waar: false}
+
 - id: b4-wilson
   soort: bundel
   niveau: 1
@@ -118,6 +250,102 @@
         $2$ ($30! = 30 \cdot 29! \equiv -29!$)
       nakijken: {getal: 2}
 
+- id: b4-paren
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De stelling van Wilson
+  sectie: 2
+  tags: [wilson, omgekeerde, faculteit, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \foreach \k in {1,...,16}{\coordinate (P\k) at ({90-22.5*(\k-1)}:1.8);}
+        \foreach \a/\b in {2/9,3/6,4/13,5/7,8/15}{\draw[accent,thick] (P\a) .. controls ({90-22.5*(\a-1)}:.7) and ({90-22.5*(\b-1)}:.7) .. (P\b);}
+        \foreach \k in {1,...,16}{\fill[white] (P\k) circle (6.5pt); \draw[accent] (P\k) circle (6.5pt); \node at (P\k) {$\k$};}
+      \end{tikzpicture}
+  opgave: |-
+    Een lijn verbindt twee getallen die elkaars omgekeerde zijn modulo 17. De getallen 1 en 16 zijn hun eigen omgekeerde. Twee lijnen zijn nog niet getekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welk getal moet je 10 nog verbinden, en met welk getal 11? Online geef je ze in die volgorde.
+      antwoord: |-
+        $10$ met $12$ ($120 = 7 \cdot 17 + 1$) en $11$ met $14$ ($154 = 9 \cdot 17 + 1$)
+      nakijken: {getallen: [12, 14]}
+    - opgave: |-
+        Bepaal met de figuur de rest van $3 \cdot 5 \cdot 6 \cdot 7 \cdot 8$ bij deling door~17.
+      antwoord: |-
+        $(3 \cdot 6) \cdot (5 \cdot 7) \cdot 8 \equiv 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Bepaal de rest van $2 \cdot 3 \cdot 4 \cdots 15$ bij deling door 17.
+      antwoord: |-
+        $1$: het product bestaat uit zeven paren met product 1
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Dat is de rest van $16!$. Hier doet de factor 16 niet mee.
+    - opgave: |-
+        Je laat in het product $16! = 1 \cdot 2 \cdot 3 \cdots 16$ de factor 4 weg. Welke rest krijg je bij deling door 17?
+      antwoord: |-
+        13 blijft zonder partner over, en ook 16: $13 \cdot 16 \equiv -13 \equiv 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Vergeet de factor $16 \equiv -1$ niet.
+
+- id: b4-faculteitgrafiek
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De stelling van Wilson
+  sectie: 2
+  tags: [wilson, faculteit, priemgetal, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.37,font=\scriptsize]
+        \roosterleeg{0}{2}{14}{0}{2}{12}
+        \foreach \t in {2,4,...,14}{\node[below,inner sep=4pt] at (\t,0) {$\t$};}
+        \foreach \t in {2,4,...,12}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \foreach \x/\y in {2/1,3/2,4/2,5/4,6/0,7/6,8/0,9/0,10/0,11/10,12/0,13/12,14/0}{\fill[accent] (\x,\y) circle (4.5pt);}
+      \end{tikzpicture}
+  opgave: |-
+    In de figuur is $y$ de rest van $(x - 1)!$ bij deling door $x$, voor $x = 2, 3, \ldots, 14$. Voor elk samengesteld getal $x > 4$ is die rest 0: dat mag je gebruiken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Eén punt ligt niet op de $x$-as en ook niet op de rechte $y = x - 1$. Welke $x$ heeft dat punt?
+      antwoord: |-
+        $x = 4$: $3! = 6 \equiv 2 \md{4}$
+      nakijken: {getal: 4}
+    - opgave: |-
+        We tekenen verder. Wat is het volgende punt dat niet op de $x$-as ligt? Online geef je eerst $x$, dan $y$.
+      antwoord: |-
+        het volgende priemgetal is $17$: het punt $(17, 16)$
+      nakijken: {getallen: [17, 16]}
+    - opgave: |-
+        Waar of niet waar: verderop ligt er een punt met $y = 45$.
+      antwoord: |-
+        niet waar: dan is $x > 45$ geen samengesteld getal, dus $y = x - 1$ en $x = 46$. Maar $46 = 2 \cdot 23$.
+      nakijken: {waar: false}
+    - opgave: |-
+        Voor hoeveel getallen $x$ van 2 tot en met 30 ligt het punt op de $x$-as?
+      antwoord: |-
+        $29$ getallen, zonder de $10$ priemgetallen en zonder $4$: $18$
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 19
+          uitleg: |-
+            4 is samengesteld, maar heeft rest 2.
+    - opgave: |-
+        Voor welke priemgetallen $p$ is $(p - 1)! + 15$ deelbaar door $p$?
+      antwoord: |-
+        $(p - 1)! + 15 \equiv -1 + 15 = 14 \md{p}$, dus $p \deelt 14$: $p = 2$ of $p = 7$
+      nakijken: {getallen: [2, 7], volgorde: vrij}
+
 - id: b4-snel
   soort: bundel
   niveau: 2
@@ -160,6 +388,60 @@
       antwoord: |-
         $445$
       nakijken: {getal: 445}
+
+- id: b4-kwadraten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Snel machtsverheffen
+  sectie: 3
+  tags: [machten, snel machtsverheffen]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4.5pt}\small\begin{tabular}{@{}l|cccccc@{}}
+        $k$ & 1 & 2 & 4 & 8 & 16 & 32 \\ \hline
+        $5^k \bmod 97$ & 5 & 25 & 43 & 6 & $A$ & 35
+      \end{tabular}
+  opgave: |-
+    Elk getal in de onderste rij is het kwadraat van het vorige, modulo 97.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $A$.
+      antwoord: |-
+        $A = 6^2 = 36$
+      nakijken: {getal: 36}
+    - opgave: |-
+        Bereken $5^{10} \bmod 97$ met de tabel.
+      antwoord: |-
+        $5^8 \cdot 5^2 \equiv 6 \cdot 25 = 150 \equiv 53$
+      nakijken: {getal: 53}
+      fouten:
+        - antwoord: 31
+          uitleg: |-
+            $5^{8 + 2} = 5^8 \cdot 5^2$: vermenigvuldig de getallen uit de tabel, tel ze niet op.
+    - opgave: |-
+        Bereken $5^{37} \bmod 97$ met de tabel.
+      antwoord: |-
+        $37 = 32 + 4 + 1$: $35 \cdot 43 = 1505 \equiv 50$ en $50 \cdot 5 = 250 \equiv 56$
+      nakijken: {getal: 56}
+    - opgave: |-
+        Hoeveel vermenigvuldigingen kost $5^{37}$ op deze manier als je alleen 5 kent? Tel een kwadraat als één vermenigvuldiging.
+      antwoord: |-
+        $5$ kwadraten (tot en met $5^{32}$) en $2$ producten: $7$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 36
+          uitleg: |-
+            Zoveel zijn het er als je telkens met 5 vermenigvuldigt, zonder te kwadrateren.
+        - antwoord: 8
+          uitleg: |-
+            Om drie getallen te vermenigvuldigen heb je maar twee producten nodig.
+    - opgave: |-
+        Welke exponent van 32 tot en met 63 vraagt op deze manier de meeste vermenigvuldigingen?
+      antwoord: |-
+        $63 = 32 + 16 + 8 + 4 + 2 + 1$: $5$ kwadraten en $5$ producten
+      nakijken: {getal: 63}
 
 - id: b4-phi
   soort: bundel
@@ -231,6 +513,46 @@
       antwoord: |-
         $10^{20} \equiv 1 \md{33}$, dus $10$
       nakijken: {getal: 10}
+
+- id: b4-geschikt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    RSA: sleutels maken
+  sectie: 4
+  tags: [rsa, relatief priem, omgekeerde]
+  opgave: |-
+    In een RSA-systeem is $n = pq$ en $m = (p - 1)(q - 1)$. Niet elk getal is geschikt als openbare exponent $e$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $p = 7$ en $q = 19$. Welke van de getallen $3, 5, 9, 11, 14, 25$ mag je als $e$ kiezen?
+      antwoord: |-
+        $m = 6 \cdot 18 = 108 = 2^2 \cdot 3^3$, dus $e$ is niet deelbaar door 2 of 3: $5$, $11$ en $25$
+      nakijken: {getallen: [5, 11, 25], volgorde: vrij}
+      fouten:
+        - antwoord: [3, 5, 11]
+          uitleg: |-
+            $e$ hoeft niet priem te zijn, maar wel relatief priem met $m = 108$.
+    - opgave: |-
+        Neem $p = 11$ en $q = 31$. Wat is de kleinste $e > 1$ die je mag kiezen?
+      antwoord: |-
+        $m = 10 \cdot 30 = 2^2 \cdot 3 \cdot 5^2$: $e = 7$
+      nakijken: {getal: 7}
+    - opgave: |-
+        Je wilt werken met $e = 3$. Welke van de priemgetallen $5, 7, 11, 13, 17, 19, 23$ mag je dan als $p$ kiezen?
+      antwoord: |-
+        $p - 1$ mag geen drievoud zijn: $5$, $11$, $17$ en $23$
+      nakijken: {getallen: [5, 11, 17, 23], volgorde: vrij}
+    - opgave: |-
+        Emre heeft $p = 5$, $q = 23$ en $e = 3$. Hij lost $3d \equiv 1 \md{115}$ op en vindt $d = 77$. Welke $d$ is juist?
+      antwoord: |-
+        $d$ is het omgekeerde modulo $m = 4 \cdot 22 = 88$, niet modulo $n$: $d = 59$, want $3 \cdot 59 = 177 = 2 \cdot 88 + 1$
+      nakijken: {getal: 59}
+      fouten:
+        - antwoord: 77
+          uitleg: |-
+            Dat is het omgekeerde modulo $n$. Reken modulo $m = (p - 1)(q - 1)$.
 
 - id: b4-sleutel
   soort: bundel
@@ -311,6 +633,184 @@
         $d = 107$ en $100^{107} \bmod 187 = 111$
       nakijken: {getal: 111}
 
+- id: b4-letters
+  soort: bundel
+  niveau: 2
+  thema: |-
+    RSA: versleutelen en ontcijferen
+  sectie: 4
+  tags: [rsa, context, inzicht]
+  opgave: |-
+    Lotte vervangt elke letter door een getal ($A = 1$, $B = 2$, \ldots, $Z = 26$) en versleutelt elk getal apart met de openbare sleutel $(n, e) = (35, 5)$ van Wout. Ze verstuurt $24$, $17$, $4$, $13$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de geheime sleutel $d$ van Wout, met $0 < d < 24$. Wat valt op?
+      antwoord: |-
+        $m = 4 \cdot 6 = 24$ en $5 \cdot 5 = 25 \equiv 1$: $d = 5$. De geheime sleutel is gelijk aan de openbare $e$.
+      nakijken: {getal: 5}
+    - opgave: |-
+        Ontcijfer de vier getallen. Welk woord staat er? Online geef je de vier getallen, in volgorde.
+      antwoord: |-
+        $24^5 \equiv 19$, $17^5 \equiv 12$, $4^5 \equiv 9$ en $13^5 \equiv 13$: SLIM
+      nakijken: {getallen: [19, 12, 9, 13]}
+    - opgave: |-
+        Wout wil bij dezelfde $n$ een andere $e$ kiezen, met $1 < e < 24$. Voor hoeveel toegelaten waarden van $e$ is de geheime sleutel $d$ (met $0 < d < 24$) verschillend van $e$?
+      antwoord: |-
+        voor $0$ waarden: toegelaten zijn $5, 7, 11, 13, 17, 19, 23$, en hun kwadraten $25, 49, 121, 169, 289, 361, 529$ hebben allemaal rest 1 bij deling door 24
+      nakijken: {getal: 0}
+    - opgave: |-
+        Wout neemt een nieuwe sleutel met een $n$ van 600 cijfers. Lotte versleutelt nog altijd letter per letter. Hoe leest een buitenstaander toch haar berichten, zonder $n$ te ontbinden?
+      antwoord: |-
+        Hij versleutelt zelf de getallen 1 tot 26 met de openbare sleutel. Dat geeft een lijst met 26 codes, waarin hij elk verstuurd getal opzoekt.
+
+- id: b4-update
+  soort: bundel
+  niveau: 2
+  thema: |-
+    RSA: ondertekenen
+  sectie: 4
+  tags: [rsa, context, inzicht]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l|cc@{}}
+        update & $M$ & $s$ \\ \hline
+        1 & 90 & 7 \\
+        2 & 86 & 15 \\
+        3 & 153 & 20
+      \end{tabular}
+  opgave: |-
+    Een fabrikant ondertekent het controlegetal $M$ van elke software-update met zijn geheime sleutel: $s = M^d \bmod n$. Een toestel installeert de update alleen als $s^e \equiv M \md{n}$, met de openbare sleutel $(n, e) = (253, 3)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Eén update in de tabel is vervalst. Welke? Geef het nummer.
+      antwoord: |-
+        update $3$: $20^3 = 8000 \equiv 157$, niet 153. De andere kloppen: $7^3 = 343 \equiv 90$ en $15^3 = 3375 \equiv 86$.
+      nakijken: {getal: 3}
+    - opgave: |-
+        Een hacker kiest zelf $s = 9$. Bij welke $M$, met $0 \leqslant M < 253$, aanvaardt het toestel die handtekening?
+      antwoord: |-
+        $9^3 = 729 \equiv 223$. Zo krijgt hij wel een geldig paar, maar hij kiest $M$ niet zelf.
+      nakijken: {getal: 223}
+    - opgave: |-
+        Maak met update 1 en 2 een geldige handtekening voor het controlegetal $90 \cdot 86 \bmod 253 = 150$, zonder $d$ te berekenen.
+      antwoord: |-
+        $s = 7 \cdot 15 = 105$, want $(7 \cdot 15)^3 = 7^3 \cdot 15^3 \equiv 90 \cdot 86$
+      nakijken: {getal: 105}
+    - opgave: |-
+        Met zo'n kleine $n$ is niets veilig. Ontbind $n$ en bereken $d$.
+      antwoord: |-
+        $253 = 11 \cdot 23$ en $m = 10 \cdot 22 = 220$: $d = 147$, want $3 \cdot 147 = 441 = 2 \cdot 220 + 1$
+      nakijken: {getal: 147}
+      fouten:
+        - antwoord: 169
+          uitleg: |-
+            Dat is het omgekeerde van 3 modulo $n = 253$. Reken modulo $m = (p - 1)(q - 1)$.
+
+- id: b4-mterug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    RSA: kraken
+  sectie: 4
+  tags: [rsa, priemontbinding, inzicht]
+  opgave: |-
+    In een RSA-systeem is $n = pq$ en $m = (p - 1)(q - 1)$, met $p < q$. Wie $m$ kent, vindt ook \mbox{$p$ en $q$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $p + q = n - m + 1$.
+      antwoord: |-
+        $m = pq - p - q + 1 = n - (p + q) + 1$
+    - opgave: |-
+        Neem $n = 1633$ en $m = 1540$. Bepaal $p$ en $q$ met een vierkantsvergelijking. Online geef je ze in die volgorde.
+      antwoord: |-
+        $p + q = 94$ en $pq = 1633$: $x^2 - 94x + 1633 = 0$ met $D = 2304 = 48^2$, dus $p = 23$ en $q = 71$
+      nakijken: {getallen: [23, 71]}
+    - opgave: |-
+        Iemand beweert dat $m = 1520$ hoort bij $n = 1591$. Waar of niet waar: dat kan.
+      antwoord: |-
+        niet waar: dan is $p + q = 72$, en $x^2 - 72x + 1591 = 0$ heeft $D = -1180 < 0$
+      nakijken: {waar: false}
+    - opgave: |-
+        De sleutel $(n, e) = (1403, 7)$ heeft als geheime sleutel $d = 943$. Leid daaruit $m$ af, als je weet dat $m > 1300$, en daarna $p$ en $q$. Online geef je $m$, $p$ en $q$.
+      antwoord: |-
+        $ed - 1 = 6600$ is een veelvoud van $m$, en $1300 < m < 1403$: $m = \tfrac{6600}{5} = 1320$. Dan is $p + q = 84$ en $D = 1444 = 38^2$: $p = 23$ en $q = 61$.
+      nakijken: {getallen: [1320, 23, 61]}
+
+- id: b4-lek
+  soort: bundel
+  niveau: 3
+  thema: |-
+    RSA: kraken
+  sectie: 4
+  tags: [rsa, ggd, inzicht]
+  opgave: |-
+    Een RSA-sleutel $(n, e)$ heeft een $n = pq$ van 600 cijfers, die niemand kan ontbinden. Een computer kan met zulke getallen wel vlot rekenen: delen, een vierkantswortel nemen, het algoritme van Euclides uitvoeren. Een aanvaller kent $(n, e)$ en krijgt één extra gegeven. Is dat genoeg om $d$ te berekenen? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        de som $p + q$
+      antwoord: |-
+        (A) genoeg: $m = n - (p + q) + 1$, en $d$ is het omgekeerde van $e$ modulo $m$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              genoeg
+            - |-
+              niet genoeg
+    - opgave: |-
+        een bericht $M$ en het versleutelde bericht $c$ dat erbij hoort
+      antwoord: |-
+        (B) niet genoeg: met de openbare sleutel kan iedereen zelf zoveel zulke paren maken als hij wil
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              genoeg
+            - |-
+              niet genoeg
+    - opgave: |-
+        het gegeven dat $q - p = 2$
+      antwoord: |-
+        (A) genoeg: $n + 1 = p(p + 2) + 1 = (p + 1)^2$, dus $p = \sqrt{n + 1} - 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              genoeg
+            - |-
+              niet genoeg
+    - opgave: |-
+        het gegeven dat $(p - 1)(q - 1)$ deelbaar is door 4
+      antwoord: |-
+        (B) niet genoeg: $p$ en $q$ zijn oneven, dus dat wist de aanvaller al
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              genoeg
+            - |-
+              niet genoeg
+    - opgave: |-
+        een tweede openbare modulus $n' = pr$, met dezelfde $p$ en een ander priemgetal $r$
+      antwoord: |-
+        (A) genoeg: $\ggd(n, n') = p$, en dat vindt het algoritme van Euclides zonder te ontbinden
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              genoeg
+            - |-
+              niet genoeg
+
 - id: b4-test
   soort: bundel
   niveau: 1
@@ -348,6 +848,54 @@
       antwoord: |-
         $1$ (en toch is $561 = 3 \cdot 11 \cdot 17$)
       nakijken: {getal: 1}
+
+- id: b4-foutregel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 3
+  tags: [euler, fermat, chinese reststelling, fout zoeken]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}r@{\quad}l@{}}
+        (1) & $77 = 7 \cdot 11$, dus $3^{60} \equiv 1 \md{77}$ \\
+        (2) & $130 = 2 \cdot 60 + 10$ \\
+        (3) & $3^{130} \equiv 3^{10} \md{77}$ \\
+        (4) & $3^{10} \equiv 1 \md{11}$ \\
+        (5) & $3^{130} \equiv 1 \md{77}$
+      \end{tabular}
+  opgave: |-
+    Mila zoekt de rest van $3^{130}$ bij deling door 77. Eén regel klopt niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke regel? Geef het nummer.
+      antwoord: |-
+        regel $5$: regel (4) geldt modulo 11, niet modulo 77
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Regel (1) klopt: $(7 - 1)(11 - 1) = 60$ en $\ggd(3, 77) = 1$.
+        - antwoord: 4
+          uitleg: |-
+            Regel (4) klopt: dat is Fermat met $p = 11$.
+    - opgave: |-
+        Bepaal de rest van $3^{130}$ bij deling door 7.
+      antwoord: |-
+        $3^6 \equiv 1$ en $130 = 6 \cdot 21 + 4$: $3^4 = 81 \equiv 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Wat is de juiste rest bij deling door 77?
+      antwoord: |-
+        rest 1 bij deling door 11 en rest 4 bij deling door 7: $67$. Of rechtstreeks: $3^{10} = 59\,049 \equiv 67 \md{77}$.
+      nakijken: {getal: 67}
+    - opgave: |-
+        Waar of niet waar: $3^{30} \equiv 1 \md{77}$.
+      antwoord: |-
+        waar: 30 is een veelvoud van 6 en van 10, dus $3^{30} \equiv 1$ modulo 7 en modulo 11, en dus ook modulo 77
+      nakijken: {waar: true}
 
 - id: b4-waar
   soort: bundel
@@ -400,6 +948,157 @@
       antwoord: |-
         niet waar: $2^{10} = 1024 \equiv 4$; $12$ is geen priemgetal
       nakijken: {waar: false}
+
+- id: b4-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [fermat, wilson, rsa, inzicht]
+  opgave: |-
+    Neem een oneven priemgetal $p$ en een natuurlijk getal $a \geqslant 1$. Is de uitspraak altijd, soms of nooit waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - sectie: 1
+      opgave: |-
+        $a^{2p} \equiv a^2 \md{p}$
+      antwoord: |-
+        (A) altijd: $a^{2p} = (a^p)^2$ en $a^p \equiv a$ voor elke $a$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 1
+      opgave: |-
+        $a^{2(p - 1)} \equiv 1 \md{p}$
+      antwoord: |-
+        (B) soms: wel als $p \ndeelt a$; als $p \deelt a$ is de rest 0
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 1
+      opgave: |-
+        $a^{(p - 1)/2} \equiv 1 \md{p}$
+      antwoord: |-
+        (B) soms: voor $p = 7$ wel bij $a = 2$ ($2^3 = 8$), niet bij $a = 3$ ($3^3 = 27 \equiv 6$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        $(p - 1)! \equiv 1 \md{p}$
+      antwoord: |-
+        (C) nooit: volgens Wilson is de rest $p - 1$, en die is minstens 2
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 4
+      opgave: |-
+        In een RSA-systeem met de priemgetallen $p$ en $q$ (met $q \neq p$) is de geheime sleutel $d$ even.
+      antwoord: |-
+        (C) nooit: $p - 1$ is even, dus $m$ ook. Uit $ed = 1 + km$ volgt dat $ed$ oneven is.
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+
+- id: b4-dertien
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [fermat, priemontbinding, bewijs, inzicht]
+  opgave: |-
+    We zoeken alle getallen die een deler zijn van $n^{13} - n$ voor \emph{elk} geheel getal $n$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat 7 zo'n getal is.
+      antwoord: |-
+        Is $7 \ndeelt n$, dan is $n^{13} = (n^6)^2 \cdot n \equiv n \md{7}$ volgens Fermat. Is $7 \deelt n$, dan zijn $n^{13}$ en $n$ allebei deelbaar door 7.
+    - opgave: |-
+        Neem $n = 2$. Ontbind $2^{13} - 2$ in priemfactoren. Online geef je elke priemfactor zo vaak als hij voorkomt.
+      antwoord: |-
+        $8190 = 2 \cdot 3^2 \cdot 5 \cdot 7 \cdot 13$
+      nakijken: {getallen: [2, 3, 3, 5, 7, 13], volgorde: vrij}
+    - opgave: |-
+        Welke priemgetallen $p$ zijn een deler van $n^{13} - n$ voor elk geheel getal $n$?
+      antwoord: |-
+        Volgens b komen alleen $2$, $3$, $5$, $7$ en $13$ in aanmerking. Ze voldoen alle vijf: $p - 1$ is $1$, $2$, $4$, $6$ of $12$, telkens een deler van $12$, dus de redenering van a werkt.
+      nakijken: {getallen: [2, 3, 5, 7, 13], volgorde: vrij}
+    - opgave: |-
+        Wat is het grootste getal dat $n^{13} - n$ deelt voor elk geheel getal $n$?
+      antwoord: |-
+        $2 \cdot 3 \cdot 5 \cdot 7 \cdot 13 = 2730$ (product van delers). Een extra factor 3 kan niet: $3^{13} - 3 = 3(3^{12} - 1)$ is niet deelbaar door 9.
+      nakijken: {getal: 2730}
+      fouten:
+        - antwoord: 8190
+          uitleg: |-
+            8190 werkt voor $n = 2$, maar niet voor $n = 3$: $3^{13} - 3$ is niet deelbaar door 9.
+
+- id: b4-tweemacht
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [fermat, machten, bewijs, inzicht]
+  opgave: |-
+    Voor welke natuurlijke getallen $n \geqslant 1$ is $2^n - n$ deelbaar door een gegeven priemgetal? We beginnen met 5.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $2^{n + 20} - (n + 20)$ en $2^n - n$ dezelfde rest hebben bij deling door 5.
+      antwoord: |-
+        $2^{20} = (2^4)^5 \equiv 1$ volgens Fermat en $20 \equiv 0 \md{5}$, dus $2^{n + 20} - (n + 20) \equiv 2^n - n$.
+    - opgave: |-
+        Voor welke $n$ van 1 tot en met 20 is $2^n - n$ deelbaar door 5?
+      antwoord: |-
+        De rest van $2^n$ is om beurten $2, 4, 3, 1$, die van $n$ om beurten $1, 2, 3, 4, 0$. Ze zijn gelijk voor $n = 3$, $14$, $16$ en $17$.
+      nakijken: {getallen: [3, 14, 16, 17], volgorde: vrij}
+    - opgave: |-
+        Voor hoeveel getallen $n$ van 1 tot en met 1000 is $2^n - n$ deelbaar door 5?
+      antwoord: |-
+        $1000 = 50 \cdot 20$, dus $50 \cdot 4 = 200$
+      nakijken: {getal: 200}
+    - opgave: |-
+        Neem nu een oneven priemgetal $p$. Toon aan dat $p \deelt 2^n - n$ voor $n = (p - 1)(kp - 1)$, met $k = 1, 2, 3, \ldots$ Besluit dat er oneindig veel zulke $n$ zijn.
+      antwoord: |-
+        $n$ is een veelvoud van $p - 1$ en $p \ndeelt 2$, dus $2^n \equiv 1 \md{p}$. Ook is $n \equiv (-1) \cdot (-1) = 1 \md{p}$. Dus $2^n - n \equiv 0$, en elke $k$ geeft een andere $n$.
 
 - id: b4-denk
   soort: bundel
