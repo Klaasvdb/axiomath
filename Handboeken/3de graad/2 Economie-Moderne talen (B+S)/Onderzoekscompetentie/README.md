@@ -10,9 +10,9 @@ Cursus voor pakket 2 (B+S), LPD 35, volgens de [ontwerpregels](../../../../Ontwe
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Van vraag tot onderzoek | `hoofdstukken/01-onderzoeksvraag.tex` | LPD 35 | afgestemd, nog na te lezen |
-| 2. Modelleren met data | `hoofdstukken/02-modelleren.tex` | LPD 35 | afgestemd, nog na te lezen |
-| 3. Rapporteren | `hoofdstukken/03-rapporteren.tex` | LPD 35 | afgestemd, nog na te lezen |
+| 1. Van vraag tot onderzoek | `hoofdstukken/01-onderzoeksvraag.tex` | LPD 35 | tweede versie, nog na te lezen |
+| 2. Modelleren met data | `hoofdstukken/02-modelleren.tex` | LPD 35 | tweede versie, nog na te lezen |
+| 3. Rapporteren | `hoofdstukken/03-rapporteren.tex` | LPD 35 | tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -44,7 +44,7 @@ Aantallen in pakket 2 (pakket 4 tussen haakjes):
 | 2. Modelleren met data | 13 (16) | 20 (21) | 2 (3) | 6 (6) |
 | 3. Rapporteren | 11 (11) | 18 (18) | 1 (2) | 5 (5) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken); het herhaalschema van Test jezelf klopt in elk hoofdstuk. Het handboek telt 51 pagina's (was 56), de leerkrachtenversie 57 (59), de zelfstudieversie 57 (62), de numerieke oplossingen 5 (5) en de uitgewerkte oplossingen 20 (21).
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken); het herhaalschema van Test jezelf klopt in elk hoofdstuk. Na de tweede versie (2 dec 2026) telt het handboek 50 pagina's (pakket 4: 54), de leerkrachtenversie 57 (58), de zelfstudieversie 56 (60), de numerieke oplossingen 5 (6) en de uitgewerkte oplossingen 20 (21).
 
 ## PDF's
 
@@ -64,12 +64,12 @@ python Opmaak/maak-pdf.py "2/Onderzoekscompetentie"
 
 ## Controle
 
-Pakket 2 en 4 gebouwd zonder ongedefinieerde verwijzingen of `??`; `gen/` van pakket 4 is identiek aan die van voor de aanpassing. De resultaten van de ICT-opgaven (rechten, $r$, de nieuwe opdracht en de Koppel) zijn nagerekend met NumPy en SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Tweede versie (2 dec 2026): alle regressies, correlaties en voorspellingen opnieuw nagerekend met NumPy, de tellingen en de foutenrekening met eigen code; twee kleine fouten verbeterd (zie de README van de bron). Pakket 2 en 4 gebouwd zonder ongedefinieerde verwijzingen of `??`; `gen/` van pakket 4 is identiek aan die van voor de aanpassing. De resultaten van de ICT-opgaven (rechten, $r$, de nieuwe opdracht en de Koppel) zijn nagerekend met NumPy en SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
 
 ## Na te kijken
 
+- **Nalezen door een leerkracht.** Tweede versie op 2 dec 2026: ontwerpregels, figuren en alle getallen nagekeken, de leerplannoot van H2 met `\doelen`, opdracht `h2-o19` over de manen van Jupiter; zie de [README van de bron](<../../cursussen/Onderzoekscompetentie/README.md>). De feedback op axiomath.be is daarbij niet opgehaald.
 - **Hoeveel regressie met de hand?** De 2de graad zegt dat het algoritme van de trendlijn en de definitie van $r$ niet nodig zijn, en dit leerplan vraagt niet meer. Daarom staan formules en bewijzen alleen in pakket 4. Een school die de formules toch wil tonen, kan de versie van pakket 4 als verrijking gebruiken.
 - **Bewijzen in hoofdstuk 1.** In B+S is bewijsvoering een extra. De tellende verklaringen (diagonalen, pizza, opdrachten met "bewijs") blijven, omdat een wiskundig onderzoek pas af is met een verklaring; alleen de algemene bewijzen in 1.2.2 en 3.2.3 vallen weg. Na te kijken of de titel "Experimenteren, vermoeden, bewijzen" voor B+S goed is.
-- **Half lege pagina's.** Het herhaalschema van hoofdstuk 2 staat alleen op een pagina, zoals in pakket 4.
 - **Koepels.** `Handboeken/koepels.yaml` gebruikt `2/Onderzoekscompetentie` als extra voor richtingen met pakket 1 (KOV Humane wetenschappen, Welzijnswetenschappen). Met ICT in plaats van formules en zonder bewijzen past dit boek daar beter dan vroeger; de Koppel met een afgeleide (extremum) gaat verder dan de concepten van Basis. Geen wijziging nodig.
 - **De verwachtingen van de school** (product, proces, evaluatie) en de keuze van het vak waarin het doel gerealiseerd wordt, staan niet in dit boek.

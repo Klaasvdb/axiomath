@@ -6,6 +6,7 @@
 
    Wat maak.py hier zet (en uitrol.py online):
      boeken.json        de pakketten, de handboeken en hun status (uit maak-voorkanten.py en voortgang.yaml)
+     vakken.json        de handboeken en richtingen van fysica en chemie (vakken.py), voor /fysica/ en /chemie/
      laatste.json       per handboek en per editie de jongste versie
      versies/<h>.pdf    elke PDF als vaste versie (h = begin van de SHA-256), met versies/<h>.json ernaast
                         (aantal pagina's, paginamaten, inhoudstafel). Een versie wordt nooit overschreven:
@@ -25,7 +26,12 @@ const ERNST = ['klein' => 'Klein', 'belangrijk' => 'Belangrijk', 'dringend' => '
 const STATUSSEN = ['nieuw' => 'Nieuw', 'behandeling' => 'Goedgekeurd', 'verwerkt' => 'Verwerkt', 'afgewezen' => 'Afgekeurd'];
 const ACTIES = ['ingediend' => 'Ingediend', 'bewerkt' => 'Bewerkt', 'status' => 'Status', 'reactie' => 'Antwoord', 'notitie' => 'Notitie', 'verwijderd' => 'Verwijderd', 'verplaatst' => 'Verplaatst'];
 const EDITIES = ['handboek' => 'Handboek', 'leerkracht' => 'Leerkrachtenversie', 'zelfstudie' => 'Zelfstudie',
-                 'oplossingen' => 'Oplossingen', 'uitwerkingen' => 'Uitgewerkte oplossingen'];
+                 'oplossingen' => 'Oplossingen', 'uitwerkingen' => 'Uitgewerkte oplossingen',
+                 'oefenbundel' => 'Oefenbundel', 'oefenbundel-gesorteerd' => 'Oefenbundel, gesorteerd',
+                 'oefenbundel-antwoorden' => 'Oefenbundel: antwoorden'];
+/* Zonder account: het handboek en de oefenbundel (beide versies). De antwoorden van de bundel, zoals de oplossingen,
+   alleen met een account. */
+const PUBLIEKE_EDITIES = ['handboek', 'oefenbundel', 'oefenbundel-gesorteerd'];
 date_default_timezone_set('Europe/Brussels');
 const SESSIEDUUR = 30 * 86400;
 const CODEDUUR = 30 * 86400;
@@ -84,19 +90,34 @@ function db() {
     CREATE TABLE IF NOT EXISTS bezoekdagen(dag TEXT PRIMARY KEY, bezoekers INTEGER NOT NULL DEFAULT 0, weergaven INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE IF NOT EXISTS profielen(gebruiker INTEGER PRIMARY KEY, koepel TEXT, finaliteiten TEXT, jaren TEXT, richtingen TEXT,
       opmerking TEXT, ingevuld INTEGER, uitgesteld INTEGER);
+    CREATE TABLE IF NOT EXISTS claims(boek TEXT PRIMARY KEY, sleutel_id INTEGER NOT NULL, naam TEXT NOT NULL, tot INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS werkplan(sleutel TEXT PRIMARY KEY, plaats INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS werkplan_ingmar(sleutel TEXT PRIMARY KEY, ingmar INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS werkplan_eigen(id INTEGER PRIMARY KEY, titel TEXT NOT NULL, tekst TEXT, door INTEGER NOT NULL,
       door_naam TEXT, aangemaakt INTEGER, bijgewerkt INTEGER);
     CREATE TABLE IF NOT EXISTS werkplan_reacties(id INTEGER PRIMARY KEY, sleutel TEXT NOT NULL, tekst TEXT NOT NULL,
       wie INTEGER NOT NULL, wie_naam TEXT, tijd INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS taken(id TEXT PRIMARY KEY, status TEXT NOT NULL, sleutel_id INTEGER NOT NULL DEFAULT 0, naam TEXT,
+      tot INTEGER, pr TEXT, bijgewerkt INTEGER);
+    CREATE TABLE IF NOT EXISTS taken_eigen(id INTEGER PRIMARY KEY AUTOINCREMENT, plan TEXT NOT NULL, titel TEXT NOT NULL, tekst TEXT, aangemaakt INTEGER);
+    CREATE TABLE IF NOT EXISTS meldingen(id INTEGER PRIMARY KEY AUTOINCREMENT, tijd INTEGER NOT NULL, naam TEXT NOT NULL, pr TEXT NOT NULL,
+      taak TEXT, titel TEXT, tekst TEXT);
+    CREATE TABLE IF NOT EXISTS studiemateriaal(stuk TEXT NOT NULL, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, oordeel TEXT NOT NULL,
+      tijd INTEGER NOT NULL, PRIMARY KEY(stuk, gebruiker));
+    CREATE TABLE IF NOT EXISTS studiemateriaal_opmerkingen(id INTEGER PRIMARY KEY AUTOINCREMENT, stuk TEXT NOT NULL, deel TEXT, pagina INTEGER,
+      tekst TEXT NOT NULL, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, tijd INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS klassen(id INTEGER PRIMARY KEY, gebruiker INTEGER NOT NULL, naam TEXT NOT NULL, token TEXT UNIQUE NOT NULL,
+      koepel TEXT NOT NULL DEFAULT 'KOV', rek TEXT NOT NULL DEFAULT '[]', actief INTEGER NOT NULL DEFAULT 1, actief_tot INTEGER NOT NULL,
+      aangemaakt INTEGER, bijgewerkt INTEGER);
+    CREATE INDEX IF NOT EXISTS klassen_gebruiker ON klassen(gebruiker);
   ");
   // Kolommen die later kwamen. reacties.team: een antwoord van het team, ook met een sleutel. reacties.naam: wie
   // antwoordde met een sleutel (zonder account, gebruiker 0). sleutels.naam: voor wie de sleutel is.
   // feedback.oorspronkelijk: waar een opmerking eerst stond (JSON met versie, pagina, rect, hoofdstuk, sectie), sinds herplaats.py
-  // ze naar een nieuwe versie verplaatste. feedback.benaderd: 1 als die nieuwe plek bij benadering is (het citaat stond er niet meer).
+  // ze naar een nieuwe versie verplaatste. gebruikers.melding_gezien: de laatste melding (Beheer → Meldingen) die een beheerder zag. feedback.benaderd: 1 als die nieuwe plek bij benadering is (het citaat stond er niet meer).
   foreach (['reacties' => ['team' => 'INTEGER', 'naam' => 'TEXT'], 'sleutels' => ['naam' => 'TEXT'],
-            'feedback' => ['oorspronkelijk' => 'TEXT', 'benaderd' => 'INTEGER']] as $tabel => $kolommen) {
+            'feedback' => ['oorspronkelijk' => 'TEXT', 'benaderd' => 'INTEGER'],
+            'gebruikers' => ['melding_gezien' => 'INTEGER']] as $tabel => $kolommen) {
     $er = array_column($pdo->query("PRAGMA table_info($tabel)")->fetchAll(), 'name');
     foreach ($kolommen as $k => $type) if (!in_array($k, $er, true)) $pdo->exec("ALTER TABLE $tabel ADD COLUMN $k $type");
   }
@@ -164,10 +185,10 @@ function ik() {
   return $r;
 }
 
-/* Hoogstens 10 mislukte aanmeldingen per kwartier per IP-adres. */
-function rem_check($sleutel) {
+/* Hoogstens 10 mislukte aanmeldingen per kwartier per IP-adres ($max: een andere grens, zoals bij de klaslink). */
+function rem_check($sleutel, $max = 10) {
   $r = rij('SELECT * FROM pogingen WHERE sleutel = ?', [$sleutel]);
-  if ($r && $r['tot'] > time() && $r['n'] >= 10) fout('Te veel pogingen. Probeer het over een kwartier opnieuw.', 429);
+  if ($r && $r['tot'] > time() && $r['n'] >= $max) fout('Te veel pogingen. Probeer het over een kwartier opnieuw.', 429);
 }
 function rem_mislukt($sleutel) {
   $r = rij('SELECT * FROM pogingen WHERE sleutel = ?', [$sleutel]);
@@ -230,8 +251,16 @@ function boekdata() {
   if ($b === null) $b = json_bestand('boeken.json') ?? fout('De site is nog niet gebouwd: boeken.json ontbreekt (maak.py).', 500);
   return $b;
 }
+/* De handboeken fysica en chemie (vakken.py), voor /fysica/ en /chemie/: {vak: zoals boeken.json}. Apart van boeken.json,
+   zodat de kast, de klassen en de cijfers van wiskunde alleen wiskunde tellen. */
+function vakdata() {
+  static $v = null;
+  if ($v === null) $v = json_bestand('vakken.json') ?? [];
+  return $v;
+}
 function boek($sleutel) {
   foreach (boekdata()['boeken'] as $b) if ($b['sleutel'] === $sleutel) return $b;
+  foreach (vakdata() as $v) foreach ($v['boeken'] as $b) if ($b['sleutel'] === $sleutel) return $b;
   return null;
 }
 function laatste() {
@@ -239,12 +268,12 @@ function laatste() {
   if ($l === null) $l = json_bestand('laatste.json') ?? [];
   return $l;
 }
-/* $ik: wie het vraagt. Zonder account (null) alleen de editie 'handboek'. Bij het maken van feedback is er
+/* $ik: wie het vraagt. Zonder account (null) alleen de publieke edities (PUBLIEKE_EDITIES). Bij het maken van feedback is er
    altijd een account, dus daar mag $ik wegblijven. */
 function versie($h, $ik = true) {
   if (!is_string($h) || !preg_match('/^[0-9a-f]{20}$/', $h)) fout('Onbekende versie.', 404);
   $v = json_bestand("versies/$h.json") ?? fout('Onbekende versie.', 404);
-  if (!$ik && $v['editie'] !== 'handboek') fout('Meld je aan om deze editie te lezen.', 401);
+  if (!$ik && !in_array($v['editie'], PUBLIEKE_EDITIES, true)) fout('Meld je aan om deze editie te lezen.', 401);
   return $v;
 }
 function plaats_in_boek($inhoud, $pagina) {
@@ -381,6 +410,7 @@ function oudere_versie($r) {
 
 function titel_van($sleutel) {
   $b = boek($sleutel);
+  if (isset($b['vak'])) return "{$b['titel']} (" . vakdata()[$b['vak']]['naam'] . ", {$b['graad']}de graad)";
   return $b ? "{$b['titel']} ({$b['graad']}de graad, pakket {$b['pakketnr']})" : ($sleutel ?: 'Algemeen');
 }
 
@@ -480,24 +510,28 @@ function route() {
 
   // zonder aanmelden
   if ("$m $pad" === 'GET menu') antwoord(['soorten' => SOORTEN, 'soorten_algemeen' => SOORTEN_ALGEMEEN, 'ernst' => ERNST,
-                                           'statussen' => STATUSSEN, 'edities' => EDITIES, 'contact' => cfg()['contact'] ?? null,
-                                           'verantwoordelijke' => cfg()['verantwoordelijke'] ?? null]);
+                                           'statussen' => STATUSSEN, 'edities' => EDITIES, 'klas_edities' => KLAS_EDITIES, 'contact' => cfg()['contact'] ?? null,
+                                           'verantwoordelijke' => cfg()['verantwoordelijke'] ?? null,
+                                           'vakken' => (object)array_map(fn($v) => ['naam' => $v['naam'], 'titels' => array_column($v['boeken'], 'titel', 'sleutel')], vakdata())]);
   if ("$m $pad" === 'POST bezoek') bezoek();
   if ("$m $pad" === 'POST bezoek/lees') bezoek_boek(ik());
   if ("$m $pad" === 'POST aanmelden') aanmelden();
   if ("$m $pad" === 'POST registreer') registreer();
   if ("$m $pad" === 'POST herstel') herstel();
   if ("$m $pad" === 'POST herstel/vraag') herstel_vraag();
+  if ($m === 'GET' && $delen[0] === 'klas') klas_leerling($delen);  // een klaslink: voor leerlingen, zonder account (zie klassen)
   $sl = $_SERVER['HTTP_X_AXIOMATH_SLEUTEL'] ?? '';
   if (is_string($sl) && $sl !== '') met_sleutel($sl, $m, $pad, $delen);
 
   $ik = ik();
   if ("$m $pad" === 'GET ik') antwoord($ik ? ['id' => (int)$ik['id'], 'naam' => $ik['naam'], 'email' => $ik['email'], 'rol' => $ik['rol'],
-                                               'profiel' => profiel_stand($ik)] : null);
+                                               'profiel' => profiel_stand($ik)]
+                                               + ($ik['rol'] === 'beheerder' ? ['meldingen' => meldingen_nieuw($ik)] : []) : null);
 
-  // Zonder account: de boekenkast en de editie 'handboek' (lezen en downloaden). De andere edities
-  // (leerkrachtenversie, zelfstudie, oplossingen) en alle feedback alleen met een account.
-  if ("$m $pad" === 'GET boeken') boeken($ik);
+  // Zonder account: de boekenkast en de publieke edities, handboek en oefenbundel (lezen en downloaden). De andere
+  // edities (leerkrachtenversie, zelfstudie, oplossingen, antwoorden van de bundel) en alle feedback alleen met een account.
+  if ("$m $pad" === 'GET boeken') boeken($ik, boekdata());
+  if ($m === 'GET' && $delen[0] === 'vak' && count($delen) === 2) boeken($ik, vakdata()[$delen[1]] ?? fout('Onbekend vak.', 404));
   if ("$m $pad" === 'GET meelezers') meelezers();  // alleen aantallen per handboek, voor Over
   if ($m === 'GET' && $delen[0] === 'versie' && count($delen) === 2) {
     $v = versie($delen[1], $ik);
@@ -527,6 +561,7 @@ function route() {
     q('INSERT INTO profielen(gebruiker, uitgesteld) VALUES (?, ?) ON CONFLICT(gebruiker) DO UPDATE SET uitgesteld = excluded.uitgesteld', [$ik['id'], time()]);
     antwoord(['ok' => true]);
   }
+  if ($delen[0] === 'klassen') klassen($ik, $m, array_slice($delen, 1));  // Mijn klassen: alleen de eigen klassen
   if ($pad === 'feedback' && $m === 'GET') feedback_lijst($ik);
   if ($pad === 'feedback' && $m === 'POST') feedback_nieuw($ik);
   if ($delen[0] === 'feedback' && isset($delen[1]) && ctype_digit($delen[1])) feedback_een($ik, $m, (int)$delen[1], $delen[2] ?? null);
@@ -570,11 +605,45 @@ function met_sleutel($sl, $m, $pad, $delen) {
     antwoord($rijen);
   }
   if ("$m $pad" === 'GET werkplan') werkplan($ik);  // de prioriteiten en de feedback van het team (alleen lezen)
+  if ("$m $pad" === 'GET taken') taken_antwoord($ik);
+  if ("$m $pad" === 'POST taken/neem') taak_neem($ik);
+  if ("$m $pad" === 'POST taken/laat') taak_laat($ik);
+  if ("$m $pad" === 'POST taken/indienen') taak_indienen($ik);
+  if ("$m $pad" === 'GET claims') antwoord(claims());
+  if ("$m $pad" === 'POST claim') claim_neem($ik);
+  if ("$m $pad" === 'DELETE claim') claim_vrij($ik);
   $id = ($delen[0] === 'feedback' && ctype_digit($delen[1] ?? '')) ? (int)$delen[1] : 0;
   if ($id && $m === 'PATCH' && count($delen) === 2) feedback_een($ik, $m, $id, null);
   if ($id && $m === 'POST' && ($delen[2] ?? '') === 'reactie' && count($delen) === 3) feedback_een($ik, $m, $id, 'reactie');
   if ($id && $m === 'POST' && ($delen[2] ?? '') === 'plek' && count($delen) === 3) feedback_plek($ik, $id);
   fout('Dit kan niet met een sleutel.', 403);
+}
+
+/* Wie verwerkt welk handboek? Een sleutel (feedback.py haal <handboek>) legt een handboek een paar uur vast, zodat
+   twee medewerkers niet tegelijk dezelfde feedback verwerken. Een andere sleutel krijgt dan te horen wie ermee bezig
+   is en tot wanneer; na de tijd vervalt de claim vanzelf. feedback.py vrij <handboek> geeft het eerder vrij. */
+function claims() {
+  q('DELETE FROM claims WHERE tot < ?', [time()]);
+  return array_map(fn($r) => ['boek' => $r['boek'], 'titel' => titel_van($r['boek']), 'naam' => $r['naam'], 'tot' => iso($r['tot']),
+                              'sleutel_id' => (int)$r['sleutel_id']], q('SELECT * FROM claims ORDER BY tot')->fetchAll());
+}
+function claim_neem($ik) {
+  $d = body();
+  $boek = tekstveld($d, 'boek', 200);
+  if (!boek($boek)) fout('Onbekend handboek.', 404);
+  $uren = min(max((float)($d['uren'] ?? 4), 0.5), 24);
+  q('DELETE FROM claims WHERE tot < ?', [time()]);
+  $r = rij('SELECT * FROM claims WHERE boek = ?', [$boek]);
+  if ($r && (int)$r['sleutel_id'] !== $ik['sleutel_id'])
+    fout("{$r['naam']} verwerkt de feedback van " . titel_van($boek) . ' al, tot ' . date('d-m-Y H:i', (int)$r['tot']) . '.', 409);
+  q('INSERT INTO claims(boek, sleutel_id, naam, tot) VALUES (?,?,?,?) ON CONFLICT(boek) DO UPDATE SET tot = excluded.tot',
+    [$boek, $ik['sleutel_id'], $ik['naam'], time() + (int)round($uren * 3600)]);
+  antwoord(claims());
+}
+function claim_vrij($ik) {
+  $boek = tekstveld(body(), 'boek', 200);
+  q('DELETE FROM claims WHERE boek = ? AND sleutel_id = ?', [$boek, $ik['sleutel_id']]);
+  antwoord(claims());
 }
 
 function aanmelden() {
@@ -656,9 +725,8 @@ function herstel_vraag() {
   antwoord($ok);
 }
 
-/* Zonder account: alleen de editie 'handboek' en geen tellingen van de feedback ('feedback' => null). */
-function boeken($ik) {
-  $bd = boekdata();
+/* Zonder account: alleen de publieke edities (handboek en oefenbundel) en geen tellingen van de feedback ('feedback' => null). */
+function boeken($ik, $bd) {
   $tel = [];
   if ($ik) foreach (q("SELECT sleutel, COUNT(*) AS totaal, SUM(status IN ('nieuw','behandeling')) AS open, SUM(gebruiker = ?) AS mijn
               FROM feedback WHERE sleutel IS NOT NULL GROUP BY sleutel", [$ik['id']]) as $r) {
@@ -669,7 +737,7 @@ function boeken($ik) {
     $ed = laatste()[$b['sleutel']] ?? [];
     $b['edities'] = [];
     foreach (EDITIES as $e => $label) {
-      if (!$ik && $e !== 'handboek') continue;
+      if (!$ik && !in_array($e, PUBLIEKE_EDITIES, true)) continue;
       if (isset($ed[$e])) $b['edities'][] = ['editie' => $e, 'label' => $label, 'hash' => $ed[$e]['hash'],
                                              'paginas' => $ed[$e]['paginas'], 'gebouwd' => iso($ed[$e]['gebouwd'])];
     }
@@ -682,8 +750,8 @@ function boeken($ik) {
            'koepels' => $bd['koepels'] ?? null]);  // per graad, koepel en richting: welke handboeken (maak.py)
 }
 
-function pdf($h, $ik) {
-  $v = versie($h, $ik);
+function pdf($h, $ik) { pdf_stuur($h, versie($h, $ik)); }
+function pdf_stuur($h, $v) {
   $pad = __DIR__ . "/versies/$h.pdf";
   if (!is_file($pad)) fout('Deze PDF staat niet op de server.', 404);
   $b = boek($v['sleutel']);
@@ -915,15 +983,20 @@ function meelezers() {
    browser en een geheim zout bijgehouden om unieke bezoekers te tellen; die hashes worden de volgende dag gewist.
    Blijvend bewaard: alleen aantallen per dag, en per dag en handboek hoeveel lezers en weergaven. Beheerders en
    robots tellen niet mee. */
-function tel_start($extra = '') {
-  $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
-  $ik = ik();
-  if (($ik && $ik['rol'] === 'beheerder') || $ua === '' || preg_match('/bot|crawl|spider|slurp|preview|curl|wget|python|headless/i', $ua)) antwoord(['ok' => true]);
+/* Een geheim zout, één keer gemaakt: zo is een hash van een IP-adres niet terug te rekenen (bezoekersteller, klaslinkrem). */
+function zout() {
   $zout = rij("SELECT v FROM instellingen WHERE k = 'zout'")['v'] ?? null;
   if (!$zout) {
     q("INSERT OR IGNORE INTO instellingen(k, v) VALUES ('zout', ?)", [bin2hex(random_bytes(16))]);
     $zout = rij("SELECT v FROM instellingen WHERE k = 'zout'")['v'];
   }
+  return $zout;
+}
+function tel_start($extra = '') {
+  $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+  $ik = ik();
+  if (($ik && $ik['rol'] === 'beheerder') || $ua === '' || preg_match('/bot|crawl|spider|slurp|preview|curl|wget|python|headless/i', $ua)) antwoord(['ok' => true]);
+  $zout = zout();
   $dag = date('Y-m-d');
   q('DELETE FROM bezoeken WHERE dag < ?', [$dag]);
   $id = hash('sha256', "$dag|" . ($_SERVER['REMOTE_ADDR'] ?? '?') . "|$ua|$zout|$extra");
@@ -935,13 +1008,216 @@ function bezoek() {
   q('UPDATE bezoekdagen SET bezoekers = bezoekers + ?, weergaven = weergaven + 1 WHERE dag = ?', [$nieuw, $dag]);
   antwoord(['ok' => true]);
 }
-/* Een handboek geopend in de lezer (de versie bepaalt handboek en editie; zonder account alleen 'handboek'). */
+/* Een handboek geopend in de lezer (de versie bepaalt handboek en editie; zonder account alleen 'handboek', met een
+   klaslink wat die klas open heeft). Ook via een klaslink telt alleen het handboek en de editie, nooit de klas. */
 function bezoek_boek($ik) {
-  $v = versie((string)(body()['versie'] ?? ''), $ik);
+  $d = body();
+  $h = (string)($d['versie'] ?? '');
+  $v = is_string($d['klas'] ?? null) && $d['klas'] !== '' ? klas_versie(klas_van_token($d['klas']), $h) : versie($h, $ik);
   [$dag, $nieuw] = tel_start($v['sleutel'] . '|' . $v['editie']);
   q('INSERT OR IGNORE INTO boekdagen(dag, sleutel, editie) VALUES (?,?,?)', [$dag, $v['sleutel'], $v['editie']]);
   q('UPDATE boekdagen SET lezers = lezers + ?, weergaven = weergaven + 1 WHERE dag = ? AND sleutel = ? AND editie = ?', [$nieuw, $dag, $v['sleutel'], $v['editie']]);
   antwoord(['ok' => true]);
+}
+
+// --- klassen: een klaslink voor leerlingen (trap 1 van de klasomgeving) ------------------------------
+/* Een leerkracht maakt een klas: een naam, de koepel (voor de voorkanten), en het rek: de handboeken in een vaste volgorde,
+   met per handboek de edities die de leerlingen zien, elk eventueel met een datum waarop ze opengaat (bv. de oplossingen na
+   de toets). De klas krijgt een geheime klaslink (#/klas/<token>): leerlingen openen ze zonder account en lezen of
+   downloaden alleen wat open is. De leerkrachtenversie nooit: de server weigert ze bij het bewaren en bij het lezen.
+
+   Wat we bewaren: alleen wat de leerkracht invult (tabel klassen, bij zijn account). Niets over leerlingen: geen accounts,
+   geen koekjes, geen teller per klas; de gewone bezoekersteller telt ook hier alleen per dag, handboek en editie.
+   Het token staat leesbaar in de databank, want de leerkracht moet de link altijd opnieuw kunnen kopiëren; een nieuwe link
+   maakt de oude meteen ongeldig.
+
+   Bewaartermijn: een klas is actief tot 1 september na het schooljaar (gemaakt of geactiveerd in juli of augustus: het
+   volgende schooljaar). Daarna werkt de link niet meer, tot de leerkracht ze opnieuw activeert. Een klas die een vol
+   schooljaar niet meer actief was (actief_tot meer dan een jaar geleden: op 1 september een jaar later), wordt gewist. Een geblokkeerd account: de
+   klaslinks werken niet meer. */
+const KLAS_EDITIES = ['handboek', 'zelfstudie', 'oplossingen', 'uitwerkingen',
+                      'oefenbundel', 'oefenbundel-gesorteerd', 'oefenbundel-antwoorden'];  // nooit 'leerkracht'
+const KLAS_MAX = 50;              // klassen per leerkracht
+const KLAS_REK_MAX = 60;          // handboeken in een rek
+const KLAS_REM = 100;             // ongeldige klaslinks per kwartier per IP-adres (een hele school zit soms achter één adres)
+const KLAS_WEG = 'Deze klaslink werkt niet (meer). Vraag je leerkracht om de juiste link.';
+
+/* 1 september na het schooljaar: vóór juli is dat 1 september van dit jaar, vanaf juli (voorbereiden van het nieuwe
+   schooljaar) 1 september van volgend jaar. */
+function schooljaar_einde($t = null) {
+  $t ??= time();
+  $j = (int)date('Y', $t) + ((int)date('n', $t) >= 7 ? 1 : 0);
+  return mktime(0, 0, 0, 9, 1, $j);
+}
+/* Na het einde van het schooljaar nog een jaar bewaard (inactief), dan gewist. */
+function klas_gewist_op($actief_tot) { return strtotime('+1 year', (int)$actief_tot); }
+function klassen_opruimen() { q('DELETE FROM klassen WHERE actief_tot < ?', [strtotime('-1 year')]); }
+function klas_token() { return bin2hex(random_bytes(16)); }  // 128 bits: niet te raden
+function klas_is_actief($r) { return (int)$r['actief'] === 1 && (int)$r['actief_tot'] > time(); }
+
+/* Het rek nakijken: bestaande handboeken, elk één keer, alleen de edities voor leerlingen, datums als JJJJ-MM-DD.
+   Uit: [['sleutel' => ..., 'edities' => [editie => datum of null]]], de edities in de vaste volgorde. */
+function klas_rek($rek) {
+  if (!is_array($rek) || !is_lijst($rek)) fout('Geef het rek als lijst.');
+  if (count($rek) > KLAS_REK_MAX) fout('Hoogstens ' . KLAS_REK_MAX . ' handboeken in een klas.');
+  $uit = [];
+  foreach ($rek as $item) {
+    $sl = is_array($item) ? ($item['sleutel'] ?? null) : null;
+    if (!is_string($sl) || !boek($sl)) fout('Onbekend handboek in het rek.');
+    if (in_array($sl, array_column($uit, 'sleutel'), true)) continue;
+    $ed = $item['edities'] ?? [];
+    if (!is_array($ed)) fout('Geef de edities als lijst.');
+    if (is_lijst($ed)) $ed = array_fill_keys(array_filter($ed, 'is_string'), null);  // ook ["handboek", ...] zonder datums
+    foreach ($ed as $e => $vanaf) {
+      if ($e === 'leerkracht') fout('De leerkrachtenversie is nooit voor leerlingen.');
+      if (!in_array($e, KLAS_EDITIES, true)) fout('Onbekende editie.');
+      if ($vanaf !== null && $vanaf !== '' && (!is_string($vanaf) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $vanaf, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])))
+        fout('Geef een datum als JJJJ-MM-DD.');
+    }
+    $goed = [];
+    foreach (KLAS_EDITIES as $e) if (array_key_exists($e, $ed)) $goed[$e] = ($ed[$e] === '' ? null : $ed[$e]);
+    $uit[] = ['sleutel' => $sl, 'edities' => $goed];
+  }
+  return $uit;
+}
+function klas_rek_json($rek) {
+  return json_encode(array_map(fn($x) => ['sleutel' => $x['sleutel'], 'edities' => (object)$x['edities']], $rek), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+function is_lijst($a) { return is_array($a) && ($a === [] || array_keys($a) === range(0, count($a) - 1)); }  // array_is_list, ook vóór PHP 8.1
+function klas_koepel($k) {
+  $ids = array_column(boekdata()['koepels']['lijst'] ?? [['id' => 'KOV']], 'id');
+  if (!is_string($k) || !in_array($k, $ids, true)) fout('Onbekende koepel.');
+  return $k;
+}
+
+/* Wat de leerkracht van zijn klas ziet. */
+function klas_uit($r) {
+  $status = klas_is_actief($r) ? 'actief' : ((int)$r['actief'] === 1 ? 'verlopen' : 'uit');
+  return ['id' => (int)$r['id'], 'naam' => $r['naam'], 'koepel' => $r['koepel'], 'token' => $r['token'],
+          'link' => site_url() . '/#/klas/' . $r['token'], 'status' => $status,
+          'rek' => array_map(fn($x) => ['sleutel' => $x['sleutel'], 'edities' => (object)($x['edities'] ?? [])], json_lijst($r['rek'])),
+          'actief_tot' => iso($r['actief_tot']), 'gewist_op' => iso(klas_gewist_op($r['actief_tot'])),
+          'aangemaakt' => iso($r['aangemaakt']), 'bijgewerkt' => iso($r['bijgewerkt'])];
+}
+function klas_lijst($ik) {
+  return array_map('klas_uit', q('SELECT * FROM klassen WHERE gebruiker = ? ORDER BY naam COLLATE NOCASE, id', [$ik['id']])->fetchAll());
+}
+/* Een klas van deze leerkracht, of 404: een andere leerkracht ziet niet eens of ze bestaat. */
+function eigen_klas($ik, $id) {
+  return rij('SELECT * FROM klassen WHERE id = ? AND gebruiker = ?', [$id, $ik['id']]) ?? fout('Deze klas bestaat niet.', 404);
+}
+function klas_nieuw($ik, $naam, $koepel, $rek) {
+  if ((int)rij('SELECT COUNT(*) AS n FROM klassen WHERE gebruiker = ?', [$ik['id']])['n'] >= KLAS_MAX) fout('Je hebt al ' . KLAS_MAX . ' klassen. Wis eerst een oude.');
+  q('INSERT INTO klassen(gebruiker, naam, token, koepel, rek, actief, actief_tot, aangemaakt, bijgewerkt) VALUES (?,?,?,?,?,1,?,?,?)',
+    [$ik['id'], $naam, klas_token(), $koepel, klas_rek_json($rek), schooljaar_einde(), time(), time()]);
+  return (int)db()->lastInsertId();
+}
+
+/* Mijn klassen (met een account): GET klassen, POST klassen {naam, koepel, rek}, GET/PATCH/DELETE klassen/<id>,
+   POST klassen/<id>/kopie, POST klassen/<id>/link (nieuwe link, de oude werkt niet meer), POST klassen/<id>/actief {actief}. */
+function klassen($ik, $m, $delen) {
+  klassen_opruimen();
+  $pad = implode('/', $delen);
+  if ("$m $pad" === 'GET ') antwoord(klas_lijst($ik));
+  if ("$m $pad" === 'POST ') {
+    $d = body();
+    $id = klas_nieuw($ik, tekstveld($d, 'naam', 80), klas_koepel($d['koepel'] ?? 'KOV'), klas_rek($d['rek'] ?? []));
+    antwoord(klas_uit(eigen_klas($ik, $id)));
+  }
+  if (!ctype_digit($delen[0] ?? '') || count($delen) > 2) fout('Onbekende vraag.', 404);
+  $r = eigen_klas($ik, (int)$delen[0]);
+  $actie = "$m " . ($delen[1] ?? '');
+  if ($actie === 'GET ') antwoord(klas_uit($r));
+  if ($actie === 'PATCH ') {
+    $d = body();
+    $naam = array_key_exists('naam', $d) ? tekstveld($d, 'naam', 80) : $r['naam'];
+    $koepel = array_key_exists('koepel', $d) ? klas_koepel($d['koepel']) : $r['koepel'];
+    $rek = array_key_exists('rek', $d) ? klas_rek_json(klas_rek($d['rek'])) : $r['rek'];
+    q('UPDATE klassen SET naam = ?, koepel = ?, rek = ?, bijgewerkt = ? WHERE id = ?', [$naam, $koepel, $rek, time(), $r['id']]);
+  } elseif ($actie === 'DELETE ') {
+    q('DELETE FROM klassen WHERE id = ?', [$r['id']]);
+    antwoord(klas_lijst($ik));
+  } elseif ($actie === 'POST kopie') {  // een nieuwe klas met hetzelfde rek, een eigen link, actief voor dit schooljaar
+    $naam = function_exists('mb_substr') ? mb_substr($r['naam'] . ' (kopie)', 0, 80) : substr($r['naam'] . ' (kopie)', 0, 80);
+    $id = klas_nieuw($ik, $naam, $r['koepel'], klas_rek(json_lijst($r['rek'])));
+    antwoord(klas_uit(eigen_klas($ik, $id)));
+  } elseif ($actie === 'POST link') {
+    q('UPDATE klassen SET token = ?, bijgewerkt = ? WHERE id = ?', [klas_token(), time(), $r['id']]);
+  } elseif ($actie === 'POST actief') {
+    if (empty(body()['actief'])) q('UPDATE klassen SET actief = 0, bijgewerkt = ? WHERE id = ?', [time(), $r['id']]);
+    else q('UPDATE klassen SET actief = 1, actief_tot = ?, bijgewerkt = ? WHERE id = ?', [schooljaar_einde(), time(), $r['id']]);
+  } else {
+    fout('Onbekende vraag.', 404);
+  }
+  antwoord(klas_uit(eigen_klas($ik, $r['id'])));
+}
+
+/* De klas achter een klaslink, alleen als ze actief is en de leerkracht niet geblokkeerd. Ongeldige links remmen per
+   onomkeerbare code van het IP-adres (met zout()): geen IP-adressen van leerlingen in de databank. */
+function klas_van_token($token) {
+  klassen_opruimen();
+  $rem = 'klas:' . substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '?') . '|' . zout()), 0, 32);
+  q("DELETE FROM pogingen WHERE sleutel LIKE 'klas:%' AND tot < ?", [time()]);
+  rem_check($rem, KLAS_REM);
+  $r = is_string($token) && preg_match('/^[0-9a-f]{32}$/', $token)
+    ? rij('SELECT k.* FROM klassen k JOIN gebruikers g ON g.id = k.gebruiker WHERE k.token = ? AND g.actief = 1', [$token]) : null;
+  if (!$r || !klas_is_actief($r)) { rem_mislukt($rem); fout(KLAS_WEG, 404); }
+  return $r;
+}
+/* Per handboek in het rek: welke edities nu open zijn (er is een PDF en de datum is voorbij) en welke later opengaan. */
+function klas_edities($r) {
+  $vandaag = date('Y-m-d');
+  $uit = [];
+  foreach (json_lijst($r['rek']) as $x) {
+    $ed = laatste()[$x['sleutel']] ?? [];
+    $open = $straks = [];
+    foreach (($x['edities'] ?? []) as $e => $vanaf) {
+      if (!in_array($e, KLAS_EDITIES, true) || !isset($ed[$e])) continue;
+      if ($vanaf === null || $vanaf <= $vandaag) $open[$e] = $ed[$e];
+      else $straks[$e] = $vanaf;
+    }
+    $uit[$x['sleutel']] = ['open' => $open, 'straks' => $straks];
+  }
+  return $uit;
+}
+/* Een versie lezen via een klaslink: alleen een editie die in deze klas open is (ook een oudere versie ervan; een versie
+   verandert nooit), en nooit de leerkrachtenversie. */
+function klas_versie($r, $h) {
+  if (!is_string($h) || !preg_match('/^[0-9a-f]{20}$/', $h)) fout('Onbekende versie.', 404);
+  $v = json_bestand("versies/$h.json") ?? fout('Onbekende versie.', 404);
+  if ($v['editie'] === 'leerkracht') fout('De leerkrachtenversie is niet voor leerlingen.', 403);
+  if (!isset(klas_edities($r)[$v['sleutel']]['open'][$v['editie']])) fout('Deze editie is (nog) niet open voor je klas.', 403);
+  return $v;
+}
+/* Voor leerlingen, zonder account: GET klas/<token> (het rek), klas/<token>/versie/<h> en klas/<token>/pdf/<h>.
+   Geen naam of e-mailadres van de leerkracht. */
+function klas_leerling($delen) {
+  $r = klas_van_token($delen[1] ?? '');
+  if (count($delen) === 2) {
+    $k = $r['koepel'];
+    $boeken = [];
+    foreach (klas_edities($r) as $sl => $x) {
+      $b = boek($sl);
+      if (!$b) continue;
+      $omslag = isset(laatste()[$sl]['handboek']) ? '/omslagen/' . laatste()[$sl]['handboek']['hash'] . '.webp' : ($b['voorkant'] ?? null);
+      $boeken[] = ['sleutel' => $sl, 'titel' => $b['titel'], 'rubriek' => $b['rubriek'] ?? null, 'graad' => $b['graad'], 'omslag' => $omslag,
+                   'koepelomslag' => isset($b['koepelomslag'][$k]) ? [$k => $b['koepelomslag'][$k]] : null,
+                   'edities' => array_values(array_map(fn($e, $x2) => ['editie' => $e, 'label' => EDITIES[$e], 'hash' => $x2['hash'], 'paginas' => $x2['paginas']],
+                                                       array_keys($x['open']), $x['open'])),
+                   'straks' => array_values(array_map(fn($e, $vanaf) => ['editie' => $e, 'label' => EDITIES[$e], 'vanaf' => $vanaf],
+                                                      array_keys($x['straks']), $x['straks']))];
+    }
+    antwoord(['naam' => $r['naam'], 'koepel' => $k, 'boeken' => $boeken]);
+  }
+  if (count($delen) === 4 && $delen[2] === 'versie') {
+    $v = klas_versie($r, $delen[3]);
+    $v['label'] = EDITIES[$v['editie']];
+    $v['jongste'] = laatste()[$v['sleutel']][$v['editie']]['hash'] ?? null;
+    $v['verwerkt'] = [];  // de kaders Verwerkt horen bij de feedback van leerkrachten
+    antwoord($v);
+  }
+  if (count($delen) === 4 && $delen[2] === 'pdf') pdf_stuur($delen[3], klas_versie($r, $delen[3]));
+  fout('Onbekende vraag.', 404);
 }
 
 /* Beheer → Werkplan: de grote TODO's uit TODO.md (app/werkplan.json, maak.py) en de TODO's die het team op de site
@@ -979,7 +1255,7 @@ function werkplan($ik) {
   unset($it);
   $bewaard = json_decode((string)(rij("SELECT v FROM instellingen WHERE k = 'werkplan'")['v'] ?? ''), true);
   if ($bewaard && !$namen) unset($bewaard['naam']);
-  antwoord(['items' => $items, 'bewaard' => $bewaard ?: null]);
+  antwoord(['items' => $items, 'bewaard' => $bewaard ?: null] + ($namen ? [] : ['ik' => $ik['naam']]));
 }
 function werkplan_volgorde($ik, $volgorde) {
   db()->beginTransaction();
@@ -1016,6 +1292,8 @@ function werkplan_beheer($ik, $m, $delen) {
     $s = 'eigen:' . (int)$delen[1];
     q('DELETE FROM werkplan_eigen WHERE id = ?', [(int)$delen[1]]);
     foreach (['werkplan', 'werkplan_ingmar', 'werkplan_reacties'] as $tabel) q("DELETE FROM $tabel WHERE sleutel = ?", [$s]);
+    q("DELETE FROM taken WHERE id IN (SELECT 'eigen-' || id FROM taken_eigen WHERE plan = ?)", [$s]);
+    q('DELETE FROM taken_eigen WHERE plan = ?', [$s]);
   } elseif ("$m $pad" === 'POST ingmar') {
     q('INSERT INTO werkplan_ingmar(sleutel, ingmar) VALUES (?,?) ON CONFLICT(sleutel) DO UPDATE SET ingmar = excluded.ingmar',
       [werkplan_sleutel($d), empty($d['ingmar']) ? 0 : 1]);
@@ -1030,8 +1308,176 @@ function werkplan_beheer($ik, $m, $delen) {
   werkplan($ik);
 }
 
+/* De taakjes van het Werkplan (taken.yaml → app/taken.json, en taken_eigen: op de site geschreven, id "eigen-<nr>"). Een
+   medewerker kiest er een met zijn sleutel (feedback.py neem, of #/meewerken) en krijgt het slot: niemand anders kan het dan
+   nemen. Na TAAKDUUR vervalt het slot vanzelf; opnieuw nemen verlengt het. Met een PR ingediend blijft het dicht tot het team
+   beslist: klaar of weer open. Geen rij in de tabel taken = open. */
+const TAAKDUUR = 3 * 86400;
+const PR_BEGIN = 'https://github.com/Klaasvdb/axiomath/pull/';
+function taken() {
+  q("DELETE FROM taken WHERE status = 'bezig' AND tot < ?", [time()]);
+  $lijst = (json_bestand('taken.json') ?? [])['taken'] ?? [];
+  foreach (q('SELECT * FROM taken_eigen ORDER BY id') as $r)
+    $lijst[] = ['id' => "eigen-{$r['id']}", 'plan' => $r['plan'], 'titel' => $r['titel'], 'tekst' => (string)$r['tekst'], 'graad' => null, 'cursus' => null];
+  return $lijst;
+}
+function taken_antwoord($ik) {
+  $lijst = taken();
+  $stand = [];
+  foreach (q('SELECT * FROM taken') as $r) $stand[$r['id']] = $r;
+  $plannen = array_map(fn($it) => ['sleutel' => $it['sleutel'], 'titel' => $it['titel']], werkplan_items());
+  $mij = $ik['sleutel_id'] ?? 0;
+  antwoord(['ik' => $ik['naam'], 'plannen' => $plannen, 'taken' => array_map(function ($t) use ($stand, $mij) {
+    $s = $stand[$t['id']] ?? null;
+    return $t + ['status' => $s['status'] ?? 'open', 'naam' => $s['naam'] ?? null, 'tot' => iso($s['tot'] ?? null), 'pr' => $s['pr'] ?? null,
+                 'van_mij' => $s && $mij && (int)$s['sleutel_id'] === $mij];
+  }, $lijst)]);
+}
+function taak_van($d) {
+  foreach (taken() as $t) if ($t['id'] === ($d['id'] ?? null)) return $t;
+  fout('Onbekend taakje.', 404);
+}
+function taak_neem($ik) {
+  $t = taak_van(body());
+  // Eén opdracht aan SQLite, zodat twee medewerkers op hetzelfde moment nooit allebei het slot krijgen.
+  q("INSERT INTO taken(id, status, sleutel_id, naam, tot, bijgewerkt) VALUES (?, 'bezig', ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET tot = excluded.tot, bijgewerkt = excluded.bijgewerkt
+     WHERE taken.status = 'bezig' AND taken.sleutel_id = excluded.sleutel_id", [$t['id'], $ik['sleutel_id'], $ik['naam'], time() + TAAKDUUR, time()]);
+  $s = rij('SELECT * FROM taken WHERE id = ?', [$t['id']]);
+  if ($s['status'] === 'klaar') fout('Dit taakje is al klaar. Kies een ander.', 409);
+  if ($s['status'] === 'ingediend') fout("Dit taakje is al ingediend door {$s['naam']} ({$s['pr']}). Kies een ander.", 409);
+  if ((int)$s['sleutel_id'] !== $ik['sleutel_id'])
+    fout("{$s['naam']} werkt al aan dit taakje, tot " . date('d-m-Y H:i', (int)$s['tot']) . '. Kies een ander.', 409);
+  taken_antwoord($ik);
+}
+function taak_laat($ik) {
+  $t = taak_van(body());
+  if (!q("DELETE FROM taken WHERE id = ? AND sleutel_id = ? AND status = 'bezig'", [$t['id'], $ik['sleutel_id']])->rowCount())
+    fout('Dit taakje staat niet op jouw naam.', 409);
+  taken_antwoord($ik);
+}
+/* Een PR indienen, voor een taakje of (zonder id) voor iets anders. Het team krijgt een melding op de site en een mail. */
+function taak_indienen($ik) {
+  $d = body();
+  $pr = rtrim(tekstveld($d, 'pr', 200), '/');
+  if (ctype_digit($pr)) $pr = PR_BEGIN . $pr;
+  if (!preg_match('~^' . preg_quote(PR_BEGIN, '~') . '(\d{1,7})$~i', $pr, $x)) fout('Geef het nummer of de link van een pull request op ' . PR_BEGIN . '…');
+  $pr = PR_BEGIN . $x[1];
+  $tekst = tekstveld($d, 'tekst', 2000, false);
+  $t = isset($d['id']) ? taak_van($d) : null;
+  if ($t && !q("UPDATE taken SET status = 'ingediend', tot = NULL, pr = ?, bijgewerkt = ? WHERE id = ? AND sleutel_id = ? AND status IN ('bezig', 'ingediend')",
+               [$pr, time(), $t['id'], $ik['sleutel_id']])->rowCount())
+    fout('Dit taakje staat niet op jouw naam. Neem het eerst.', 409);
+  if (!rij('SELECT 1 FROM meldingen WHERE pr = ? AND taak IS ?', [$pr, $t['id'] ?? null])) {  // twee keer indienen: één melding
+    q('INSERT INTO meldingen(tijd, naam, pr, taak, titel, tekst) VALUES (?,?,?,?,?,?)', [time(), $ik['naam'], $pr, $t['id'] ?? null, $t['titel'] ?? null, $tekst]);
+    $wat = $t['titel'] ?? 'zonder taakje';
+    $mail = "{$ik['naam']} diende een pull request in.\n\nTaakje: $wat\nPull request: $pr\n" . ($tekst !== '' ? "\n$tekst\n" : '')
+          . "\nAlle meldingen: " . site_url() . "/#/beheer/meldingen\n";
+    foreach (q("SELECT id, email FROM gebruikers WHERE rol = 'beheerder' AND actief = 1")->fetchAll() as $g)
+      if (!stuur_mail($g['email'], "Pull request #{$x[1]} van {$ik['naam']}", $mail)) error_log("axiomath: melding niet gemaild aan gebruiker {$g['id']}");
+  }
+  taken_antwoord($ik);
+}
+function taken_beheer($ik, $m, $delen) {
+  $pad = implode('/', $delen);
+  $d = $m === 'GET' ? [] : body();
+  if ("$m $pad" === 'POST stand') {
+    $t = taak_van($d);
+    if (($d['status'] ?? '') === 'open') q('DELETE FROM taken WHERE id = ?', [$t['id']]);
+    elseif (($d['status'] ?? '') === 'klaar')
+      q("INSERT INTO taken(id, status, naam, bijgewerkt) VALUES (?, 'klaar', ?, ?) ON CONFLICT(id) DO UPDATE SET status = 'klaar', tot = NULL, bijgewerkt = excluded.bijgewerkt",
+        [$t['id'], $ik['naam'], time()]);
+    else fout('Kies open of klaar.');
+  } elseif ("$m $pad" === 'POST nieuw') {
+    q('INSERT INTO taken_eigen(plan, titel, tekst, aangemaakt) VALUES (?,?,?,?)',
+      [werkplan_sleutel($d), tekstveld($d, 'titel', 200), tekstveld($d, 'tekst', 10000, false), time()]);
+  } elseif ($m === 'DELETE' && ($delen[0] ?? '') === 'eigen' && ctype_digit($delen[1] ?? '')) {
+    q('DELETE FROM taken_eigen WHERE id = ?', [(int)$delen[1]]);
+    q('DELETE FROM taken WHERE id = ?', ['eigen-' . (int)$delen[1]]);
+  } elseif ("$m $pad" !== 'GET ') {
+    fout('Onbekende vraag.', 404);
+  }
+  taken_antwoord($ik);
+}
+function meldingen_nieuw($ik) {
+  return (int)rij('SELECT COUNT(*) AS n FROM meldingen WHERE id > ?', [(int)($ik['melding_gezien'] ?? 0)])['n'];
+}
+/* Beheer → Meldingen: wie de lijst opent, heeft ze gezien (per beheerder). */
+function meldingen($ik) {
+  $gezien = (int)($ik['melding_gezien'] ?? 0);
+  $stand = [];
+  foreach (q('SELECT id, status FROM taken') as $r) $stand[$r['id']] = $r['status'];
+  $rijen = array_map(fn($r) => ['id' => (int)$r['id'], 'tijd' => iso($r['tijd']), 'naam' => $r['naam'], 'pr' => $r['pr'], 'taak' => $r['taak'],
+                                'titel' => $r['titel'], 'tekst' => $r['tekst'], 'nieuw' => (int)$r['id'] > $gezien,
+                                'status' => $r['taak'] ? ($stand[$r['taak']] ?? 'open') : null],
+                     q('SELECT * FROM meldingen ORDER BY id DESC LIMIT 200')->fetchAll());
+  if ($rijen) q('UPDATE gebruikers SET melding_gezien = ? WHERE id = ?', [$rijen[0]['id'], $ik['id']]);
+  antwoord($rijen);
+}
+
+/* Beheer → Nieuw studiemateriaal: het voorbeeldmateriaal uit Studiemateriaal/ (app/studiemateriaal/, studiemateriaal.py),
+   alleen voor beheerders. Per stuk één oordeel per beheerder, en opmerkingen bij het stuk of bij een pagina. Een toets mag
+   nooit uitlekken: de bestanden staan buiten public_html en gaan alleen langs hier, zonder cache. */
+const OORDELEN = ['goed' => 'Goed', 'aanpassen' => 'Aanpassen', 'niet' => 'Niet doen'];
+function studiemateriaal($ik, $m, $delen) {
+  $lijst = json_bestand('studiemateriaal/lijst.json') ?? ['stukken' => []];
+  $stukken = array_column($lijst['stukken'], null, 'id');
+  $pad = implode('/', $delen);
+  if ($m === 'GET' && ($delen[0] ?? '') === 'pdf' && count($delen) === 2) {
+    foreach ($stukken as $s) foreach ($s['delen'] as $x)
+      if ($x['id'] === $delen[1]) studiemateriaal_stuur("{$x['id']}.pdf", 'application/pdf', "Axiomath {$s['titel']} - {$x['label']}.pdf");
+    fout('Onbekend bestand.', 404);
+  }
+  if ($m === 'GET' && ($delen[0] ?? '') === 'online' && count($delen) === 2) {
+    if (empty($stukken[$delen[1]]['online'])) fout('Onbekend bestand.', 404);
+    studiemateriaal_stuur("{$stukken[$delen[1]]['id']}.html", 'text/html; charset=utf-8');
+  }
+  $d = $m === 'POST' ? body() : [];
+  $stuk = $stukken[is_string($d['stuk'] ?? null) ? $d['stuk'] : ''] ?? null;
+  if ($m === 'POST' && !$stuk) fout('Onbekend stuk.', 404);
+  if ("$m $pad" === 'POST oordeel') {
+    $o = $d['oordeel'] ?? null;
+    if ($o === null) q('DELETE FROM studiemateriaal WHERE stuk = ? AND gebruiker = ?', [$stuk['id'], $ik['id']]);
+    elseif (!is_string($o) || !isset(OORDELEN[$o])) fout('Kies goed, aanpassen of niet doen.');
+    else q('INSERT OR REPLACE INTO studiemateriaal(stuk, gebruiker, naam, oordeel, tijd) VALUES (?,?,?,?,?)', [$stuk['id'], $ik['id'], $ik['naam'], $o, time()]);
+  } elseif ("$m $pad" === 'POST opmerking') {
+    $deel = array_column($stuk['delen'], null, 'id')[is_string($d['deel'] ?? null) ? $d['deel'] : ''] ?? null;
+    $pagina = $deel ? (int)($d['pagina'] ?? 0) : null;
+    if ((isset($d['deel']) && !$deel) || ($deel && ($pagina < 1 || $pagina > $deel['paginas']))) fout('Onbekende pagina.');
+    q('INSERT INTO studiemateriaal_opmerkingen(stuk, deel, pagina, tekst, gebruiker, naam, tijd) VALUES (?,?,?,?,?,?,?)',
+      [$stuk['id'], $deel['id'] ?? null, $pagina, tekstveld($d, 'tekst', 5000), $ik['id'], $ik['naam'], time()]);
+  } elseif ($m === 'DELETE' && ($delen[0] ?? '') === 'opmerking' && ctype_digit($delen[1] ?? '')) {
+    if (!q('DELETE FROM studiemateriaal_opmerkingen WHERE id = ? AND gebruiker = ?', [(int)$delen[1], $ik['id']])->rowCount())
+      fout('Je kan alleen je eigen opmerking verwijderen.', 403);
+  } elseif ("$m $pad" !== 'GET ') {
+    fout('Onbekende vraag.', 404);
+  }
+  foreach ($lijst['stukken'] as &$s) {
+    $s['oordelen'] = array_map(fn($r) => ['naam' => $r['naam'], 'oordeel' => $r['oordeel'], 'van_mij' => (int)$r['gebruiker'] === (int)$ik['id']],
+                               q('SELECT * FROM studiemateriaal WHERE stuk = ? ORDER BY tijd', [$s['id']])->fetchAll());
+    $s['opmerkingen'] = array_map(fn($r) => ['id' => (int)$r['id'], 'deel' => $r['deel'], 'pagina' => $r['pagina'] === null ? null : (int)$r['pagina'],
+                                             'tekst' => $r['tekst'], 'naam' => $r['naam'], 'tijd' => iso($r['tijd']), 'van_mij' => (int)$r['gebruiker'] === (int)$ik['id']],
+                                  q('SELECT * FROM studiemateriaal_opmerkingen WHERE stuk = ? ORDER BY id', [$s['id']])->fetchAll());
+  }
+  unset($s);
+  antwoord($lijst + ['namen' => OORDELEN]);
+}
+function studiemateriaal_stuur($bestand, $type, $naam = null) {
+  $pad = __DIR__ . "/studiemateriaal/$bestand";
+  if (!is_file($pad)) fout('Dit bestand staat niet op de server.', 404);
+  header("Content-Type: $type");
+  header('Content-Length: ' . filesize($pad));
+  header('Cache-Control: private, no-store');
+  header('X-Content-Type-Options: nosniff');
+  header('X-Robots-Tag: noindex');
+  if ($naam) header("Content-Disposition: inline; filename*=UTF-8''" . rawurlencode($naam));
+  readfile($pad);
+  exit;
+}
+
 function beheer($ik, $m, $delen) {
   $pad = implode('/', $delen);
+  if (($delen[0] ?? '') === 'studiemateriaal') studiemateriaal($ik, $m, array_slice($delen, 1));
   if ("$m $pad" === 'GET bezoekers') {
     $n = min(max((int)($_GET['dagen'] ?? 30), 7), 365);
     $per = [];
@@ -1049,7 +1495,10 @@ function beheer($ik, $m, $delen) {
     antwoord(['dagen' => $dagen, 'boeken' => $bk, 'totaal' => ['bezoekers' => (int)$tot['b'], 'weergaven' => (int)$tot['w'], 'sinds' => $tot['sinds']]]);
   }
   if ("$m $pad" === 'GET dekking') dekking();
+  if ("$m $pad" === 'GET claims') antwoord(claims());  // wie verwerkt nu welk handboek (met een sleutel)
   if (($delen[0] ?? '') === 'werkplan') werkplan_beheer($ik, $m, array_slice($delen, 1));
+  if (($delen[0] ?? '') === 'taken') taken_beheer($ik, $m, array_slice($delen, 1));
+  if ("$m $pad" === 'GET meldingen') meldingen($ik);
   if ("$m $pad" === 'GET feedback') {
     [$waar, $p] = filter_sql($_GET);
     antwoord(feedback_rijen($ik, $waar, $p));
@@ -1099,6 +1548,8 @@ function beheer($ik, $m, $delen) {
   }
   if ($m === 'DELETE' && ($delen[0] ?? '') === 'sleutel' && ctype_digit($delen[1] ?? '')) {
     q('DELETE FROM sleutels WHERE id = ?', [(int)$delen[1]]);
+    q("DELETE FROM taken WHERE sleutel_id = ? AND status = 'bezig'", [(int)$delen[1]]);  // zijn taakjes komen weer vrij
+    q('UPDATE taken SET sleutel_id = 0 WHERE sleutel_id = ?', [(int)$delen[1]]);  // SQLite kan een id hergebruiken
     antwoord(['ok' => true]);
   }
   if ("$m $pad" === 'POST uitnodiging') {

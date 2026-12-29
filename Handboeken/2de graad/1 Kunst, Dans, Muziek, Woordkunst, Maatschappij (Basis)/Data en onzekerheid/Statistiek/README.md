@@ -6,9 +6,13 @@ Handboek voor pakket 1 (Basis) van de 2de graad, leerplan II-Wis-d, versie oktob
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Gegevens voorstellen | `hoofdstukken/01-gegevens-voorstellen.tex` | LPD 27, mediaan en kwartielen uit LPD 28 | eerste versie, nog na te lezen |
-| 2. Centrum- en spreidingsmaten | `hoofdstukken/02-centrum-en-spreiding.tex` | LPD 28 | eerste versie, nog na te lezen |
-| 3. Gegevens analyseren | `hoofdstukken/03-analyseren.tex` | LPD 29 | eerste versie, nog na te lezen |
+| 1. Gegevens voorstellen | `hoofdstukken/01-gegevens-voorstellen.tex` | LPD 27, mediaan en kwartielen uit LPD 28 | tweede versie |
+| 2. Centrum- en spreidingsmaten | `hoofdstukken/02-centrum-en-spreiding.tex` | LPD 28 | tweede versie |
+| 3. Gegevens analyseren | `hoofdstukken/03-analyseren.tex` | LPD 29 | tweede versie |
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Statistiek/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen (ook de nieuwe voorbeelden met de hartslag en de basketbalspeelsters), en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald. Open keuzes (kwartielen, rekentoestel) staan in de README van de bron.
 
 ## PDF's
 
@@ -31,4 +35,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De centrum- en spreidingsmaten, kwartielen, frequenties, hoeken en percentages zijn nagerekend met Python. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De centrum- en spreidingsmaten, kwartielen, frequenties, hoeken en percentages zijn nagerekend met Python, opnieuw op 1 december 2026 (753 controles, ook de figuren). Uitleg- en redeneervragen zijn met de hand nagelezen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

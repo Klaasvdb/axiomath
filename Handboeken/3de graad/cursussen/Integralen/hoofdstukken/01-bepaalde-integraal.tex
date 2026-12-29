@@ -21,7 +21,7 @@
 \end{tikzpicture}}
 \end{probleem}
 
-\lkr{Leerplan \pakketnaam: LPD \alleenvoor{4}{31,}\alleenvoor{3}{23,}\alleenvoor{2}{22,} de bepaalde integraal als limiet van een som en als georiënteerde oppervlakte. In dit hoofdstuk bestaan nog geen primitieven: leerlingen rekenen met rechthoeken, met de formules voor driehoek, trapezium en cirkel, en met de limiet van een som. Dat is bewust: zo blijft de betekenis staan voor de rekenregel uit hoofdstuk 2 alle aandacht opeist. De somformule voor kwadraten is hier gereedschap, ze wordt niet bewezen (zie Rijen, hoofdstuk 3, Koppel). Volgens de README van het pakket komt Rijen na Analyse 3: kijk na wat er al gezien is.\alleenvoor{2}{ In B+S is bewijsvoering een extra (LPD 4): het bewijs van de middelwaardestelling valt weg, de redenering met de boot verklaart ze. De Lorenzcurve en de Gini-coëfficiënt, een context uit de wenk bij LPD 22, staan in hoofdstuk 2.}\alleenvoor{3}{ Continuïteit en de tussenwaardestelling komen in dit pakket niet aan bod: het bewijs van de middelwaardestelling steunt daarom op de redenering met de boot.}}
+\lkr{\doelen{\alleenvoor{4}{31}\alleenvoor{3}{23}\alleenvoor{2}{22}}, de bepaalde integraal als limiet van een som en als georiënteerde oppervlakte. In dit hoofdstuk bestaan nog geen primitieven: leerlingen rekenen met rechthoeken, met de formules voor driehoek, trapezium en cirkel, en met de limiet van een som. Dat is bewust: zo blijft de betekenis staan voor de rekenregel uit hoofdstuk 2 alle aandacht opeist. De somformule voor kwadraten is hier gereedschap, ze wordt niet bewezen (zie Rijen, hoofdstuk 3, Koppel). Volgens de README van het pakket komt Rijen na Analyse 3: kijk na wat er al gezien is.\alleenvoor{2}{ In B+S is bewijsvoering een extra (LPD 4): het bewijs van de middelwaardestelling valt weg, de redenering met de boot verklaart ze. De Lorenzcurve en de Gini-coëfficiënt, een context uit de wenk bij LPD 22, staan in hoofdstuk 2.}\alleenvoor{3}{ Continuïteit en de tussenwaardestelling komen in dit pakket niet aan bod: het bewijs van de middelwaardestelling steunt daarom op de redenering met de boot.}}
 
 Uit een constante snelheid haal je meteen een afstand: snelheid maal tijd. Maar de auto uit het probleem rijdt niet constant. Hoe ver rijdt hij dan? Op een grafiek van de snelheid wordt dat dezelfde vraag als: hoe groot is de oppervlakte onder de grafiek? En voor een gebied onder een kromme ken je geen formule.
 
@@ -40,7 +40,7 @@ In dit hoofdstuk pakken we dat aan met iets wat je al kunt: rechthoeken optellen
 
 \subsection{Ondersom en bovensom}
 
-\naast[4.6cm]{Bekijk een functie $f$ die op $[a, b]$ positief is. We zoeken de oppervlakte $A$ van het gebied tussen de grafiek, de horizontale as en de verticale rechten $x = a$ en $x = b$.
+\naast[4.6cm]{Bekijk een functie $f$ die op $[a, b]$ positief is. Hoe groot is de oppervlakte $A$ van het gebied tussen de grafiek, de horizontale as en de verticale rechten $x = a$ en $x = b$?
 
 Voor zo'n gebied bestaat geen formule, voor een rechthoek wel. Daarom verdelen we het interval in stukken die even breed zijn, en zetten we op elk stuk een rechthoek. Kies je de kleinste functiewaarde als hoogte, dan blijft de rechthoek onder de grafiek en krijg je te weinig. Kies je de grootste, dan steekt ze erboven uit en krijg je te veel. De echte oppervlakte zit daartussen.
 
@@ -282,7 +282,14 @@ Je kunt de definitie ook omgekeerd lezen. Staat er een limiet van een som met ee
 \Delta x = \dfrac1n & De factor die niet van $k$ afhangt, is de breedte van een stuk. Er zijn $n$ stukken, dus het interval is $n \cdot \tfrac1n = 1$ lang. \\[1.5ex]
 x_k = 2 + \dfrac{k}{n} & Wat tussen de haakjes staat, is het punt $x_k$. Voor $k = 0$ is dat 2, voor $k = n$ is dat 3. Het interval is dus $[2, 3]$. \\[2ex]
 \ig_2^3 x^3 \dx & Wat er met $x_k$ gebeurt, is het voorschrift van de functie: hier de derde macht.
-\end{stappen}}
+\end{stappen}
+\naast{De som is dus een bovensom van $x^3$ op $[2, 3]$: de figuur toont ze voor $n = 5$, met rechthoeken van breedte $\tfrac15$ en de hoogte rechts in elk deel. Voor $n \to +\infty$ wordt ze de integraal.}{\begin{tikzpicture}[x=2.2cm,y=.075cm,font=\scriptsize]
+  \riemann{5}{2}{3}{(\x)^3}{1}
+  \draw[->,lijngrijs] (1.85,0) -- (3.25,0) node[right,text=black] {$x$};
+  \kromme{1.9}{3.06}{(\x)^3}
+  \foreach \t in {2,3} \node[below] at (\t,0) {\t};
+  \node[above left,text=accent] at (2.55,17) {$y = x^3$};
+\end{tikzpicture}}}
 
 \nujij{Schrijf $\displaystyle\lim_{n \to +\infty} \sum_{k=1}^{n} \sqrt{\dfrac{3k}{n}} \cdot \dfrac{3}{n}$ als een bepaalde integraal.}{$\Delta x = \tfrac3n$ en $x_k = \tfrac{3k}{n}$, dus $\int_0^3 \sqrt{x}\dx$.}
 
@@ -293,7 +300,7 @@ x_k = 2 + \dfrac{k}{n} & Wat tussen de haakjes staat, is het punt $x_k$. Voor $k
 %========================================================================================
 \section{Georiënteerde oppervlakte}
 
-Tot nu toe lag de grafiek boven de as, maar niets in de definitie verplicht dat. Als $f$ negatief is, dan is ook $f(c_k)\,\Delta x$ negatief, en dan telt die rechthoek in de som negatief mee. De integraal is dus geen gewone oppervlakte meer: stukken boven en onder de as kunnen elkaar opheffen.
+Wat gebeurt er als de grafiek onder de as duikt? Tot nu toe lag ze erboven, maar niets in de definitie verplicht dat. Als $f$ negatief is, dan is ook $f(c_k)\,\Delta x$ negatief, en dan telt die rechthoek in de som negatief mee. De integraal is dus geen gewone oppervlakte meer: stukken boven en onder de as kunnen elkaar opheffen.
 
 \begin{theorie}
 \begin{stelling}{Georiënteerde oppervlakte}
@@ -309,7 +316,7 @@ De \emph{werkelijke} oppervlakte is $A_1 + A_2 + A_3$.
 \end{minipage}\hfill
 \begin{minipage}[t]{.42\linewidth}
 \vspace{0pt}
-\begin{tikzpicture}[x=1.05cm,y=.9cm,font=\scriptsize]
+\begin{tikzpicture}[x=1cm,y=.9cm,font=\scriptsize]
   \gebied{0}{2}{.25*\x*(\x-2)*(\x-4)}
   \gebied[accent!15]{2}{4}{.25*\x*(\x-2)*(\x-4)}
   \gebied{4}{4.6}{.25*\x*(\x-2)*(\x-4)}
@@ -423,7 +430,7 @@ Een kracht in newton over een afstand in meter geeft $\text{N} \cdot \text{m} = 
 
 \subsection{Grenzen, som en veelvoud}
 
-Veel rekenregels zie je meteen op een grafiek. Leg twee gebieden naast elkaar, dan tellen hun oppervlaktes op: dat is de optelbaarheid (figuur links). Ligt de ene grafiek boven de andere, dan is ook de integraal groter: dat is de regel om te vergelijken (figuur rechts). En verdubbel je een functie, dan verdubbelt elke hoogte, en dus ook de oppervlakte.
+Moet je elke integraal opnieuw als limiet van een som uitrekenen, of kun je integralen ook samenstellen uit integralen die je al kent? Veel rekenregels daarvoor zie je meteen op een grafiek. Leg twee gebieden naast elkaar, dan tellen hun oppervlaktes op: dat is de optelbaarheid (figuur links). Ligt de ene grafiek boven de andere, dan is ook de integraal groter: dat is de regel om te vergelijken (figuur rechts). En verdubbel je een functie, dan verdubbelt elke hoogte, en dus ook de oppervlakte.
 
 \figuren{\begin{tikzpicture}[x=1.1cm,y=.75cm,font=\scriptsize]
   \gebied{.4}{1.8}{1.3+.5*sin(\x*80)}
@@ -616,10 +623,10 @@ Is $f$ continu op $[a, b]$, dan is er een $c \in [a, b]$ met
 \begin{minipage}[t]{.34\linewidth}
 \vspace{0pt}
 \begin{tikzpicture}[x=.95cm,y=.6cm,font=\scriptsize]
-  \fill[accent!18] (.5,0) rectangle (3.5,2.26);
+  \fill[accent!18] (.5,0) rectangle (3.5,2.34);
   \assen{-.1}{3.9}{-.1}{4.1}
   \kromme{.3}{3.7}{.8+.75*\x+.25*sin(\x*150)}
-  \draw[accent,dashed] (.5,2.26) -- (3.5,2.26);
+  \draw[accent,dashed] (.5,2.34) -- (3.5,2.34);
   \node[below] at (.5,0) {$a$};
   \node[below] at (3.5,0) {$b$};
 \end{tikzpicture}

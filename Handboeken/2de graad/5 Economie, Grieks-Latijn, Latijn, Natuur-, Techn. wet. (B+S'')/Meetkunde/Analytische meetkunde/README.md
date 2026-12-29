@@ -6,11 +6,15 @@ Handboek voor pakket 5 (B+S'') van de 2de graad, leerplan II-WisS''-d (versie ok
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Vergelijkingen van een rechte | `hoofdstukken/01-rechten.tex` | LPD B3, B4 (zonder loodrechte stand), B1 | getoetst aan het leerplan, nog na te lezen |
-| 2. Inproduct, afstand en hoek | `hoofdstukken/02-inproduct.tex` | LPD B2, B4 (loodrechte stand), B5, B1 | getoetst aan het leerplan, nog na te lezen |
-| 3. De cirkel | `hoofdstukken/03-cirkel.tex` | servicedocument 5 uur (extra's bij B3-B5), B1 | nieuw, nog na te lezen |
+| 1. Vergelijkingen van een rechte | `hoofdstukken/01-rechten.tex` | LPD B3, B4 (zonder loodrechte stand), B1 | tweede versie |
+| 2. Inproduct, afstand en hoek | `hoofdstukken/02-inproduct.tex` | LPD B2, B4 (loodrechte stand), B5, B1 | tweede versie |
+| 3. De cirkel | `hoofdstukken/03-cirkel.tex` | servicedocument 5 uur (extra's bij B3-B5), B1 | tweede versie |
 
 Hoofdstuk 3 komt uit het servicedocument voor 5 uur (de cirkel met vergelijkingen, die het leerplan als extra bij B3-B5 geeft): volgt de school die leerlijn niet, dan laat ze het weg in `handboek.tex` (hoofdstuk 1 en 2 steunen er niet op). Sinds de toetsing aan het leerplan zijn de bissectrices leerstof in hoofdstuk 2 (verplicht in het servicedocument), met loodrechte rechten via normaalvectoren en de hoogtelijn erbij. Voorkennis: Vectoren (hoofdstuk 2), Functies, Stelsels, Driehoeksmeting, Goniometrie (cosinusregel) en Tweedegraadsfuncties (kwadraatafsplitsen, voor hoofdstuk 3).
+
+## Na te kijken
+
+Tweede versie sinds 2 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde en wat na te kijken blijft, staat onder *Tweede versie* en *Na te kijken (tweede versie)* in de [README van de bron](<../../../cursussen/Analytische meetkunde/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -33,4 +37,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De uitkomsten zijn nagerekend met SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De uitkomsten zijn nagerekend met SymPy, opnieuw op 2 december 2026 (237 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

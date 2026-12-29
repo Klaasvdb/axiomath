@@ -19,7 +19,7 @@ Deze tabel volgt KOV en noemt alleen de richtingen waarvoor de handboeken eerst 
 
 ## Dubbele finaliteit (D/A)
 
-Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog geen cursus geschreven. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
+Stand op 8 december 2026: de indeling en de voorkanten zijn klaar; Functies en verandering en Exponentiële en logaritmische functies hebben een eerste versie (pakket 5-8), Tweedegraadsfuncties ook (pakket 6 en 8), Vectoren (pakket 6-8), Goniometrische functies (pakket 5-8), Kansrekenen (pakket 5-8) en Statistiek (pakket 5-8); de andere handboeken nog niet. KOV heeft vier leerplannen wiskunde 3de graad D/A. Ze zijn kleiner dan in de doorstroom en vragen veel werken met contexten uit de richting. Ze vallen samen met de clusters van het decreet: 06.09 *Goniometrie en vectoren* en 06.10 *Uitgebreide analyse en algebra*. GO! heeft per richting een leerplan met dezelfde clusters.
 
 | Pakket | Leerplan | Richtingen | Graaduren | Decreet |
 |---|---|---|---|---|
@@ -44,14 +44,22 @@ Stand op 16 november 2026: de indeling en de voorkanten zijn klaar, er is nog ge
 **Inhoud (voorstel).**
 
 - **Functies en verandering.** 1 Een grafiek lezen in een situatie: stijgen en dalen, extrema, nulwaarden. 2 Gemiddelde verandering: het differentiequotiënt. 3 De afgeleide als limiet van het differentiequotiënt en als richting van de raaklijn, grafisch het verband tussen een functie en haar afgeleide (pakket 6 en 8).
-- **Exponentiële en logaritmische functies.** 1 Rekenen met machten met rationale exponent, wortels en logaritmen. 2 De functie *f(x) = b · aˣ*: groeifactor en beginwaarde, exponentiële groei als model. 3 De logaritmische schaal (pakket 6-8).
+- **Exponentiële en logaritmische functies.** 1 Rekenen met machten met rationale exponent, wortels en logaritmen. 2 De functie *f(x) = b · aˣ*: groeifactor en beginwaarde, exponentiële groei als model. 3 De logaritmische schaal (pakket 6 en 8; pakket 7 heeft ze niet in zijn leerplan).
 - **Tweedegraadsfuncties** (pakket 6 en 8). De parabool *y = a(x − p)² + q*: voorschrift en grafiek, kenmerken, de vergelijking *a(x − p)² + q = 0*.
 - **Vectoren** (pakket 6-8). Vectoren in het vlak: som, veelvoud, norm en componenten, in toepassingen (krachten, verplaatsingen).
 - **Goniometrische functies.** De sinusfunctie vanuit de goniometrische cirkel (radialen, verwante hoeken), de algemene sinusfunctie *a · sin[b(x − c)]*: periode, amplitude, faseverschuiving. Keuze in pakket 5.
 - **Kansrekenen.** Kansen met boomdiagrammen en de wet van Laplace, relatieve frequentie en kans.
-- **Statistiek.** Steekproeven en representativiteit, samenhang en causaliteit, de normale verdeling als model, het spreidingsdiagram (pakket 8).
+- **Statistiek.** Steekproeven en representativiteit, samenhang en causaliteit, de normale verdeling als model, het spreidingsdiagram (pakket 8; in pakket 6 een Extra, voor GO! leerstof in de STEM-richtingen).
 
 **Eén bron.** Waar de leerstof overeenkomt met de doorstroom (Exponentiële en logaritmische functies, Goniometrische functies, Kansrekenen, Statistiek), gebruikt een D/A-pakket dezelfde bron in `cursussen/` en kiest het met `\cursushoofdstukken` en `\alleenvoor{5,6,7,8}` wat erin komt. Functies en verandering, Tweedegraadsfuncties en Vectoren krijgen een eigen bron. De motieven op de voorkant komen van de verwante handboeken. Functies en verandering heeft een eigen motief: Monet, *Waterlelies*, met de koorde Δy/Δx.
+
+## Kernvaardigheden
+
+Per jaar een bundel kernvaardigheden: herhaling en vooral drill van de rekenvaardigheden van dat jaar (ontwerpregels, deel Kernvaardigheden). Ze is geen eigen leerstof en staat op de site bij Extra.
+
+**Kernvaardigheden 5de jaar** (doorstroom, pakket 1-4; D/A, pakket 5-8). 1 Rekenen met functievoorschriften. 2 Machten en logaritmen. 3 Tekenschema's en ongelijkheden. 4 Goniometrie. 5 Afgeleiden. 6 Rekenen met matrices. 7 Veeltermen en rationale vormen (pakket 2-4). 8 Complexe getallen (pakket 3-4). Eén bron voor alle pakketten, met alleen wat elk pakket in zijn handboeken van het 5de jaar ziet; voor pakket 1-3 volgt het jaar het voorstel van de site (zoals pakket 4: Analyse en Algebra in het 5de jaar). Voor D/A (pakket 5-8) dezelfde bron met een eigen versie van elk hoofdstuk, volgens de D/A-handboeken van het 5de jaar: 1 Rekenen met functievoorschriften en 2 Machten en logaritmen in elk pakket, dan in pakket 5 en 7 3 Gemiddelde verandering, in pakket 6 en 8 3 Parabolen en tekenschema's en 4 Afgeleiden, en in pakket 6-8 Vectoren (hoofdstuk 4 in 7, hoofdstuk 5 in 6 en 8). Wat elk pakket krijgt en waarom, staat in [de README van de bron](<cursussen/Kernvaardigheden 5de jaar/README.md>).
+
+**Kernvaardigheden 6de jaar** (doorstroom, pakket 1-4; D/A, pakket 5-8). 1 Goniometrische vergelijkingen. 2 Rijen. 3 Kansen berekenen. 4 Kengetallen en normale verdeling. 5 Primitieven en integralen (pakket 2-4). 6 Telproblemen en combinaties (pakket 2-4; in 2-3 alleen voor GO!). 7 Limieten (pakket 4). Eén bron voor alle pakketten, met alleen wat elk pakket in zijn handboeken van het 6de jaar ziet, en de goniometrische vergelijkingen en limieten die de bundel van het 5de jaar naar dit jaar schoof. De uitbreidende handboeken van pakket 4 (KOV Complementair) horen er niet bij. Voor D/A (pakket 5-8) dezelfde bron, volgens de D/A-handboeken van het 6de jaar: 1 De sinusfunctie (radialen, eenheidscirkel, de algemene sinusfunctie in contexten, grafisch oplossen met ICT; in pakket 5 een keuzedoel), 2 Kansen berekenen en 3 Kengetallen en normale verdeling, met een eigen D/A-versie (geen voorwaardelijke kans en Bayes, geen toetsen en betrouwbaarheidsintervallen; tellen, kruistabellen en de trendlijn alleen in 6 en 8). Wat elk pakket krijgt en waarom, staat in [de README van de bron](<cursussen/Kernvaardigheden 6de jaar/README.md>).
 
 ## Mappenstructuur
 
@@ -139,4 +147,20 @@ Een nieuwe cursus begint met een kopie van de cursus [Integralen](<4 Economie-, 
 | Krommen en meetkundige plaatsen | [Pakket 4 / Meetkunde](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Krommen en meetkundige plaatsen/README.md>) | eerste versie, nog na te lezen |
 | Oppervlakken | [Pakket 4 / Meetkunde](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Oppervlakken/README.md>) | eerste versie, nog na te lezen |
 | Affiene en projectieve meetkunde | [Pakket 4 / Meetkunde](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Meetkunde/Affiene en projectieve meetkunde/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 1](<1 Grieks-Latijn, Humane, Latijn-Moderne, Moderne talen (Basis)/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 2](<2 Economie-Moderne talen (B+S)/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 3](<3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 4](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 5](<5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 6](<6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 7](<7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 5de jaar | [Pakket 8](<8 Biotechnologische en chemische technieken (D-A B+S'')/Kernvaardigheden 5de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 1](<1 Grieks-Latijn, Humane, Latijn-Moderne, Moderne talen (Basis)/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 2](<2 Economie-Moderne talen (B+S)/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 3](<3 Latijn-Wet., Moderne talen-Wet., Sportwetenschappen (B+S')/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 4](<4 Economie-, Grieks-, Latijn-, Wetenschappen-Wiskunde (B+S'')/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 5](<5 Handel, Zorg, Horeca, Agro e.a. (D-A Basis)/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 6](<6 Bouw, Elektro, Auto, ICT e.a. (D-A B+S)/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 7](<7 Crossmedia, Dentaal, Grafimedia, Optiek e.a. (D-A B+S')/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
+| Kernvaardigheden 6de jaar | [Pakket 8](<8 Biotechnologische en chemische technieken (D-A B+S'')/Kernvaardigheden 6de jaar/README.md>) | eerste versie, nog na te lezen |
 | alle overige | per pakket | nog te maken |

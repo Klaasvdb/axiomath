@@ -18,10 +18,10 @@ Het leerplan geeft geen lestijden per rubriek. Betrouwbaarheidsintervallen, de b
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 30, 31 | afgestemd, nog na te lezen |
-| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 32, 33 (bewijzen: LPD 4) | afgestemd, nog na te lezen |
-| 3. Hypothesetoetsen | `hoofdstukken/03-hypothesetoetsen.tex` | LPD 34 | afgestemd, nog na te lezen |
-| 4. Betrouwbaarheidsintervallen | `hoofdstukken/04-betrouwbaarheidsintervallen.tex` | geen doel: uitbreiding | afgestemd, nog na te lezen |
+| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 30, 31 | tweede versie, nog na te lezen |
+| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 32, 33 (bewijzen: LPD 4) | tweede versie, nog na te lezen |
+| 3. Hypothesetoetsen | `hoofdstukken/03-hypothesetoetsen.tex` | LPD 34 | tweede versie, nog na te lezen |
+| 4. Betrouwbaarheidsintervallen | `hoofdstukken/04-betrouwbaarheidsintervallen.tex` | geen doel: uitbreiding | tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -50,10 +50,11 @@ Aantallen in pakket 2 (pakket 4 tussen haakjes):
 | 3. Hypothesetoetsen | 12 (13) | 20 (26) | 1 (2) | 7 (7) |
 | 4. Betrouwbaarheidsintervallen | 8 (8) | 26 (26) | 1 (2) | 7 (7) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken); het herhaalschema van Test jezelf klopt in elk hoofdstuk. Het handboek telt 73 pagina's (was 74), de leerkrachtenversie 81 (81), de zelfstudieversie 81 (83), de numerieke oplossingen 7 (7) en de uitgewerkte oplossingen 32 (33).
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken); het herhaalschema van Test jezelf klopt in elk hoofdstuk. Na de tweede versie (2 dec 2026) telt het handboek 73 pagina's (eerste versie 74), de leerkrachtenversie 82, de zelfstudieversie 81, de numerieke oplossingen 7 en de uitgewerkte oplossingen 32.
 
 ## Na te kijken
 
+- **Tweede versie (2 dec 2026)**: wat er veranderde en wat nog na te kijken is voor alle pakketten (o.a. de simulaties van H1 als echte run, de leerplannoten met `\doelen`, *Fout? Herhaal* alleen op de laatste pagina van H1 en H2), staat in de README van de [bron](<../../../cursussen/Statistiek/README.md>).
 - **Hoofdstuk 4 (betrouwbaarheidsintervallen)** hoort bij geen doel van III-WisS-d, ook niet als keuzedoel (keuzedoel K1 van III-WisS-d gaat over veeltermvergelijkingen). Het blijft staan omdat `Handboeken/koepels.yaml` het voor GO! als extra gebruikt (betrouwbaarheidsintervallen staan in de GO!-doelen). In `koepels.yaml` staat het voor KOV pakket 2 onder `keuze:`; dat zou `extra:` (uitbreiding) moeten zijn, of weg. `Ontwerp/koepels.md` zegt ook dat B+S en B+S' een keuzedoel bij statistiek hebben: K1 is daar alleen een keuzedoel bij rationale functies.
 - **De p-waarden in hoofdstuk 3** komen uit de normale benadering van $\hat p$ zonder continuïteitscorrectie, zoals in pakket 1. Ze zijn iets kleiner dan de exacte binomiale (0,007 tegenover 0,013 bij 30 zessen in 120 worpen); het besluit is telkens hetzelfde.
 - **Hoeveel van hoofdstuk 3 blijft?** LPD 34 vraagt vooral de betekenis; zelf toetsen is een extra. Het hoofdstuk laat leerlingen toch toetsen uitvoeren met `normalcdf`, met eenzijdig/tweezijdig en de twee soorten fouten. Te bekijken of het bewijs van de kans op een fout van de eerste soort als extra bij LPD 4 terug moet (het staat er nu alleen voor pakket 4).
@@ -79,4 +80,4 @@ python Opmaak/maak-pdf.py "2/Data en onzekerheid/Statistiek"
 
 ## Controle
 
-Gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek, de leerkrachten- en zelfstudieversie en de oplossingen; geen overvolle regels van meer dan 2 pt. Pakket 1 en 4 geven dezelfde `gen/`-bestanden als voor de aanpassing (`diff -r`). Er zijn geen nieuwe getallen: de versies van pakket 1 zijn op 18 nov 2026 nagerekend, en de belangrijkste (de koppel met twee vulmachines, de toets voor een proportie, de tweezijdige toets en de fouten bij een gemiddelde) opnieuw op 24 nov 2026 met SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek, de leerkrachten- en zelfstudieversie en de oplossingen; geen overvolle regels van meer dan 2 pt. Pakket 1 en 4 geven dezelfde `gen/`-bestanden als voor de aanpassing (`diff -r`). Tweede versie (2 dec 2026): alle antwoorden en de getallen in de leerstof en de figuren opnieuw nagerekend met eigen code (zie de README van de bron); elke pagina van het handboek bekeken. Bij de afstemming waren er geen nieuwe getallen: de versies van pakket 1 zijn op 18 nov 2026 nagerekend, en de belangrijkste (de koppel met twee vulmachines, de toets voor een proportie, de tweezijdige toets en de fouten bij een gemiddelde) opnieuw op 24 nov 2026 met SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

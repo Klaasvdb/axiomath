@@ -8,8 +8,8 @@ Cursus voor pakket 1 (Basis), LPD 14-15, volgens de [ontwerpregels](../../../../
 
 | Hoofdstuk in pakket 1 | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De afgeleide | `hoofdstukken/02-afgeleide.tex` | LPD 14, begin LPD 15 | afgestemd op Basis, na te lezen |
-| 2. Toepassingen van afgeleiden | `hoofdstukken/04-toepassingen.tex` | LPD 15 (met LPD 2, 5, 6) | afgestemd op Basis, na te lezen |
+| 1. De afgeleide | `hoofdstukken/02-afgeleide.tex` | LPD 14, begin LPD 15 | tweede versie, na te lezen |
+| 2. Toepassingen van afgeleiden | `hoofdstukken/04-toepassingen.tex` | LPD 15 (met LPD 2, 5, 6) | tweede versie, na te lezen |
 
 Weggelaten in `handboek.tex`: `01-limieten` (formele limieten, rekenregels, asymptoten, continuïteit, tussenwaardestelling) en `03-kettingregel` (kettingregel, afgeleiden van sin, e^x, ln). Geen andere cursus van pakket 1 en `Handboeken/koepels.yaml` verwijzen naar die hoofdstukken.
 
@@ -29,17 +29,27 @@ Aantallen in pakket 1:
 | 1. De afgeleide | 10 | 2 | 9 | 15 (6/7/2) | 2 | 7 |
 | 2. Toepassingen van afgeleiden | 8 | 2 | 6 | 13 (5/6/2) | 1 | 6 |
 
-Het handboek telt nu 29 pagina's (was 91), de leerkrachtenversie 34 (was 97), de zelfstudieversie 34 (was 101).
+Het handboek telde na het afstemmen 29 pagina's (was 91), de leerkrachtenversie 34 (was 97), de zelfstudieversie 34 (was 101).
 
-### Na te kijken
+## Tweede versie
 
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 1, 2 en 3 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De drie schetsen bij de tekenwissel van $f'$ (1 dec 2026) zijn behouden. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Secties beginnen met een vraag:** 1.2 (*kan het zonder voor elk punt opnieuw te rekenen?*) en 2.2 (Optimaliseren).
+- **Nagerekend:** 179 afgeleiden in de drillopgaven en korte oefeningen automatisch met SymPy (afgeleide van de opgave tegen het antwoord, ook de tweede afgeleiden), 146 afgeronde getallen in leerstof, tabellen, antwoorden en uitwerkingen met een script, en de overige antwoorden (raaklijnen, extrema, buigpunten, contexten, optimalisering) met de hand. Fouten: in de leerstof van H1 stond dat de gemiddelde snelheden van het plantje naar $0{,}25$ gaan in plaats van $0{,}5$; in testvraag `h2-t9` twee tabelwaarden ($0{,}9142$ en $0{,}9105$ werden $0{,}9141$ en $0{,}9104$), en in `h2-o30` de tabelwaarde $-1{,}0534$ (werd $-1{,}0533$).
+- **Figuren:** zeven krommen liepen buiten hun rooster (de grafiek van $f'$ in de uitwerking van `h2-t10`, de grafiek van $f'$ naast $x^3/3 - x$, de Verken van H2, de schets van $x^3$ bij de extrema, $x^3 - 3x^2 + 3x + 1$, de grafiek bij `h4-vanafgeleide`, de grafiek van $f'$ bij `h4-o2`); nieuw: de grafiek van $A(r)$ bij het zuinigste blik.
+- **Logs** zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*. Het handboek telt 30 pagina's, zoals voor de tweede versie.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
 - **Uitbreiding of kern?** De afgeleide van $ax^2 + bx + c$ (uit de definitie) is een uitbreiding bij LPD 15, maar veel opgaven steunen erop (snelheid, marginale kost, raaklijnen aan een parabool, de weide, de tuin). Wie ze schrapt, houdt vooral de tabel, de grafiek en ICT over.
 - **Optimaliseren** (sectie 2.2) en **grootste en kleinste waarde op een interval** staan niet letterlijk in LPD 14-15. Ze zijn gebleven als toepassing (LPD 2, 5 en 6) en omdat het probleem van de windturbine erop steunt. Ze kunnen weg als de tijd te krap is.
 - **ICT-instructies**: `TBLSET` op `Ask`, `2nd CALC 6:dy/dx`, `nDeriv(Y1,X,X)` op de TI-84 en `f'(x)` in GeoGebra. Kijk na of ze passen bij het toestel en de versie van de school.
 - **Exact of benaderd**: in Terug naar het probleem van hoofdstuk 2 geeft ICT de nulwaarde $0{,}3333$, en de tekst zegt "wellicht $\frac13$". Exact bewijzen kan pas met de rekenregels.
 - Het kader **ogenblikkelijke verandering** (met de eenheid) is nieuw: is het theorie of uitleg?
 - **Koppel** veronderstelt Exponentiële en logaritmische functies, Goniometrische functies (radialen) en Statistiek (normale verdeling); het pakket legt de volgorde niet vast.
-- Buiten deze map: de regel over Afgeleiden in de README van pakket 1 noemt nog `4 hoofdstukken`.
+- **Witruimte die blijft:** voor de Opdrachten en aan het einde van sectie 2.1, want de Opdrachten en een sectie beginnen op een nieuwe pagina.
 
 ## PDF's
 

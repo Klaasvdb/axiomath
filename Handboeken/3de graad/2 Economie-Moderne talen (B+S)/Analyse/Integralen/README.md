@@ -10,9 +10,9 @@ Cursus voor pakket 2 (B+S), volgens de [ontwerpregels](../../../../../Ontwerp/on
 
 | Hoofdstuk | Bronbestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De bepaalde integraal | `hoofdstukken/01-bepaalde-integraal.tex` | LPD 22 | afgestemd op B+S, nog na te lezen |
-| 2. Hoofdstelling en primitieve functies | `hoofdstukken/02-hoofdstelling.tex` | LPD 23, 24, wenk LPD 22 (Gini) | afgestemd op B+S, nog na te lezen |
-| 3. Toepassingen van integralen | `hoofdstukken/04-toepassingen.tex` | wenken en extra bij LPD 22, LPD 24 | afgestemd op B+S, nog na te lezen |
+| 1. De bepaalde integraal | `hoofdstukken/01-bepaalde-integraal.tex` | LPD 22 | tweede versie, nog na te lezen |
+| 2. Hoofdstelling en primitieve functies | `hoofdstukken/02-hoofdstelling.tex` | LPD 23, 24, wenk LPD 22 (Gini) | tweede versie, nog na te lezen |
+| 3. Toepassingen van integralen | `hoofdstukken/04-toepassingen.tex` | wenken en extra bij LPD 22, LPD 24 | tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -35,6 +35,7 @@ Cursus voor pakket 2 (B+S), volgens de [ontwerpregels](../../../../../Ontwerp/on
 | 3, oneigenlijke integralen | weg, met `h4-oneindig`, `h4-o7`, `h4-o19`, `h4-o21`, `h4-o23`, `h4-o24`, `h4-machten`, `h4-o26`, `h4-t8` | niet in het leerplan |
 | 3, opdrachten met sinus, $\e^x$ of $\frac{1}{x}$ | weg: `h4-o10`, `h4-o16`, `h4-o17`, `h4-o18`, `h4-o22`; `h4-o5` en `h4-start-1` in eigen versie | LPD 24 |
 | 3, Koppel | alleen Statistiek, met een veeltermdichtheid (`h4-koppel-3`, versie voor pakket 2 en 3) | de oefeningen van pakket 4 vragen oneigenlijke integralen |
+| 3, korte oefening om de verticale as (`h4-vert`) | $y = 2x^2$ in plaats van $y = x^3$ | $x^3$ geeft een primitieve van $y^{2/3}$ (LPD 24) |
 | Leerkrachtennota's | eigen versie per hoofdstuk met de LPD-nummers van III-WisS-d | |
 
 Aantallen in pakket 2 (pakket 4 tussen haakjes):
@@ -43,9 +44,18 @@ Aantallen in pakket 2 (pakket 4 tussen haakjes):
 |---|---|---|---|---|---|
 | 1. De bepaalde integraal | 17 (17) | 8 (8) | 31 (31) | 3 (3) | 8 (8) |
 | 2. Hoofdstelling en primitieve functies | 15 (12) | 10 (7) | 21 (26) | 3 (4) | 6 (6) |
-| 3. Toepassingen (bron 04) | 11 (17) | 7 (8) | 14 (26) | 1 (4) | 7 (8) |
+| 3. Toepassingen (bron 04) | 11 (17) | 9 (10) | 14 (26) | 1 (4) | 7 (8) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 59 pagina's (was 86), de leerkrachtenversie 63 (was 93) en de zelfstudieversie 69 (was 98).
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 59 pagina's (pakket 4: 85), de leerkrachtenversie 63 (95) en de zelfstudieversie 70 (98).
+
+## Tweede versie (2 dec 2026)
+
+Herwerkt na een eerste controle, voor pakket 2, 3 en 4 samen in de bron (`cursussen/Integralen/`), zonder iets van de verwerkte feedback (`verwerkt.yaml`) ongedaan te maken:
+
+- **Ontwerpregels:** tien secties beginnen nu met een vraag (1.1-1.3, 2.2-2.4, 3.1, 3.2, 3.4, 4.3). Nieuwe voorbeelden en oefeningen waar een onderdeel er een miste: een figuur bij het voorbeeld dat een limiet van een som als integraal herkent (de bovensom van $x^3$ op $[2, 3]$), in hoofdstuk Integratiemethoden een voorbeeld voor een oneven macht ($\int \cos^5 x\dx$, de werkwijze *Welke methode?* noemde die aanpak zonder voorbeeld), en in Toepassingen twee korte oefeningen (`h4-weg`, `h4-energie`): *Verplaatsing en afgelegde weg* en *Energie* hadden er geen. De noten voor de leerkracht van hoofdstuk 2 noemen in pakket 2 en 3 beide doelen in `\doelen{…}` (`23 en 24`, `24 en 25`), zodat ook de GO!-versie beide toont.
+- **Nagerekend:** elk antwoord en elke uitwerking van de 4 hoofdstukken (alle pakketten): 359 integralen en primitieven automatisch met SymPy (waarde, of afgeleide van het antwoord), 521 tussenstappen ($a = b = c$) numeriek, de rest (contexten, figuren, afgeronde getallen, ongeveer 450 deelvragen) met een eigen berekening. Geen fout antwoord. Verbeterd: de rechthoek bij de middelwaardestelling had hoogte 2,26 in plaats van de echte gemiddelde waarde 2,34; in pakket 2 vroegen `h4-vert` en testvraag `h4-t4` een primitieve van $y^{2/3}$ (geen veelterm: pakket 2 krijgt nu $y = 2x^2$, de test is voor alle pakketten $y = x^2 + 1$, die ook niet meer dezelfde kromme is als `h4-vert`); in pakket 3 sprak een uitwerking van `h3-d6` nog van *Carnot*; `h2-o10` herhaalde letterlijk de integraal uit de tekst (nu $\int_{-1}^{2}$).
+- **Bladspiegel en figuren:** alle pagina's van de drie handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Geen pagina meer met één oefening (pakket 4: hoofdstuk 2 en 4, pakket 3: hoofdstuk 3), geen opgave los van haar deelvragen, geen formule die over twee regels breekt (`h2-t2`, `h2-d1` in pakket 2, `h3-o23`, `h3-o27`), geen `\needspace` meer van een oefening die pakket 2 niet heeft (dat gaf een lege halve pagina). Bij de buis staan het rotatiepijltje en de 3 niet meer op de as en de ring. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt (vijf zijn er weggewerkt). Wat nog half leeg is, staat aan het einde van een sectie, die op een nieuwe pagina begint.
+- Feedback van leerkrachten kon niet opgehaald worden (geen sleutel): open opmerkingen op axiomath.be zijn dus niet meegenomen.
 
 ## Na te kijken
 
@@ -56,7 +66,9 @@ Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Star
 - **Hoofdstuk 3 heeft maar één Koppel-oefening** (Statistiek).
 - **Gini-coëfficiënt:** staat nu als leerstof in hoofdstuk 2 én als Koppel-oefening (`h2-koppel-1`, met andere landen).
 - **ICT:** de tekst noemt GeoGebra (`Integraal`) en `fnInt`; het juiste menu hangt af van het rekentoestel.
-- Nog niet nagelezen door een leerkracht.
+- **De sinus** komt nog voor zonder dat ze geïntegreerd wordt: in voorbeeld 14 van hoofdstuk 1 (oneven, dus 0) en in `h2-afgeleide` en `h1-o3` (hoofdstelling deel 1, teken). Te bekijken of dat in B+S mag.
+- **Nieuwe korte oefeningen** `h4-weg` en `h4-energie` (tweede versie): eigen keuze, na te lezen.
+- Nog niet nagelezen door een leerkracht; open feedback op axiomath.be is niet opgehaald.
 
 ## PDF's
 

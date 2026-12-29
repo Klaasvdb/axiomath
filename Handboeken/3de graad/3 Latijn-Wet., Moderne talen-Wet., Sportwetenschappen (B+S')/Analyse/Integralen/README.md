@@ -10,10 +10,10 @@ Cursus voor pakket 3 (B+S'), volgens de [ontwerpregels](../../../../../Ontwerp/o
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De bepaalde integraal | `hoofdstukken/01-bepaalde-integraal.tex` | LPD 23 | afgestemd op B+S', nog na te lezen |
-| 2. Hoofdstelling en primitieve functies | `hoofdstukken/02-hoofdstelling.tex` | LPD 24, 25 | afgestemd op B+S', nog na te lezen |
-| 3. Integratiemethoden | `hoofdstukken/03-integratiemethoden.tex` | LPD 25 en zijn extra | afgestemd op B+S', nog na te lezen |
-| 4. Toepassingen van integralen | `hoofdstukken/04-toepassingen.tex` | wenken en extra bij LPD 23, LPD 25 | afgestemd op B+S', nog na te lezen |
+| 1. De bepaalde integraal | `hoofdstukken/01-bepaalde-integraal.tex` | LPD 23 | tweede versie, nog na te lezen |
+| 2. Hoofdstelling en primitieve functies | `hoofdstukken/02-hoofdstelling.tex` | LPD 24, 25 | tweede versie, nog na te lezen |
+| 3. Integratiemethoden | `hoofdstukken/03-integratiemethoden.tex` | LPD 25 en zijn extra | tweede versie, nog na te lezen |
+| 4. Toepassingen van integralen | `hoofdstukken/04-toepassingen.tex` | wenken en extra bij LPD 23, LPD 25 | tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -43,10 +43,19 @@ Aantallen in pakket 3 (pakket 4 tussen haakjes):
 |---|---|---|---|---|---|
 | 1. De bepaalde integraal | 17 (17) | 8 (8) | 31 (31) | 3 (3) | 8 (8) |
 | 2. Hoofdstelling en primitieve functies | 12 (12) | 7 (7) | 25 (26) | 4 (4) | 6 (6) |
-| 3. Integratiemethoden | 18 (21) | 10 (11) | 17 (19) | 4 (4) | 7 (7) |
-| 4. Toepassingen van integralen | 12 (17) | 7 (8) | 19 (26) | 2 (4) | 7 (8) |
+| 3. Integratiemethoden | 19 (22) | 10 (11) | 17 (19) | 4 (4) | 7 (7) |
+| 4. Toepassingen van integralen | 12 (17) | 9 (10) | 19 (26) | 2 (4) | 7 (8) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 81 pagina's (was 86), de leerkrachtenversie 86 (was 94) en de zelfstudieversie 93 (was 98).
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 80 pagina's (pakket 4: 85), de leerkrachtenversie 87 (95) en de zelfstudieversie 93 (98).
+
+## Tweede versie (2 dec 2026)
+
+Herwerkt na een eerste controle, voor pakket 2, 3 en 4 samen in de bron (`cursussen/Integralen/`), zonder iets van de verwerkte feedback (`verwerkt.yaml`) ongedaan te maken:
+
+- **Ontwerpregels:** tien secties beginnen nu met een vraag (1.1-1.3, 2.2-2.4, 3.1, 3.2, 3.4, 4.3). Nieuwe voorbeelden en oefeningen waar een onderdeel er een miste: een figuur bij het voorbeeld dat een limiet van een som als integraal herkent (de bovensom van $x^3$ op $[2, 3]$), in hoofdstuk Integratiemethoden een voorbeeld voor een oneven macht ($\int \cos^5 x\dx$, de werkwijze *Welke methode?* noemde die aanpak zonder voorbeeld), en in Toepassingen twee korte oefeningen (`h4-weg`, `h4-energie`): *Verplaatsing en afgelegde weg* en *Energie* hadden er geen. De noten voor de leerkracht van hoofdstuk 2 noemen in pakket 2 en 3 beide doelen in `\doelen{…}` (`23 en 24`, `24 en 25`), zodat ook de GO!-versie beide toont.
+- **Nagerekend:** elk antwoord en elke uitwerking van de 4 hoofdstukken (alle pakketten): 359 integralen en primitieven automatisch met SymPy (waarde, of afgeleide van het antwoord), 521 tussenstappen ($a = b = c$) numeriek, de rest (contexten, figuren, afgeronde getallen, ongeveer 450 deelvragen) met een eigen berekening. Geen fout antwoord. Verbeterd: de rechthoek bij de middelwaardestelling had hoogte 2,26 in plaats van de echte gemiddelde waarde 2,34; in pakket 2 vroegen `h4-vert` en testvraag `h4-t4` een primitieve van $y^{2/3}$ (geen veelterm: pakket 2 krijgt nu $y = 2x^2$, de test is voor alle pakketten $y = x^2 + 1$, die ook niet meer dezelfde kromme is als `h4-vert`); in pakket 3 sprak een uitwerking van `h3-d6` nog van *Carnot*; `h2-o10` herhaalde letterlijk de integraal uit de tekst (nu $\int_{-1}^{2}$).
+- **Bladspiegel en figuren:** alle pagina's van de drie handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Geen pagina meer met één oefening (pakket 4: hoofdstuk 2 en 4, pakket 3: hoofdstuk 3), geen opgave los van haar deelvragen, geen formule die over twee regels breekt (`h2-t2`, `h2-d1` in pakket 2, `h3-o23`, `h3-o27`), geen `\needspace` meer van een oefening die pakket 2 niet heeft (dat gaf een lege halve pagina). Bij de buis staan het rotatiepijltje en de 3 niet meer op de as en de ring. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt (vijf zijn er weggewerkt). Wat nog half leeg is, staat aan het einde van een sectie, die op een nieuwe pagina begint.
+- Feedback van leerkrachten kon niet opgehaald worden (geen sleutel): open opmerkingen op axiomath.be zijn dus niet meegenomen.
 
 ## Na te kijken
 
@@ -57,7 +66,8 @@ Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Star
 - **Volume en booglengte** zijn een extra (aangeven); ze worden exact uitgerekend zoals in pakket 4.
 - **`h3-koppel-3`** (substitutie $x = r\sin t$, n3) en **`h3-o20`** (infuus "heel lang", een limiet zonder het woord oneigenlijk) blijven als uitdaging.
 - **Hoofdstuk 4 heeft maar twee Koppel-oefeningen.**
-- Nog niet nagelezen door een leerkracht.
+- **Nieuw voorbeeld voor een oneven macht** ($\cos^5 x$, met $\cos^2 x = 1 - \sin^2 x$) en de korte oefeningen `h4-weg` en `h4-energie` (tweede versie): eigen keuze, na te lezen.
+- Nog niet nagelezen door een leerkracht; open feedback op axiomath.be is niet opgehaald.
 
 ## PDF's
 

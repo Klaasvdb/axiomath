@@ -1,0 +1,82 @@
+%----------------------------------------------------------------------------------------
+% NOTATIE EN FIGUREN VAN HET HANDBOEK KRACHTEN (fysica, 2de graad)
+% Staat in de preambule en niet in een hoofdstuk: ook de lijsten met oplossingen gebruiken dit.
+% De hulpmacro's (naast, figuren, metgrafiek, stappenvrij) zijn die van Handboeken/2de graad/cursussen/Vectoren.
+%----------------------------------------------------------------------------------------
+% Bewaarde grafiek, geplaatst door maak-pdf.py: bestand en pagina in figuren-cache/
+\newcommand{\grafiekbestand}[2]{\includegraphics[page=#2,trim=3bp 3bp 3bp 3bp]{figuren-cache/#1}}
+% Een tekening uit tekeningen/maak.js: \tekening{breedte}{naam}
+\newcommand{\tekening}[2]{\includegraphics[width=#1]{#2}}
+
+%----------------------------------------------------------------------------------------
+% GROOTHEDEN EN EENHEDEN
+%----------------------------------------------------------------------------------------
+% Een kracht als vector: \kr{1} geeft F met pijl en index 1; de grootte zonder pijl: \gr{1}. Zonder index: \kr{}
+\newcommand{\metindex}[1]{\ifstrempty{#1}{}{_{\mathrm{#1}}}}
+\newcommand{\kr}[1]{\vec{F}\metindex{#1}}
+\newcommand{\gr}[1]{F\metindex{#1}}
+% Een getal met eenheid: \eh{12}{N}. De eenheid staat rechtop, met een vaste spatie.
+\newcommand{\eh}[2]{\ensuremath{#1\,\mathrm{#2}}}
+\newcommand{\res}{res}
+
+% Zoals stappen, met eigen kolombreedtes: \begin{stappenvrij}{6.2cm}{3.8cm}. Voor naast een figuur.
+\newenvironment{stappenvrij}[2]{%
+  \par\renewcommand{\arraystretch}{1.25}%
+  \noindent\begin{tabular}{@{}>{$\displaystyle}p{#1}<{$}@{\hspace{3mm}}>{\RaggedRight\small\itshape\arraybackslash}p{#2}@{}}%
+}{\end{tabular}\par}
+
+% Tekst of berekening links, figuur rechts: \naast{links}{rechts}
+\newsavebox{\naastbox}
+\newcommand{\naast}[3][]{%
+  \par\noindent\sbox{\naastbox}{#3}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd\naastbox-5mm\relax}\vspace{0pt}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\wd\naastbox}\vspace{0pt}\usebox{\naastbox}\end{minipage}\par\addvspace{1mm}}
+% Een rij figuren, gecentreerd
+\newcommand{\figuren}[1]{\par\addvspace{1mm}{\centering #1\par}\addvspace{1.5mm}}
+% Opgave met een figuur rechts: \begin{metgrafiek}[breedte]{figuur} opgave en deelvragen \end{metgrafiek}
+\newsavebox{\grafiekbox}
+\newenvironment{metgrafiek}[2][]{%
+  \sbox{\grafiekbox}{#2}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd\grafiekbox-5mm\relax}%
+}{%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\wd\grafiekbox}\vspace{-2mm}\usebox{\grafiekbox}\end{minipage}\par}
+
+%----------------------------------------------------------------------------------------
+% FIGUREN, binnen een tikzpicture
+%----------------------------------------------------------------------------------------
+% kracht: rood, zoals in de tekeningen. resultante: donker en dikker, zodat ze ook in zwart-wit verschilt.
+\definecolor{krachtrood}{HTML}{B3261E}
+\tikzset{
+  kracht/.style={-{Stealth[length=2.8mm,width=2.2mm]},line width=1.3pt,krachtrood},
+  resultante/.style={-{Stealth[length=3.4mm,width=3mm]},line width=2.4pt,inkt},
+  vraagkracht/.style={kracht,densely dashed},
+  kist/.style={draw=inkt,line width=.8pt,rounded corners=1pt,top color=orange!35!white,bottom color=orange!65!white},
+  vloer/.style={draw=inkt,line width=.8pt}}
+% Rooster zonder assen: \ruitjes{xmin}{ymin}{xmax}{ymax}
+\newcommand{\ruitjes}[4]{\draw[black!18,line width=.3pt] (#1,#2) grid (#3,#4);}
+% De schaal bij een figuur: \schaal{x}{y}{lengte}{tekst}, een streepje met de betekenis ernaast
+\newcommand{\schaal}[4]{\draw[inkt,line width=.7pt] (#1,#2) -- ++(#3,0) (#1,#2-.12) -- ++(0,.24) (#1+#3,#2-.12) -- ++(0,.24);
+  \node[right,inner sep=3pt,font=\scriptsize] at (#1+#3,#2) {#4};}
+% Een aangrijpingspunt
+\newcommand{\punt}[2]{\fill[inkt] (#1,#2) circle (1.7pt);}
+
+%----------------------------------------------------------------------------------------
+% HOOFDSTUK 2: GEWICHT, VEREN EN GRAFIEKEN
+%----------------------------------------------------------------------------------------
+% Het gewicht heeft de index gew: \gr{\gew}. Niet de letter G: die staat in Vectoren (wiskunde) voor de zwaartekracht.
+\newcommand{\gew}{gew}
+% Grafiek met een rooster vanaf de oorsprong: \assen{xstap}{xmax}{ystap}{ymax}{naam x-as}{naam y-as}. Zet de schaal met x=... en y=...
+\newcommand{\assen}[6]{%
+  \draw[black!16,line width=.3pt,xstep=#1,ystep=#3] (0,0) grid (#2,#4);
+  \draw[->,grijs] (0,0) -- ({#2+.5*#1},0) node[right,inner sep=2pt,text=black] {#5};
+  \draw[->,grijs] (0,0) -- (0,{#4+.5*#3}) node[above,inner sep=2pt,text=black] {#6};}
+% Getallen bij de assen, telkens plaats/tekst: \bijx{.2/{0,2},.4/{0,4}} en \bijy{2/2,4/4}
+\newcommand{\bijx}[1]{\foreach \t/\l in {#1}{\node[below,inner sep=2.5pt] at (\t,0) {$\l$};}}
+\newcommand{\bijy}[1]{\foreach \t/\l in {#1}{\node[left,inner sep=2.5pt] at (0,\t) {$\l$};}}
+% Meetpunten: \metingen{.2/2.0,.4/3.9}. De rechte erdoor krijgt de stijl verband, een aflezing de stijl aflees
+\newcommand{\metingen}[2][accent]{\foreach \a/\b in {#2}{\fill[#1] (\a,\b) circle (2.1pt);}}
+\tikzset{verband/.style={accent,line width=1.1pt},tweedeverband/.style={inkt,line width=1.1pt,densely dashed},
+  aflees/.style={inkt,line width=.7pt,densely dotted}}
+% Een veer in een schets: \veertje{x}{bovenkant}{onderkant}
+\newcommand{\veertje}[3]{\draw[inkt,line width=.8pt] (#1,#2) -- (#1,{#2-.12}) plot[domain=0:2700,samples=160] ({#1+.15*sin(\x)},{#2-.12-(#2-#3-.24)*\x/2700}) -- (#1,{#3+.12}) -- (#1,#3);}

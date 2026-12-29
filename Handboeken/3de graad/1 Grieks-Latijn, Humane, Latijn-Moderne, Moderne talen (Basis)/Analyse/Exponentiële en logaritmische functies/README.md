@@ -8,9 +8,9 @@ Cursus voor pakket 1 (Basis), LPD 6-10 en keuzedoel K1, volgens de [ontwerpregel
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 6-10 | afgestemd op Basis, na te lezen |
-| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7, 10 | afgestemd op Basis, na te lezen |
-| 3. Logaritmische functies | `hoofdstukken/03-logaritmische-functies.tex` | K1 (keuzedoel) | afgestemd op Basis, na te lezen |
+| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 6-10 | tweede versie, na te lezen |
+| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7, 10 | tweede versie, na te lezen |
+| 3. Logaritmische functies | `hoofdstukken/03-logaritmische-functies.tex` | K1 (keuzedoel) | tweede versie, na te lezen |
 
 ### Verschil met pakket 4
 
@@ -20,10 +20,22 @@ Cursus voor pakket 1 (Basis), LPD 6-10 en keuzedoel K1, volgens de [ontwerpregel
 | 2 | Bewijzen van de eigenschappen en rekenregels (extra bij LPD 4; de uitleg vooraf blijft); rekenen met letters (uitsplitsen met $a$ en $b$, $\log_3 9^x$); vergelijkingen met machten van een verschillend grondtal (voorbeeld $2^{x+1} = 3^x$); rekenen met $\e$ en $\ln$. Opdrachten weg: o4, o8, o9, o10, o24, o26, o27; test t6 | $\e$ alleen als getal en $\ln$ alleen als toets bij de verandering van grondtal; overal $\frac{\log x}{\log a}$; een getallenvoorbeeld bij de verandering van grondtal; voorbeelden 3 en 9 met getallen; verschillend grondtal: grafisch met ICT; varianten zonder $\e$, $\ln$ of letters van veertien korte oefeningen, o1-o3, o15, o17, o18 en t8 |
 | 3 | Domein van samengestelde functies; transformaties van logaritmische grafieken; secties 3.2 (logaritmische vergelijkingen) en 3.3 (ongelijkheden). Opdrachten weg: o1-o6, o10, o12, o14, o15, o17, o18, o22, o23, o25, o26; Koppel 1; test t4-t6 | Afnemend stijgend en afnemend dalend (K1); gedrag op oneindig en nulwaarde; voorbeeld 2 over de kenmerken van $\log_{\frac12} x$; "Terug naar het probleem" staat in pakket 1 aan het einde van sectie 3.1, met $\log_2(N+1)$ in plaats van een ongelijkheid, en een korte oefening over het raadspel; varianten van de Start, h3-grafiek, h3-k-teken, o13, o16 (met $\log$), o19 en de opdrachten met een ongelijkheid in de uitwerking (o8, o20, o21: nu een vergelijking en dan stijgen of dalen); test t1-t3 en t7 nieuw |
 
-Aantallen in pakket 1 (start, kort, opdrachten, koppel, test): hoofdstuk 1: 2, 18, 19, 2, 7; hoofdstuk 2: 2, 18, 20, 1, 7; hoofdstuk 3: 2, 3, 10, 1, 4. Het handboek telt 48 pagina's (was 64).
+Aantallen in pakket 1 (start, kort, opdrachten, koppel, test): hoofdstuk 1: 2, 18, 19, 2, 7; hoofdstuk 2: 2, 18, 20, 1, 7; hoofdstuk 3: 2, 3, 10, 1, 4. Het handboek telt 50 pagina's (64 vóór het afstemmen op Basis).
 
-### Na te kijken
+## Tweede versie
 
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, alle vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Leerplannoten:** in pakket 1-3 staan alle nummers van H1 en H2 in `\doelen{…}` (`6-10`, `7 en 10`, `7 en 11`), met de omschrijving per doel erachter, zodat ook de GO!-versie alle doelen koppelt; H3 in pakket 1 begint met `\doelen{K1}` (keuzedoel, zonder GO!-doel) in plaats van *Leerplan …* met de hand.
+- **Secties beginnen met een vraag:** 2.2 (Rekenregels) en 2.3 (Exponentiële vergelijkingen), en in pakket 4 ook 3.2 (Logaritmische vergelijkingen) en 3.3 (Ongelijkheden).
+- **Nieuwe figuren:** de afkoelende soep bij *Uitrekken en verschuiven* (H1, pakket 1-3); de grafiek van de cafeïne bij het voorbeeld met de halveringstijd (H1); de grafieken van $2^{x + 1}$ en $3^x$ bij het voorbeeld $2^{x + 1} = 3^x$ (H2, grafisch vóór algebraïsch; in pakket 1 is dat nu een voorbeeld *grafisch oplossen met ICT*, waar eerst alleen een zin stond). In pakket 4 de grafiek van $2^x$ met de rechten $y = 5$ en $y = -4$ bij *het lukt niet altijd* (H1).
+- **Bladspiegel:** de Koppel begint niet meer verplicht op een nieuwe pagina (H1 in pakket 4, H3 in alle pakketten), zodat de test en *Fout? Herhaal* samen staan (pakket 4 had twee pagina's met alleen het schema); in pakket 1 staat geen korte oefening meer alleen op een pagina (H2). Pakket 1: 50 pagina's (was 49).
+- **Nagerekend:** 1611 gelijkheden en benaderingen in de opgaven, antwoorden, uitwerkingen en de leerstof automatisch met SymPy (uit de LaTeX gelezen); 148 vergelijkingen ingevuld en op volledigheid gecontroleerd (alle nulpunten met een fijne numerieke scan, ook de valse oplossingen bij logaritmen); 741 antwoorden tegen hun uitwerking; 121 deelvragen met een eigen berekening (domeinen, grafieken, tabellen, contexten). Geen fout antwoord. Verbeterd: de controle bij testvraag `h2-t6` (er stond twee keer $38{,}6$: nu $2^{5{,}269} \approx 38{,}56$ en $5^{2{,}269} \approx 38{,}54$), en in `h2-o25` en `h2-o28` een gelijkheidsteken waar met afgeronde waarden gerekend werd.
+- Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
 - **Bewijzen.** Alle bewijzen met letters vallen weg; korte verklaringen in woorden blijven (de groeifactor uit een percentage, de groeifactor over een periode, domein en bereik en de inverse in hoofdstuk 3). Is dat de goede grens, of moet ook daar het bewijskader weg?
 - **$\ln$ als rekentoets.** Het getal $\e$ en $\ln$ staan niet in Basis. $\ln$ blijft als toets bij de verandering van grondtal, omdat veel uitwerkingen (van oefeningen die verder in Basis passen) $\frac{\ln x}{\ln a}$ gebruiken. Volledig schrappen vraagt varianten van nog een twintigtal uitwerkingen.
 - **Transformaties en Algemene functies.** Pakket 1 voert $k \cdot f(x)$ en $f(x) + k$ hier zelf in (wenk LPD 9: waarschijnlijk de eerste keer). Kijk of dat strookt met wat hoofdstuk 2 (transformaties) van Algemene functies in pakket 1 houdt, en schrap zo nodig het dubbele werk daar of hier.
@@ -31,7 +43,8 @@ Aantallen in pakket 1 (start, kort, opdrachten, koppel, test): hoofdstuk 1: 2, 1
 - **Hoofdstuk 3 is een keuzedoel (K1).** De school beslist of het aan bod komt; het hoofdstuk is kort (10 opdrachten), en vijf daarvan oefenen exponentiële vergelijkingen uit hoofdstuk 2. Overweeg het als facultatief te markeren.
 - **Vergelijkingen met hetzelfde grondtal** ($2^{x+1} = \frac18$, $4^x = 8$) blijven als rekenen met machten (LPD 7); het leerplan noemt alleen $b \cdot a^x = c$. Te bekijken of ook die weg kunnen.
 - **ICT:** de tekst noemt de TI-84 (`intersect`). In de les is er geen laptop (ontwerpregels); een grafisch rekentoestel wel?
-- De nieuwe opgaven en uitwerkingen (varianten en nieuwe oefeningen) zijn nagerekend met een script, maar nog niet nagelezen door een leerkracht.
+- **Testvraag over grondtal en inverse** (H3, `h3-t7`) verwijst in *Fout? Herhaal* alleen naar een opdracht: er is geen voorbeeld dat het grondtal uit een punt van de grafiek haalt.
+- **Witruimte die blijft:** aan het einde van een sectie, want de volgende begint op een nieuwe pagina (bv. na 1.2, 2.1 en 2.2).
 
 ## PDF's
 
@@ -51,4 +64,4 @@ python Opmaak/maak-pdf.py "1/Analyse/Exponentiële en logaritmische functies"
 
 ## Controle
 
-De wiskunde van de gedeelde stukken is in de bronversie nagerekend (SymPy, NumPy); de nieuwe getallen voor pakket 1 (varianten, ICT-oplossingen, raadspel) zijn nagerekend met Python. Gebouwd zonder ongedefinieerde verwijzingen of `??`; pakket 2, 3 en 4 geven dezelfde `gen/`-bestanden en dezelfde PDF-tekst als voor de aanpassing. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+De wiskunde van de gedeelde stukken is in de bronversie nagerekend (SymPy, NumPy); de nieuwe getallen voor pakket 1 (varianten, ICT-oplossingen, raadspel) zijn nagerekend met Python. Op 2 december 2026 is alles opnieuw nagerekend (zie *Tweede versie*). Gebouwd zonder ongedefinieerde verwijzingen of `??`; pakket 2, 3 en 4 geven dezelfde `gen/`-bestanden en dezelfde PDF-tekst als voor de aanpassing. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

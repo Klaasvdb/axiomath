@@ -8,10 +8,12 @@ Cursus voor pakket 3 (B+S'), LPD 13-17 (met de somformules van LPD 33), volgens 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 13 (voorkennis II-WisS-d) | afgestemd op B+S', nog na te lezen |
-| 2. Goniometrische formules | `hoofdstukken/02-formules.tex` | LPD 33 (Complexe getallen), LPD 4 | afgestemd op B+S', nog na te lezen |
-| 3. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 13-15 en 17 | afgestemd op B+S', nog na te lezen |
-| 4. Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | LPD 16, 17, 15 (en LPD 6) | afgestemd op B+S', nog na te lezen |
+| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 13 (voorkennis II-WisS-d) | tweede versie, nog na te lezen |
+| 2. Goniometrische formules | `hoofdstukken/02-formules.tex` | LPD 33 (Complexe getallen), LPD 4 | tweede versie, nog na te lezen |
+| 3. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 13-15 en 17 | tweede versie, nog na te lezen |
+| 4. Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | LPD 16, 17, 15 (en LPD 6) | tweede versie, nog na te lezen |
+
+**Tweede versie** (2 december 2026): ontwerpregels, figuren en oefeningen nagerekend, voor alle pakketten samen. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Goniometrische functies/README.md>). Voor dit pakket ook: de noot van hoofdstuk 2 begint met `\doelen{33}`, het getij van het probleem komt in hoofdstuk 4 niet meer tussendoor terug, en *Fout? Herhaal* van hoofdstuk 1 staat niet meer alleen op een pagina.
 
 ## Verschillen met pakket 4
 
@@ -45,7 +47,7 @@ Aantallen in pakket 3 (pakket 4 tussen haakjes):
 | 3. Goniometrische functies | 11 (11) | 16 (14) | 23 (27) | 3 (3) | 8 (7) |
 | 4. Goniometrische vergelijkingen | 10 (12) | 13 (14) | 22 (27) | 2 (3) | 7 (7) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 71 pagina's (was 84), de leerkrachtenversie 76 (was 91) en de zelfstudieversie 79 (was 93).
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 71 pagina's (pakket 4: 86), de leerkrachtenversie 78 en de zelfstudieversie 79.
 
 ## Na te kijken
 
@@ -55,7 +57,8 @@ Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Star
 - **Afgeleiden.** De afgeleide van $\sin x$ steunt daar op de grenswaarde $\frac{\sin h}{h}$ met de sectoroppervlakte, die in hoofdstuk 1 wegvalt (de formule wordt daar ter plaatse gegeven). De wenk bij LPD 21 stelt een grafische verantwoording voor.
 - **Wetenschappelijke contexten (LPD 15).** Veer, stemvork, wisselspanning, reuzenrad, getij, daglengte en bloeddruk staan erin. De twee opdrachten over interferentie van geluidsgolven (`h2-o22`, `h3-o30`) vallen weg, omdat ze het samenvoegen nodig hebben; misschien een versie met ICT maken. Ademhaling ontbreekt.
 - **Cosinusfunctie (LPD 17).** De kenmerken (domein, bereik, nulwaarden, periode, stijgen en dalen) staan in sectie 3.1; een uitgewerkte analyse zoals in `vb:h3-analyse` is er alleen voor de sinus.
-- **Pagina's met veel wit**: pagina 13 (zoals in pakket 4) en de laatste theoriepagina's voor de Opdrachten, en pagina 57 (alleen het herhaalschema van hoofdstuk 3, dat een testvraag meer heeft dan in pakket 4).
+- **Tweede versie:** nog na te lezen door een leerkracht; de feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel).
+- **Pagina's met veel wit**: pagina 50 en 67 (alleen de laatste korte oefening voor de Opdrachten van hoofdstuk 3 en 4), pagina 56 (alleen *Fout? Herhaal* van hoofdstuk 3, dat een testvraag meer heeft dan in pakket 4), en een paar theoriepagina's waar een kader of voorbeeld niet meer paste (6, 9, 12, 17).
 - **GeoGebra en het rekentoestel**: de instructies in de toegevoegde stukken zijn niet in de software nagekeken (zie de README van pakket 1).
 
 ## PDF's
@@ -76,4 +79,4 @@ python Opmaak/maak-pdf.py "3/Analyse/Goniometrische functies"
 
 ## Controle
 
-De wiskunde is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy); de nieuwe delen voor pakket 3 (`h2-t6`, `h4-t1`, `h4-herleidbaar` en de ingekorte `h2-o12`) zijn nagerekend met SymPy. Na het afstemmen gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+De wiskunde is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy); de nieuwe delen voor pakket 3 (`h2-t6`, `h4-t1`, `h4-herleidbaar` en de ingekorte `h2-o12`) zijn nagerekend met SymPy. Na het afstemmen gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Op 2 december 2026 alles opnieuw nagerekend en elke pagina bekeken (zie de tweede versie in de [README van de bron](<../../../cursussen/Goniometrische functies/README.md>)). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

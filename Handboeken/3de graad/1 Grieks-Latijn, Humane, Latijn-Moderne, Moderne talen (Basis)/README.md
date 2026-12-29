@@ -13,3 +13,5 @@ Leerplan: Basis (Katholiek Onderwijs Vlaanderen). Doelen volgens de tabel met le
 | [Discrete wiskunde/Rijen](Discrete%20wiskunde/Rijen) | LPD 16 | 3 hoofdstukken, eerste versie, afgestemd op Basis en ingekort (18 nov 2026), nog na te lezen |
 | [Data en onzekerheid/Kansrekenen](Data%20en%20onzekerheid/Kansrekenen) | LPD 17 | 2 hoofdstukken, eerste versie, afgestemd op Basis (18 nov 2026), nog na te lezen |
 | [Data en onzekerheid/Statistiek](Data%20en%20onzekerheid/Statistiek) | LPD 18-21, K5 | 4 hoofdstukken (H3 keuze, H4 uitbreiding), eerste versie, afgestemd op Basis (18 nov 2026), nog na te lezen |
+| [Kernvaardigheden 5de jaar](Kernvaardigheden%205de%20jaar) | herhaling (drill), geen eigen leerplandoelen; bij Extra op de site | 6 hoofdstukken, eerste versie, nog na te lezen |
+| [Kernvaardigheden 6de jaar](Kernvaardigheden%206de%20jaar) | herhaling (drill), geen eigen leerplandoelen; bij Extra op de site | 4 hoofdstukken, eerste versie, nog na te lezen |

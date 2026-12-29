@@ -1,0 +1,123 @@
+%----------------------------------------------------------------------------------------
+% NOTATIE EN FIGUREN VAN DE CURSUS WISKUNDE IN DE PRAKTIJK (2de graad, arbeidsmarktfinaliteit)
+% Staat in de preambule en niet in een hoofdstuk: ook de lijsten met oplossingen gebruiken dit.
+% Overgenomen uit notatie.tex van Statistiek en Functies (2de graad); wat hier niet nodig is, is geschrapt.
+%----------------------------------------------------------------------------------------
+% Bewaarde grafiek, geplaatst door maak-pdf.py: bestand en pagina in figuren-cache/
+\newcommand{\grafiekbestand}[2]{\includegraphics[page=#2,trim=3bp 3bp 3bp 3bp]{figuren-cache/#1}}
+
+% Gemiddelde en mediaan
+\providecommand{\xbar}{\overline{x}}
+\newcommand{\Me}{\mathrm{Me}}
+
+% Zoals stappen, maar met een bredere kolom voor de berekening: voor lange formules
+\newenvironment{stappenbreed}{%
+  \par\renewcommand{\arraystretch}{1.25}%
+  \noindent\begin{tabular}{@{}>{$\displaystyle}p{9.8cm}<{$}@{\hspace{4mm}}>{\RaggedRight\small\itshape\arraybackslash}p{4.9cm}@{}}%
+}{\end{tabular}\par}
+
+% Zoals stappen, met eigen kolombreedtes: \begin{stappenvrij}{6.2cm}{3.8cm}. Voor naast een figuur.
+\newenvironment{stappenvrij}[2]{%
+  \par\renewcommand{\arraystretch}{1.25}%
+  \noindent\begin{tabular}{@{}>{$\displaystyle}p{#1}<{$}@{\hspace{3mm}}>{\RaggedRight\small\itshape\arraybackslash}p{#2}@{}}%
+}{\end{tabular}\par}
+
+% Tekst of berekening links, figuur rechts: \naast{links}{rechts}
+\newsavebox{\naastbox}
+\newcommand{\naast}[3][]{%
+  \par\noindent\sbox{\naastbox}{#3}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd\naastbox-3mm\relax}\vspace{0pt}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\wd\naastbox}\vspace{0pt}\usebox{\naastbox}\end{minipage}\par\addvspace{1mm}}
+% Een rij figuren, gecentreerd
+\newcommand{\figuren}[1]{\par\addvspace{1mm}{\centering #1\par}\addvspace{1.5mm}}
+% Opgave met een figuur rechts: \begin{metgrafiek}{tikz} opgave en deelvragen \end{metgrafiek}
+\newsavebox{\grafiekbox}
+\newenvironment{metgrafiek}[2][]{%
+  \sbox{\grafiekbox}{#2}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\wd\grafiekbox-3mm\relax}%
+}{%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\wd\grafiekbox}\vspace{-2mm}\usebox{\grafiekbox}\end{minipage}\par}
+
+% Een tabel met gegevens, klein en gecentreerd: \gegevens{c|cccc}{rijen}
+\newcommand{\gegevens}[2]{\figuren{\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4.5pt}\begin{tabular}{#1}#2\end{tabular}}}
+
+%----------------------------------------------------------------------------------------
+% GRAFIEKEN, binnen een tikzpicture. Zet de schaal met x=... en y=...
+%----------------------------------------------------------------------------------------
+% Rooster met assen, zonder getallen: \roosterleeg[x-as][y-as]{xmin}{xstap}{xmax}{ymin}{ystap}{ymax}.
+% Daarna de getallen met \xgetallen{0,2,4} en \ygetallen{10,20}, of met een eigen label: \xlabels{6/6u,12/12u}.
+\NewDocumentCommand{\roosterleeg}{O{$x$} O{$y$} m m m m m m}{%
+  \draw[black!14,very thin,xstep=#4,ystep=#7] (#3,#6) grid (#5,#8);
+  \draw[->,grijs] (#3,#6) -- ({#5+.45*#4},#6) node[right,text=black,font=\footnotesize] {#1};
+  \draw[->,grijs] (#3,#6) -- (#3,{#8+.45*#7}) node[above,text=black,font=\footnotesize] {#2};}
+\newcommand{\xgetallen}[1]{\foreach \t in {#1}{\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {\pgfmathprintnumber[use comma,1000 sep={}]{\t}};}}
+\newcommand{\ygetallen}[1]{\foreach \t in {#1}{\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {\pgfmathprintnumber[use comma,1000 sep={}]{\t}};}}
+\newcommand{\xlabels}[1]{\foreach \t/\l in {#1}{\node[below,inner sep=1.5pt,text=black,font=\scriptsize] at (\t,0) {\l};}}
+\newcommand{\ylabels}[1]{\foreach \t/\l in {#1}{\node[left,inner sep=1.5pt,text=black,font=\scriptsize] at (0,\t) {\l};}}
+% Een gebroken lijn door gegeven punten: \gebroken[opties]{(0,1) (1,3) (2,2)}
+\newcommand{\gebroken}[2][]{\draw[accent,thick,line join=round,#1] plot coordinates {#2};}
+% Een rechte van (x1, y1) naar (x2, y2): \lijnstuk[opties]{x1}{y1}{x2}{y2}
+\newcommand{\lijnstuk}[5][]{\draw[accent,thick,#1] (#2,#3) -- (#4,#5);}
+% Een punt: \punt{x}{y}
+\newcommand{\punt}[3][accent]{\fill[#1] ({#2},{#3}) circle (2.2pt);}
+% Stippellijnen om een punt af te lezen: \aflezen{x}{y} (van de x-as naar het punt en naar de y-as)
+\newcommand{\aflezen}[3][grijs]{\draw[#1,dashed,thin] ({#2},0) -- ({#2},{#3}) -- (0,{#3});}
+\tikzset{tweede/.style={inkt,thick,dashed},hulplijn/.style={grijs,thick,densely dotted}}
+
+%----------------------------------------------------------------------------------------
+% DIAGRAMMEN
+%----------------------------------------------------------------------------------------
+% Horizontale getallenas op hoogte 0: \getalas[eenheid]{min}{stap}{max}, met streepjes en getallen
+\newcommand{\getalas}[4][]{%
+  \draw[->,grijs] (#2,0) -- ({#4+.5*(#3)},0) node[right,text=black,font=\scriptsize] {#1};
+  \pgfmathsetmacro{\gatwee}{#2+#3}%
+  \foreach \t in {#2,\gatwee,...,#4}{\draw[grijs] (\t,-.07) -- (\t,.07);
+    \node[below,font=\scriptsize,inner sep=2pt,text=black,text height=1.4ex,text depth=.2ex] at (\t,-.07) {\pgfmathprintnumber[use comma,1000 sep={}]{\t}};}}
+% Verticale as met lichte rasterlijnen: \frequentieas[titel]{stap}{max}{xmin}{xmax}
+\newcommand{\frequentieas}[5][frequentie]{%
+  \pgfmathsetmacro{\fatwee}{#2+#2}%
+  \foreach \t in {#2,\fatwee,...,#3}{\draw[black!12] (#4,\t) -- (#5,\t);
+    \node[left,font=\scriptsize,inner sep=2pt,text=black] at (#4,\t) {\pgfmathprintnumber[use comma,1000 sep={}]{\t}};}
+  \node[left,font=\scriptsize,inner sep=2pt,text=black] at (#4,0) {0};
+  \draw[->,grijs] (#4,0) -- (#4,{#3+.6*(#2)}) node[above,text=black,font=\scriptsize] {#1};
+  \draw[grijs] (#4,0) -- (#5,0);}
+% Staaf in een staafdiagram: \staaf{midden}{hoogte}{breedte}
+\newcommand{\staaf}[3]{\fill[accent!40] ({#1-#3/2},0) rectangle ({#1+#3/2},#2); \draw[accent] ({#1-#3/2},0) rectangle ({#1+#3/2},#2);}
+% Balk in een histogram: \balk{van}{tot}{hoogte}. De balken raken elkaar.
+\newcommand{\balk}[3]{\fill[accent!30] (#1,0) rectangle (#2,#3); \draw[accent] (#1,0) rectangle (#2,#3);}
+% Stip in een stippendiagram: \stip{x}{hoeveelste}
+\newcommand{\stip}[2]{\fill[accent] (#1,{.18+.22*(#2-1)}) circle (2.2pt);}
+% Sector in een cirkeldiagram met straal 1: \sector{van graden}{tot graden}{kleur}{label}
+\newcommand{\sector}[4]{%
+  \fill[#3] (0,0) -- (#1:1) arc[start angle=#1,end angle=#2,radius=1] -- cycle;
+  \draw[white,thick] (0,0) -- (#1:1) arc[start angle=#1,end angle=#2,radius=1] -- cycle;
+  \node[font=\scriptsize,align=center] at ({(#1+#2)/2}:1.45) {#4};}
+
+%----------------------------------------------------------------------------------------
+% VAN 3D NAAR 2D
+%----------------------------------------------------------------------------------------
+% Blokjes in cavalièreperspectief: x naar rechts, y omhoog, z naar achter (onder 45 graden, half zo lang).
+% \blokje{x}{y}{z} tekent een kubus met zijde 1 met zijn linkeronderhoek vooraan op (x, y, z).
+% Teken de blokjes van achter naar voor (grote z eerst), en daarbinnen van links naar rechts en van onder naar boven.
+\tikzset{schuin/.style={x={(1cm,0cm)},y={(0cm,1cm)},z={(.3536cm,.3536cm)}}}
+\newcommand{\blokje}[3]{%
+  \filldraw[fill=accent!30,draw=inkt,line join=round] (#1,#2,#3) -- ++(1,0,0) -- ++(0,1,0) -- ++(-1,0,0) -- cycle;
+  \filldraw[fill=accent!12,draw=inkt,line join=round] (#1,{#2+1},#3) -- ++(1,0,0) -- ++(0,0,1) -- ++(-1,0,0) -- cycle;
+  \filldraw[fill=accent!55,draw=inkt,line join=round] ({#1+1},#2,#3) -- ++(0,0,1) -- ++(0,1,0) -- ++(0,0,-1) -- cycle;}
+% Een aanzicht op ruitjes: \aanzicht{x/y,x/y,...} kleurt die vakjes (zijde 1).
+\newcommand{\aanzicht}[1]{\foreach \x/\y in {#1}{\filldraw[fill=accent!25,draw=inkt] (\x,\y) rectangle ++(1,1);}}
+% Een maatlijn met pijlen en de maat in het midden: \maat[positie]{x1,y1}{x2,y2}{tekst}
+\newcommand{\maat}[4][above]{\draw[grijs,<->,>=stealth] (#2) -- (#3) node[midway,#1,text=black,font=\scriptsize,inner sep=1.5pt] {#4};}
+% Een lijnschaal: \lijnschaal{lengte van een stuk in cm}{aantal stukken}{tekst per stuk}, linksonder op (0, 0)
+\newcommand{\lijnschaal}[3]{%
+  \foreach \i in {1,...,#2}{\pgfmathsetmacro{\lsv}{mod(\i,2)==1 ? 1 : 0}%
+    \ifdim\lsv pt=1pt\fill[inkt] ({(\i-1)*#1},0) rectangle ({\i*#1},.12);\else\draw[inkt] ({(\i-1)*#1},0) rectangle ({\i*#1},.12);\fi}
+  \draw[inkt] (0,0) rectangle ({#2*#1},.12);
+  \node[below,font=\scriptsize,inner sep=1.5pt] at (0,0) {0};
+  \foreach \i in {1,...,#2}{\node[below,font=\scriptsize,inner sep=1.5pt] at ({\i*#1},0) {\pgfmathparse{int(\i*#3)}\pgfmathresult};}}
+% De drie aanzichten van een bouwsel, klein naast elkaar (voor antwoorden): \drieaanzichten{voor}{boven}{zij}, met x/y-vakjes
+\newcommand{\drieaanzichten}[3]{%
+  \begin{tikzpicture}[scale=.35,baseline=0]\aanzicht{#1}\node[below,font=\tiny,inner sep=1pt] at (current bounding box.south) {voor};\end{tikzpicture}\enspace
+  \begin{tikzpicture}[scale=.35,baseline=0]\aanzicht{#2}\node[below,font=\tiny,inner sep=1pt] at (current bounding box.south) {boven};\end{tikzpicture}\enspace
+  \begin{tikzpicture}[scale=.35,baseline=0]\aanzicht{#3}\node[below,font=\tiny,inner sep=1pt] at (current bounding box.south) {zij};\end{tikzpicture}}

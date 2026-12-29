@@ -1,0 +1,94 @@
+/* De apps van fysica en chemie: de kleuren van het vak en het menu (vak.js). Laadt na app.css.
+   De kleuren zijn die van de voorlopige voorkanten (<Vak>/indeling.yaml). */
+:root[data-vak="fysica"] { --vak: #1B3A6B; --vak-fel: #FFC857; --acc: #1B3A6B; }
+:root[data-vak="chemie"] { --vak: #4B2A63; --vak-fel: #8FE3C4; --acc: #4B2A63; }
+@media (prefers-color-scheme: dark) {
+  :root[data-vak="fysica"]:not([data-theme="light"]) { --acc: #FFC857; }
+  :root[data-vak="chemie"]:not([data-theme="light"]) { --acc: #8FE3C4; }
+}
+:root[data-vak="fysica"][data-theme="dark"] { --acc: #FFC857; }
+:root[data-vak="chemie"][data-theme="dark"] { --acc: #8FE3C4; }
+
+.vak-merk { display: flex; align-items: center; gap: 12px; }
+.vak-merk a { display: block; flex: none; }
+.vak-merk .vak-icoon { display: none; width: 32px; height: 32px; }
+.vak-merk select { width: auto; font-weight: 700; color: var(--acc); padding: .25em .5em; }
+
+.vak-raam { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; align-items: start; }
+.vak-raam aside { position: sticky; top: calc(var(--kop-h) + 16px); }
+.vak-menuknop { display: none; }
+.vak-menu { display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - var(--kop-h) - 32px); background: var(--papier); border: 1px solid var(--lijn); border-radius: 12px; padding: 16px; }
+.vak-keuzes { display: grid; gap: 12px; }
+.vak-keuze > span { display: block; font-size: .85rem; font-weight: 600; color: var(--zacht); margin-bottom: 4px; }
+.vak-keuze .segment { display: flex; }
+.vak-keuze .segment button { flex: 1 1 auto; min-height: 38px; padding: .3em .5em; }
+.vak-ovsg { align-self: start; margin-top: -8px; padding-left: 0; }
+.vak-richtingen { overflow-y: auto; min-height: 120px; margin: 0 -8px; padding: 0 4px; }
+.vak-richtingen h3 { font-size: .85rem; font-weight: 600; color: var(--zacht); padding: 10px 8px 4px; }
+.vak-richtingen h3:first-child { padding-top: 0; }
+.vak-richting { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 38px; border: 0; background: none; text-align: left; line-height: 1.25; padding: 6px 8px; border-radius: 7px; cursor: pointer; color: var(--zacht); }
+.vak-richting.met { color: var(--tekst); font-weight: 600; }
+.vak-richting small { display: block; font-weight: 400; color: var(--zacht); }
+.vak-richting b { font-size: .8rem; min-width: 1.8em; text-align: center; border-radius: 999px; background: var(--tint2); color: var(--acc); }
+.vak-richting:hover { background: var(--tint); }
+.vak-richting[aria-pressed="true"] { background: var(--acc); color: var(--op-acc); }
+.vak-richting[aria-pressed="true"] small { color: inherit; }
+.vak-richting:focus-visible { outline-offset: -3px; }
+
+.vak-inhoud h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+.vak-inhoud .leeg { margin-top: 18px; }
+.vak-jaar { margin: 28px 0 0; }
+.vak-jaar h3 { font-size: 1.15rem; font-weight: 700; padding-bottom: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--lijn); }
+.vak-jaar h3 span { font-weight: 400; font-size: .92rem; margin-left: 6px; }
+.vak-jaar + p { margin-top: 28px; }
+.vak-boeken { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 28px 32px; }
+.vak-boek { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 18px; align-items: start; }
+.vak-boek > a { text-decoration: none; }
+.vak-boek .omslag, .boekkop .omslag.vak-leeg { aspect-ratio: 210 / 297; border-radius: 4px 8px 8px 4px; overflow: hidden; box-shadow: var(--schaduw); }
+.vak-boek .omslag img { width: 100%; height: 100%; object-fit: cover; }
+.omslag.vak-leeg { display: flex; flex-direction: column; justify-content: end; gap: 2px; padding: 12px; background: color-mix(in srgb, var(--vak) 12%, var(--papier)); border: 1.5px dashed color-mix(in srgb, var(--acc) 45%, transparent); color: var(--tekst); }
+.omslag.vak-leeg span { font-size: .78rem; color: var(--zacht); }
+.omslag.vak-leeg b { line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+.vak-tekst h4 { font-size: 1.12rem; font-weight: 700; }
+.vak-tekst h4 a { color: inherit; text-decoration: none; } .vak-tekst h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vak-tekst ol { margin: 8px 0 0; padding-left: 1.25em; font-size: .92rem; line-height: 1.35; color: var(--zacht); display: grid; gap: 3px; }
+.vak-tekst li.klaar { color: var(--tekst); font-weight: 600; }
+.vak-tekst .knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.vak-hoofdstukken { margin-bottom: 32px; }
+.vak-hoofdstukken h2 { font-size: 1.15rem; margin-bottom: 8px; }
+.vak-hoofdstukken ol { margin: 0; padding-left: 1.4em; }
+.vak-hoofdstukken li { padding: 6px 0; color: var(--zacht); }
+.vak-hoofdstukken li.klaar { color: var(--tekst); font-weight: 600; }
+.vak-hoofdstukken li > span { margin-right: 14px; } .vak-hoofdstukken small { margin-left: 8px; }
+.vak-hoofdstukken p { margin-top: 10px; }
+
+.vak-proeven { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.vak-proeven a { display: grid; gap: 4px; color: inherit; text-decoration: none; transition: border-color .15s ease; }
+.vak-proeven a:hover { border-color: var(--acc); }
+.vak-proeven b { font-size: 1.12rem; line-height: 1.25; }
+.vak-proefbalk { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+main.pagina.met-proef { max-width: 980px; padding-top: 18px; }
+.met-proef iframe { display: block; width: 100%; height: 80vh; border: 0; border-radius: 12px; background: #F4F7FA; }
+
+@media (max-width: 900px) {
+  .vak-merk .logo { display: none; } .vak-merk .vak-icoon { display: block; }
+  [data-vak] .kop { background: var(--papier); backdrop-filter: none; }  /* een filter zou de balk hieronder aan de kop vastmaken */
+  /* de hoofdpagina's onderaan, onder de duim, zoals in een app */
+  [data-vak] .kop nav { display: flex; position: fixed; inset: auto 0 0; z-index: 20; margin: 0; gap: 0; background: var(--papier); border-top: 1px solid var(--lijn); padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+  [data-vak] .kop nav a { flex: 1; text-align: center; padding: .65em .3em; }
+  [data-vak] .kop nav a[href="#/beheer"] { display: none; }  /* staat in het accountmenu */
+  [data-vak] main.pagina { padding-bottom: 110px; }
+  [data-vak] #melding, [data-vak] .samenstellen { bottom: 84px; }
+  .vak-raam { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .vak-raam aside { position: static; }
+  .vak-menuknop { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; background: var(--papier); border: 1.5px solid var(--acc); border-radius: 12px; padding: 10px 14px; cursor: pointer; }
+  .vak-menuknop b, .vak-menuknop small { display: block; } .vak-menuknop small { color: var(--zacht); }
+  .vak-menuknop svg { width: 22px; height: 22px; } .vak-menuknop[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .vak-menu { display: none; margin-top: 8px; max-height: none; } .vak-menu.open { display: flex; }
+  .vak-richting, .vak-keuze .segment button { min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .vak-boek { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  main.pagina.met-proef { padding-left: 8px; padding-right: 8px; }
+}

@@ -29,6 +29,8 @@ Elk hoofdstuk begint met een blok Probleem; de theorie ontstaat uit dat probleem
 
 De 130 oefeningen staan in `oefeningen/*.yaml`, per hoofdstuk (43, 43 en 44): Start (Opwarmer en Verken), 9 of 10 korte oefeningen, 22 opdrachten op drie niveaus (85, 75 en 72 deelvragen), 3 Koppel-oefeningen (Differentiaalvergelijkingen, Complexe getallen, Ruimtemeetkunde, Groepen) en 7 testvragen. Er zijn geen prenten. Zie `Opmaak/oefeningenbank.py`.
 
+**Velden voor online** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, met dezelfde labels als de oefenbundel, en `sectie` als ze bij één sectie hoort (111 van de 130). 68 van de 373 deelvragen met een antwoord hebben `nakijken`, zoals in de oefenbundel: een getal (een dimensie, een rang, een determinant, een parameter $k$), de coördinaten van een vector of de coördinaten ten opzichte van een gegeven basis als rij getallen in volgorde (bij de $2 \times 2$-matrices in de volgorde van de standaardbasis), de termen van een rij, oplossingen met `volgorde: vrij`, een veelterm als uitdrukking (bij *bereken* met `vorm: uitgewerkt`), of waar of vals bij de stellingen van opdracht 6 van hoofdstuk 2. 54 zijn met een script uit het antwoord van het boek gehaald en nagelezen, 14 met de hand, alle herrekend in Python (SymPy). Zonder `nakijken` blijven *is het een vectorruimte, deelruimte, basis of lineaire afbeelding* en *onafhankelijk of niet* (ja of nee in woorden), bases, voortgebrachte deelruimten, kernen en beelden (een basis is niet uniek), vergelijkingen van deelruimten, matrices (zonder afgesproken volgorde in het boek), vectoren in $\vec u$ en $\vec v$, formules met $(-1)^n$ of $(-2)^n$, antwoorden met een getal en een uitleg, en de bewijzen. Het boek verandert er niet door.
+
 ## Eigen macro's
 
 In `notatie.tex`: de grafiekmacro's (`\rooster`, `\roosterleeg`, `\assen`, `\kromme`, `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij`, de stijl `ruimte` met `\assendrie`), uit Matrices `\km`, `\um`, `\rb` en `\tr`, en voor deze cursus `\vb{...}` (voortgebrachte deelruimte), `\Rx{n}`, `\Rmn{m}{n}`, `\coord{v}{B}`, `\kol`, `\rang`, `\Ker`, `\Img`, `\nulv`, en voor de figuren `\vpijl` (een vector als pijl), `\scheefrooster` (het rooster van een basis) en `\vierkantdrie` (een vierkant van 3 bij 3).
@@ -43,3 +45,19 @@ py -3.13 -P Opmaak/maak-pdf.py 4/Algebra/Vectorruimten --hoofdstuk 2
 ## Controle
 
 Op 23 nov 2026 gebouwd (alle versies, zonder fouten, `??` of Overfull boven 2 pt) en steekproefsgewijs bekeken. De voorbeelden en de antwoorden van de oefeningen zijn nagerekend met Python/SymPy (stelsels, rangen, determinanten, coördinaten, de dimensie van de magische vierkanten van 3 bij 3 en 4 bij 4, de formules van de recursies, matrices en kernen). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. De leerkracht moet de opgaven nog nalezen.
+
+## Oefenbundel
+
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 201 van de 214 deelvragen hebben `nakijken`. Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../../Opmaak/README.md>).
+
+| Bestand | Aantal | Niveau 1/2/3 | Thema's |
+|---|---|---|---|
+| `01-vectorruimten.yaml` | 61 | 36/21/4 | 8 |
+| `02-basis-en-dimensie.yaml` | 60 | 37/19/4 | 7 |
+| `03-lineaire-afbeeldingen.yaml` | 63 | 32/27/4 | 9 |
+| `gemengd.yaml` | 30 | 14/13/3 | 4 |
+| **Totaal** | **214** | **119/80/15** | |
+
+- **Soorten:** rekenen met vectoren en veeltermen, is het een vectorruimte of een deelruimte (waar of niet waar), lineaire combinaties (ook met veeltermen), ligt een vector in een voortgebrachte deelruimte, brengen vectoren $\R^3$ voort, lineair onafhankelijk (ook met een parameter), de rang, coördinaten ten opzichte van een basis (ook in $\Rx{2}$), een basis herkennen en aanvullen, dimensies (van voortgebrachte deelruimten, van oplossingen van homogene stelsels, van bekende ruimten), lineair of niet, beelden uit de beelden van een basis, de matrix van een lineaire afbeelding en van transformaties van het vlak, samenstellen, kern en beeld met de dimensiestelling, het aantal oplossingen van $AX = B$, klassieke fouten en denkopgaven.
+- **Nagerekend met een script** (scratchpad, niet in de repo): alle rangen, determinanten met een parameter, coördinaten, matrices, producten, kernen en beelden, met SymPy.
+- **Overlap met het boek:** gecontroleerd met een script; wat overblijft, is alleen notatie (de namen van verzamelingen en groepen).

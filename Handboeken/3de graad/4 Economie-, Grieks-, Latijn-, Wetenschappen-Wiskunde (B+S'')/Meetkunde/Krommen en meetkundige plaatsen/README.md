@@ -2,15 +2,15 @@
 
 Cursus voor pakket 4 (B+S''), als uitbreiding: bij KOV hoort ze bij het leerplan Complementair (III-WiCo-d, rubriek 4.2.2, LPD 8-10) voor richtingen met meer dan 6 uur wiskunde. Ze bouwt verder op [Kegelsneden](../Kegelsneden/README.md), waar de meetkundige plaats, de vergelijkingen van de kegelsneden, de parametervergelijking van de ellips en de poolvergelijking van een kegelsnede al staan. Volgens de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md). Alle opgaven zijn eigen werk. De omslag is *De hooiwagen* van John Constable (1821, publiek domein): de wielen van de hooiwagen rollen door de beek, en een punt op de rand van een rollend wiel beschrijft een cycloïde, het probleem van hoofdstuk 1. De voorkant komt uit `Ontwerp/voorkanten/` (motief `krommen`: de bovenrand van de band is zelf een cycloïde, met het wiel dat ze tekent).
 
-**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan één keer voor alle pakketten in [cursussen/Krommen en meetkundige plaatsen/](<../../../cursussen/Krommen en meetkundige plaatsen/>). Wat maar voor sommige pakketten geldt, staat daar in `\alleenvoor` (zie [Opmaak/pakketten.py](<../../../../../Opmaak/pakketten.py>)). Deze map kiest de hoofdstukken in `handboek.tex`.
+**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan één keer voor alle pakketten in [cursussen/Krommen en meetkundige plaatsen/](<../../../cursussen/Krommen en meetkundige plaatsen/>), met een eigen [README](<../../../cursussen/Krommen en meetkundige plaatsen/README.md>) over de tweede versie. Wat maar voor sommige pakketten geldt, staat daar in `\alleenvoor` (zie [Opmaak/pakketten.py](<../../../../../Opmaak/pakketten.py>)). Deze map kiest de hoofdstukken in `handboek.tex`.
 
 Elk hoofdstuk begint met een blok Probleem; de theorie ontstaat uit dat probleem, en een voorbeeld "Terug naar het probleem" lost het op.
 
 | Hoofdstuk | Bestand | Probleem | Leerplan | Status |
 |---|---|---|---|---|
-| 1. Parametervoorstellingen | `hoofdstukken/01-parametervoorstellingen.tex` | welke baan beschrijft een steentje in een fietsband, en staat het ooit stil? | LPD 8, met de wenken (parameter als tijd, cycloïde, Lissajousfiguren) | eerste versie, leerkracht moet nalezen |
-| 2. Meetkundige plaatsen | `hoofdstukken/02-meetkundige-plaatsen.tex` | welke baan beschrijven een emmer en een kat op een ladder die wegglijdt? | LPD 9, met de wenken (keuze van het assenstelsel, applet, lemniscaat, cissoïde, strofoïde) | eerste versie, leerkracht moet nalezen |
-| 3. Poolcoördinaten | `hoofdstukken/03-poolcoordinaten.tex` | welke kromme tekent een punt van een munt die rond een even grote munt rolt, en hoe vaak draait ze? | LPD 10, met de wenken (complexe getallen, omzetten, spiraal van Archimedes, cardioïde, conchoïde, rozen, kegelsneden); het trifolium van LPD 9 | eerste versie, leerkracht moet nalezen |
+| 1. Parametervoorstellingen | `hoofdstukken/01-parametervoorstellingen.tex` | welke baan beschrijft een steentje in een fietsband, en staat het ooit stil? | LPD 8, met de wenken (parameter als tijd, cycloïde, Lissajousfiguren) | tweede versie, nog na te lezen |
+| 2. Meetkundige plaatsen | `hoofdstukken/02-meetkundige-plaatsen.tex` | welke baan beschrijven een emmer en een kat op een ladder die wegglijdt? | LPD 9, met de wenken (keuze van het assenstelsel, applet, lemniscaat, cissoïde, strofoïde) | tweede versie, nog na te lezen |
+| 3. Poolcoördinaten | `hoofdstukken/03-poolcoordinaten.tex` | welke kromme tekent een punt van een munt die rond een even grote munt rolt, en hoe vaak draait ze? | LPD 10, met de wenken (complexe getallen, omzetten, spiraal van Archimedes, cardioïde, conchoïde, rozen, kegelsneden); het trifolium van LPD 9 | tweede versie, nog na te lezen |
 
 ## Inhoud
 
@@ -42,4 +42,11 @@ py -3.13 -P Opmaak/maak-pdf.py "4/Meetkunde/Krommen en meetkundige plaatsen" --h
 
 ## Controle
 
-Op 23 nov 2026 gebouwd (alle versies, zonder fouten, `??` of Overfull boven 2 pt) en steekproefsgewijs bekeken. De voorbeelden en de antwoorden van de oefeningen zijn nagerekend met Python/SymPy (119 controles: eliminaties, raaklijnen, snelheden, de cirkels van Apollonius, de lemniscaat, cissoïde, strofoïde en ovalen van Cassini, de verdubbeling van de kubus, omzettingen tussen pool- en cartesische coördinaten, de rozen, de cardioïde en de afgeronde getallen van de contexten). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. De leerkracht moet de opgaven nog nalezen.
+Eerste versie op 23 nov 2026 gebouwd en nagerekend met Python/SymPy (119 controles). **Tweede versie op 2 dec 2026** (zie de [README van de bron](<../../../cursussen/Krommen en meetkundige plaatsen/README.md>)): elk hoofdstuk nagelopen tegen de ontwerpregels, alle pagina's van het handboek bekeken en 338 controles met SymPy en NumPy (parametervoorstellingen, eliminaties, raaklijnen, meetkundige plaatsen, omzettingen, poolkrommen punt per punt, rozen, cardioïde, afgeronde getallen, raakpunten van de Lissajousfiguren, de coördinaten van de figuren). Geen fout antwoord; verbeterd: drie figuren in H1 (een pijl naast de kromme, snelheidsvectoren niet langs de baan, een Lissajousfiguur die de tekst tegensprak), een uitwerking (`h1-raak`), vier opgaven die een voorbeeld of *Nu jij* herhaalden (`h2-o1` d, `h2-t6`, `h3-tekenen` a, `h3-naarcart` a), voorbeeld 7 van H1 dat het probleem verkapte (PR #54; nu een rollende ton), de tekst over Cassini, Diocles en Nicomedes, en labels en formules die braken. Handboek 52 pagina's (was 54), leerkrachtenversie 60, zelfstudie 63. Logs zonder fouten, `??` of Overfull boven 2 pt. Feedback van leerkrachten niet opgehaald (geen sleutel).
+
+## Na te kijken
+
+- Nalezen door een leerkracht, vooral de opdrachten van niveau 3 en de contexten; eerst de open feedback op axiomath.be bekijken.
+- Pagina's met wit en de afleiding van de cardioïde vóór *Terug naar het probleem*: zie de README van de bron.
+- De GO!-versie heeft geen doel voor LPD 8-10 van Complementair (geen koppeling in `Ontwerp/doelen/go.yaml`).
+- Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

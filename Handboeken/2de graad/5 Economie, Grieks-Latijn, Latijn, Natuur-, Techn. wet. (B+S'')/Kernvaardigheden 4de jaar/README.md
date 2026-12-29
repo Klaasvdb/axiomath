@@ -2,7 +2,7 @@
 
 Bundel kernvaardigheden voor het 4de jaar van pakket 5 (B+S'') van de 2de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (deel Kernvaardigheden): beknopte theorie en vooral drill. Alle opgaven zijn eigen werk. De omslag is van Edgar Degas, *De dansles* (publiek domein); het motief zijn drie oefenkaartjes. De voorkant komt uit `Ontwerp/voorkanten/`: pas ze daar aan (`voorkant-gegevens.tex` maakt `maak-voorkanten.py`).
 
-**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan in [cursussen/Kernvaardigheden 4de jaar/](<../../cursussen/Kernvaardigheden 4de jaar/>). Wat nog na te kijken is, staat in de README van de bron.
+**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan in [cursussen/Kernvaardigheden 4de jaar/](<../../cursussen/Kernvaardigheden 4de jaar/>). Dezelfde bron levert ook de lichtere bundels van pakket 1-4 en van de dubbele finaliteit (pakket 6-7). Wat elk pakket krijgt en wat nog na te kijken is, staat in de README van de bron.
 
 | Hoofdstuk | Herhaalt | Status |
 |---|---|---|

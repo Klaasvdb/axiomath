@@ -8,9 +8,11 @@ Cursus voor pakket 2 (B+S), LPD 13-16, volgens de [ontwerpregels](../../../../..
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 13 | afgestemd op B+S, nog na te lezen |
-| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 13-15 | afgestemd op B+S, nog na te lezen |
-| 3. Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | LPD 16, LPD 15 (en LPD 6) | afgestemd op B+S, nog na te lezen |
+| 1. De eenheidscirkel | `hoofdstukken/01-eenheidscirkel.tex` | LPD 13 | tweede versie, nog na te lezen |
+| 2. Goniometrische functies | `hoofdstukken/03-grafieken.tex` | LPD 13-15 | tweede versie, nog na te lezen |
+| 3. Goniometrische vergelijkingen | `hoofdstukken/04-vergelijkingen.tex` | LPD 16, LPD 15 (en LPD 6) | tweede versie, nog na te lezen |
+
+**Tweede versie** (2 december 2026): ontwerpregels, figuren en oefeningen nagerekend, voor alle pakketten samen. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Goniometrische functies/README.md>). Het handboek is pixel voor pixel dat van pakket 1, op de voorkant na.
 
 ## Verschillen met pakket 4
 
@@ -38,10 +40,11 @@ Aantallen in pakket 2 (pakket 4 tussen haakjes):
 | 2. Goniometrische functies | 11 (11) | 16 (14) | 20 (27) | 1 (3) | 8 (7) |
 | 3. Goniometrische vergelijkingen | 5 (12) | 6 (14) | 12 (27) | 1 (3) | 5 (7) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 46 pagina's (was 84 met vier hoofdstukken), de leerkrachtenversie 49 en de zelfstudieversie 52.
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 48 pagina's (pakket 4: 86 met vier hoofdstukken), de leerkrachtenversie 51 en de zelfstudieversie 55.
 
 ## Na te kijken
 
+- **Tweede versie:** nog na te lezen door een leerkracht; de feedback van leerkrachten op axiomath.be is niet opgehaald (geen sleutel).
 - **Zelfde inhoud als pakket 1.** B+S heeft een uur per week meer dan Basis, maar voor goniometrische functies dezelfde doelen. Wie de extra tijd wil gebruiken, kan de bewijzen (extra bij LPD 4) of de cosinusfunctie als volwaardig doel toevoegen; in de bron staan ze al voor pakket 3 en 4.
 - **Voorkennis.** Wie in de 2de graad Wiskunde B+S of B+S'' volgde, kent de goniometrische cirkel en de verwante hoeken al (in graden); de anderen niet. Hoofdstuk 1 gaat ervan uit dat alles nieuw is.
 - **Afgeleiden.** De cursus Afgeleiden van pakket 2 leidt de sinus en de cosinus af met de somformule (`cursussen/Afgeleiden`, hoofdstuk 3), maar B+S vraagt geen afgeleiden van goniometrische functies (LPD 20) en Goniometrische formules valt hier weg: daar na te kijken.
@@ -66,4 +69,4 @@ python Opmaak/maak-pdf.py "2/Analyse/Goniometrische functies"
 
 ## Controle
 
-De wiskunde is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy). Na het afstemmen gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+De wiskunde is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy). Na het afstemmen gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Op 2 december 2026 alles opnieuw nagerekend en elke pagina bekeken (zie de tweede versie in de [README van de bron](<../../../cursussen/Goniometrische functies/README.md>)). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

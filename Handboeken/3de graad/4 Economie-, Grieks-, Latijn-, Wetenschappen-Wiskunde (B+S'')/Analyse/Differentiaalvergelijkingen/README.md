@@ -2,20 +2,20 @@
 
 Cursus voor pakket 4 (B+S''), als uitbreiding: bij KOV hoort ze bij het leerplan Complementair (III-WiCo-d, rubriek 4.3.2, LPD 21-23) voor richtingen met meer dan 6 uur wiskunde. Volgens de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md). Alle opgaven zijn eigen werk. De omslag is *Dame die thee drinkt* van Jean Siméon Chardin (1735, publiek domein): een dampende kop thee die afkoelt, zoals in het probleem van hoofdstuk 2. De voorkant komt uit `Ontwerp/voorkanten/` (motief `differentiaalvergelijkingen`: het richtingsveld van de afkoelingswet van Newton, met drie integraalkrommen naar de kamertemperatuur).
 
-**Bron:** de hoofdstukken, oefeningen, `notatie.tex` en afbeeldingen staan in [cursussen/Differentiaalvergelijkingen/](<../../../cursussen/Differentiaalvergelijkingen/>). Deze map kiest de hoofdstukken in `handboek.tex`.
+**Bron:** de hoofdstukken, oefeningen, `notatie.tex` en afbeeldingen staan in [cursussen/Differentiaalvergelijkingen/](<../../../cursussen/Differentiaalvergelijkingen/>), met een eigen [README](<../../../cursussen/Differentiaalvergelijkingen/README.md>) over de tweede versie. Deze map kiest de hoofdstukken in `handboek.tex`.
 
 | Hoofdstuk | Bestand | Probleem | Leerplan | Status |
 |---|---|---|---|---|
-| 1. Discrete veranderingsprocessen | `hoofdstukken/01-discrete-processen.tex` | na hoeveel maanden is een lening afgelost, en waarom raakt wie te veel leent nooit van zijn schuld af? | LPD 21 | eerste versie, nog na te lezen |
-| 2. Continue veranderingsprocessen | `hoofdstukken/02-continue-processen.tex` | wanneer is thee van 90 °C afgekoeld tot 55 °C? | LPD 22, begrippen van LPD 23 | eerste versie, nog na te lezen |
-| 3. Vergelijkingen van de eerste orde | `hoofdstukken/03-eerste-orde.tex` | komt een kogel in een balk ooit tot stilstand, en hoe diep dringt hij in? | LPD 23 (en contexten van LPD 22) | eerste versie, nog na te lezen |
-| 4. Vergelijkingen van de tweede orde | `hoofdstukken/04-tweede-orde.tex` | hoe sterk moet een schokdemper zijn opdat een auto niet nawipt? | LPD 23 (tweede orde) | eerste versie, nog na te lezen |
+| 1. Discrete veranderingsprocessen | `hoofdstukken/01-discrete-processen.tex` | na hoeveel maanden is een lening afgelost, en waarom raakt wie te veel leent nooit van zijn schuld af? | LPD 21 | tweede versie, nog na te lezen |
+| 2. Continue veranderingsprocessen | `hoofdstukken/02-continue-processen.tex` | wanneer is thee van 90 °C afgekoeld tot 55 °C? | LPD 22 en 23 (de begrippen) | tweede versie, nog na te lezen |
+| 3. Vergelijkingen van de eerste orde | `hoofdstukken/03-eerste-orde.tex` | komt een kogel in een balk ooit tot stilstand, en hoe diep dringt hij in? | LPD 23 (en contexten van LPD 22) | tweede versie, nog na te lezen |
+| 4. Vergelijkingen van de tweede orde | `hoofdstukken/04-tweede-orde.tex` | hoe sterk moet een schokdemper zijn opdat een auto niet nawipt? | LPD 23 (tweede orde) | tweede versie, nog na te lezen |
 
 ## Inhoud
 
 1. Lineaire recursievergelijkingen $t_n = a\,t_{n-1} + b$ voor elke groeifactor, het evenwicht, het expliciete voorschrift $t_n = E + (t_0 - E)\,a^n$ (bewezen met de hulprij), stabiel en onstabiel (ook springend bij $a < 0$), het spinnenwebdiagram, de differentievergelijking $\Delta t_n = (a - 1)(t_{n-1} - E)$, en de overgang naar continue tijd.
 2. Differentiaalvergelijking, orde, oplossing, integraalkromme, algemene en particuliere oplossing, beginvoorwaarde. $y' = ky$ (met bewijs dat er geen andere oplossingen zijn), halveringstijd, radioactief verval en de wet van Lambert. $y' = k(y - A)$: de afkoelingswet van Newton, een infuus en de parachutist. Richtingsveld en de methode van Euler.
-3. Scheiden van veranderlijken (met bewijs), constante oplossingen, logistische groei (oplossing en buigpunt, met bewijs), singuliere oplossingen als omhullende, singulier punt, de kogel met $v' = -k\sqrt v$, de integrerende factor voor $y' + p(t)\,y = q(t)$ (met bewijs) en een mengvat.
+3. Scheiden van veranderlijken (met bewijs), constante oplossingen, logistische groei (oplossing en buigpunt, met bewijs), singuliere oplossingen als omhullende, singulier punt (definitie in een kader), de kogel met $v' = -k\sqrt v$, de integrerende factor voor $y' + p(t)\,y = q(t)$ (met bewijs) en een mengvat.
 4. De harmonische trilling (met een energiebewijs), superpositie, de karakteristieke vergelijking met de drie gevallen (elk bewezen: twee reële wortels door de vergelijking in twee vergelijkingen van de eerste orde te splitsen, een dubbele wortel op dezelfde manier, complexe wortels met $y = \e^{\alpha t} z$), onderkritische, kritische en overkritische demping, en niet-homogene vergelijkingen met een constante, een veelterm of een exponentiële functie rechts.
 
 ## Afbakening
@@ -42,4 +42,10 @@ py -3.13 -P Opmaak/maak-pdf.py 4/Analyse/Differentiaalvergelijkingen --hoofdstuk
 
 ## Controle
 
-Op 23 nov 2026 nagerekend met een SymPy-script (ruim 200 controles: elke oplossing van een differentiaalvergelijking ingevuld in de vergelijking en de beginvoorwaarden, en de afgeronde getallen van de contexten). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. De leerkracht moet de opgaven nog nalezen.
+Eerste versie op 23 nov 2026 nagerekend met een SymPy-script (ruim 200 controles). **Tweede versie op 2 dec 2026** (zie de [README van de bron](<../../../cursussen/Differentiaalvergelijkingen/README.md>)): elk hoofdstuk nagelopen tegen de ontwerpregels, alle pagina's van het handboek bekeken en 765 controles met SymPy (alle oplossingen ingevuld en waar het kan vergeleken met `dsolve`, recursievergelijkingen exact, de tabellen van Euler, alle afgeronde getallen, de krommen in de figuren). Drie fouten verbeterd (`h2-o17` c, `h3-o9` c, de 1,3 s bij de schokdemper in H4), testvraag `h3-t6` vervangen (ze was gelijk aan `h3-o2` f), de figuren bij het probleem van H1 en in H4 verbeterd. Handboek 67 pagina's (was 72), leerkrachtenversie 74, zelfstudie 82. Logs zonder fouten, `??` of Overfull boven 2 pt. Feedback van leerkrachten niet opgehaald (geen sleutel).
+
+## Na te kijken
+
+- Nalezen door een leerkracht, vooral de opdrachten van niveau 3 en de contexten (de constanten van de kogel, de dempers en de populaties zijn bedacht, niet gemeten); eerst de open feedback op axiomath.be bekijken.
+- Pagina's met wit: zie de README van de bron (twee voorbeelden die niet meer op de vorige pagina passen, en de Koppel op een eigen pagina in H1 en H3).
+- Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

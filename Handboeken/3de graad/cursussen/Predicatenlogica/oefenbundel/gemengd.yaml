@@ -1,0 +1,486 @@
+# Oefenbundel van het deel Gemengd: opgaven over meerdere hoofdstukken.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven zijn eigen werk. Elke waarheidswaarde, elk aantal, elke verzameling, elke meerkeuze en elk nakijken is
+# met een script nagekeken: een eigen model checker die de formules uit de LaTeX leest, met de interpretaties van de
+# opgaven en met alle interpretaties met hoogstens drie (soms vier of vijf) elementen.
+
+- id: bg-begrippen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Begrippen
+  tags: [begrippen, waar of vals]
+  hoofdstukken: [01-de-taal, 02-interpretaties, 03-logisch-waar]
+  opgave: |-
+    Waar of vals?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een zin heeft geen vrije variabelen.
+      antwoord: |-
+        waar: zo is een zin gedefinieerd
+      nakijken: {waar: true}
+    - opgave: |-
+        Een atomaire formule bevat geen kwantor.
+      antwoord: |-
+        waar: het is een predicaat of een gelijkheid toegepast op termen
+      nakijken: {waar: true}
+    - opgave: |-
+        Een zin is waar of vals zodra je een interpretatie kiest.
+      antwoord: |-
+        waar: er zijn geen vrije variabelen meer om in te vullen
+      nakijken: {waar: true}
+    - opgave: |-
+        Een formule die waar is in $\N$, is logisch waar.
+      antwoord: |-
+        vals: $\exists x\, \forall y\, (x \leqslant y)$ is waar in $\N$ en vals in $\Z$
+      nakijken: {waar: false}
+    - opgave: |-
+        Elke logisch ware formule is vervulbaar.
+      antwoord: |-
+        waar: elke interpretatie is een model
+      nakijken: {waar: true}
+    - opgave: |-
+        Elke vervulbare formule is logisch waar.
+      antwoord: |-
+        vals: $\exists x\, P(x)$ is vervulbaar en niet logisch waar
+      nakijken: {waar: false}
+    - opgave: |-
+        Is $\varphi$ niet vervulbaar, dan is $\niet\varphi$ logisch waar.
+      antwoord: |-
+        waar: $\varphi$ is vals in elke interpretatie, dus $\niet\varphi$ is overal waar
+      nakijken: {waar: true}
+    - opgave: |-
+        Het universum van een interpretatie mag leeg zijn.
+      antwoord: |-
+        vals: het universum is nooit leeg
+      nakijken: {waar: false}
+    - opgave: |-
+        Twee zinnen die in $\N$ allebei waar zijn, zijn logisch gelijkwaardig.
+      antwoord: |-
+        vals: $\forall x\, (x = x)$ en $\exists x\, \forall y\, (x \leqslant y)$ verschillen in $\Z$
+      nakijken: {waar: false}
+    - opgave: |-
+        Een formule met een vrije variabele kan in dezelfde interpretatie waar zijn voor de ene waarde en vals voor de andere.
+      antwoord: |-
+        waar: $x < 2$ in $\N$, met $x = 1$ en $x = 5$
+      nakijken: {waar: true}
+
+- id: bg-kort
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Door elkaar
+  tags: [gemengd]
+  hoofdstukken: [01-de-taal, 02-interpretaties, 03-logisch-waar]
+  opgave: |-
+    Kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het universum is $\{1, 2, \ldots, 10\}$. Voor hoeveel waarden van $x$ is $\exists y\, (x = y \cdot y)$ waar?
+      antwoord: |-
+        $3$: $x = 1$, $4$ en $9$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Hoeveel verschillende letters staan vrij in $\forall x\, \bigl(R(x, y) \dan \exists z\, R(z, w)\bigr)$?
+      antwoord: |-
+        $2$: $y$ en $w$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Is $\forall x\, \exists y\, (x < y)$ waar met universum $\{1, 2, 3\}$?
+      antwoord: |-
+        vals: voor $x = 3$ is er geen groter element
+      nakijken: {waar: false}
+    - opgave: |-
+        Is $\exists y\, \forall x\, (x \leqslant y)$ waar met universum $\{1, 2, 3\}$?
+      antwoord: |-
+        waar: $y = 3$
+      nakijken: {waar: true}
+    - opgave: |-
+        Is $\forall x\, \bigl(P(x) \en Q(x)\bigr) \dan \exists x\, P(x)$ logisch waar?
+      antwoord: |-
+        waar: neem een element $a$; dan zijn $P(a)$ en $Q(a)$ waar
+      nakijken: {waar: true}
+    - opgave: |-
+        Het universum is $\{1, 2, \ldots, 6\}$. Voor hoeveel waarden van $x$ is $\forall y\, (y \deelt x \dan y \leqslant 3)$ waar?
+      antwoord: |-
+        $3$: $x = 1$, $2$ en $3$; $4$, $5$ en $6$ zijn deelbaar door zichzelf
+      nakijken: {getal: 3}
+
+- id: bg-bibliotheek
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, tabel, waarheidswaarde]
+  hoofdstukken: [01-de-taal, 02-interpretaties]
+  opgave: |-
+    Een kleine bibliotheek houdt bij wie welk boek leende. Het universum zijn de vier leden en de vier boeken, met $B(y)$: \textit{$y$ is een boek}, $L(x, y)$: \textit{lid $x$ leende boek $y$}, en de constanten $1$, $2$, $3$, $4$ voor de boeken en $d$ voor Dewi.
+    \figuren{\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{l|cccc}
+     & boek 1 & boek 2 & boek 3 & boek 4 \\ \hline
+    Amir & $\bullet$ &  & $\bullet$ &  \\
+    Britt &  &  & $\bullet$ &  \\
+    Cas &  &  &  &  \\
+    Dewi & $\bullet$ & $\bullet$ & $\bullet$ &  \\
+    \end{tabular}}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Is $\forall y\, \bigl(B(y) \dan \exists x\, L(x, y)\bigr)$ waar? Zeg ook wat de zin betekent.
+      antwoord: |-
+        vals: \textit{elk boek werd door iemand geleend}, maar boek 4 niet
+      nakijken: {waar: false}
+    - opgave: |-
+        Is $\exists x\, \bigl(\niet B(x) \en \forall y\, \niet L(x, y)\bigr)$ waar? Zeg ook wat de zin betekent.
+      antwoord: |-
+        waar: \textit{een lid leende niets}: Cas
+      nakijken: {waar: true}
+    - opgave: |-
+        Is $\forall x\, \forall y\, \bigl(L(x, 1) \en L(y, 1) \dan x = y\bigr)$ waar? Zeg ook wat de zin betekent.
+      antwoord: |-
+        vals: \textit{hoogstens één lid leende boek 1}, maar Amir en Dewi leenden het allebei
+      nakijken: {waar: false}
+    - opgave: |-
+        Is $\exists y\, \Bigl(B(y) \en \forall x\, \bigl(\niet B(x) \dan L(x, y)\bigr)\Bigr)$ waar? Zeg ook wat de zin betekent.
+      antwoord: |-
+        vals: \textit{een boek dat elk lid leende}; boek 3 bijna, maar Cas leende niets
+      nakijken: {waar: false}
+    - opgave: |-
+        Voor hoeveel leden $x$ is $\exists y\, \exists z\, \bigl(y \neq z \en L(x, y) \en L(x, z)\bigr)$ waar?
+      antwoord: |-
+        $2$: Amir en Dewi leenden minstens twee boeken
+      nakijken: {getal: 2}
+    - opgave: |-
+        Voor hoeveel leden $x$ is $\forall y\, \bigl(L(x, y) \dan L(d, y)\bigr)$ waar?
+      antwoord: |-
+        $4$: elk boek van Amir en van Britt leende Dewi ook, Dewi zelf voldoet, en Cas leende niets
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Cas leende niets: dan is $L(x, y)$ altijd vals, en de implicatie altijd waar.
+
+- id: bg-soort
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Logisch waar, vervulbaar of niet
+  tags: [logisch waar, vervulbaar, meerkeuze]
+  hoofdstukken: [02-interpretaties, 03-logisch-waar]
+  opgave: |-
+    Is de zin logisch waar, vervulbaar maar niet logisch waar, of niet vervulbaar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, R(x, c) \dan \exists y\, R(y, y)$
+      antwoord: |-
+        (A) logisch waar: neem $x = c$: dan geldt $R(c, c)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\exists x\, P(x) \en \forall x\, \niet P(x)$
+      antwoord: |-
+        (C) niet vervulbaar: het element met $P$ maakt het tweede deel vals
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \en \niet Q(x)\bigr)$
+      antwoord: |-
+        (B) vervulbaar, maar niet logisch waar: waar met $U = \{a\}$, $P(a)$ waar en $Q(a)$ vals; vals als $P$ leeg is
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y) \dan \exists x\, \exists y\, R(x, y)$
+      antwoord: |-
+        (A) logisch waar: het universum is niet leeg
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\forall x\, R(x, c) \en \niet R(c, c)$
+      antwoord: |-
+        (C) niet vervulbaar: neem $x = c$ in het eerste deel
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\forall x\, \forall y\, \forall z\, (x = y \of x = z \of y = z)$
+      antwoord: |-
+        (B) vervulbaar, maar niet logisch waar: waar als $U$ hoogstens twee elementen heeft, vals met drie
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\forall x\, \forall y\, (x = y) \of \exists x\, \exists y\, (x \neq y)$
+      antwoord: |-
+        (A) logisch waar: het tweede deel is de ontkenning van het eerste
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr) \en \exists x\, \bigl(P(x) \en \niet Q(x)\bigr)$
+      antwoord: |-
+        (C) niet vervulbaar: het tweede deel is de ontkenning van het eerste
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              logisch waar
+            - |-
+              vervulbaar, maar niet logisch waar
+            - |-
+              niet vervulbaar
+
+- id: bg-netwerk
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, vertalen, pijlenfiguur]
+  hoofdstukken: [01-de-taal, 02-interpretaties]
+  figuur:
+    opties: |-
+      2.6cm
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[elt] (a) at (0,1.4) {$a$};
+        \node[elt] (b) at (1.4,1.4) {$b$};
+        \node[elt] (c) at (1.4,0) {$c$};
+        \node[elt] (d) at (0,0) {$d$};
+        \draw[pijl] (a) to[bend left=22] (b);
+        \draw[pijl] (a) -- (c);
+        \draw[pijl] (b) to[bend left=22] (a);
+        \draw[pijl] (b) to[bend left=22] (c);
+        \draw[pijl] (c) to[bend left=22] (b);
+        \draw[pijl] (d) -- (b);
+      \end{tikzpicture}
+  opgave: |-
+    Vier gebruikers $a$, $b$, $c$ en $d$ van een sociaal netwerk. Een pijl van $x$ naar $y$ betekent $V(x, y)$: \textit{$x$ volgt $y$}. Schrijf de zin als formule. Is ze waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Iedereen volgt iemand.
+      antwoord: |-
+        waar: $\forall x\, \exists y\, V(x, y)$; uit elk punt vertrekt een pijl
+      nakijken: {waar: true}
+    - opgave: |-
+        Iemand wordt door alle anderen gevolgd.
+      antwoord: |-
+        waar: $\exists y\, \forall x\, \bigl(x \neq y \dan V(x, y)\bigr)$; $b$ wordt gevolgd door $a$, $c$ en $d$
+      nakijken: {waar: true}
+    - opgave: |-
+        Wie iemand volgt, wordt zelf door iemand gevolgd.
+      antwoord: |-
+        vals: $\forall x\, \bigl(\exists y\, V(x, y) \dan \exists z\, V(z, x)\bigr)$; $d$ volgt $b$, maar niemand volgt $d$
+      nakijken: {waar: false}
+    - opgave: |-
+        Iedereen die $a$ volgt, volgt ook $c$.
+      antwoord: |-
+        waar: $\forall x\, \bigl(V(x, a) \dan V(x, c)\bigr)$; alleen $b$ volgt $a$, en $b$ volgt $c$
+      nakijken: {waar: true}
+    - opgave: |-
+        Precies één gebruiker wordt door niemand gevolgd.
+      antwoord: |-
+        waar: $\exists x\, \Bigl(\forall y\, \niet V(y, x) \en \forall z\, \bigl(\forall y\, \niet V(y, z) \dan z = x\bigr)\Bigr)$; alleen $d$
+      nakijken: {waar: true}
+    - opgave: |-
+        Er zijn twee gebruikers die geen van beiden de ander volgen.
+      antwoord: |-
+        waar: $\exists x\, \exists y\, \bigl(x \neq y \en \niet V(x, y) \en \niet V(y, x)\bigr)$; $a$ en $d$, en ook $c$ en $d$
+      nakijken: {waar: true}
+
+- id: bg-hier
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Logisch waar, vervulbaar of niet
+  tags: [logisch waar, pijlenfiguur, meerkeuze]
+  hoofdstukken: [02-interpretaties, 03-logisch-waar]
+  figuur:
+    opties: |-
+      3.4cm
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[elt] (a) at (0,0) {$a$};
+        \node[elt] (b) at (1.4,0) {$b$};
+        \node[elt] (c) at (2.8,0) {$c$};
+        \draw[pijl] (a) to[lus] (a);
+        \draw[pijl] (a) -- (b);
+        \draw[pijl] (b) -- (c);
+        \draw[pijl] (c) to[lus] (c);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een relatie $R$ op $\{a, b, c\}$. Is de zin waar in deze interpretatie? En is ze logisch waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y)$
+      antwoord: |-
+        (B) waar hier, maar niet logisch waar: uit elk punt vertrekt een pijl, maar met $U = \{a\}$ zonder pijlen is de zin vals
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              waar hier, en logisch waar
+            - |-
+              waar hier, maar niet logisch waar
+            - |-
+              vals hier
+    - opgave: |-
+        $\forall x\, \forall y\, R(x, y) \dan \exists x\, R(x, x)$
+      antwoord: |-
+        (A) waar hier, en logisch waar: hier is het eerste deel vals ($b$ heeft geen lus), en in elke interpretatie volgt $R(a, a)$ uit het eerste deel
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              waar hier, en logisch waar
+            - |-
+              waar hier, maar niet logisch waar
+            - |-
+              vals hier
+    - opgave: |-
+        $\forall y\, \exists x\, R(x, y) \dan \exists x\, \forall y\, R(x, y)$
+      antwoord: |-
+        (C) vals hier: het eerste deel is waar, maar uit geen enkel punt vertrekt een pijl naar elk punt
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              waar hier, en logisch waar
+            - |-
+              waar hier, maar niet logisch waar
+            - |-
+              vals hier
+    - opgave: |-
+        $\exists x\, R(x, x) \dan \exists x\, \exists y\, R(x, y)$
+      antwoord: |-
+        (A) waar hier, en logisch waar: de $x$ met een lus geeft $y = x$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              waar hier, en logisch waar
+            - |-
+              waar hier, maar niet logisch waar
+            - |-
+              vals hier
+    - opgave: |-
+        $\forall x\, \bigl(R(x, x) \of \exists y\, R(y, x)\bigr)$
+      antwoord: |-
+        (B) waar hier, maar niet logisch waar: $a$ en $c$ hebben een lus, in $b$ komt een pijl aan; met $U = \{a\}$ zonder pijlen is ze vals
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              waar hier, en logisch waar
+            - |-
+              waar hier, maar niet logisch waar
+            - |-
+              vals hier
+
+- id: bg-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [inzicht]
+  hoofdstukken: [01-de-taal, 02-interpretaties, 03-logisch-waar]
+  opgave: |-
+    Denk na.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke zin is waar in elke interpretatie met een eindig universum, maar niet logisch waar? Er is een functie $f$ met één argument.
+      antwoord: |-
+        (A): in een eindig universum zijn er evenveel beelden als elementen. In $\N$ met $f(x) = x + 1$ is $f$ injectief, maar is $0$ geen beeld
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\forall x\, \forall y\, \bigl(f(x) = f(y) \dan x = y\bigr) \dan \forall y\, \exists x\, \bigl(f(x) = y\bigr)$
+            - |-
+              $\exists x\, \bigl(f(x) = x\bigr)$
+            - |-
+              $\forall x\, \bigl(f(f(x)) = x\bigr)$
+            - |-
+              $\exists x\, \exists y\, (x \neq y)$
+    - opgave: |-
+        Hoeveel relaties $R$ op $\{a, b, c\}$ maken $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr) \en \forall x\, \niet R(x, x)$ waar?
+      antwoord: |-
+        $8$: geen lussen, en voor elk van de drie paren kies je pijlen in beide richtingen of geen: $2^3$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 64
+          uitleg: |-
+            Een pijl van $a$ naar $b$ moet terug: per paar zijn er maar twee keuzes, niet vier.
+    - opgave: |-
+        Waar of vals: is $\forall x\, \exists y\, \varphi$ waar in een interpretatie met één element, dan is daar ook $\exists y\, \forall x\, \varphi$ waar.
+      antwoord: |-
+        waar: $x$ en $y$ kunnen alleen dat ene element zijn, dus beide zinnen zeggen dat $\varphi$ ervoor waar is
+      nakijken: {waar: true}
+    - opgave: |-
+        Waar of vals: een zin zonder $\exists$ en zonder $\niet$, $\dan$, $\asa$ (alleen $\forall$, $\en$, $\of$ en predicaten) die waar is met universum $U$, blijft waar als je elementen uit $U$ weglaat (zolang $U$ niet leeg wordt).
+      antwoord: |-
+        waar: elke $\forall$ moet dan voor minder waarden gelden, en een waar deel blijft waar
+      nakijken: {waar: true}

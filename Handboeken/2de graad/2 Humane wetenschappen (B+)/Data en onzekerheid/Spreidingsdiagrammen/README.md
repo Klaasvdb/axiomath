@@ -6,8 +6,12 @@ Handboek voor pakket 2 (B+) van de 2de graad, leerplan Wiskunde B+ (II-Wis'-d, v
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Het spreidingsdiagram en de trendlijn | `hoofdstukken/01-spreidingsdiagram.tex` | LPD 34 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. De correlatiecoëfficiënt | `hoofdstukken/02-correlatie.tex` | LPD 34 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Het spreidingsdiagram en de trendlijn | `hoofdstukken/01-spreidingsdiagram.tex` | LPD 34 | tweede versie |
+| 2. De correlatiecoëfficiënt | `hoofdstukken/02-correlatie.tex` | LPD 34 | tweede versie |
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Spreidingsdiagrammen/README.md>). Hoofdstuk 1 heeft nu een eigen lopend voorbeeld (appels), zodat het probleem van het ijskraam pas aan het einde opgelost wordt. Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald. Open keuzes (grenzen voor de sterkte, ICT, afronden) staan in de README van de bron.
 
 ## PDF's
 
@@ -30,4 +34,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De regressielijnen en correlatiecoëfficiënten zijn nagerekend met Python. Niet getest: de afdruk op de schoolkopieerder, het gebruik in de klas en de stappen op een concreet rekentoestel.
+De regressielijnen en correlatiecoëfficiënten zijn nagerekend met Python, opnieuw op 1 december 2026 (313 controles, ook de puntenwolken in de figuren). Uitlegvragen zijn met de hand nagelezen. Niet getest: de afdruk op de schoolkopieerder, het gebruik in de klas en de stappen op een concreet rekentoestel.

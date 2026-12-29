@@ -8,8 +8,8 @@ Cursus voor pakket 1 (Grieks-Latijn, Humane wetenschappen, Latijn-Moderne talen,
 
 | Hoofdstuk | Bestand in de bron | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met matrices | `hoofdstukken/01-rekenen-met-matrices.tex` | K3 | afgestemd op Basis, nog na te lezen |
-| 2. Matrixmodellen | `hoofdstukken/04-matrixmodellen.tex` | K4 | afgestemd op Basis, nog na te lezen |
+| 1. Rekenen met matrices | `hoofdstukken/01-rekenen-met-matrices.tex` | K3 | tweede versie, na te lezen |
+| 2. Matrixmodellen | `hoofdstukken/04-matrixmodellen.tex` | K4 | tweede versie, na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -31,7 +31,7 @@ Alles staat in de gedeelde bron met `\alleenvoor` of `pakketten:` in de YAML; pa
 | 1, opdrachten (**nieuw**) | weg: `h1-o20` (alle $X$ met $AX = XA$, stelsel met vier onbekenden); eigen versie: `h1-o19` (zonder het algemene bewijs van $(AB)\tr = B\tr A\tr$ met letters), `h1-o21` (b met getallen: zoek $c$ zodat het kwadraat $I$ is, in plaats van een bewijs met letters) | te formeel voor Basis |
 | 2, leerkrachtennota (**nieuw**) | ICT voor machten bij de wenk vermeld; geen bewijzen | wenk K4 |
 | 2, aantal wegen en matrixmodel (**nieuw**) | de bewijzen worden *Waarom klopt dat?* en *Waarom?*: dezelfde redenering in woorden, zonder indices | geen bewijzen |
-| 2, evenwicht | algebraïsch alleen bij twee toestanden; bij drie met een hoge macht op het rekentoestel (Terug naar het probleem met $F^{30}$ in plaats van Gauss-Jordan); weg: korte oefening `h4-evenwicht3`, testvraag `h4-t7` | Gauss-Jordan valt buiten Basis; wenk K4: ICT voor machten |
+| 2, evenwicht | algebraïsch alleen bij twee toestanden; bij drie met een hoge macht op het rekentoestel (Terug naar het probleem met $F^{30}$ in plaats van Gauss-Jordan); korte oefening `h4-evenwicht3` in eigen versie (evenwicht met $P^{20}$ en controle met $PX = X$, sinds de tweede versie); weg: testvraag `h4-t7` | Gauss-Jordan valt buiten Basis; wenk K4: ICT voor machten |
 | 2, groei | korte oefening `h4-groei` in eigen versie | idem |
 | 2, opdrachten | weg: `h4-o20` (drill evenwicht), `h4-o21` (fouten zoeken), `h4-o22` (supermarkten, grafiek), `h4-o23` (toernooi), `h4-o24` (Leslie terugrekenen), `h4-o25` (verzekering, Gauss-Jordan), `h4-o26` (algemeen bewijs met de rij $E$); eigen plaats: `h4-o7`, `h4-o15`, `h4-o19` | `h4-o25` en `h4-o26` buiten Basis; de andere: keuze van de versie van Klaas |
 | 2, opdrachten (**nieuw**) | eigen versie van `h4-o17`: de betekenis van $p$ en $q$ blijft, het algemene bewijs $x = \frac{q}{p + q}$ wordt een evenwicht met getallen ($p = 0{,}1$, $q = 0{,}3$) en de controle dat er in het evenwicht evenveel in beide richtingen wisselen | te formeel voor Basis |
@@ -41,12 +41,24 @@ Aantallen in pakket 1 (pakket 4 tussen haakjes):
 | Hoofdstuk | Voorbeelden | Korte oefeningen | Opdrachten | Koppel | Testvragen |
 |---|---|---|---|---|---|
 | 1. Rekenen met matrices | 14 (20) | 10 (14) | 22 (25) | 3 (3) | 8 (8) |
-| 2. Matrixmodellen | 8 (8) | 7 (8) | 19 (26) | 3 (3) | 6 (7) |
+| 2. Matrixmodellen | 8 (8) | 8 (8) | 19 (26) | 3 (3) | 6 (7) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Er staat geen enkel bewijskader meer in pakket 1 (pakket 4: 13 in hoofdstuk 1 en 2 in hoofdstuk 4). Het handboek telt 44 pagina's (zoals voor de afstemming; pakket 4: 101 met vier hoofdstukken), de leerkrachtenversie 47, de zelfstudieversie 50, de numerieke oplossingen 5 en de uitgewerkte oplossingen 17.
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Er staat geen enkel bewijskader meer in pakket 1 (pakket 4: 13 in hoofdstuk 1 en 2 in hoofdstuk 4). Het handboek telt 44 pagina's (pakket 4: 99 met vier hoofdstukken), de leerkrachtenversie 48, de zelfstudieversie 51, de numerieke oplossingen 5 en de uitgewerkte oplossingen 17.
+
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, de vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van dit handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Matrices/README.md>); voor dit pakket vooral:
+
+- **Het probleem niet tussendoor:** de Verken en de voorbeelden *rij maal kolom* en *product in een context* van hoofdstuk 1 rekenden met de gegevens van het vertaalbureau; ze gebruiken nu een eigen context (fruit voor twee scholen). Het probleem geeft zelf de aantallen pagina's.
+- **Leerplannoten** met `\doelen{K3}` en `\doelen{K4}` (keuzedoelen, zonder GO!-doel) in plaats van *Leerplan Basis: keuzedoel …* met de hand.
+- Secties 1.3, 1.4 (machten), 2.1 en 2.3 beginnen met een vraag.
+- **Korte oefening `h4-evenwicht3`** (de kat) staat nu ook in pakket 1, in een eigen versie met het rekentoestel: sectie 2.2 eindigde met één oefening op een verder lege pagina, en het evenwicht bij drie toestanden had geen korte oefening.
+- **Nagerekend:** alle antwoorden en uitwerkingen van de oefeningenbank en de getallen in de hoofdstukken (SymPy en NumPy), geen fout antwoord. **Figuren:** het label *start: 300 warm* stond bij de verkeerde kromme. **Bladspiegel:** de Verken brak tussen haar tabellen en haar deelvragen; *Terug naar het probleem* (deelfietsen na een week) zet het diagram naast de berekening. Logs zonder fouten of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
 
 ## Na te kijken
 
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
+- **Nieuwe context in hoofdstuk 1** (fruit voor twee scholen): na te lezen of de getallen en de context goed werken in de les.
 - **Bewijzen.** De versie van Klaas had bewust een paar eenvoudige bewijzen ($2 \times 2$, wegen tellen, matrixmodel). Ze staan er nu als uitleg in woorden, zonder bewijskader, zoals in de andere cursussen van Basis. Wil Klaas de kaders terug, dan volstaat het om in de bron de blokken `\begin{alleenvoor}{2,3,4}` rond die `bewijs`-omgevingen en de `\alleenvoor{1}`-alinea's *Waarom?* weer samen te voegen.
 - **Matrixvergelijkingen** ($2X + A = B$, voorbeeld `vb:h1-vergelijking`, korte oefening `h1-vergelijking`, opdracht `h1-o9`, testvraag `h1-t4`) en **gelijke matrices met onbekenden** (`vb:h1-gelijk`, `h1-o10`) staan niet letterlijk in K3. Ze oefenen wel de bewerkingen en blijven daarom.
 - **Notatie met indices** in opdracht `h1-o4` ($a_{ij} = i - j$, $b_{ij} = (-1)^{i+j} \cdot j$): misschien te formeel voor Basis; deel b kan eventueel weg.
@@ -91,4 +103,4 @@ Zoals bij Integralen: de grafieken worden bewaard in `figuren-cache/`, LaTeX lee
 
 ## Controle
 
-Alle uitkomsten van voorbeelden, oefeningen, Koppel en test zijn nagerekend met numpy (machten, evenwichten en groeifactoren ook numeriek). De nieuwe en herschreven stukken van pakket 1 (het voorbeeld bij de associativiteit en de eenheidsmatrix, `h1-o19`, `h1-o21` b met $c = -1$, `h4-o17` met evenwicht 0,75) zijn nagerekend met SymPy. Uitlegvragen zijn niet nagerekend. Gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle uitkomsten van voorbeelden, oefeningen, Koppel en test zijn nagerekend met numpy (machten, evenwichten en groeifactoren ook numeriek). De nieuwe en herschreven stukken van pakket 1 (het voorbeeld bij de associativiteit en de eenheidsmatrix, `h1-o19`, `h1-o21` b met $c = -1$, `h4-o17` met evenwicht 0,75) zijn nagerekend met SymPy. Uitlegvragen zijn niet nagerekend. Bij de tweede versie (2 dec 2026) is alles opnieuw nagerekend, automatisch met SymPy en NumPy (zie de README van de bron). Gebouwd zonder ongedefinieerde verwijzingen en zonder `??`, in het handboek en in de oplossingen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

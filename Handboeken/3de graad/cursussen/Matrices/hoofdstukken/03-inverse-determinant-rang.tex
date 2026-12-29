@@ -22,7 +22,7 @@ Arno ontvangt de code \ 46 17 49 18 92 35. Welk woord stuurde Lien? En Lien stel
 \end{probleem}
 
 \begin{alleenvoor}{4}
-\lkr{Leerplan B+S'': LPD 36 (de rang van matrices, de inverse van inverteerbare matrices en de determinant van vierkante matrices), met de wenken: de inverse via $[M \,|\, I] \to [I \,|\, M^{-1}]$, de determinant ingeleid met de inverse van een $2 \times 2$-matrix, ontwikkelen naar een rij of kolom en de regel van Sarrus, en het verband tussen rang, inverteerbaarheid, determinant en stelsels. De regel van Cramer (wenk bij LPD 37) staat bij de determinant. Grote berekeningen mogen met het rekentoestel.}
+\lkr{\doelen[B+S'']{36} (de rang van matrices, de inverse van inverteerbare matrices en de determinant van vierkante matrices), met de wenken: de inverse via $[M \,|\, I] \to [I \,|\, M^{-1}]$, de determinant ingeleid met de inverse van een $2 \times 2$-matrix, ontwikkelen naar een rij of kolom en de regel van Sarrus, en het verband tussen rang, inverteerbaarheid, determinant en stelsels. De regel van Cramer (wenk bij LPD 37) staat bij de determinant. Grote berekeningen mogen met het rekentoestel.}
 \end{alleenvoor}
 
 Om de code te lezen, moet Arno de vermenigvuldiging met $K$ ongedaan maken. Bij getallen is dat eenvoudig: een vergelijking $3x = 12$ los je op door beide leden met $\frac13$ te vermenigvuldigen, het omgekeerde van 3. Kan dat ook met een matrixvergelijking $AX = B$? Delen door een matrix bestaat niet, maar soms is er een matrix die de rol van $\frac13$ speelt: de inverse. In dit hoofdstuk leer je wanneer die bestaat en hoe je ze berekent. Een enkel getal, de determinant, zegt meteen of ze bestaat: zo zie je ook of de nieuwe sleutel van Lien deugt. En de rang telt hoeveel echt verschillende vergelijkingen er in een stelsel zitten.
@@ -152,6 +152,7 @@ Schrijf $[A \,|\, I]$ en rijherleid zoals bij Gauss-Jordan. Staat links $I$, dan
 \oef{h3-inverse}
 \end{oefeningen}
 
+\needspace{14\baselineskip}
 \subsection{Rekenregels voor de inverse}
 
 Bij getallen is het omgekeerde van $\frac13$ opnieuw 3, en is $\frac{1}{ab} = \frac1a \cdot \frac1b$. Voor matrices geldt de eerste regel ook, maar bij de tweede speelt de volgorde een rol.
@@ -189,7 +190,7 @@ Let op de volgorde: zoals bij kousen en schoenen. Wie eerst kousen en dan schoen
 \voorbeeld{}{Bereken $(AB)^{-1}$ met de inversen van $A = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$ en $B = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$.\label{vb:h3-invproduct}}{%
 \uitleg{We hoeven $AB$ niet eerst uit te rekenen: de inverse is het product van de inversen, in omgekeerde volgorde.}
 \begin{stappen}
-A^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}, \quad B^{-1} = \begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix} & Beide determinanten zijn 1: verwissel de diagonaal en verander het teken van de rest. \\[3.5ex]
+A^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}, \quad B^{-1} = \begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix} & Met $[A \,|\, I]$ en $[B \,|\, I]$. Controle: $AA^{-1} = I$ en $BB^{-1} = I$. \\[3.5ex]
 (AB)^{-1} = B^{-1}A^{-1} = \begin{bmatrix} 1 & -2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix} & Eerst $B^{-1}$, dan $A^{-1}$. \\[3.5ex]
 = \begin{bmatrix} 1 + 2 & -1 - 4 \\ -1 & 2 \end{bmatrix} = \begin{bmatrix} 3 & -5 \\ -1 & 2 \end{bmatrix} & Rij maal kolom. \\[3.5ex]
 AB = \begin{bmatrix} 2 & 5 \\ 1 & 3 \end{bmatrix}, \quad AB \cdot \begin{bmatrix} 3 & -5 \\ -1 & 2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} & Controle.
@@ -205,7 +206,7 @@ In de verkeerde volgorde is $A^{-1}B^{-1} = \km{1 & -3 \\ -1 & 4}$: dat is niet 
 
 \subsection{De determinant van een \texorpdfstring{$2 \times 2$}{2x2}-matrix}
 
-Zoek je met $[A \,|\, I]$ de inverse van een algemene matrix $A = \km{a & b \\ c & d}$, dan komt telkens hetzelfde getal $ad - bc$ in de noemer. Dat getal beslist of de inverse bestaat.
+Kun je aan een matrix zien of ze een inverse heeft, zonder ze uit te rekenen? Zoek je met $[A \,|\, I]$ de inverse van een algemene matrix $A = \km{a & b \\ c & d}$, dan komt telkens hetzelfde getal $ad - bc$ in de noemer. Dat getal beslist of de inverse bestaat.
 
 \begin{theorie}
 De \textbf{\textcolor{accent}{determinant}} van $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ is \quad $\formule{\det A = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc}$
@@ -501,7 +502,7 @@ Is $\det A = 0$, dan zegt de regel niets: $x + y = 1$, $2x + 2y = 2$ is onbepaal
 
 \subsection{Definitie}
 
-In een stelsel kan een vergelijking een gevolg zijn van de andere, zoals in voorbeeld \ref{vb:h2-onbepaald} van hoofdstuk 2: na rijherleiden werd ze een nulrij. De rang telt hoeveel vergelijkingen er overblijven.
+Hoeveel vergelijkingen van een stelsel brengen echt iets nieuws? Een vergelijking kan een gevolg zijn van de andere, zoals in voorbeeld \ref{vb:h2-onbepaald} van hoofdstuk 2: na rijherleiden werd ze een nulrij. De rang telt hoeveel vergelijkingen er overblijven.
 
 \begin{theorie}
 De \textbf{\textcolor{accent}{rang}} van een matrix $A$ is het aantal spillen in de rijgereduceerde vorm van $A$. Je noteert $\formule{\operatorname{rang} A}$.
@@ -521,6 +522,7 @@ De derde rij van $R$ is de som van de eerste twee: ze brengt niets nieuws.}
 \oef{h3-rang}
 \end{oefeningen}
 
+\needspace{14\baselineskip}
 \subsection{Rang en stelsels}
 
 Met de rang vat je samen wat je in hoofdstuk 2 over de soorten stelsels leerde: je vergelijkt de rang van de coëfficiëntenmatrix met die van de uitgebreide matrix.
@@ -549,6 +551,7 @@ Rijherleid $[A \,|\, B]$. Het deel links van de streep is dan de rijgereduceerde
 \oef{h3-rangst}
 \end{oefeningen}
 
+\needspace{16\baselineskip}
 \subsection{Vierkante matrices}
 
 Bij een vierkante matrix komen rang, inverse, determinant en stelsels samen in één stelling.

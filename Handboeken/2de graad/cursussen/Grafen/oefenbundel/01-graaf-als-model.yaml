@@ -1,0 +1,937 @@
+# Oefenbundel van hoofdstuk 1, Een graaf als model. Pakket 4-5; de bewijzen hebben pakketten: [5], zoals in het boek.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle opgaven en contexten zijn eigen werk (aantallen en gegevens verzonnen). Alle antwoorden en nakijken zijn met een script nagerekend, waar het kan door alle mogelijkheden op te sommen.
+
+- id: b1-hutten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een situatie als graaf
+  sectie: 1
+  tags: [model opstellen, graad, context]
+  opgave: |-
+    In de bergen liggen zes hutten, $A$ tot $F$. Er loopt een rechtstreeks wandelpad tussen $A$ en $B$, tussen $A$ en $C$, tussen $B$ en $C$, tussen $B$ en $D$, tussen $C$ en $E$, tussen $D$ en $E$, en tussen $D$ en $F$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de hutten en de paden voor met een graaf.
+      antwoord: |-
+        zes knopen $A$ tot $F$, en een boog voor elk pad: $AB$, $AC$, $BC$, $BD$, $CE$, $DE$, $DF$
+    - opgave: |-
+        Hoeveel paden vertrekken er aan hut $D$?
+      antwoord: |-
+        $\gr{D} = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Welke hutten hebben de meeste buren?
+      antwoord: |-
+        $B$ en $D$ (elk 3); ook $C$ heeft er 3
+    - opgave: |-
+        Hoeveel paden zijn er in totaal?
+      antwoord: |-
+        $7$
+      nakijken: {getal: 7}
+
+- id: b1-chat
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een situatie als graaf
+  sectie: 1
+  tags: [model opstellen, graad, context]
+  opgave: |-
+    Zes leiders van een jeugdbeweging hebben elkaars telefoonnummer niet allemaal. Lars heeft het nummer van Mira, Nina en Omar. Mira heeft het nummer van Lars en Nina. Nina en Pieter hebben elkaars nummer, en ook Omar en Pieter. Quinten is nieuw en heeft nog geen enkel nummer. Wie het nummer van iemand heeft, wordt ook door die persoon gekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel de situatie voor met een graaf, met de beginletters als knopen.
+      antwoord: |-
+        zes knopen, met de bogen $LM$, $LN$, $LO$, $MN$, $NP$, $OP$; $Q$ heeft geen boog
+    - opgave: |-
+        Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $6$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Wat is de graad van $N$? Wat betekent dat getal?
+      antwoord: |-
+        $3$: Nina heeft drie nummers
+      nakijken: {getal: 3}
+    - opgave: |-
+        Wat is de graad van $Q$?
+      antwoord: |-
+        $\gr{Q} = 0$: $Q$ is een geïsoleerde knoop
+      nakijken: {getal: 0}
+    - opgave: |-
+        Kan Mira een bericht laten doorsturen tot bij Pieter, telkens naar iemand van wie het nummer gekend is?
+      antwoord: |-
+        ja: bijvoorbeeld via Nina
+      nakijken: {waar: true}
+
+- id: b1-paard
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [model opstellen, graad, handdrukstelling, denkopgave]
+  opgave: |-
+    Een bord heeft 3 bij 3 vakjes. Elk vakje is een knoop. Je tekent een boog tussen twee vakjes als een paard van het schaakspel van het ene naar het andere kan springen: twee vakjes vooruit in een richting, en dan één vakje opzij.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de graad van het middelste vakje?
+      antwoord: |-
+        $0$: elke sprong vanuit het midden komt buiten het bord
+      nakijken: {getal: 0}
+    - opgave: |-
+        Wat is de graad van een hoekvakje?
+      antwoord: |-
+        $2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $8$: acht vakjes met graad 2, dus $\tfrac{16}{2} = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Op een bord van 4 bij 4 vakjes: hoeveel bogen heeft de graaf dan?
+      antwoord: |-
+        $24$: vier hoekvakjes met graad 2, acht randvakjes met graad 3 en vier middenvakjes met graad 4; $\tfrac{8 + 24 + 16}{2} = 24$
+      nakijken: {getal: 24}
+
+- id: b1-enkel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Enkelvoudig
+  sectie: 1
+  tags: [enkelvoudig]
+  opgave: |-
+    Hoeveel bogen moet je minstens weglaten, zodat de graaf enkelvoudig wordt? Is hij dat al, antwoord dan 0.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        \begin{tikzpicture}[scale=0.7,baseline=0]
+          \knopen{A/0/0, B/1.4/0, C/0.7/1.1}
+          \bogen{B/C, C/A}
+          \draw[boog] (A) to[bend left=30] (B);
+          \draw[boog] (A) to[bend right=10] (B);
+          \path (-0.35,-0.35) rectangle (1.75,2.3);
+        \end{tikzpicture}
+      antwoord: |-
+        $1$: een van de twee bogen $AB$
+      nakijken: {getal: 1}
+    - opgave: |-
+        \begin{tikzpicture}[scale=0.7,baseline=0]
+          \knopen{A/0/0, B/1.4/0, C/1.4/1.2, D/0/1.2}
+          \bogen{A/B, B/C, C/D, D/A, B/D}
+          \path (-0.35,-0.35) rectangle (1.75,2.3);
+        \end{tikzpicture}
+      antwoord: |-
+        $0$: de graaf is al enkelvoudig
+      nakijken: {getal: 0}
+    - opgave: |-
+        \begin{tikzpicture}[scale=0.7,baseline=0]
+          \knopen{A/0/0, B/1.4/0, C/0.7/1.1}
+          \bogen{A/B, B/C, C/A}
+          \draw[boog] (B) to[bend left=35] (C);
+          \draw[boog] (C) to[out=60,in=120,looseness=7] (C);
+          \path (-0.35,-0.35) rectangle (1.75,2.3);
+        \end{tikzpicture}
+      antwoord: |-
+        $2$: de lus in $C$ en een van de twee bogen $BC$
+      nakijken: {getal: 2}
+    - opgave: |-
+        \begin{tikzpicture}[scale=0.7,baseline=0]
+          \knopen{A/0/0, B/1.4/0, C/1.4/1.2, D/0/1.2}
+          \bogen{A/B, C/D, B/C}
+          \draw[boog] (A) to[bend left=35] (B);
+          \draw[boog] (A) to[bend right=35] (B);
+          \draw[boog] (D) to[out=60,in=120,looseness=7] (D);
+          \path (-0.35,-0.35) rectangle (1.75,2.3);
+        \end{tikzpicture}
+      antwoord: |-
+        $3$: twee van de drie bogen $AB$, en de lus in $D$
+      nakijken: {getal: 3}
+
+- id: b1-tekeningen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Dezelfde graaf
+  sectie: 1
+  tags: [dezelfde graaf]
+  opgave: |-
+    De drie tekeningen gebruiken dezelfde namen voor de knopen.
+    \figuren{\begin{tikzpicture}[scale=0.75]
+      \knopen{P/0/0, Q/1.6/0, R/1.6/1.4, S/0.8/2.2, T/0/1.4}
+      \bogen{P/Q, Q/R, R/S, S/T, T/P, P/R, Q/T}
+      \node[grijs,font=\footnotesize] at (0.8,-.8) {tekening 1};
+    \end{tikzpicture}\qquad
+    \begin{tikzpicture}[scale=0.75]
+      \knopen{P/0/1, R/1.2/2, T/1.2/0, Q/2.6/1.6, S/2.6/0.4}
+      \bogen{P/Q, Q/R, R/S, S/T, T/P, P/R, Q/T}
+      \node[grijs,font=\footnotesize] at (1.3,-.8) {tekening 2};
+    \end{tikzpicture}\qquad
+    \begin{tikzpicture}[scale=0.75]
+      \knopen{P/0/0, Q/2/0, R/2/1.6, S/1/2.2, T/0/1.6}
+      \bogen{P/Q, Q/R, R/S, S/T, T/P, P/R, Q/S}
+      \node[grijs,font=\footnotesize] at (1,-.8) {tekening 3};
+    \end{tikzpicture}}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stellen tekening 1 en tekening 2 dezelfde graaf voor?
+      antwoord: |-
+        ja: dezelfde zeven bogen: $PQ$, $QR$, $RS$, $ST$, $TP$, $PR$ en $QT$
+      nakijken: {waar: true}
+    - opgave: |-
+        Stellen tekening 1 en tekening 3 dezelfde graaf voor?
+      antwoord: |-
+        nee: tekening 3 heeft de boog $QS$ in plaats van $QT$
+      nakijken: {waar: false}
+    - opgave: |-
+        In tekening 1 kruisen de bogen $PR$ en $QT$ elkaar. Moet je daar een knoop tekenen?
+      antwoord: |-
+        nee: twee bogen die elkaar kruisen, hebben daar geen gemeenschappelijke knoop
+      nakijken: {waar: false}
+
+- id: b1-graad1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Graad en bogen
+  sectie: 2
+  tags: [graad, handdrukstelling]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{A/0/0, B/1.6/0, C/2.6/1.2, D/1.6/2.4, E/0/2.4, F/-1/1.2}
+        \bogen{A/B, B/C, C/D, D/E, E/F, F/A, A/D, B/E, C/E}
+      \end{tikzpicture}
+  opgave: |-
+    Lees af in de graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de graad van $A$?
+      antwoord: |-
+        $\gr{A} = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Wat is de graad van $E$?
+      antwoord: |-
+        $\gr{E} = 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $9$
+      nakijken: {getal: 9}
+    - opgave: |-
+        Hoeveel knopen hebben een oneven graad?
+      antwoord: |-
+        $4$: $A$, $B$, $C$, $D$
+      nakijken: {getal: 4}
+
+- id: b1-graad2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Graad en bogen
+  sectie: 2
+  tags: [graad, handdrukstelling]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{K/0/0, L/2/0, M/2/1.8, N/0/1.8, O/3.4/0.9}
+        \bogen{K/L, L/M, M/N, N/K, L/O, M/O}
+        \draw[boog] (K) to[bend right=30] (L);
+        \draw[boog] (O) to[out=-30,in=30,looseness=7] (O);
+      \end{tikzpicture}
+  opgave: |-
+    Lees af in de graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de graad van $K$?
+      antwoord: |-
+        $\gr{K} = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Wat is de graad van $L$?
+      antwoord: |-
+        $\gr{L} = 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Wat is de graad van $O$?
+      antwoord: |-
+        $\gr{O} = 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Hoeveel knopen hebben een oneven graad?
+      antwoord: |-
+        $2$: $K$, $M$
+      nakijken: {getal: 2}
+
+- id: b1-graad3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Graad en bogen
+  sectie: 2
+  tags: [graad, handdrukstelling]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{P/0/0, Q/1.5/0.8, R/3/0, S/1.5/2, T/3.2/2, U/-0.2/2}
+        \bogen{P/Q, Q/R, P/R, Q/S, S/U, P/U}
+      \end{tikzpicture}
+  opgave: |-
+    Lees af in de graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de graad van $Q$?
+      antwoord: |-
+        $\gr{Q} = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Wat is de graad van $T$?
+      antwoord: |-
+        $\gr{T} = 0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $6$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Hoeveel knopen hebben een oneven graad?
+      antwoord: |-
+        $2$: $P$, $Q$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Hoeveel bogen moet je minstens toevoegen, zodat geen enkele knoop een oneven graad heeft?
+      antwoord: |-
+        $1$: een boog tussen $P$ en $Q$, de twee knopen met een oneven graad
+      nakijken: {getal: 1}
+
+- id: b1-hand1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Handdrukstelling
+  meng: hand
+  sectie: 2
+  tags: [handdrukstelling]
+  opgave: |-
+    Reken met de handdrukstelling.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Zeven knopen hebben elk graad 4. Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $\tfrac{7 \cdot 4}{2} = 14$
+      nakijken: {getal: 14}
+    - opgave: |-
+        Veertien knopen hebben elk graad 3. Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $\tfrac{14 \cdot 3}{2} = 21$
+      nakijken: {getal: 21}
+    - opgave: |-
+        Een graaf heeft 6 knopen met de graden 1, 2, 2, 3, 4 en 4. Hoeveel bogen heeft hij?
+      antwoord: |-
+        $\tfrac{16}{2} = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Een graaf heeft 12 bogen, en elke knoop heeft graad 3. Hoeveel knopen heeft hij?
+      antwoord: |-
+        $\tfrac{2 \cdot 12}{3} = 8$
+      nakijken: {getal: 8}
+
+- id: b1-hand3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Handdrukstelling
+  meng: hand
+  sectie: 2
+  tags: [handdrukstelling]
+  opgave: |-
+    Reken met de handdrukstelling.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een graaf heeft 9 knopen en 13 bogen. Elke knoop heeft graad 2 of graad 4. Hoeveel knopen hebben graad 4?
+      antwoord: |-
+        $4$: met $x$ knopen van graad 4 is $2(9 - x) + 4x = 26$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Een graaf heeft 8 knopen en 16 bogen. Elke knoop heeft graad 3 of graad 5. Hoeveel knopen hebben graad 5?
+      antwoord: |-
+        $4$: $3(8 - x) + 5x = 32$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Een graaf heeft 10 knopen en 12 bogen. Elke knoop heeft graad 1 of graad 3. Hoeveel knopen hebben graad 3?
+      antwoord: |-
+        $7$: $(10 - x) + 3x = 24$
+      nakijken: {getal: 7}
+
+- id: b1-bestaat
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Oneven graden
+  meng: bestaat
+  sectie: 2
+  tags: [handdrukstelling, even en oneven]
+  opgave: |-
+    Kan een graaf deze graden hebben? Lussen en meervoudige bogen mogen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $4, 2, 1$
+      antwoord: |-
+        nee: één oneven graad: een oneven aantal
+      nakijken: {waar: false}
+    - opgave: |-
+        $3, 3, 2, 1, 1$
+      antwoord: |-
+        ja: de som $3 + 3 + 2 + 1 + 1 = 10$ is even
+      nakijken: {waar: true}
+    - opgave: |-
+        $5, 5, 5$
+      antwoord: |-
+        nee: drie oneven graden: een oneven aantal
+      nakijken: {waar: false}
+    - opgave: |-
+        $4, 1, 1, 1, 1$
+      antwoord: |-
+        ja: de som $4 + 1 + 1 + 1 + 1 = 8$ is even
+      nakijken: {waar: true}
+    - opgave: |-
+        $3, 2, 2, 1, 1$
+      antwoord: |-
+        nee: drie oneven graden: een oneven aantal
+      nakijken: {waar: false}
+    - opgave: |-
+        $6, 3, 3, 3, 3$
+      antwoord: |-
+        ja: de som $6 + 3 + 3 + 3 + 3 = 18$ is even
+      nakijken: {waar: true}
+
+- id: b1-enkelbestaat
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Oneven graden
+  meng: enkel
+  sectie: 2
+  tags: [enkelvoudig, handdrukstelling]
+  opgave: |-
+    Bestaat er een enkelvoudige graaf met deze graden? Zo ja, geef de bogen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $3, 3, 3, 3$
+      antwoord: |-
+        ja: de volledige graaf met 4 knopen
+      nakijken: {waar: true}
+    - opgave: |-
+        $2, 2, 2, 2, 2$
+      antwoord: |-
+        ja: een vijfhoek
+      nakijken: {waar: true}
+    - opgave: |-
+        $4, 2, 2, 2$
+      antwoord: |-
+        nee: bij 4 knopen heeft een knoop hoogstens 3 buren
+      nakijken: {waar: false}
+    - opgave: |-
+        $4, 4, 2, 1, 1$
+      antwoord: |-
+        nee: de twee knopen met graad 4 zijn met alle andere verbonden, dus elke andere knoop heeft minstens graad 2
+      nakijken: {waar: false}
+    - opgave: |-
+        $1, 1, 1, 1, 1, 1$
+      antwoord: |-
+        ja: drie losse bogen
+      nakijken: {waar: true}
+    - opgave: |-
+        $4, 3, 3, 2, 2$
+      antwoord: |-
+        ja: bijvoorbeeld $AB$, $AC$, $AD$, $AE$, $BC$, $BD$, $CE$ (graden in de volgorde $A$ tot $E$)
+      nakijken: {waar: true}
+
+- id: b1-volledig1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Volledige graaf
+  meng: volledig
+  sectie: 2
+  tags: [volledige graaf, context]
+  opgave: |-
+    Gebruik een volledige graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Negen vrienden klinken op nieuwjaar allemaal één keer met elkaar. Hoe vaak klinken er twee glazen?
+      antwoord: |-
+        $\tfrac{9 \cdot 8}{2} = 36$
+      nakijken: {getal: 36}
+    - opgave: |-
+        Tussen zes steden is er een rechtstreekse vlucht tussen elke twee steden. Hoeveel verbindingen zijn er?
+      antwoord: |-
+        $\tfrac{6 \cdot 5}{2} = 15$
+      nakijken: {getal: 15}
+    - opgave: |-
+        Elf ploegen spelen een competitie waarin elke ploeg elke andere één keer ontmoet. Hoeveel wedstrijden zijn er?
+      antwoord: |-
+        $\tfrac{11 \cdot 10}{2} = 55$
+      nakijken: {getal: 55}
+    - opgave: |-
+        Zeven ploegen ontmoeten elkaar twee keer: één keer thuis en één keer op verplaatsing. Hoeveel wedstrijden zijn er?
+      antwoord: |-
+        $7 \cdot 6 = 42$
+      nakijken: {getal: 42}
+
+- id: b1-volledig2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Volledige graaf
+  meng: volledig
+  sectie: 2
+  tags: [volledige graaf, context]
+  opgave: |-
+    Gebruik een volledige graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een achthoek heeft hoekpunten en zijden. Hoeveel diagonalen heeft hij?
+      antwoord: |-
+        $\tfrac{8 \cdot 7}{2} - 8 = 20$
+      nakijken: {getal: 20}
+    - opgave: |-
+        Op een schaaktoernooi speelt iedereen één partij tegen iedereen. Er worden 21 partijen gespeeld. Hoeveel spelers doen mee?
+      antwoord: |-
+        $7$: $\tfrac{7 \cdot 6}{2} = 21$
+      nakijken: {getal: 7}
+    - opgave: |-
+        Op een receptie geven alle gasten elkaar één keer de hand: 78 handdrukken. Hoeveel gasten zijn er?
+      antwoord: |-
+        $13$: $\tfrac{13 \cdot 12}{2} = 78$
+      nakijken: {getal: 13}
+
+- id: b1-lichamen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Handdrukstelling
+  sectie: 2
+  tags: [handdrukstelling, context]
+  opgave: |-
+    Maak van een lichaam een graaf: elk hoekpunt is een knoop, elke ribbe een boog. Bereken het aantal ribben met de handdrukstelling.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een prisma met een driehoek als grondvlak: 6 hoekpunten, elk op 3 ribben.
+      antwoord: |-
+        $\tfrac{6 \cdot 3}{2} = 9$
+      nakijken: {getal: 9}
+    - opgave: |-
+        Een prisma met een vijfhoek als grondvlak: 10 hoekpunten, elk op 3 ribben.
+      antwoord: |-
+        $\tfrac{10 \cdot 3}{2} = 15$
+      nakijken: {getal: 15}
+    - opgave: |-
+        Een piramide met een vierkant als grondvlak: de top ligt op 4 ribben, de 4 andere hoekpunten elk op 3.
+      antwoord: |-
+        $\tfrac{4 + 4 \cdot 3}{2} = 8$
+      nakijken: {getal: 8}
+
+- id: b1-wnw
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  sectie: 2
+  tags: [waar of niet waar, handdrukstelling, enkelvoudig]
+  opgave: |-
+    Waar of niet waar? Geef een tegenvoorbeeld als de bewering niet waar is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een graaf met 5 knopen kan precies 3 knopen met een oneven graad hebben.
+      antwoord: |-
+        niet waar: het aantal knopen met een oneven graad is altijd even
+      nakijken: {waar: false}
+    - opgave: |-
+        Als elke knoop een even graad heeft, dan is het aantal bogen even.
+      antwoord: |-
+        niet waar: een driehoek: graden 2, 2, 2 en 3 bogen
+      nakijken: {waar: false}
+    - opgave: |-
+        Een enkelvoudige graaf met 6 knopen heeft hoogstens 15 bogen.
+      antwoord: |-
+        waar: de volledige graaf met 6 knopen heeft er 15
+      nakijken: {waar: true}
+    - opgave: |-
+        In een enkelvoudige graaf met 5 knopen kan een knoop graad 5 hebben.
+      antwoord: |-
+        niet waar: er zijn maar 4 andere knopen
+      nakijken: {waar: false}
+
+- id: b1-kabels
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [handdrukstelling, enkelvoudig, context, denkopgave]
+  opgave: |-
+    Op een LAN-party staan 13 computers. Elke computer moet met een kabel verbonden zijn met even veel andere computers, en tussen twee computers ligt hoogstens één kabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Kan elke computer verbonden zijn met precies 5 andere?
+      antwoord: |-
+        nee: de som van de graden zou $13 \cdot 5 = 65$ zijn, en die is oneven
+      nakijken: {waar: false}
+    - opgave: |-
+        Elke computer is verbonden met precies 6 andere. Hoeveel kabels liggen er?
+      antwoord: |-
+        $\tfrac{13 \cdot 6}{2} = 39$
+      nakijken: {getal: 39}
+
+- id: b1-geisoleerd
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [volledige graaf, enkelvoudig, denkopgave]
+  opgave: |-
+    Een enkelvoudige graaf heeft 8 knopen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel bogen kan hij hoogstens hebben, als er een geïsoleerde knoop is?
+      antwoord: |-
+        $\tfrac{7 \cdot 6}{2} = 21$: de 7 andere knopen vormen een volledige graaf
+      nakijken: {getal: 21}
+    - opgave: |-
+        Hoeveel bogen moet hij minstens hebben, zodat er zeker geen geïsoleerde knoop is?
+      antwoord: |-
+        $22$
+      nakijken: {getal: 22}
+    - opgave: |-
+        Hij heeft 26 bogen. Hoeveel bogen ontbreken er nog om hem volledig te maken?
+      antwoord: |-
+        $\tfrac{8 \cdot 7}{2} - 26 = 2$
+      nakijken: {getal: 2}
+
+- id: b1-bewijs1
+  pakketten: [5]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  sectie: 2
+  tags: [bewijs, handdrukstelling]
+  opgave: |-
+    Bewijs: als elke knoop van een graaf graad 3 heeft, dan is het aantal knopen even.
+  antwoord: |-
+    Met $n$ knopen is de som van de graden $3n$. Volgens de handdrukstelling is die som $2b$, een even getal. Dan is $3n$ even, en omdat $3$ oneven is, is $n$ even.
+
+- id: b1-bewijs2
+  pakketten: [5]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  sectie: 2
+  tags: [bewijs, handdrukstelling, enkelvoudig]
+  opgave: |-
+    Bewijs: een enkelvoudige graaf met $n$ knopen heeft hoogstens $\tfrac{n(n - 1)}{2}$ bogen. Tip: wat is de grootste graad die een knoop kan hebben?
+  antwoord: |-
+    In een enkelvoudige graaf is een knoop met elke andere knoop hoogstens één keer verbonden, en niet met zichzelf: zijn graad is hoogstens $n - 1$. De som van de graden is dus hoogstens $n(n - 1)$. Volgens de handdrukstelling is die som $2b$, dus $2b \leqslant n(n - 1)$ en $b \leqslant \tfrac{n(n - 1)}{2}$.
+
+- id: b1-gericht1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gerichte graaf
+  sectie: 3
+  tags: [gerichte graaf, graad]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{A/0/0, B/1.8/0, C/2.8/1.4, D/1.4/2.4, E/0/1.4}
+        \pijlen{A/B, B/C, C/D, D/E, E/A, A/C, D/B}
+      \end{tikzpicture}
+  opgave: |-
+    Lees af in de gerichte graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de ingraad van $C$?
+      antwoord: |-
+        $2$: van $B$ en van $A$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Wat is de uitgraad van $D$?
+      antwoord: |-
+        $2$: naar $E$ en naar $B$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Hoeveel pijlen heeft de graaf?
+      antwoord: |-
+        $7$
+      nakijken: {getal: 7}
+    - opgave: |-
+        Kun je langs de pijlen van $B$ naar $A$?
+      antwoord: |-
+        ja: $B, C, D, E, A$
+      nakijken: {waar: true}
+    - opgave: |-
+        Langs hoeveel pijlen gaat de kortste weg van $B$ naar $A$?
+      antwoord: |-
+        $4$: $B, C, D, E, A$
+      nakijken: {getal: 4}
+
+- id: b1-tent
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Schema
+  sectie: 3
+  tags: [schema, gerichte graaf, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.7]
+        \knopen{G/0/1, B/1.5/1, S/1.5/-0.2, R/3/0.4, H/4.5/0.4, L/6/0.4}
+        \pijlen{G/B, B/R, S/R, R/H, H/L}
+      \end{tikzpicture}
+  opgave: |-
+    Je zet een tent op. Je legt het grondzeil ($G$), rolt de binnentent uit ($B$), steekt de stokken in elkaar ($S$), zet de tent recht ($R$), slaat de haringen in de grond ($H$) en spant de scheerlijnen ($L$). Een pijl betekent: moet eerst.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Kan het in de volgorde $S, G, B, R, H, L$?
+      antwoord: |-
+        ja: elke pijl wijst naar een latere taak
+      nakijken: {waar: true}
+    - opgave: |-
+        Kan het in de volgorde $G, S, R, B, H, L$?
+      antwoord: |-
+        nee: $B$ moet voor $R$
+      nakijken: {waar: false}
+    - opgave: |-
+        Hoeveel goede volgordes zijn er?
+      antwoord: |-
+        $3$: $S$ kan voor $G$, tussen $G$ en $B$, of na $B$
+      nakijken: {getal: 3}
+
+- id: b1-band
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Schema
+  sectie: 3
+  tags: [schema, gerichte graaf, context]
+  opgave: |-
+    Je herstelt een lekke band. Je haalt het wiel uit de fiets ($V$), neemt de band eraf ($B$), zoekt het lek ($K$), plakt de binnenband ($P$), legt de band terug ($R$) en zet het wiel terug in de fiets ($T$). Je kunt het lek pas zoeken als het wiel uit de fiets is, de band kan pas van het wiel als het wiel uit de fiets is, en plakken kan pas als de band eraf is en het lek gevonden is. Daarna leg je de band terug en zet je het wiel terug.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken het schema als een gerichte graaf.
+      antwoord: |-
+        de pijlen $V \to B$, $V \to K$, $B \to P$, $K \to P$, $P \to R$, $R \to T$
+    - opgave: |-
+        Hoeveel goede volgordes zijn er?
+      antwoord: |-
+        $2$: $V, B, K, P, R, T$ en $V, K, B, P, R, T$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Je zoekt het lek pas als de band eraf is. Hoeveel goede volgordes blijven er?
+      antwoord: |-
+        $1$
+      nakijken: {getal: 1}
+
+- id: b1-planning
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [schema, gerichte graaf, context, denkopgave]
+  opgave: |-
+    Een aannemer bouwt een tuinhuis. De fundering ($F$) duurt 5 dagen, de muren ($M$) 10 dagen, het dak ($D$) 4 dagen, de ramen ($R$) 3 dagen, de elektriciteit ($E$) 6 dagen en de afwerking ($A$) 7 dagen. De muren komen na de fundering; dak, ramen en elektriciteit na de muren; de afwerking na het dak, de ramen en de elektriciteit. Verschillende ploegen kunnen tegelijk werken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Na hoeveel dagen is het tuinhuis ten vroegste klaar?
+      antwoord: |-
+        $5 + 10 + 6 + 7 = 28$: de elektriciteit duurt het langst van de drie
+      nakijken: {getal: 28}
+    - opgave: |-
+        Hoeveel dagen mogen de ramen uitlopen, zonder dat het tuinhuis later klaar is?
+      antwoord: |-
+        $3$: de ramen mogen 6 dagen duren, zoals de elektriciteit
+      nakijken: {getal: 3}
+
+- id: b1-gewogen1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gewogen graaf
+  sectie: 3
+  tags: [gewogen graaf, kortste pad, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.75]
+        \knopen{A/0/0, B/1.8/1.2, C/1.8/-1.2, D/3.8/1.2, E/3.8/-1.2, F/5.4/0}
+        \gbogen{A/B/6, A/C/3, B/C/2, B/D/5, C/E/9, D/E/3, D/F/7, E/F/2}
+      \end{tikzpicture}
+  opgave: |-
+    De graaf toont de fietspaden in een streek, met hun lengte in km.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang is de route $A, B, C, E, F$?
+      antwoord: |-
+        $6 + 2 + 9 + 2 = 19$ km
+      nakijken: {getal: 19}
+    - opgave: |-
+        Hoe lang is de route $A, C, E, F$?
+      antwoord: |-
+        $3 + 9 + 2 = 14$ km
+      nakijken: {getal: 14}
+    - opgave: |-
+        Hoe lang is de route $A, C, B, D, F$?
+      antwoord: |-
+        $3 + 2 + 5 + 7 = 17$ km
+      nakijken: {getal: 17}
+    - opgave: |-
+        Probeer de routes. Hoe lang is de kortste route van $A$ naar $F$?
+      antwoord: |-
+        $14$ km: $A, C, E, F$
+      nakijken: {getal: 14}
+
+- id: b1-koerier
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gewogen graaf
+  sectie: 3
+  tags: [gewogen graaf, kortste pad, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{P/0/0, Q/2/0.9, R/2/-0.9, S/4/0}
+        \gbogen{P/Q/12, P/R/7, Q/R/4, Q/S/6, R/S/15}
+      \end{tikzpicture}
+  opgave: |-
+    Een koerier rijdt tussen vier magazijnen. De graaf toont de reistijden in minuten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang duurt de route $P, Q, S$?
+      antwoord: |-
+        $12 + 6 = 18$ minuten
+      nakijken: {getal: 18}
+    - opgave: |-
+        Hoe lang duurt de route $P, R, Q, S$?
+      antwoord: |-
+        $7 + 4 + 6 = 17$ minuten
+      nakijken: {getal: 17}
+    - opgave: |-
+        Hoeveel paden zijn er van $P$ naar $S$?
+      antwoord: |-
+        $4$: $P, Q, S$ en $P, R, S$ en $P, Q, R, S$ en $P, R, Q, S$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Hoe lang duurt de snelste route van $P$ naar $S$?
+      antwoord: |-
+        $17$ minuten: $P, R, Q, S$
+      nakijken: {getal: 17}
+
+- id: b1-trein
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gewogen graaf
+  sectie: 3
+  tags: [gewogen graaf, model opstellen, kortste pad, context]
+  opgave: |-
+    Een treinkaart kost tussen deze steden zoveel euro. Er zijn geen andere rechtstreekse treinen.
+    \begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline $AB$ & $AG$ & $AM$ & $BG$ & $BL$ & $GL$ & $ML$ \\ \hline
+    9 & 14 & 6 & 7 & 12 & 4 & 15 \\ \hline
+    \end{tabular}\end{center}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken de gewogen graaf.
+      antwoord: |-
+        vijf knopen $A$, $B$, $G$, $L$, $M$, met de zeven bogen en hun prijs
+    - opgave: |-
+        Hoeveel kost de reis $A, M, L$?
+      antwoord: |-
+        $6 + 15 = 21$ euro
+      nakijken: {getal: 21}
+    - opgave: |-
+        Wat is de goedkoopste reis van $A$ naar $L$? Hoeveel kost ze?
+      antwoord: |-
+        $18$ euro: $A, G, L$
+      nakijken: {getal: 18}
+    - opgave: |-
+        Hoeveel reizen van $A$ naar $L$ hebben precies één overstap?
+      antwoord: |-
+        $3$: via $B$, via $G$ of via $M$
+      nakijken: {getal: 3}
+
+- id: b1-eenrichting
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gewogen graaf
+  sectie: 3
+  tags: [gerichte graaf, gewogen graaf, kortste pad, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.85]
+        \knopen{S/0/0, A/1.6/1, B/1.6/-1, C/3.2/1, T/3.2/-1}
+        \gpijlen{S/A/4, S/B/2, B/A/1, A/C/3, C/T/2, B/T/7}
+        \draw[pijl] (T) to[out=-110,in=-90,looseness=1.6] node[gewicht] {$5$} (S);
+      \end{tikzpicture}
+  opgave: |-
+    In een wijk zijn alle straten eenrichtingsstraten. De graaf toont de rijtijden in minuten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang duurt de snelste rit van $S$ naar $T$?
+      antwoord: |-
+        $8$ minuten: $S, B, A, C, T$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Hoe lang duurt de snelste rit van $T$ naar $C$?
+      antwoord: |-
+        $5 + 2 + 1 + 3 = 11$ minuten: $T, S, B, A, C$
+      nakijken: {getal: 11}
+    - opgave: |-
+        Kun je van elk kruispunt naar elk ander rijden?
+      antwoord: |-
+        ja: alle kruispunten liggen op het circuit $S, B, A, C, T, S$
+      nakijken: {waar: true}

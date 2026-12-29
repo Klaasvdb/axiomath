@@ -6,10 +6,26 @@ Cursus voor pakket 4 (B+S''), leerplandoelen 44-46, volgens de [ontwerpregels](.
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rijen: begrippen | `hoofdstukken/01-rijen-begrippen.tex` | LPD 44 | eerste versie, nog na te lezen |
-| 2. Rekenkundige en meetkundige rijen | `hoofdstukken/02-rekenkundige-en-meetkundige-rijen.tex` | LPD 44 | eerste versie, nog na te lezen |
-| 3. Somformules | `hoofdstukken/03-somformules.tex` | LPD 44 | eerste versie, nog na te lezen |
-| 4. Limiet van een rij | `hoofdstukken/04-limiet-van-een-rij.tex` | LPD 45 en 46 | eerste versie, nog na te lezen |
+| 1. Rijen: begrippen | `hoofdstukken/01-rijen-begrippen.tex` | LPD 44 | tweede versie, na te lezen |
+| 2. Rekenkundige en meetkundige rijen | `hoofdstukken/02-rekenkundige-en-meetkundige-rijen.tex` | LPD 44 | tweede versie, na te lezen |
+| 3. Somformules | `hoofdstukken/03-somformules.tex` | LPD 44 | tweede versie, na te lezen |
+| 4. Limiet van een rij | `hoofdstukken/04-limiet-van-een-rij.tex` | LPD 45 en 46 | tweede versie, na te lezen |
+
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, de vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en de pagina's van dit handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Alle antwoorden nagerekend, geen fout gevonden. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Rijen/README.md>); voor dit pakket vooral:
+
+- **Hoofdstuk 1:** de Verken gebruikt geen trappen meer (die waren het probleem, half opgelost vóór *Terug naar het probleem*) maar rechthoeken met tegels; opdracht `h1-o14` gaat over een bos in plaats van een zwembad.
+- **Secties beginnen met een vraag**, leerplannoten met `\doelen`, de intrestformules in een tabel met raster, de grafiek $q = -\tfrac12$ zonder punten op de getallen van de as, opgaven met dezelfde vraag niet meer naast elkaar.
+- **Pakket 4:** twee voorbeelden *Terug naar het probleem* in hoofdstuk 4 werden er één, met een nieuw voorbeeld (de bibliotheek) ervoor; korte oefening `h3-k7` stond alleen op een pagina. Het handboek telt 72 pagina's (was 74). Het schema *Fout? Herhaal* van hoofdstuk 2 staat nog alleen op een pagina (p. 41): er ontbreekt ongeveer 1 cm onder de test.
+
+**Lestijden (nagekeken op 2 dec 2026).** Volgens `Studiewijzers/lestijden.yaml` (geschat uit de bladzijden, voorbeelden en opdrachten) krijgt Rijen in pakket 4 **21 lestijden** (5, 6, 5 en 5, telkens met een les voor Test jezelf); pakket 1 krijgt er 18, 2 16 en 3 15. Zie de README van pakket 1 voor de verschillen tussen de pakketten.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht, met de feedback op axiomath.be erbij (niet opgehaald).
+- **Lestijden:** zie hierboven; de vier pakketten samen te bekijken.
+- **Fout? Herhaal** van hoofdstuk 2 alleen op een pagina (zie hierboven).
 
 ## PDF's
 
@@ -47,4 +63,4 @@ Wat eigen is aan deze cursus staat in `notatie.tex`: `\minigrafiek` (kleine graf
 
 ## Controle
 
-De afgeronde getallen in de leerstof zijn nagerekend met een script. De oefeningen zijn zonder inhoudelijke wijziging uit de eerste versie overgezet naar de oefeningenbank. Nog te doen: nalezen door andere leerkrachten. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De afgeronde getallen in de leerstof zijn nagerekend met een script. Sinds de tweede versie (2 dec 2026) zijn ook alle antwoorden van de oefeningenbank nagerekend (zie *Tweede versie*). Nog te doen: nalezen door andere leerkrachten. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

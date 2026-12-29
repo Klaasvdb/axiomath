@@ -24,7 +24,7 @@ De Franse wiskundige Édouard Lucas bracht het spel in 1883 op de markt, met een
 \end{tikzpicture}}
 \end{probleem}
 
-\lkr{Leerplan B+S'': de bewijstechniek volledige inductie bij LPD 4. Toepassingen uit andere cursussen (de somformule van een meetkundige rij, De Moivre, het aantal deelverzamelingen) staan als Koppel. De beeldspraak van de dominostenen helpt, maar laat leerlingen de inductiestap telkens als een implicatie formuleren: \textit{als het klopt voor $k$, dan voor $k + 1$}. Laat het probleem echt spelen, met munten van verschillende grootte of een online versie, met 3 en 4 schijven: zo ontdekken leerlingen zelf dat je de kleinere toren eerst opzij moet zetten. De oplossing staat in voorbeeld~\ref{vb:h3-lukt} (lukt het?) en voorbeeld~\ref{vb:h3-terug} (hoeveel zetten?).}
+\lkr{\doelen[B+S'']{4} (wiskundige redeneringen beargumenteren en uitspraken bewijzen), met de bewijstechniek volledige inductie. Toepassingen uit andere cursussen (de somformule van een meetkundige rij, De Moivre, het aantal deelverzamelingen) staan als Koppel. De beeldspraak van de dominostenen helpt, maar laat leerlingen de inductiestap telkens als een implicatie formuleren: \textit{als het klopt voor $k$, dan voor $k + 1$}. Laat het probleem echt spelen, met munten van verschillende grootte of een online versie, met 3 en 4 schijven: zo ontdekken leerlingen zelf dat je de kleinere toren eerst opzij moet zetten. De oplossing staat in voorbeeld~\ref{vb:h3-lukt} (lukt het?) en voorbeeld~\ref{vb:h3-terug} (hoeveel zetten?).}
 
 Je kunt de toren van Hanoi proberen met 3, 4 en 5 schijven, maar \textit{elk aantal} schijven proberen gaat niet. Zo is het met elke uitspraak over alle natuurlijke getallen: je kunt ze niet één voor één controleren, want dat zijn er oneindig veel. Volledige inductie is een bewijstechniek precies voor zulke uitspraken. Je bewijst twee dingen: dat de uitspraak klopt voor het eerste getal, en dat ze \textit{doorgegeven} wordt van elk getal naar het volgende. Dan klopt ze voor allemaal, zoals een rij dominostenen die allemaal omvalt. Op het einde van het hoofdstuk berekenen we hoe lang de monniken uit de legende bezig zijn.
 
@@ -37,30 +37,7 @@ Je kunt de toren van Hanoi proberen met 3, 4 en 5 schijven, maar \textit{elk aan
 %========================================================================================
 \section{Het principe}\label{sec:h3-principe}
 
-\voorbeeld{}{Terug naar het probleem. Bij het spel \textit{de toren van Hanoi} liggen schijven op een pin, van groot onderaan tot klein bovenaan. Je moet de hele toren naar een andere pin brengen. Je verplaatst telkens één schijf, je mag een derde pin als hulp gebruiken, en je legt nooit een schijf op een kleinere. Lukt het met elk aantal schijven?\label{vb:h3-lukt}}{%
-\uitleg{Met één schijf is het één zet. Met twee schijven: de kleine opzij, de grote naar het doel, de kleine erop. Maar met tien schijven verlies je snel het overzicht. Het idee is om niet bij het begin te starten, maar te veronderstellen dat je een toren van $k$ schijven al kunt verplaatsen.}
-Dan kun je ook een toren van $k + 1$ schijven verplaatsen:
-\figuren{\begin{tikzpicture}[scale=.36,font=\scriptsize,>={Stealth[length=1.6mm]}]
-  \foreach \p/\sx in {0/0,1/11,2/22,3/33}{%
-    \begin{scope}[shift={(\sx,0)}]
-      \fill[grijs!60] (-.2,-.15) rectangle (8.2,0);
-      \foreach \x in {1.3,4,6.7}{\fill[grijs!80] (\x-.07,0) rectangle (\x+.07,3);}
-      % grootste schijf
-      \pgfmathsetmacro{\gx}{\p<2 ? 1.3 : 6.7}
-      \filldraw[draw=accent,fill=accent!65] (\gx-1.25,0) rectangle (\gx+1.25,.55);
-      % de k kleinere schijven samen
-      \pgfmathsetmacro{\kx}{\p==0 ? 1.3 : (\p==3 ? 6.7 : 4)}
-      \pgfmathsetmacro{\ky}{(\p==0 || \p==3) ? .55 : 0}
-      \filldraw[draw=accent,fill=accent!25] (\kx-.95,\ky) -- (\kx+.95,\ky) -- (\kx+.45,\ky+1.8) -- (\kx-.45,\ky+1.8) -- cycle;
-      \node at (\kx,\ky+.85) {$k$};
-    \end{scope}}
-  \foreach \sx/\t in {8.6/{$k$ schijven},19.6/{grootste},30.6/{$k$ schijven}}{%
-    \draw[->,thick,accent] (\sx,1.5) -- (\sx+2,1.5);
-    \node[above,align=center] at (\sx+1,1.6) {\t};}
-\end{tikzpicture}}
-Verplaats eerst de $k$ bovenste schijven naar de hulppin. Dat kun je, want de grootste schijf ligt onderaan en stoort niet: elke schijf mag erop. Zet dan de grootste schijf op het doel, en verplaats de $k$ schijven er weer bovenop. Uit \textit{het lukt met 1 schijf} volgt zo \textit{het lukt met 2}, daaruit \textit{het lukt met 3}, en zo verder: het lukt met elk aantal.}
-
-Ook in de Verken gaf je iets door: het patroon van 50 naar 51, en daarna van $k$ naar $k + 1$. Dat doorgeven is het hart van volledige inductie. Samen met een eerste geval levert het een bewijs voor alle natuurlijke getallen.
+Hoe bewijs je iets voor alle natuurlijke getallen, als je ze niet allemaal kunt nagaan? In de Verken gaf je het patroon door: uit de som van de eerste 50 oneven getallen volgde die van de eerste 51 met één stap, en dezelfde stap werkt van elke $k$ naar $k + 1$. Klopt het patroon voor $n = 1$, dan volgt het dus voor 2, daaruit voor 3, en zo verder. Dat doorgeven is het hart van volledige inductie. Samen met een eerste geval levert het een bewijs voor alle natuurlijke getallen.
 
 \begin{theorie}
 \begin{stelling}{Volledige inductie}
@@ -102,6 +79,35 @@ In de inductiestap neem je aan dat $P(k)$ waar is: de \textbf{inductiehypothese}
 
 De eerste steen valt (basisstap), en elke steen die valt, duwt de volgende om (inductiestap): dan vallen ze allemaal. Zonder basisstap valt er niets om; zonder inductiestap kan de rij ergens stoppen. Het bewijs hierboven zegt hetzelfde: was er een eerste steen die blijft staan, dan had de steen ervoor hem omgeduwd.
 
+Met dat principe kun je al een eerste vraag van het probleem beantwoorden.
+
+\voorbeeld{}{Terug naar het probleem. Bij het spel \textit{de toren van Hanoi} liggen schijven op een pin, van groot onderaan tot klein bovenaan. Je moet de hele toren naar een andere pin brengen. Je verplaatst telkens één schijf, je mag een derde pin als hulp gebruiken, en je legt nooit een schijf op een kleinere. Lukt het met elk aantal schijven?\label{vb:h3-lukt}}{%
+\uitleg{Met één schijf is het één zet. Met twee schijven: de kleine opzij, de grote naar het doel, de kleine erop. Maar met tien schijven verlies je snel het overzicht. We gebruiken volledige inductie, met $P(n)$: \textit{een toren van $n$ schijven kun je naar een andere pin brengen}.}
+\textit{Basisstap.} Eén schijf breng je met één zet naar het doel.
+
+\textit{Inductiestap.} Stel dat je een toren van $k$ schijven kunt verplaatsen. Dan kun je ook een toren van $k + 1$ schijven verplaatsen:
+\figuren{\begin{tikzpicture}[scale=.36,font=\scriptsize,>={Stealth[length=1.6mm]}]
+  \foreach \p/\sx in {0/0,1/11,2/22,3/33}{%
+    \begin{scope}[shift={(\sx,0)}]
+      \fill[grijs!60] (-.2,-.15) rectangle (8.2,0);
+      \foreach \x in {1.3,4,6.7}{\fill[grijs!80] (\x-.07,0) rectangle (\x+.07,3);}
+      % grootste schijf
+      \pgfmathsetmacro{\gx}{\p<2 ? 1.3 : 6.7}
+      \filldraw[draw=accent,fill=accent!65] (\gx-1.25,0) rectangle (\gx+1.25,.55);
+      % de k kleinere schijven samen
+      \pgfmathsetmacro{\kx}{\p==0 ? 1.3 : (\p==3 ? 6.7 : 4)}
+      \pgfmathsetmacro{\ky}{(\p==0 || \p==3) ? .55 : 0}
+      \filldraw[draw=accent,fill=accent!25] (\kx-.95,\ky) -- (\kx+.95,\ky) -- (\kx+.45,\ky+1.8) -- (\kx-.45,\ky+1.8) -- cycle;
+      \node at (\kx,\ky+.85) {$k$};
+    \end{scope}}
+  \foreach \sx/\t in {8.6/{$k$ schijven},19.6/{grootste},30.6/{$k$ schijven}}{%
+    \draw[->,thick,accent] (\sx,1.5) -- (\sx+2,1.5);
+    \node[above,align=center] at (\sx+1,1.6) {\t};}
+\end{tikzpicture}}
+Verplaats eerst de $k$ bovenste schijven naar de hulppin. Dat kan volgens de inductiehypothese, want de grootste schijf ligt onderaan en stoort niet: elke schijf mag erop. Zet dan de grootste schijf op het doel, en verplaats de $k$ schijven er weer bovenop.
+
+\textit{Besluit.} Volgens het principe van volledige inductie lukt het met elk aantal schijven.}
+
 \begin{oefeningen}
 \oef{h3-domino}
 \end{oefeningen}
@@ -111,7 +117,7 @@ De eerste steen valt (basisstap), en elke steen die valt, duwt de volgende om (i
 
 \subsection{Een somformule bewijzen}
 
-Een somformule zegt wat de som van de eerste $n$ termen is. Ze leent zich goed voor inductie: de som tot $k + 1$ is de som tot $k$, plus één term.
+Hoe bewijs je dat $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ voor elke $n$? Zo'n somformule zegt wat de som van de eerste $n$ termen is. Ze leent zich goed voor inductie: de som tot $k + 1$ is de som tot $k$, plus één term.
 
 \voorbeeld{}{Bewijs dat voor elk natuurlijk getal $n \geqslant 1$ geldt: $1 + 2 + 3 + \cdots + n = \dfrac{n(n + 1)}{2}$.\label{vb:h3-som}}{%
 \uitleg{$P(n)$ is de formule voor $n$. In de inductiestap schrijven we de som tot $k + 1$ als de som tot $k$ plus de laatste term, en gebruiken de inductiehypothese voor de som tot $k$.}
@@ -160,7 +166,7 @@ De formule is vals: ze geeft telkens 1 meer dan de echte som $\frac{n(n + 1)}{2}
 
 \subsection{Deelbaarheid}
 
-Volledige inductie werkt niet alleen bij somformules. Bij deelbaarheid schrijf je het getal voor $k + 1$ als iets met het getal voor $k$.
+Werkt volledige inductie ook als er geen som is om één term langer te maken? Ja: bij deelbaarheid schrijf je het getal voor $k + 1$ als iets met het getal voor $k$.
 
 \voorbeeld{}{Bewijs dat $4^n - 1$ deelbaar is door 3 voor elk natuurlijk getal $n$.\label{vb:h3-deelbaar}}{%
 \uitleg{In de inductiestap schrijven we $4^{k + 1} = 4 \cdot 4^k$, en gebruiken we de hypothese $4^k - 1 = 3m$, dus $4^k = 3m + 1$.}
@@ -274,9 +280,9 @@ De monniken zijn ongeveer 585 miljard jaar bezig. Het heelal is volgens de huidi
 
 \oef{h3-o28}
 
-\oef{h3-o7}
-
 \oef{h3-o26}
+
+\oef{h3-o7}
 
 \needspace{12\baselineskip}
 \oef{h3-o8}

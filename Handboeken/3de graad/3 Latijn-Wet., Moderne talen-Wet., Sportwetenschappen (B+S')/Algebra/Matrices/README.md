@@ -16,9 +16,9 @@ De inverse, de determinant, de rang en stelsels met een parameter staan niet in 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met matrices | `hoofdstukken/01-rekenen-met-matrices.tex` | LPD 26 (bewijzen: LPD 4) | afgestemd, nog na te lezen |
-| 2. Stelsels en de methode van Gauss-Jordan | `hoofdstukken/02-stelsels.tex` | LPD 28 | afgestemd, nog na te lezen |
-| 3. Matrixmodellen | `hoofdstukken/04-matrixmodellen.tex` | LPD 27 (evenwicht met Gauss-Jordan: LPD 28) | afgestemd, nog na te lezen |
+| 1. Rekenen met matrices | `hoofdstukken/01-rekenen-met-matrices.tex` | LPD 26 (bewijzen: LPD 4) | tweede versie, na te lezen |
+| 2. Stelsels en Gauss-Jordan | `hoofdstukken/02-stelsels.tex` | LPD 28 | tweede versie, na te lezen |
+| 3. Matrixmodellen | `hoofdstukken/04-matrixmodellen.tex` | LPD 27 (evenwicht met Gauss-Jordan: LPD 28) | tweede versie, na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -36,15 +36,27 @@ Aantallen in pakket 3 (pakket 4 tussen haakjes):
 | Hoofdstuk | Voorbeelden | Korte oefeningen | Opdrachten | Koppel | Testvragen |
 |---|---|---|---|---|---|
 | 1. Rekenen met matrices | 20 (20) | 14 (14) | 25 (25) | 3 (3) | 8 (8) |
-| 2. Stelsels en de methode van Gauss-Jordan | 6 (7) | 7 (9) | 23 (26) | 2 (2) | 6 (7) |
+| 2. Stelsels en Gauss-Jordan | 6 (7) | 7 (9) | 23 (26) | 2 (2) | 6 (7) |
 | 3. Matrixmodellen | 8 (8) | 8 (8) | 26 (26) | 3 (3) | 7 (7) |
 
-Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 73 pagina's (was 101, met vier hoofdstukken), de leerkrachtenversie 78 (was 108), de zelfstudieversie 82 (was 113), de numerieke oplossingen 7 (was 9) en de uitgewerkte oplossingen 30 (was 43).
+Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 71 pagina's (pakket 4: 99, met vier hoofdstukken), de leerkrachtenversie 77, de zelfstudieversie 81, de numerieke oplossingen 7 en de uitgewerkte oplossingen 30.
+
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, de vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van het handboek bekeken (pakket 2 en 3 hebben op de voorkant na hetzelfde handboek, nagegaan op de tekst van elke pagina), met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Matrices/README.md>); voor dit pakket vooral:
+
+- **Het probleem niet tussendoor:** de Verken en de voorbeelden *rij maal kolom* en *product in een context* van hoofdstuk 1 rekenden met de gegevens van het vertaalbureau; ze gebruiken nu een eigen context (fruit voor twee scholen). De inleiding van *Rijbewerkingen* (hoofdstuk 2) noemt de Chinese rekenmeesters van het probleem niet meer.
+- Secties 1.3, 1.5, 2.2, 2.3, 3.1 en 3.3 beginnen met een vraag. Hoofdstuk 2 heet *Stelsels en Gauss-Jordan*: de lange titel liep in pakket 4 over de rand van de hoofdstukband.
+- **Nagerekend:** alle antwoorden en uitwerkingen van de oefeningenbank, de rijherleidingen en de getallen in de hoofdstukken (SymPy en NumPy), geen fout antwoord.
+- **Figuren:** de getallen van het rooster in opdracht `h2-o18` (drie stelsels, drie figuren) staan op een witte achtergrond en botsen niet meer; het label *start: 300 warm* stond bij de verkeerde kromme; een rechte bij de drie soorten stelsels liep boven de as uit.
+- **Bladspiegel:** de Verken van hoofdstuk 1 brak tussen haar tabellen en haar deelvragen; koppen stonden onderaan een pagina zonder hun kader (*Distributiviteit*, *Een getal in een product*, *De eenheidsmatrix*); *Terug naar het probleem* (deelfietsen na een week) zet het diagram naast de berekening. Logs zonder fouten of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
+- **Opgelost:** opdracht `h3-koppel-2` van Integralen (Koppel naar Matrices) heeft in pakket 3 een versie met rijherleiden in plaats van de inverse, en staat niet in pakket 2.
 
 ## Na te kijken
 
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
+- **Nieuwe context in hoofdstuk 1** (fruit voor twee scholen): na te lezen of de getallen en de context goed werken in de les.
 - **Inverse, determinant en rang.** Hoofdstuk 3 van de bron valt weg omdat LPD 26-28 het niet vragen. Wil een school het toch geven, zet dan `\hoofdstuk{3}{03-inverse-determinant-rang}` terug in `handboek.tex`, met Matrixmodellen als hoofdstuk 4; dan moeten ook `\mychapter` van Matrixmodellen en de verwijzing in hoofdstuk 1 weer 4 zijn, en de leerkrachtennota bovenaan hoofdstuk 3 (die er nu alleen voor pakket 4 staat) een versie voor pakket 3 krijgen. `Handboeken/koepels.yaml` vermeldt Matrices voor pakket 3 niet apart (geen `niet:` of `keuze:`), dus daar hoeft niets te veranderen.
-- **Integralen, opdracht `h3-koppel-2`** (Koppel naar Matrices: "Los op met de inverse matrix") staat ook in pakket 3, maar de inverse komt hier niet meer aan bod. Die cursus wordt apart afgestemd; daar is na te gaan of de opdracht in pakket 3 met een stelsel (Gauss-Jordan) moet.
 - **Opdracht `h2-o25`** (voor welk rechterlid $p$, $q$, $r$ is een stelsel oplosbaar, niveau 3) rekent met letters in het rechterlid, dicht bij het bespreken van een stelsel met een parameter. Ze bleef als uitdaging.
 - **Wetenschappelijke toepassingen.** LPD 26-28 zijn dezelfde als in B+S; de contexten (populaties met lesliematrices, migratie, Markovketens) zijn al wetenschappelijk. Er is niets toegevoegd.
 - **Halve pagina:** zonder de parameters eindigt de leerstof van hoofdstuk 2 halfweg een pagina (de Opdrachten beginnen altijd op een nieuwe pagina).

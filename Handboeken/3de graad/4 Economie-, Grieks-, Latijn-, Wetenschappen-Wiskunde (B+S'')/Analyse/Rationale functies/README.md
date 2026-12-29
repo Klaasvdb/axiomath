@@ -6,11 +6,26 @@ Cursus voor pakket 4 (B+S''), leerplandoelen 24-25, volgens de [ontwerpregels](.
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Veeltermfuncties | `hoofdstukken/01-veeltermfuncties.tex` | LPD 24-25 (voorbereiding) | eerste versie, nog na te lezen |
-| 2. Rationale functies | `hoofdstukken/02-rationale-functies.tex` | LPD 24-25 | eerste versie, nog na te lezen |
-| 3. Vergelijkingen en ongelijkheden | `hoofdstukken/03-vergelijkingen.tex` | LPD 24-25 | eerste versie, nog na te lezen |
+| 1. Veeltermfuncties | `hoofdstukken/01-veeltermfuncties.tex` | LPD 24-25 (voorbereiding) | tweede versie, na te lezen |
+| 2. Rationale functies | `hoofdstukken/02-rationale-functies.tex` | LPD 24-25 | tweede versie, na te lezen |
+| 3. Vergelijkingen en ongelijkheden | `hoofdstukken/03-vergelijkingen.tex` | LPD 24-25 | tweede versie, na te lezen |
 
 Of de veeltermfuncties van hogere graad bij deze doelen horen of elders in het leerplan staan, is nog na te kijken met de leerplantekst.
+
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`, pakket 2, 3 en 4 gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van het handboek bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. De tekentabel vanuit een ruwe schets (1 dec 2026) is behouden. Wat veranderde, staat in de [README van de bron](<../../../cursussen/Rationale functies/README.md>); voor dit pakket vooral:
+
+- *De factorstelling*, *De zeven stappen* en *Toepassingen* beginnen met een vraag; in *Valse oplossingen* staat de werkwijze na het voorbeeld en vóór de korte oefeningen.
+- **Nagerekend:** alle 411 antwoorden van de oefeningenbank (delingen, ontbindingen, tekentabellen en ketens automatisch met SymPy), geen fout antwoord; drie dubbele opgaven vervangen (`h1-o3` d en e, `h3-o3` a).
+- **Figuren:** krommen buiten hun rooster ingekort (o.a. bij het gedrag aan de uiteinden, de schuine asymptoot, de teller van hogere graad, de zeven stappen), getallen op de assen op een witte achtergrond, en de tekentabel vanuit een schets liep 15 pt te breed.
+- **Bladspiegel:** de koppen *Schuine asymptoot* en *Twee breuken vergelijken* stonden onderaan een pagina zonder hun kader of voorbeeld, en de opgave van `h2-o11` los van haar deelvragen. Logs zonder fouten of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*. Het handboek telt 55 pagina's, zoals voorheen.
+
+## Na te kijken
+
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel): bekijk die eerst met de skill `feedback-verwerken`.
+- **Afbakening:** of de veeltermfuncties van hogere graad bij LPD 24-25 horen (zie hierboven).
+- In de leerkrachtenversie staat *Fout? Herhaal* van hoofdstuk 1 en 3 alleen op een pagina; de test van hoofdstuk 3 staat in het handboek op een eigen pagina.
 
 ## PDF's
 

@@ -6,10 +6,14 @@ Handboek voor pakket 1 (Basis) van de 2de graad, leerplan II-Wis-d, versie oktob
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Schaal | `hoofdstukken/01-schaal.tex` | LPD 8 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Gelijkvormige driehoeken | `hoofdstukken/02-gelijkvormige-driehoeken.tex` | LPD 9; LPD 4 (bewijs van HH) | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Schaal | `hoofdstukken/01-schaal.tex` | LPD 8 | tweede versie |
+| 2. Gelijkvormige driehoeken | `hoofdstukken/02-gelijkvormige-driehoeken.tex` | LPD 9; LPD 4 (bewijs van HH) | tweede versie |
 
 De LPD per hoofdstuk zijn getoetst aan het leerplan (november 2026) en staan ook in de kaders voor de leerkracht.
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Gelijkvormigheid/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -32,4 +36,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De afgeronde getallen zijn nagerekend met Python, de rest met de hand. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De afgeronde getallen zijn nagerekend met Python, de rest met de hand; op 1 december 2026 opnieuw nagerekend met Python en SymPy (684 controles, ook de figuren). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

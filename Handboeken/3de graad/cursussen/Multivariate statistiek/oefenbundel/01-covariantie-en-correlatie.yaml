@@ -1,0 +1,898 @@
+# Oefenbundel van hoofdstuk 1, Covariantie en correlatie.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle gemiddelden, covarianties, correlaties, covariantiematrices, eigenwaarden, eigenvectoren, afstanden en nakijken zijn met een script (exacte breuken en NumPy) nagerekend; de bewijzen met de hand.
+
+- id: b1-cov
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantie berekenen
+  sectie: 1
+  tags: [covariantie, afwijkingen]
+  opgave: |-
+    Bereken de covariantie $s_{xy}$ met de afwijkingen tot het gemiddelde. Rond af op twee decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $(1, 2),\ (3, 6),\ (5, 7)$
+      antwoord: |-
+        $\xbar = 3$, $\ybar = 5$, producten $6,\ 0,\ 4$: $s_{xy} = \frac{10}{2} = 5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        $(2, 9),\ (4, 5),\ (6, 7),\ (8, 3)$
+      antwoord: |-
+        $\xbar = 5$, $\ybar = 6$, producten $-9,\ 1,\ 1,\ -9$: $s_{xy} = \frac{-16}{3} \approx -5{,}33$
+      nakijken: {getal: -5.33, tol: 0.01}
+      fouten:
+        - antwoord: -4
+          uitleg: |-
+            Je deelde door $n$. De covariantie deelt door $n - 1$, zoals de variantie.
+    - opgave: |-
+        $(0, 4),\ (2, 3),\ (3, 8),\ (5, 6),\ (5, 9)$
+      antwoord: |-
+        $\xbar = 3$, $\ybar = 6$, producten $6,\ 3,\ 0,\ 0,\ 6$: $s_{xy} = \frac{15}{4} = 3{,}75$
+      nakijken: {getal: 3.75}
+    - opgave: |-
+        $(10, 1),\ (20, 4),\ (30, 1)$
+      antwoord: |-
+        $\xbar = 20$, $\ybar = 2$, producten $10,\ 0,\ -10$: $s_{xy} = 0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        $(3, 1),\ (4, 4),\ (6, 2),\ (7, 5),\ (10, 8)$
+      antwoord: |-
+        $\xbar = 6$, $\ybar = 4$, producten $9,\ 0,\ 0,\ 1,\ 16$: $s_{xy} = \frac{26}{4} = 6{,}5$
+      nakijken: {getal: 6.5}
+
+- id: b1-teken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantie berekenen
+  sectie: 1
+  tags: [covariantie, teken, meerkeuze]
+  opgave: |-
+    Is de covariantie positief, negatief of nul? Kijk eerst naar de ligging van de punten tegenover het gemiddelde punt.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $(1, 8),\ (2, 6),\ (3, 5),\ (4, 1)$
+      antwoord: |-
+        (B) negatief: de wolk daalt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              positief
+            - |-
+              negatief
+            - |-
+              nul
+    - opgave: |-
+        $(0, 0),\ (2, 3),\ (4, 0)$
+      antwoord: |-
+        (C) nul: symmetrisch rond $x = 2$, de producten $2$, $0$ en $-2$ heffen elkaar op
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              positief
+            - |-
+              negatief
+            - |-
+              nul
+    - opgave: |-
+        $(1, 2),\ (3, 5),\ (4, 3),\ (6, 6)$
+      antwoord: |-
+        (A) positief: de wolk stijgt, de som van de producten is $9$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              positief
+            - |-
+              negatief
+            - |-
+              nul
+    - opgave: |-
+        $(5, 2),\ (5, 7),\ (5, 4)$
+      antwoord: |-
+        (C) nul: alle $x_i = \xbar$, dus elk product is $0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              positief
+            - |-
+              negatief
+            - |-
+              nul
+
+- id: b1-rekenformule
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rekenformule
+  sectie: 1
+  tags: [rekenformule, covariantie]
+  opgave: |-
+    Het rekentoestel geeft de volgende resultaten. Bereken de covariantie met de rekenformule. Rond af op twee decimalen als het niet opgaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $n = 4,\ \sum x_i = 12,\ \sum y_i = 20,\ \sum x_iy_i = 66$
+      antwoord: |-
+        $\xbar = 3$, $\ybar = 5$: $s_{xy} = \frac{66 - 60}{3} = 2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $n = 5,\ \sum x_i = 30,\ \sum y_i = 45,\ \sum x_iy_i = 250$
+      antwoord: |-
+        $\xbar = 6$, $\ybar = 9$: $s_{xy} = \frac{250 - 270}{4} = -5$
+      nakijken: {getal: -5}
+    - opgave: |-
+        $n = 10,\ \xbar = 1{,}5,\ \ybar = 12,\ \sum x_iy_i = 200$
+      antwoord: |-
+        $\xbar = 1{,}5$, $\ybar = 12$: $s_{xy} = \frac{200 - 180}{9} \approx 2{,}22$
+      nakijken: {getal: 2.22, tol: 0.01}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Je deelde door $n$. In de rekenformule deel je door $n - 1$.
+    - opgave: |-
+        $n = 7,\ \sum x_i = 14,\ \sum y_i = 35,\ \sum x_iy_i = 62$
+      antwoord: |-
+        $\xbar = 2$, $\ybar = 5$: $s_{xy} = \frac{62 - 70}{6} \approx -1{,}33$
+      nakijken: {getal: -1.33, tol: 0.01}
+
+- id: b1-eenheden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Andere eenheden
+  sectie: 1
+  tags: [lineaire transformatie, eenheden, context]
+  opgave: |-
+    Bij taxiritten in een stad is de covariantie tussen de duur $x$ (in minuten) en de prijs $y$ (in euro) gelijk aan $s_{xy} = 90$. Bereken de covariantie als
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        de duur in uren staat;
+      antwoord: |-
+        $a = \tfrac{1}{60}$: $s = \tfrac{90}{60} = 1{,}5$
+      nakijken: {getal: 1.5}
+    - opgave: |-
+        de prijs in cent staat;
+      antwoord: |-
+        $c = 100$: $s = 100 \cdot 90 = 9000$
+      nakijken: {getal: 9000}
+    - opgave: |-
+        elke rit 2 euro duurder wordt;
+      antwoord: |-
+        $s = 90$: een verschuiving ($d = 2$) verandert niets
+      nakijken: {getal: 90}
+    - opgave: |-
+        je de duur in uren en de prijs in cent noteert;
+      antwoord: |-
+        $a = \tfrac{1}{60}$ en $c = 100$: $s = \tfrac{100}{60} \cdot 90 = 150$
+      nakijken: {getal: 150}
+    - opgave: |-
+        je in plaats van de prijs het wisselgeld $50 - y$ bekijkt dat je op een biljet van 50 euro terugkrijgt.
+      antwoord: |-
+        $c = -1$ (de verschuiving met 50 telt niet): $s = -90$
+      nakijken: {getal: -90}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            De verschuiving met 50 telt niet, maar het minteken wel: $c = -1$.
+
+- id: b1-r
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Correlatiecoëfficiënt
+  sectie: 2
+  tags: [correlatiecoëfficiënt]
+  opgave: |-
+    Bereken de correlatiecoëfficiënt $r$. Rond af op drie decimalen als het niet opgaat.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $(2, 1),\ (4, 5),\ (6, 3)$
+      antwoord: |-
+        $\Sxx = 8$, $\Syy = 8$, $\Sxy = 4$: $r = \frac{4}{\sqrt{8 \cdot 8}} = 0{,}5$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de covariantie. Deel nog door $s_x\,s_y$.
+    - opgave: |-
+        $(1, 6),\ (2, 7),\ (4, 2),\ (5, 1)$
+      antwoord: |-
+        $\Sxx = 10$, $\Syy = 26$, $\Sxy = -15$: $r = \frac{-15}{\sqrt{10 \cdot 26}} \approx -0{,}930$
+      nakijken: {getal: -0.93, tol: 0.001}
+      fouten:
+        - antwoord: -5
+          uitleg: |-
+            Dat is de covariantie. Deel nog door $s_x\,s_y$.
+    - opgave: |-
+        $(0, 3),\ (1, 1),\ (3, 4),\ (4, 0)$
+      antwoord: |-
+        $\Sxx = 10$, $\Syy = 10$, $\Sxy = -3$: $r = \frac{-3}{\sqrt{10 \cdot 10}} = -0{,}3$
+      nakijken: {getal: -0.3}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            Dat is de covariantie. Deel nog door $s_x\,s_y$.
+    - opgave: |-
+        $(1, 2),\ (2, 4),\ (3, 3),\ (4, 7),\ (5, 4)$
+      antwoord: |-
+        $\Sxx = 10$, $\Syy = 14$, $\Sxy = 7$: $r = \frac{7}{\sqrt{10 \cdot 14}} \approx 0{,}592$
+      nakijken: {getal: 0.592, tol: 0.001}
+      fouten:
+        - antwoord: 1.75
+          uitleg: |-
+            Dat is de covariantie. Deel nog door $s_x\,s_y$.
+
+- id: b1-r-uit
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Correlatiecoëfficiënt
+  sectie: 2
+  tags: [correlatiecoëfficiënt, parameter]
+  opgave: |-
+    Gebruik $r = \frac{s_{xy}}{s_x\,s_y}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $s_{xy} = -6$, $s_x = 3$, $s_y = 4$; bereken $r$.
+      antwoord: |-
+        $r = \frac{-6}{3 \cdot 4} = -0{,}5$
+      nakijken: {getal: -0.5}
+    - opgave: |-
+        $s_{xy} = 6$, $s_x^2 = 16$, $s_y^2 = 9$; bereken $r$.
+      antwoord: |-
+        $s_x = 4$ en $s_y = 3$: $r = \frac{6}{12} = 0{,}5$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0.042
+          uitleg: |-
+            Je deelde door de varianties. Deel door de standaardafwijkingen: $s_x = 4$ en $s_y = 3$.
+    - opgave: |-
+        $r = 0{,}8$, $s_x = 5$, $s_y = 2$; bereken $s_{xy}$.
+      antwoord: |-
+        $s_{xy} = r\,s_xs_y = 0{,}8 \cdot 5 \cdot 2 = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        $r = -0{,}25$, $s_{xy} = -3$, $s_x = 2$; bereken $s_y$.
+      antwoord: |-
+        $s_y = \frac{s_{xy}}{r\,s_x} = \frac{-3}{-0{,}5} = 6$
+      nakijken: {getal: 6}
+
+- id: b1-transfo
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Andere eenheden
+  sectie: 2
+  tags: [lineaire transformatie, correlatiecoëfficiënt]
+  opgave: |-
+    Voor $x$ en $y$ is $s_{xy} = 8$ en $r_{xy} = 0{,}64$. Bereken $s_{uv}$ en $r_{uv}$. Online geef je eerst $s_{uv}$, dan $r_{uv}$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $u = 3x + 1,\ v = y$
+      antwoord: |-
+        $ac = 3$: $s_{uv} = 24$, $r_{uv} = 0{,}64$
+      nakijken: {getallen: [24, 0.64]}
+    - opgave: |-
+        $u = x,\ v = -y$
+      antwoord: |-
+        $ac = -1$: $s_{uv} = -8$, $r_{uv} = -0{,}64$
+      nakijken: {getallen: [-8, -0.64]}
+    - opgave: |-
+        $u = -2x,\ v = 4 - 5y$
+      antwoord: |-
+        $ac = 10$: $s_{uv} = 80$, $r_{uv} = 0{,}64$
+      nakijken: {getallen: [80, 0.64]}
+    - opgave: |-
+        $u = 10 - x,\ v = y + 10$
+      antwoord: |-
+        $ac = -1$: $s_{uv} = -8$, $r_{uv} = -0{,}64$
+      nakijken: {getallen: [-8, -0.64]}
+
+- id: b1-aflezen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflezen uit een figuur
+  sectie: 1
+  tags: [covariantie, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.36cm,y=.36cm,font=\scriptsize]
+        \diagram{0}{1}{8}{0}{1}{8}
+        \xas{0,2,...,8}\yas{0,2,...,8}
+        \punten[inkt]{(1,7) (2,5) (3,6) (5,2) (6,4) (7,0)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont zes punten met gehele coördinaten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde punt. Online geef je $\xbar$ en dan $\ybar$.
+      antwoord: |-
+        $(\xbar, \ybar) = (4, 4)$
+      nakijken: {getallen: [4, 4]}
+    - opgave: |-
+        Hoeveel punten geven een positief product $(x_i - \xbar)(y_i - \ybar)$?
+      antwoord: |-
+        geen, dus $0$: vijf punten liggen linksboven of rechtsonder, en $(6, 4)$ ligt op de horizontale lijn
+      nakijken: {getal: 0}
+    - opgave: |-
+        Bereken $s_{xy}$.
+      antwoord: |-
+        producten $-9$, $-2$, $-2$, $-2$, $0$, $-12$: $s_{xy} = \frac{-27}{5} = -5{,}4$
+      nakijken: {getal: -5.4}
+    - opgave: |-
+        Welke waarde ligt het dichtst bij $r$?
+      antwoord: |-
+        (A) $-0{,}9$: $r = \frac{-27}{\sqrt{28 \cdot 34}} \approx -0{,}875$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $-0{,}9$
+            - |-
+              $-0{,}4$
+            - |-
+              $0{,}4$
+            - |-
+              $0{,}9$
+
+- id: b1-cs
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cauchy-Schwarz
+  sectie: 3
+  tags: [cauchy-schwarz]
+  opgave: |-
+    Bereken het linkerlid $\bigl(\sum u_iv_i\bigr)^2$ en het rechterlid $\sum u_i^2 \cdot \sum v_i^2$ van de ongelijkheid van Cauchy-Schwarz. Online geef je eerst het linkerlid, dan het rechterlid.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\vec u = (1, 3),\ \vec v = (2, 1)$
+      antwoord: |-
+        $5^2 = 25$ en $10 \cdot 5 = 50$: strikt kleiner
+      nakijken: {getallen: [25, 50]}
+    - opgave: |-
+        $\vec u = (2, 0, 1),\ \vec v = (1, 4, 2)$
+      antwoord: |-
+        $4^2 = 16$ en $5 \cdot 21 = 105$: strikt kleiner
+      nakijken: {getallen: [16, 105]}
+    - opgave: |-
+        $\vec u = (1, -1, 2),\ \vec v = (3, -3, 6)$
+      antwoord: |-
+        $18^2 = 324$ en $6 \cdot 54 = 324$: gelijk, de vectoren liggen op één rechte
+      nakijken: {getallen: [324, 324]}
+    - opgave: |-
+        $\vec u = (3, -2),\ \vec v = (-6, 4)$
+      antwoord: |-
+        $(-26)^2 = 676$ en $13 \cdot 52 = 676$: gelijk, de vectoren liggen op één rechte
+      nakijken: {getallen: [676, 676]}
+
+- id: b1-hoek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    r als cosinus
+  sectie: 3
+  tags: [hoek, correlatiecoëfficiënt]
+  opgave: |-
+    De correlatiecoëfficiënt is de cosinus van de hoek $\theta$ tussen de vectoren van de afwijkingen. Bereken $\theta$ uit $r$, of $r$ uit $\theta$. Rond een hoek af op $0{,}1^\circ$ en $r$ op drie decimalen.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $r = 0{,}5$
+      antwoord: |-
+        $\theta = 60^\circ$
+      nakijken: {getal: 60}
+    - opgave: |-
+        $r = -1$
+      antwoord: |-
+        $\theta = 180^\circ$
+      nakijken: {getal: 180}
+    - opgave: |-
+        $r = 0{,}8$
+      antwoord: |-
+        $\theta = \cos^{-1}(0{,}8) \approx 36{,}9^\circ$
+      nakijken: {getal: 36.9, tol: 0.1}
+    - opgave: |-
+        $\theta = 45^\circ$
+      antwoord: |-
+        $r = \cos 45^\circ = \frac{\sqrt2}{2} \approx 0{,}707$
+      nakijken: {getal: 0.707, tol: 0.001}
+    - opgave: |-
+        $\theta = 120^\circ$
+      antwoord: |-
+        $r = \cos 120^\circ = -0{,}5$
+      nakijken: {getal: -0.5}
+    - opgave: |-
+        $r = -0{,}3$
+      antwoord: |-
+        $\theta = \cos^{-1}(-0{,}3) \approx 107{,}5^\circ$
+      nakijken: {getal: 107.5, tol: 0.1}
+
+- id: b1-r2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verklaarde variantie
+  sectie: 3
+  tags: [determinatiecoëfficiënt, verklaarde variantie]
+  opgave: |-
+    Welk deel van de variantie van $y$ verklaart de regressierechte, in procent? Of omgekeerd: hoe groot is $r$?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $r = 0{,}6$
+      antwoord: |-
+        $r^2 = 0{,}36$: $36~\%$
+      nakijken: {getal: 36, eenheid: '%'}
+    - opgave: |-
+        $r = -0{,}95$
+      antwoord: |-
+        $r^2 = 0{,}9025$: $90{,}25~\%$
+      nakijken: {getal: 90.25, eenheid: '%'}
+      fouten:
+        - antwoord: -95
+          uitleg: |-
+            Het verklaarde deel is $r^2$, en dat is nooit negatief.
+    - opgave: |-
+        $r^2 = 0{,}36$, dalend verband
+      antwoord: |-
+        $r = -\sqrt{0{,}36} = -0{,}6$
+      nakijken: {getal: -0.6}
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Bij een dalend verband is $r$ negatief.
+    - opgave: |-
+        $49~\%$ verklaard, stijgend verband
+      antwoord: |-
+        $r = \sqrt{0{,}49} = 0{,}7$
+      nakijken: {getal: 0.7}
+
+- id: b1-somxy
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rekenformule
+  sectie: 1
+  tags: [rekenformule, parameter]
+  opgave: |-
+    Het geheugen van het rekentoestel is gewist, maar je kent nog $n$, de gemiddelden en de covariantie. Bereken $\sum x_iy_i$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $n = 5$, $\xbar = 4$, $\ybar = 3$, $s_{xy} = 2$
+      antwoord: |-
+        $\sum x_iy_i = (n - 1)\,s_{xy} + n\,\xbar\,\ybar = 8 + 60 = 68$
+      nakijken: {getal: 68}
+      fouten:
+        - antwoord: 70
+          uitleg: |-
+            Vermenigvuldig de covariantie met $n - 1$, niet met $n$.
+    - opgave: |-
+        $n = 8$, $\xbar = 2{,}5$, $\ybar = 10$, $s_{xy} = -1$
+      antwoord: |-
+        $\sum x_iy_i = (n - 1)\,s_{xy} + n\,\xbar\,\ybar = -7 + 200 = 193$
+      nakijken: {getal: 193}
+    - opgave: |-
+        $n = 4$, $\xbar = 6$, $\ybar = 1{,}5$, $s_{xy} = 0$
+      antwoord: |-
+        $\sum x_iy_i = (n - 1)\,s_{xy} + n\,\xbar\,\ybar = 0 + 36 = 36$
+      nakijken: {getal: 36}
+
+- id: b1-rechte
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Perfecte correlatie
+  sectie: 3
+  tags: [perfecte correlatie, parameter]
+  opgave: |-
+    Bepaal $a$ zodat de drie punten op één rechte liggen. Wat is $r$ dan? Online geef je eerst $a$, dan $r$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $(1, 2)$, $(2, 5)$ en $(4, a)$
+      antwoord: |-
+        de rechte door de eerste twee punten is $y = 3x - 1$: $a = 11$ en $r = 1$
+      nakijken: {getallen: [11, 1]}
+    - opgave: |-
+        $(0, 7)$, $(2, 3)$ en $(a, -1)$
+      antwoord: |-
+        de rechte is $y = 7 - 2x$, en $-1 = 7 - 2a$: $a = 4$ en $r = -1$
+      nakijken: {getallen: [4, -1]}
+    - opgave: |-
+        $(1, 10)$, $(3, a)$ en $(4, 1)$
+      antwoord: |-
+        de rechte door $(1, 10)$ en $(4, 1)$ is $y = 13 - 3x$: $a = 4$ en $r = -1$
+      nakijken: {getallen: [4, -1]}
+
+- id: b1-hoekpunten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    r als cosinus
+  sectie: 3
+  tags: [hoek, vectoren van afwijkingen]
+  opgave: |-
+    Schrijf de vectoren $\vec u$ en $\vec v$ van de afwijkingen, bereken $r$ als cosinus van hun hoek, en geef de hoek $\theta$ in graden.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $(0, 2),\ (1, 0),\ (2, 4)$
+      antwoord: |-
+        $\vec u = (-1, 0, 1)$, $\vec v = (0, -2, 2)$, $r = 0{,}5$: $\theta = 60^\circ$
+      nakijken: {getal: 60}
+    - opgave: |-
+        $(1, 5),\ (2, 1),\ (3, 3)$
+      antwoord: |-
+        $\vec u = (-1, 0, 1)$, $\vec v = (2, -2, 0)$, $r = -0{,}5$: $\theta = 120^\circ$
+      nakijken: {getal: 120}
+    - opgave: |-
+        $(2, 1),\ (4, 4),\ (6, 1)$
+      antwoord: |-
+        $\vec u = (-2, 0, 2)$, $\vec v = (-1, 2, -1)$, $r = 0$: $\theta = 90^\circ$
+      nakijken: {getal: 90}
+    - opgave: |-
+        $(1, 0),\ (3, 3),\ (5, 3)$
+      antwoord: |-
+        $\vec u = (-2, 0, 2)$, $\vec v = (-2, 1, 1)$, $r = \frac{\sqrt3}{2}$: $\theta = 30^\circ$
+      nakijken: {getal: 30}
+
+- id: b1-wnw
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tel je bij alle $x$-waarden 5 op, dan verandert de covariantie niet.
+      antwoord: |-
+        waar: de afwijkingen $x_i - \xbar$ blijven dezelfde
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        De covariantie van $x$ met zichzelf is de variantie van $x$.
+      antwoord: |-
+        waar: $s_{xx} = s_x^2$
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Verdubbel je alle $x$-waarden, dan verdubbelt ook $r$.
+      antwoord: |-
+        niet waar: $s_{xy}$ en $s_x$ verdubbelen allebei, $r$ blijft gelijk
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Een grote covariantie wijst altijd op een sterke samenhang.
+      antwoord: |-
+        niet waar: de covariantie hangt af van de eenheden; alleen $r$ meet de sterkte
+      nakijken: {waar: false}
+      sectie: 2
+    - opgave: |-
+        Deel je in de covariantie en de standaardafwijkingen door $n$ in plaats van $n - 1$, dan verandert $r$ niet.
+      antwoord: |-
+        waar: de factoren vallen weg, $r = \frac{\Sxy}{\sqrt{\Sxx\,\Syy}}$
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Een correlatie van $0{,}6$ betekent dat $x$ $60~\%$ van de variantie van $y$ verklaart.
+      antwoord: |-
+        niet waar: het verklaarde deel is $r^2 = 0{,}36$, dus $36~\%$
+      nakijken: {waar: false}
+      sectie: 3
+    - opgave: |-
+        Een sterke correlatie tussen $x$ en $y$ bewijst dat $x$ de oorzaak is van $y$.
+      antwoord: |-
+        niet waar: een verborgen variabele kan beide sturen
+      nakijken: {waar: false}
+      sectie: 4
+
+- id: b1-fout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout]
+  opgave: |-
+    Zoek de fout en geef het juiste antwoord.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij $(1, 4)$, $(3, 2)$, $(5, 3)$: $\xbar = 3$, $\ybar = 3$, producten $-2$, $0$, $0$, dus $s_{xy} = \frac{-2}{3} \approx -0{,}67$.
+      antwoord: |-
+        delen door $n - 1 = 2$: $s_{xy} = -1$
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: -0.67
+          uitleg: |-
+            Je deelde door $n$. De covariantie deelt door $n - 1$.
+      sectie: 1
+    - opgave: |-
+        Met $n = 4$, $\xbar = 2$, $\ybar = 5$ en $\sum x_iy_i = 46$ is $s_{xy} = \frac{46 - 2 \cdot 5}{3} = 12$.
+      antwoord: |-
+        de factor $n$ ontbreekt: $s_{xy} = \frac{46 - 4 \cdot 2 \cdot 5}{3} = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            In de rekenformule staat $n\,\xbar\,\ybar$: vergeet de factor $n$ niet.
+      sectie: 1
+    - opgave: |-
+        De covariantie van lengte (in cm) en massa (in kg) is $30$. Met de lengte in meter wordt ze $30 \cdot 100 = 3000$.
+      antwoord: |-
+        in meter worden de lengtes 100 keer kleiner: $s = \frac{30}{100} = 0{,}3$
+      nakijken: {getal: 0.3}
+      fouten:
+        - antwoord: 3000
+          uitleg: |-
+            Een lengte in meter is een kleiner getal dan in cm: $a = \frac{1}{100}$.
+      sectie: 1
+    - opgave: |-
+        Met $s_{xy} = 6$, $s_x^2 = 9$ en $s_y^2 = 16$ is $r = \frac{6}{9 \cdot 16} \approx 0{,}042$.
+      antwoord: |-
+        deel door de standaardafwijkingen: $r = \frac{6}{3 \cdot 4} = 0{,}5$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0.042
+          uitleg: |-
+            Deel door $s_x\,s_y$, niet door de varianties.
+      sectie: 2
+    - opgave: |-
+        Met $r_{xy} = 0{,}4$ en $u = -3x + 2$ is $r_{uy} = -3 \cdot 0{,}4 = -1{,}2$.
+      antwoord: |-
+        alleen het teken van $a$ telt: $r_{uy} = -0{,}4$ (en $r$ ligt altijd tussen $-1$ en $1$)
+      nakijken: {getal: -0.4}
+      fouten:
+        - antwoord: -1.2
+          uitleg: |-
+            Een correlatie ligt altijd tussen $-1$ en $1$. Een andere schaal verandert $r$ niet, alleen het teken kan omslaan.
+      sectie: 2
+
+- id: b1-broodjes
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, covariantie, correlatiecoëfficiënt]
+  opgave: |-
+    Vijf keer noteert een leerling het aantal wachtenden $x$ in de rij aan de broodjesbar en haar wachttijd $y$ (in minuten).
+
+    \smallskip
+    \kleinetabel[$x$][$y$ (min)]{5}{2 & 4 & 5 & 7 & 7}{3 & 5 & 6 & 9 & 7}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken het gemiddelde punt. Online geef je $\xbar$ en dan $\ybar$.
+      antwoord: |-
+        $(5, 6)$
+      nakijken: {getallen: [5, 6]}
+      sectie: 1
+    - opgave: |-
+        Bereken de covariantie. Wat is haar eenheid?
+      antwoord: |-
+        producten $9$, $1$, $0$, $6$, $2$: $s_{xy} = \frac{18}{4} = 4{,}5$ (wachtenden maal minuten)
+      nakijken: {getal: 4.5}
+      sectie: 1
+    - opgave: |-
+        Bereken $r$, op drie decimalen.
+      antwoord: |-
+        $r = \frac{18}{\sqrt{18 \cdot 20}} \approx 0{,}949$
+      nakijken: {getal: 0.949, tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        De wachttijd wordt in seconden genoteerd. Wat worden de covariantie en $r$? Online geef je eerst $s_{xy}$, dan $r$.
+      antwoord: |-
+        $s_{xy} = 60 \cdot 4{,}5 = 270$, $r \approx 0{,}949$ blijft
+      nakijken: {getallen: [270, 0.949], tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        Welk deel van de verschillen in wachttijd hangt samen met het aantal wachtenden?
+      antwoord: |-
+        $r^2 = \frac{18^2}{18 \cdot 20} = 0{,}9$: $90~\%$
+      nakijken: {getal: 90, eenheid: '%'}
+      sectie: 3
+
+- id: b1-fietsen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, rekenformule, aflezen, ict]
+  opgave: |-
+    Bij acht fietstochten noteert een app de afstand $x$ (in km) en de verbruikte energie $y$ (in kcal). \texttt{2-Var Stats} geeft $n = 8$, $\xbar = 15$, $\ybar = 400$, $\sum xy = 51\,780$, $s_x = 5$ en $s_y = 120$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de covariantie. Wat is haar eenheid?
+      antwoord: |-
+        $s_{xy} = \frac{51\,780 - 8 \cdot 15 \cdot 400}{7} = \frac{3780}{7} = 540$ (km maal kcal)
+      nakijken: {getal: 540}
+      fouten:
+        - antwoord: 472.5
+          uitleg: |-
+            Je deelde door $n$. In de rekenformule deel je door $n - 1 = 7$.
+      sectie: 1
+    - opgave: |-
+        Bereken de correlatiecoëfficiënt.
+      antwoord: |-
+        $r = \frac{540}{5 \cdot 120} = 0{,}9$
+      nakijken: {getal: 0.9}
+      sectie: 2
+    - opgave: |-
+        Welk deel van de verschillen in energie hangt samen met de afstand?
+      antwoord: |-
+        $r^2 = 0{,}81$: $81~\%$
+      nakijken: {getal: 81, eenheid: '%'}
+      sectie: 3
+
+- id: b1-vormen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wat r niet zegt
+  sectie: 4
+  tags: [lineaire samenhang, covariantie]
+  opgave: |-
+    De punten liggen telkens precies op een kromme. Bereken de covariantie. Rond af op twee decimalen als het niet opgaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $(1, 2)$, $(2, 1)$, $(3, 0)$, $(4, 1)$, $(5, 2)$ op de grafiek van $y = \abs{x - 3}$
+      antwoord: |-
+        $\xbar = 3$, $\ybar = 1{,}2$, producten $-1{,}6$, $0{,}2$, $0$, $-0{,}2$, $1{,}6$: $s_{xy} = 0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        $(-2, 0)$, $(0, 2)$, $(2, 0)$, $(0, -2)$ op een cirkel
+      antwoord: |-
+        $\xbar = \ybar = 0$ en elk product $x_iy_i$ is $0$: $s_{xy} = 0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        $(-1, 4)$, $(0, 1)$, $(1, 0)$, $(4, 9)$ op de parabool $y = (x - 1)^2$
+      antwoord: |-
+        $\xbar = 1$, $\ybar = 3{,}5$, $\Sxy = 18$: $s_{xy} = 6$; de punten liggen niet symmetrisch rond $\xbar$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Waar of niet waar: bij de punten van a is er geen verband tussen $x$ en $y$.
+      antwoord: |-
+        niet waar: $y = \abs{x - 3}$ ligt helemaal vast; er is alleen geen \textit{lineaire} samenhang
+      nakijken: {waar: false}
+
+- id: b1-bereik
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wat r niet zegt
+  sectie: 4
+  tags: [beperkt bereik, ict]
+  opgave: |-
+    Een toelatingsproef geeft score $x$, het resultaat na een jaar is $y$. Acht kandidaten: $(1, 2)$, $(2, 1)$, $(3, 4)$, $(4, 3)$, $(5, 6)$, $(6, 5)$, $(7, 8)$, $(8, 7)$. Gebruik ICT en rond af op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $r$ voor de acht kandidaten.
+      antwoord: |-
+        $r \approx 0{,}905$
+      nakijken: {getal: 0.905, tol: 0.001}
+    - opgave: |-
+        Alleen wie minstens 5 haalt op de proef, mag beginnen. Bereken $r$ voor die vier.
+      antwoord: |-
+        $r = 0{,}6$
+      nakijken: {getal: 0.6}
+    - opgave: |-
+        Waarom is de samenhang in de tweede groep zwakker?
+      antwoord: |-
+        een beperkt bereik: binnen een smalle strook van $x$ zie je vooral de toevallige schommelingen, niet de stijgende tendens van de hele groep
+
+- id: b1-ongelijkheid
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [bewijs, covariantie]
+  opgave: |-
+    Neem $n$ paren $(x_i, y_i)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $2\,s_{xy} \leqslant s_x^2 + s_y^2$. Werk daarvoor $\som \bigl((x_i - \xbar) - (y_i - \ybar)\bigr)^2 \geqslant 0$ uit.
+      antwoord: |-
+        de som is $\Sxx - 2\Sxy + \Syy \geqslant 0$; deel door $n - 1$: $s_x^2 - 2s_{xy} + s_y^2 \geqslant 0$
+    - opgave: |-
+        Wanneer geldt de gelijkheid?
+      antwoord: |-
+        als elke term 0 is: $y_i - \ybar = x_i - \xbar$ voor alle $i$, dus $y_i = x_i + c$
+
+- id: b1-grenzen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [cauchy-schwarz, parameter]
+  opgave: |-
+    Van twee variabelen weet je alleen $s_x = 3$ en $s_y = 5$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke grenzen ligt $s_{xy}$? Online geef je eerst de ondergrens, dan de bovengrens.
+      antwoord: |-
+        $\abs{s_{xy}} = \abs{r}\,s_xs_y \leqslant 15$: van $-15$ tot $15$
+      nakijken: {getallen: [-15, 15]}
+    - opgave: |-
+        Geef drie punten met $s_x = 3$, $s_y = 5$ en $s_{xy} = 15$.
+      antwoord: |-
+        bijvoorbeeld $(0, 0)$, $(3, 5)$, $(6, 10)$: afwijkingen $-3, 0, 3$ en $-5, 0, 5$, op één stijgende rechte
+
+- id: b1-symmetrisch
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [bewijs, lineaire samenhang]
+  opgave: |-
+    De $x$-waarden liggen symmetrisch rond 0: bij elke $x_i$ komt $-x_i$ even vaak voor.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $y_i = x_i^2$. Toon aan dat $s_{xy} = 0$.
+      antwoord: |-
+        $\xbar = 0$, dus $(n - 1)\,s_{xy} = \som x_i(y_i - \ybar) = \som x_i^3 - \ybar\som x_i = 0$: de derdemachten heffen elkaar op
+    - opgave: |-
+        Waar of niet waar: ook bij $y_i = x_i^3$ is $s_{xy} = 0$.
+      antwoord: |-
+        niet waar: $\ybar = 0$ en $(n - 1)\,s_{xy} = \som x_i^4 > 0$ (als niet alle $x_i$ nul zijn)
+      nakijken: {waar: false}
+
+- id: b1-cs-toepassing
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Cauchy-Schwarz
+  sectie: 3
+  tags: [cauchy-schwarz, bewijs]
+  opgave: |-
+    Een toepassing van Cauchy-Schwarz.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $(a + b + c)^2 \leqslant 3(a^2 + b^2 + c^2)$ voor alle reële $a$, $b$ en $c$. Kies $\vec u = (1, 1, 1)$.
+      antwoord: |-
+        met $\vec v = (a, b, c)$: $(\vec u \cdot \vec v)^2 \leqslant \abs{\vec u}^2\abs{\vec v}^2 = 3(a^2 + b^2 + c^2)$
+    - opgave: |-
+        Wanneer geldt de gelijkheid?
+      antwoord: |-
+        als $\vec v$ een veelvoud is van $(1, 1, 1)$: $a = b = c$

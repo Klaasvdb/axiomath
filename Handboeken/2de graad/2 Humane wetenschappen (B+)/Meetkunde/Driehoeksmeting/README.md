@@ -6,10 +6,14 @@ Handboek voor pakket 2 (B+) van de 2de graad, leerplan II-Wis'-d (KOV, versie ok
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De stelling van Pythagoras | `hoofdstukken/01-pythagoras.tex` | LPD 10 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Sinus, cosinus en tangens | `hoofdstukken/02-goniometrische-getallen.tex` | LPD 11 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. De stelling van Pythagoras | `hoofdstukken/01-pythagoras.tex` | LPD 10 | tweede versie |
+| 2. Sinus, cosinus en tangens | `hoofdstukken/02-goniometrische-getallen.tex` | LPD 11 | tweede versie |
 
 De verdeling van de leerplandoelen over de hoofdstukken is getoetst aan het leerplan (24 november 2026).
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Driehoeksmeting/README.md>). De Opdrachten hebben een andere volgorde dan in de eerste versie (de ids bleven). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -32,4 +36,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De afgeronde getallen zijn nagerekend met Python en SymPy, de rest met de hand. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De afgeronde getallen zijn nagerekend met Python en SymPy, de rest met de hand; op 1 december 2026 opnieuw nagerekend met Python en SymPy (494 controles, ook de figuren). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

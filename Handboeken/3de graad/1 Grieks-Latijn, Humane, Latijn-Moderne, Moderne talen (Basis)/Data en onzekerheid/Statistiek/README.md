@@ -8,10 +8,10 @@ Cursus voor pakket 1 (Basis), LPD 18-21 en K5, volgens de [ontwerpregels](../../
 
 | Hoofdstuk | Bestand | Leerplan Basis | Status |
 |---|---|---|---|
-| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 18, 19 | eerste versie, afgestemd op Basis, nog na te lezen |
-| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 20, 21 | eerste versie, afgestemd op Basis, nog na te lezen |
-| 3. Hypothesetoetsen | `hoofdstukken/03-hypothesetoetsen.tex` | keuzedoel K5 | eerste versie, afgestemd op Basis, nog na te lezen |
-| 4. Betrouwbaarheidsintervallen | `hoofdstukken/04-betrouwbaarheidsintervallen.tex` | geen doel in Basis: uitbreiding | eerste versie, afgestemd op Basis, nog na te lezen |
+| 1. Steekproeven en samenhang | `hoofdstukken/01-steekproeven.tex` | LPD 18, 19 | tweede versie, nog na te lezen |
+| 2. De normale verdeling | `hoofdstukken/02-normale-verdeling.tex` | LPD 20, 21 | tweede versie, nog na te lezen |
+| 3. Hypothesetoetsen | `hoofdstukken/03-hypothesetoetsen.tex` | keuzedoel K5 | tweede versie, nog na te lezen |
+| 4. Betrouwbaarheidsintervallen | `hoofdstukken/04-betrouwbaarheidsintervallen.tex` | geen doel in Basis: uitbreiding | tweede versie, nog na te lezen |
 
 ## Leerplan en keuzedoelen
 
@@ -32,10 +32,11 @@ Aantallen in pakket 1 (korte oefeningen, opdrachten, Koppel, Test jezelf): hoofd
 
 ## Na te kijken
 
+- **Tweede versie (2 dec 2026)**: wat er veranderde en wat nog na te kijken is voor alle pakketten (o.a. de simulaties van H1 als echte run, de leerplannoten met `\doelen`, de laatste testvraag van H3 met *Fout? Herhaal* op een eigen pagina), staat in de README van de [bron](<../../../cursussen/Statistiek/README.md>).
 - **De p-waarden in hoofdstuk 3** komen uit de normale benadering van $\hat p$ zonder continuïteitscorrectie. Die zijn iets kleiner dan de exacte binomiale (bv. 0,007 tegenover 0,013 bij 30 zessen in 120 worpen). De getallen zijn zo gekozen dat het besluit bij beide gelijk is (nagerekend), maar een leerkracht die met de binomiale verdeling narekent, vindt andere getallen. Alternatief: p-waarden alleen uit een simulatie, zonder formule voor $\sigma(\hat p)$.
 - **Hoeveel van hoofdstuk 3 blijft?** K5 vraagt vooral de betekenis van de begrippen; zelf toetsen is een extra. Het hoofdstuk laat leerlingen nog steeds toetsen uitvoeren met `normalcdf`, en houdt eenzijdig/tweezijdig en de twee soorten fouten met hun kansen. Een school die K5 kiest met weinig tijd, kan 3.3 en 3.4.3 overslaan.
 - **Extra-wenken die blijven staan:** gestratificeerde en getrapte steekproeven (extra bij LPD 18; het probleem van hoofdstuk 1 steunt erop) en z-scores (extra bij LPD 20; nodig om een onbekend gemiddelde te zoeken in het probleem van hoofdstuk 2). Ze zijn niet verplicht in Basis.
-- **Omvang:** het leerplan geeft geen lestijden per doel. Het boek telt 73 pagina's (voorheen 74): wat in hoofdstuk 2 en 3 wegviel, is grotendeels vervangen door uitleg die Basis nodig heeft. Een school die hoofdstuk 3 en 4 niet kiest, gebruikt er 40. De opdrachten in hoofdstuk 1, 2 en 4 zijn bijna niet ingekort.
+- **Omvang:** het leerplan geeft geen lestijden per doel. Het boek telt 71 pagina's (voorheen 74, in de eerste versie 73): wat in hoofdstuk 2 en 3 wegviel, is grotendeels vervangen door uitleg die Basis nodig heeft. Een school die hoofdstuk 3 en 4 niet kiest, gebruikt er 40. De opdrachten in hoofdstuk 1, 2 en 4 zijn bijna niet ingekort.
 - Hoofdstuk 4 houdt zijn bewijzen (de betrouwbaarheid van de methode via standaardiseren, $p(1-p) \leqslant \frac14$ met kwadraatafsplitsing) en opdracht 20 (een bewijs): ze gebruiken niets wat in pakket 1 wegviel, maar zijn formeler dan de rest van Basis.
 
 ## PDF's
@@ -56,4 +57,4 @@ python Opmaak/maak-pdf.py "1/Data en onzekerheid/Statistiek"
 
 ## Controle
 
-De wiskunde is dezelfde als in de bronversie en daar nagerekend (SymPy, NumPy). De nieuwe getallen voor pakket 1 (normale benadering van p̂, fouten bij een gemiddelde, de simulaties en de correlatiecoëfficiënten van de drie spreidingsdiagrammen) zijn op 18 nov 2026 nagerekend in Python, met de exacte binomiale p-waarde ernaast om het besluit te vergelijken. Na het aanpassen gebouwd zonder ongedefinieerde verwijzingen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Tweede versie (2 dec 2026): alle antwoorden en de getallen in de leerstof en de figuren opnieuw nagerekend met eigen code (zie de README van de bron); elke pagina van het handboek bekeken. De nieuwe getallen voor pakket 1 (normale benadering van p̂, fouten bij een gemiddelde, de simulaties en de correlatiecoëfficiënten van de drie spreidingsdiagrammen) zijn op 18 nov 2026 nagerekend in Python, met de exacte binomiale p-waarde ernaast om het besluit te vergelijken. Na het aanpassen gebouwd zonder ongedefinieerde verwijzingen. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

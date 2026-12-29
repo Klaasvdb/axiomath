@@ -99,3 +99,23 @@
 \newcommand{\vennaantaldrie}[8]{%
   \node at (vA) {#1}; \node at (vB) {#2}; \node at (vC) {#3}; \node at (vAB) {#4};
   \node at (vAC) {#5}; \node at (vBC) {#6}; \node at (vABC) {#7}; \node at (vU) {#8};}
+\begin{alleenvoor}{6,7}
+%----------------------------------------------------------------------------------------
+% DUBBELE FINALITEIT (pakket 6-7), zoals in Statistiek en Stelsels
+%----------------------------------------------------------------------------------------
+% Een rekenblad met rijnummers en kolomletters: \rekenblad{kolommen}{A & B}{1 & naam & waarde \\ \hline 2 & ... \\ \hline}
+\newcommand{\rekenblad}[3]{{\footnotesize\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}\arrayrulecolor{black!35}%
+  \begin{tabular}{|>{\columncolor{black!10}}c|#1|}\hline \rowcolor{black!10} & #2 \\ \hline #3\end{tabular}\arrayrulecolor{black}}}
+% Vakjes met het aantal mogelijkheden per stap (binnen een tikzpicture): \vakjes{7/kleur,6/maat,2/mouw}
+\newcommand{\vakjes}[1]{%
+  \foreach \n/\t [count=\i] in {#1}{%
+    \draw[accent,thick] (\i*1.45,0) rectangle +(1.15,.7);
+    \node at (\i*1.45+.575,.35) {$\n$};
+    \node[font=\scriptsize,text=grijs] at (\i*1.45+.575,-.25) {\t};
+    \ifnum\i>1 \node at (\i*1.45-.15,.35) {$\cdot$};\fi}}
+% Een venndiagram met langere namen (binnen een tikzpicture, schaal 1 of meer): de namen links- en rechtsboven
+% in de rechthoek, boven de cirkels. Daarna dezelfde coördinaten en \vennaantal als bij \venntwee.
+\newcommand{\vennlang}[2]{\venntwee{}{}%
+  \node[font=\footnotesize,text=accent,anchor=south west,inner sep=1pt] at (-1.4,.94) {#1};
+  \node[font=\footnotesize,text=accent,anchor=south east,inner sep=1pt] at (3,.94) {#2};}
+\end{alleenvoor}

@@ -6,10 +6,14 @@ Handboek voor pakket 4 (B+S) van de 2de graad, leerplan II-WisS-d (KOV, versie o
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De goniometrische cirkel | `hoofdstukken/01-goniometrische-cirkel.tex` | LPD 15-16 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. De sinusregel en de cosinusregel | `hoofdstukken/02-sinusregel-en-cosinusregel.tex` | LPD 17 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. De goniometrische cirkel | `hoofdstukken/01-goniometrische-cirkel.tex` | LPD 15-16 | tweede versie |
+| 2. De sinusregel en de cosinusregel | `hoofdstukken/02-sinusregel-en-cosinusregel.tex` | LPD 17 | tweede versie |
 
 De verdeling van de leerplandoelen over de hoofdstukken is getoetst aan het leerplan (24 november 2026).
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](../../../cursussen/Goniometrie/README.md). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -32,4 +36,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De afgeronde uitkomsten zijn nagerekend met Python en SymPy. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De afgeronde uitkomsten zijn nagerekend met Python en SymPy (opnieuw op 1 december 2026, 726 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

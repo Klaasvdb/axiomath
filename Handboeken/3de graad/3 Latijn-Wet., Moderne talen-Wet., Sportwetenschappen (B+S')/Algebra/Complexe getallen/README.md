@@ -8,9 +8,9 @@ Cursus voor pakket 3 (B+S'), LPD 29-33, volgens de [ontwerpregels](../../../../.
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met complexe getallen | `hoofdstukken/01-rekenen-met-complexe-getallen.tex` | LPD 29, 30 | afgestemd op B+S', nog na te lezen |
-| 2. Vierkantswortels en vergelijkingen | `hoofdstukken/02-vierkantswortels-en-vergelijkingen.tex` | LPD 31 (sectie 3: verder dan LPD 31, zie K1) | afgestemd op B+S', nog na te lezen |
-| 3. De goniometrische vorm | `hoofdstukken/03-goniometrische-vorm.tex` | LPD 32, 33 (delen: extra bij LPD 33) | afgestemd op B+S', nog na te lezen |
+| 1. Rekenen met complexe getallen | `hoofdstukken/01-rekenen-met-complexe-getallen.tex` | LPD 29, 30 | afgestemd op B+S', tweede versie, nog na te lezen |
+| 2. Vierkantswortels en vergelijkingen | `hoofdstukken/02-vierkantswortels-en-vergelijkingen.tex` | LPD 31 (sectie 3: verder dan LPD 31, zie K1) | afgestemd op B+S', tweede versie, nog na te lezen |
+| 3. De goniometrische vorm | `hoofdstukken/03-goniometrische-vorm.tex` | LPD 32, 33 (delen: extra bij LPD 33) | afgestemd op B+S', tweede versie, nog na te lezen |
 
 ## Verschillen met pakket 4
 
@@ -45,14 +45,19 @@ Aantallen in pakket 3 (pakket 4 tussen haakjes):
 
 Elk hoofdstuk heeft verder een Probleem, een Terug naar het probleem en een Start (Opwarmer en Verken). Het handboek telt 59 pagina's (was 80), de leerkrachtenversie 65 (was 85), de zelfstudieversie 70 (was 93) en de uitgewerkte oplossingen 28 (was 37).
 
+## Tweede versie (2 dec 2026)
+
+Herwerkt na een eerste controle, samen met pakket 4 in de bron (details in de README van de [bron](<../../../cursussen/Complexe getallen/README.md>)): leerplannoten met `\doelen{29 en 30}`, `\doelen{31}` en `\doelen{32 en 33}`, de noot bij het probleem van hoofdstuk 3 verwijst nu naar het voorbeeld met het windpark, figuren en bladspiegel verbeterd, alle antwoorden nagerekend (geen fout antwoord). Feedback van leerkrachten niet opgehaald (geen sleutel).
+
 ## Na te kijken
 
+- **Nalezen door een leerkracht**, en de open feedback op axiomath.be (niet opgehaald bij de tweede versie).
 - **Vergelijkingen van hogere graad** (hoofdstuk 2, sectie 3: groeperen, $t = z^2$, delen door $z - r$) gaan verder dan LPD 31. Ze blijven omdat ze alleen technieken uit de 2de graad en keuzedoel K1 gebruiken, en omdat het probleem $t = z^2$ nodig heeft. Wie ze schrapt, moet `vb:h2-hoger`, `vb:h2-horner`, `vb:h2-bikwadratisch`, `h2-hoger`, `h2-hoger2`, `h2-hoger3`, de opdrachten o4e, o8, o12, o13, o23, `h2-t6`, `h2-t8` en de Opwarmer (f) aanpassen.
 - **Boogtangens.** Hoofdstuk 3 voert $\mathrm{bgtan}$ zelf in als de toets $\tan^{-1}$. Opdracht `h3-o25` (sommen van boogtangensen, niveau 3) blijft; ze gebruikt alleen die definitie. Wie de tangens helemaal wil vermijden, kan het argument ook vinden met de boogcosinus van $\frac{a}{r}$ en het teken van $b$ (staat in de leerkrachtennota); de voorbeelden en oefeningen gebruiken nu de tangens.
 - **Somformules.** Ze staan in Goniometrische functies van pakket 3 (hoofdstuk 2), dat volgens de lkr in het 5de jaar komt. Wordt Complexe getallen eerder gegeven, dan moeten ze hier met bewijs bij.
 - **Koepels.** GO! (WD 06.04) en POV (SV06) gebruiken voor de richtingen met wetenschappen ook pakket 3; de minimumdoelen 06.04.19-23 vragen evenmin De Moivre. Wie hoofdstuk 4 toch wil, vindt het in het handboek van pakket 4; in `Handboeken/koepels.yaml` zou het als uitbreiding kunnen ("4/Algebra/Complexe getallen, hoofdstuk 4").
-- **Wetenschappelijke toepassingen.** Het leerplan vraagt bij deze doelen geen contexten. Er zijn de gedempte trilling (`h2-o9`), het windpark, de windmolen en de zeilboot; wisselstroom staat alleen in de inleiding van hoofdstuk 1.
-- **Pagina's met veel wit**: de laatste theoriepagina van hoofdstuk 2 (na Terug naar het probleem, voor de Opdrachten op een nieuwe pagina) en, zoals in pakket 4, twee pagina's in hoofdstuk 3 en de laatste pagina van Test jezelf van hoofdstuk 2 (alleen de laatste testvraag en het herhaalschema).
+- **Wetenschappelijke toepassingen.** Het leerplan vraagt bij deze doelen geen contexten. Er zijn de impedantie in een wisselstroomkring (`h1-o11`), de gedempte trilling (`h2-o9`), het windpark, de windmolen en de zeilboot.
+- **Pagina's met veel wit**: pagina 12 (alleen de korte oefening `h1-vectoren`), pagina 27 (de laatste testvraag van hoofdstuk 1 met het herhaalschema) en pagina 59 (alleen het herhaalschema van hoofdstuk 3); verder alleen het einde van een sectie (een sectie begint op een nieuwe pagina) en de laatste theoriepagina van hoofdstuk 2, voor de Opdrachten.
 
 ## PDF's
 

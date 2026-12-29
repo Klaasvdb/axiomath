@@ -15,7 +15,9 @@ De indeling en de inhoud per handboek staan in [de README van de 2de graad](../R
 | Meetkunde/Driehoeksmeting | 3de | LPD 10-11 | eerste versie |
 | Discrete wiskunde/Logica | 3de | LPD 26 | eerste versie |
 | Data en onzekerheid/Statistiek | 3de | LPD 27-29 | eerste versie |
+| Kernvaardigheden 3de jaar | 3de | herhaling (drill) | eerste versie |
 | Analyse/Tweedegraadsfuncties | 4de | LPD 24 | eerste versie |
 | Meetkunde/Ruimtemeetkunde | 4de | LPD 12 | eerste versie |
 | Meetkunde/Vectoren | 4de | LPD 13 | eerste versie |
 | Discrete wiskunde/Telproblemen | 4de | LPD 25 | eerste versie |
+| Kernvaardigheden 4de jaar | 4de | herhaling (drill) | eerste versie |

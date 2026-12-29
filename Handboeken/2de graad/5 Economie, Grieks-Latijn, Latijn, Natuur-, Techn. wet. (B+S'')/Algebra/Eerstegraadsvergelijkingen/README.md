@@ -6,11 +6,15 @@ Handboek voor pakket 5 (B+S'') van de 2de graad, leerplan II-WisS''-d (versie ok
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Vergelijkingen en vraagstukken | `hoofdstukken/01-vergelijkingen.tex` | LPD 18 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Ongelijkheden en intervallen | `hoofdstukken/02-ongelijkheden.tex` | LPD 19 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 3. Formules omvormen | `hoofdstukken/03-formules-omvormen.tex` | LPD 20 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Vergelijkingen en vraagstukken | `hoofdstukken/01-vergelijkingen.tex` | LPD 18 | tweede versie |
+| 2. Ongelijkheden en intervallen | `hoofdstukken/02-ongelijkheden.tex` | LPD 19 | tweede versie |
+| 3. Formules omvormen | `hoofdstukken/03-formules-omvormen.tex` | LPD 20 | tweede versie |
 
 Elk hoofdstuk hoort bij één leerplandoel van de rubriek Eerstegraadsvergelijkingen, -ongelijkheden en omvormen van formules (getoetst op 24 november 2026).
+
+## Na te kijken
+
+Tweede versie sinds 1 december 2026: nagekeken op de ontwerpregels, de figuren en de antwoorden; wat veranderde, staat onder *Tweede versie* in de [README van de bron](<../../../cursussen/Eerstegraadsvergelijkingen/README.md>). Nog na te lezen door een leerkracht: de tekst en de oefeningen, en het gebruik in de klas. De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald.
 
 ## PDF's
 
@@ -33,4 +37,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De uitkomsten zijn nagerekend met SymPy en Python. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+De uitkomsten zijn nagerekend met SymPy en Python (opnieuw op 1 december 2026, 458 controles). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

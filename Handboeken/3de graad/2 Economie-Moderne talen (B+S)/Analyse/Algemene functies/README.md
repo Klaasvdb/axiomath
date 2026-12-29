@@ -8,9 +8,9 @@ Cursus voor pakket 2 (B+S), LPD 5 en 6 (met het domein en het tekenverloop uit L
 
 | Hoofdstuk | Bestand | Leerplan B+S | Status |
 |---|---|---|---|
-| 1. Functies en hun eigenschappen | `hoofdstukken/01-eigenschappen.tex` | LPD 5, 6 (en 4, 17) | eerste versie, afgestemd op B+S, nog na te lezen |
-| 2. Transformaties van grafieken | `hoofdstukken/02-transformaties.tex` | voorbereiding op LPD 9 en 14 (en 17) | eerste versie, afgestemd op B+S, nog na te lezen |
-| 3. Samenstellen en inverse functies | `hoofdstukken/03-samenstellen-inverse.tex` | voorbereiding op LPD 20 (kettingregel) en 12 (logaritmische functie) | eerste versie, afgestemd op B+S, nog na te lezen |
+| 1. Functies en hun eigenschappen | `hoofdstukken/01-eigenschappen.tex` | LPD 5, 6 (en 4, 17) | tweede versie |
+| 2. Transformaties van grafieken | `hoofdstukken/02-transformaties.tex` | voorbereiding op LPD 9 en 14 (en 17) | tweede versie |
+| 3. Samenstellen en inverse functies | `hoofdstukken/03-samenstellen-inverse.tex` | voorbereiding op LPD 20 (kettingregel) en 12 (logaritmische functie) | tweede versie |
 
 ## Leerplan
 
@@ -30,8 +30,20 @@ Cursus voor pakket 2 (B+S), LPD 5 en 6 (met het domein en het tekenverloop uit L
 
 Aantallen in pakket 2 (korte oefeningen, opdrachten, Koppel, Test jezelf): hoofdstuk 1: 15, 24, 2, 8; hoofdstuk 2: 12, 21, 3, 7; hoofdstuk 3: 11, 21, 2, 7. Voorheen (zoals pakket 4, met de Koppel van pakket 2): 14, 26, 2, 7; 12, 24, 3, 7; 11, 24, 2, 7. Het handboek telt 58 pagina's (voorheen 60).
 
+## Tweede versie
+
+Sinds 2 december 2026: elk hoofdstuk nagelopen tegen de ontwerpregels, alle vier pakketten gebouwd (ook de leerkrachtenversie voor GO!) en elke pagina van de handboeken bekeken, met steekproeven van de leerkrachten-, zelfstudie- en oplossingenversies. *Grafisch vóór algebraïsch* (1 dec 2026) is behouden. Wat veranderde, in de bron en dus in alle pakketten waar het staat:
+
+- **Leerplannoten:** de noot voor de leerkracht van H1, H2 en H3 begint met `\doelen{…}` in plaats van *Leerplan … LPD …* met de hand (pakket 1, H3: `\doelen{K1}`, het keuzedoel, zonder GO!-doel).
+- **H1:** sectie 1.5 (even en oneven) begint met een vraag; *vóór* $t = 0$ (stond *voor*); *zodat je ze kunt aantonen* alleen nog in pakket 3 en 4 (met de definitie); het antwoord van de Nu jij bij het verloop noemde *absoluut* vóór dat begrip en vergat het minimum op de rand; de werkwijze en het voorbeeld bij het bereik berekenen korter, zodat in pakket 4 geen pagina met één oefening overblijft (59 pagina's, was 60); in opdracht *een functie ontwerpen* verwees d naar een opdracht die pakket 2 niet heeft; tekenreeks $-2, 0, 2$ met een gewoon minteken.
+- **H2:** sectie 2.1 begint met een vraag; de tabel met de basisfuncties heeft een raster; twee deelvragen van de drill *transformatie herkennen* waren hetzelfde als een voorbeeld of een korte oefening (nu $\frac1x - 4$ en $\sqrt{x - 5} + 1$).
+- **H3:** de korte oefening *heeft de functie een inverse?* stond onderaan een pagina zonder haar figuren; het antwoord van *injectief bewijzen* c verwees naar *de vorige opdracht*.
+- **Figuren:** krommen die boven of onder het rooster uitliepen (voorbeeld $f(2x)$ en voorbeeld *voorschrift* in H2, de opgave met $\frac14x^4 - 2x^2$, een verschoven $x^3$, de uitwerking van *absolute waarde buiten en binnen*), en de getallen op de tijdas die op de kromme stonden (Verken H1, Probleem H2).
+- **Nagerekend:** 257 controles met SymPy (domeinen, bereiken, nulwaarden, tekentabellen, extrema, inverses, samenstellingen, kwadraat afsplitsen, de getallen in voorbeelden en contexten) en 10 numerieke (de ICT-opgaven): geen rekenfout in de antwoorden. Logs zonder fouten, ongedefinieerde verwijzingen of Overfull boven 2 pt; geen 0 in *Fout? Herhaal*.
+
 ## Na te kijken
 
+- **Tweede versie:** nog na te lezen door een leerkracht (de tekst, de oefeningen en het gebruik in de klas). De feedback van leerkrachten op axiomath.be is daarbij niet opgehaald (geen sleutel).
 - **Domein, tekentabel en even of oneven met breuken en wortels** blijven in hoofdstuk 1 (LPD 17). Of ze hier of pas in Rationale functies horen, is een keuze van de school; de cursus Rationale functies van pakket 2 is niet mee nagekeken.
 - **Hoofdstuk 3 blijft vrij algebraïsch** (domein van een samenstelling, inverse van $\sqrt{x - 1}$, $3 - \frac1x$, domein beperken). LPD 20 vraagt alleen de kettingregel, LPD 12 alleen de logaritme als inverse van $a^x$. De opdrachten "zijn eigen inverse" en "ontbinden op meer manieren" (met één abstracte deelvraag) blijven als uitdaging.
 - **Koppel 1 (hoofdstuk 1) en Koppel 3 (hoofdstuk 2)** gebruiken het voorschrift van de Gausskromme; dat staat nu in Statistiek van pakket 2. Valt het daar weg, dan moeten die Koppel mee.
@@ -57,4 +69,4 @@ python Opmaak/maak-pdf.py "2/Analyse/Algemene functies"
 
 ## Controle
 
-De wiskunde is dezelfde als in de bronversie (pakket 4) en in pakket 1, en daar nagerekend (SymPy, NumPy, Python); er zijn geen nieuwe opgaven bijgekomen. Na het aanpassen (24 nov 2026) gebouwd zonder ongedefinieerde verwijzingen en zonder `??` in de PDF's; de `gen/`-bestanden van pakket 1 en 4 zijn identiek aan die van voor de aanpassing. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+De wiskunde is dezelfde als in de bronversie (pakket 4) en in pakket 1, en daar nagerekend (SymPy, NumPy, Python); er zijn geen nieuwe opgaven bijgekomen. Na het aanpassen (24 nov 2026) gebouwd zonder ongedefinieerde verwijzingen en zonder `??` in de PDF's; de `gen/`-bestanden van pakket 1 en 4 zijn identiek aan die van voor de aanpassing. Op 2 december 2026 alle antwoorden opnieuw nagerekend (257 controles met SymPy, 10 numerieke). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.

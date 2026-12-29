@@ -1,0 +1,669 @@
+# Oefenbundel van hoofdstuk 3, Stelsels iteratief oplossen.
+# Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
+# Alle stappen van Jacobi en Gauss-Seidel (exacte breuken), afrondingen, determinanten, q, aantallen stappen en nakijken zijn met een script nagerekend; de bewijzen met de hand.
+
+- id: b3-rekenwerk
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rekenwerk
+  sectie: 1
+  tags: [rekenwerk, gauss-jordan]
+  opgave: |-
+    Gauss-Jordan vraagt voor $n$ onbekenden ongeveer $n^3$ vermenigvuldigingen. Hoeveel seconden rekent een computer die $10^9$ vermenigvuldigingen per seconde doet?
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $n = 200$
+      antwoord: |-
+        $8 \cdot 10^6$: $0{,}008$ s
+      nakijken: {getal: 0.008, eenheid: s}
+    - opgave: |-
+        $n = 2000$
+      antwoord: |-
+        $8 \cdot 10^9$: 8 s
+      nakijken: {getal: 8, eenheid: s}
+    - opgave: |-
+        $n = 5000$
+      antwoord: |-
+        $1{,}25 \cdot 10^{11}$: 125 s
+      nakijken: {getal: 125, eenheid: s}
+    - opgave: |-
+        $n = 50\,000$
+      antwoord: |-
+        $1{,}25 \cdot 10^{14}$: $125\,000$ s, bijna 35 uur
+      nakijken: {getal: 125000, eenheid: s}
+
+- id: b3-groei
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rekenwerk
+  sectie: 1
+  tags: [rekenwerk, gauss-jordan]
+  opgave: |-
+    Hoeveel keer zoveel rekenwerk vraagt Gauss-Jordan (ongeveer $n^3$ vermenigvuldigingen) als het aantal onbekenden zo verandert?
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        twee keer zoveel
+      antwoord: |-
+        $2^3 = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Het rekenwerk groeit als $n^3$, niet als $n$.
+    - opgave: |-
+        drie keer zoveel
+      antwoord: |-
+        $3^3 = 27$
+      nakijken: {getal: 27}
+    - opgave: |-
+        de helft
+      antwoord: |-
+        $\bigl(\frac12\bigr)^3 = \frac18$
+      nakijken: {getal: 0.125}
+
+- id: b3-afronden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afronden en spilkeuze
+  sectie: 1
+  tags: [afronden, beduidende cijfers]
+  opgave: |-
+    Rond af op drie beduidende cijfers.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $12\,345$
+      antwoord: |-
+        $12\,300$
+      nakijken: {getal: 12300}
+    - opgave: |-
+        $0{,}004\,567\,8$
+      antwoord: |-
+        $0{,}004\,57$
+      nakijken: {getal: 0.00457}
+      fouten:
+        - antwoord: 0.005
+          uitleg: |-
+            De nullen vooraan tellen niet mee: de beduidende cijfers beginnen bij 4.
+    - opgave: |-
+        $99\,960$
+      antwoord: |-
+        $100\,000$
+      nakijken: {getal: 100000}
+    - opgave: |-
+        $3{,}0071$
+      antwoord: |-
+        $3{,}01$
+      nakijken: {getal: 3.01}
+    - opgave: |-
+        $0{,}999\,6$
+      antwoord: |-
+        $1{,}00$
+      nakijken: {getal: 1}
+    - opgave: |-
+        $314{,}159$
+      antwoord: |-
+        $314$
+      nakijken: {getal: 314}
+
+- id: b3-spilkeuze
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afronden en spilkeuze
+  sectie: 1
+  tags: [spilkeuze, gauss-jordan]
+  opgave: |-
+    Welk getal kies je als eerste spil, met gedeeltelijke spilkeuze? Welke vergelijking komt bovenaan?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{cases} 0{,}02\,x + 3y = 5 \\ 2x + y = 1 \end{cases}$
+      antwoord: |-
+        $2$: de tweede vergelijking
+      nakijken: {getal: 2}
+    - opgave: |-
+        $\begin{cases} x + 2y - z = 4 \\ -6x + y + z = 0 \\ 4x - y + 3z = 7 \end{cases}$
+      antwoord: |-
+        $-6$: de tweede vergelijking, want $|-6|$ is het grootst
+      nakijken: {getal: -6}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Vergelijk de absolute waarden: $|-6| > 4$.
+    - opgave: |-
+        $\begin{cases} 0{,}5\,x + y = 1 \\ 0{,}2\,x - 3y = 2 \\ -0{,}7\,x + y = 0 \end{cases}$
+      antwoord: |-
+        $-0{,}7$: de derde vergelijking
+      nakijken: {getal: -0.7}
+    - opgave: |-
+        $\begin{cases} 3x - y = 2 \\ 0{,}001\,x + 5y = 4 \end{cases}$
+      antwoord: |-
+        $3$: de eerste blijft bovenaan (de 5 staat in de tweede kolom)
+      nakijken: {getal: 3}
+
+- id: b3-spil
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Afronden en spilkeuze
+  sectie: 1
+  tags: [spilkeuze, afronden, gauss-jordan]
+  opgave: |-
+    Los $\begin{cases} 0{,}0004\,x + y = 2 \\ x + 2y = 5 \end{cases}$ op met Gauss-Jordan, en rond elk tussenresultaat af op drie beduidende cijfers.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Zonder de vergelijkingen te wisselen. Geef $x$ en $y$.
+      antwoord: |-
+        $R_2 - 2500\,R_1$: $-2498\,y = -4995$ wordt $-2500\,y = -5000$, dus $y = 2{,}00$ en $x = \frac{2 - 2{,}00}{0{,}0004} = 0$
+      nakijken: {getallen: [0, 2]}
+    - opgave: |-
+        Met spilkeuze. Geef $x$ en $y$.
+      antwoord: |-
+        $x + 2y = 5$ bovenaan; $R_2 - 0{,}0004\,R_1$: $0{,}999\,y = 2{,}00$, dus $y = 2{,}00$ en $x = 5 - 4{,}00 = 1{,}00$
+      nakijken: {getallen: [1, 2]}
+    - opgave: |-
+        Bereken de exacte oplossing op vier decimalen. Welk resultaat is juist op drie cijfers?
+      antwoord: |-
+        $x \approx 1{,}0008$ en $y \approx 1{,}9996$: alleen het resultaat met spilkeuze
+      nakijken: {getallen: [1.0008, 1.9996], tol: 0.0001}
+
+- id: b3-conditie
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Conditie
+  sectie: 1
+  tags: [slecht geconditioneerd, determinant]
+  opgave: |-
+    Gegeven is $\begin{cases} x + 2y = 4 \\ 2x + 4{,}01\,y = 8{,}01 \end{cases}$
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Los het stelsel op.
+      antwoord: |-
+        $R_2 - 2R_1$: $0{,}01\,y = 0{,}01$, dus $y = 1$ en $x = 2$
+      nakijken: {getallen: [2, 1]}
+    - opgave: |-
+        Los het stelsel op met $8{,}03$ in plaats van $8{,}01$.
+      antwoord: |-
+        $0{,}01\,y = 0{,}03$, dus $y = 3$ en $x = -2$
+      nakijken: {getallen: [-2, 3]}
+    - opgave: |-
+        Bereken de determinant van de coëfficiëntenmatrix.
+      antwoord: |-
+        $1 \cdot 4{,}01 - 2 \cdot 2 = 0{,}01$
+      nakijken: {getal: 0.01}
+    - opgave: |-
+        Is het stelsel slecht geconditioneerd? Wat zie je aan de twee rechten?
+      antwoord: |-
+        (B) Ja: een verandering van 0,02 verschuift $x$ met 4. De rechten zijn bijna evenwijdig.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [goed geconditioneerd, slecht geconditioneerd]
+
+- id: b3-conditie2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Conditie
+  sectie: 1
+  tags: [slecht geconditioneerd, determinant, meerkeuze]
+  opgave: |-
+    Alle vier de stelsels hebben de oplossing $(1, 1)$. Bereken de determinant. Is het stelsel goed of slecht geconditioneerd?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{cases} 3x + y = 4 \\ x - 2y = -1 \end{cases}$
+      antwoord: |-
+        (A) $\det = -7$: de rechten snijden duidelijk
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [goed geconditioneerd, slecht geconditioneerd]
+    - opgave: |-
+        $\begin{cases} x - y = 0 \\ x - 0{,}99\,y = 0{,}01 \end{cases}$
+      antwoord: |-
+        (B) $\det = 0{,}01$: bijna evenwijdige rechten
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [goed geconditioneerd, slecht geconditioneerd]
+    - opgave: |-
+        $\begin{cases} 2x + y = 3 \\ x + 3y = 4 \end{cases}$
+      antwoord: |-
+        (A) $\det = 5$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [goed geconditioneerd, slecht geconditioneerd]
+    - opgave: |-
+        $\begin{cases} 4x + 6y = 10 \\ 6x + 9{,}1\,y = 15{,}1 \end{cases}$
+      antwoord: |-
+        (B) $\det = 0{,}4$, klein tegenover de coëfficiënten: de tweede rij is bijna $1{,}5$ keer de eerste
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [goed geconditioneerd, slecht geconditioneerd]
+
+- id: b3-jacobi
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Jacobi
+  sectie: 2
+  tags: [jacobi]
+  opgave: |-
+    Bereken $\stap{\mathbf x}{1}$ en $\stap{\mathbf x}{2}$ met de methode van Jacobi vanaf $(0, 0)$, op vier decimalen.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\begin{cases} 6x + 2y = 16 \\ x - 4y = 7 \end{cases}$
+      antwoord: |-
+        $(2{,}6667;\ -1{,}75)$, $(3{,}25;\ -1{,}0833)$; oplossing $(3, -1)$
+      nakijken: {getallen: [2.6667, -1.75, 3.25, -1.0833], tol: 0.0001}
+    - opgave: |-
+        $\begin{cases} 5x - 2y = 1 \\ x + 3y = 7 \end{cases}$
+      antwoord: |-
+        $(0{,}2;\ 2{,}3333)$, $(1{,}1333;\ 2{,}2667)$; oplossing $(1, 2)$
+      nakijken: {getallen: [0.2, 2.3333, 1.1333, 2.2667], tol: 0.0001}
+    - opgave: |-
+        $\begin{cases} 4x + y = 2 \\ 2x + 5y = -8 \end{cases}$
+      antwoord: |-
+        $(0{,}5;\ -1{,}6)$, $(0{,}9;\ -1{,}8)$; oplossing $(1, -2)$
+      nakijken: {getallen: [0.5, -1.6, 0.9, -1.8], tol: 0.0001}
+
+- id: b3-gs
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gauss-Seidel
+  sectie: 3
+  tags: [gauss-seidel]
+  opgave: |-
+    Bereken $\stap{\mathbf x}{1}$ en $\stap{\mathbf x}{2}$ met de methode van Gauss-Seidel vanaf $(0, 0)$, op vier decimalen.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\begin{cases} 6x + 2y = 16 \\ x - 4y = 7 \end{cases}$
+      antwoord: |-
+        $(2{,}6667;\ -1{,}0833)$, $(3{,}0278;\ -0{,}9931)$
+      nakijken: {getallen: [2.6667, -1.0833, 3.0278, -0.9931], tol: 0.0001}
+    - opgave: |-
+        $\begin{cases} 5x - 2y = 1 \\ x + 3y = 7 \end{cases}$
+      antwoord: |-
+        $(0{,}2;\ 2{,}2667)$, $(1{,}1067;\ 1{,}9644)$
+      nakijken: {getallen: [0.2, 2.2667, 1.1067, 1.9644], tol: 0.0001}
+    - opgave: |-
+        $\begin{cases} 4x + y = 2 \\ 2x + 5y = -8 \end{cases}$
+      antwoord: |-
+        $(0{,}5;\ -1{,}8)$, $(0{,}95;\ -1{,}98)$
+      nakijken: {getallen: [0.5, -1.8, 0.95, -1.98], tol: 0.0001}
+
+- id: b3-jacobi3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Jacobi
+  sectie: 2
+  tags: [jacobi]
+  opgave: |-
+    Gegeven is $\begin{cases} 5x + y - z = 2 \\ x + 4y + z = -1 \\ 2x - y + 6z = 15 \end{cases}$, met oplossing $(1, -1, 2)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Los elke vergelijking op naar haar eigen onbekende.
+      antwoord: |-
+        $x = \frac15(2 - y + z)$, $y = \frac14(-1 - x - z)$, $z = \frac16(15 - 2x + y)$
+    - opgave: |-
+        Doe twee stappen van de methode van Jacobi vanaf $(0, 0, 0)$.
+      antwoord: |-
+        $(0{,}4;\ -0{,}25;\ 2{,}5)$ en $(0{,}95;\ -0{,}975;\ 2{,}325)$
+      nakijken: {getallen: [0.4, -0.25, 2.5, 0.95, -0.975, 2.325]}
+    - opgave: |-
+        Hoe groot is de grootste fout na twee stappen?
+      antwoord: |-
+        $|2{,}325 - 2| = 0{,}325$, bij $z$
+      nakijken: {getal: 0.325}
+
+- id: b3-gs3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gauss-Seidel
+  sectie: 3
+  tags: [gauss-seidel, jacobi]
+  opgave: |-
+    Gegeven is $\begin{cases} 5x + y - z = 2 \\ x + 4y + z = -1 \\ 2x - y + 6z = 15 \end{cases}$, met oplossing $(1, -1, 2)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Doe één stap van de methode van Gauss-Seidel vanaf $(0, 0, 0)$, op vier decimalen.
+      antwoord: |-
+        $x = 0{,}4$, $y = \frac14(-1 - 0{,}4 - 0) = -0{,}35$, $z = \frac16(15 - 0{,}8 - 0{,}35) \approx 2{,}3083$
+      nakijken: {getallen: [0.4, -0.35, 2.3083], tol: 0.0001}
+    - opgave: |-
+        Doe nog een stap.
+      antwoord: |-
+        $(0{,}9317;\ -1{,}06;\ 2{,}0128)$
+      nakijken: {getallen: [0.9317, -1.06, 2.0128], tol: 0.0001}
+    - opgave: |-
+        Hoe groot is nu de grootste fout? Vergelijk met twee stappen Jacobi, waar ze 0,325 is.
+      antwoord: |-
+        $|0{,}9317 - 1| \approx 0{,}068$: bijna vijf keer kleiner
+      nakijken: {getal: 0.068, tol: 0.001}
+
+- id: b3-plaat
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [context, gauss-seidel, warmte]
+  opgave: |-
+    Een vierkante plaat heeft boven 90\,°C, links en rechts 30\,°C en onderaan 10\,°C. Er zijn vier punten binnenin: $T_1$ en $T_2$ boven (links en rechts), $T_3$ en $T_4$ onder. In evenwicht is elk punt het gemiddelde van zijn vier buren.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel het stelsel op.
+      antwoord: |-
+        $T_1 = \frac14(120 + T_2 + T_3)$, $T_2 = \frac14(120 + T_1 + T_4)$, $T_3 = \frac14(40 + T_1 + T_4)$, $T_4 = \frac14(40 + T_2 + T_3)$
+    - opgave: |-
+        Doe één stap van Gauss-Seidel vanaf 0.
+      antwoord: |-
+        $T_1 = 30$, $T_2 = 37{,}5$, $T_3 = 17{,}5$, $T_4 = 23{,}75$
+      nakijken: {getallen: [30, 37.5, 17.5, 23.75]}
+    - opgave: |-
+        Doe nog een stap. Controleer dat $(50, 50, 30, 30)$ de oplossing is.
+      antwoord: |-
+        $(43{,}75;\ 46{,}875;\ 26{,}875;\ 28{,}4375)$; invullen: $\frac14(120 + 50 + 30) = 50$ en $\frac14(40 + 50 + 30) = 30$
+      nakijken: {getallen: [43.75, 46.875, 26.875, 28.4375], tol: 0.001}
+
+- id: b3-dominant
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Diagonaal dominant
+  sectie: 4
+  tags: [diagonaal dominant, waar of niet waar]
+  opgave: |-
+    Is de matrix strikt diagonaal dominant? Waar of niet waar.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\begin{pmatrix} 5 & 2 & -1 \\ 1 & -4 & 2 \\ 0 & 3 & 4 \end{pmatrix}$
+      antwoord: |-
+        waar: $5 > 3$, $4 > 3$, $4 > 3$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\begin{pmatrix} 3 & 1 & 2 \\ 1 & 5 & 1 \\ 2 & 1 & 4 \end{pmatrix}$
+      antwoord: |-
+        niet waar: in de eerste rij is $3 = 1 + 2$, niet groter
+      nakijken: {waar: false}
+    - opgave: |-
+        $\begin{pmatrix} -6 & 2 & 3 \\ 1 & 3 & 1 \\ 2 & 0 & 5 \end{pmatrix}$
+      antwoord: |-
+        waar: $6 > 5$, $3 > 2$, $5 > 2$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\begin{pmatrix} 2 & 1 \\ 3 & 4 \end{pmatrix}$
+      antwoord: |-
+        waar: $2 > 1$ en $4 > 3$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\begin{pmatrix} 1 & 4 \\ 5 & 2 \end{pmatrix}$
+      antwoord: |-
+        niet waar, maar na het wisselen van de rijen wel
+      nakijken: {waar: false}
+
+- id: b3-herschik
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Diagonaal dominant
+  sectie: 4
+  tags: [diagonaal dominant, herschikken]
+  opgave: |-
+    Herschik het stelsel zo dat het strikt diagonaal dominant is, en bereken $q$. Lukt het niet, zeg dan waarom.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\begin{cases} x + 6y - 2z = 3 \\ 5x - y + 2z = 4 \\ x - y + 4z = 2 \end{cases}$
+      antwoord: |-
+        Volgorde (2), (1), (3): $q = \max\bigl(\frac35, \frac36, \frac24\bigr) = 0{,}6$
+      nakijken: {getal: 0.6}
+    - opgave: |-
+        $\begin{cases} 2x - y + 7z = 1 \\ 3x + 8y + z = 2 \\ 9x + 2y - 3z = 0 \end{cases}$
+      antwoord: |-
+        Volgorde (3), (2), (1): $q = \max\bigl(\frac59, \frac48, \frac37\bigr) = \frac59 \approx 0{,}56$
+      nakijken: {getal: 0.5556, tol: 0.001}
+    - opgave: |-
+        $\begin{cases} x + y + 3z = 1 \\ 4x + y + 2z = 5 \\ 2x + 3y + z = 3 \end{cases}$
+      antwoord: |-
+        Lukt niet: voor $y$ is er geen vergelijking waarin $|a_{i2}|$ groter is dan de som van de andere (in de derde is $3 = 2 + 1$)
+
+- id: b3-garantie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Diagonaal dominant
+  sectie: 4
+  tags: [convergentie, aantal stappen]
+  opgave: |-
+    Een strikt diagonaal dominant stelsel heeft dit getal $q$, en de start ligt op hoogstens $E^{(0)}$ van de oplossing. Hoeveel stappen garandeert de stelling voor een fout kleiner dan $\varepsilon$?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $q = 0{,}5$, \ $E^{(0)} = 10$, \ $\varepsilon = 0{,}01$
+      antwoord: |-
+        $10 \cdot 0{,}5^k < 0{,}01$: $k > 9{,}97$, dus 10
+      nakijken: {getal: 10}
+    - opgave: |-
+        $q = 0{,}25$, \ $E^{(0)} = 2$, \ $\varepsilon = 10^{-6}$
+      antwoord: |-
+        $2 \cdot 0{,}25^k < 10^{-6}$: $k > 10{,}47$, dus 11
+      nakijken: {getal: 11}
+    - opgave: |-
+        $q = 0{,}6$, \ $E^{(0)} = 5$, \ $\varepsilon = 0{,}001$
+      antwoord: |-
+        $5 \cdot 0{,}6^k < 0{,}001$: $k > 16{,}67$, dus 17
+      nakijken: {getal: 17}
+    - opgave: |-
+        $q = 0{,}9$, \ $E^{(0)} = 1$, \ $\varepsilon = 0{,}01$
+      antwoord: |-
+        $0{,}9^k < 0{,}01$: $k > 43{,}71$, dus 44
+      nakijken: {getal: 44}
+    - opgave: |-
+        $q = 0{,}2$, \ $E^{(0)} = 100$, \ $\varepsilon = 0{,}1$
+      antwoord: |-
+        $100 \cdot 0{,}2^k < 0{,}1$: $k > 4{,}29$, dus 5
+      nakijken: {getal: 5}
+
+- id: b3-waar
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar]
+  opgave: |-
+    Waar of niet waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Verdubbel je het aantal onbekenden, dan wordt Gauss-Jordan ongeveer vier keer trager.
+      antwoord: |-
+        niet waar: acht keer, want $2^3 = 8$
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        Een kleine determinant tegenover de coëfficiënten wijst op een slecht geconditioneerd stelsel.
+      antwoord: |-
+        waar: de rechten (of vlakken) zijn dan bijna evenwijdig
+      nakijken: {waar: true}
+      sectie: 1
+    - opgave: |-
+        Bij Jacobi bereken je elke nieuwe waarde met de waarden van de vorige stap.
+      antwoord: |-
+        waar: pas als de hele stap klaar is, gebruik je de nieuwe waarden
+      nakijken: {waar: true}
+      sectie: 2
+    - opgave: |-
+        Bij Gauss-Seidel hangt het resultaat van een stap af van de volgorde waarin je de onbekenden berekent.
+      antwoord: |-
+        waar: je gebruikt telkens de waarden die al berekend zijn
+      nakijken: {waar: true}
+      sectie: 3
+    - opgave: |-
+        Is $q = 0{,}5$, dan wordt de grootste fout $E^{(k)}$ bij elke stap minstens gehalveerd.
+      antwoord: |-
+        waar: $E^{(k+1)} \leqslant q\,E^{(k)}$, bij Jacobi en bij Gauss-Seidel
+      nakijken: {waar: true}
+      sectie: 4
+    - opgave: |-
+        Of een stelsel strikt diagonaal dominant is, hangt niet af van de volgorde van de vergelijkingen.
+      antwoord: |-
+        niet waar: wissel je vergelijkingen, dan komen er andere getallen op de diagonaal
+      nakijken: {waar: false}
+      sectie: 4
+
+- id: b3-fouten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken]
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Eén stap Gauss-Seidel vanaf $(0, 0)$ voor $\begin{cases} 5x - 2y = 1 \\ x + 3y = 7 \end{cases}$ geeft volgens iemand $x = 0{,}2$ en $y \approx 2{,}3333$. Wat is de juiste stap?
+      antwoord: |-
+        Dat is een stap Jacobi. Gauss-Seidel gebruikt de nieuwe $x$: $y = \frac{7 - 0{,}2}{3} \approx 2{,}2667$.
+      nakijken: {getallen: [0.2, 2.2667], tol: 0.0001}
+      sectie: 3
+    - opgave: |-
+        Voor $\begin{cases} 2x + 7y = 9 \\ 6x + y = 7 \end{cases}$ neemt iemand $x = \frac{9 - 7y}{2}$ en $y = 7 - 6x$. Jacobi geeft vanaf $(0, 0)$ de punten $(4{,}5;\ 7)$, $(-20, -20)$, \ldots{} Wat is de eerste stap na het herschikken?
+      antwoord: |-
+        Los de tweede op naar $x$ en de eerste naar $y$: $x = \frac{7 - y}{6}$, $y = \frac{9 - 2x}{7}$. Vanaf $(0, 0)$: $(1{,}1667;\ 1{,}2857)$, en de rij gaat naar $(1, 1)$.
+      nakijken: {getallen: [1.1667, 1.2857], tol: 0.0001}
+      sectie: 4
+    - opgave: |-
+        Bij de matrix $\begin{pmatrix} 4 & 1 & 1 \\ 1 & 5 & 2 \\ 2 & 1 & 6 \end{pmatrix}$ is $q = \min\bigl(\frac24, \frac35, \frac36\bigr) = 0{,}5$. Wat is de juiste $q$?
+      antwoord: |-
+        $q$ is het grootste quotiënt: $q = \frac35 = 0{,}6$.
+      nakijken: {getal: 0.6}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            $q$ is het maximum over de rijen: de traagste rij bepaalt de garantie.
+      sectie: 4
+    - opgave: |-
+        Met $q = 0{,}5$ en $E^{(0)} = 1$ is $0{,}5^k < 0{,}001$ voor $k > \frac{\log 0{,}001}{\log 0{,}5} \approx 9{,}97$, dus volstaan 9 stappen. Hoeveel zijn er nodig?
+      antwoord: |-
+        $k$ is geheel en groter dan 9,97: 10 stappen.
+      nakijken: {getal: 10}
+      sectie: 4
+
+- id: b3-kiezen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Methode kiezen
+  sectie: 4
+  tags: [methode kiezen, meerkeuze]
+  opgave: |-
+    Welke methode kies je? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een stelsel met 3 onbekenden dat je niet strikt diagonaal dominant kunt maken.
+      antwoord: |-
+        (A) Klein, en zonder garantie dat Gauss-Seidel convergeert.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [Gauss-Jordan met spilkeuze, Gauss-Seidel]
+    - opgave: |-
+        De temperatuur in $40\,000$ roosterpunten van een plaat.
+      antwoord: |-
+        (B) Gauss-Jordan vraagt ongeveer $6{,}4 \cdot 10^{13}$ vermenigvuldigingen; een stap Gauss-Seidel maar enkele honderdduizenden.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [Gauss-Jordan met spilkeuze, Gauss-Seidel]
+    - opgave: |-
+        Je kent al een goede benadering van de oplossing van een groot stelsel, en wilt die verbeteren.
+      antwoord: |-
+        (B) Een iteratieve methode kan met die benadering starten.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [Gauss-Jordan met spilkeuze, Gauss-Seidel]
+    - opgave: |-
+        Je wilt de exacte oplossing van een klein stelsel, met breuken.
+      antwoord: |-
+        (A) Gauss-Seidel geeft nooit na een eindig aantal stappen de exacte oplossing.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [Gauss-Jordan met spilkeuze, Gauss-Seidel]
+
+- id: b3-denk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave]
+  opgave: |-
+    Denk na.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan: is een $2 \times 2$-matrix strikt diagonaal dominant, dan is haar determinant niet 0.
+      antwoord: |-
+        $|a_{11}| > |a_{12}|$ en $|a_{22}| > |a_{21}|$, dus $|a_{11} a_{22}| > |a_{12} a_{21}|$ en $a_{11} a_{22} - a_{12} a_{21} \neq 0$.
+      sectie: 4
+    - opgave: |-
+        Toon aan: geeft een stap Gauss-Seidel precies dezelfde waarden terug ($\stap{\mathbf x}{k+1} = \stap{\mathbf x}{k}$), dan is $\stap{\mathbf x}{k}$ de oplossing.
+      antwoord: |-
+        Dan is elke $x_i = \frac{1}{a_{ii}}\bigl(b_i - \sum_{j \neq i} a_{ij} x_j\bigr)$ met dezelfde waarden links en rechts: vermenigvuldig met $a_{ii}$, en elke vergelijking $\sum_j a_{ij} x_j = b_i$ klopt.
+      sectie: 3
+    - opgave: |-
+        Toon aan: vermenigvuldig je een vergelijking van een strikt diagonaal dominant stelsel met een getal $c \neq 0$, dan blijft het stelsel strikt diagonaal dominant, met dezelfde $q$.
+      antwoord: |-
+        In die rij worden alle absolute waarden met $|c|$ vermenigvuldigd: de ongelijkheid en de quotiënten $\frac{|a_{ij}|}{|a_{ii}|}$ blijven.
+      sectie: 4
+    - opgave: |-
+        Een stelsel heeft $q = 0{,}9$. Hoeveel stappen garandeert de stelling voor elke extra juiste decimaal (een fout die tien keer kleiner is)?
+      antwoord: |-
+        $0{,}9^k \leqslant 0{,}1$ voor $k \geqslant \frac{-1}{\log 0{,}9} \approx 21{,}85$: 22 stappen per decimaal
+      nakijken: {getal: 22}
+      sectie: 4
+    - opgave: |-
+        Tel nauwkeuriger: bij Gauss-Jordan maak je in kolom $j$ nullen in $n - 1$ rijen, en in elke rij pas je de $n - j + 1$ getallen vanaf kolom $j$ aan (het rechterlid niet meegeteld). Toon aan dat dat samen ongeveer $\frac{n^3}{2}$ vermenigvuldigingen zijn.
+      antwoord: |-
+        $\sum_{j=1}^{n} (n - 1)(n - j + 1) = (n - 1)\,\frac{n(n + 1)}{2} \approx \frac{n^3}{2}$
+      sectie: 1
+    - opgave: |-
+        Voor welke $k$ is $\begin{pmatrix} k & 2 & -1 \\ 1 & 5 & 2 \\ 1 & -1 & 4 \end{pmatrix}$ strikt diagonaal dominant? Wat is dan $q$, als $|k| \geqslant 5$?
+      antwoord: |-
+        Rij 2 en 3 kloppen altijd ($5 > 3$, $4 > 2$). Rij 1: $|k| > 3$. Is $|k| \geqslant 5$, dan is $\frac{3}{|k|} \leqslant 0{,}6$ en $q = \frac35$, van de tweede rij.
+      sectie: 4

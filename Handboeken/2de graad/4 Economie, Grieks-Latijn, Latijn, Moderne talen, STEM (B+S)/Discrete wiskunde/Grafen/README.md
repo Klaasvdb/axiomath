@@ -6,8 +6,8 @@ Keuzehandboek voor pakket 4 (B+S) van de 2de graad, volgens de [ontwerpregels](.
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Een graaf als model | `hoofdstukken/01-graaf-als-model.tex` | K2, K3 (graden); bewijzen: LPD 4 | eerste versie, getoetst aan het leerplan, nog na te lezen |
-| 2. Problemen oplossen met grafen | `hoofdstukken/02-problemen-oplossen.tex` | K2 (wandeling, pad, samenhangend), K3 (Euler, Dijkstra); bewijzen: LPD 4 | eerste versie, getoetst aan het leerplan, nog na te lezen |
+| 1. Een graaf als model | `hoofdstukken/01-graaf-als-model.tex` | K2, K3 (graden); bewijzen: LPD 4 | tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht |
+| 2. Problemen oplossen met grafen | `hoofdstukken/02-problemen-oplossen.tex` | K2 (wandeling, pad, samenhangend), K3 (Euler, Dijkstra); bewijzen: LPD 4 | tweede versie (2 dec 2026: ontwerpregels, figuren, oefeningen nagerekend), nog na te lezen door een leerkracht |
 
 Wat uit K2 en wat uit K3 komt, en welke probleemtypes uit de wenk bij K3 gekozen zijn, staat in de README van de bron.
 
@@ -32,4 +32,4 @@ De oefeningen staan in `oefeningen/*.yaml` van de bron, per hoofdstuk. Een hoofd
 
 ## Controle
 
-De antwoorden zijn nagerekend met Python (de soorten wandelingen, en eulersporen en kortste paden met brute force). Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.
+Alle berekenbare antwoorden en de figuren zijn nagerekend met Python en networkx (tweede versie, 2 dec 2026: graden, soorten wandelingen, eulersporen en kortste paden, ook met brute force); wat een leerkracht nog moet nakijken, staat onder "Wat open blijft" in de README van de bron. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas.

@@ -6,10 +6,21 @@ Cursus voor pakket 4 (B+S''), leerplandoelen 38-42, volgens de [ontwerpregels](.
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met complexe getallen | `hoofdstukken/01-rekenen-met-complexe-getallen.tex` | LPD 38, 39 | eerste versie, nog na te lezen |
-| 2. Vierkantswortels en vergelijkingen | `hoofdstukken/02-vierkantswortels-en-vergelijkingen.tex` | LPD 40, wenk bij LPD 39 | eerste versie, nog na te lezen |
-| 3. De goniometrische vorm | `hoofdstukken/03-goniometrische-vorm.tex` | LPD 41, 42 (product en quotiënt) | eerste versie, nog na te lezen |
-| 4. Machten en wortels | `hoofdstukken/04-machten-en-wortels.tex` | LPD 42 (machten en machtswortels) | eerste versie, nog na te lezen |
+| 1. Rekenen met complexe getallen | `hoofdstukken/01-rekenen-met-complexe-getallen.tex` | LPD 38, 39 | tweede versie, nog na te lezen |
+| 2. Vierkantswortels en vergelijkingen | `hoofdstukken/02-vierkantswortels-en-vergelijkingen.tex` | LPD 40, wenk bij LPD 39 | tweede versie, nog na te lezen |
+| 3. De goniometrische vorm | `hoofdstukken/03-goniometrische-vorm.tex` | LPD 41, 42 (product en quotiënt) | tweede versie, nog na te lezen |
+| 4. Machten en wortels | `hoofdstukken/04-machten-en-wortels.tex` | LPD 42 (machten en machtswortels) | tweede versie, nog na te lezen |
+
+## Tweede versie (2 dec 2026)
+
+Herwerkt na een eerste controle, samen met pakket 3 in de bron: zie *Tweede versie* in de README van de [bron](<../../../cursussen/Complexe getallen/README.md>). Kort: alle leerplannoten met `\doelen{…}` (hoofdstuk 1 `38 en 39`, hoofdstuk 3 `41 en 42`, hoofdstuk 4 `42`, dat nog met de hand stond), de noot bij het probleem van hoofdstuk 3 verwijst nu naar het voorbeeld met het windpark, negen onderdelen beginnen met een vraag, de tekst bij de spiraal gaf het antwoord op `h4-spiraal` a weg, drie figuren verbeterd (cirkelboog bij de modulus, assen van de spiraal, labels bij de draaiing), geen pagina meer met alleen een korte oefening in hoofdstuk 2, 3 en 4 (78 pagina's, was 81). Alle antwoorden nagerekend: geen fout antwoord. Feedback van leerkrachten niet opgehaald (geen sleutel).
+
+## Na te kijken
+
+- Nog niet nagelezen door een leerkracht; open feedback op axiomath.be is niet opgehaald.
+- **Pagina's met veel wit:** pagina 12 (alleen de korte oefening `h1-vectoren`), pagina 27 (de laatste testvraag van hoofdstuk 1 met het herhaalschema) en pagina 64 (alleen het herhaalschema van hoofdstuk 3); verder alleen het einde van een sectie.
+- **Hoofdwaarde in $]-\pi, \pi]$ en radialen** (hoofdstuk 3): beslissing van deze cursus, nog voor te leggen.
+- **De klassieke fout bij delen** staat in de tekst van hoofdstuk 1 en in `h1-o26` met dezelfde noemer $2 + 2i$.
 
 ## PDF's
 

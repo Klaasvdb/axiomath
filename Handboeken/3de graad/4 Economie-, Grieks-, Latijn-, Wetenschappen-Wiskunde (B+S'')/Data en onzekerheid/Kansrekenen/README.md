@@ -6,10 +6,10 @@ Cursus voor pakket 4 (B+S''), leerplandoelen 48 en 49, volgens de [ontwerpregels
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 48 (Laplace, relatieve frequentie) | eerste versie, nog na te lezen |
-| 2. Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | LPD 48 (kruistabellen, boomdiagrammen, Bayes) | eerste versie, nog na te lezen |
-| 3. Toevalsvariabelen | `hoofdstukken/03-toevalsvariabelen.tex` | wenken bij LPD 49 | eerste versie, nog na te lezen |
-| 4. De binomiale verdeling | `hoofdstukken/04-binomiale-verdeling.tex` | LPD 49 | eerste versie, nog na te lezen |
+| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 48 (Laplace, relatieve frequentie) | tweede versie, nog na te lezen |
+| 2. Voorwaardelijke kans | `hoofdstukken/02-voorwaardelijke-kans.tex` | LPD 48 (kruistabellen, boomdiagrammen, Bayes) | tweede versie, nog na te lezen |
+| 3. Toevalsvariabelen | `hoofdstukken/03-toevalsvariabelen.tex` | wenken bij LPD 49 | tweede versie, nog na te lezen |
+| 4. De binomiale verdeling | `hoofdstukken/04-binomiale-verdeling.tex` | LPD 49 | tweede versie, nog na te lezen |
 
 ## PDF's
 
@@ -39,6 +39,11 @@ python Opmaak/maak-pdf.py "4/Data en onzekerheid/Kansrekenen"
 
 `\compl{A}` (complement), `\gegeven` (de streep in $P(A \gegeven B)$), `\E`, `\Var`, `\R`, `\N`, `\Comb`, `\km`, `\staaf`; de TikZ-stijlen `tak`, `blad`, `kanslabel` (boomdiagram) en `verz` (venndiagram); zoals in Integralen `\naast`, `\figuren`, `metgrafiek`, `stappenbreed`, `stappenvrij`.
 
+## Na te kijken
+
+- **Tweede versie (2 dec 2026)**: wat er veranderde en wat nog na te kijken is, staat in de README van de [bron](<../../../cursussen/Kansrekenen/README.md>): o.a. *Terug naar het probleem* aan het begin van sectie 2.4, enkele voorbeelden met meer dan één vraag, en de laatste testvragen van H2 met *Fout? Herhaal* op een eigen pagina. De feedback van leerkrachten op axiomath.be is niet opgehaald.
+- **Koppel:** `h1-koppel-2` en `h2-koppel-1` gebruiken Telproblemen, `h3-koppel-2` een recursieve redenering zoals bij Rijen (6de jaar): kijk na of die leerstof al gezien is.
+
 ## Controle
 
-Alle kansen zijn nagerekend met Python (breuken en binomiale kansen), waar het kon door alle uitkomsten op te sommen (twee en drie dobbelstenen, permutaties). Bewijzen en uitlegvragen zijn niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
+Tweede versie (2 dec 2026): alle antwoorden opnieuw nagerekend, exact met breuken en waar het kan door alle uitkomsten op te sommen of te simuleren, de binomiale kansen en alle staafhoogtes met een eigen berekening (zie de README van de bron). Het handboek telt 69 pagina's (was 71). Bewijzen en uitlegvragen zijn nagelezen, niet nagerekend. Niet getest: de afdruk op de schoolkopieerder en het gebruik in de klas. Geen prenten.
