@@ -83,7 +83,7 @@ Eerste versie (23 dec 2026), nog na te lezen door een leerkracht. Eigen oefening
 
 | Bestand | P5 | Niveau 1/2/3 | Met `nakijken` |
 |---|---|---|---|
-| `01-rechten.yaml` | 177 | 82/73/22 | 142 |
+| `01-rechten.yaml` | 112 | 58/44/10 | 88 |
 | `02-inproduct.yaml` | 111 | 58/44/9 | 95 |
 | `03-cirkel.yaml` | 79 | 35/35/9 | 71 |
 | `gemengd.yaml` | 39 | 11/25/3 | 33 |
