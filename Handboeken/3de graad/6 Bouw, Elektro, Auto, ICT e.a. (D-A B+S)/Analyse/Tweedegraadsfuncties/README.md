@@ -6,8 +6,8 @@ Cursus voor pakket 6 (D/A B+S, leerplan III-WisS-da), volgens de [ontwerpregels]
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De parabool in topvorm | `hoofdstukken/01-parabool-topvorm.tex` | LPD 13 | eerste versie, nog na te lezen |
-| 2. Kenmerken en vergelijkingen | `hoofdstukken/02-kenmerken-vergelijkingen.tex` | LPD 14 en 15, met een Extra over $ax^2 + bx + c$ en de discriminant (voor GO! leerstof) | eerste versie, nog na te lezen |
+| 1. De parabool in topvorm | `hoofdstukken/01-parabool-topvorm.tex` | LPD 13 | tweede versie, nog na te lezen |
+| 2. Kenmerken en vergelijkingen | `hoofdstukken/02-kenmerken-vergelijkingen.tex` | LPD 14 en 15, met een Extra over $ax^2 + bx + c$ en de discriminant (voor GO! leerstof) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** de spiegel van een schijnwerper, een kabel in de zomer, een sprong in een game, het verwarmingselement van een boiler, het buigmoment in een balk van 5 m, een verkeersdrempel. De rest van de contexten komt uit de richtingen van beide pakketten.
 

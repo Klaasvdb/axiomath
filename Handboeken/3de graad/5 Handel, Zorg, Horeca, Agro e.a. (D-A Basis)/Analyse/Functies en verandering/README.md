@@ -6,8 +6,8 @@ Cursus voor pakket 5 (D/A Basis, leerplan III-Wis-da), volgens de [ontwerpregels
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Grafieken lezen in een situatie | `hoofdstukken/01-grafieken-lezen.tex` | LPD 5 | eerste versie, nog na te lezen |
-| 2. Gemiddelde verandering | `hoofdstukken/02-gemiddelde-verandering.tex` | LPD 6 (met de verkenning van de ogenblikkelijke verandering, extra) | eerste versie, nog na te lezen |
+| 1. Grafieken lezen in een situatie | `hoofdstukken/01-grafieken-lezen.tex` | LPD 5 | tweede versie, nog na te lezen |
+| 2. Gemiddelde verandering | `hoofdstukken/02-gemiddelde-verandering.tex` | LPD 6 (met de verkenning van de ogenblikkelijke verandering, extra) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** hotel (bezettingsgraad), melkgift van een koe, hartslag na een inspanningstest, afkoelen van soep in een grootkeuken. De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 

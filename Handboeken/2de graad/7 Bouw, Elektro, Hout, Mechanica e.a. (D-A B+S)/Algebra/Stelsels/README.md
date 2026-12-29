@@ -6,9 +6,9 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | LPD 20 | eerste versie, nog na te lezen |
-| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | LPD 21 | eerste versie, nog na te lezen |
-| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | LPD 21 en 2, met 20 bij de tarieven | eerste versie, nog na te lezen |
+| 1. Grafisch oplossen | `hoofdstukken/01-grafisch.tex` | LPD 20 | tweede versie, nog na te lezen |
+| 2. Algebraïsch oplossen | `hoofdstukken/02-algebraisch.tex` | LPD 21 | tweede versie, nog na te lezen |
+| 3. Vraagstukken | `hoofdstukken/03-vraagstukken.tex` | LPD 21 en 2, met 20 bij de tarieven | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: een vergelijking met twee onbekenden en haar rechte, het snijpunt van twee rechten, een afgelezen benadering (H1); substitutie, met gelijkstellen als eenvoudigste geval (H2); mengsels, procenten en twee tarieven (H3). Anders dan in pakket 1: combinatie en stelsels zonder oplossing of met oneindig veel oplossingen zijn een korte Extra; geen haakjes of breuken in de vergelijkingen, geen getallenraadsels, beweging of hoeken. Extra: het snijpunt met GeoGebra, een grafische rekenmachine of een rekenblad, en rekeningen controleren met een rekenblad. Eigen problemen: een elektricien met 12 lampen van 20 W en 40 W, samen 320 W (H1), de prijs van twee soorten kabel uit twee rekeningen (H2) en koelsmeermiddel van 6 % in de tank van een cnc-machine (H3).
 

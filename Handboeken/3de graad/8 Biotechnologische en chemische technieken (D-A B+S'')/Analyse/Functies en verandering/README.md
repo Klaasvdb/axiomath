@@ -6,9 +6,9 @@ Cursus voor pakket 8 (D/A B+S'', leerplan III-WisS''-da), volgens de [ontwerpreg
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Grafieken lezen in een situatie | `hoofdstukken/01-grafieken-lezen.tex` | LPD 6 | eerste versie, nog na te lezen |
-| 2. Gemiddelde verandering | `hoofdstukken/02-gemiddelde-verandering.tex` | LPD 16 | eerste versie, nog na te lezen |
-| 3. De afgeleide | `hoofdstukken/03-de-afgeleide.tex` | LPD 17 en 18 | eerste versie, nog na te lezen |
+| 1. Grafieken lezen in een situatie | `hoofdstukken/01-grafieken-lezen.tex` | LPD 6 | tweede versie, nog na te lezen |
+| 2. Gemiddelde verandering | `hoofdstukken/02-gemiddelde-verandering.tex` | LPD 16 | tweede versie, nog na te lezen |
+| 3. De afgeleide | `hoofdstukken/03-de-afgeleide.tex` | LPD 17 en 18 | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** enzymactiviteit en temperatuur, titratiecurve, afbraak in een bioreactor, pH per ml bij een titratie, tracer, droogoven. De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 

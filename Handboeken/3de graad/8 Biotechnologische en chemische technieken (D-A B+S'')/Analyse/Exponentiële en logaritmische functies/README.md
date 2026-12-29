@@ -6,9 +6,9 @@ Cursus voor pakket 8 (D/A B+S'', leerplan III-WisS''-da), volgens de [ontwerpreg
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 7-9 | eerste versie, nog na te lezen |
-| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7 en 9 | eerste versie, nog na te lezen |
-| 3. Logaritmische schalen | `hoofdstukken/04-logaritmische-schaal.tex` | LPD 7 en 10 | eerste versie, nog na te lezen |
+| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 7-9 | tweede versie, nog na te lezen |
+| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7 en 9 | tweede versie, nog na te lezen |
+| 3. Logaritmische schalen | `hoofdstukken/04-logaritmische-schaal.tex` | LPD 7 en 10 | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** PCR, fosfor-32 in een labo (hoofdstuk 1); het aantal generaties in een kweek, een reactie van de eerste orde (hoofdstuk 2); een verdunningsreeks, de absorbantie in een spectrofotometer, verdunnen en pH (hoofdstuk 3). De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 

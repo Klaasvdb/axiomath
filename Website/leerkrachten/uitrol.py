@@ -7,16 +7,21 @@ Wat er gebeurt:
   app/lib.php, app/.htaccess          de serverlogica, BUITEN public_html
   app/reservekopie.php                de reservekopie van de databank, elke nacht via cron (één keer klaargezet)
   app/boeken.json, app/laatste.json   de handboeken en de jongste versie van elke editie
+  app/vakken.json                     de handboeken fysica en chemie (vakken.py)
   app/verwerkt.json                   wat uit de feedback verwerkt is, per versie (de kaders Verwerkt in de lezer)
   app/werkplan.json                   de grote TODO's uit TODO.md (Beheer → Werkplan)
+  app/taken.json                      de taakjes bij die TODO's (taken.yaml)
+  app/studiemateriaal/                Beheer → Nieuw studiemateriaal (studiemateriaal.py), alleen voor beheerders
   app/versies/<h>.pdf en <h>.json     alleen de versies die nog niet online staan (een versie verandert nooit)
   app/config.php                      alleen de eerste keer, of met --config
   public_html/                        de app (index.html, app.js, plannen.js, app.css), lettertypes, logo, hand.webp (Over), voorkanten, api/index.php
+  public_html/fysica/, chemie/        de apps van die vakken (vakken.py), telkens helemaal; vak.js en vak.css staan ernaast
   public_html/voorbeeld/integralen/   de voorbeeldcursus uit Website/ (maak.py kopieert ze), telkens helemaal
   daarna herplaats.py                 de open feedback naar de nieuwe versies, met een uitsnede van de oude plek
                                       (public_html/uitsneden/); zonder sleutel voor Claude alleen een melding
 
     py -3.13 -P uitrol.py --zonder-test   zonder de testreeks vooraf (alleen in nood)
+    py -3.13 -P uitrol.py --zonder-boeken alleen de site zelf: geen handboeken, geen voorkanten, en de feedback blijft staan
     py -3.13 -P uitrol.py --config        app/config.php opnieuw uploaden
     py -3.13 -P uitrol.py --opruimen      wis online de oudere versies zonder feedback (eerst met --droog: alleen tonen)
 
@@ -182,6 +187,27 @@ def config_maken():
     return config
 
 
+def uitrol_boeken():
+    print("versies (alleen nieuwe)")
+    online = lijst(f"{DOMEIN}/app/versies")
+    laatste = json.loads((SERVER / "app" / "laatste.json").read_text(encoding="utf-8"))
+    nodig = sorted({e["hash"] for ed in laatste.values() for e in ed.values()})
+    nieuw = [h for h in nodig if f"{DOMEIN}/app/versies/{h}.json" not in online]
+    print(f"  {len(nodig) - len(nieuw)} staan er al, {len(nieuw)} nieuw")
+    for i, h in enumerate(nieuw):
+        voortgang(f"Uitrol: versies {i}/{len(nieuw)} online")
+        upload(SERVER / "app" / "versies" / f"{h}.pdf", "app/versies")
+        upload(SERVER / "app" / "versies" / f"{h}.json", "app/versies")  # de .json als laatste: dan is de versie compleet
+
+    print("voorkanten (alleen nieuwe)")
+    online = lijst(f"{DOMEIN}/public_html/omslagen")
+    alle = sorted(p for p in (SERVER / "public_html" / "omslagen").iterdir() if p.suffix in (".webp", ".pdf"))  # .pdf: voorkant per koepel
+    nieuwe = [f for f in alle if f"{DOMEIN}/public_html/omslagen/{f.name}" not in online]
+    for i, f in enumerate(nieuwe):
+        voortgang(f"Uitrol: voorkanten {i}/{len(nieuwe)} online")
+        upload(f, "public_html/omslagen")
+
+
 def main():
     if "--opruimen" in sys.argv:
         opruimen("--droog" in sys.argv)
@@ -219,33 +245,28 @@ def main():
 
     cron_klaarzetten()
 
-    print("versies (alleen nieuwe)")
-    online = lijst(f"{DOMEIN}/app/versies")
-    laatste = json.loads((SERVER / "app" / "laatste.json").read_text(encoding="utf-8"))
-    nodig = sorted({e["hash"] for ed in laatste.values() for e in ed.values()})
-    nieuw = [h for h in nodig if f"{DOMEIN}/app/versies/{h}.json" not in online]
-    print(f"  {len(nodig) - len(nieuw)} staan er al, {len(nieuw)} nieuw")
-    for i, h in enumerate(nieuw):
-        voortgang(f"Uitrol: versies {i}/{len(nieuw)} online")
-        upload(SERVER / "app" / "versies" / f"{h}.pdf", "app/versies")
-        upload(SERVER / "app" / "versies" / f"{h}.json", "app/versies")  # de .json als laatste: dan is de versie compleet
-
-    print("voorkanten (alleen nieuwe)")
-    online = lijst(f"{DOMEIN}/public_html/omslagen")
-    alle = sorted(p for p in (SERVER / "public_html" / "omslagen").iterdir() if p.suffix in (".webp", ".pdf"))  # .pdf: voorkant per koepel
-    nieuwe = [f for f in alle if f"{DOMEIN}/public_html/omslagen/{f.name}" not in online]
-    for i, f in enumerate(nieuwe):
-        voortgang(f"Uitrol: voorkanten {i}/{len(nieuwe)} online")
-        upload(f, "public_html/omslagen")
+    boeken = "--zonder-boeken" not in sys.argv
+    if boeken:
+        uitrol_boeken()
     voortgang("Uitrol: site-bestanden en controle")
 
     print("site")
-    upload(SERVER / "app" / "boeken.json", "app")
-    upload(SERVER / "app" / "laatste.json", "app")  # pas na de versies: leerkrachten zien de nieuwe edities nu
-    if (SERVER / "app" / "verwerkt.json").exists():
-        upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
+    if boeken:
+        upload(SERVER / "app" / "boeken.json", "app")
+        upload(SERVER / "app" / "laatste.json", "app")  # pas na de versies: leerkrachten zien de nieuwe edities nu
+        if (SERVER / "app" / "verwerkt.json").exists():
+            upload(SERVER / "app" / "verwerkt.json", "app")  # de kaders "Verwerkt" in de lezer
+    if (SERVER / "app" / "vakken.json").exists():
+        upload(SERVER / "app" / "vakken.json", "app")  # fysica en chemie; hun PDF's gaan mee met de versies
     if (SERVER / "app" / "werkplan.json").exists():
         upload(SERVER / "app" / "werkplan.json", "app")  # de grote TODO's (Beheer → Werkplan)
+    if (SERVER / "app" / "taken.json").exists():
+        upload(SERVER / "app" / "taken.json", "app")  # de taakjes van het Werkplan
+    studie = SERVER / "app" / "studiemateriaal"
+    if (studie / "lijst.json").exists():
+        map_maken(f"{DOMEIN}/app", "studiemateriaal")
+        for f in sorted(studie.iterdir(), key=lambda p: p.name == "lijst.json"):  # de lijst als laatste
+            upload(f, "app/studiemateriaal")
     if (SERVER / "public_html" / "bereik.json").exists():
         upload(SERVER / "public_html" / "bereik.json", "public_html")  # #/bereik: de leerlingen per pakket (bereik.py)
     for f in sorted((SERVER / "public_html" / "fonts").iterdir()):
@@ -261,30 +282,34 @@ def main():
                 upload(f, f"public_html/lib/{m.name}")
     map_maken(f"{DOMEIN}/public_html", ".well-known")
     upload(SERVER / "public_html" / ".well-known" / "security.txt", "public_html/.well-known")
-    print("voorbeeldcursus")
-    voorbeeld = SERVER / "public_html" / "voorbeeld"
-    map_maken(f"{DOMEIN}/public_html", "voorbeeld")
-    for m in sorted(p for p in voorbeeld.rglob("*") if p.is_dir()):
-        rel = m.relative_to(SERVER / "public_html").as_posix()
-        map_maken(f"{DOMEIN}/public_html/{rel.rpartition('/')[0]}", m.name)
-    for f in sorted(p for p in voorbeeld.rglob("*") if p.is_file()):
-        upload(f, "public_html/" + f.parent.relative_to(SERVER / "public_html").as_posix())
+    for map_, wat in [("voorbeeld", "voorbeeldcursus"), ("fysica", "fysica"), ("chemie", "chemie")]:
+        bron = SERVER / "public_html" / map_
+        if not bron.is_dir():
+            continue
+        print(wat)
+        map_maken(f"{DOMEIN}/public_html", map_)
+        for m in sorted(p for p in bron.rglob("*") if p.is_dir()):
+            rel = m.relative_to(SERVER / "public_html").as_posix()
+            map_maken(f"{DOMEIN}/public_html/{rel.rpartition('/')[0]}", m.name)
+        for f in sorted(p for p in bron.rglob("*") if p.is_file()):
+            upload(f, "public_html/" + f.parent.relative_to(SERVER / "public_html").as_posix())
     for naam in ["logo.svg", "icoon.svg", "icoon-180.png", "icoon-192.png", "icoon-512.png", "icoon-maskeerbaar-512.png",
-                 "kunst.jpg", "hand.webp", "og-image.jpg", "manifest.webmanifest", "app.css", "plannen.js", "app.js", "sw.js", ".htaccess", "index.html"]:
+                 "kunst.jpg", "hand.webp", "og-image.jpg", "manifest.webmanifest", "app.css", "vak.css", "plannen.js", "vak.js", "app.js", "sw.js", ".htaccess", "index.html"]:
         upload(SERVER / "public_html" / naam, "public_html")
 
     # De open feedback verhuist mee naar de nieuwe versies (pas nu: de server moet ze kennen). Zonder sleutel: melden.
-    print("feedback herplaatsen")
-    voortgang("Uitrol: open feedback naar de nieuwe versies")
-    try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("herplaats", HIER / "herplaats.py")
-        herplaats = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(herplaats)
-        if not herplaats.main([]):
-            print("  LET OP: niet alle open feedback kon verplaatst worden (zie feedback/herplaatst.md)")
-    except SystemExit as e:
-        print(f"  LET OP: niet herplaatst ({e}). Draai later py -3.13 -P herplaats.py.")
+    if boeken:
+        print("feedback herplaatsen")
+        voortgang("Uitrol: open feedback naar de nieuwe versies")
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("herplaats", HIER / "herplaats.py")
+            herplaats = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(herplaats)
+            if not herplaats.main([]):
+                print("  LET OP: niet alle open feedback kon verplaatst worden (zie feedback/herplaatst.md)")
+        except SystemExit as e:
+            print(f"  LET OP: niet herplaatst ({e}). Draai later py -3.13 -P herplaats.py.")
 
     print("controle")
     try:

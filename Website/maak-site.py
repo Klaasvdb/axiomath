@@ -8,10 +8,11 @@ Leest uit de cursus Integralen (de bron in Handboeken/3de graad/cursussen/, zoal
   - figuren-cache/h1-*.pdf (in de map van pakket 4): de grafieken van de opgaven, gemaakt door maak-pdf.py.
 
 Schrijft assets/h1/oefeningen.js en assets/fig/h1-*.svg. Pas de oefeningen dus aan in de YAML, nooit hier.
-Het script meldt welke antwoorden de website automatisch kan nakijken; de rest kijkt de leerling zelf na.
+Het automatisch nakijken komt uit de velden nakijken en fouten van de bank (sectie en tags gaan mee); een antwoord
+zonder nakijken kijkt de leerling zelf na. Het script meldt welke dat zijn.
 """
+import importlib.util
 import json
-import math
 import re
 import shutil
 import sys
@@ -27,6 +28,10 @@ BRON = HIER.parent / "Handboeken" / "3de graad" / "cursussen" / "Integralen"  # 
 sys.path.insert(0, str(HIER.parent / "Opmaak"))
 import oefeningenbank  # noqa: E402
 import pakketten  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("controleer_bank", HIER.parent / "Opmaak" / "controleer-bank.py")
+bank_check = importlib.util.module_from_spec(_spec)  # letters(): dezelfde namen als de rekenaar van controleer-bank
+_spec.loader.exec_module(bank_check)
 
 PAKKET, PAKKETNAAM = 4, pakketten.naam_van(PAKKETMAP.name)
 
@@ -96,90 +101,84 @@ class Omzetter:
 
 
 # --- automatisch nakijken -----------------------------------------------------------------------
+# Alleen uit nakijken in de bank (zie "Oefeningenbank voor online" in de ontwerpregels), nooit geraden uit het
+# antwoord. Zonder nakijken kijkt de leerling zelf na. oefen.js rekent met dezelfde namen als controleer-bank.
 
-def getal(latex):
-    """Rekent een eenvoudige LaTeX-uitdrukking uit, of geeft None."""
-    s = latex.strip().replace("{,}", ".").replace(r"\,", "").replace(r"\!", "")
-    s = re.sub(r"\\[dt]frac(\d)(\d)", r"(\1)/(\2)", s)
-    for _ in range(3):
-        s = re.sub(r"\\[dt]frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", s)
-    s = s.replace(r"\ln ", "log(").replace(r"\pi", "pi")
-    if "log(" in s:
-        s = re.sub(r"log\((\d+)", r"log(\1)", s)
-    s = re.sub(r"(\d)(pi|log)", r"\1*\2", s)
-    s = re.sub(r"\)(\(|pi|\d)", r")*\1", s)
-    if not re.fullmatch(r"[\d\.\+\-\*/\(\)\s]*(?:(?:pi|log)[\d\.\+\-\*/\(\)\s]*)*", s) or not s.strip():
-        return None
+# Een exact antwoord (de uitkomst heeft pi, een breuk, een wortel, ln of e): een decimaal getal binnen tol is goed,
+# maar krijgt een opmerking. Alleen een hint: wat goed is, beslissen nakijken en tol.
+EXACT = re.compile(r"\\(?:pi|[dt]?frac|sqrt|ln|e)(?![A-Za-z])")
+BENADERD = re.compile(r"\\approx|ongeveer|afgerond", re.I)
+
+
+def exact(antwoord):
+    formules = re.findall(r"\$([^$]*)\$", antwoord or "")
+    if not formules or BENADERD.search(antwoord):
+        return False
+    return bool(EXACT.search(formules[-1].split("=")[-1]))  # de uitkomst: na het laatste =
+
+
+def fout_waarde(soort, antwoord):
+    """Het foute antwoord in de vorm van nakijken: een getal, een lijst getallen of een uitdrukking (of None)."""
     try:
-        return float(eval(s, {"__builtins__": {}}, {"pi": math.pi, "log": math.log}))  # alleen getallen, zie regex
-    except Exception:
+        if soort == "getal":
+            return float(antwoord)
+        if soort == "getallen":
+            lijst = yaml.safe_load(antwoord) if isinstance(antwoord, str) else antwoord  # ook "[-3, 8, 1]"
+            return [float(g) for g in lijst]
+        if soort == "uitdr":
+            return str(antwoord)
+        if soort == "keuze" and isinstance(antwoord, int):
+            return antwoord
+    except (TypeError, ValueError, yaml.YAMLError):
+        pass
+    return None
+
+
+def controle(stuk, om, plaats, waarschuwingen):
+    """De controle voor de website uit nakijken en fouten van een oefening of deelvraag, of None."""
+    nk = stuk.get("nakijken")
+    if not nk:
         return None
-
-
-def decimalen(latex):
-    t = re.search(r"\{,\}(\d+)\s*$|,(\d+)\s*$", latex.strip())
-    return len(t.group(1) or t.group(2)) if t else 0
-
-
-def veld(deel):
-    """Eén antwoordveld uit een stuk tekst als 'O_4 = 3,75', 'Verplaatsing 5 m' of '20 km'."""
-    deel = deel.strip().rstrip(".;")
-    ongeveer = False
-    if deel.startswith("ongeveer "):
-        ongeveer, deel = True, deel[9:]
-    wiskunde = re.fullmatch(r"([^$]*)\$([^$]*)\$\s*([^$]*)", deel)
-    label, eenheid, benadering = "", "", False
-    if wiskunde:
-        voor, formule, eenheid = wiskunde.groups()
-        label = voor.strip()
-        scheiding = re.split(r"\\approx|=", formule)
-        if len(scheiding) > 2:
-            return None
-        if len(scheiding) == 2:
-            benadering = r"\approx" in formule
-            links = scheiding[0].strip()
-            if links:
-                label = (label + " " if label else "") + f"${links}$"
-            formule = scheiding[1]
-        waarde = getal(formule)
-        if waarde is None:
-            return None
-        juist = formule
+    soort = next(s for s in ("getal", "getallen", "uitdr", "keuze", "waar") if s in nk)
+    tol = nk.get("tol", 0)
+    if soort == "getal":
+        c = {"velden": [{"waarde": nk["getal"], "tol": tol, "eenheid": nk.get("eenheid", ""),
+                         "exact": exact(stuk.get("antwoord"))}]}
+    elif soort == "getallen":
+        c = {"velden": [{"waarde": g, "tol": tol} for g in nk["getallen"]]}
+        if nk.get("volgorde") == "vrij":
+            c["vrij"] = True
+    elif soort == "uitdr":
+        namen = {nk["uitdr"]} | {str(f["antwoord"]) for f in stuk.get("fouten", [])}
+        letters = sorted(set().union(*(bank_check.letters(n) for n in namen)) | ({nk["letter"]} if nk.get("letter") else set()))
+        c = {"uitdr": nk["uitdr"], "letters": letters}
+        if nk.get("vorm"):
+            c["vorm"] = nk["vorm"]  # niet na te kijken op waarde: de leerling krijgt een opmerking
+    elif soort == "keuze":
+        c = {"keuze": [om.html(str(o)) for o in nk["keuze"]["opties"]], "juist": nk["keuze"]["juist"]}
     else:
-        t = re.fullmatch(r"([A-Za-zë ]*?)\s*(-?\d+(?:,\d+)?)\s*([A-Za-z/]*)", deel)
-        if not t:
-            return None
-        label, juist, eenheid = t.groups()
-        waarde = float(juist.replace(",", "."))
-    d = decimalen(juist)
-    if ongeveer:
-        tol = max(abs(waarde) * 0.07, 0.1)
-    elif benadering or d >= 2:
-        tol = 0.6 * 10 ** (-d)
-    else:
-        tol = 1e-6
-    # Een exact antwoord met pi of een breuk: een afgerond getal is juist, maar krijgt een opmerking.
-    exact = bool(re.search(r"pi|frac", juist)) and not benadering
-    return {"label": label.strip(), "waarde": round(waarde, 8), "tol": tol, "exact": exact, "eenheid": eenheid.strip()}
+        c = {"keuze": ["waar", "niet waar"], "juist": 0 if nk["waar"] else 1}
+    fouten = []
+    for f in stuk.get("fouten", []):
+        w = fout_waarde(soort, f["antwoord"])
+        if w is None:
+            waarschuwingen.append(f"{plaats}: fout antwoord {f['antwoord']!r} past niet bij {soort}")
+        else:
+            fouten.append({"antwoord": w, "uitleg": om.html(f["uitleg"])})
+    if fouten:
+        c["fouten"] = fouten
+    return {"soort": soort, **c}
 
 
-def controle(antwoord):
-    if antwoord is None:
-        return None
-    kaal = antwoord.strip()
-    if kaal in ("positief", "negatief", "nul"):
-        return {"keuze": ["positief", "negatief", "nul"], "juist": kaal}
-    if "\\int" in kaal:
-        return None
-    stukken = re.split(r"\s+en\s+|;\s+|,\s+(?![^$]*\$(?:[^$]*\$[^$]*\$)*[^$]*$)", kaal)
-    velden = [veld(s) for s in stukken]
-    return {"velden": velden} if velden and all(velden) else None
+def online(stuk):
+    """sectie en tags gaan mee naar de website (nog zonder gebruik op de pagina)."""
+    return {k: stuk[k] for k in ("sectie", "tags") if k in stuk}
 
 
 # --- de bank omzetten ---------------------------------------------------------------------------
 
-def zet_om(oef, nr, om, verslag):
-    uit = {"id": oef["id"], "nr": nr, "soort": oef.get("soort"), "niveau": oef.get("niveau")}
+def zet_om(oef, nr, om, verslag, waarschuwingen):
+    uit = {"id": oef["id"], "nr": nr, "soort": oef.get("soort"), "niveau": oef.get("niveau"), **online(oef)}
     opgave = oef.get("opgave", "")
     titel = re.match(r"\\blokkop\{([^}]*)\}(?:\\quad)?\s*", opgave)
     if titel:
@@ -196,22 +195,20 @@ def zet_om(oef, nr, om, verslag):
         uit["lijst"] = oef["lijst"]
         uit["kolommen"] = oef.get("kolommen", 1)
         uit["delen"] = []
-        for deel in oef.get("delen", []):
+        for letter, deel in zip(oefeningenbank.LETTERS, oef.get("delen", [])):
             d = {"opgave": om.html(deel["opgave"]), "antwoord": om.html(deel.get("antwoord")),
-                 "uitwerking": om.html(deel.get("uitwerking")), "controle": controle(deel.get("antwoord"))}
+                 "uitwerking": om.html(deel.get("uitwerking")),
+                 "controle": controle(deel, om, f"{nr}{letter}", waarschuwingen), **online(deel)}
             uit["delen"].append(d)
+            if d["antwoord"] or d["controle"]:
+                verslag.append((d["controle"], f"{nr}{letter}", d["antwoord"] or ""))
     if "slot" in oef:
         uit["slot"] = om.html(oef["slot"])
     uit["antwoord"] = om.html(oef.get("antwoord"))
     uit["uitwerking"] = om.html(oef.get("uitwerking"))
-    uit["controle"] = controle(oef.get("antwoord"))
-
-    if uit.get("delen"):
-        for letter, d in zip("abcdefgh", uit["delen"]):
-            if d["antwoord"]:
-                verslag.append((d["controle"] is not None, f"{nr}{letter}", d["antwoord"]))
-    if uit["antwoord"]:
-        verslag.append((uit["controle"] is not None, str(nr), uit["antwoord"]))
+    uit["controle"] = controle(oef, om, str(nr), waarschuwingen)
+    if uit["antwoord"] or uit["controle"]:
+        verslag.append((uit["controle"], str(nr), uit["antwoord"] or ""))
     return uit
 
 
@@ -231,8 +228,8 @@ def main():
 
     om = Omzetter(figuren)
     volgorde = [c for c in re.findall(r"^\\oef\{([^}]+)\}", tex, re.M) if bank[c] is not None]
-    verslag = []
-    oefeningen = [zet_om(bank[code], nr, om, verslag) for nr, code in enumerate(volgorde, 1)]
+    verslag, waarschuwingen = [], []
+    oefeningen = [zet_om(bank[code], nr, om, verslag, waarschuwingen) for nr, code in enumerate(volgorde, 1)]
     voorbeelden = {code: nr for nr, code in enumerate(re.findall(r"\\label\{vb:([^}]+)\}", tex), 1)}
     herhaal = [{"test": t, "voorbeeld": v, "oefening": o}
                for t, v, o in re.findall(r"\\fv\{oef:([^}]+)\}\{vb:([^}]+)\}\{oef:([^}]+)\}", tex)]
@@ -253,12 +250,18 @@ def main():
         "// Gemaakt door maak-site.py uit de oefeningenbank. Niet met de hand aanpassen.\n"
         f"window.AXIOMATH_H{NUMMER} = {json.dumps(data, ensure_ascii=False, indent=0)};\n", encoding="utf-8")
 
-    auto = [v for v in verslag if v[0]]
+    auto = [c for c, _, _ in verslag if c]
+    soorten = {}
+    for c in auto:
+        soorten[c["soort"]] = soorten.get(c["soort"], 0) + 1
     print(f"{len(oefeningen)} oefeningen, {len(voorbeelden)} voorbeelden, {len(om.gebruikt)} figuren")
-    print(f"automatisch nakijken: {len(auto)} van {len(verslag)} antwoorden. Zelf nakijken:")
-    for ok, plaats, tekst in verslag:
-        if not ok:
+    print(f"automatisch nakijken (uit nakijken in de bank): {len(auto)} van {len(verslag)} antwoorden "
+          f"({', '.join(f'{s} {n}' for s, n in sorted(soorten.items()))}). Zelf nakijken:")
+    for c, plaats, tekst in verslag:
+        if not c:
             print(f"  {plaats}: {tekst[:90]}")
+    for w in waarschuwingen:
+        print("  LET OP", w)
 
 
 if __name__ == "__main__":

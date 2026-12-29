@@ -166,11 +166,12 @@ def _ruimte(oef):
     delen = oef.get("delen", [])
     if not delen:
         return 5
-    hoog = any(s in d["opgave"] for d in delen for s in (r"\ig", r"\dfrac", r"\frac", r"\sum", r"\lim"))
+    hoog = any(s in d["opgave"] for d in delen for s in (r"\ig", r"\dfrac", r"\frac", r"\sum", r"\lim", "tikzpicture"))
+    keuzes = oefeningenbank.regels_gedeelde_keuzes(oef)
     if oef.get("lijst") == "reeks":
         rijen = math.ceil(len(delen) / oef.get("kolommen", 3))
-        return min(40, 3 + round(rijen * (2.7 if hoog else 1.3)))
-    return min(40, 3 + round(len(delen) * (2.4 if hoog else 1.6)))
+        return min(40, 3 + keuzes + round(rijen * (2.7 if hoog else 1.3)))
+    return min(40, 3 + keuzes + round(len(delen) * (2.4 if hoog else 1.6)))
 
 
 def _latex(oef, ruimte=True):

@@ -2,7 +2,7 @@
 
 Bundel kernvaardigheden voor het 5de jaar van pakket 3 (B+S') van de 3de graad, volgens de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md) (deel Kernvaardigheden): beknopte theorie en vooral drill. Alle opgaven zijn eigen werk. De omslag is van Edgar Degas, *De dansles* (publiek domein), het werk van de reeks Kernvaardigheden; het motief zijn drie oefenkaartjes. De voorkant komt uit `Ontwerp/voorkanten/`: pas ze daar aan (`voorkant-gegevens.tex` maakt `maak-voorkanten.py`). Op de site staat de bundel bij Extra: ze is herhaling, geen eigen leerstof.
 
-**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan in [cursussen/Kernvaardigheden 5de jaar/](<../../cursussen/Kernvaardigheden 5de jaar/>), één bron voor pakket 1-4. Acht hoofdstukken. Zoals pakket 2, met de tangens en de goniometrische formules, de afgeleiden van sinus en cosinus en een hoofdstuk over complexe getallen. Welke handboeken in het 5de jaar vallen, wat elk pakket krijgt en waarom, en wat nog na te kijken is, staat in de README van de bron.
+**Bron:** de hoofdstukken, oefeningen en `notatie.tex` staan in [cursussen/Kernvaardigheden 5de jaar/](<../../cursussen/Kernvaardigheden 5de jaar/>), één bron voor pakket 1-8 (dubbele finaliteit: 5-8). Acht hoofdstukken. Zoals pakket 2, met de tangens en de goniometrische formules, de afgeleiden van sinus en cosinus en een hoofdstuk over complexe getallen. Welke handboeken in het 5de jaar vallen, wat elk pakket krijgt en waarom, en wat nog na te kijken is, staat in de README van de bron.
 
 Samen 923 opgaven (deelvragen) in 138 oefeningen, waarvan 37 testvragen; het handboek telt 41 pagina's.
 

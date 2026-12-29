@@ -27,6 +27,19 @@ Iedereen ziet de boekenkast en kan van elk handboek de editie **Handboek** lezen
 - **Mijn feedback**: alles wat je gaf, met de status en de antwoorden van het team. Zolang het team een opmerking nog niet oppakte, kan je ze bewerken of verwijderen.
 - **Mijn klassen** (`#/klassen`, via het accountmenu): klassen maken en een klaslink delen met je leerlingen. Zie hieronder.
 
+## Fysica en chemie: eigen apps
+
+**https://axiomath.be/fysica** en **https://axiomath.be/chemie** zijn elk een eigen webapp, met een eigen naam, icoon, kleur, manifest en service worker: je zet ze apart op je beginscherm. Ze draaien op dezelfde server en dezelfde code als de site van wiskunde: één account, dezelfde lezer, dezelfde feedback. Alleen het menu, de boekenkast en de proeven zijn anders.
+
+- **Het menu** (`vak.js`): kies de leerplannen (KOV of GO!), de graad, de finaliteit en je richting. Alle richtingen uit `Handboeken/koepels.yaml` staan erin. Is voor een richting nog niet uitgezocht welke handboeken ze nodig heeft, dan zegt de site dat. Elke richting heeft een link om te delen (`#/richting/KOV/2/Natuurwetenschappen`).
+- **De gegevens** staan in `Fysica/indeling.yaml` en `Chemie/indeling.yaml`: de handboeken, hun hoofdstukken, en welke richting ze volgt. Welke hoofdstukken al geschreven zijn, leest `vakken.py` uit `handboek.tex`.
+- **Bouwen:** `py -3.13 -P vakken.py` bouwt alleen de vakken (snel); `maak.py` doet het mee. Het schrijft `app/vakken.json` en `public_html/<vak>/` (niet in git). Bouw de PDF's eerst met `Opmaak/maak-pdf.py`.
+- **Proeven:** de pagina's in `online/` van een handboek gaan mee naar `public_html/<vak>/proeven/`, voor iedereen. In de app staan ze op `#/proeven`.
+- **Een handboek van een ander vak** opent vanzelf in zijn eigen app (`andereApp()` in `app.js`), en Over, Mijn klassen, Mijn lesopdracht en Beheer openen op de site van wiskunde.
+- **Nog niet:** handboeken fysica en chemie in een klas (Mijn klassen), voorkanten per koepel, en een link vanaf de site van wiskunde.
+- **Let op bij installeren:** `/fysica/` ligt binnen het bereik van de app van wiskunde (`/`). Wie die al installeerde, krijgt van de browser misschien geen vraag om ook Fysica te installeren. Een eigen subdomein (fysica.axiomath.be) lost dat op, maar vraagt een eigen aanmelding of een gedeeld koekje.
+- **Testen in de browser:** `test/vakken.js` (Chromium, met puppeteer-core).
+
 ## Klassen
 
 Trap 1 van de klasomgeving (`TODO.md`, "Klasomgeving en leerlinggegevens"): een klaslink, zonder accounts voor leerlingen.
@@ -59,9 +72,12 @@ Feedback die het team zelf geeft, is meteen goedgekeurd (`feedback_nieuw` in `li
 - **Logboek** (*Beheer → Logboek*): één lijst met elke stap van elke opmerking, nooit gewist (ook niet als de opmerking verwijderd wordt): ingediend, bewerkt, goed- of afgekeurd, verwerkt, antwoorden, notities, met wie, wanneer en waarom. Filter op handboek, soort stap en tekst; exporteer als Markdown. Per opmerking staat een inklapbaar *Logboek van deze opmerking*. Een leerkracht ziet het niet.
 - **Export**: de selectie als **Markdown zonder namen** (per handboek, hoofdstuk en pagina, met citaat en afvinkvakjes, klaar om naast de cursus te leggen of aan Claude te geven) of als **CSV** voor Excel (met namen).
 - **Werkplan** (*Beheer → Werkplan*): de grote TODO's uit `TODO.md` (elke `###`, en elke `##` zonder `###`), met de uitleg eronder om open te klappen. Sleep ze aan de greep (of met de pijltjes op de greep) in de volgorde van prioriteit; de site bewaart die meteen, voor het hele team. De inhoud blijft in `TODO.md`: `maak.py` schrijft ze naar `app/werkplan.json`, de server bewaart alleen de volgorde. Een nieuwe TODO komt achteraan met het label *nieuw*; een andere titel geldt als een nieuwe TODO. Per TODO zet de knop *Ingmar* of hij voor Ingmar is (zonder keuze geldt `[Ingmar]` in `TODO.md`), en onder *Feedback* schrijft het team wat het erover denkt. Met *Nieuwe TODO* schrijf je zelf een TODO op de site (label *eigen*, bovenaan, te bewerken en te verwijderen); die staat alleen in de databank, niet in `TODO.md`. Met de sleutel voor Claude leest `GET werkplan` alles (volgorde, Ingmar, eigen TODO's en feedback), zonder namen, maar wijzigen kan niet.
+- **Nieuw studiemateriaal** (*Beheer → Nieuw studiemateriaal*, alleen beheerders): het voorbeeldmateriaal uit `Studiemateriaal/`, met per stuk een oordeel (goed, aanpassen, niet doen) en opmerkingen per pagina; *Kopieer alles voor Claude* geeft ze als tekst zonder namen. `studiemateriaal.py` zet de PDF's en de oefenpagina klaar in `app/studiemateriaal/` (`maak.py` doet dat mee). Er zit een toets met verbetersleutel bij: de bestanden staan buiten `public_html`, en de server geeft ze alleen aan een beheerder.
+- **Taakjes** (onder elk punt van het Werkplan, en voor medewerkers op `#/meewerken`): het werk, klein genoeg voor één pull request. Ze staan in `taken.yaml` in de hoofdmap; `taken.py` schrijft ze uit per cursus of per hoofdstuk naar `app/taken.json` (`maak.py` doet dat mee), en een cursus die in `voortgang.yaml` verder gaat, verliest vanzelf de taakjes van haar vorige stadium. Het team kan er ook op de site bijschrijven (tabel `taken_eigen`). Een medewerker neemt een taakje met zijn sleutel: het staat dan drie dagen op slot (`TAAKDUUR` in `lib.php`), opnieuw nemen verlengt, en de server laat nooit twee mensen hetzelfde nemen. Na het indienen blijft het dicht tot het team *Klaar* of *Zet weer open* kiest. Een sleutel intrekken maakt de taakjes waaraan die persoon werkt weer vrij.
+- **Meldingen** (*Beheer → Meldingen*): dient een medewerker een pull request in (`feedback.py indienen` of *Meewerken*), dan staat dat hier, met een teller in de kop, en krijgt elke beheerder een mail. Een pull request die alleen op GitHub gemaakt is en niet gemeld wordt, staat er niet bij: daarvan mailt GitHub zelf.
 - **Per handboek**: een tabel met de open feedback per handboek en per soort.
 - **Dekking**: wat leerkrachten bij *Mijn lesopdracht* invulden, zonder namen: hoeveel accounts het invulden, balken per koepel, finaliteit en leerjaar, en per graad en finaliteit een tabel met elke richting tegen de koepels. Ook de richtingen zonder leerkracht staan erin (filter *Alleen zonder leerkracht*): daar zoeken we nog collega's.
-- **Leerkrachten**: uitnodigingscodes maken (met een uitnodigingstekst om door te sturen), accounts blokkeren, rollen wijzigen, een herstelcode maken als de mail met de herstellink niet aankomt. En een **sleutel voor Claude** geven (zie hieronder).
+- **Leerkrachten**: uitnodigingscodes maken (met een uitnodigingstekst om door te sturen), accounts blokkeren, rollen wijzigen, een herstelcode maken als de mail met de herstellink niet aankomt. En een **sleutel voor Claude** geven (zie hieronder), met een volledig bericht om door te sturen: klaarzetten, een taakje kiezen, indienen en de afspraken (`sleutelBericht` in `app.js`).
 
 ## Feedback verwerken met Claude Code
 
@@ -74,6 +90,8 @@ py -3.13 -P feedback.py zet 12 verwerkt --antwoord "Aangepast, dank je!" --notit
 ```
 
 **Met meer medewerkers.** Elke medewerker krijgt een eigen sleutel (met zijn naam) en werkt met zijn eigen Claude. `feedback.py haal <handboek>` legt dat handboek 4 uur vast (tabel `claims`, `POST claim` in `lib.php`): een andere sleutel die hetzelfde handboek wil verwerken, krijgt te horen door wie en tot wanneer, en `haal` stopt. `feedback.py bezig` toont wie waaraan werkt (ook voor een beheerder: `GET beheer/claims`), `feedback.py vrij <handboek>` geeft het vrij. Een claim vervalt vanzelf.
+
+**Taakjes.** `feedback.py taken [zoek]` toont wat vrij is, `neem <id>` zet het op slot, `laat <id>` geeft het vrij en `indienen <id> --pr <nr>` meldt de pull request aan het team. De skill `taak-doen` doet het van begin tot eind. Bij de sleutel van een medewerker zegt de hook SessionStart dat Claude met taakjes werkt; bij die van Klaas of Ingmar toont hij het Werkplan.
 
 **Het Werkplan voor Claude.** `feedback.py werkplan` toont het Werkplan van Beheer in de volgorde van het team (met de TODO's die alleen op de site staan) en schrijft `feedback/werkplan.md`. De hook SessionStart in `.claude/settings.json` draait `feedback.py werkplan --start` bij elke nieuwe sessie, zodat Claude bij "werk verder" het bovenste punt neemt en niet de volgorde van `TODO.md` (zie `CLAUDE.md`).
 
@@ -89,6 +107,8 @@ py -3.13 -P maak.py --graden 2,3   # idem, met de 2de graad erbij (lokaal kijken
 py -3.13 -P test/test.py     # de testreeks (PHP lokaal, lege databank); --browser voor een doorloop in Edge
 py -3.13 -P uitrol.py        # draait de testreeks en zet alles online; faalt er iets, dan gaat er niets online
 ```
+
+Alleen de site gewijzigd? `py -3.13 -P uitrol.py --zonder-boeken` laat de handboeken en de feedback ongemoeid.
 
 Een handboek opnieuw gebouwd met `Opmaak/maak-pdf.py`? Draai `maak.py` en `uitrol.py`: alleen de nieuwe versies gaan online.
 
@@ -121,12 +141,16 @@ Nee. De handboeken zijn vrij (CC BY-NC-SA). Wat privé moet blijven, staat niet 
 | `server/public_html/api/index.php` | de enige ingang: `api/index.php?r=<pad>`. Wijzigen gaat met POST en de kop `X-Axiomath` (tegen CSRF); PATCH en DELETE reizen mee als `X-Methode`. |
 | `server/public_html/index.html`, `app.css`, `app.js` | de app in één pagina, routering via de hash (`#/boek/<sleutel>`, `#/lees/<versie>?p=12&f=34`, `#/mijn`, `#/algemeen`, `#/beheer/<tab>`, `#/klassen`, `#/klas/<token>`). PDF.js 3.11.174 en pdf-lib staan zelf gehost in `public_html/lib/` (zie de README daar). |
 | `server/public_html/manifest.webmanifest`, `sw.js` | de site als **app op het beginscherm** van een gsm of tablet. Het manifest geeft naam, kleuren en iconen (`icoon-*.png`, die maakt `maak.py`); de service worker haalt altijd eerst het net en valt zonder verbinding terug op de app in de cache, met de melding dat ze offline is. De API en de PDF's gaan nooit door de cache. Wijzig je de lijst `SCHIL` in `sw.js`, verhoog dan `CACHE`. Op een gsm toont de boekenkast een kaartje *Axiomath als app* (wegklikbaar), en *Over* legt uit hoe het werkt: Android en Chrome/Edge vragen het zelf, op een iPhone gaat het met de deelknop van Safari. |
+| `server/public_html/vak.js`, `vak.css` | het menu, de boekenkast en de proeven van de apps fysica en chemie, en hun kleuren. `vak.js` laadt vóór `app.js`. |
+| `vakken.py` | bouwt die apps uit `Fysica/indeling.yaml` en `Chemie/indeling.yaml` |
 | `server/public_html/plannen.js` | de pagina **Plannen** (`#/plannen`, ook zonder account): toekomstige plannen met van elk een werkend voorproefje (differentiërend oefenen, interactieve theorie, automatisch nakijken met Fout? Herhaal, toetsen in versie A en B, het handboek als webpagina, de open oefeningenbank). De opgaven zijn eigen voorbeelden met willekeurige getallen. Laadt vóór `app.js` en gebruikt er `h()` en `scherm()` uit. |
 | `server/public_html/voorbeeld/integralen/` | een kopie van de voorbeeldcursus in `Website/` (niet in git; `maak.py` kopieert ze, `uitrol.py` zet ze telkens helemaal online). Pas ze aan in `Website/`. |
 | `server/public_html/.htaccess` | altijd `https://axiomath.be` zonder www, geen mapoverzichten |
 | `maak.py` | bouwt `boeken.json`, `laatste.json`, `versies/`, `omslagen/`, en kopieert lettertype, logo en schilderij |
 | `uitrol.py` | zet alles online via de DirectAdmin-API |
 | `feedback.py` | de feedback ophalen en verwerken met een sleutel voor Claude (alleen lokaal, niet online) |
+| `studiemateriaal.py` | zet `Studiemateriaal/` klaar in `app/studiemateriaal/` (alleen voor beheerders) |
+| `taken.py` | schrijft `taken.yaml` uit naar `app/taken.json` |
 | `test/test.py`, `test/browser.py` | de testreeks |
 
 De lijst met handboeken komt uit `Ontwerp/voorkanten/maak-voorkanten.py`, de status uit `voortgang.yaml`, het lettertype uit `../assets/fonts/`, het schilderij op de aanmeldpagina uit `Ontwerp/omslagen/` (Rafaël, *De school van Athene*, publiek domein). De hand die op *Over* boeken uit de plank neemt (`public_html/hand.webp`) is *Hand Grab Down* van j4p4n, publiek domein ([Openclipart](https://openclipart.org/detail/318760/hand-grab-down)), met de binnenkant wit ingekleurd.

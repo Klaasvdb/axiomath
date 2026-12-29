@@ -6,8 +6,8 @@ Handboek voor pakket 7 (D/A B+S, dubbele finaliteit) van de 2de graad, leerplan 
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | LPD 23 | eerste versie, nog na te lezen |
-| 2. Venndiagrammen en de somregel | `hoofdstukken/02-somregel.tex` | LPD 23 | eerste versie, nog na te lezen |
+| 1. Boomdiagrammen en de productregel | `hoofdstukken/01-productregel.tex` | LPD 23 | tweede versie, nog na te lezen |
+| 2. Venndiagrammen en de somregel | `hoofdstukken/02-somregel.tex` | LPD 23 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: systematisch tellen met een boomdiagram (ook een boom die niet overal even breed is), de productregel met en zonder herhaling, alle volgordes, beginnen bij de strengste voorwaarde (H1); het venndiagram, de somregel, de somregel met overlap, de complementregel, *minstens één* en *geen van beide* (H2). Anders dan in pakket 1: alles in woorden, zonder $\#A$ en zonder tekens voor doorsnede, unie en complement; geen wegendiagram, roosterdiagram, faculteit of drie verzamelingen. Extra: tellen met een rekenblad, met `AANTAL.ALS` (H1 en H2) en `AANTALLEN.ALS` (H2). Eigen problemen: een kast in het praktijklokaal elektro met een schuifje voor elke weerstand, met de kleurcode en de E12-reeks (H1) en 1200 beugels met een braam of een maatfout (H2).
 

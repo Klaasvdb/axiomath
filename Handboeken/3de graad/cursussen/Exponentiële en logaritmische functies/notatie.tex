@@ -63,6 +63,12 @@
 
 \providecommand{\e}{\mathrm{e}}
 \begin{alleenvoor}{5,6,7,8}
+% Lucht rond een breuk in de stappen: anders raken breuken in opeenvolgende stappen elkaar.
+% Alleen in displaystyle, dus niet in een exponent of in een breuk in een breuk.
+\let\stapfrac\frac
+\newcommand{\luchtfrac}[2]{\mathinner{\mathchoice{\stapfrac{#1}{#2}\rule[-4.6mm]{0pt}{10.6mm}}{\stapfrac{#1}{#2}}{\stapfrac{#1}{#2}}{\stapfrac{#1}{#2}}}}
+\AtBeginEnvironment{stappenbreed}{\let\frac\luchtfrac}
+\AtBeginEnvironment{stappenvrij}{\let\frac\luchtfrac}
 
 %----------------------------------------------------------------------------------------
 % DUBBELE FINALITEIT (pakket 5-8): assen en tabellen voor situaties, zoals in Functies en verandering

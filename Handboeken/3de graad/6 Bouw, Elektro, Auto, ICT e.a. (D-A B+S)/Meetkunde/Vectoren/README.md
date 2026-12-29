@@ -6,8 +6,8 @@ Cursus voor pakket 6 (D/A B+S, leerplan III-WisS-da), volgens de [ontwerpregels]
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met vectoren | `hoofdstukken/01-rekenen-met-vectoren.tex` | LPD 5 (coördinaten, som, verschil, veelvoud, resultante) | eerste versie, nog na te lezen |
-| 2. Norm en componenten | `hoofdstukken/02-norm-en-componenten.tex` | LPD 5 (norm, grootte en richtingshoek, ontbinden, evenwicht) | eerste versie, nog na te lezen |
+| 1. Rekenen met vectoren | `hoofdstukken/01-rekenen-met-vectoren.tex` | LPD 5 (coördinaten, som, verschil, veelvoud, resultante) | tweede versie, nog na te lezen |
+| 2. Norm en componenten | `hoofdstukken/02-norm-en-componenten.tex` | LPD 5 (norm, grootte en richtingshoek, ontbinden, evenwicht) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** een CNC-frees met relatieve verplaatsingen, de krachten op een paal met leidingen en een tui, een vliegtuig in de wind (hoofdstuk 1); de last op een dakkeper, de tui van een verlichtingsmast, tegenwind en zijwind bij de landing (hoofdstuk 2). De rest van de contexten komt uit de richtingen van de drie pakketten.
 

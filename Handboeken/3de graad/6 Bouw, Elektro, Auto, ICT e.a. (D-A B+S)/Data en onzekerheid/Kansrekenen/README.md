@@ -6,8 +6,8 @@ Cursus voor pakket 6 (D/A B+S, leerplan III-WisS-da), volgens de [ontwerpregels]
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 19 | eerste versie, nog na te lezen |
-| 2. Boomdiagrammen | `hoofdstukken/02-boomdiagrammen.tex` | LPD 19 | eerste versie, nog na te lezen |
+| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 19 | tweede versie, nog na te lezen |
+| 2. Boomdiagrammen | `hoofdstukken/02-boomdiagrammen.tex` | LPD 19 | tweede versie, nog na te lezen |
 
 Kansen komen uit even waarschijnlijke uitkomsten (Laplace, met een rooster of een tabel), uit relatieve frequenties (met de wet van de grote aantallen en een simulatie op een rekenblad of in GeoGebra) en uit een boomdiagram (productregel, somregel voor paden, rekenen met aantallen, *minstens één*, in serie en parallel). De rekenregels staan in woorden, zonder bewijs; geen combinaties, geen formele voorwaardelijke kans. Sectie 2.3 is een Extra voor GO!: tellen zonder herhaling ($n \cdot (n-1) \cdots$ en $n!$) en kansen uit een kruistabel (doel A van WD3_06.03, voor de STEM-richtingen van pakket 6). Niet in het KOV-leerplan: de noot voor de leerkracht zegt dat. Ook de opdrachten `hb-o26` en `hb-o27` en de testvragen `hb-t6` en `hb-t7` horen erbij.
 

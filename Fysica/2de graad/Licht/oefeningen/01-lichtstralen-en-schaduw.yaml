@@ -1,0 +1,1046 @@
+# De oefeningen van hoofdstuk 1, Lichtstralen en schaduw. De velden: Opmaak/oefeningenbank.py. Alles eigen werk.
+# Waar de leerling meet, staat de stralengang op ware grootte: 1 cm in de code is 1 cm op papier, en bij ruitjes is een hokje
+# 0,5 cm. Niet op ware grootte: de figuur van h1-o16 (1 m is 0,25 cm) en die in de uitwerkingen, waar dat erbij staat (half zo groot).
+
+- id: h1-opwarmer
+  soort: start
+  tags: [voorkennis, evenredigheid, gelijkvormige driehoeken, snelheid]
+  opgave: |-
+    \blokkop{Opwarmer}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $x$ als $\dfrac{x}{15} = \dfrac{80}{20}$.
+      antwoord: |-
+        $x = 60$
+      nakijken: {getal: 60}
+      uitwerking: |-
+        $80 : 20 = 4$, dus $x = 15 \cdot 4 = 60$.
+    - opgave: |-
+        Twee driehoeken zijn gelijkvormig. De zijden van de kleine zijn 3~cm, 4~cm en 6~cm. De langste zijde van de grote is 15~cm. Hoe lang zijn haar twee andere zijden?
+      antwoord: |-
+        7,5~cm en 10~cm
+      nakijken: {getallen: [7.5, 10], volgorde: vrij}
+      uitwerking: |-
+        De factor is $15 : 6 = 2{,}5$. Dan $3 \cdot 2{,}5 = 7{,}5$ en $4 \cdot 2{,}5 = 10$.
+    - opgave: |-
+        Een trein rijdt \eh{25,0}{m/s}. Hoeveel seconden doet hij over \eh{1,50 \cdot 10^4}{m}?
+      antwoord: |-
+        \eh{600}{s}
+      nakijken: {getal: 600, eenheid: s}
+      uitwerking: |-
+        Tijd is afstand gedeeld door snelheid: $\dfrac{\eh{1{,}50 \cdot 10^4}{m}}{\eh{25{,}0}{m/s}} = \eh{600}{s}$.
+
+- id: h1-verken
+  soort: start
+  tags: [schaduw, randstralen, "fout: dichter bij de lamp is kleiner", "fout: schaduw is een spiegelbeeld"]
+  figuur:
+    code: |-
+      \tekening{8.1cm}{h1-kat}
+  opgave: |-
+    \blokkop{Verken}\quad Bij een schimmenspel staat een kartonnen kat tussen een kleine lamp en een wit doek. Op het doek zie je haar schaduw. Dan schuift de speler de kat dichter naar de lamp. De lamp en het doek blijven staan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat gebeurt er met de schaduw? Schrijf je voorspelling op, met een reden.
+      antwoord: |-
+        de schaduw wordt groter
+      nakijken: {keuze: {opties: [ze wordt groter, ze wordt kleiner, ze blijft even groot], juist: 0}}
+      fouten:
+        - antwoord: "ze wordt kleiner"
+          uitleg: "De kat komt verder van het doek, maar dichter bij de lamp. Daar houdt ze meer licht tegen: denk aan je hand vlak voor een lamp."
+        - antwoord: "ze blijft even groot"
+          uitleg: "Dat klopt alleen als de stralen evenwijdig zijn, zoals bij de zon. De stralen van een lamp gaan uit elkaar."
+      uitwerking: |-
+        Ze wordt groter. Vlak voor de lamp houdt de kat veel meer stralen tegen dan ver ervan. Verderop in het hoofdstuk bereken je hoe groot de schaduw wordt.
+    - opgave: |-
+        De kat heeft ogen en strepen. Zie je die ook in haar schaduw?
+      antwoord: |-
+        nee, je ziet alleen de buitenrand
+      nakijken: {waar: false}
+      uitwerking: |-
+        Nee. Achter de hele kat komt geen licht van de lamp. Alleen de rand maakt een verschil.
+
+- id: h1-bron
+  soort: kort
+  sectie: 1
+  tags: [lichtbron, verlicht voorwerp, weg van het licht]
+  opgave: |-
+    Lichtbron of verlicht voorwerp? Zeg bij elk verlicht voorwerp ook welke weg het licht volgt tot in je oog.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        een bliksemschicht
+      antwoord: |-
+        lichtbron
+      uitwerking: |-
+        Een bliksemschicht maakt zelf licht: ze is een lichtbron.
+    - opgave: |-
+        het gezicht van een vriend bij een kampvuur, 's avonds laat
+      antwoord: |-
+        verlicht voorwerp: van het vuur naar het gezicht, en dan naar je oog
+      uitwerking: |-
+        Het gezicht is een verlicht voorwerp: het licht gaat van het vuur naar het gezicht, en dan naar je oog. Dooft het vuur, dan zie je het gezicht niet meer.
+    - opgave: |-
+        een televisie die uitstaat, overdag
+      antwoord: |-
+        verlicht voorwerp: van de zon (of een lamp) naar de televisie, en dan naar je oog
+      uitwerking: |-
+        Een scherm dat uitstaat, maakt geen licht. De televisie is dan een verlicht voorwerp: het licht gaat van de zon (of van een lamp) naar de televisie, en dan naar je oog.
+
+- id: h1-bundel
+  soort: kort
+  sectie: 2
+  tags: [lichtbundel, stralen verlengen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \ruitjes{0}{0}{13}{9}
+        % (a) uiteenlopend uit (1,6.5); (b) evenwijdig, schuin; (c) samenlopend naar (14,2.25)
+        \fill[bundelkleur] (4,5.75) -- (10,4.25) -- (10,8.75) -- (4,7.25) -- cycle;
+        \draw[straal] (4,7.25) -- (10,8.75);\draw[straal] (4,5.75) -- (10,4.25);
+        \fill[bundelkleur] (0,4) -- (6,2) -- (6,0) -- (0,2) -- cycle;
+        \draw[straal] (0,4) -- (6,2);\draw[straal] (0,2) -- (6,0);
+        \fill[bundelkleur] (8,.75) -- (12,1.75) -- (12,2.75) -- (8,3.75) -- cycle;
+        \draw[straal] (8,.75) -- (12,1.75);\draw[straal] (8,3.75) -- (12,2.75);
+        \node[font=\small] at (7,6.5) {(a)};\node[font=\small] at (3,2) {(b)};\node[font=\small] at (9.4,2.25) {(c)};
+      \end{tikzpicture}
+  opgave: |-
+    Van drie lichtbundels zie je de twee stralen aan de rand. Eén hokje is 0,5~cm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Is de bundel evenwijdig, uiteenlopend of samenlopend?
+      antwoord: |-
+        (a) uiteenlopend, (b) evenwijdig, (c) samenlopend
+      uitwerking: |-
+        Volg de pijlen. Bij (a) gaan de stralen uit elkaar: uiteenlopend. Bij (b) blijven ze even ver: evenwijdig. Bij (c) komen ze naar elkaar toe: samenlopend.
+    - opgave: |-
+        Bundel (a) komt van een klein lampje. Hoeveel hokjes links van de getekende stralen staat het?
+      antwoord: |-
+        3 hokjes
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: "0"
+          uitleg: "Daar zijn de stralen al 1,5 hokje uit elkaar. Het lampje staat waar ze samenkomen: trek ze naar links door."
+      uitwerking: |-
+        Leg je lat langs beide stralen en trek ze naar links door. Ze snijden elkaar 3 hokjes verder: daar vertrekt al het licht.
+
+- id: h1-zicht
+  soort: kort
+  sectie: 2
+  tags: [stralenmodel, tekenen op schaal, omkeerbaar]
+  opgave: |-
+    Je zit binnen, recht voor een raam van \eh{1,5}{m} breed. Het raam is \eh{3,0}{m} van je oog. De gevel aan de overkant van de straat is \eh{9,0}{m} van je oog.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken het bovenaanzicht, met 1~cm voor \eh{1}{m}. Hoe breed is het stuk van de gevel dat je ziet?
+      antwoord: |-
+        \eh{4,5}{m}
+      nakijken: {getal: 4.5, tol: 0.2, eenheid: m}
+      fouten:
+        - antwoord: "1.5"
+          uitleg: "Dan zouden de twee stralen evenwijdig lopen. Ze komen samen in je oog, dus verderop liggen ze verder uit elkaar."
+      uitwerking: |-
+        Op papier: raam 1,5~cm breed op 3,0~cm, gevel op 9,0~cm. Trek vanuit je oog de twee lijnen langs de randen van het raam tot aan de gevel. Ertussen ligt 4,5~cm, dus je ziet \eh{4,5}{m} van de gevel. Controle: de gevel staat 3 keer zo ver als het raam, en $3 \cdot 1{,}5 = 4{,}5$. Hier staat de tekening op halve grootte:
+        \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+          \fill[bundelkleur] (0,0) -- (9,2.25) -- (9,-2.25) -- cycle;
+          \draw[straal=.4] (9,2.25) -- (0,0);\draw[straal=.4] (9,-2.25) -- (0,0);
+          \draw[voorwerp] (3,-2.6) -- (3,-.75) (3,.75) -- (3,2.6);\draw[scherm] (9,-2.8) -- (9,2.8);\oog[rotate=180]{0}{0}
+          \node[left] at (3,2.2) {raam};\node[left] at (9,2.75) {gevel};\draw[maat] (9.5,-2.25) -- (9.5,2.25) node[midway,right] {4,5~cm};
+        \end{tikzpicture}}
+    - opgave: |-
+        Je schuift je stoel dichter naar het raam. Zie je dan meer of minder van de gevel?
+      antwoord: |-
+        meer
+      nakijken: {keuze: {opties: [meer, minder], juist: 0}}
+      uitwerking: |-
+        Je ziet meer. Je oog is nu dichter bij het raam, dus de twee stralen langs de randen van het raam maken een grotere hoek.
+    - opgave: |-
+        Iemand staat aan de overkant, buiten het stuk dat je ziet. Kan die persoon jouw oog zien?
+      antwoord: |-
+        nee, want de weg van het licht is omkeerbaar
+      nakijken: {waar: false}
+      uitwerking: |-
+        Nee. Op de rechte lijn tussen jullie ogen staat de muur naast je raam. Langs die lijn kan er geen licht van die persoon naar jouw oog, en dus ook niet van jouw oog naar die persoon.
+
+- id: h1-schaduw
+  soort: kort
+  sectie: 3
+  tags: [schaduw, randstralen, gelijkvormige driehoeken]
+  opgave: |-
+    Een stuk karton van 2,0~cm hoog staat op 4,0~cm van een puntvormige lamp. De onderkant van het karton is even hoog als de lamp. Het scherm staat op 10,0~cm van de lamp.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken dat op ware grootte, met de randstralen. Hoe hoog is de schaduw?
+      antwoord: |-
+        5,0~cm
+      nakijken: {getal: 5, tol: 0.15, eenheid: cm}
+      uitwerking: |-
+        De onderste randstraal is horizontaal. De bovenste gaat langs de bovenrand van het karton en komt 5,0~cm hoger op het scherm. Hier staat de tekening op halve grootte:
+        \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+          \fill[kernkleur!45!white] (4,2) -- (10,5) -- (10,0) -- (4,0) -- cycle;
+          \draw[straal=.25] (0,0) -- (10,5);\draw[straal=.25] (0,0) -- (10,0);
+          \draw[voorwerp] (4,0) -- (4,2);\draw[scherm] (10,-.6) -- (10,5.6);\lampje{0}{0}
+          \draw[maat] (10.5,0) -- (10.5,5) node[midway,right] {5,0~cm};
+        \end{tikzpicture}}
+    - opgave: |-
+        Controleer met de formule.
+      antwoord: |-
+        $h_\mathrm{s} = 2{,}0 \cdot \frac{10{,}0}{4{,}0} = \eh{5{,}0}{cm}$
+      nakijken: {getal: 5, eenheid: cm}
+      fouten:
+        - antwoord: "3"
+          uitleg: "Je gebruikte 6,0 cm, de afstand van het karton tot het scherm. Meet beide afstanden vanaf de lamp."
+      uitwerking: |-
+        $\dfrac{h_\mathrm{s}}{h_\mathrm{v}} = \dfrac{\eh{10{,}0}{cm}}{\eh{4{,}0}{cm}} = 2{,}5$, dus $h_\mathrm{s} = 2{,}5 \cdot \eh{2{,}0}{cm} = \eh{5{,}0}{cm}$.
+    - opgave: |-
+        Zet het karton op 5,0~cm van de lamp. Voorspel: groter of kleiner? Reken dan na.
+      antwoord: |-
+        kleiner: 4,0~cm
+      nakijken: {getal: 4, eenheid: cm}
+      uitwerking: |-
+        Kleiner: het karton staat verder van de lamp en houdt minder stralen tegen.\par $h_\mathrm{s} = \eh{2{,}0}{cm} \cdot \dfrac{10{,}0}{5{,}0} = \eh{4{,}0}{cm}$.
+
+- id: h1-kern
+  soort: kort
+  sectie: 3
+  tags: [kernschaduw, halfschaduw, randstralen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \ruitjes{0}{-2}{13}{8}
+        \bredelamp{0}{3}{5}
+        \draw[voorwerp] (6,2) -- (6,5);\draw[scherm] (12,-2) -- (12,8);
+        \fill[inkt] (12,6) circle (3pt);\node[right] at (12,6) {$P$};
+        \node[right] at (0,5.6) {lamp};\node[above] at (6,5.1) {karton};\node[left] at (12,-1.4) {scherm};
+      \end{tikzpicture}
+  opgave: |-
+    Een brede lamp schijnt op een stuk karton. Eén hokje is 0,5~cm. Neem de figuur over op ruitjespapier.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken de vier randstralen, en kleur de kernschaduw en de halfschaduw op het scherm.
+      antwoord: |-
+        zie de uitgewerkte oplossing
+      uitwerking: |-
+        Trek van elke rand van de lamp een straal langs elke rand van het karton.
+        \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+          \ruitjes{0}{-2}{13}{8}
+          \fill[halfkleur!55!white] (6,5) -- (12,7) -- (12,-1) -- (6,2) -- cycle;
+          \fill[kernkleur!75!white] (6,5) -- (12,5) -- (12,1) -- (6,2) -- cycle;
+          \draw[straal=.3] (0,5) -- (12,5);\draw[straal=.3] (0,3) -- (12,1);\draw[straal=.3] (0,3) -- (12,7);\draw[straal=.3] (0,5) -- (12,-1);
+          \bredelamp{0}{3}{5}\draw[voorwerp] (6,2) -- (6,5);\draw[scherm] (12,-2) -- (12,8);
+          \fill[inkt] (12,6) circle (3pt);\node[right] at (12,6) {$P$};
+        \end{tikzpicture}}
+    - opgave: |-
+        Hoe hoog is de kernschaduw op jouw tekening? En hoe hoog is elke halfschaduw?
+      antwoord: |-
+        2,0~cm en 1,0~cm
+      nakijken: {getallen: [2, 1], tol: 0.1}
+      uitwerking: |-
+        De kernschaduw is 4 hokjes hoog, dus 2,0~cm. Elke halfschaduw is 2 hokjes hoog, dus 1,0~cm.
+    - opgave: |-
+        Ga in gedachten in $P$ staan en kijk naar de lamp. Welk deel van de lamp zie je?
+      antwoord: |-
+        de bovenste helft
+      nakijken: {keuze: {opties: [bovenste helft, onderste helft, alles, niets], juist: 0}}
+      uitwerking: |-
+        De bovenste helft. Leg je lat van $P$ langs de bovenrand van het karton. Ze komt uit in het midden van de lamp. Alles daaronder zit achter het karton.
+
+- id: h1-verduistering
+  soort: kort
+  sectie: 3
+  tags: [zonsverduistering, maansverduistering, "fout: fasen door de schaduw van de aarde"]
+  # NASA, 28 aug 2026: gedeeltelijke maansverduistering, 0,930 van de middellijn: https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html
+  opgave: |-
+    Bij een verduistering staan de zon, de aarde en de maan op één lijn.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke van de drie staat in het midden bij een zonsverduistering? En bij een maansverduistering?
+      antwoord: |-
+        bij een zonsverduistering de maan, bij een maansverduistering de aarde
+      uitwerking: |-
+        Bij een zonsverduistering staat de maan in het midden, en valt haar schaduw op de aarde. Bij een maansverduistering staat de aarde in het midden, en valt haar schaduw op de maan.
+    - opgave: |-
+        Op 28 augustus 2026 lag 93~\% van de middellijn van de maan in de kernschaduw van de aarde (bron: NASA). Waar kon je dat zien?
+      antwoord: |-
+        overal waar de maan op dat moment aan de hemel stond
+      nakijken: {keuze: {opties: [alleen in België, overal waar de maan scheen, overal op aarde], juist: 1}}
+      fouten:
+        - antwoord: "alleen in België"
+          uitleg: "Bij een zonsverduistering hangt het af van waar de schaduw op de aarde valt. Hier valt de schaduw op de maan zelf."
+        - antwoord: "overal op aarde"
+          uitleg: "Aan de andere kant van de aarde was het dag, en stond de maan niet aan de hemel."
+      uitwerking: |-
+        Overal waar de maan op dat moment aan de hemel stond. De maan zelf was verduisterd: iedereen die haar zag, zag hetzelfde.
+    - opgave: |-
+        Kan er een verduistering zijn bij halvemaan? Leg uit met een schets.
+      antwoord: |-
+        nee, dan staan de zon, de aarde en de maan niet op één lijn
+      nakijken: {waar: false}
+      uitwerking: |-
+        Nee. Bij halvemaan zie je de verlichte kant van opzij. De lijn van de aarde naar de maan staat dan ongeveer loodrecht op de lijn van de aarde naar de zon. De schaduw van de aarde wijst weg van de zon, dus de maan staat er ver naast. Ook de schaduw van de maan mist de aarde.
+        \figuren{\begin{tikzpicture}[font=\scriptsize]
+          % niet op schaal: zon met straal ,55 in x=-5, aarde met straal ,3 in (0,0), maan loodrecht erboven
+          \fill[kernkleur!75!white] (0,.3) -- (3,.15) -- (3,-.15) -- (0,-.3) -- cycle;
+          \draw[straal=.5] (-5,.55) -- (0,.3);\draw[straal=.5] (-5,-.55) -- (0,-.3);
+          \draw[hulplijn] (0,.3) -- (0,1.14);
+          \filldraw[draw=inkt,line width=.8pt,fill=lampkleur] (-5,0) circle (.55);\node at (-5,0) {zon};
+          \filldraw[draw=inkt,line width=.8pt,fill=blue!14!white] (0,0) circle (.3);\node at (0,-.5) {aarde};
+          \halvemaan{0}{1.3}{.16}\node[right] at (.2,1.3) {maan};
+          \node[right] at (3,0) {schaduw van de aarde};
+        \end{tikzpicture}}
+
+- id: h1-o1
+  soort: opdracht
+  niveau: 1
+  sectie: 3
+  thema: |-
+    grootte van een schaduw
+  tags: [schaduw, evenredigheid]
+  opgave: |-
+    Een puntvormige lamp, een voorwerp en een scherm. Neem de tabel over en vul ze aan.\par\smallskip
+    {\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}lcccc@{}}\toprule
+    & (1) & (2) & (3) & (4)\\\midrule
+    hoogte van het voorwerp & 5,0 cm & 8,0 cm & \ldots\ cm & 12 cm\\
+    afstand van de lamp tot het voorwerp & 20 cm & 25 cm & 40 cm & \ldots\ cm\\
+    afstand van de lamp tot het scherm & 60 cm & \eh{1,00}{m} & \eh{1,60}{m} & \eh{1,50}{m}\\
+    hoogte van de schaduw & \ldots\ cm & \ldots\ cm & 60 cm & 90 cm\\\bottomrule\end{tabular}}
+  antwoord: |-
+    (1) 15~cm\quad (2) 32~cm\quad (3) 15~cm\quad (4) 20~cm
+  nakijken: {getallen: [15, 32, 15, 20]}
+  uitwerking: |-
+    Zet eerst alles in centimeter.\par\smallskip (1) $5{,}0 \cdot \dfrac{60}{20} = 15$\qquad (2) $8{,}0 \cdot \dfrac{100}{25} = 32$\par\smallskip (3) Het scherm staat $160 : 40 = 4$ keer zo ver, dus het voorwerp is $60 : 4 = 15$ hoog. (4) De schaduw is $90 : 12 = 7{,}5$ keer zo hoog, dus het voorwerp staat op $150 : 7{,}5 = 20$.
+
+- id: h1-o2
+  soort: opdracht
+  niveau: 1
+  sectie: 1
+  thema: |-
+    doorzichtig of niet
+  tags: [doorzichtig, doorschijnend, ondoorzichtig]
+  opgave: |-
+    Doorzichtig, doorschijnend of ondoorzichtig?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        het matglas van een badkamerraam
+      antwoord: |-
+        doorschijnend
+      nakijken: {keuze: {opties: [doorzichtig, doorschijnend, ondoorzichtig], juist: 1}}
+    - opgave: |-
+        het glas van een bril
+      antwoord: |-
+        doorzichtig
+      nakijken: {keuze: {opties: [doorzichtig, doorschijnend, ondoorzichtig], juist: 0}}
+    - opgave: |-
+        een vel aluminiumfolie
+      antwoord: |-
+        ondoorzichtig
+      nakijken: {keuze: {opties: [doorzichtig, doorschijnend, ondoorzichtig], juist: 2}}
+    - opgave: |-
+        een lampenkap van papier
+      antwoord: |-
+        doorschijnend
+      nakijken: {keuze: {opties: [doorzichtig, doorschijnend, ondoorzichtig], juist: 1}}
+  uitwerking: |-
+    \textbf{a.} Doorschijnend: er komt licht door, maar je herkent niet wat erachter staat. \textbf{b.} Doorzichtig: je ziet alles erdoor. \textbf{c.} Ondoorzichtig: er komt geen licht door. \textbf{d.} Doorschijnend: de kap laat licht door, maar je ziet de lamp erachter niet scherp.
+
+- id: h1-o3
+  soort: opdracht
+  niveau: 1
+  sectie: 2
+  thema: |-
+    soorten bundels
+  tags: [lichtbundel]
+  opgave: |-
+    Is de bundel evenwijdig, uiteenlopend of samenlopend?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        het licht van een straatlantaarn
+      antwoord: |-
+        uiteenlopend
+      nakijken: {keuze: {opties: [evenwijdig, uiteenlopend, samenlopend], juist: 1}}
+    - opgave: |-
+        zonlicht dat door een dakraam valt
+      antwoord: |-
+        evenwijdig
+      nakijken: {keuze: {opties: [evenwijdig, uiteenlopend, samenlopend], juist: 0}}
+      fouten:
+        - antwoord: "uiteenlopend"
+          uitleg: "De zon stuurt licht naar alle kanten, maar ze staat zo ver dat de stralen hier bijna evenwijdig zijn."
+    - opgave: |-
+        zonlicht vlak achter een vergrootglas
+      antwoord: |-
+        samenlopend
+      nakijken: {keuze: {opties: [evenwijdig, uiteenlopend, samenlopend], juist: 2}}
+    - opgave: |-
+        kaarslicht dat door een sleutelgat valt
+      antwoord: |-
+        uiteenlopend
+      nakijken: {keuze: {opties: [evenwijdig, uiteenlopend, samenlopend], juist: 1}}
+  uitwerking: |-
+    \textbf{a.} en \textbf{d.} Uiteenlopend: de bron is dichtbij, dus de stralen gaan uit elkaar. \textbf{b.} Evenwijdig: de zon staat heel ver, dus haar stralen zijn hier bijna evenwijdig. \textbf{c.} Samenlopend: de stralen komen samen in een fel puntje. Dat kan papier in brand steken en je huid verbranden: probeer het niet zelf, en kijk nooit door een vergrootglas naar de zon.
+
+- id: h1-o4
+  soort: opdracht
+  niveau: 1
+  sectie: 3
+  thema: |-
+    schaduw tekenen en meten
+  tags: [schaduw, randstralen, tekenen op schaal]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \ruitjes{0}{0}{14}{8}
+        \draw[voorwerp] (5,3) -- (5,5);\draw[scherm] (13,0) -- (13,8);
+        \lampje{1}{4}
+        \node[below] at (1,3.7) {lamp};\node[above] at (5,5.1) {karton};\node[left] at (13,7.5) {scherm};
+        \schaal{.5}{.5}{1}{\eh{10}{cm}}
+      \end{tikzpicture}
+  opgave: |-
+    Neem de figuur over op ruitjespapier. Eén hokje stelt \eh{10}{cm} voor.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken de randstralen. Hoe hoog is de schaduw in werkelijkheid?
+      antwoord: |-
+        \eh{60}{cm}
+      nakijken: {getal: 60, tol: 3, eenheid: cm}
+      uitwerking: |-
+        De schaduw is 6 hokjes hoog, dus \eh{60}{cm}. Controle: het karton staat 4 hokjes van de lamp en het scherm 12. Dat is 3 keer zo ver, en $3 \cdot 2 = 6$.
+        \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+          \ruitjes{0}{0}{14}{8}
+          \fill[kernkleur!45!white] (5,5) -- (13,7) -- (13,1) -- (5,3) -- cycle;
+          \draw[straal=.25] (1,4) -- (13,7);\draw[straal=.25] (1,4) -- (13,1);
+          \draw[voorwerp] (5,3) -- (5,5);\draw[scherm] (13,0) -- (13,8);\lampje{1}{4}
+        \end{tikzpicture}}
+    - opgave: |-
+        Verschuif het karton 2 hokjes naar rechts. Hoe hoog is de schaduw nu?
+      antwoord: |-
+        \eh{40}{cm}
+      nakijken: {getal: 40, tol: 3, eenheid: cm}
+      uitwerking: |-
+        Het karton staat nu 6 hokjes van de lamp. Het scherm staat nog 2 keer zo ver, dus de schaduw is $2 \cdot 2 = 4$ hokjes hoog: \eh{40}{cm}. Verder van de lamp geeft een kleinere schaduw.
+
+- id: h1-o5
+  soort: opdracht
+  niveau: 1
+  sectie: 2
+  thema: |-
+    wie ziet de lamp?
+  tags: [stralenmodel, bovenaanzicht, straatverlichting]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \ruitjes{0}{0}{14}{8}
+        \filldraw[draw=inkt,line width=.8pt,rounded corners=1pt,fill=black!12!white] (4,3) rectangle (8,5);
+        \node at (6,4) {bestelwagen};
+        \lampje{1}{4}\node[below] at (1,3.7) {lamp};
+        \foreach \x/\y/\n in {7/7/A,13/5/B,11/2/C,8/.5/D}{\fill[inkt] (\x,\y) circle (3pt);\node[right=1pt,font=\small] at (\x,\y) {$\n$};}
+        \schaal{.5}{7.5}{1}{\eh{1}{m}}
+      \end{tikzpicture}
+  opgave: |-
+    Je kijkt van bovenaf op een plein met één lage lamp en een hoge bestelwagen. Anna ($A$), Bilal ($B$), Cis ($C$) en Dorien ($D$) staan stil. Eén hokje is \eh{1}{m}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wie ziet de lamp? Leg je lat in de figuur.
+      antwoord: |-
+        Anna en Dorien
+      uitwerking: |-
+        Anna en Dorien. Tussen de lamp en $A$ of $D$ staat niets in de weg. De lijnen naar $B$ en $C$ gaan door de bestelwagen.
+    - opgave: |-
+        Bilal stapt recht naar de bovenkant van de figuur. Na hoeveel meter begint hij de lamp te zien?
+      antwoord: |-
+        na \eh{3}{m}
+      nakijken: {getal: 3, tol: 0.2, eenheid: m}
+      uitwerking: |-
+        De grens is de straal langs de hoek linksboven van de bestelwagen. Die straal stijgt 1 hokje per 3 hokjes naar rechts. Waar Bilal staat, 12 hokjes rechts van de lamp, is hij 4 hokjes gestegen. Bilal staat nu 1 hokje hoger dan de lamp, dus hij moet nog 3 hokjes verder: \eh{3}{m}.
+
+- id: h1-o6
+  soort: opdracht
+  niveau: 1
+  sectie: 1
+  thema: |-
+    lichtsnelheid
+  tags: [lichtsnelheid, machten van 10, sterrenkunde]
+  # NASA, gemiddelde afstand bij oppositie 628,81 miljoen km: https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html
+  opgave: |-
+    De planeet Jupiter is een van de helderste stippen aan de nachthemel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Is Jupiter een lichtbron of een verlicht voorwerp? Waar komt het licht vandaan?
+      antwoord: |-
+        een verlicht voorwerp; het licht komt van de zon
+      nakijken: {keuze: {opties: [een lichtbron, een verlicht voorwerp], juist: 1}}
+      uitwerking: |-
+        Een verlicht voorwerp. Een planeet maakt zelf geen zichtbaar licht: ze stuurt zonlicht terug, net als de maan.
+    - opgave: |-
+        Als Jupiter het dichtst bij ons staat, is de afstand gemiddeld \eh{6,29 \cdot 10^{11}}{m} (bron: NASA). Hoeveel minuten is het licht dan onderweg van Jupiter naar je oog?
+      antwoord: |-
+        34,9~minuten
+      nakijken: {getal: 34.9, tol: 0.15}
+      fouten:
+        - antwoord: "2097"
+          uitleg: "Dat zijn seconden. Deel nog door 60."
+      uitwerking: |-
+        $t = \dfrac{d}{c} = \dfrac{\eh{6{,}29 \cdot 10^{11}}{m}}{\eh{3{,}00 \cdot 10^8}{m/s}} = \eh{2096{,}7}{s}$, en $2096{,}7 : 60 = 34{,}9$ minuten. Rond pas op het einde af.
+    - opgave: |-
+        Hoe ver komt licht in precies één minuut?
+      antwoord: |-
+        \eh{1,80 \cdot 10^{10}}{m}
+      nakijken: {getal: 18000000000, tol: 50000000, eenheid: m}
+      uitwerking: |-
+        $d = c \cdot t = \eh{3{,}00 \cdot 10^8}{m/s} \cdot \eh{60}{s} = \eh{1{,}80 \cdot 10^{10}}{m}$.
+
+- id: h1-o7
+  soort: opdracht
+  niveau: 1
+  sectie: 3
+  thema: |-
+    twee lampjes
+  tags: [kernschaduw, halfschaduw, twee bronnen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \ruitjes{0}{0}{9}{8}
+        \draw[voorwerp] (4,3) -- (4,5);\draw[scherm] (8,0) -- (8,8);
+        \lampje{0}{5}\lampje{0}{3}
+        \node[left] at (-.35,5) {1};\node[left] at (-.35,3) {2};
+        \foreach \y/\n in {7.5/A,6/B,4/C,2/D}{\fill[inkt] (8,\y) circle (3pt);\node[right=1pt,font=\small] at (8,\y) {$\n$};}
+      \end{tikzpicture}
+  opgave: |-
+    Twee kleine lampjes schijnen op een stuk karton. $A$, $B$, $C$ en $D$ zijn punten op het scherm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke lampjes zie je vanuit $A$, $B$, $C$ en $D$? Leg je lat in de figuur.
+      antwoord: |-
+        $A$: 1 en 2, $B$: alleen 1, $C$: geen, $D$: alleen 2
+      uitwerking: |-
+        Trek van elk punt een lijn naar elk lampje. Gaat ze door het karton, dan zie je dat lampje niet. Zo zie je vanuit $A$ beide lampjes, vanuit $B$ alleen lampje 1, vanuit $C$ geen en vanuit $D$ alleen lampje 2.
+    - opgave: |-
+        Welk punt ligt in de kernschaduw? Welke liggen in de halfschaduw?
+      antwoord: |-
+        $C$ in de kernschaduw, $B$ en $D$ in de halfschaduw
+      uitwerking: |-
+        In $C$ komt geen licht, in $B$ en $D$ alleen het licht van één lampje.
+    - opgave: |-
+        Je doet lampje 2 uit. Welke punten krijgen dan nog licht?
+      antwoord: |-
+        $A$ en $B$
+      uitwerking: |-
+        $A$ en $B$: alleen van daaruit zie je lampje 1. Met één lampje is er geen halfschaduw meer.
+
+- id: h1-o8
+  soort: opdracht
+  niveau: 2
+  sectie: 3
+  thema: |-
+    schimmenspel
+  tags: [schaduw, evenredigheid, schimmenspel]
+  opgave: |-
+    Voor een schimmenspel staat een kartonnen schip van \eh{10}{cm} hoog op \eh{50}{cm} van een kleine lamp. Het doek hangt op \eh{1,50}{m} van de lamp.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe hoog is de schaduw?
+      antwoord: |-
+        \eh{30}{cm}
+      nakijken: {getal: 30, eenheid: cm}
+      uitwerking: |-
+        $\eh{10}{cm} \cdot \dfrac{150}{50} = \eh{30}{cm}$.
+    - opgave: |-
+        Verschuif alleen het schip, tot de schaduw twee keer zo hoog is. Waar staat het dan?
+      antwoord: |-
+        op \eh{25}{cm} van de lamp
+      nakijken: {getal: 25, eenheid: cm}
+      fouten:
+        - antwoord: "100"
+          uitleg: "Op 100 cm van de lamp wordt de schaduw net kleiner: maar 15 cm."
+      uitwerking: |-
+        De schaduw moet $60 : 10 = 6$ keer zo hoog zijn als het schip. Het doek staat dan 6 keer zo ver van de lamp als het schip: $150 : 6 = 25$, dus op \eh{25}{cm}. Dat is de helft van \eh{50}{cm}.
+    - opgave: |-
+        Kan het ook door alleen het doek te verschuiven? Waar hangt het dan?
+      antwoord: |-
+        ja, op \eh{3,0}{m} van de lamp
+      nakijken: {getal: 3, eenheid: m}
+      uitwerking: |-
+        Ja. Het schip blijft op \eh{50}{cm}, en het doek moet 6 keer zo ver: $6 \cdot \eh{50}{cm} = \eh{300}{cm}$, of \eh{3,0}{m}.
+
+- id: h1-o9
+  soort: opdracht
+  niveau: 2
+  sectie: 3
+  thema: |-
+    fout zoeken
+  tags: [schaduw, "fout: afstand vanaf het voorwerp"]
+  opgave: |-
+    Een pop van \eh{15}{cm} hoog staat op \eh{40}{cm} van een kleine lamp. Het doek hangt \eh{80}{cm} achter de pop. Jef berekent de hoogte van de schaduw: $h_\mathrm{s} = 15 \cdot \frac{80}{40} = 30$, dus \eh{30}{cm}. Welke fout maakt hij? Verbeter ze, en controleer met een tekening op schaal.
+  antwoord: |-
+    hij meet de afstand van het doek vanaf de pop; de schaduw is \eh{45}{cm} hoog
+  nakijken: {getal: 45, eenheid: cm}
+  fouten:
+    - antwoord: "30"
+      uitleg: "Dat is het antwoord van Jef. Het doek hangt niet op 80 cm van de lamp, maar op 40 cm + 80 cm."
+  uitwerking: |-
+    Beide afstanden meet je vanaf de lamp. Het doek hangt op $40 + 80 = 120$~cm van de lamp:\par\smallskip $h_\mathrm{s} = \eh{15}{cm} \cdot \dfrac{120}{40} = \eh{45}{cm}$.\par\smallskip Met 1~cm voor \eh{10}{cm} staat de pop van 1,5~cm op 4,0~cm van de lamp en het doek op 12,0~cm. De schaduw is dan 4,5~cm hoog. Hier staat de tekening op halve grootte:
+    \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+      \fill[kernkleur!45!white] (4,1.5) -- (12,4.5) -- (12,0) -- (4,0) -- cycle;
+      \draw[straal=.2] (0,0) -- (12,4.5);\draw[straal=.2] (0,0) -- (12,0);
+      \draw[voorwerp] (4,0) -- (4,1.5);\draw[scherm] (12,-.6) -- (12,5.1);\lampje{0}{0}
+      \draw[maat] (12.5,0) -- (12.5,4.5) node[midway,right] {4,5~cm};
+    \end{tikzpicture}}
+
+- id: h1-o10
+  soort: opdracht
+  niveau: 2
+  sectie: 3
+  thema: |-
+    een lantaarn in het park
+  tags: [schaduw, gelijkvormige driehoeken, straatverlichting]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \draw[vloer] (-.3,0) -- (5.6,0);
+        \draw[inkt,line width=1.4pt] (0,0) -- (0,3.6);\lampje{0}{3.6}
+        \draw[voorwerp] (2.8,0) -- (2.8,1.5);
+        \node[above] at (0,3.8) {lamp};\node[above] at (2.8,1.5) {Fien};
+        \draw[maat] (0,-.3) -- (2.8,-.3) node[midway,below] {\eh{2,8}{m}};
+        \draw[maat] (3.05,0) -- (3.05,1.5) node[midway,right] {\eh{1,50}{m}};
+        \draw[maat] (.35,0) -- (.35,3.6) node[midway,right] {\eh{3,60}{m}};
+        \schaal{4}{3}{1}{\eh{1}{m}}
+      \end{tikzpicture}
+  opgave: |-
+    Fien staat 's avonds bij een lantaarn in het park. De figuur staat op schaal: 1~cm stelt \eh{1}{m} voor.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem de figuur over en teken de schaduw van Fien op de grond. Hoe lang is die schaduw?
+      antwoord: |-
+        \eh{2,0}{m}
+      nakijken: {getal: 2, tol: 0.1, eenheid: m}
+      uitwerking: |-
+        Trek de straal van de lamp langs het hoofd van Fien tot op de grond. Hij komt op 4,8~cm van de paal uit. De schaduw begint bij haar voeten, op 2,8~cm: ze is 2,0~cm lang op papier, dus \eh{2,0}{m} in het echt.
+        \figuren{\begin{tikzpicture}[font=\scriptsize]
+          \draw[vloer] (-.3,0) -- (5.6,0);\draw[inkt,line width=1.4pt] (0,0) -- (0,3.6);\draw[line width=3pt,kernkleur] (2.8,-.05) -- (4.8,-.05);
+          \draw[straal=.3] (0,3.6) -- (4.8,0);\draw[voorwerp] (2.8,0) -- (2.8,1.5);\lampje{0}{3.6}
+          \draw[maat] (2.8,-.35) -- (4.8,-.35) node[midway,below] {2,0~cm};
+        \end{tikzpicture}}
+    - opgave: |-
+        Controleer met gelijkvormige driehoeken.
+      antwoord: |-
+        $\frac{3{,}60}{1{,}50} = 2{,}4$, dus $2{,}4\,l = l + 2{,}8$ en $l = \eh{2{,}0}{m}$
+      uitwerking: |-
+        De lamp, de voet van de paal en het einde van de schaduw vormen een grote driehoek. Fien en haar schaduw $l$ vormen een kleine, met dezelfde hoeken. De lamp hangt 2,4 keer zo hoog als Fien groot is, dus $2{,}8 + l = 2{,}4\,l$. Dan is $1{,}4\,l = 2{,}8$ en $l = 2{,}0$, in meter.
+    - opgave: |-
+        Fien stapt verder, tot op \eh{4,2}{m} van de paal. Hoe lang is haar schaduw daar?
+      antwoord: |-
+        \eh{3,0}{m}
+      nakijken: {getal: 3, tol: 0.1, eenheid: m}
+      fouten:
+        - antwoord: "2"
+          uitleg: "De straal langs haar hoofd loopt nu minder steil, dus de schaduw wordt langer."
+      uitwerking: |-
+        Nu is $4{,}2 + l = 2{,}4\,l$, dus $1{,}4\,l = 4{,}2$ en $l = 3{,}0$, in meter. Verder van de lamp is haar schaduw langer. Op een scherm evenwijdig met het voorwerp is dat net andersom. Maar hier is de grond het scherm, en die ligt niet evenwijdig met Fien.
+    - opgave: |-
+        Overdag schijnt de zon. Fiens schaduw is dan \eh{2,5}{m} lang. Hoe lang is die van de lantaarnpaal?
+      antwoord: |-
+        \eh{6,0}{m}
+      nakijken: {getal: 6, tol: 0.1, eenheid: m}
+      fouten:
+        - antwoord: "2.5"
+          uitleg: "De zonnestralen zijn evenwijdig, maar de paal is hoger dan Fien. Vergelijk de twee driehoeken."
+      uitwerking: |-
+        De zonnestralen zijn evenwijdig, dus ze maken overal dezelfde hoek met de grond. De paal met zijn schaduw en Fien met haar schaduw vormen gelijkvormige driehoeken. De paal is 2,4 keer zo hoog: $2{,}4 \cdot \eh{2{,}5}{m} = \eh{6{,}0}{m}$.
+
+- id: h1-o11
+  soort: opdracht
+  niveau: 2
+  sectie: 3
+  thema: |-
+    harde en zachte schaduw op een foto
+  tags: [halfschaduw, fotografie, uitleggen]
+  figuur:
+    code: |-
+      \tekening{6.4cm}{h1-foto}
+  opgave: |-
+    Een fotograaf maakt twee foto's van dezelfde vaas. Bij de ene is een kleine flitser de lamp, bij de andere een groot ledpaneel. Alle afstanden zijn gelijk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke foto maakte ze met het grote paneel? Hoe zie je dat?
+      antwoord: |-
+        foto (b): de rand van de schaduw is wazig
+      nakijken: {keuze: {opties: [foto (a), foto (b)], juist: 1}}
+      uitwerking: |-
+        Foto (b). Een brede lamp geeft een brede halfschaduw: de schaduw gaat dan geleidelijk over in licht. Bij de kleine flitser is de halfschaduw zo smal dat de rand scherp lijkt.
+    - opgave: |-
+        Ze wil met het paneel toch een scherpere schaduw. Noem twee dingen die ze kan verplaatsen, en zeg naar waar.
+      antwoord: |-
+        het paneel verder van de vaas, of de vaas dichter bij de muur
+      uitwerking: |-
+        Zet het paneel verder: dan liggen de randstralen langs de rand van de vaas dichter bij elkaar. Of zet de vaas dichter bij de muur: dan hebben die stralen minder plaats om uit elkaar te gaan. In beide gevallen wordt de halfschaduw smaller.
+
+- id: h1-o12
+  soort: opdracht
+  niveau: 2
+  sectie: 3
+  thema: |-
+    twee verduisteringen in één maand
+  tags: [zonsverduistering, maansverduistering, sterrenkunde]
+  # NASA: https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html en .../LEdecade/LEdecade2021.html
+  opgave: |-
+    Op 12 augustus 2026 was er een zonsverduistering, en op 28 augustus 2026 een gedeeltelijke maansverduistering (bron: NASA).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Maak voor elke dag een schets van bovenaf met de zon, de aarde en de maan.
+      antwoord: |-
+        12 augustus: zon, maan, aarde op één lijn; 28 augustus: zon, aarde, maan op één lijn
+      uitwerking: |-
+        Bij een zonsverduistering staat de maan aan de kant van de zon, bij een maansverduistering aan de andere kant van de aarde.
+        \figuren{\begin{tikzpicture}[font=\scriptsize]
+          % niet op schaal, van bovenaf
+          \foreach \y/\m/\t in {0/-1.4/{12 augustus: zonsverduistering},-1.3/1.4/{28 augustus: maansverduistering}}{
+            \draw[hulplijn] (-5,\y) -- (2,\y);
+            \filldraw[draw=inkt,line width=.8pt,fill=lampkleur] (-5,\y) circle (.42);\node at (-5,\y) {zon};
+            \filldraw[draw=inkt,line width=.8pt,fill=blue!14!white] (0,\y) circle (.26);\node at (0,\y-.46) {aarde};
+            \filldraw[draw=inkt,line width=.8pt,fill=black!25!white] (\m,\y) circle (.1);\node at (\m,\y-.46) {maan};
+            \node[right] at (2.3,\y) {\t};}
+        \end{tikzpicture}}
+    - opgave: |-
+        Waarom zat er ongeveer een halve maand tussen de twee?
+      antwoord: |-
+        de maan moest een half rondje maken
+      uitwerking: |-
+        De maan draait in ongeveer een maand rond de aarde. Van tussen de zon en de aarde naar de andere kant van de aarde is een half rondje, dus ongeveer een halve maand. Hier waren het iets meer dan twee weken.
+    - opgave: |-
+        Tijdens de zonsverduistering was het nacht in Australië. Kon je ze daar zien? En wie kon de maansverduistering zien?
+      antwoord: |-
+        nee, 's nachts zie je de zon niet; de maansverduistering was te zien overal waar de maan aan de hemel stond
+      uitwerking: |-
+        Nee. De schaduw van de maan valt op de kant van de aarde die naar de zon gekeerd is, dus waar het dag is. Bij een maansverduistering valt de schaduw op de maan zelf. Iedereen die de maan ziet, ziet dat.
+
+- id: h1-o13
+  soort: opdracht
+  niveau: 2
+  sectie: 3
+  thema: |-
+    halvemaan
+  tags: [maanfasen, "fout: fasen door de schaduw van de aarde", uitleggen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \foreach \y in {-.6,0,.6,1.2,1.8} \draw[straal=.6] (-2.8,\y) -- (-1.8,\y);
+        \draw[hulplijn] (0,0) circle (1.6);
+        \filldraw[draw=inkt,line width=.8pt,fill=blue!14!white] (0,0) circle (.35);\node at (0,-.55) {aarde};
+        \filldraw[draw=inkt,line width=.8pt,fill=white] (0,1.6) circle (.2);\node at (.6,1.75) {maan};
+        \node at (-2.3,-1) {zonlicht};
+        \path (0,-1.65) -- (1.7,0);
+      \end{tikzpicture}
+  opgave: |-
+    Ilyas ziet een halvemaan. ``De donkere helft ligt in de schaduw van de aarde'', zegt hij. De figuur toont de aarde en de maan op dat moment, van bovenaf en niet op schaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem de figuur over. Kleur de helft van de maan die geen zonlicht krijgt, en teken de schaduw van de aarde.
+      antwoord: |-
+        de rechterhelft van de maan is donker; de schaduw van de aarde ligt rechts van de aarde
+      uitwerking: |-
+        Het zonlicht komt van links. De rechterkant van de aarde en die van de maan zijn dus donker. De schaduw van de aarde ligt achter de aarde, rechts.
+        \figuren{\begin{tikzpicture}[font=\scriptsize]
+          \foreach \y in {-.6,0,.6,1.2,1.8} \draw[straal=.6] (-2.8,\y) -- (-1.8,\y);
+          \fill[kernkleur!75!white] (0,-.35) rectangle (2.1,.35);
+          \draw[hulplijn] (0,0) circle (1.6);
+          \filldraw[draw=inkt,line width=.8pt,fill=blue!14!white] (0,0) circle (.35);
+          \begin{scope}\clip (0,-.4) rectangle (.4,.4);\filldraw[draw=inkt,line width=.8pt,fill=kernkleur] (0,0) circle (.35);\end{scope}
+          \halvemaan{0}{1.6}{.2}
+          \node at (0,-.55) {aarde};\node at (.6,1.75) {maan};\node at (-2.3,-1) {zonlicht};\node[right] at (2.1,0) {schaduw van de aarde};
+        \end{tikzpicture}}
+    - opgave: |-
+        Leg aan Ilyas uit waarom hij zich vergist.
+      antwoord: |-
+        de schaduw van de aarde komt niet in de buurt van de maan; je ziet de verlichte helft van opzij
+      uitwerking: |-
+        De maan staat boven in de figuur, ver naast de schaduw van de aarde. De donkere helft is gewoon de kant die van de zon weg wijst. Vanaf de aarde zie je de maan van onderuit de figuur: links licht, rechts donker. Dat is een halvemaan.
+
+- id: h1-o14
+  soort: opdracht
+  niveau: 2
+  sectie: 2
+  thema: |-
+    lasers in een film
+  tags: [lichtstraal, "fout: licht van opzij zien", uitleggen]
+  opgave: |-
+    In een film sluipt een dief door een donkere gang vol laserstralen. Je ziet ze als felle lijnen kriskras door de zuivere lucht.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Kun je die lijnen in het echt zien? Verklaar.
+      antwoord: |-
+        nee: het licht gaat voorbij en komt niet in je oog
+      nakijken: {waar: false}
+      uitwerking: |-
+        Nee. Je ziet alleen licht dat in je oog komt. In zuivere lucht is er bijna niets dat het licht van de laser naar jou stuurt. Je ziet hoogstens een felle stip op de muur waar de straal eindigt.
+    - opgave: |-
+        In een andere film blaast de dief eerst poeder door de gang. Waarom is dat slim?
+      antwoord: |-
+        de korreltjes worden verlicht en sturen licht naar je oog: zo zie je waar de stralen lopen
+      uitwerking: |-
+        Het is hetzelfde als met mist op een podium: je ziet niet het licht zelf, maar de korreltjes die in het licht zitten.
+
+- id: h1-o15
+  soort: opdracht
+  niveau: 3
+  sectie: 3
+  thema: |-
+    de kernschaduw van de maan
+  tags: [kernschaduw, gelijkvormige driehoeken, zonsverduistering, sterrenkunde]
+  # NASA: zon 2 x 695 700 km op 149,6 miljoen km; maan 2 x 1737,4 km; van 0,3633 tot 0,4055 miljoen km (gemiddeld perigeum en apogeum)
+  opgave: |-
+    De kernschaduw van de maan eindigt in een punt $T$. De zon is 400 keer zo breed als de maan. Bij een zonsverduistering is de afstand van de zon tot de maan gemiddeld \mbox{\eh{1,492 \cdot 10^8}{km}} (uit gegevens van NASA).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Maak een schets (niet op schaal) met de zon, de maan, twee randstralen en $T$. Welke twee driehoeken zijn gelijkvormig?
+      antwoord: |-
+        de driehoeken met top $T$: een met de zon als basis en een met de maan
+      uitwerking: |-
+        De driehoeken hebben de hoek in $T$ gemeen, en de zon en de maan staan evenwijdig.
+        \figuren{\begin{tikzpicture}[font=\scriptsize]
+          \fill[bundelkleur] (0,1.2) -- (8,0) -- (0,-1.2) -- cycle;\fill[kernkleur!75!white] (6,.3) -- (8,0) -- (6,-.3) -- cycle;
+          \draw[straal=.4] (0,1.2) -- (8,0);\draw[straal=.4] (0,-1.2) -- (8,0);
+          \draw[line width=3pt,lampkleur!80!orange] (0,-1.2) -- (0,1.2);\draw[voorwerp] (6,-.3) -- (6,.3);
+          \node[left] at (0,0) {zon};\node[above] at (6,.35) {maan};\node[right] at (8,0) {$T$};
+          \draw[maat] (6,-.7) -- (8,-.7) node[midway,below] {$L$};\draw[maat] (0,-1.5) -- (6,-1.5) node[midway,below] {\eh{1,492 \cdot 10^8}{km}};
+        \end{tikzpicture}}
+    - opgave: |-
+        Hoe lang is de kernschaduw, van de maan tot $T$?
+      antwoord: |-
+        \eh{3,74 \cdot 10^5}{km}
+      nakijken: {getal: 374000, tol: 500, eenheid: km}
+      fouten:
+        - antwoord: "373000"
+          uitleg: "Je deelde door 400. Maar 400 keer L is de afstand van de zon tot T, en 1,492 · 10^8 km gaat maar tot de maan. Dat is 399 keer L."
+      uitwerking: |-
+        Noem de lengte $L$. De zon is 400 keer zo breed als de maan, dus ze staat 400 keer zo ver van $T$: op $400L$. Van de zon tot de maan is het dan $400L - L = 399L$. Dus $L = \dfrac{\eh{1{,}492 \cdot 10^8}{km}}{399} = \eh{3{,}74 \cdot 10^5}{km}$.
+    - opgave: |-
+        De maan staat soms op \eh{3,63 \cdot 10^5}{km} van de aarde en soms op \eh{4,06 \cdot 10^5}{km} (bron: NASA). Haalt de kernschaduw de aarde in beide gevallen? Wat zie je van de zon als dat niet zo is?
+      antwoord: |-
+        op \eh{3,63 \cdot 10^5}{km} wel: de zon is helemaal bedekt; op \eh{4,06 \cdot 10^5}{km} niet: er blijft een ring van de zon over
+      uitwerking: |-
+        De kernschaduw is \eh{3,74 \cdot 10^5}{km} lang. Is de afstand kleiner, dan haalt ze de aarde en is de verduistering totaal. Is de afstand groter, dan eindigt ze voor de aarde. Van daaruit is de maan te klein om de zon te bedekken, en zie je errond een ring. Dat heet een \textit{ringvormige} verduistering.
+
+- id: h1-o16
+  soort: opdracht
+  niveau: 3
+  sectie: 3
+  thema: |-
+    twee straatlantaarns
+  tags: [schaduw, gelijkvormige driehoeken, straatverlichting, redeneren]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.25,font=\scriptsize]
+        \draw[vloer] (-1,0) -- (25,0);
+        \foreach \x in {0,24}{\draw[inkt,line width=1.2pt] (\x,0) -- (\x,6);\lampje{\x}{6}}
+        \draw[voorwerp] (9,0) -- (9,1.5);\node[above] at (9,1.5) {Daan};
+        \draw[maat] (0,-1) -- (9,-1) node[midway,below] {\eh{9,0}{m}};\draw[maat] (0,-3.4) -- (24,-3.4) node[midway,below] {\eh{24}{m}};
+      \end{tikzpicture}
+  opgave: |-
+    Twee straatlantaarns staan \eh{24}{m} uit elkaar. Hun lampen hangen \eh{6,0}{m} hoog. Daan is \eh{1,50}{m} groot en staat tussen de twee, op de lijn die ze verbindt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hij staat op \eh{9,0}{m} van de linkse lantaarn. Hoe lang is elk van zijn twee schaduwen?
+      antwoord: |-
+        \eh{3,0}{m} door de linkse lamp en \eh{5,0}{m} door de rechtse
+      nakijken: {getallen: [3, 5], volgorde: vrij}
+      uitwerking: |-
+        Noem een schaduw $l$ en de afstand tot de lantaarn $a$. De lantaarn is $6{,}0 : 1{,}50 = 4$ keer zo hoog als Daan. Dus is $a + l = 4l$, of $a = 3l$: elke schaduw is een derde van de afstand tot de lantaarn. Links is $a = 9{,}0$ en $l = 3{,}0$. Rechts is $a = 24 - 9{,}0 = 15$ en $l = 5{,}0$, alles in meter.
+    - opgave: |-
+        Daan wandelt naar de andere lantaarn. Toon aan dat de som van de twee lengtes altijd gelijk blijft.
+      antwoord: |-
+        samen zijn ze een derde van de afstand tussen de lantaarns: altijd \eh{8,0}{m}
+      nakijken: {getal: 8, eenheid: m}
+      uitwerking: |-
+        Noem de afstanden tot de lantaarns $a$ en $b$. De schaduwen zijn samen\par\smallskip $\dfrac{a}{3} + \dfrac{b}{3} = \dfrac{a + b}{3}$.\par\smallskip Hij staat tussen de lantaarns, dus $a + b = 24$, waar hij ook is. De som is altijd $24 : 3 = 8{,}0$. De ene schaduw wordt langer, de andere evenveel korter.
+
+- id: h1-o17
+  soort: opdracht
+  niveau: 3
+  sectie: 3
+  thema: |-
+    een eigen proef
+  tags: [halfschaduw, onderzoeken]
+  opgave: |-
+    ``Een lamp die twee keer zo breed is, geeft een halfschaduw die twee keer zo breed is.'' Bedenk een proef om dat na te gaan. Schrijf op wat je nodig hebt, wat je verandert, wat je gelijk houdt en wat je meet. Hoe zie je aan je metingen of de uitspraak klopt?
+  antwoord: |-
+    eigen proef; bv.\ een lamp achter bakpapier met openingen van 2, 4, 6 en 8~cm, en telkens de breedte van de halfschaduw meten
+  uitwerking: |-
+    Mogelijke proef: span bakpapier voor een ledlamp en kleef er karton voor met een opening van 2~cm breed. (Neem geen halogeen- of gloeilamp: daar kan het bakpapier vuur vatten.) Zet een stuk karton van minstens 10~cm breed op 30~cm van die opening en een scherm op 60~cm. Meet de breedte van de halfschaduw aan één kant. Herhaal met openingen van 4, 6 en 8~cm. Je verandert alleen de breedte van de lamp; de afstanden en het karton blijven gelijk. Deel telkens de breedte van de halfschaduw door de breedte van de opening. Krijg je bijna altijd hetzelfde getal, dan klopt de uitspraak. Met gelijkvormige driehoeken verwacht je hier 1, want het scherm staat even ver achter het karton als de lamp ervoor. De grens van een halfschaduw is moeilijk te zien. Kijk daarom vanaf de plaats van het scherm terug: waar je de opening net helemaal ziet, begint de halfschaduw, en waar je ze net niet meer ziet, de kernschaduw. Laat twee mensen meten en neem het gemiddelde.
+
+- id: h1-o18
+  soort: opdracht
+  niveau: 3
+  sectie: 3
+  thema: |-
+    zonnetjes onder een boom
+  tags: [stralenmodel, gelijkvormige driehoeken, zonsverduistering, veiligheid]
+  # NASA: zon 2 x 695 700 km op gemiddeld 149,6 miljoen km. Veilig kijken met een gaatje: https://science.nasa.gov/eclipses/safety/
+  opgave: |-
+    Onder een boom vol bladeren liggen op een zonnige dag ronde lichtvlekken op de grond. Tijdens een gedeeltelijke zonsverduistering zijn het allemaal kleine sikkels. Het licht komt door kleine gaatjes tussen de bladeren.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Teken de zon, een gaatje als punt $G$ en de grond, met de stralen van de linker- en de rechterrand van de zon door $G$. Waarom heeft de vlek de vorm van de zon, en niet die van het gaatje?
+      antwoord: |-
+        van elk punt van de zon gaat een straal door $G$ naar een eigen plaats op de grond; samen tekenen die plaatsen de zon na, omgekeerd
+      uitwerking: |-
+        Het gaatje is zo klein als een punt. Van elk punt van de zon gaat dus maar één straal door $G$, en die maakt op de grond een eigen stipje. Al die stipjes samen hebben de vorm van de zon. De stralen kruisen elkaar in $G$: de vlek staat omgekeerd. Ontbreekt er een stuk van de zon, dan ontbreekt het ook in de vlek. Bij een groot gat lukt dat niet: dan heeft de vlek de vorm van het gat.
+        \figuren{\begin{tikzpicture}[font=\scriptsize]
+          \fill[bundelkleur] (-1,2.4) -- (1,2.4) -- (0,0) -- cycle;\fill[bundelkleur] (0,0) -- (-.6,-1.44) -- (.6,-1.44) -- cycle;
+          \draw[straal=.3] (-1,2.4) -- (.6,-1.44);\draw[straal=.3] (1,2.4) -- (-.6,-1.44);
+          \draw[line width=3pt,lampkleur!80!orange] (-1,2.4) -- (1,2.4);\draw[voorwerp] (-1.8,0) -- (-.06,0) (.06,0) -- (1.8,0);\draw[scherm] (-1.8,-1.44) -- (1.8,-1.44);
+          \node[above] at (0,2.45) {zon};\node[right] at (.1,.2) {$G$};\node[right] at (1.8,0) {bladeren};\node[right] at (1.8,-1.44) {grond};
+        \end{tikzpicture}}
+    - opgave: |-
+        De zon is \eh{1,391 \cdot 10^6}{km} breed en staat gemiddeld op \eh{1,496 \cdot 10^8}{km} (bron: NASA). Van het gaatje tot de grond legt het licht \eh{4,0}{m} af. Hoeveel centimeter breed is de vlek bij een volle zon?
+      antwoord: |-
+        \eh{3,7}{cm}
+      nakijken: {getal: 3.7, tol: 0.06, eenheid: cm}
+      uitwerking: |-
+        De twee driehoeken met top $G$ zijn gelijkvormig: $\dfrac{x}{\eh{4{,}0}{m}} = \dfrac{1{,}391 \cdot 10^6}{1{,}496 \cdot 10^8} = 0{,}00930$.\par\smallskip Dan is $x = 0{,}00930 \cdot \eh{4{,}0}{m} = \eh{0{,}037}{m}$, of 3,7~cm.
+    - opgave: |-
+        Hoe kun je op die manier een verduistering bekijken zonder naar de zon te kijken?
+      antwoord: |-
+        met een gaatje van 1 à 2~mm in een stuk karton: sta met je rug naar de zon, en kijk naar haar beeld op een blad papier, 1 à 2~m verder; kijk nooit door het gaatje
+      uitwerking: |-
+        Je kijkt naar het papier, nooit naar de zon, en ook niet door het gaatje. Op \eh{1,0}{m} van het karton is het beeld van de zon 9,3~mm breed, op \eh{2,0}{m} 19~mm. Het gaatje moet veel kleiner zijn dan dat beeld.
+
+- id: h1-t1
+  soort: test
+  niveau: 1
+  sectie: 1
+  thema: |-
+    weg van het licht
+  tags: [lichtbron, verlicht voorwerp]
+  opgave: |-
+    Het is nacht. Je leest de uren op een bord bij een bushalte, onder een lamp. Welke weg volgt het licht? Is het bord een lichtbron?
+  antwoord: |-
+    van de lamp naar het bord en dan naar je oog; het bord is een verlicht voorwerp, geen lichtbron
+  uitwerking: |-
+    Het licht gaat van de lamp naar het bord, en dan naar je oog. Gaat de lamp uit, dan zie je het bord niet meer. Het maakt dus zelf geen licht: het is een verlicht voorwerp.
+
+- id: h1-t2
+  soort: test
+  niveau: 1
+  sectie: 1
+  thema: |-
+    lichtsnelheid
+  tags: [lichtsnelheid, machten van 10]
+  # NASA, kleinste afstand 54,6 miljoen km: https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html
+  opgave: |-
+    De planeet Mars kan ons tot op \eh{5,46 \cdot 10^{10}}{m} naderen (bron: NASA). Hoe lang is het licht dan onderweg van Mars naar ons?
+  antwoord: |-
+    \eh{182}{s}, of ongeveer 3~minuten
+  nakijken: {getal: 182, tol: 1, eenheid: s}
+  uitwerking: |-
+    $t = \dfrac{d}{c} = \dfrac{\eh{5{,}46 \cdot 10^{10}}{m}}{\eh{3{,}00 \cdot 10^8}{m/s}} = \eh{182}{s}$, ongeveer 3 minuten.
+
+- id: h1-t3
+  soort: test
+  niveau: 1
+  sectie: 2
+  thema: |-
+    een bundel door een opening
+  tags: [lichtbundel, tekenen op schaal]
+  opgave: |-
+    Een klein lampje staat 3,0~cm voor een opening van 2,0~cm hoog. Een scherm staat op 9,0~cm van het lampje. Teken dat op ware grootte. Welke soort bundel komt er door de opening, en hoe hoog is de lichtvlek op het scherm?
+  antwoord: |-
+    een uiteenlopende bundel; de vlek is 6,0~cm hoog
+  nakijken: {getal: 6, tol: 0.2, eenheid: cm}
+  uitwerking: |-
+    Trek vanuit het lampje de twee stralen langs de randen van de opening tot op het scherm. Ze gaan uit elkaar: een uiteenlopende bundel. De vlek is 6,0~cm hoog. Controle: het scherm staat 3 keer zo ver als de opening, en $3 \cdot 2{,}0 = 6{,}0$. Hier staat de tekening op halve grootte:
+    \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+      \fill[bundelkleur] (0,0) -- (9,3) -- (9,-3) -- cycle;
+      \draw[straal=.6] (0,0) -- (9,3);\draw[straal=.6] (0,0) -- (9,-3);
+      \draw[voorwerp] (3,1) -- (3,3.2) (3,-1) -- (3,-3.2);\draw[scherm] (9,-3.6) -- (9,3.6);\lampje{0}{0}
+      \draw[maat] (9.5,-3) -- (9.5,3) node[midway,right] {6,0~cm};
+    \end{tikzpicture}}
+
+- id: h1-t4
+  soort: test
+  niveau: 2
+  sectie: 3
+  thema: |-
+    grootte van een schaduw
+  tags: [schaduw, evenredigheid]
+  opgave: |-
+    Een kartonnen vogel van \eh{9,0}{cm} hoog staat op \eh{25}{cm} van een kleine lamp. Het doek hangt \eh{75}{cm} achter de vogel. Hoe hoog is de schaduw?
+  antwoord: |-
+    \eh{36}{cm}
+  nakijken: {getal: 36, eenheid: cm}
+  fouten:
+    - antwoord: "27"
+      uitleg: "Je gebruikte 75 cm, de afstand van de vogel tot het doek. Meet beide afstanden vanaf de lamp: het doek hangt op 100 cm."
+  uitwerking: |-
+    Het doek hangt op $25 + 75 = 100$~cm van de lamp. $h_\mathrm{s} = \eh{9{,}0}{cm} \cdot \dfrac{100}{25} = \eh{36}{cm}$.
+
+- id: h1-t5
+  soort: test
+  niveau: 2
+  sectie: 3
+  thema: |-
+    kernschaduw en halfschaduw
+  tags: [kernschaduw, halfschaduw, tekenen op schaal]
+  opgave: |-
+    Een lamp van 3,0~cm hoog staat op 4,0~cm van een stuk karton van 2,0~cm hoog, met hun midden even hoog. Het scherm staat op 8,0~cm van de lamp. Teken op ware grootte. Hoe hoog is de kernschaduw, en hoe hoog is de halfschaduw erboven?
+  antwoord: |-
+    kernschaduw 1,0~cm, halfschaduw 3,0~cm
+  nakijken: {getallen: [1, 3], tol: 0.2}
+  uitwerking: |-
+    Tussen de twee stralen die elkaar niet kruisen, ligt de kernschaduw: 1,0~cm. De twee gekruiste stralen geven de grens van de halfschaduw: 3,0~cm hoog. De lamp is hier hoger dan het karton. Daarom wordt de kernschaduw achter het karton smaller, net als bij de zon en de maan. Hier staat de tekening op halve grootte:
+    \figuren{\begin{tikzpicture}[scale=.5,font=\scriptsize]
+      \fill[halfkleur!55!white] (4,1) -- (8,3.5) -- (8,-3.5) -- (4,-1) -- cycle;
+      \fill[kernkleur!75!white] (4,1) -- (8,.5) -- (8,-.5) -- (4,-1) -- cycle;
+      \draw[straal=.25] (0,1.5) -- (8,.5);\draw[straal=.25] (0,-1.5) -- (8,-.5);\draw[straal=.25] (0,-1.5) -- (8,3.5);\draw[straal=.25] (0,1.5) -- (8,-3.5);
+      \bredelamp{0}{-1.5}{1.5}\draw[voorwerp] (4,-1) -- (4,1);\draw[scherm] (8,-3.9) -- (8,3.9);
+      \draw[maat] (8.5,-.5) -- (8.5,.5) node[midway,right] {1,0~cm};\draw[maat] (8.5,.5) -- (8.5,3.5) node[midway,right] {3,0~cm};
+    \end{tikzpicture}}
+
+- id: h1-t6
+  soort: test
+  niveau: 2
+  sectie: 3
+  thema: |-
+    de verduistering van 2027
+  tags: [zonsverduistering, kernschaduw, halfschaduw, veiligheid]
+  # NASA, 2 aug 2027 totaal in Spanje: https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html . België: eigen berekening uit de
+  # elementen van NASA (https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2027Aug02Tgoogle.html): 53 % van de middellijn in Ukkel.
+  opgave: |-
+    Op 2 augustus 2027 is er een zonsverduistering. In het uiterste zuiden van Spanje is ze totaal (bron: NASA). In België is iets meer dan de helft van de middellijn van de zon bedekt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke schaduw van de maan ligt het zuiden van Spanje dan? En België?
+      antwoord: |-
+        het zuiden van Spanje in de kernschaduw, België in de halfschaduw
+      uitwerking: |-
+        Vanuit de kernschaduw zie je niets van de zon. Vanuit België zie je er nog een stuk van: halfschaduw.
+    - opgave: |-
+        Mag je in België even zonder eclipsbril kijken, als de verduistering het grootst is?
+      antwoord: |-
+        nee, nooit
+      nakijken: {waar: false}
+      uitwerking: |-
+        Nee, nooit. Er blijft altijd een stuk van de zon zichtbaar. Dat is fel genoeg om je ogen blijvend te beschadigen.

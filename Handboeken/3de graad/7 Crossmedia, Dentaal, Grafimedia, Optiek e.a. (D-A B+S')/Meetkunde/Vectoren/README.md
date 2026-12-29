@@ -6,8 +6,8 @@ Cursus voor pakket 7 (D/A B+S', leerplan III-WisS'-da), volgens de [ontwerpregel
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Rekenen met vectoren | `hoofdstukken/01-rekenen-met-vectoren.tex` | LPD 5 (coördinaten, som, verschil, veelvoud, resultante) | eerste versie, nog na te lezen |
-| 2. Norm en componenten | `hoofdstukken/02-norm-en-componenten.tex` | LPD 5 (norm, grootte en richtingshoek, ontbinden, evenwicht) | eerste versie, nog na te lezen |
+| 1. Rekenen met vectoren | `hoofdstukken/01-rekenen-met-vectoren.tex` | LPD 5 (coördinaten, som, verschil, veelvoud, resultante) | tweede versie, nog na te lezen |
+| 2. Norm en componenten | `hoofdstukken/02-norm-en-componenten.tex` | LPD 5 (norm, grootte en richtingshoek, ontbinden, evenwicht) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** etiketten in step and repeat op een drukvel, de krachten van een beugel en een elastiekje op een tand, de decentratie van brillenglazen (hoofdstuk 1); een elastiekje op een hoektand, een rolstoel op een oprit, een bril op de neuspads (hoofdstuk 2). De rest van de contexten komt uit de richtingen van de drie pakketten.
 

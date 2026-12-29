@@ -10,6 +10,10 @@ Fijn dat je meewerkt. Alle leerkrachten en iedereen die wiskunde geeft of leert 
 - **Het leerplan van een ander net koppelen** aan de cursussen.
 - **De website of de tooling verbeteren.**
 
+## Een taakje kiezen
+
+Het werk is verdeeld in taakjes voor één pull request. Vraag het team om een sleutel: je krijgt een bericht met alle uitleg. Kies daarna een taakje op [axiomath.be/#/meewerken](https://axiomath.be/#/meewerken). Het staat dan drie dagen op slot voor de anderen. In Claude Code doet de skill `taak-doen` de rest, tot en met het indienen.
+
 ## Spelregels
 
 1. **Alleen eigen werk.** Neem geen opgaven, teksten, figuren of voorbeelden over uit bestaande handboeken, ook niet met andere getallen. Dat geldt ook voor je eigen werk dat al ergens anders gepubliceerd is, tenzij je zelf de rechten hebt.

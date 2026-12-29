@@ -84,6 +84,17 @@ def _gedeelde_opties(oef):
     return eerste if eerste and all(_opties(d) == eerste for d in delen) else None
 
 
+def _lange_keuzes(opties):
+    """Lange keuzes staan elk op een eigen regel."""
+    return sum(len(str(o)) for o in opties) > 90 or max(len(str(o)) for o in opties) > 40
+
+
+def regels_gedeelde_keuzes(oef):
+    """Hoeveel regels de gedeelde keuzes onder de opgave innemen, voor de schatting van de hoogte in oefenbundel.py."""
+    opties = _gedeelde_opties(oef)
+    return 0 if not opties else len(opties) if _lange_keuzes(opties) else 1
+
+
 def _keuzes(stuk, opties=None):
     """De keuzes van een meerkeuzevraag (nakijken: keuze: opties), achter de opgave: (A) ... (B) ...
     Zo staan ze maar op één plaats: het boek toont ze, online worden het knoppen. Tussen twee keuzes mag de regel breken."""
@@ -91,7 +102,7 @@ def _keuzes(stuk, opties=None):
     if not opties:
         return ""
     stukken = [rf"({chr(65 + i)})~{optie}" for i, optie in enumerate(opties)]
-    if sum(len(str(o)) for o in opties) > 90 or max(len(str(o)) for o in opties) > 40:
+    if _lange_keuzes(opties):
         return r"\par\nobreak\smallskip " + r"\par\nobreak ".join(stukken)   # lange keuzes: elk op een eigen regel
     # tussen twee keuzes: breken mag, en dan vult rekbare ruimte (fill) de regel, zodat de tolerantie geen rol speelt
     tussen = r"\hspace{1em plus 1fill}\penalty0\hspace{0pt plus -1fill}\hspace{.5em}"

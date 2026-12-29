@@ -6,9 +6,9 @@ Cursus voor pakket 6 (D/A B+S, leerplan III-WisS-da), volgens de [ontwerpregels]
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 7-9 | eerste versie, nog na te lezen |
-| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7 en 9 | eerste versie, nog na te lezen |
-| 3. Logaritmische schalen | `hoofdstukken/04-logaritmische-schaal.tex` | LPD 7 en 10 | eerste versie, nog na te lezen |
+| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 7-9 | tweede versie, nog na te lezen |
+| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7 en 9 | tweede versie, nog na te lezen |
+| 3. Logaritmische schalen | `hoofdstukken/04-logaritmische-schaal.tex` | LPD 7 en 10 | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** het ontladen van een condensator, de wet van Moore (hoofdstuk 1); de zelfontlading van een loodaccu, de lichtstroom en levensduur van een led (L70) (hoofdstuk 2); de demping van een kabel in dB, de carbonatatie van beton, geluid en afstand (hoofdstuk 3). De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 

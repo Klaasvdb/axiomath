@@ -6,9 +6,9 @@ Handboek voor pakket 6 (D/A Basis, dubbele finaliteit) van de 2de graad, leerpla
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Gegevens voorstellen | `hoofdstukken/01-gegevens-voorstellen.tex` | LPD 22 (en 23 voor de mediaan en de kwartielen) | eerste versie, nog na te lezen |
-| 2. Centrum- en spreidingsmaten | `hoofdstukken/02-centrum-en-spreiding.tex` | LPD 23 | eerste versie, nog na te lezen |
-| 3. Gegevens analyseren | `hoofdstukken/03-analyseren.tex` | LPD 24 | eerste versie, nog na te lezen |
+| 1. Gegevens voorstellen | `hoofdstukken/01-gegevens-voorstellen.tex` | LPD 22 (en 23 voor de mediaan en de kwartielen) | tweede versie, nog na te lezen |
+| 2. Centrum- en spreidingsmaten | `hoofdstukken/02-centrum-en-spreiding.tex` | LPD 23 | tweede versie, nog na te lezen |
+| 3. Gegevens analyseren | `hoofdstukken/03-analyseren.tex` | LPD 24 | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: frequentietabel, klassen, staaf-, cirkel- en lijndiagram, histogram, boxplot (H1); gemiddelde, mediaan, variatiebreedte, interkwartielafstand (H2); symmetrisch en scheef, uitschieters, groepen vergelijken, misleidende grafieken (H3). Anders dan in pakket 1: geen cumulatieve frequentie, geen gemiddelde bij klassen, de modus in één zin, en de standaardafwijking alleen als Extra met het rekenblad, zonder formule. Extra: tellen, rekenen en tekenen met een rekenblad, en kiezen welk diagram past. Eigen problemen: veertig wachttijden in een broodjeszaak (H1), burgers portioneren met de hand of met een portioneertang (H2) en de reclame van een bezorgdienst met een as die bij 24 begint (H3).
 

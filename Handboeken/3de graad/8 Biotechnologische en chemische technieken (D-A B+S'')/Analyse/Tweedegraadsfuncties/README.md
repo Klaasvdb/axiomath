@@ -6,8 +6,8 @@ Cursus voor pakket 8 (D/A B+S'', leerplan III-WisS''-da), volgens de [ontwerpreg
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. De parabool in topvorm | `hoofdstukken/01-parabool-topvorm.tex` | LPD 13 | eerste versie, nog na te lezen |
-| 2. Kenmerken en vergelijkingen | `hoofdstukken/02-kenmerken-vergelijkingen.tex` | LPD 14 en 15, met een Extra over $ax^2 + bx + c$ en de discriminant (voor GO! leerstof) | eerste versie, nog na te lezen |
+| 1. De parabool in topvorm | `hoofdstukken/01-parabool-topvorm.tex` | LPD 13 | tweede versie, nog na te lezen |
+| 2. Kenmerken en vergelijkingen | `hoofdstukken/02-kenmerken-vergelijkingen.tex` | LPD 14 en 15, met een Extra over $ax^2 + bx + c$ en de discriminant (voor GO! leerstof) | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** een labocentrifuge, een tweede-ordereactie, de valbuis, een tank die leegloopt, de pH van een enzym, de stroming in een buis. De rest van de contexten komt uit de richtingen van beide pakketten.
 

@@ -6,8 +6,8 @@ Cursus voor pakket 7 (D/A B+S', leerplan III-WisS'-da), volgens de [ontwerpregel
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 13 | eerste versie, nog na te lezen |
-| 2. Boomdiagrammen | `hoofdstukken/02-boomdiagrammen.tex` | LPD 13 | eerste versie, nog na te lezen |
+| 1. Kans | `hoofdstukken/01-kans.tex` | LPD 13 | tweede versie, nog na te lezen |
+| 2. Boomdiagrammen | `hoofdstukken/02-boomdiagrammen.tex` | LPD 13 | tweede versie, nog na te lezen |
 
 Kansen komen uit even waarschijnlijke uitkomsten (Laplace, met een rooster of een tabel), uit relatieve frequenties (met de wet van de grote aantallen en een simulatie op een rekenblad of in GeoGebra) en uit een boomdiagram (productregel, somregel voor paden, rekenen met aantallen, *minstens één*, in serie en parallel). De rekenregels staan in woorden, zonder bewijs; geen combinaties, geen formele voorwaardelijke kans. Pakket 7 krijgt de Extra over tellen zonder herhaling en kruistabellen (sectie 2.3 in pakket 6 en 8) niet.
 

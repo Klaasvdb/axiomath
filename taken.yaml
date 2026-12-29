@@ -1,0 +1,782 @@
+# De taakjes van het Werkplan: klein genoeg voor één medewerker met zijn eigen Claude, en voor één pull request.
+# Op axiomath.be kiest een medewerker er een (#/meewerken, of feedback.py taken); de server zet er dan zijn slot op.
+# Wie een taakje heeft en of het klaar is, staat alleen op de server, niet hier.
+#
+# Website/leerkrachten/taken.py maakt hier de lijst van (server/app/taken.json; maak.py doet dat mee):
+#   id          kort en vast: verander het nooit, want het slot en de stand hangen eraan
+#   plan        de sleutel van het punt in het Werkplan: "groep / titel" uit TODO.md (zonder [Ingmar]), of "eigen:<nr>"
+#               voor een TODO die op de site geschreven is
+#   titel       {cursus}, {hoofdstuk}, {graad} worden ingevuld; zo ook in tekst, met {map} en {bestand}
+#   per         hoofdstuk of cursus: één taakje per hoofdstuk of per cursus. Zonder per: één taakje. Een hoofdstuk dat in
+#               geen enkel handboek staat, krijgt geen taakje
+#   graad       2 of 3 (zonder: beide)
+#   status      alleen cursussen met een handboek in dit stadium (voortgang.yaml). Gaat een cursus verder, dan vallen
+#               haar taakjes vanzelf weg
+#   cursussen / behalve   alleen deze cursussen, of alle behalve deze
+#   pakketten   alleen cursussen met een van deze pakketten (nummers binnen de graad)
+#   bundel      true: alleen hoofdstukken met een bestand in oefenbundel/
+
+- id: extra
+  plan: "eigen:5"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: 15 extra oefeningen"
+  per: hoofdstuk
+  bundel: true
+  tekst: |
+    Schrijf 15 nieuwe oefeningen voor de oefeningendatabank, in `{map}/oefenbundel/{bestand}.yaml`. Het handboek zelf verandert niet.
+
+    - Volg *Oefenbundel schrijven* in de skill `handboek-hoofdstuk`, met `tags` en `nakijken` waar dat kan.
+    - Kijk eerst wat er al staat: voeg soorten vragen, contexten en niveaus toe die ontbreken, geen herhaling met andere getallen.
+    - Bestaande oefeningen en hun ids blijven zoals ze zijn.
+    - Reken elk antwoord na met een script (SymPy of Python).
+    - Klaar als `python Opmaak/controleer-bank.py "{cursus}"` 0 fouten geeft.
+
+- id: derde
+  plan: "Handboeken maken / 2de graad: alle 72 handboeken (18 onderwerpen)"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: derde versie"
+  per: hoofdstuk
+  graad: 2
+  status: tweede-versie
+  tekst: &derde |
+    Breng dit hoofdstuk van de tweede naar de derde versie: klaar om door leerkrachten te laten nalezen. De bron: `{map}/hoofdstukken/{bestand}.tex` en `{map}/oefeningen/{bestand}.yaml`.
+
+    - Haal eerst alle feedback op: `feedback.py haal "{cursus}" --status alles` en `feedback.py logboek "{cursus}"`. Maak niets ongedaan wat verwerkt is.
+    - Lees het hoofdstuk als een leerling die het voor het eerst ziet: waar mist een stap, een woord uitleg, een figuur? Verbeter dat, volgens `Ontwerp/ontwerpregels.md`.
+    - Los op wat Claude zelf kan oplossen uit "Na te kijken" in `{map}/README.md`, als die er is (alleen voor dit hoofdstuk).
+    - Reken elk voorbeeld en elk antwoord opnieuw na, los van wat er staat.
+    - Bouw elk pakket waarin het hoofdstuk staat en bekijk de pagina's echt.
+    - Laat `voortgang.yaml` staan: het team zet de status als alle hoofdstukken klaar zijn.
+
+- id: derde
+  plan: "Handboeken afwerken (3de graad)"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: derde versie"
+  per: hoofdstuk
+  graad: 3
+  status: tweede-versie
+  tekst: *derde
+
+- id: tweede
+  plan: "Handboeken afwerken (3de graad)"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: tweede versie"
+  per: hoofdstuk
+  graad: 3
+  status: eerste-versie
+  behalve: ["Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: &tweede |
+    Breng dit hoofdstuk van de eerste naar de tweede versie. De bron: `{map}/hoofdstukken/{bestand}.tex` en `{map}/oefeningen/{bestand}.yaml`.
+
+    - Loop het hoofdstuk na tegen `Ontwerp/ontwerpregels.md` en verbeter wat er niet aan voldoet.
+    - Bekijk elke figuur op de pagina: klopt ze, is ze leesbaar?
+    - Reken elk voorbeeld en elk antwoord na met een script.
+    - Zoek feiten, jaartallen en wetten op en zet de bron in de pull request. Vind je geen bron, meld dat dan.
+    - Bouw elk pakket waarin het hoofdstuk staat en bekijk de pagina's echt.
+    - Laat `voortgang.yaml` staan: het team zet de status als alle hoofdstukken klaar zijn.
+
+- id: tweede
+  plan: "Kernvaardigheden toevoegen per jaar"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: tweede versie"
+  per: hoofdstuk
+  status: eerste-versie
+  cursussen: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar", "Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: *tweede
+
+- id: tweede
+  plan: "Handboeken maken / Arbeidsmarktfinaliteit (A): één handboek, op aanvraag"
+  titel: "{cursus} ({graad}de graad), {hoofdstuk}: tweede versie"
+  per: hoofdstuk
+  status: eerste-versie
+  cursussen: ["Wiskunde in de praktijk"]
+  tekst: *tweede
+
+- id: sector2
+  plan: "Handboeken maken / Dubbele finaliteit (D/A): 45 handboeken (14 onderwerpen)"
+  titel: "{cursus} ({graad}de graad D/A): contexten uit de sector"
+  per: cursus
+  graad: 2
+  pakketten: [6, 7]
+  behalve: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar"]
+  tekst: &sector |
+    Het team vraagt voor D/A mooie, concrete toepassingen die echt gebruikt worden in de sector. Kijk de contexten van de D/A-pakketten na in `{map}/`.
+
+    - Dit taakje raakt alle hoofdstukken van de cursus. Kijk eerst met `feedback.py taken "{cursus}" --alles` of iemand anders aan een hoofdstuk ervan werkt, en spreek dan af.
+    - Maak een lijst van alle contexten voor D/A (theorie, voorbeelden, opdrachten, praktijkopdracht). Komt dit zo voor in het beroep? Kloppen de maten, prijzen en normen?
+    - Zoek voor elk getal uit de praktijk een bron en zet die in de pull request.
+    - Vervang wat gekunsteld is, hoogstens tien contexten, met eigen opgaven. Reken alles na.
+    - De pakketten van de doorstroom veranderen niet (`\alleenvoor`, `pakketten:`).
+
+- id: sector3
+  plan: "Handboeken maken / Dubbele finaliteit (D/A): 45 handboeken (14 onderwerpen)"
+  titel: "{cursus} ({graad}de graad D/A): contexten uit de sector"
+  per: cursus
+  graad: 3
+  pakketten: [5, 6, 7, 8]
+  behalve: ["Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: *sector
+
+- id: lessen
+  plan: "Studiewijzers"
+  titel: "{cursus} ({graad}de graad): opdrachten bij de juiste les"
+  per: cursus
+  # Kernvaardigheden en de uitbreidingen van pakket 4 krijgen geen lessen in de studiewijzers
+  behalve: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar", "Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar",
+            "Affiene en projectieve meetkunde", "Differentiaalvergelijkingen", "Eigenwaarden en eigenvectoren",
+            "Financiële algebra", "Groepentheorie", "Integratiemethodes", "Iteraties en fractalen", "Kansverdelingen",
+            "Krommen en meetkundige plaatsen", "Lineair programmeren", "Lineaire regressie", "Multivariate statistiek",
+            "Numerieke methodes", "Oppervlakken", "Predicatenlogica", "Reeksen", "Vectorruimten"]
+  tekst: |
+    De studiewijzers koppelen de Opdrachten automatisch aan de lessen. Kijk dat na voor deze cursus.
+
+    - Maak de studiewijzers met `python Studiewijzers/maak-studiewijzers.py` (zie `Studiewijzers/README.md`).
+    - Ga per hoofdstuk na of elke Opdracht pas komt nadat de leerstof gezien is.
+    - Zet wat verkeerd staat in de pull request, met een voorstel. Pas alleen aan wat de README laat aanpassen.
+
+- id: koepel-wiskundeplan
+  plan: "Koepels"
+  titel: "Servicedocument 6 uur (KOV) naast pakket 4 leggen"
+  tekst: |
+    Leg het servicedocument "Wiskundeplan" van KOV voor 6 uur (de link staat in `Ontwerp/koepels.md`, *Nog na te gaan*) naast de handboeken van pakket 4 in de 3de graad.
+
+    - Maak een tabel in `Ontwerp/koepels.md`: wat het document noemt, waar het bij ons staat, wat ontbreekt.
+    - Neem geen tekst uit het document over: verwijs naar de nummers.
+
+- id: koepel-go-da-versies
+  plan: "Koepels"
+  titel: "GO! D/A: zijn er nieuwe versies van de tien leerplannen?"
+  tekst: |
+    Tien leerplannen D/A van de 3de graad gaven een 404 en zijn gelezen via het Internet Archive (`Ontwerp/koepels.md`, *Nog na te gaan*).
+
+    - Zoek op pro.g-o.be of er nieuwe versies zijn en vergelijk de doelen wiskunde. De versies "wijzigingen" vragen een GO!-login: heb je die niet, meld dan welke je niet kon lezen.
+    - Werk `Ontwerp/koepels.md` bij, met de links en de datum.
+
+- id: koepel-go-richtingen
+  plan: "Koepels"
+  titel: "Richtingen die alleen GO! heeft in koepels.yaml"
+  tekst: |
+    Elektronicatechnieken (3de graad), en Binnenvaarttechnieken en Maritieme technieken dek en motoren (2de en 3de graad) staan nog niet in `Handboeken/koepels.yaml`.
+
+    - Zoek het leerplan, de uren en de clusters wiskunde op, met de bron.
+    - Voeg ze toe zoals de andere richtingen van GO! D/A, en werk `Ontwerp/koepels.md` bij.
+
+- id: koepel-a-uren
+  plan: "Studiewijzers"
+  titel: "GO! A-finaliteit: 4 graaduren in koepels.yaml"
+  tekst: |
+    Voor de A-finaliteit van GO! staat in `Handboeken/koepels.yaml` nog "volgens de lessentabel van de richting". De lessentabel 2A geeft 4 graaduren (nagegaan op 22 dec 2026).
+
+    - Zet er `graaduren: 4` en kijk na of de studiewijzers en de site er goed mee omgaan.
+
+- id: afgeleiden-opmaak
+  plan: "Na de feedback op Tweedegraadsfuncties (20 nov 2026)"
+  titel: "Afgeleiden: twee plekken in de opmaak"
+  tekst: |
+    In Afgeleiden pakket 3 (H3) blijft onderaan een pagina een kwart leeg omdat voorbeeld 2 doorschuift. In pakket 2 staan de nieuwe schetsen bovenaan de pagina, na hun inleiding.
+
+    - Los beide op in `Handboeken/3de graad/cursussen/Afgeleiden/`, zonder de andere pakketten slechter te maken.
+    - Zet een beeld van de pagina's voor en na in de pull request.
+
+- id: test-klassen
+  plan: "Klasomgeving en leerlinggegevens (plan, 26 nov 2026)"
+  titel: "Browsertest voor de klassen"
+  tekst: |
+    `Website/leerkrachten/test/browser.py` kent *Mijn klassen* en de klaslink nog niet.
+
+    - Voeg een doorloop toe: een klas maken, het rek vullen, de link openen zonder account, een datum in de toekomst toont een slotje.
+    - Wijzig de site zelf niet: vind je een fout, meld ze in de pull request.
+
+# Extra studiemateriaal, Fysica en Chemie (24 dec 2026). Van elke soort eerst een proef: de taakjes voor de andere
+# cursussen komen erbij als de proef goedgekeurd is.
+
+- id: lesstarters-proef
+  plan: "Extra studiemateriaal"
+  titel: "Lesstarters: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Er ligt een voorbeeld in `Studiemateriaal/voorbeelden/` (`lesstarters.tex`), bij hoofdstuk 2 van Functies. Vertrek daarvan, verbeter wat beter kan en laat het door een leerkracht bekijken voor je verder werkt.
+
+    Een lesstarter is één scherm met vier korte vragen voor de eerste vijf minuten van de les, zonder boek: één uit de vorige les, één van een week geleden, één van een maand geleden en één over voorkennis die vandaag nodig is. Op het tweede scherm staan de antwoorden.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/lesstarters/`, met een README, één YAML-bron en een script dat er een PDF van maakt (liggend, 16:9, leesbaar achteraan in de klas, in de stijl van `Opmaak/opmaak.tex`).
+    - Volg de lessen van `Studiewijzers/lestijden.yaml` en de jaarverdeling: een vraag gaat nooit over leerstof die nog niet gezien is.
+    - Verwijs waar het kan met het `id` naar een oefening uit de bank (lees eerst `Handboeken/2de graad/cursussen/Functies/`); schrijf anders een eigen vraag. Elke vraag is in ongeveer een minuut op te lossen.
+    - Maak de lesstarters voor alle lessen van Functies, pakket 4. Reken elk antwoord na.
+    - Bekijk elke pagina echt, en zet een paar beelden in de pull request.
+
+- id: instaptest-proef
+  plan: "Extra studiemateriaal"
+  titel: "Instaptest en herhaalbladen: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Er ligt een voorbeeld in `Studiemateriaal/voorbeelden/` (`instaptest.tex`), bij hoofdstuk 2 van Functies. Vertrek daarvan, verbeter wat beter kan en laat het door een leerkracht bekijken voor je verder werkt.
+
+    Een instaptest toont vóór een hoofdstuk welke voorkennis ontbreekt: acht vragen, een kwartier, geen punten. Bij elke vraag hoort een herhaalblad.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/instaptesten/`, met een README, een YAML-bron en een script voor de PDF's (test, antwoorden, herhaalbladen).
+    - Maak voor elk van de vier hoofdstukken van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4) één test over de voorkennis, niet over de nieuwe leerstof. De Start van het hoofdstuk toont welke voorkennis nodig is.
+    - De antwoorden hebben een tabel zoals *Fout? Herhaal*: welke fout, welk herhaalblad.
+    - Een herhaalblad is één bladzijde: de kern in enkele regels, een uitgewerkt voorbeeld, zes oefeningen van makkelijk naar gewoon, en de antwoorden omgekeerd onderaan. Hoofdstukken delen een herhaalblad waar dat kan.
+    - Eigen opgaven, elk antwoord nagerekend, elke pagina bekeken.
+
+- id: online-test-site
+  plan: "Extra studiemateriaal"
+  titel: "Online oefenen (test): de oefenpagina uitproberen en verbeteren"
+  tekst: |
+    De oefenpagina voor Natuurwetenschappen (2de graad, KOV, pakket 5) staat in `Studiemateriaal/online-oefenen/`: vijf cursussen, met uitleg na een fout, een tweede poging en een reeks door elkaar. Zie de README daar.
+
+    - Laat enkele leerlingen er een kwartier mee werken, zonder uitleg. Schrijf op waar ze vastlopen, zonder namen.
+    - Verbeter wat daaruit blijkt. Kijk ook na of een toetsenbord en een voorleesprogramma ermee kunnen werken.
+    - De vragen met een figuur staan er nog niet in: zet ze erbij, met de figuren uit `figuren-cache/` zoals `Website/maak-site.py` doet.
+    - Geen login, geen gegevens naar een server, geen externe scripts, geen punten of badges.
+    - Test met `test-oefenen.js`. Niet uitrollen: dat doet het team.
+
+- id: online-fouten
+  plan: "Extra studiemateriaal"
+  titel: "{cursus}, {hoofdstuk}: uitleg bij typische fouten (online test)"
+  per: hoofdstuk
+  graad: 2
+  bundel: true
+  cursussen: ["Reële getallen", "Eerstegraadsvergelijkingen", "Functies", "Stelsels", "Driehoeksmeting"]
+  tekst: |
+    Voor de online test bij Natuurwetenschappen (2de graad, pakket 5): een leerling die een typische fout maakt, krijgt meteen uitleg die bij die fout past. De bron: `{map}/oefeningen/{bestand}.yaml` en `{map}/oefenbundel/{bestand}.yaml`.
+
+    - Het voorbeeld is Functies, hoofdstuk 2 (oefenbundel): 47 deelvragen hebben daar al uitleg. Kijk naar de toon en de lengte. Dat hoofdstuk zelf moet je alleen nalezen.
+    - Voeg het veld `fouten` toe bij minstens dertig deelvragen met `nakijken` die pakket 5 ziet, verspreid over het hoofdstuk. Het schema staat in *Oefeningenbank voor online* in `Ontwerp/ontwerpregels.md`.
+    - Vertrek van echte denkfouten (een teken vergeten, bewerkingen omgekeerd, grootheden verwisseld) en bereken met een script welk fout antwoord daaruit komt. Geen willekeurige foute getallen.
+    - De uitleg is één of twee zinnen: wat er waarschijnlijk misliep en wat de leerling opnieuw bekijkt. Verklap het antwoord niet.
+    - Een fout antwoord mag nooit gelijk zijn aan het juiste, ook niet binnen `tol`.
+    - Opgaven, antwoorden en ids blijven zoals ze zijn. Klaar als `python Opmaak/controleer-bank.py "{cursus}"` 0 fouten geeft.
+
+- id: denkvragen-proef
+  plan: "Extra studiemateriaal"
+  titel: "Denkvragen met A/B/C/D-kaartjes: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Er ligt een voorbeeld in `Studiemateriaal/voorbeelden/` (`denkvragen.tex`), bij hoofdstuk 2 van Functies. Vertrek daarvan, verbeter wat beter kan en laat het door een leerkracht bekijken voor je verder werkt.
+
+    Een denkvraag is een meerkeuzevraag over één begrip, waarbij elk fout antwoord een andere denkfout verraadt. De klas steekt tegelijk een kaartje op, en de leerkracht ziet in een minuut wat ze denkt.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/denkvragen/`: een README, een YAML-bron en een script voor drie PDF's: de vragen om te projecteren (één per scherm), een blad met A/B/C/D-kaartjes om af te drukken, en de leerkrachtenversie.
+    - Gebruik voor de vragen de velden van de bank (`nakijken: keuze`, `fouten`), zodat ze later ook online kunnen.
+    - Maak per hoofdstuk van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4) acht vragen: vier antwoorden, precies één juist, weinig rekenwerk, waar het kan met een grafiek.
+    - De leerkrachtenversie zegt per fout antwoord welke denkfout erachter zit en wat je dan doet: een tegenvoorbeeld, een tekening of een vervolgvraag.
+    - Kijk na dat je niet door een foute redenering toch bij het juiste antwoord uitkomt.
+
+- id: afbouw-proef
+  plan: "Extra studiemateriaal"
+  titel: "Afbouwbladen: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Er ligt een voorbeeld in `Studiemateriaal/voorbeelden/` (`afbouwblad.tex`), bij hoofdstuk 2 van Functies. Vertrek daarvan, verbeter wat beter kan en laat het door een leerkracht bekijken voor je verder werkt.
+
+    Een afbouwblad helpt wie vastloopt bij een werkwijze: van een volledig voorbeeld naar zelf doen.
+
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/afbouwbladen/`, met een README, een bron per blad en een script voor de PDF's.
+    - Eén blad is hoogstens twee bladzijden over één werkwijze: een volledig uitgewerkt voorbeeld, een tweede waarin de laatste stap ontbreekt, een derde waarin meer stappen ontbreken, en dan drie oefeningen zonder hulp. De antwoorden staan apart.
+    - De stappen heten en staan zoals in het handboek. De opgaven lijken op elkaar, zodat alleen de hulp verdwijnt.
+    - Maak de bladen voor de belangrijkste werkwijzen van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4), twee of drie per hoofdstuk.
+    - Laat genoeg plaats om te schrijven. Reken alles na en bekijk elke pagina.
+
+- id: toetsen-proef
+  plan: "Extra studiemateriaal"
+  titel: "Toetsen in twee reeksen: het formaat en een proef op Functies (2de graad)"
+  tekst: |
+    Er is een voorbeeld bij hoofdstuk 2 van Functies, maar niet in de repo: een beheerder ziet het op axiomath.be (*Beheer → Nieuw studiemateriaal*). Vraag het team ernaar en vertrek daarvan.
+
+    Twee gelijkwaardige toetsen (A en B) per hoofdstuk, met een verbetersleutel en een foutenanalyse waarmee de leerling na de toets verder werkt.
+
+    - **Toetsen horen niet in de publieke repo**: leerlingen zouden ze vinden. Zet in de pull request alleen het formaat, het script en een kort voorbeeld met opgaven die geen toets worden. Vraag het team vóór je begint waar de echte toetsen komen, en hoe je ze bezorgt.
+    - Leg het formaat vast in een nieuwe map `Studiemateriaal/toetsen/`, met een README.
+    - Maak een toets A en B voor hoofdstuk 1 en 2 van Functies (`Handboeken/2de graad/cursussen/Functies/`, pakket 4), voor één lesuur. Vraag per vraag hetzelfde doel en dezelfde moeilijkheid in A en B, met andere getallen en contexten.
+    - Zet er een tabel bij: per vraag het leerplandoel (alleen het nummer), de punten en het soort vraag (kennen, toepassen, inzicht).
+    - De verbetersleutel geeft punten per stap en zegt wat je doet met een rekenfout die doorloopt.
+    - De foutenanalyse is één bladzijde voor de leerling: waar verloor ik punten, wat voor fout was het, en welke oefeningen uit het boek maak ik nu opnieuw.
+
+- id: fysica-indeling
+  plan: "Fysica"
+  titel: "Fysica: indeling voor de andere richtingen en de 3de graad"
+  tekst: |
+    Voor **Natuurwetenschappen, 2de graad** staat de indeling al in `Fysica/README.md` (goedgekeurd op 24 dec 2026); die handboeken zijn elk een eigen taakje. Zoek uit wat er nodig is voor de andere richtingen van de 2de graad en voor de 3de graad, en vul de README aan op dezelfde manier.
+
+    - Zoek de geldende leerplannen van KOV en GO! per finaliteit en graad, met de versie, de link en de datum waarop je ze las. Kijk ook na welke richtingen fysica als apart vak hebben en welke het samen met andere wetenschappen krijgen.
+    - Toon per richting welke handboeken van Natuurwetenschappen bruikbaar zijn, wat weg kan en wat ontbreekt. Noem de nummers van de leerplandoelen; neem geen leerplantekst over.
+    - Toon de wiskunde die een hoofdstuk nodig heeft, en of die op dat moment al gezien is.
+    - Zet bij twijfel een vraag voor het team, met jouw voorstel. Nog geen hoofdstukken schrijven.
+
+- id: chemie-indeling
+  plan: "Chemie"
+  titel: "Chemie: indeling voor de andere richtingen en de 3de graad"
+  tekst: |
+    Voor **Natuurwetenschappen, 2de graad** staat de indeling al in `Chemie/README.md` (goedgekeurd op 24 dec 2026); die handboeken worden geschreven. Zoek uit wat er nodig is voor de andere richtingen van de 2de graad en voor de 3de graad, en vul de README aan op dezelfde manier.
+
+    - Zoek de geldende leerplannen van KOV en GO! per finaliteit en graad, met de versie, de link en de datum waarop je ze las. Kijk ook na welke richtingen chemie als apart vak hebben en welke het samen met andere wetenschappen krijgen.
+    - Toon per richting welke handboeken van Natuurwetenschappen bruikbaar zijn, wat weg kan en wat ontbreekt. Noem de nummers van de leerplandoelen; neem geen leerplantekst over.
+    - Toon de wiskunde die een hoofdstuk nodig heeft, en of die op dat moment al gezien is.
+    - Zet bij twijfel een vraag voor het team, met jouw voorstel. Nog geen hoofdstukken schrijven.
+
+- id: voorkant-fysica-chemie
+  plan: "Fysica"
+  titel: "Fysica en Chemie: een voorstel voor de voorkanten"
+  tekst: |
+    Hoe moeten de voorkanten van de handboeken fysica en chemie eruitzien? Dat ligt nog **niet** vast: stel maar iets voor. Eén goed idee met een schets is genoeg, je hoeft niet alles uit te werken. Dien je je voorstel in, dan mag ook een volgende medewerker er een doen. Het team kiest daarna.
+
+    - Bekijk eerst de voorkanten van wiskunde (`Ontwerp/voorkanten/README.md`): een kunstwerk bovenaan, een gekleurde band met titel en gegevens, en een motief uit de leerstof. De voorkant van *Krachten* (`Fysica/2de graad/Krachten/`) is voorlopig.
+    - Stel voor **wat er bovenaan staat**: een schilderij zoals bij wiskunde, een eigen tekening in onze tekenstijl, een oude wetenschappelijke prent, of iets anders. Zeg waarom.
+    - Stel een **kleur per vak** voor, zodat je fysica, chemie en wiskunde in een boekenkast meteen uit elkaar houdt, en toch ziet dat ze bij elkaar horen. De band van wiskunde is bordeaux in de 2de graad en petrol in de 3de.
+    - Werk je idee uit voor **twee handboeken**, één van fysica en één van chemie (de titels staan in `Fysica/README.md` en `Chemie/README.md`). Een schets mag; een PDF of PNG in `Ontwerp/voorkanten/voorstellen/<jouw idee>/` is beter. Noem de map naar het idee, niet naar jezelf.
+    - Alleen eigen werk of publiek domein, met de bron en de licentie erbij. Geen beeldgenerator, geen herkenbare personen van nu, geen schoolnamen.
+    - Kijk na of de titel leesbaar blijft op de grootte van een postzegel en in grijs.
+    - Pas `voorkant.tex` en de voorkanten van wiskunde niet aan.
+
+# De handboeken fysica voor Natuurwetenschappen, 2de graad: één taakje per boek (24 dec 2026).
+
+- id: fysica-boek-krachten-vervolg
+  plan: "Fysica"
+  titel: "Handboek Fysica: Krachten (3de jaar, hoofdstuk 2 en 3)"
+  tekst: |
+    Schrijf hoofdstuk 2 en 3 van het handboek **Krachten** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). Hoofdstuk 1 bestaat al: ga verder in dezelfde map, `Fysica/2de graad/Krachten/`, in dezelfde stijl.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 2 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Hoofdstuk 2 geeft zwaartekracht, veerkracht en normaalkracht hun formule. Laat massa en gewicht goed uit elkaar: zelfde voorwerp op aarde en op de maan.
+    - De veerconstante komt uit een grafiek van metingen. De veerproef in `Studiemateriaal/proeven/` is een vertrekpunt.
+    - Hoofdstuk 3 blijft bij het verband tussen de resulterende kracht en de verandering van beweging. Denkfout: "er is een kracht nodig om te blijven bewegen".
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-meten-en-bewegen
+  plan: "Fysica"
+  titel: "Handboek Fysica: Meten en bewegen (3de jaar, 4 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Meten en bewegen** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). De map: `Fysica/2de graad/Meten en bewegen/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Dit is het eerste boek van het jaar: machten van 10 zijn net gezien, formules omvormen nog niet. Begin de eenparige beweging met recht evenredig uit de 1ste graad.
+    - De formule met een beginplaats komt pas achteraan in hoofdstuk 3 (eerstegraadsfuncties volgen in week 8-9).
+    - Laat leerlingen zelf meten en hun meetfout inschatten. Denkfout bij de grafieken: een *x(t)*-grafiek is geen tekening van de weg.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-druk-en-drijven
+  plan: "Fysica"
+  titel: "Handboek Fysica: Druk en drijven (3de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Druk en drijven** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). De map: `Fysica/2de graad/Druk en drijven/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Bouwt op Krachten: gebruik dezelfde notatie en krachten op één lijn. Krachten ontbinden kan nog niet.
+    - Denkfouten: "zware dingen zinken", en "druk in een vloeistof werkt alleen naar beneden". Laat het verschil zien tussen druk en kracht.
+    - Neem actuele, controleerbare voorbeelden met een bron (een schip, een duiker, een luchtballon).
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-licht
+  plan: "Fysica"
+  titel: "Handboek Fysica: Licht (3de jaar, 4 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Licht** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). De map: `Fysica/2de graad/Licht/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Gelijkvormige driehoeken zijn gezien, sinus nog niet: breking blijft kwalitatief. De brekingswet van GO! komt als **Uitbreiding** met een constructie (twee lijnstukken meten en hun verhouding nemen).
+    - Stralengangen zijn TikZ op schaal. De leerling moet ze met een geodriehoek kunnen natekenen en nameten.
+    - Veiligheid: nooit in een laser of in de zon kijken. Zet het bij de proef zelf.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-elektriciteit
+  plan: "Fysica"
+  titel: "Handboek Fysica: Elektriciteit (4de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Elektriciteit** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Fysica/2de graad/Elektriciteit/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Schakelingen teken je met de normsymbolen. Schrijf daarvoor macro's in `notatie.tex` en gebruik ze overal.
+    - Denkfouten: "de stroom wordt opgebruikt in de lamp", en stroom en spanning door elkaar halen.
+    - Proeven alleen met batterijen of een veilige voeding, nooit met het stopcontact. Hoofdstuk 3 legt uit wat een zekering en een verliesstroomschakelaar doen.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-warmte-en-gassen
+  plan: "Fysica"
+  titel: "Handboek Fysica: Warmte en gassen (4de jaar, 4 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Warmte en gassen** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Fysica/2de graad/Warmte en gassen/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Temperatuur en warmte zijn twee dingen: begin met een proef die dat verschil toont. Denkfout: "de temperatuur stijgt tijdens het koken".
+    - De mol komt uit het handboek chemie Rekenen met stoffen (gezien vanaf week 7). Herhaal ze kort, leg ze niet opnieuw uit.
+    - Stofwaarden zoals soortelijke warmtecapaciteit krijgen een bron, en komen uit één tabel achteraan in het boek.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-arbeid-en-energie
+  plan: "Fysica"
+  titel: "Handboek Fysica: Arbeid en energie (4de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Arbeid en energie** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Fysica/2de graad/Arbeid en energie/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Hoofdstuk 1 is de energiebalans: energie verdwijnt niet, ze wordt omgezet. Teken energiestromen op schaal.
+    - Cosinus is gezien (week 9-10): arbeid met een schuine kracht kan dus.
+    - Kies toestellen uit het dagelijks leven, met echte vermogens en rendementen en een bron.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-boek-evenwicht
+  plan: "Fysica"
+  titel: "Handboek Fysica: Evenwicht (4de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Evenwicht** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Fysica/2de graad/Evenwicht/`.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Bouwt op Krachten (3de jaar) en op Vectoren, sinus en cosinus van wiskunde: gebruik dezelfde notatie als het wiskundehandboek Vectoren.
+    - Los elke krachtenbalans op twee manieren op: met een tekening op schaal en met een berekening. Zo kijkt de leerling zichzelf na.
+    - De hellingproef in `Studiemateriaal/proeven/` is een vertrekpunt. Denkfout bij de hefboom: alleen naar de kracht kijken en niet naar de arm.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+# Vervolg op pull request #70 (25 dec 2026): die schreef het eerste deel van deze vier boeken.
+
+- id: fysica-krachten-h3
+  plan: "Fysica"
+  titel: "Handboek Fysica: Krachten (3de jaar, hoofdstuk 3)"
+  tekst: |
+    Schrijf hoofdstuk 3 (*Kracht en verandering van beweging*) van het handboek **Krachten** voor Natuurwetenschappen, 2de graad doorstroom. Wat ervoor komt, bestaat al: ga verder in `Fysica/2de graad/Krachten/`, in dezelfde stijl.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Blijf bij het verband tussen de resulterende kracht en de verandering van beweging. Alleen eigen werk.
+    - Denkfout: "er is een kracht nodig om te blijven bewegen".
+    - Beslis met het team of de derde wet van Newton hier met haar naam komt: in hoofdstuk 2 staat ze alleen in woorden.
+    - Zet elk nieuw hoofdstuk in `handboek.tex`: dan toont axiomath.be/fysica het na de volgende uitrol.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-meten-h2-4
+  plan: "Fysica"
+  titel: "Handboek Fysica: Meten en bewegen (3de jaar, hoofdstuk 2 tot 4)"
+  tekst: |
+    Schrijf hoofdstuk 2, 3 en 4 van het handboek **Meten en bewegen** voor Natuurwetenschappen, 2de graad doorstroom. Wat ervoor komt, bestaat al: ga verder in `Fysica/2de graad/Meten en bewegen/`, in dezelfde stijl.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Dien elk hoofdstuk apart in, en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Formules omvormen is nog niet gezien: begin de eenparige beweging met recht evenredig uit de 1ste graad. De formule met een beginplaats komt pas achteraan in hoofdstuk 3.
+    - Denkfout bij de grafieken: een *x(t)*-grafiek is geen tekening van de weg.
+    - Gebruik de afspraken over meetfouten en beduidende cijfers van hoofdstuk 1.
+    - Zet elk nieuw hoofdstuk in `handboek.tex`: dan toont axiomath.be/fysica het na de volgende uitrol.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-druk-h2-3
+  plan: "Fysica"
+  titel: "Handboek Fysica: Druk en drijven (3de jaar, hoofdstuk 2 en 3)"
+  tekst: |
+    Schrijf hoofdstuk 2 en 3 van het handboek **Druk en drijven** voor Natuurwetenschappen, 2de graad doorstroom. Wat ervoor komt, bestaat al: ga verder in `Fysica/2de graad/Druk en drijven/`, in dezelfde stijl.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Dien elk hoofdstuk apart in, en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Krachten ontbinden kan nog niet: werk met krachten op één lijn.
+    - Denkfouten: "druk in een vloeistof werkt alleen naar beneden" en "zware dingen zinken".
+    - Neem actuele, controleerbare voorbeelden met een bron (een schip, een duiker, een luchtballon).
+    - Zet elk nieuw hoofdstuk in `handboek.tex`: dan toont axiomath.be/fysica het na de volgende uitrol.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-licht-h2-4
+  plan: "Fysica"
+  titel: "Handboek Fysica: Licht (3de jaar, hoofdstuk 2 tot 4)"
+  tekst: |
+    Schrijf hoofdstuk 2, 3 en 4 van het handboek **Licht** voor Natuurwetenschappen, 2de graad doorstroom. Wat ervoor komt, bestaat al: ga verder in `Fysica/2de graad/Licht/`, in dezelfde stijl.
+
+    - Volg *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. De hoofdstukken, de leerplandoelen en de lestijden staan in `Fysica/README.md`.
+    - Dien elk hoofdstuk apart in, en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Sinus is nog niet gezien: breking blijft kwalitatief. De brekingswet van GO! komt als **Uitbreiding** met een constructie (twee lijnstukken meten en hun verhouding nemen).
+    - Stralengangen zijn TikZ op schaal: de leerling kan ze natekenen en nameten.
+    - Veiligheid: nooit in een laser of in de zon kijken. Zet het bij de proef zelf.
+    - Zet elk nieuw hoofdstuk in `handboek.tex`: dan toont axiomath.be/fysica het na de volgende uitrol.
+    - Een leerkracht fysica leest de leerstof, de proeven en de veiligheid na: schrijf in de pull request waar je twijfelt.
+
+- id: fysica-nalezen
+  plan: "Fysica"
+  titel: "Fysica nalezen, voor een leerkracht fysica: de vijf hoofdstukken die online staan"
+  tekst: |
+    **Voor een leerkracht fysica.** Op [axiomath.be/fysica](https://axiomath.be/fysica) staan vijf hoofdstukken en hun proeven, als eerste versie. Geen leerkracht fysica las ze al na.
+
+    - Lees Meten en bewegen 1, Krachten 1 en 2, Druk en drijven 1 en Licht 1, liefst in de leerkrachtenversie: daar staan de klasproeven met materiaal en veiligheid.
+    - Klopt de fysica, past het niveau bij het 3de jaar, en zijn de klasproeven veilig en haalbaar? De klasproeven zijn nog niet uitgevoerd.
+    - Doe ook de proeven online.
+    - Beantwoord de vragen aan een leerkracht fysica in [pull request #70](https://github.com/Klaasvdb/axiomath/pull/70).
+    - Geef je opmerkingen met de markeerstift in de lezer. Heb je alleen een sleutel, zet ze dan in een pull request, per hoofdstuk en pagina.
+
+# De handboeken chemie voor Natuurwetenschappen, 2de graad: één taakje per boek (25 dec 2026).
+
+- id: chemie-stoffen-h2-3
+  plan: "Chemie"
+  titel: "Handboek Chemie: Stoffen en mengsels (3de jaar, hoofdstuk 2 en 3)"
+  tekst: |
+    Schrijf hoofdstuk 2 en 3 van het handboek **Stoffen en mengsels** voor Natuurwetenschappen, 2de graad doorstroom. Hoofdstuk 1 bestaat al: ga verder in `Chemie/2de graad/Stoffen en mengsels/`, in dezelfde stijl.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Dien elk hoofdstuk apart in, en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Hoofdstuk 2: kies de scheidingstechniek uit het verschil in eigenschap tussen de stoffen, en doe wat kan met stoffen uit de keuken.
+    - Hoofdstuk 3: leerlingen lezen formules, ze stellen ze nog niet op. Dat komt pas in Chemische bindingen.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-reacties
+  plan: "Chemie"
+  titel: "Handboek Chemie: Chemische reacties (3de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Chemische reacties** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). De map: `Chemie/2de graad/Chemische reacties/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - De formules zijn gegeven: leerlingen stellen ze pas op na Chemische bindingen.
+    - Denkfout: een index veranderen om een reactievergelijking in balans te brengen. Toon het verschil tussen index en coëfficiënt met deeltjes.
+    - Energie bij reacties blijft kwalitatief. Rekenen met warmte volgt in fysica, in het 4de jaar.
+    - Maak ook het losse dossier: *waterstof als brandstof*, twee bladzijden, met een bron en een datum per cijfer.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-atoombouw
+  plan: "Chemie"
+  titel: "Handboek Chemie: Atoombouw (3de jaar, 4 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Atoombouw** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). De map: `Chemie/2de graad/Atoombouw/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Lading komt in fysica pas in het 4de jaar: leg zelf kort uit wat aantrekt en afstoot.
+    - Een atoommodel is een model: zeg wat het verklaart en wat niet.
+    - GO! vraagt meer (isotopenmengsels berekenen, elektronenconfiguraties na atoomnummer 18): zet dat onder **Uitbreiding**.
+    - Maak ook het losse dossier: *zeldzame metalen in een smartphone*, twee bladzijden, met een bron en een datum per cijfer.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-bindingen
+  plan: "Chemie"
+  titel: "Handboek Chemie: Chemische bindingen (3de jaar, 4 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Chemische bindingen** voor Natuurwetenschappen, 2de graad doorstroom (3de jaar). De map: `Chemie/2de graad/Chemische bindingen/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Bouwt op Atoombouw: de plaats in het periodiek systeem verklaart de binding.
+    - Denkfout: "keukenzout bestaat uit moleculen". Toon het rooster.
+    - De krachten tussen moleculen (GO!) komen onder **Uitbreiding**.
+    - Maak ook het losse dossier: *batterijen, van lithium naar natrium*, twee bladzijden, met een bron en een datum per cijfer.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-rekenen
+  plan: "Chemie"
+  titel: "Handboek Chemie: Rekenen met stoffen (4de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Rekenen met stoffen** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Chemie/2de graad/Rekenen met stoffen/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Dit boek staat vooraan in het 4de jaar (week 1-6), want fysica heeft de mol nodig vanaf week 7.
+    - Gebruik de vaste stappen voor een vraagstuk uit de ontwerpregels van fysica, en één tabel met atoommassa's achteraan.
+    - Het beperkende reagens (GO!) komt onder **Uitbreiding**.
+    - Maak ook het losse dossier: *CO2 in de lucht: wat betekent ppm?*, twee bladzijden, met een bron en een datum per cijfer.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-stofklassen
+  plan: "Chemie"
+  titel: "Handboek Chemie: Stofklassen (4de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Stofklassen** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Chemie/2de graad/Stofklassen/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Namen volgens IUPAC met alle telwoorden. Romeinse cijfers komen pas in de 3de graad.
+    - Een triviale naam zoals zoutzuur staat erbij als leerlingen hem buiten de les horen.
+    - Alkenen, alkynen, alcoholen en carbonzuren (GO!) komen onder **Uitbreiding**.
+    - Maak ook het losse dossier: *stikstof: één woord, veel stoffen*, twee bladzijden, met een bron en een datum per cijfer.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-water
+  plan: "Chemie"
+  titel: "Handboek Chemie: Water en oplossingen (4de jaar, 3 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Water en oplossingen** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Chemie/2de graad/Water en oplossingen/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Toon oplossen op de drie niveaus: zien, deeltjes, symbolen. Vanaf hier staan de aggregatietoestanden erbij, ook (aq).
+    - Denkfout: "zout verdwijnt als het oplost".
+    - Geleiden: alleen met batterijen of een veilige voeding, nooit met het stopcontact.
+    - Maak ook het losse dossier: *drinkwater uit zee*, twee bladzijden, met een bron en een datum per cijfer.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-boek-reacties-in-water
+  plan: "Chemie"
+  titel: "Handboek Chemie: Reacties in water (4de jaar, 4 hoofdstukken)"
+  tekst: |
+    Schrijf het handboek **Reacties in water** voor Natuurwetenschappen, 2de graad doorstroom (4de jaar). De map: `Chemie/2de graad/Reacties in water/`.
+
+    - Volg `Chemie/ontwerpregels.md`, en de werkwijze *Een handboek schrijven als taakje* in `Fysica/ontwerpregels.md`. Het voorbeeld is `Chemie/2de graad/Stoffen en mengsels/`, hoofdstuk 1. De hoofdstukken, de leerplandoelen en de lestijden staan in `Chemie/README.md`.
+    - Lever eerst hoofdstuk 1 af en laat het team het lezen voor je verder schrijft. Alleen eigen werk.
+    - Bouwt op Rekenen met stoffen, Stofklassen en Water en oplossingen.
+    - De pH gebruikt alleen machten van 10, geen logaritmen.
+    - De proeven met rodekoolsap en met de zuurdere zee in `Studiemateriaal/proeven/` zijn een vertrekpunt.
+    - Maak ook het losse dossier: *de oceaan verzuurt*, met een bron en een datum per cijfer. Een eerste versie staat al bij die proeven.
+    - Een leerkracht chemie kijkt de leerstof en elke proef na, ook de veiligheid: schrijf in de pull request waar je twijfelt.
+
+- id: chemie-nalezen
+  plan: "Chemie"
+  titel: "Chemie nalezen, voor een leerkracht chemie: Stoffen en mengsels, hoofdstuk 1"
+  tekst: |
+    **Voor een leerkracht chemie, en liefst eerst:** hoofdstuk 1 van Stoffen en mengsels staat sinds 25 december 2026 op [axiomath.be/chemie](https://axiomath.be/chemie), maar geen leerkracht chemie keek het al na.
+
+    - Kijk elke proef na, ook de klasproeven in de leerkrachtenversie: de gevarensymbolen, de bescherming, het afval, en of ze haalbaar zijn. Volg *Chemicaliën op school*.
+    - Klopt de chemie, en past het niveau bij het 3de jaar?
+    - Lees ook het dossier over PFAS in kraanwater: kloppen de cijfers met de bronnen, en zijn feiten en meningen gescheiden?
+    - Is iets onveilig, meld het dan meteen aan het team: dan halen we het eerst offline.
+    - Geef je opmerkingen met de markeerstift in de lezer. Heb je alleen een sleutel, zet ze dan in een pull request, per pagina.
+
+# De apps axiomath.be/fysica en axiomath.be/chemie: wat nog ontbreekt (25 dec 2026).
+
+- id: vakken-link
+  plan: "Website en ecosysteem"
+  titel: "Apps fysica en chemie: een link vanaf de site van wiskunde"
+  tekst: |
+    De apps [axiomath.be/fysica](https://axiomath.be/fysica) en [axiomath.be/chemie](https://axiomath.be/chemie) bestaan, maar op de site van wiskunde staat er geen link naartoe.
+
+    - Geef de kop van de wiskundesite dezelfde keuze van het vak als de apps (`vakMerk()` in `Website/leerkrachten/server/public_html/vak.js`). Kijk ook op een gsm: daar is weinig plaats.
+    - Noem fysica en chemie ook op *Over*, en pas de teksten aan die alleen over wiskunde spreken (aanmelden, de aanvraag om een uitnodiging).
+    - Breid `test/test.py` en `test/vakken.js` mee uit. Uitrollen doet het team.
+
+- id: vakken-klassen
+  plan: "Website en ecosysteem"
+  titel: "Apps fysica en chemie: handboeken in Mijn klassen"
+  tekst: |
+    Een leerkracht kan in het rek van een klas alleen handboeken wiskunde zetten. Laat ook fysica en chemie toe.
+
+    - Lees eerst *Klassen* en *Fysica en chemie: eigen apps* in `Website/leerkrachten/README.md`.
+    - Kiezen: `toonKlasBewerk()` in `app.js` kent alleen de boeken van wiskunde. De server aanvaardt een sleutel zoals `fysica/2/Krachten` al (`boek()` in `lib.php`): kijk elke stap na, ook de lezer via een klaslink.
+    - De leerkrachtenversie blijft altijd dicht voor leerlingen, en we bewaren niets nieuws over hen.
+    - Breid `test/test.py` en `test/vakken.js` mee uit. Uitrollen doet het team.
+
+- id: vakken-installeren
+  plan: "Website en ecosysteem"
+  titel: "Apps fysica en chemie: installeren op een echte gsm"
+  tekst: |
+    Zoek uit of leerlingen de apps vlot op hun beginscherm krijgen, naast de app van wiskunde. Dat is nog niet op een toestel getest.
+
+    - Test op een Android-toestel (Chrome) en een iPhone (Safari): eerst zonder de app van wiskunde, dan ermee. Let op de naam, het icoon en of elke app apart opent.
+    - `/fysica/` ligt binnen het bereik van de app van wiskunde (`/`). Daardoor vraagt de browser misschien niet om te installeren: zie [de uitleg op web.dev](https://web.dev/articles/building-multiple-pwas-on-the-same-domain).
+    - Loopt het mis, werk dan een voorstel uit voor een eigen subdomein (fysica.axiomath.be): wat verandert er aan het aanmelden, de links en de uitrol? Bouw het nog niet.
+    - Schrijf je bevindingen in `Website/leerkrachten/README.md`.
+
+- id: vakken-go
+  plan: "Website en ecosysteem"
+  titel: "Fysica en chemie: de leerkrachtenversie en de voorkant voor GO!"
+  tekst: |
+    Wie bij fysica of chemie GO! kiest, krijgt nu de voorkant en de doelnummers van KOV.
+
+    - Doelen: `Opmaak/doelen.py` kent alleen de leerplannen wiskunde. Laat de leerkrachtenversie voor GO! de juiste nummers tonen; ze staan in `Fysica/README.md` en `Chemie/README.md`.
+    - Voorkant: begin pas als het team een voorkant koos (taakje `voorkant-fysica-chemie`). `koepel_omslagen()` in `Website/leerkrachten/maak.py` doet het voor wiskunde.
+    - De PDF's van wiskunde blijven gelijk: vergelijk er een voor en na.
+    - Breid `test/test.py` en `test/vakken.js` mee uit. Uitrollen doet het team.
+
+- id: fysica-controle-bank
+  plan: "Fysica"
+  titel: "Fysica en Chemie: de oefeningenbank ook nakijken op eenheden"
+  tekst: |
+    `Opmaak/controleer-bank.py` zoekt alleen in `Handboeken/`, en kijkt eenheden niet na: een antwoord van 50 cm waar 0,50 m staat, telt online als fout.
+
+    - Laat het script ook `Fysica/` en `Chemie/` vinden. De uitslag voor wiskunde blijft gelijk.
+    - Doe een voorstel hoe een antwoord met een eenheid in de bank staat, en hoe online nakijken gelijke waarden herkent (50 cm = 0,50 m). Laat het team kiezen voor je bestaande oefeningen aanpast.
+    - Schrijf er tests bij, met goede en foute eenheden.
+
+- id: fysica-tekenstijl
+  plan: "Fysica"
+  titel: "Fysica en Chemie: de tekenstijl, met tien voorbeelden"
+  tekst: |
+    **Vertrek van de tekeningen in `Studiemateriaal/proeven/`** (sinds 24 dec 2026, goedgekeurd door het team): `teken.js` heeft al een veer, veerunster, katrol, touw, helling, karretje, gewicht, krachtpijl, bekerglas, reageerbuis, pipet en deeltjes, en `tonelen.js` maakt er opstellingen mee. Vul aan wat ontbreekt en schrijf de stijl op; begin niet opnieuw in TikZ.
+
+    Leg de tekenstijl vast voor Fysica en Chemie. Dit kan meteen, naast stap 1. De stijl: zachte, ingekleurde lijntekeningen die deels echt lijken, maar vooral getekend zijn.
+
+    - Dunne, donkere lijnen met daarbinnen zachte kleuren en een licht verloop dat volume geeft: een oranje blok, een metalen katrol, een lichtgeel hellend vlak, een beige gearceerde rand als muur of plafond. Een witte achtergrond, geen schaduw op de pagina, cursieve letters voor de grootheden, en (a), (b), (c) onder deeltekeningen.
+    - Schrijf een kleine bibliotheek van herbruikbare onderdelen (in SVG, zodat dezelfde tekening in de PDF staat en online kan bewegen). Fysica: blok, bol, katrol, touw, veer, dynamometer, hellend vlak, karretje, krachtpijl. Chemie: beker, erlenmeyer, maatcilinder, buret, brander, deeltjes in drie toestanden.
+    - Maak er tien voorbeelden mee, zes voor fysica en vier voor chemie, op één overzichtsblad.
+    - Kijk na dat ze leesbaar blijven in grijs op een schoolkopie en klein (6 cm breed), en dat kleur nooit de enige aanduiding is.
+    - Alles is eigen werk: teken geen figuur na uit een bestaand handboek, en gebruik geen beeldgenerator.
+    - Zet het in `Ontwerp/tekenstijl/`, met een README. Het team keurt de stijl goed vóór er hoofdstukken komen.
+
+# Punten die vroeger alleen voor Ingmar waren (24 dec 2026: open voor iedereen met een sleutel)
+
+- id: bundel-nalezen
+  plan: "Oefeningenbundels per handboek voorzien"
+  titel: "{cursus} ({graad}de graad): de oefenbundel nalezen"
+  per: cursus
+  behalve: ["Kernvaardigheden 3de jaar", "Kernvaardigheden 4de jaar", "Kernvaardigheden 5de jaar", "Kernvaardigheden 6de jaar"]
+  tekst: |
+    Lees de oefenbundel van deze cursus na: `{map}/oefenbundel/`. Je hoeft geen nieuwe oefeningen te schrijven.
+
+    - Bouw de bundel (zie *De oefenbundel* in `Opmaak/README.md`) en bekijk elke pagina.
+    - Kijk vooral naar de denkopgaven, de redeneringen en de contexten: is de vraag duidelijk, is er maar één juist antwoord, klopt de context?
+    - Kijk na wat in `{map}/README.md` bij de oefenbundel als onzeker staat.
+    - Reken een steekproef van dertig antwoorden na, los van wat er staat. Vind je er een fout, reken dan het hele hoofdstuk na.
+    - Verbeter wat fout is, met behoud van de ids. Klaar als `python Opmaak/controleer-bank.py "{cursus}"` 0 fouten geeft.
+
+- id: formularium-3
+  plan: "eigen:1"
+  titel: "Formularia van het 3de jaar nalezen"
+  tekst: |
+    De eerste versie staat in `Formularia/2de graad/3de jaar.yaml`, met een PDF per pakket (zie `Formularia/README.md`).
+
+    - Maak de formularia van dit jaar en leg elk pakket naast de handboeken: klopt elke formule, en is de notatie dezelfde?
+    - Wees zuinig: wat een leerling uit een schets of een definitie haalt, hoort er niet op. Wat ontbreekt er nog dat je tijdens een toets echt opzoekt?
+    - Verbeter fouten. Zet voorstellen om iets te schrappen of toe te voegen in de pull request: het team beslist.
+
+- id: formularium-4
+  plan: "eigen:1"
+  titel: "Formularia van het 4de jaar nalezen"
+  tekst: |
+    De eerste versie staat in `Formularia/2de graad/4de jaar.yaml`, met een PDF per pakket (zie `Formularia/README.md`).
+
+    - Maak de formularia van dit jaar en leg elk pakket naast de handboeken: klopt elke formule, en is de notatie dezelfde?
+    - Wees zuinig: wat een leerling uit een schets of een definitie haalt, hoort er niet op. Wat ontbreekt er nog dat je tijdens een toets echt opzoekt?
+    - Verbeter fouten. Zet voorstellen om iets te schrappen of toe te voegen in de pull request: het team beslist.
+
+- id: formularium-5
+  plan: "eigen:1"
+  titel: "Formularia van het 5de jaar nalezen"
+  tekst: |
+    De eerste versie staat in `Formularia/3de graad/5de jaar.yaml`, met een PDF per pakket (zie `Formularia/README.md`).
+
+    - Maak de formularia van dit jaar en leg elk pakket naast de handboeken: klopt elke formule, en is de notatie dezelfde?
+    - Wees zuinig: wat een leerling uit een schets of een definitie haalt, hoort er niet op. Wat ontbreekt er nog dat je tijdens een toets echt opzoekt?
+    - Verbeter fouten. Zet voorstellen om iets te schrappen of toe te voegen in de pull request: het team beslist.
+
+- id: formularium-6
+  plan: "eigen:1"
+  titel: "Formularia van het 6de jaar nalezen"
+  tekst: |
+    De eerste versie staat in `Formularia/3de graad/6de jaar.yaml`, met een PDF per pakket (zie `Formularia/README.md`).
+
+    - Maak de formularia van dit jaar en leg elk pakket naast de handboeken: klopt elke formule, en is de notatie dezelfde?
+    - Wees zuinig: wat een leerling uit een schets of een definitie haalt, hoort er niet op. Wat ontbreekt er nog dat je tijdens een toets echt opzoekt?
+    - Verbeter fouten. Zet voorstellen om iets te schrappen of toe te voegen in de pull request: het team beslist.
+
+- id: europese-scholen-nalezen
+  plan: "eigen:3"
+  titel: "Europese Scholen: het onderzoek nakijken en het voorstel uitwerken"
+  tekst: |
+    Het onderzoek staat in `Ontwerp/europese-scholen.md`.
+
+    - Open elke bron onderaan: bestaat ze nog, is er een nieuwere versie, en klopt wat er staat? Zet de datum erbij.
+    - Kijk per onderwerp na of het genoemde handboek de leerstof echt behandelt.
+    - Werk het deel *Voorstel* uit tot een korte lijst van beslissingen voor het team, met je aanbeveling. Bouw nog niets.
+
+- id: tko-nalezen
+  plan: "eigen:2"
+  titel: "Tweedekansonderwijs (TKO): het onderzoek nakijken en het voorstel uitwerken"
+  tekst: |
+    Het onderzoek staat in `Ontwerp/tko.md`.
+
+    - Open elke bron onderaan: bestaat ze nog, is er een nieuwere versie, en klopt wat er staat? Zet de datum erbij.
+    - Kijk per onderwerp na of het genoemde handboek de leerstof echt behandelt.
+    - Werk het deel *Voorstel* uit tot een korte lijst van beslissingen voor het team, met je aanbeveling. Bouw nog niets.
+
+- id: biologie-prenten-gemini
+  plan: "Biologie"
+  titel: "Biologie (voor Thomas): de cel en het lichaam met Gemini"
+  tekst: |
+    **Dit taakje is voor Thomas**, want je hebt een abonnement op Gemini nodig.
+
+    Maak met Gemini een prent van de dierlijke cel en een van het menselijk lichaam, in onze stijl maar realistischer. Alles staat klaar in `Biologie/stijl-gemini.md`: de werkwijze, de stijl en de twee onderwerpen om te plakken, en wat je nakijkt.
+
+    - Geef `cel-blind.png` en `lichaam-blind.png` uit `Biologie/afbeeldingen/` mee als voorbeeld van de stijl. Voeg nooit een figuur uit een handboek of van een website toe.
+    - Geen namen of letters in de prent: die zetten we er zelf bij.
+    - Kijk na of de anatomie klopt: het aantal onderdelen, links en rechts, en of elke buis ergens begint en eindigt.
+    - Bewaar de beste versie van elk als `Biologie/afbeeldingen/cel-gemini.png` en `lichaam-gemini.png`. Zet in `Biologie/README.md` het model, de datum en de volledige opdracht.
+    - Pas `Biologie/stijl-gemini.md` aan met wat beter werkte.
+    - Dit is een proef, en de enige uitzondering op "geen beeldgenerator". Leg in de pull request elke prent naast de onze, met je voorkeur: het team beslist of Gemini mag bij Biologie.

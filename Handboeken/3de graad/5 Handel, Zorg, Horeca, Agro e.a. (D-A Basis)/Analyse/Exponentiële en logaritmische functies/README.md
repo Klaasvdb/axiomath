@@ -6,8 +6,8 @@ Cursus voor pakket 5 (D/A Basis, leerplan III-Wis-da), volgens de [ontwerpregels
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 7-9 | eerste versie, nog na te lezen |
-| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7 en 9 | eerste versie, nog na te lezen |
+| 1. Exponentiële functies | `hoofdstukken/01-exponentiele-functies.tex` | LPD 7-9 | tweede versie, nog na te lezen |
+| 2. Logaritmen | `hoofdstukken/02-logaritmen.tex` | LPD 7 en 9 | tweede versie, nog na te lezen |
 
 **Eigen opdrachten van dit pakket:** lactaat in het bloed na een inspanning, de menuprijs in een restaurant (hoofdstuk 1); sparen voor een foodtruck, het alcoholgehalte in het bloed (lineair, als tegenvoorbeeld) (hoofdstuk 2). De rest van de contexten komt uit de richtingen van alle D/A-pakketten.
 

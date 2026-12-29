@@ -8,8 +8,10 @@ Leest:
     studiewijzer.pdf (Studiewijzers/maak-studiewijzers.py --per-boek).
 Schrijft:
   - server/app/boeken.json en server/app/laatste.json;
+  - server/app/vakken.json en server/public_html/fysica/ en chemie/: de apps van die vakken (vakken.py);
   - server/app/verwerkt.json: per versie wat uit de feedback verwerkt is (verwerkt.yaml van de cursus), met de plek;
   - server/app/werkplan.json: de grote TODO's uit TODO.md (Beheer → Werkplan);
+  - server/app/taken.json: de taakjes bij die TODO's (taken.yaml, zie taken.py);
   - server/app/versies/<h>.pdf en <h>.json: elke nieuwe PDF als vaste versie (h = begin van de SHA-256);
   - server/public_html/omslagen/<h>.webp: de voorkant (pagina 1 van het handboek);
   - server/public_html/fonts/, logo.svg, icoon.svg, kunst.jpg (het schilderij op de aanmeldpagina) en de iconen
@@ -28,6 +30,11 @@ from pathlib import Path
 import pymupdf
 import yaml
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import studiemateriaal  # noqa: E402
+import taken  # noqa: E402
+import vakken  # noqa: E402
 
 HIER = Path(__file__).resolve().parent
 REPO = HIER.parent.parent
@@ -94,7 +101,7 @@ def laad_lijst(graden=None):
     # naam: zonder het nummer, met D/A in plaats van D-A (een map kan geen / bevatten); kort: de naam van het leerplan.
     pakketten = [{"id": m.pakket_id(p), "graad": m.graad(p), "finaliteit": m.finaliteit(p), "nr": int(p.split()[0]),
                   "naam": p.split(" ", 1)[1].replace("D-A", "D/A"), "kort": m.pakket_naam(p), "map": p,
-                  "leerplan": v.get("leerplan"), "op_aanvraag": bool(v.get("op_aanvraag")),
+                  "leerplan": v.get("leerplan"),
                   "richtingen": v["richtingen"], "uren": v["uren"].replace("\\&", "&"),
                   "richtingenlijst": v.get("alle_richtingen") or v["richtingen"].split(", ")}
                  for g in sorted(graden, reverse=True) for p, v in m.ALLE_PAKKETTEN.items() if m.graad(p) == g]
@@ -369,13 +376,17 @@ def main(argv=()):
     koepel_omslagen(boeken, laatste)
     schrijf_json(APP / "boeken.json", {"pakketten": pakketten, "boeken": boeken, "voortgang": voortgang,
                                        "koepels": koepels(graden or GRADEN_OP_SITE)})
+    vaste_bestanden()  # vóór de vakken: die kleuren de iconen
+    vakken.schrijf(sys.modules[__name__], laatste)
     schrijf_json(APP / "laatste.json", laatste)
     verwerkt(boeken, laatste)
     werkplan()
-    vaste_bestanden()
+    taken.schrijf()
+    studiemateriaal.schrijf()
     voorbeeldcursus()
-    n = sum(len(v) for v in laatste.values())
-    print(f"{len(laatste)} van de {len(boeken)} handboeken hebben een PDF ({n} edities). Klaar: server/ (uitrollen met uitrol.py).")
+    wiskunde = [laatste[b["sleutel"]] for b in boeken if b["sleutel"] in laatste]
+    n = sum(len(v) for v in wiskunde)
+    print(f"{len(wiskunde)} van de {len(boeken)} handboeken hebben een PDF ({n} edities). Klaar: server/ (uitrollen met uitrol.py).")
 
 
 if __name__ == "__main__":

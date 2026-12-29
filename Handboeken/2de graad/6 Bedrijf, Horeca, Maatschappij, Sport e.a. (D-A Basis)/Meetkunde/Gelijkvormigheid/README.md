@@ -6,8 +6,8 @@ Handboek voor pakket 6 (D/A Basis, dubbele finaliteit) van de 2de graad, leerpla
 
 | Hoofdstuk | Bestand | Leerplan | Status |
 |---|---|---|---|
-| 1. Schaal | `hoofdstukken/01-schaal.tex` | LPD 8 | eerste versie, nog na te lezen |
-| 2. Gelijkvormige driehoeken | `hoofdstukken/02-gelijkvormige-driehoeken.tex` | LPD 8 (een mogelijkheid uit de wenken: een school mag het overslaan) | eerste versie, nog na te lezen |
+| 1. Schaal | `hoofdstukken/01-schaal.tex` | LPD 8 | tweede versie, nog na te lezen |
+| 2. Gelijkvormige driehoeken | `hoofdstukken/02-gelijkvormige-driehoeken.tex` | LPD 8 (een mogelijkheid uit de wenken: een school mag het overslaan) | tweede versie, nog na te lezen |
 
 Wat pakket 1 ook heeft: rekenen met een schaal, de maatstok, en het effect van een factor $k$ op oppervlakte ($k^2$) en volume ($k^3$) (H1). Anders dan in pakket 1: geen homothetie, geen kenmerken HH, ZZZ en ZHZ, geen notatie $\sim$, geen bewijzen en geen stelling van Thales; van een volume terug naar een lengte alleen door te proberen in een rekenblad. Hoofdstuk 2 heeft een eigen, korte tekst: zijden berekenen in driehoeken met dezelfde vorm, een driehoek in een driehoek, en hoogtes en afstanden. Extra: een tabel met gebruikelijke schalen, een verhoudingstabel en een rekenblad, een foto in een kader, en kiezen tussen $k$, $k^2$ en $k^3$ (blijft de dikte gelijk?). Eigen problemen: een taart die twee keer zo breed wordt (H1) en een boom die je wilt vellen naast een tuinhuis (H2).
 
