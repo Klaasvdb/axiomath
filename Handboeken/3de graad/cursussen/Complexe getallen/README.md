@@ -32,21 +32,21 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 142 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 204 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 2: daar verschilt de nummering van de secties per pakket); 110 van de 768 deelvragen hebben `nakijken` (een reëel getal, zoals een modulus of een argument, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven vooral de complexe getallen zelf: het schema heeft nog geen soort voor $a + bi$ of een goniometrische vorm. Ook de oplossingen in het vlak, de antwoorden in woorden en de bewijzen blijven open. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 2: daar verschilt de nummering van de secties per pakket); 371 van de 1043 deelvragen hebben `nakijken` (een reëel getal, zoals een modulus of een argument, meerdere getallen na elkaar, meerkeuze, of waar of niet waar). Die van de eerste versie (110) zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven in de eerste versie vooral de complexe getallen zelf: het schema heeft nog geen soort voor $a + bi$ of een goniometrische vorm (de extra oefeningen vragen het reëel en het imaginair deel na elkaar, of de modulus en de $k$ van het argument $k\pi$). Ook de oplossingen in het vlak, de antwoorden in woorden en de bewijzen blijven open. Het boek en de bundel veranderden er toen niet door.
 
 | Bestand | Pakket 3 | Pakket 4 |
 |---|---|---|
-| `01-rekenen-met-complexe-getallen.yaml` | 166 | 166 |
-| `02-vierkantswortels-en-vergelijkingen.yaml` | 149 | 192 |
-| `03-goniometrische-vorm.yaml` | 160 | 160 |
-| `04-machten-en-wortels.yaml` | niet | 143 |
+| `01-rekenen-met-complexe-getallen.yaml` | 228 | 228 |
+| `02-vierkantswortels-en-vergelijkingen.yaml` | 218 | 269 |
+| `03-goniometrische-vorm.yaml` | 229 | 229 |
+| `04-machten-en-wortels.yaml` | niet | 210 |
 | `gemengd.yaml` | 89 | 107 |
-| **Totaal** | **564** | **768** |
-| Niveau 1/2/3 | 269/247/48 | 362/337/69 |
+| **Totaal** | **764** | **1043** |
+| Niveau 1/2/3 | 338/340/86 | 455/468/120 |
 
-De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 16 thema's, hoofdstuk 2 14 (pakket 3) of 17, hoofdstuk 3 11, hoofdstuk 4 10, Gemengd 8 of 9. In beide pakketten is 8 % niveau 3.
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 16 thema's, hoofdstuk 2 15 (pakket 3) of 18, hoofdstuk 3 12, hoofdstuk 4 10, Gemengd 8 of 9. In pakket 3 is 11 % niveau 3, in pakket 4 12 %.
 
 Keuzes:
 
@@ -55,6 +55,7 @@ Keuzes:
 - **Drill met `meng:`** (los, bereken, moivre en door) zodat de versie *door elkaar* opgaven van een andere soort naast elkaar zet; Gemengd begint telkens met "Door elkaar".
 - **Figuren in het vlak van Gauss** (zes punten aflezen, een driehoek die een kwartslag draait, de oplossingen van een vergelijking, punten met argument en modulus, gebieden met voorwaarden op $|z|$ en $\arg z$, $Q = iP$) komen uit dezelfde coördinaten als het antwoord. Een getal op een as dat onder een punt of een vector zou vallen, staat er niet (alleen de figuur in de bundel; `\gauss` in `notatie.tex` is niet veranderd).
 - **Naast de drill**: waar of niet waar, zoek de fout, vergelijkingen opstellen uit oplossingen, parameters, contexten (een drone, een tekenprogramma, een schaakpaard, een bal, een doos, een cirkel en een rechte zonder snijpunt, een radar, een klok, een robotarm, een regelmatige zeshoek, een ring met lampjes, een vijfpuntige ster, de bladstand van een plant, een caleidoscoop) en denkopgaven en bewijzen op niveau 3.
+- **Extra oefeningen (29 dec 2026):** 15 per hoofdstuk, en in hoofdstuk 2 nog 2 alleen voor pakket 4 (62 in totaal), voor de oefeningendatabank; de cijfers hierboven tellen ze mee. Overal meerkeuze, omgekeerde vragen, altijd/soms/nooit, een foute stap die je zoekt en `fouten` met een uitleg (337). In hoofdstuk 1: een ontbrekend getal in een gelijkheid, pijlen aflezen, welke bewerking welk beeld geeft, stelsels. In hoofdstuk 2: de grafiek van een veelterm naast de niet-reële oplossingen (nieuw thema), een vergelijking bij een figuur in het vlak van Gauss, een parameter uit de modulus of het reëel deel. In hoofdstuk 3: een argument als decimaal getal, wat er mis is aan een goniometrische vorm, product en quotiënt herkennen op een figuur, het beeld van een gebied, altijd/soms/nooit als nieuw thema. In hoofdstuk 4: een exponent zoeken, een spiraal of machtswortels aflezen op een figuur, reële oplossingen tellen, $\cos 4\theta$, de vergelijking $(z + 1)^n = z^n$. Nieuwe contexten: wisselstroom, een speelgoedauto, een hond achter een scooter, een scherm met onmogelijke maten, een foto-app, een poster met een kopie van zichzelf, een titel in een videoclip, een roosvenster. *Eigen werk* en *Nagerekend* hieronder gaan over de eerste versie; de extra oefeningen zijn apart nagerekend en vergeleken.
 
 **Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, de hoofdstukken en de bundels van alle cursussen (ook de nog niet gecommitte). Vervangen: onder meer $z^6 - 7z^3 - 8 = 0$ (`h4-o14`), $z^2 = \conj{z}$ (`h1-o17`), "$\frac{1}{z} = \conj{z}$" (`h1-o19`), $z^2 + 2z + 3 = 0$ (`h2-o3`), de vergelijkingen $z^2 - 2z + 5$, $z^2 + 2z + 10$ en $z^2 - 2z + 10$ uit de tekst, `h2-vkv` en Kernvaardigheden, $2(\cos\frac{\pi}{12} + i\sin\frac{\pi}{12})$ en de eenheidswortels uit hoofdstuk 4, $\frac{1}{1 + i}$ uit Kernvaardigheden, en een opgave met vaste punten van een iteratie die al in Iteraties en fractalen stond. Wat blijft, zijn algemene formules als $|zw| = |z| \cdot |w|$, $az^2 + bz + c = 0$ of $\theta \in\, ]-\pi, \pi]$.
 
@@ -63,6 +64,7 @@ Keuzes:
 Na te kijken door een leerkracht:
 
 - de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
+- de lengte: met de extra oefeningen heeft elk hoofdstuk veel meer deelvragen dan de richtlijn van 60 tot 100;
 - de contexten: de gegevens zijn verzonnen (de bladstand van een plant met $2{,}4$ radialen is een benadering van de gulden hoek);
 - in pakket 3 staat in Gemengd "Toon aan dat $1 + i$ een oplossing is van $z^4 = -4$, en geef nog drie oplossingen": op te lossen met een draaiing over $\frac{\pi}{2}$, zonder machtswortels; past dat bij het niveau van pakket 3?
 - de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen, en lange formules in goniometrische vorm breken daar over twee regels. De logs van de drie bundels van beide pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`).
