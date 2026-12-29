@@ -1,6 +1,8 @@
 # Oefeningen van hoofdstuk 4. Zie Opmaak/oefeningenbank.py voor de velden.
 # Alle gegevens zijn verzonnen, met een gewone grootte. De grafieken zijn getekend uit de getallen in de opgave.
-# De afspraak voor het afkoelen van soep (van warm tot 10 °C binnen 2 uur) volgt de gangbare HACCP-richtlijn: na te kijken.
+# Wat leerlingen exact aflezen, ligt op een lijn van het rooster.
+# Echte regels: warm eten koelt in hoogstens 2 uur af van 60 naar 10 °C (FAVV, h4-t4), 50 % toeslag voor overuren (h4-o7),
+# 6 % btw voor renovatie (h4-o13). De bronnen staan in de README van de cursus, bij Keuzes, hoofdstuk 4.
 
 - id: h4-start-1
   soort: start
@@ -131,17 +133,55 @@
         $144$°, $108$°, $72$° en $36$°
       nakijken: {getallen: [144, 108, 72, 36]}
       uitwerking: |-
-        10~\% is 36°. Wit: $4 \cdot 36 = 144$°. Bruin: $3 \cdot 36 = 108$°. Volkoren: $72$°. Meergranen: $36$°. Samen 360°.
+        1~\% is 3,6°. Wit: $40 \cdot 3,6 = 144$°. Bruin: $30 \cdot 3,6 = 108$°. Volkoren: $20 \cdot 3,6 = 72$°. Meergranen: $10 \cdot 3,6 = 36$°. Controle: samen 360°.
     - opgave: |-
         Teken een staafdiagram.
       antwoord: |-
         vier staven van 60, 45, 30 en 15
       uitwerking: |-
-        \figuren{\begin{tikzpicture}[x=1.3cm,y=.035cm,font=\scriptsize]
+        Teken voor elke soort een staaf die zo hoog is als het aantal broden.
+        \figuren{\begin{tikzpicture}[x=1.5cm,y=.035cm,font=\scriptsize]
           \frequentieas[broden]{10}{60}{0}{4.4}
           \staaf{.6}{60}{.5} \staaf{1.6}{45}{.5} \staaf{2.6}{30}{.5} \staaf{3.6}{15}{.5}
-          \foreach \x/\l in {.6/wit,1.6/bruin,2.6/volkoren,3.6/meergranen}{\node[below] at (\x,0) {\l};}
+          \foreach \x/\l in {.6/wit,1.6/bruin,2.6/volkoren,3.6/meergranen}{\node[below] at (\x,0) {\strut\l};}
         \end{tikzpicture}}
+
+- id: h4-histogram
+  soort: kort
+  sectie: 1
+  tags: [diagram, aflezen, procent, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.2cm,y=.16cm,font=\scriptsize]
+        \frequentieas[pakjes]{2}{16}{0}{20}
+        \balk{0}{5}{16} \balk{5}{10}{12} \balk{10}{15}{8} \balk{15}{20}{4}
+        \draw[->,grijs] (0,0) -- (22,0) node[right,text=black] {kg};
+        \foreach \x in {0,5,10,15,20}{\node[below] at (\x,0) {\x};}
+      \end{tikzpicture}
+  opgave: |-
+    Een koerier weegt alle pakjes in zijn bestelwagen. Het histogram toont de gewichten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel pakjes liggen er in de bestelwagen?
+      antwoord: |-
+        $40$
+      nakijken: {getal: 40}
+      uitwerking: |-
+        Tel de balken op: $16 + 12 + 8 + 4 = 40$.
+    - opgave: |-
+        Een pakje weegt precies 10~kg. In welke klasse zit het?
+      antwoord: |-
+        10 tot 15~kg
+      uitwerking: |-
+        In de klasse van 5 tot 10~kg hoort 10~kg er net niet meer bij.
+    - opgave: |-
+        Hoeveel procent van de pakjes weegt 10~kg of meer?
+      antwoord: |-
+        $30$~\%
+      nakijken: {eenheid: '%', getal: 30}
+      uitwerking: |-
+        $8 + 4 = 12$ pakjes. $12 : 40 \cdot 100 = 30$~\%.
 
 - id: h4-misleidend
   soort: kort
@@ -157,7 +197,7 @@
         \node[below] at (.8,0) {2024}; \node[below] at (1.8,0) {2025};
       \end{tikzpicture}
   opgave: |-
-    Een winkel toont in een folder dit staafdiagram van zijn omzet.
+    Een winkel toont in een folder dit staafdiagram van zijn omzet, in duizend euro. Bij 1050 op de as hoort dus een omzet van 1\,050\,000 euro.
   lijst: enumerate
   delen:
     - opgave: |-
@@ -180,11 +220,11 @@
   tags: [grafiek, aflezen, context]
   figuur:
     code: |-
-      \begin{tikzpicture}[x=.25cm,y=.1cm,font=\scriptsize]
-        \roosterleeg[uur][°C]{0}{2}{24}{0}{5}{30}
-        \xgetallen{0,4,8,12,16,20,24} \ygetallen{5,10,15,20,25,30}
+      \begin{tikzpicture}[x=.27cm,y=.11cm,font=\scriptsize]
+        \roosterleeg[uur][°C]{0}{2}{24}{0}{5}{35}
+        \xgetallen{0,4,8,12,16,20,24} \ygetallen{5,10,15,20,25,30,35}
         \draw[tweede] (0,25) -- (24,25);
-        \gebroken{(0,14) (4,12) (8,16) (10,21) (11,25) (12,27) (14,29) (16,27) (17,25) (18,22) (20,18) (24,15)}
+        \gebroken{(0,15) (4,10) (8,18) (10,25) (12,28) (14,30) (16,28) (18,25) (20,20) (24,15)}
       \end{tikzpicture}
   opgave: |-
     In een serre meet een tuinder een dag lang de temperatuur.
@@ -193,24 +233,61 @@
     - opgave: |-
         Wat is de hoogste temperatuur? Om hoe laat?
       antwoord: |-
-        $29$~°C om 14 uur
-      nakijken: {getallen: [29, 14]}
+        $30$~°C om 14 uur
+      nakijken: {getallen: [30, 14]}
       uitwerking: |-
-        Het hoogste punt van de grafiek ligt bij 14 uur, op 29~°C.
+        Het hoogste punt van de grafiek ligt bij 14 uur, op 30~°C.
     - opgave: |-
         Wat is de laagste temperatuur? Om hoe laat?
       antwoord: |-
-        $12$~°C om 4 uur
-      nakijken: {getallen: [12, 4]}
+        $10$~°C om 4 uur
+      nakijken: {getallen: [10, 4]}
       uitwerking: |-
-        Het laagste punt ligt bij 4 uur, op 12~°C.
+        Het laagste punt ligt bij 4 uur, op 10~°C.
     - opgave: |-
         Boven 25~°C gaan de ramen van de serre open. Van wanneer tot wanneer staan ze open?
       antwoord: |-
-        van 11 tot 17 uur
-      nakijken: {getallen: [11, 17]}
+        van 10 tot 18 uur
+      nakijken: {getallen: [10, 18]}
       uitwerking: |-
-        De grafiek ligt boven de stippellijn van 25~°C tussen 11 en 17 uur: 6 uur lang.
+        De grafiek ligt boven de stippellijn van 25~°C tussen 10 en 18 uur: 8 uur lang.
+
+- id: h4-periode
+  soort: kort
+  sectie: 2
+  tags: [grafiek, aflezen, periode, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.18cm,y=.03cm,font=\scriptsize]
+        \roosterleeg[uur][\%]{0}{2}{36}{0}{10}{100}
+        \xgetallen{0,4,8,12,16,20,24,28,32,36} \ygetallen{20,40,60,80,100}
+        \gebroken{(0,100) (8,20) (12,100) (20,20) (24,100) (32,20) (36,100)}
+      \end{tikzpicture}
+  opgave: |-
+    In een magazijn rijdt een heftruck op een batterij. De grafiek toont hoe vol de batterij is. Als de heftruck rijdt, daalt de grafiek. Als hij aan de lader staat, stijgt ze.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de periode?
+      antwoord: |-
+        $12$ uur
+      nakijken: {eenheid: h, getal: 12}
+      uitwerking: |-
+        De batterij is vol bij 0, 12, 24 en 36 uur: telkens 12 uur later.
+    - opgave: |-
+        Hoeveel uur staat de heftruck telkens aan de lader?
+      antwoord: |-
+        $4$ uur
+      nakijken: {eenheid: h, getal: 4}
+      uitwerking: |-
+        De grafiek stijgt van 8 tot 12 uur: 4 uur.
+    - opgave: |-
+        Hoe vol is de batterij na 44 uur, als alles zo doorgaat?
+      antwoord: |-
+        $20$~\%
+      nakijken: {eenheid: '%', getal: 20}
+      uitwerking: |-
+        Na 36 uur is de batterij vol. $44 - 36 = 8$ uur later is ze op 20~\%, net als na 8 uur.
 
 - id: h4-evenredig
   soort: kort
@@ -229,7 +306,7 @@
         ja
       nakijken: {waar: true}
       uitwerking: |-
-        Per 100~g kost de kaas altijd 1,80 euro: $4,50 : 2,5 = 1,80$ en $9,00 : 5 = 1,80$.
+        De prijs per kilogram is overal gelijk: $1,80 : 0,1 = 18$, $4,50 : 0,25 = 18$ en $9,00 : 0,5 = 18$ euro.
     - opgave: |-
         Een taxirit.
         \gegevens{|l|c|c|c|}{\hline
@@ -257,12 +334,19 @@
       uitwerking: |-
         $4,20 + 2,10 \cdot 12 = 4,20 + 25,20 = 29,40$ euro.
     - opgave: |-
-        Een verhuurder rekent voor een hoogtewerker: prijs = 95 + 60 $\cdot$ aantal dagen (in euro). Wat kost 3 dagen huren?
+        Een drukker rekent: prijs = aantal truien $\cdot$ (prijs per trui + prijs van de opdruk). Een trui kost 14 euro, de opdruk 3,50 euro. Wat kosten 20 truien met opdruk?
       antwoord: |-
-        $275$ euro
-      nakijken: {eenheid: euro, getal: 275}
+        $350$ euro
+      nakijken: {eenheid: euro, getal: 350}
       uitwerking: |-
-        $95 + 60 \cdot 3 = 95 + 180 = 275$ euro.
+        $20 \cdot (14 + 3,50) = 20 \cdot 17,50 = 350$ euro.
+    - opgave: |-
+        Een glazenmaker vraagt 35 euro voor de verplaatsing en 48 euro per uur. Schrijf een woordformule. Wat kost 3 uur werk?
+      antwoord: |-
+        prijs = 35 + 48 $\cdot$ aantal uur; $179$ euro
+      nakijken: {eenheid: euro, getal: 179}
+      uitwerking: |-
+        Het vaste bedrag is 35 euro. $35 + 48 \cdot 3 = 35 + 144 = 179$ euro.
 
 # --- Opdrachten ------------------------------------------------------------------------
 
@@ -306,18 +390,18 @@
   tags: [diagram, procent, context]
   figuur:
     code: |-
-      \begin{tikzpicture}[scale=1]
-        \sector{90}{270}{accent!45}{GFT\\50 \%}
-        \sector{270}{342}{grijs!35}{rest\\20 \%}
-        \sector{342}{396}{fel!70}{PMD\\15 \%}
+      \begin{tikzpicture}[scale=1.25]
+        \sector{90}{270}{accent!45}{etens-\\resten\\50 \%}
+        \sector{270}{342}{grijs!35}{rest-\\afval\\20 \%}
+        \sector{342}{396}{fel!70}{pmd\\15 \%}
         \sector{396}{450}{accent!20}{papier\\15 \%}
       \end{tikzpicture}
   opgave: |-
     Een restaurant heeft in een maand 400~kg afval. Het cirkeldiagram toont hoe dat afval verdeeld is. Hoeveel kg is elke soort?
   antwoord: |-
-    GFT $200$~kg, rest $80$~kg, PMD $60$~kg, papier $60$~kg
+    etensresten $200$~kg, restafval $80$~kg, pmd $60$~kg, papier $60$~kg
   uitwerking: |-
-    GFT: $50 : 100 \cdot 400 = 200$~kg. Rest: $20 : 100 \cdot 400 = 80$~kg. PMD en papier: $15 : 100 \cdot 400 = 60$~kg. Controle: $200 + 80 + 60 + 60 = 400$~kg.
+    Etensresten: $50 : 100 \cdot 400 = 200$~kg. Restafval: $20 : 100 \cdot 400 = 80$~kg. Pmd en papier: $15 : 100 \cdot 400 = 60$~kg. Controle: $200 + 80 + 60 + 60 = 400$~kg.
 
 - id: h4-o3
   soort: opdracht
@@ -328,12 +412,12 @@
   tags: [diagram, aflezen, context]
   figuur:
     code: |-
-      \begin{tikzpicture}[x=.6cm,y=.025cm,font=\scriptsize]
-        \frequentieas[pakjes]{20}{120}{0}{6.6}
-        \foreach \x/\h/\d in {.6/85/ma,1.6/92/di,2.6/78/wo,3.6/101/do,4.6/120/vr,5.6/64/za}{\staaf{\x}{\h}{.6}\node[below] at (\x,0) {\d};}
+      \begin{tikzpicture}[x=.6cm,y=.032cm,font=\scriptsize]
+        \frequentieas[pakjes]{10}{120}{0}{6.2}
+        \foreach \x/\h/\d in {.6/80/ma,1.6/90/di,2.6/70/wo,3.6/100/do,4.6/120/vr,5.6/60/za}{\staaf{\x}{\h}{.6}\node[below] at (\x,0) {\strut\d};}
       \end{tikzpicture}
   opgave: |-
-    Het staafdiagram toont hoeveel pakjes een koerier elke dag van de week bezorgt. De getallen: 85, 92, 78, 101, 120 en 64.
+    Het staafdiagram toont hoeveel pakjes een koerier elke dag van de week bezorgt.
   lijst: enumerate
   delen:
     - opgave: |-
@@ -345,17 +429,17 @@
     - opgave: |-
         Hoeveel pakjes bezorgt hij in de hele week?
       antwoord: |-
-        $540$
-      nakijken: {getal: 540}
+        $520$
+      nakijken: {getal: 520}
       uitwerking: |-
-        $85 + 92 + 78 + 101 + 120 + 64 = 540$.
+        $80 + 90 + 70 + 100 + 120 + 60 = 520$.
     - opgave: |-
         Hoeveel pakjes meer op vrijdag dan op maandag?
       antwoord: |-
-        $35$
-      nakijken: {getal: 35}
+        $40$
+      nakijken: {getal: 40}
       uitwerking: |-
-        $120 - 85 = 35$.
+        $120 - 80 = 40$.
 
 - id: h4-o4
   soort: opdracht
@@ -366,11 +450,11 @@
   tags: [grafiek, aflezen, periode, context]
   figuur:
     code: |-
-      \begin{tikzpicture}[x=.45cm,y=.008cm,font=\scriptsize]
-        \roosterleeg[maand][kWh]{0}{1}{12}{0}{100}{400}
-        \xlabels{1/j,2/f,3/m,4/a,5/m,6/j,7/j,8/a,9/s,10/o,11/n,12/d} \ygetallen{100,200,300,400}
-        \gebroken{(1,380) (2,340) (3,300) (4,240) (5,200) (6,180) (7,170) (8,175) (9,210) (10,270) (11,330) (12,390)}
-        \foreach \x/\y in {1/380,2/340,3/300,4/240,5/200,6/180,7/170,8/175,9/210,10/270,11/330,12/390}{\punt{\x}{\y}}
+      \begin{tikzpicture}[x=.48cm,y=.01cm,font=\scriptsize]
+        \roosterleeg[maand][kWh]{0}{1}{12}{0}{50}{400}
+        \xlabels{1/\strut jan,3/\strut mrt,5/\strut mei,7/\strut jul,9/\strut sep,11/\strut nov} \ygetallen{100,200,300,400}
+        \gebroken{(1,370) (2,340) (3,300) (4,250) (5,220) (6,190) (7,150) (8,180) (9,220) (10,270) (11,330) (12,400)}
+        \foreach \x/\y in {1/370,2/340,3/300,4/250,5/220,6/190,7/150,8/180,9/220,10/270,11/330,12/400}{\punt{\x}{\y}}
       \end{tikzpicture}
   opgave: |-
     De grafiek toont hoeveel elektriciteit (in kWh) een gezin elke maand van het jaar verbruikt.
@@ -379,11 +463,11 @@
     - opgave: |-
         In welke maand is het verbruik het hoogst? En het laagst?
       antwoord: |-
-        december (390~kWh); juli (170~kWh)
+        december (400~kWh); juli (150~kWh)
       uitwerking: |-
-        Het hoogste punt staat bij december, het laagste bij juli.
+        Het hoogste punt, het maximum, staat bij december. Het laagste, het minimum, staat bij juli.
     - opgave: |-
-        In welke maanden daalt het verbruik?
+        Van welke tot welke maand daalt het verbruik?
       antwoord: |-
         van januari tot juli
       uitwerking: |-
@@ -408,7 +492,7 @@
         \foreach \t in {1,2,3}{\draw[black!12] (0,\t) -- (4.4,\t);}
         \foreach \t/\l in {0/10,1/11,2/12,3/13}{\node[left] at (0,\t) {\l};}
         \draw[->,grijs] (0,0) -- (0,3.5) node[above,text=black] {klachten}; \draw[grijs] (0,0) -- (4.4,0);
-        \xlabels{1/jan,2/feb,3/mrt,4/apr}
+        \xlabels{1/\strut jan,2/\strut feb,3/\strut mrt,4/\strut apr}
         \gebroken{(1,2) (2,1) (3,3) (4,2)}
         \foreach \x/\y in {1/2,2/1,3/3,4/2}{\punt{\x}{\y}}
       \end{tikzpicture}
@@ -479,14 +563,14 @@
   sectie: 3
   tags: [woordformule, loon, context]
   opgave: |-
-    Een magazijnier verdient 15,20 euro per uur. Voor een overuur krijgt hij 50~\% extra. Zijn brutoloon voor een week is
+    Een magazijnier verdient 16,80 euro per uur. Voor een overuur op een weekdag krijgt hij 50~\% extra. Zijn brutoloon voor een week is
     \[ \text{loon} = \text{uurloon} \cdot \text{gewone uren} + 1,5 \cdot \text{uurloon} \cdot \text{overuren} \]
     Deze week werkt hij 38 gewone uren en 4 overuren. Bereken zijn brutoloon.
   antwoord: |-
-    $668,80$ euro
-  nakijken: {eenheid: euro, getal: 668.8}
+    $739,20$ euro
+  nakijken: {eenheid: euro, getal: 739.2}
   uitwerking: |-
-    $15,20 \cdot 38 + 1,5 \cdot 15,20 \cdot 4 = 577,60 + 91,20 = 668,80$ euro.
+    $16,80 \cdot 38 + 1,5 \cdot 16,80 \cdot 4 = 638,40 + 100,80 = 739,20$ euro.
 
 - id: h4-o8
   soort: opdracht
@@ -496,26 +580,26 @@
   sectie: 3
   tags: [woordformule, tabel, recht evenredig, context]
   opgave: |-
-    Een verhuurder rekent voor een hoogtewerker: prijs = 95 + 60 $\cdot$ aantal dagen (in euro).
+    Een verhuurder rekent voor een hoogtewerker: prijs = 110 + 160 $\cdot$ aantal dagen (in euro, zonder btw). Het vaste bedrag is voor de levering.
   lijst: enumerate
   delen:
     - opgave: |-
         Maak een tabel voor 1 tot 5 dagen.
       antwoord: |-
-        155, 215, 275, 335 en 395 euro
-      nakijken: {getallen: [155, 215, 275, 335, 395]}
+        270, 430, 590, 750 en 910 euro
+      nakijken: {getallen: [270, 430, 590, 750, 910]}
       uitwerking: |-
+        Elke dag komt er 160 euro bij.
         \gegevens{|l|c|c|c|c|c|}{\hline
         dagen & 1 & 2 & 3 & 4 & 5 \\ \hline
-        prijs (euro) & 155 & 215 & 275 & 335 & 395 \\ \hline}
-        Elke dag komt er 60 euro bij.
+        prijs (euro) & 270 & 430 & 590 & 750 & 910 \\ \hline}
     - opgave: |-
         Zijn de prijs en het aantal dagen recht evenredig?
       antwoord: |-
         nee
       nakijken: {waar: false}
       uitwerking: |-
-        Twee dagen kosten 215 euro, niet $2 \cdot 155 = 310$ euro. Door het vaste bedrag van 95 euro is de grafiek een rechte die niet door (0, 0) gaat.
+        Twee dagen kosten 430 euro, niet $2 \cdot 270 = 540$ euro. Door het vaste bedrag van 110 euro is de grafiek een rechte die niet door (0, 0) gaat.
 
 - id: h4-o9
   soort: opdracht
@@ -529,10 +613,10 @@
       \begin{tikzpicture}[x=.45cm,y=.45cm,font=\scriptsize]
         \draw[inkt,thick,fill=accent!15] (0,0) -- (6,0) -- (6,3) -- (3,5) -- (0,3) -- cycle;
         \maat[below]{0,-.3}{6,-.3}{6 m} \maat[right]{6.3,0}{6.3,3}{3 m}
-        \draw[grijs,dashed] (3,5) -- (7.6,5); \maat[right]{7.6,0}{7.6,5}{5 m}
+        \draw[grijs,dashed] (3,5) -- (7.6,5); \maat[right]{7.6,0}{7.6,5}{5 m} \node[above,inner sep=2pt] at (3,5) {nok};
       \end{tikzpicture}
   opgave: |-
-    Een schilder berekent de oppervlakte van een gevel met een puntdak met deze formule:
+    Een schilder berekent de oppervlakte van een gevel met een puntdak. De nok is het hoogste punt van het dak. Hij gebruikt deze formule:
     \[ \begin{aligned} \text{oppervlakte} = {} & \text{breedte} \cdot \text{muurhoogte} \\ & + \text{breedte} \cdot (\text{nokhoogte} - \text{muurhoogte}) : 2 \end{aligned} \]
   lijst: enumerate
   delen:
@@ -542,9 +626,9 @@
         $24$~m\textsuperscript{2}
       nakijken: {eenheid: m^2, getal: 24}
       uitwerking: |-
-        $6 \cdot 3 + 6 \cdot (5 - 3) : 2 = 18 + 6 = 24$~m\textsuperscript{2}. Het eerste deel is de rechthoek, het tweede de driehoek.
+        $6 \cdot 3 + 6 \cdot (5 - 3) : 2 = 18 + 6 \cdot 2 : 2 = 18 + 6 = 24$~m\textsuperscript{2}. Het eerste deel is de rechthoek, het tweede de driehoek.
     - opgave: |-
-        Hij schildert twee lagen. Met 1 liter verf schildert hij 8~m\textsuperscript{2}. Hoeveel liter verf heeft hij nodig?
+        Hij schildert twee lagen. Met 1 liter verf schildert hij één laag op 8~m\textsuperscript{2}. Hoeveel liter verf heeft hij nodig?
       antwoord: |-
         $6$ liter
       nakijken: {eenheid: liter, getal: 6}
@@ -575,10 +659,10 @@
         ongeveer 7 euro; $7,14$ euro
       uitwerking: |-
         De grafiek is een rechte door (0, 0) en (1000, 11,90). Bij 600~g lees je ongeveer 7 euro af. Berekening: $0,6 \cdot 11,90 = 7,14$ euro.
-        \figuren{\begin{tikzpicture}[x=.006cm,y=.3cm,font=\scriptsize]
-          \roosterleeg[g][euro]{0}{100}{1000}{0}{2}{12}
+        \figuren{\begin{tikzpicture}[x=.0065cm,y=.3cm,font=\scriptsize]
+          \roosterleeg[\enspace g][euro]{0}{50}{1000}{0}{1}{12}
           \xlabels{0/0,250/250,500/500,750/750,1000/1000} \ygetallen{2,4,6,8,10,12}
-          \lijnstuk{0}{0}{1000}{11.9} \aflezen{600}{7.14}
+          \lijnstuk{0}{0}{1000}{11.9} \punt{0}{0} \punt{250}{2.98} \punt{500}{5.95} \punt{750}{8.93} \punt{1000}{11.9} \aflezen{600}{7.14}
         \end{tikzpicture}}
 
 - id: h4-o11
@@ -590,16 +674,16 @@
   tags: [diagram, procent, context]
   figuur:
     code: |-
-      \begin{tikzpicture}[x=.09cm,y=.05cm,font=\scriptsize]
-        \foreach \t in {10,20,30,40}{\draw[black!12] (15,\t) -- (65,\t); \node[left] at (15,\t) {\t};}
-        \node[left] at (15,0) {0};
-        \draw[->,grijs] (15,0) -- (15,50) node[above,text=black] {klanten};
+      \begin{tikzpicture}[x=.09cm,y=.06cm,font=\scriptsize]
+        \foreach \t in {5,10,...,50}{\draw[black!12] (15,\t) -- (65,\t);}
+        \foreach \t in {0,10,20,30,40,50}{\node[left] at (15,\t) {\t};}
+        \draw[->,grijs] (15,0) -- (15,55) node[above,text=black] {klanten};
         \balk{15}{25}{30} \balk{25}{35}{45} \balk{35}{45}{25} \balk{45}{55}{15} \balk{55}{65}{5}
         \draw[->,grijs] (15,0) -- (69,0) node[right,text=black] {jaar};
         \foreach \x in {15,25,35,45,55,65}{\node[below] at (\x,0) {\x};}
       \end{tikzpicture}
   opgave: |-
-    Een fitnesscentrum maakt een histogram van de leeftijd van zijn 120 klanten. De klassen zijn 15 tot 25 jaar, 25 tot 35 jaar, enzovoort.
+    Een fitnesscentrum maakt een histogram van de leeftijd van zijn 120 klanten.
   lijst: enumerate
   delen:
     - opgave: |-
@@ -630,7 +714,7 @@
     - opgave: |-
         Schrijf voor elke schilder een woordformule.
       antwoord: |-
-        prijs A = $250 + 18 \cdot$ aantal m\textsuperscript{2}; prijs B = $30 \cdot$ aantal m\textsuperscript{2}
+        prijs A = 250 + 18 $\cdot$ aantal m\textsuperscript{2}; prijs B = 30 $\cdot$ aantal m\textsuperscript{2}
       uitwerking: |-
         Schilder A heeft een vast bedrag, schilder B niet.
     - opgave: |-
@@ -640,12 +724,17 @@
       uitwerking: |-
         A: $250 + 18 \cdot 40 = 250 + 720 = 970$ euro. B: $30 \cdot 40 = 1200$ euro.
     - opgave: |-
-        Vanaf hoeveel m\textsuperscript{2} is schilder A goedkoper? Zoek het met een tabel.
+        Vanaf hoeveel hele m\textsuperscript{2} is schilder A goedkoper? Zoek het met een tabel.
       antwoord: |-
         vanaf 21~m\textsuperscript{2}
       nakijken: {eenheid: m^2, getal: 21}
       uitwerking: |-
-        Per m\textsuperscript{2} is A 12 euro goedkoper. Het vaste bedrag van 250 euro is ingehaald na $250 : 12 \approx 20,8$~m\textsuperscript{2}. Controle: bij 20~m\textsuperscript{2} kost A 610 euro en B 600 euro; bij 21~m\textsuperscript{2} kost A 628 euro en B 630 euro.
+        Maak eerst een tabel met grote stappen, en dan met kleine.
+        \gegevens{|l|c|c|c|c|c|}{\hline
+        aantal m\textsuperscript{2} & 10 & 20 & 21 & 22 & 30 \\ \hline
+        prijs A (euro) & 430 & 610 & 628 & 646 & 790 \\ \hline
+        prijs B (euro) & 300 & 600 & 630 & 660 & 900 \\ \hline}
+        Bij 20~m\textsuperscript{2} is B nog goedkoper, bij 30~m\textsuperscript{2} is het A. Met kleinere stappen vind je 21~m\textsuperscript{2}. Controle: per m\textsuperscript{2} is A 12 euro goedkoper, en $250 : 12 \approx 20,8$.
 
 - id: h4-o13
   soort: opdracht
@@ -657,12 +746,30 @@
   opgave: |-
     Een aannemer berekent de prijs met btw met deze formule:
     \[ \text{prijs met btw} = \text{prijs zonder btw} \cdot (100 + \text{btw-tarief}) : 100 \]
-    Een verbouwing kost 8500 euro zonder btw. Wat betaalt de klant bij 6~\% btw (renovatie van een woning ouder dan 10 jaar)? En bij 21~\%? Hoeveel scheelt dat?
-  antwoord: |-
-    $9010$ euro; $10\,285$ euro; $1275$ euro
-  nakijken: {getallen: [9010, 10285, 1275]}
-  uitwerking: |-
-    Bij 6~\%: $8500 \cdot 106 : 100 = 9010$ euro. Bij 21~\%: $8500 \cdot 121 : 100 = 10\,285$ euro. Verschil: $10\,285 - 9010 = 1275$ euro.
+    Voor de renovatie van een woning van meer dan 10 jaar oud is het btw-tarief 6~\%. Voor een nieuwe woning is het 21~\%.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een renovatie kost 8500 euro zonder btw. Wat betaalt de klant bij 6~\% btw?
+      antwoord: |-
+        $9010$ euro
+      nakijken: {eenheid: euro, getal: 9010}
+      uitwerking: |-
+        $8500 \cdot (100 + 6) : 100 = 8500 \cdot 106 : 100 = 9010$ euro.
+    - opgave: |-
+        Hoeveel meer zou hij betalen bij 21~\% btw?
+      antwoord: |-
+        $1275$ euro
+      nakijken: {eenheid: euro, getal: 1275}
+      uitwerking: |-
+        $8500 \cdot 121 : 100 = 10\,285$ euro. Verschil: $10\,285 - 9010 = 1275$ euro.
+    - opgave: |-
+        Een andere klant betaalt 4558 euro, met 6~\% btw erbij. Wat is de prijs zonder btw? Reken terug.
+      antwoord: |-
+        $4300$ euro
+      nakijken: {eenheid: euro, getal: 4300}
+      uitwerking: |-
+        Doe alles omgekeerd: eerst maal 100, dan gedeeld door 106. $4558 \cdot 100 : 106 = 4300$ euro. Controle: $4300 \cdot 106 : 100 = 4558$.
 
 # --- Test jezelf -----------------------------------------------------------------------
 
@@ -674,7 +781,7 @@
   opgave: |-
     Een verfwinkel rekent deze prijzen per pot. Wat kosten 5 potten? En 6 potten?
     \gegevens{|l|c|c|c|}{\hline
-    aantal potten & 1 tot 2 & 3 tot 5 & 6 of meer \\ \hline
+    aantal potten & 1 of 2 & 3, 4 of 5 & 6 of meer \\ \hline
     prijs per pot & 34,95 euro & 31,95 euro & 28,95 euro \\ \hline}
   antwoord: |-
     $159,75$ euro; $173,70$ euro
@@ -714,37 +821,37 @@
   tags: [grafiek, aflezen, context]
   figuur:
     code: |-
-      \begin{tikzpicture}[x=.04cm,y=.04cm,font=\scriptsize]
-        \roosterleeg[min][°C]{0}{30}{150}{0}{10}{80}
-        \xgetallen{30,60,90,120,150} \ygetallen{10,20,30,40,50,60,70,80}
-        \gebroken{(0,80) (30,52) (60,32) (90,19) (120,10) (150,6)}
-        \foreach \x/\y in {0/80,30/52,60/32,90/19,120/10,150/6}{\punt{\x}{\y}}
+      \begin{tikzpicture}[x=.036cm,y=.052cm,font=\scriptsize]
+        \roosterleeg[min][°C]{0}{30}{150}{0}{5}{60}
+        \xgetallen{0,30,60,90,120,150} \ygetallen{10,20,30,40,50} \ylabels{60/60\enspace}
+        \gebroken{(0,60) (30,40) (60,25) (90,15) (120,10) (150,8)}
+        \foreach \x/\y in {0/60,30/40,60/25,90/15,120/10,150/8}{\punt{\x}{\y}}
       \end{tikzpicture}
   opgave: |-
-    Een kok laat soep afkoelen voor hij ze in de koelcel zet. De grafiek toont de temperatuur.
+    Een kok laat soep snel afkoelen in ijswater voor hij ze in de koelcel zet. De grafiek toont de temperatuur.
   lijst: enumerate
   delen:
     - opgave: |-
         Hoe warm is de soep na 1 uur?
       antwoord: |-
-        $32$~°C
-      nakijken: {eenheid: °C, getal: 32}
+        $25$~°C
+      nakijken: {eenheid: °C, getal: 25}
       uitwerking: |-
-        Bij 60 minuten lees je 32~°C af.
+        Bij 60 minuten lees je 25~°C af.
     - opgave: |-
-        De soep moet binnen 2 uur tot 10~°C afkoelen. Lukt dat?
+        Warm eten moet in hoogstens 2 uur afkoelen van 60 naar 10~°C. Lukt dat?
       antwoord: |-
         ja, net: na 120 minuten is ze 10~°C
       nakijken: {waar: true}
       uitwerking: |-
-        Bij 120 minuten lees je 10~°C af.
+        Bij 0 minuten is de soep 60~°C. Bij 120 minuten lees je 10~°C af.
     - opgave: |-
-        Daalt de temperatuur elk halfuur evenveel?
+        Daalt ze elk halfuur evenveel?
       antwoord: |-
         nee: eerst snel, dan trager
       nakijken: {waar: false}
       uitwerking: |-
-        Het eerste halfuur daalt ze 28~°C, het laatste halfuur maar 4~°C.
+        Het eerste halfuur daalt ze 20~°C, van 60 naar 40~°C. Tussen 90 en 120 minuten daalt ze maar 5~°C.
 
 - id: h4-t5
   soort: test
@@ -752,7 +859,7 @@
   sectie: 2
   tags: [recht evenredig, tabel]
   opgave: |-
-    Op een pot verf staat deze tabel. Zijn het aantal liter en de oppervlakte recht evenredig? Hoe ziet de grafiek eruit?
+    Op een pot verf staat deze tabel. Zijn verf en oppervlakte recht evenredig? Hoe ziet de grafiek eruit?
     \gegevens{|l|c|c|c|}{\hline
     verf & 1 liter & 2,5 liter & 5 liter \\ \hline
     oppervlakte & 8~m\textsuperscript{2} & 20~m\textsuperscript{2} & 40~m\textsuperscript{2} \\ \hline}
@@ -768,9 +875,63 @@
   sectie: 3
   tags: [woordformule, context]
   opgave: |-
-    Een elektricien rekent: prijs = 35 + 48 $\cdot$ aantal uur (in euro). Wat kost een herstelling van 3,5 uur?
+    Een elektricien rekent: prijs = 35 + 48 $\cdot$ aantal uur (in euro). Wat kost 3,5 uur werk?
   antwoord: |-
     $203$ euro
   nakijken: {eenheid: euro, getal: 203}
   uitwerking: |-
     $35 + 48 \cdot 3,5 = 35 + 168 = 203$ euro.
+
+- id: h4-t7
+  soort: test
+  niveau: 1
+  sectie: 2
+  tags: [grafiek, aflezen, periode, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.25cm,y=.055cm,font=\scriptsize]
+        \roosterleeg[uur][cm]{0}{2}{24}{0}{10}{50}
+        \xgetallen{0,4,8,12,16,20,24} \ygetallen{10,20,30,40,50}
+        \gebroken{(0,10) (6,40) (8,10) (14,40) (16,10) (22,40) (24,10)}
+      \end{tikzpicture}
+  opgave: |-
+    In een kelder loopt water in een put. Staat het water te hoog, dan pompt een pomp de put leeg. De grafiek toont hoe hoog het water staat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe hoog staat het water als de pomp begint?
+      antwoord: |-
+        $40$~cm
+      nakijken: {eenheid: cm, getal: 40}
+      uitwerking: |-
+        Het maximum van de grafiek is 40~cm. Daarna daalt het water.
+    - opgave: |-
+        Wat is de periode?
+      antwoord: |-
+        $8$ uur
+      nakijken: {eenheid: h, getal: 8}
+      uitwerking: |-
+        De toppen liggen bij 6, 14 en 22 uur: telkens 8 uur later.
+
+- id: h4-t8
+  soort: test
+  niveau: 1
+  sectie: 1
+  tags: [diagram, aflezen, procent, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.24cm,y=.07cm,font=\scriptsize]
+        \foreach \t in {6,12,18,24}{\draw[black!12] (0,\t) -- (16,\t);}
+        \foreach \t in {0,6,...,24}{\node[left] at (0,\t) {\t};}
+        \draw[->,grijs] (0,0) -- (0,27) node[above,text=black] {auto's};
+        \balk{0}{4}{12} \balk{4}{8}{24} \balk{8}{12}{18} \balk{12}{16}{6}
+        \draw[->,grijs] (0,0) -- (17.5,0) node[right,text=black] {jaar};
+        \foreach \x in {0,4,8,12,16}{\node[below] at (\x,0) {\x};}
+      \end{tikzpicture}
+  opgave: |-
+    Een garage maakt een histogram van de leeftijd van 60 auto's. Hoeveel auto's zijn jonger dan 8 jaar? Hoeveel procent is dat?
+  antwoord: |-
+    $36$ auto's; $60$~\%
+  nakijken: {getallen: [36, 60]}
+  uitwerking: |-
+    $12 + 24 = 36$ auto's. $36 : 60 \cdot 100 = 60$~\%.
