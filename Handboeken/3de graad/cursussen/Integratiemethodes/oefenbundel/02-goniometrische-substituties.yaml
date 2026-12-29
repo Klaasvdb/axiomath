@@ -518,6 +518,63 @@
       antwoord: |-
         $\ig_0^{\pi/4} \cos u\du = \tfrac{\sqrt2}{2}$
 
+- id: b2-grenzen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Substitutie x = g(u)
+  sectie: 1
+  tags: [substitutie, grenzen]
+  opgave: |-
+    Schrijf de integraal met $u$, en bepaal $k$, $p$ en $q$. Neem $u$ telkens in het gewone interval van de substitutie. Je hoeft de integraal niet uit te rekenen. Online geef je eerst $k$, dan $p$, dan $q$, exact of afgerond op 0,001.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\ig_{5/2}^5 \dfrac{x^2}{\sqrt{25 - x^2}}\dx = k\ig_p^q \sin^2 u\du$ \ met $x = 5\sin u$
+      antwoord: |-
+        $k = 25$, $p = \tfrac{\pi}{6}$, $q = \tfrac{\pi}{2}$
+      nakijken: {getallen: [25, 0.5236, 1.5708], tol: 0.001}
+      fouten:
+        - antwoord: [25, 2.5, 5]
+          uitleg: |-
+            Dat zijn de grenzen van $x$. Zoek de $u$ waarvoor $5\sin u = \tfrac52$ en $5\sin u = 5$.
+        - antwoord: [25, 30, 90]
+          uitleg: |-
+            Reken in radialen: de regel $\mathrm{d}x = 5\cos u\du$ geldt niet in graden.
+    - opgave: |-
+        $\ig_{-1}^{\sqrt3} \dfrac{1}{(x^2 + 1)^{5/2}}\dx = k\ig_p^q \cos^3 u\du$ \ met $x = \tan u$
+      antwoord: |-
+        $k = 1$, $p = -\tfrac{\pi}{4}$, $q = \tfrac{\pi}{3}$
+      nakijken: {getallen: [1, -0.7854, 1.0472], tol: 0.001}
+      fouten:
+        - antwoord: [1, 0.7854, 1.0472]
+          uitleg: |-
+            De ondergrens is $x = -1$, en $\tan u = -1$ geeft een negatieve $u$.
+    - opgave: |-
+        $\ig_{6\sqrt2}^{12} \dfrac{1}{(x^2 - 36)^{3/2}}\dx = k\ig_p^q \dfrac{\cos u}{\sin^2 u}\du$ \ met $x = \dfrac{6}{\cos u}$
+      antwoord: |-
+        $k = \tfrac{1}{36}$, $p = \tfrac{\pi}{4}$, $q = \tfrac{\pi}{3}$
+      nakijken: {getallen: [0.02778, 0.7854, 1.0472], tol: 0.001}
+      fouten:
+        - antwoord: [0.02778, 0.7854, 0.5236]
+          uitleg: |-
+            Uit $x = \tfrac{6}{\cos u}$ volgt $\cos u = \tfrac6x$: gebruik de boogcosinus, niet de boogsinus.
+        - antwoord: [0.00463, 0.7854, 1.0472]
+          uitleg: |-
+            $(6\tan u)^3$ geeft $\tfrac{1}{216}$, maar $\mathrm{d}x = \tfrac{6\sin u}{\cos^2 u}\du$ brengt nog een factor 6 mee.
+    - opgave: |-
+        $\ig_1^{16} \dfrac{1}{x + 2\sqrt{x}}\dx = k\ig_p^q \dfrac{1}{u + 2}\du$ \ met $x = u^2$, $u > 0$
+      antwoord: |-
+        $k = 2$, $p = 1$, $q = 4$
+      nakijken: {getallen: [2, 1, 4], tol: 0.001}
+      fouten:
+        - antwoord: [2, 1, 16]
+          uitleg: |-
+            16 is de grens van $x$. Uit $u^2 = 16$ volgt $u = 4$.
+        - antwoord: [1, 1, 4]
+          uitleg: |-
+            Vergeet $\mathrm{d}x = 2u\du$ niet.
+
 - id: b2-terug
   soort: bundel
   niveau: 1
@@ -555,6 +612,99 @@
         $\bgsin\dfrac{x}{2} + \dfrac{x\sqrt{4 - x^2}}{4}$
       nakijken: {uitdr: x*sqrt(4 - x^2)/4 + asin(x/2)}
 
+- id: b2-driehoek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Terug naar x
+  tags: [substitutie, terug naar x, goniometrische substitutie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.8,font=\scriptsize]
+        \begin{scope}
+          \draw[accent,thick] (0,0) -- (2.4,0) -- (2.4,1.5) -- cycle;
+          \draw[lijngrijs] (2.2,0) -- (2.2,.2) -- (2.4,.2);
+          \draw (.6,0) arc[start angle=0,end angle=32,radius=.6];
+          \node at (.88,.24) {$u$};
+          \node[above left,inner sep=1.5pt] at (1.2,.75) {$x$};
+          \node[below] at (1.2,0) {$4$};
+          \node at (1.2,-.85) {driehoek 1};
+        \end{scope}
+        \begin{scope}[shift={(4,0)}]
+          \draw[accent,thick] (0,0) -- (2.4,0) -- (2.4,1.5) -- cycle;
+          \draw[lijngrijs] (2.2,0) -- (2.2,.2) -- (2.4,.2);
+          \draw (2.4,1) arc[start angle=270,end angle=212,radius=.5];
+          \node at (2.1,.82) {$u$};
+          \node[above left,inner sep=1.5pt] at (1.2,.75) {$4$};
+          \node[right] at (2.4,.75) {$x$};
+          \node at (1.2,-.85) {driehoek 2};
+        \end{scope}
+        \begin{scope}[shift={(0,-3.2)}]
+          \draw[accent,thick] (0,0) -- (2.4,0) -- (2.4,1.5) -- cycle;
+          \draw[lijngrijs] (2.2,0) -- (2.2,.2) -- (2.4,.2);
+          \draw (.6,0) arc[start angle=0,end angle=32,radius=.6];
+          \node at (.88,.24) {$u$};
+          \node[right] at (2.4,.75) {$x$};
+          \node[below] at (1.2,0) {$4$};
+          \node at (1.2,-.85) {driehoek 3};
+        \end{scope}
+        \begin{scope}[shift={(4,-3.2)}]
+          \draw[accent,thick] (0,0) -- (2.4,0) -- (2.4,1.5) -- cycle;
+          \draw[lijngrijs] (2.2,0) -- (2.2,.2) -- (2.4,.2);
+          \draw (.6,0) arc[start angle=0,end angle=32,radius=.6];
+          \node at (.88,.24) {$u$};
+          \node[above left,inner sep=1.5pt] at (1.2,.75) {$4$};
+          \node[right] at (2.4,.75) {$x$};
+          \node at (1.2,-.85) {driehoek 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Welke substitutie hoort bij de rechthoekige driehoek? Kijk goed waar de hoek $u$ ligt. Eén keuze blijft over. Schrijf ook de derde zijde op.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        driehoek 1
+      antwoord: |-
+        (C) $x = \dfrac{4}{\cos u}$: $\cos u = \tfrac4x$. De derde zijde is $\sqrt{x^2 - 16}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: &substituties
+            - |-
+              $x = 4\sin u$
+            - |-
+              $x = 4\tan u$
+            - |-
+              $x = \tfrac{4}{\cos u}$
+            - |-
+              $x = 4\cos u$
+            - |-
+              $x = \tfrac{4}{\sin u}$
+    - opgave: |-
+        driehoek 2
+      antwoord: |-
+        (D) $x = 4\cos u$: $x$ ligt hier naast de hoek $u$. De derde zijde is $\sqrt{16 - x^2}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *substituties
+    - opgave: |-
+        driehoek 3
+      antwoord: |-
+        (B) $x = 4\tan u$: $\tan u = \tfrac x4$. De derde zijde is $\sqrt{x^2 + 16}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *substituties
+    - opgave: |-
+        driehoek 4
+      antwoord: |-
+        (A) $x = 4\sin u$: $\sin u = \tfrac x4$. De derde zijde is $\sqrt{16 - x^2}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *substituties
+
 - id: b2-tfor
   soort: bundel
   niveau: 1
@@ -582,6 +732,268 @@
         Druk $1 + \cos x$ uit in $t$, en toon aan dat $t = \dfrac{\sin x}{1 + \cos x}$.
       antwoord: |-
         $1 + \cos x = \dfrac{2}{1 + t^2}$, en $\dfrac{2t}{1 + t^2} \cdot \dfrac{1 + t^2}{2} = t$
+
+- id: b2-tpunt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    t-formules
+  sectie: 5
+  tags: [t-formules, eenheidscirkel]
+  opgave: |-
+    De rechte door $A(-1, 0)$ met richtingscoëfficiënt $t$ snijdt de eenheidscirkel nog in een punt $P(\cos x, \sin x)$, met $t = \tan\tfrac x2$. Antwoord met breuken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $P$ als $t = \tfrac25$.
+      antwoord: |-
+        $P\bigl(\tfrac{21}{29}, \tfrac{20}{29}\bigr)$
+      nakijken: {getallen: [0.72414, 0.68966], tol: 0.0005}
+      fouten:
+        - antwoord: [0.68966, 0.72414]
+          uitleg: |-
+            De cosinus is de eerste coördinaat van $P$, de sinus de tweede.
+    - opgave: |-
+        Bepaal $t$ als $P\bigl(-\tfrac{5}{13}, \tfrac{12}{13}\bigr)$.
+      antwoord: |-
+        de rechte $AP$ heeft richtingscoëfficiënt $\dfrac{12/13}{1 - 5/13} = \tfrac{12}{8}$, dus $t = \tfrac32$
+      nakijken: {getal: 1.5}
+      fouten:
+        - antwoord: -2.4
+          uitleg: |-
+            Dat is $\tan x$, de richtingscoëfficiënt van $OP$. Neem de rechte door $A$ en $P$.
+        - antwoord: 0.66667
+          uitleg: |-
+            Je deelde omgekeerd: het verschil in $y$ staat in de teller.
+    - opgave: |-
+        Neem $t = \tfrac47$. Met $P$ vind je een rechthoekige driehoek waarvan de drie zijden gehele getallen zijn, zonder gemeenschappelijke deler. Geef de zijden van klein naar groot.
+      antwoord: |-
+        $\cos x = \tfrac{33}{65}$ en $\sin x = \tfrac{56}{65}$: de zijden zijn 33, 56 en 65
+      nakijken: {getallen: [33, 56, 65]}
+      fouten:
+        - antwoord: [28, 33, 65]
+          uitleg: |-
+            In de teller van $\sin x$ staat $2t$, niet $t$.
+    - opgave: |-
+        Welk punt van de eenheidscirkel krijg je voor geen enkele $t$? Waarom?
+      antwoord: |-
+        $(-1, 0)$, het punt $A$ zelf: daar is $x = \pi$, en $\tan\tfrac{\pi}{2}$ bestaat niet. Alleen de verticale raaklijn in $A$ hoort erbij, en die heeft geen richtingscoëfficiënt
+      nakijken: {getallen: [-1, 0]}
+      fouten:
+        - antwoord: [1, 0]
+          uitleg: |-
+            Dat punt krijg je met $t = 0$: de $x$-as.
+
+- id: b2-tanx
+  soort: bundel
+  niveau: 2
+  thema: |-
+    t-formules
+  sectie: 5
+  tags: [t-formules, substitutie, methode kiezen]
+  opgave: |-
+    Neem $I = \ig_0^{\pi/4} \dfrac{1}{1 + \sin x\cos x}\dx$. We berekenen $I$ zonder $t = \tan\tfrac x2$, met $u = \tan x$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $\sin x\cos x = \dfrac{u}{1 + u^2}$. Welke functie van $u$ moet je dan van 0 tot 1 integreren? Schrijf ze als één breuk.
+      antwoord: |-
+        deel $\dfrac{\sin x\cos x}{\cos^2 x + \sin^2 x}$ boven en onder door $\cos^2 x$. Met $\mathrm{d}x = \dfrac{1}{1 + u^2}\du$ wordt de integrand $\dfrac{1}{u^2 + u + 1}$
+      nakijken: {letter: u, uitdr: 1/(u^2 + u + 1)}
+      fouten:
+        - antwoord: (1 + u^2)/(u^2 + u + 1)
+          uitleg: |-
+            Vergeet $\mathrm{d}x = \tfrac{1}{1 + u^2}\du$ niet.
+    - opgave: |-
+        Bereken $I$ exact, en rond af op 0,001.
+      antwoord: |-
+        $u^2 + u + 1 = \bigl(u + \tfrac12\bigr)^2 + \tfrac34$, dus $I = \dfrac{2}{\sqrt3}\Bigl(\bgtan\sqrt3 - \bgtan\dfrac{1}{\sqrt3}\Bigr) = \dfrac{\pi}{3\sqrt3} \approx 0{,}605$
+      nakijken: {getal: 0.6046, tol: 0.001}
+      fouten:
+        - antwoord: 0.524
+          uitleg: |-
+            De factor $\tfrac{2}{\sqrt3}$ voor de boogtangens ontbreekt.
+    - opgave: |-
+        Met $v = 2x$ is ook $I = \ig_0^q \dfrac{1}{a + \sin v}\,\mathrm{d}v$. Bepaal $q$ en $a$. Online in die volgorde, exact of afgerond op 0,001.
+      antwoord: |-
+        $\sin x\cos x = \tfrac12\sin v$ en $\mathrm{d}x = \tfrac12\,\mathrm{d}v$, dus $q = \tfrac{\pi}{2}$ en $a = 2$
+      nakijken: {getallen: [1.5708, 2], tol: 0.001}
+      fouten:
+        - antwoord: [0.7854, 2]
+          uitleg: |-
+            Reken de bovengrens om: $x = \tfrac{\pi}{4}$ geeft $v = 2x$.
+        - antwoord: [1.5708, 1]
+          uitleg: |-
+            De noemer is $1 + \tfrac12\sin v$, en $\tfrac12\,\mathrm{d}v$ brengt nog een factor 2 in de noemer: $2\bigl(1 + \tfrac12\sin v\bigr)$.
+    - opgave: |-
+        Je berekent de integraal uit c met de t-formules, dus met $t = \tan\tfrac v2$. Waarom krijg je precies de berekening van a en b terug?
+      antwoord: |-
+        $\tfrac v2 = x$, dus $t = \tan x = u$: het is dezelfde substitutie. Een breuk met alleen $\sin 2x$ en $\cos 2x$ integreer je dus met $u = \tan x$
+
+- id: b2-gebieden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Meetkunde en integraal
+  sectie: 2
+  tags: [oppervlakte, grafiek, sinus]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.05,font=\scriptsize]
+        \begin{scope}
+          \fill[accent!35] (0,0) -- (0,2) arc[start angle=90,end angle=60,radius=2] -- (1,0) -- cycle;
+          \roosterleeg{0}{1}{2}{0}{1}{2}
+          \draw[accent,thick] (2,0) arc[start angle=0,end angle=90,radius=2];
+          \draw[accent] (1,0) -- (1,1.732);
+          \node[below] at (1,0) {1};
+          \node[below] at (2,0) {2};
+          \node[left] at (0,1) {1};
+          \node[left] at (0,2) {2};
+          \node at (1,-.65) {gebied 1};
+        \end{scope}
+        \begin{scope}[shift={(3.4,0)}]
+          \fill[accent!35] (0,0) -- (1.732,1) arc[start angle=30,end angle=90,radius=2] -- cycle;
+          \roosterleeg{0}{1}{2}{0}{1}{2}
+          \draw[accent,thick] (2,0) arc[start angle=0,end angle=90,radius=2];
+          \draw[accent] (0,0) -- (1.732,1);
+          \draw[lijngrijs,dashed] (1.732,1) -- (1.732,0);
+          \node[below] at (1.632,0) {$\sqrt3$};
+          \node[below] at (2.05,0) {2};
+          \node[left] at (0,1) {1};
+          \node[left] at (0,2) {2};
+          \node at (1,-.65) {gebied 2};
+        \end{scope}
+        \begin{scope}[shift={(0,-3.6)}]
+          \fill[accent!35] (0,1) -- (1.732,1) arc[start angle=30,end angle=90,radius=2] -- cycle;
+          \roosterleeg{0}{1}{2}{0}{1}{2}
+          \draw[accent,thick] (2,0) arc[start angle=0,end angle=90,radius=2];
+          \draw[accent] (0,1) -- (1.732,1);
+          \draw[lijngrijs,dashed] (1.732,1) -- (1.732,0);
+          \node[below] at (1.632,0) {$\sqrt3$};
+          \node[below] at (2.05,0) {2};
+          \node[left] at (0,1) {1};
+          \node[left] at (0,2) {2};
+          \node at (1,-.65) {gebied 3};
+        \end{scope}
+        \begin{scope}[shift={(3.4,-3.6)}]
+          \fill[accent!35] (0,2) arc[start angle=90,end angle=30,radius=2] -- (1.732,2) -- cycle;
+          \roosterleeg{0}{1}{2}{0}{1}{2}
+          \draw[accent,thick] (2,0) arc[start angle=0,end angle=90,radius=2];
+          \draw[accent] (0,2) -- (1.732,2) -- (1.732,1);
+          \draw[lijngrijs,dashed] (1.732,1) -- (1.732,0);
+          \node[below] at (1.632,0) {$\sqrt3$};
+          \node[below] at (2.05,0) {2};
+          \node[left] at (0,1) {1};
+          \node[left] at (0,2) {2};
+          \node at (1,-.65) {gebied 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De boog is in elke figuur een kwart van de cirkel $x^2 + y^2 = 4$. Welke integraal geeft de oppervlakte van het gekleurde gebied? Eén keuze blijft over. Je hoeft niets uit te rekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        gebied 1
+      antwoord: |-
+        (B): het gebied onder de boog van $x = 0$ tot $x = 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: &gebieden
+            - |-
+              $\int_0^{\sqrt3} \sqrt{4 - x^2}\dx$
+            - |-
+              $\int_0^1 \sqrt{4 - x^2}\dx$
+            - |-
+              $\int_0^{\sqrt3} \bigl(\sqrt{4 - x^2} - 1\bigr)\dx$
+            - |-
+              $\int_0^{\sqrt3} \bigl(2 - \sqrt{4 - x^2}\,\bigr)\dx$
+            - |-
+              $\int_0^{\sqrt3} \Bigl(\sqrt{4 - x^2} - \tfrac{x}{\sqrt3}\Bigr)\dx$
+    - opgave: |-
+        gebied 2
+      antwoord: |-
+        (E): onderaan begrenst de rechte $y = \tfrac{x}{\sqrt3}$ door $(\sqrt3, 1)$ de sector
+      nakijken:
+        keuze:
+          juist: 4
+          opties: *gebieden
+    - opgave: |-
+        gebied 3
+      antwoord: |-
+        (C): tussen de boog en de rechte $y = 1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *gebieden
+    - opgave: |-
+        gebied 4
+      antwoord: |-
+        (D): tussen de rechte $y = 2$ en de boog
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *gebieden
+
+- id: b2-strook
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Meetkunde en integraal
+  sectie: 2
+  tags: [oppervlakte, sinus, goniometrische substitutie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.42,font=\scriptsize]
+        \fill[accent!35] (6,0) -- (6,8) arc[start angle=53.13,end angle=36.87,radius=10] -- (8,0) -- cycle;
+        \draw[->,grijs] (-.6,0) -- (11.2,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-.6) -- (0,11) node[above,text=black] {$y$};
+        \draw[accent,thick] (10,0) arc[start angle=0,end angle=90,radius=10];
+        \draw[accent] (6,0) -- (6,8) (8,0) -- (8,6);
+        \draw[fel!80!black] (0,0) -- (6,8) (0,0) -- (8,6);
+        \fill (6,8) circle (4pt) node[above right,inner sep=1.5pt] {$P$};
+        \fill (8,6) circle (4pt) node[above right,inner sep=1.5pt] {$Q$};
+        \node[below] at (6,0) {6};
+        \node[below] at (8,0) {8};
+        \node[below] at (10,0) {10};
+        \node[left] at (0,10) {10};
+        \node[below left,inner sep=1.5pt] at (0,0) {$O$};
+      \end{tikzpicture}
+  opgave: |-
+    De boog hoort bij de cirkel met middelpunt $O$ en straal 10. De gekleurde strook ligt onder de boog, van $x = 6$ tot $x = 8$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal de oppervlakte van de driehoek met hoekpunten $O$, $(6, 0)$ en $P$, en die van de driehoek met hoekpunten $O$, $(8, 0)$ en $Q$. Online in die volgorde.
+      antwoord: |-
+        $P(6, 8)$ en $Q(8, 6)$: allebei $24$
+      nakijken: {getallen: [24, 24]}
+      fouten:
+        - antwoord: [48, 48]
+          uitleg: |-
+            Dat zijn rechthoeken. Een driehoek is de helft: $\tfrac12 \cdot 6 \cdot 8$.
+    - opgave: |-
+        Leg uit, zonder te integreren, dat de strook precies even groot is als de sector $OPQ$.
+      antwoord: |-
+        neem het gebied tussen $[OP]$, de boog, het lijnstuk van $Q$ naar $(8, 0)$ en de $x$-as. Dat is de eerste driehoek plus de strook, en ook de sector plus de tweede driehoek. De driehoeken zijn even groot, dus de strook en de sector ook
+    - opgave: |-
+        Bereken $\ig_6^8 \sqrt{100 - x^2}\dx$. Rond af op 0,01.
+      antwoord: |-
+        de sector heeft hoek $\bgsin 0{,}8 - \bgsin 0{,}6 \approx 0{,}284$, dus de oppervlakte is $50(\bgsin 0{,}8 - \bgsin 0{,}6) \approx 14{,}19$
+      nakijken: {getal: 14.19, tol: 0.01}
+      fouten:
+        - antwoord: 28.38
+          uitleg: |-
+            De oppervlakte van een sector is $\tfrac12 r^2$ maal de hoek: de factor $\tfrac12$ ontbreekt.
+    - opgave: |-
+        Een andere strook loopt van $x = 2$ tot $x = p$, met $2 < p < 10$, en is ook even groot als haar sector. Bereken $p$. Rond af op 0,01.
+      antwoord: |-
+        $\tfrac12 p\sqrt{100 - p^2} = \tfrac12 \cdot 2\sqrt{96}$ geeft $p^2 = 4$ of $p^2 = 96$, dus $p = 4\sqrt6 \approx 9{,}80$
+      nakijken: {getal: 9.8, tol: 0.01}
+      fouten:
+        - antwoord: 96
+          uitleg: |-
+            Dat is $p^2$. Trek nog de wortel.
 
 - id: b2-welke
   soort: bundel
@@ -628,6 +1040,141 @@
       antwoord: |-
         geen t-formules: $u = 3 + \cos x$
 
+- id: b2-integrand
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Welke substitutie?
+  tags: [goniometrische substitutie, t-formules, "fout: dx vergeten"]
+  opgave: |-
+    Voer de substitutie uit en vereenvoudig. Welke functie van $u$ (of van $t$) moet je dan integreren?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\ig x^2\sqrt{9 - x^2}\dx$ \ met $x = 3\sin u$
+      antwoord: |-
+        (C): $9\sin^2 u \cdot 3\cos u \cdot 3\cos u\du$. Bij (A) ontbreekt $\mathrm{d}x = 3\cos u\du$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $27\sin^2 u\cos u$
+            - |-
+              $9\sin^2 u\cos^2 u$
+            - |-
+              $81\sin^2 u\cos^2 u$
+            - |-
+              $81\sin^2 u\cos u$
+    - opgave: |-
+        $\ig \dfrac{1}{x\sqrt{x^2 + 4}}\dx$ \ met $x = 2\tan u$
+      antwoord: |-
+        (A): $\dfrac{1}{2\tan u} \cdot \dfrac{\cos u}{2} \cdot \dfrac{2}{\cos^2 u} = \dfrac{1}{2\sin u}$. Bij (D) ontbreekt $\mathrm{d}x$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\frac{1}{2\sin u}$
+            - |-
+              $\frac{1}{2\cos u}$
+            - |-
+              $\frac{\cos u}{2\sin u}$
+            - |-
+              $\frac{\cos^2 u}{4\sin u}$
+    - opgave: |-
+        $\ig \dfrac{\sqrt{x^2 - 16}}{x^3}\dx$ \ met $x = \dfrac{4}{\cos u}$
+      antwoord: |-
+        (D): $4\tan u \cdot \dfrac{\cos^3 u}{64} \cdot \dfrac{4\sin u}{\cos^2 u} = \dfrac{\sin^2 u}{4}$. Bij (A) ontbreekt $\mathrm{d}x$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $\frac{1}{16}\sin u\cos^2 u$
+            - |-
+              $\frac14\tan^2 u$
+            - |-
+              $\frac14\sin u\cos u$
+            - |-
+              $\frac14\sin^2 u$
+    - opgave: |-
+        $\ig \dfrac{1}{7 + \cos x}\dx$ \ met $t = \tan\dfrac x2$
+      antwoord: |-
+        (B): $7 + \cos x = \dfrac{8 + 6t^2}{1 + t^2}$ en $\mathrm{d}x = \dfrac{2}{1 + t^2}\dt$. Bij (A) is de 2 van $\mathrm{d}x$ vergeten, bij (D) heel $\mathrm{d}x$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\frac{1}{8 + 6t^2}$
+            - |-
+              $\frac{1}{4 + 3t^2}$
+            - |-
+              $\frac{1}{3 + 4t^2}$
+            - |-
+              $\frac{1 + t^2}{8 + 6t^2}$
+
+- id: b2-verschil
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Verschillende antwoorden
+  tags: [primitieve, goniometrische substitutie, t-formules]
+  opgave: |-
+    Twee leerlingen berekenen dezelfde integraal, elk met een andere substitutie. Ze vinden $F(x) + C$ en $G(x) + C$, en hebben allebei gelijk. Bereken bij a, b en c het getal $F(x) - G(x)$, exact of afgerond op 0,001.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\ig \dfrac{1}{\sqrt{4x - x^2}}\dx$ \ op $]0, 4[$: \ $F(x) = \bgsin\dfrac{x - 2}{2}$ \ en \ $G(x) = 2\bgsin\dfrac{\sqrt{x}}{2}$
+      antwoord: |-
+        vul $x = 2$ in: $0 - 2 \cdot \tfrac{\pi}{4} = -\tfrac{\pi}{2}$
+      nakijken: {getal: -1.5708, tol: 0.001}
+      fouten:
+        - antwoord: 1.5708
+          uitleg: |-
+            Dat is $G(x) - F(x)$.
+    - opgave: |-
+        $\ig \dfrac{1}{\sqrt{x^2 + 9}}\dx$: \ $F(x) = \ln\bigl(\sqrt{x^2 + 9} + x\bigr)$ \ en \ $G(x) = -\ln\bigl(\sqrt{x^2 + 9} - x\bigr)$
+      antwoord: |-
+        $F(x) - G(x) = \ln\bigl((x^2 + 9) - x^2\bigr) = \ln 9 \approx 2{,}197$
+      nakijken: {getal: 2.1972, tol: 0.001}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vul $x = 0$ in: $F(0) = \ln 3$, maar $G(0) = -\ln 3$.
+        - antwoord: 1.0986
+          uitleg: |-
+            Dat is alleen $F(0) = \ln 3$. Trek $G(0) = -\ln 3$ er nog af.
+    - opgave: |-
+        $\ig \dfrac{1}{1 + \sin x}\dx$ \ op $\bigl]-\tfrac{\pi}{2}, \tfrac{\pi}{2}\bigr[$: \ $F(x) = \dfrac{-2}{1 + \tan\frac x2}$ \ en \ $G(x) = \tan x - \dfrac{1}{\cos x}$
+      antwoord: |-
+        vul $x = 0$ in: $-2 - (-1) = -1$
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is $G(x) - F(x)$.
+        - antwoord: -3
+          uitleg: |-
+            $G(0) = 0 - 1$ is negatief, en $-2 - (-1) = -2 + 1$.
+    - opgave: |-
+        Welke twee functies kunnen \emph{niet} allebei een primitieve van dezelfde functie zijn, op $]0, 1[$?
+      antwoord: |-
+        (B): de afgeleiden $\dfrac{1}{\sqrt{x^2 + 1}}$ en $\dfrac{2}{\sqrt{4x^2 + 1}}$ zijn verschillend. Bij (A) en (C) is het verschil $\tfrac{\pi}{2}$, bij (D) is het $-\ln 5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\bgsin x$ en $-\bgcos x$
+            - |-
+              $\ln\bigl(x + \sqrt{x^2 + 1}\bigr)$ en $\ln\bigl(2x + \sqrt{4x^2 + 1}\bigr)$
+            - |-
+              $\bgtan x$ en $-\bgtan\tfrac1x$
+            - |-
+              $\ln\bigl(x + \sqrt{x^2 + 1}\bigr)$ en $\ln\bigl(5x + 5\sqrt{x^2 + 1}\bigr)$
+
 - id: b2-fout
   soort: bundel
   niveau: 2
@@ -662,6 +1209,53 @@
         $\ig \dfrac{x}{\sqrt{4 - x^2}}\dx = 2\bgsin\dfrac{x}{2} + C$
       antwoord: |-
         er staat een $x$ in de teller: substitutie $u = 4 - x^2$ geeft $-\sqrt{4 - x^2} + C$
+
+- id: b2-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [goniometrische substitutie, bepaalde integraal, fout zoeken]
+  opgave: |-
+    In elke uitwerking zit één denkfout. Wat daarna komt, is met die fout verder gerekend. Online geef je het nummer van de foute stap.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\ig_0^{10} \sqrt{100 - x^2}\dx$.\par\smallskip (1)~Stel $x = 10\sin u$, dus $\mathrm{d}x = 10\cos u\du$. Neem $u = \pi$ bij $x = 0$ en $u = \tfrac{\pi}{2}$ bij $x = 10$.\par (2)~De wortel is $\sqrt{100\cos^2 u} = 10\cos u$.\par (3)~De integraal wordt $100\int_{\pi}^{\pi/2} \cos^2 u\du$.\par (4)~Dat is $-25\pi$.\par Welke stap is fout?
+      antwoord: |-
+        stap 2: tussen $\tfrac{\pi}{2}$ en $\pi$ is $\cos u \leqslant 0$, dus de wortel is $-10\cos u$. De grenzen in stap 1 mogen wel, want $\sin\pi = 0$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Ongewoon, maar juist: $10\sin\pi = 0$ en $10\sin\tfrac{\pi}{2} = 10$. Kijk of elke volgende stap ook op $\bigl[\tfrac{\pi}{2}, \pi\bigr]$ klopt.
+    - opgave: |-
+        Wat is de juiste uitkomst van die integraal? Rond af op 0,1. Waaraan zie je meteen dat $-25\pi$ niet kan?
+      antwoord: |-
+        $25\pi \approx 78{,}5$: een kwart van een schijf met straal 10. De integrand is nergens negatief, dus de integraal ook niet
+      nakijken: {getal: 78.5, tol: 0.1}
+      fouten:
+        - antwoord: 157.1
+          uitleg: |-
+            Dat is een halve schijf. Van $x = 0$ tot $x = 10$ is het een kwart.
+    - opgave: |-
+        Bereken $\ig_0^1 \dfrac{x^2}{(x^2 + 1)^{5/2}}\dx$.\par\smallskip (1)~Stel $x = \tan u$: dan is $\mathrm{d}x = \tfrac{1}{\cos^2 u}\du$ en $(x^2 + 1)^{5/2} = \tfrac{1}{\cos^5 u}$.\par (2)~De integrand wordt $\tan^2 u\cos^3 u = \sin^2 u\cos u$.\par (3)~Een primitieve daarvan is $\tfrac13\sin^3 u$.\par (4)~De uitkomst is $\tfrac13\sin^3 1 - \tfrac13\sin^3 0 \approx 0{,}199$.\par Welke stap is fout?
+      antwoord: |-
+        stap 4: 0 en 1 zijn de grenzen van $x$. Voor $u$ zijn het 0 en $\tfrac{\pi}{4}$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Die stap klopt: $\tan^2 u\cos^2 u = \sin^2 u$, en er blijft één factor $\cos u$ over.
+    - opgave: |-
+        Wat is de juiste uitkomst van die tweede integraal? Rond af op 0,001.
+      antwoord: |-
+        $\tfrac13\sin^3\tfrac{\pi}{4} = \tfrac{\sqrt2}{12} \approx 0{,}118$
+      nakijken: {getal: 0.118, tol: 0.001}
+      fouten:
+        - antwoord: 0.236
+          uitleg: |-
+            $\bigl(\tfrac{\sqrt2}{2}\bigr)^3$ is $\tfrac{\sqrt2}{4}$, niet $\tfrac{\sqrt2}{2}$.
 
 - id: b2-waar1
   soort: bundel
@@ -848,6 +1442,163 @@
   antwoord: |-
     $\dfrac{1}{2r} \cdot \dfrac{\pi r^2}{2} = \dfrac{\pi r}{4}$, ongeveer 79\,\% van de straal
 
+- id: b2-trein
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [goniometrische substitutie, tangens, oneigenlijke integraal, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.055cm,y=.055cm,font=\scriptsize]
+        \fill[accent!20] (0,-30) -- (0,0) -- (40,0) -- cycle;
+        \draw[grijs,thick] (-48,-1) -- (58,-1) (-48,1) -- (58,1);
+        \foreach \t in {-46,-40,...,56} \draw[grijs] (\t,-2.4) -- (\t,2.4);
+        \draw[accent] (0,-30) -- (0,0) node[midway,left] {30 m};
+        \draw[accent] (0,-30) -- (40,0);
+        \fill[accent] (34,-3) rectangle (46,3);
+        \draw[lijngrijs,|-|] (0,8) -- (40,8) node[midway,above] {$x$};
+        \draw (0,-18) arc[start angle=90,end angle=36.87,radius=12];
+        \node at (6.6,-15.6) {$u$};
+        \fill (0,-30) circle (1.6pt) node[below] {meter};
+        \node[above] at (-30,2) {spoor};
+      \end{tikzpicture}
+  opgave: |-
+    Een geluidsmeter staat 30~m naast een recht spoor. Een locomotief rijdt voorbij met een constante snelheid en komt van heel ver. Is ze $x$ meter voorbij het dichtste punt van het spoor (met $x < 0$ als ze er nog naartoe rijdt), dan is de geluidssterkte bij de meter $I(x) = \tfrac{k}{x^2 + 900}$, met $k > 0$. De geluidsenergie die de meter opvangt, is evenredig met de integraal van $I$ over het stuk spoor dat de locomotief aflegt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat met $x = 30\tan u$ geldt: \mbox{$\int_a^b I(x)\dx = \tfrac{k}{30}(\beta - \alpha)$,} waarbij $\alpha$ en $\beta$ de waarden van $u$ zijn bij $x = a$ en $x = b$. Wat betekent $\beta - \alpha$ in de figuur?
+      antwoord: |-
+        $\ig_\alpha^\beta \dfrac{k\cos^2 u}{900} \cdot \dfrac{30}{\cos^2 u}\du = \dfrac{k}{30}(\beta - \alpha)$. Het is de hoek waaronder je vanaf de meter dat stuk spoor ziet: de opgevangen energie is evenredig met die hoek
+    - opgave: |-
+        Hoeveel procent van de energie van de hele rit vangt de meter op tussen $x = -30$ en $x = 30$?
+      antwoord: |-
+        de hoek gaat van $-\tfrac{\pi}{4}$ tot $\tfrac{\pi}{4}$, en bij de hele rit van $-\tfrac{\pi}{2}$ tot $\tfrac{\pi}{2}$: $50$\,\%
+      nakijken: {getal: 50}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Dat is alleen het stuk van 0 tot 30~m. Aan de andere kant komt er evenveel bij.
+    - opgave: |-
+        Tussen $-c$ en $c$ vangt de meter 90\,\% van de energie op. Bereken $c$. Rond af op een meter.
+      antwoord: |-
+        $\bgtan\tfrac{c}{30} = 0{,}9 \cdot \tfrac{\pi}{2}$, dus $c = 30\tan(0{,}45\pi) \approx 189$~m
+      nakijken: {getal: 189, tol: 1, eenheid: m}
+      fouten:
+        - antwoord: 379
+          uitleg: |-
+            Dat is de lengte van het hele stuk spoor. $c$ is de helft.
+    - opgave: |-
+        Een tweede meter staat 60~m van het spoor. De geluidssterkte is daar $\tfrac{k}{x^2 + 3600}$, met dezelfde $k$. Welk deel van de energie van de eerste meter vangt hij op tijdens de hele rit?
+      antwoord: |-
+        $\tfrac{k}{60} \cdot \pi$ tegenover $\tfrac{k}{30} \cdot \pi$: de helft, en niet een vierde. Hij hoort de locomotief stiller, maar ook langer
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Dat geldt alleen op het ogenblik dat de locomotief het dichtst bij is. Vergelijk de integralen.
+
+- id: b2-veer
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [goniometrische substitutie, sinus, oneigenlijke integraal, context]
+  opgave: |-
+    Een wagentje zit vast aan een veer en rijdt zonder wrijving heen en weer op een rail, tussen $x = -5$ en $x = 5$ (in cm). Op plaats $x$ is zijn snelheid $v(x) = 2\sqrt{25 - x^2}$, in cm/s. Over een kort stukje $\Delta x$ doet het ongeveer $\tfrac{\Delta x}{v(x)}$ seconden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de grootste snelheid van het wagentje, in cm/s?
+      antwoord: |-
+        $10$~cm/s, in het midden: $v(0) = 2 \cdot 5$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            Trek nog de wortel uit 25.
+    - opgave: |-
+        Bereken met een integraal hoelang het wagentje rijdt van $x = 0$ tot $x = 5$. Rond af op 0,01~s.
+      antwoord: |-
+        met $x = 5\sin u$: $\ig_0^5 \dfrac{1}{2\sqrt{25 - x^2}}\dx = \ig_0^{\pi/2} \tfrac12\du = \tfrac{\pi}{4} \approx 0{,}79$~s
+      nakijken: {getal: 0.785, tol: 0.01, eenheid: s}
+      fouten:
+        - antwoord: 1.57
+          uitleg: |-
+            De factor 2 van de snelheid staat in de noemer: er hoort nog een factor $\tfrac12$ bij.
+        - antwoord: 0.5
+          uitleg: |-
+            Het rijdt niet de hele tijd 10~cm/s: het vertraagt.
+    - opgave: |-
+        Hoeveel keer zo lang doet het over het stuk van $x = 2{,}5$ tot $x = 5$ als over het stuk van $x = 0$ tot $x = 2{,}5$?
+      antwoord: |-
+        $2$ keer: $u$ gaat van 0 tot $\tfrac{\pi}{6}$ op het eerste stuk, en van $\tfrac{\pi}{6}$ tot $\tfrac{\pi}{2}$ op het tweede
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De stukken zijn even lang, maar op het tweede stuk rijdt het trager.
+    - opgave: |-
+        Waar of niet waar? Rekt je de veer twee keer zo ver uit, zodat $v(x) = 2\sqrt{100 - x^2}$ tussen $-10$ en $10$, dan duurt één keer heen en weer ook twee keer zo lang.
+      antwoord: |-
+        niet waar: van $0$ tot $10$ duurt het $\ig_0^{\pi/2} \tfrac12\du = \tfrac{\pi}{4}$~s, evenveel als eerst. De weg is dubbel zo lang, maar de snelheid ook dubbel zo groot
+      nakijken: {waar: false}
+
+- id: b2-touw
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [goniometrische substitutie, sinus, booglengte, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.6cm,y=1.15cm,font=\scriptsize]
+        \draw[->,grijs] (-.15,0) -- (2.3,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-.15) -- (0,3.75) node[above,text=black] {$y$};
+        \draw[accent,thick] plot[domain=.42:2,samples=90,smooth] (\x,{2*ln((2+sqrt(4-(\x)^2))/\x)-sqrt(4-(\x)^2)});
+        \draw[fel!80!black,thick] (1,.9018) -- (0,2.6339);
+        \draw[lijngrijs,dashed] (1,.9018) -- (0,.9018);
+        \fill (1,.9018) circle (1.5pt) node[above right,inner sep=2pt] {$P(x, y)$};
+        \fill (0,2.6339) circle (1.5pt) node[left] {$K$};
+        \fill (2,0) circle (1.5pt) node[below] {2};
+        \node[below left,inner sep=2pt] at (0,0) {$O$};
+        \node at (.28,1.45) {2 m};
+      \end{tikzpicture}
+  opgave: |-
+    Een kind sleept een houten eendje aan een strak touw van 2~m over een plein. Eerst staat het kind in $O$ en het eendje in $(2, 0)$. Dan wandelt het kind langs de $y$-as naar boven. Het eendje beweegt altijd in de richting van het touw, dus het touw $[PK]$ raakt aan de baan van het eendje. De lengten zijn in meter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat voor de baan van het eendje \mbox{$y' = -\tfrac{\sqrt{4 - x^2}}{x}$} geldt, voor $0 < x \leqslant 2$.
+      antwoord: |-
+        $K$ ligt volgens Pythagoras $\sqrt{4 - x^2}$ hoger dan $P$, en $x$ naar links. De richtingscoëfficiënt van $PK$ is dus $\dfrac{\sqrt{4 - x^2}}{-x}$
+    - opgave: |-
+        Toon met $x = 2\sin u$ aan dat \mbox{$y = 2\ln\tfrac{2 + \sqrt{4 - x^2}}{x} - \sqrt{4 - x^2}$.} Gebruik dat \mbox{$\int \tfrac{1}{\sin u}\du = \ln\tan\tfrac u2 + C$} op $]0, \pi[$, en dat \mbox{$\tan\tfrac u2 = \tfrac{\sin u}{1 + \cos u}$.}
+      antwoord: |-
+        $y = -\ig \dfrac{2\cos^2 u}{\sin u}\du = -2\ig \Bigl(\dfrac{1}{\sin u} - \sin u\Bigr)\du = -2\ln\tan\dfrac u2 - 2\cos u + C$, met $\tan\dfrac u2 = \dfrac{x}{2 + \sqrt{4 - x^2}}$ en $2\cos u = \sqrt{4 - x^2}$. In $x = 2$ is $y = 0$, dus $C = 0$
+    - opgave: |-
+        Het eendje is nog 1~m van de $y$-as. Hoeveel meter heeft het kind gewandeld? Rond af op 0,01~m.
+      antwoord: |-
+        $y + \sqrt{4 - x^2} = 2\ln(2 + \sqrt3) \approx 2{,}63$~m
+      nakijken: {getal: 2.634, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 0.9
+          uitleg: |-
+            Dat is de hoogte $y$ van het eendje. Het kind staat nog $\sqrt{4 - x^2}$ hoger.
+    - opgave: |-
+        Welke afstand heeft het eendje dan zelf afgelegd? Rond af op 0,01~m.
+      antwoord: |-
+        $\sqrt{1 + y'^2} = \dfrac2x$, dus $\ig_1^2 \dfrac2x\dx = 2\ln 2 \approx 1{,}39$~m
+      nakijken: {getal: 1.386, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 1.35
+          uitleg: |-
+            Dat is de afstand in rechte lijn van $(2, 0)$ naar het eendje. De baan is gebogen.
+
 - id: b2-param
   soort: bundel
   niveau: 2
@@ -870,6 +1621,57 @@
         Voor welke $c > 0$ is $\ig_0^c \dfrac{1}{(x^2 + 1)^{3/2}}\dx = \tfrac35$?
       antwoord: |-
         $\dfrac{c}{\sqrt{c^2 + 1}} = \tfrac35$, dus $c = \tfrac34$
+
+- id: b2-schaal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Parameter
+  sectie: 1
+  tags: [substitutie, parameter]
+  opgave: |-
+    Neem $a > 0$. Met $x = as$ komt $a$ voor de integraal: \mbox{$\int_0^a \sqrt{a^2 - x^2}\dx = a^2\int_0^1 \sqrt{1 - s^2}\,\mathrm{d}s$.} Bepaal in a, b en c het gehele getal $n$. Je hoeft de integralen niet uit te rekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\ig_0^a x^2\sqrt{a^2 - x^2}\dx = a^n\ig_0^1 s^2\sqrt{1 - s^2}\,\mathrm{d}s$
+      antwoord: |-
+        $a^2 \cdot a \cdot a$, dus $n = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Ook $\mathrm{d}x = a\,\mathrm{d}s$ geeft een factor $a$.
+    - opgave: |-
+        $\ig_0^a \dfrac{1}{(x^2 + a^2)^{3/2}}\dx = a^n\ig_0^1 \dfrac{1}{(s^2 + 1)^{3/2}}\,\mathrm{d}s$
+      antwoord: |-
+        $\dfrac{1}{a^3} \cdot a$, dus $n = -2$
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            Ook $\mathrm{d}x = a\,\mathrm{d}s$ geeft een factor $a$.
+    - opgave: |-
+        $\ig_a^{2a} \dfrac{\sqrt{x^2 - a^2}}{x^2}\dx = a^n\ig_1^2 \dfrac{\sqrt{s^2 - 1}}{s^2}\,\mathrm{d}s$
+      antwoord: |-
+        $\dfrac{a}{a^2} \cdot a = 1$, dus $n = 0$: de waarde is voor elke $a$ dezelfde
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            Ook $\mathrm{d}x = a\,\mathrm{d}s$ geeft een factor $a$.
+    - opgave: |-
+        Gegeven is dat $\ig_0^1 s^2\sqrt{1 - s^2}\,\mathrm{d}s = \dfrac{\pi}{16}$. Bereken $\ig_0^6 x^2\sqrt{36 - x^2}\dx$. Rond af op 0,1.
+      antwoord: |-
+        $6^4 \cdot \tfrac{\pi}{16} = 81\pi \approx 254{,}5$
+      nakijken: {getal: 254.5, tol: 0.1}
+      fouten:
+        - antwoord: 42.4
+          uitleg: |-
+            Je nam $6^3$. Gebruik $n$ uit a.
+        - antwoord: 7.1
+          uitleg: |-
+            Je nam $6^2$, zoals in het voorbeeld. Hier staat er nog een factor $x^2$ bij.
 
 - id: b2-ellips
   soort: bundel
@@ -936,6 +1738,111 @@
       antwoord: |-
         $\tfrac{\pi}{4}$
       nakijken: {getal: 0.7854, tol: 0.001}
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Altijd, soms of nooit?
+  tags: [substitutie, symmetrie, bewijs]
+  opgave: |-
+    De functie $f$ is continu op $[-1, 1]$. Is de uitspraak altijd, soms of nooit waar? Bewijs, of geef twee voorbeelden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\int_0^{\pi/2} f(\sin x)\dx = \int_0^{\pi/2} f(\cos x)\dx$
+      antwoord: |-
+        altijd: stel $x = \tfrac{\pi}{2} - u$, dan is $\sin x = \cos u$, en de grenzen wisselen samen met het teken van $\mathrm{d}x$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &altijd
+            - altijd
+            - soms
+            - nooit
+    - opgave: |-
+        $\int_0^{\pi} f(\cos x)\dx = 0$
+      antwoord: |-
+        soms: voor $f(s) = s$ is het $\int_0^{\pi} \cos x\dx = 0$, voor $f(s) = 1$ is het $\pi$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *altijd
+    - opgave: |-
+        $\int_0^{\pi} f(\sin x)\dx = 2\int_0^{\pi/2} f(\sin x)\dx$
+      antwoord: |-
+        altijd: met $x = \pi - u$ is $\sin x = \sin u$, dus de integraal van $\tfrac{\pi}{2}$ tot $\pi$ is gelijk aan die van $0$ tot $\tfrac{\pi}{2}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *altijd
+    - opgave: |-
+        $\int_0^{1/2} \tfrac{f(x)}{\sqrt{1 - x^2}}\dx = 1 + \int_0^{\pi/6} f(\sin u)\du$
+      antwoord: |-
+        nooit: met $x = \sin u$ is de linkerkant gelijk aan $\int_0^{\pi/6} f(\sin u)\du$, dus de rechterkant is altijd precies 1 groter
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *altijd
+    - opgave: |-
+        $\int_0^{\pi/2} f(\sin x)\dx = \int_0^1 f(x)\dx$
+      antwoord: |-
+        soms: voor $f(s) = 0$ klopt het, voor $f(s) = 1$ staat er links $\tfrac{\pi}{2}$ en rechts 1. Met $x = \sin u$ wordt de rechterkant $\int_0^{\pi/2} f(\sin u)\cos u\du$: de factor $\cos u$ mag je niet weglaten
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *altijd
+
+- id: b2-pi
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [sinus, oppervlakte, denkopgave, bewijs]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=2.7,font=\scriptsize]
+        \fill[accent!35] (0,0) -- (0,1) arc[start angle=90,end angle=60,radius=1] -- (.5,0) -- cycle;
+        \draw[->,grijs] (-.08,0) -- (1.18,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-.08) -- (0,1.14) node[above,text=black] {$y$};
+        \draw[accent,thick] (1,0) arc[start angle=0,end angle=90,radius=1];
+        \draw[accent] (.5,0) -- (.5,.866);
+        \draw[accent,dashed] (0,0) -- (.5,.866);
+        \node[below] at (.5,0) {$\frac12$};
+        \node[below] at (1,0) {1};
+        \node[left] at (0,1) {1};
+      \end{tikzpicture}
+  opgave: |-
+    Met $I = \ig_0^{1/2} \sqrt{1 - x^2}\dx$ kun je $\pi$ insluiten zonder $\pi$ in je rekentoestel in te tikken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon met de figuur aan dat $I = \dfrac{\pi}{12} + \dfrac{\sqrt3}{8}$.
+      antwoord: |-
+        de sector heeft hoek $\bgsin\tfrac12 = \tfrac{\pi}{6}$ en oppervlakte $\tfrac{\pi}{12}$; de driehoek heeft basis $\tfrac12$ en hoogte $\tfrac{\sqrt3}{2}$
+    - opgave: |-
+        Toon aan dat $1 - \dfrac{x^2}{2} - \dfrac{x^4}{2} \leqslant \sqrt{1 - x^2} \leqslant 1 - \dfrac{x^2}{2}$ \mbox{voor $0 \leqslant x \leqslant 1$.}
+      antwoord: |-
+        alle leden zijn positief of nul, dus je mag kwadrateren. Met $s = x^2$ is $\bigl(1 - \tfrac s2\bigr)^2 = 1 - s + \tfrac{s^2}{4} \geqslant 1 - s$, en $\bigl(1 - \tfrac s2 - \tfrac{s^2}{2}\bigr)^2 = 1 - s - \tfrac{s^2}{4}(3 - 2s - s^2) \leqslant 1 - s$, want $3 - 2s - s^2 = (1 - s)(3 + s) \geqslant 0$
+    - opgave: |-
+        Integreer de drie leden van 0 tot $\tfrac12$. Tussen welke twee getallen ligt $\pi$ dus zeker? Rond af op 0,01, de ondergrens naar beneden en de bovengrens naar boven. Online eerst de ondergrens.
+      antwoord: |-
+        $\tfrac{23}{48} - \tfrac{1}{320} \leqslant I \leqslant \tfrac{23}{48}$, dus $3{,}114\ldots \leqslant \pi \leqslant 3{,}151\ldots$. Afgerond ligt $\pi$ tussen $3{,}11$ en $3{,}16$
+      nakijken: {getallen: [3.11, 3.16]}
+      fouten:
+        - antwoord: [3.11, 3.15]
+          uitleg: |-
+            De bovengrens is $3{,}1519\ldots$: naar beneden afgerond ben je niet meer zeker.
+    - opgave: |-
+        Doe hetzelfde op $[0, 1]$, waar de integraal $\tfrac{\pi}{4}$ is. Tussen welke twee getallen ligt $\pi$ nu? Rond af zoals in c. Waarom is dat minder nauwkeurig?
+      antwoord: |-
+        $\tfrac56 - \tfrac{1}{10} \leqslant \tfrac{\pi}{4} \leqslant \tfrac56$, dus $\pi$ ligt tussen $2{,}93$ en $3{,}34$. Het verschil $\tfrac{x^4}{2}$ tussen de twee grenzen is klein voor kleine $x$, maar groeit tot $\tfrac12$ in $x = 1$
+      nakijken: {getallen: [2.93, 3.34]}
+      fouten:
+        - antwoord: [2.93, 3.33]
+          uitleg: |-
+            De bovengrens is $\tfrac{10}{3} = 3{,}333\ldots$: rond ze naar boven af.
 
 - id: b2-bgtan
   soort: bundel
