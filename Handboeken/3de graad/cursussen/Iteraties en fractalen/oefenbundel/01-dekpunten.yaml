@@ -82,6 +82,55 @@
         $2$; $0{,}4$; $1{,}724$
       nakijken: {getallen: [2, 0.4, 1.724], tol: 0.001}
 
+- id: b1-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een baan berekenen
+  tags: [baan, itereren, dekpunt, aflezen, tabel]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+      \hline
+      $x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline
+      $f(x)$ & 4 & 0 & 2 & 1 & 5 & 5 & 3 & 2 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Van een functie $f$ ken je alleen de waarden in de tabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef $x_1$, $x_2$, $x_3$ en $x_4$ van de baan van $x_0 = 3$.
+      antwoord: |-
+        $1$; $0$; $4$; $5$
+      nakijken: {getallen: [1, 0, 4, 5]}
+      sectie: 1
+    - opgave: |-
+        Welke getallen in de tabel zijn dekpunten?
+      antwoord: |-
+        $2$ en $5$: daar is $f(x) = x$
+      nakijken: {getallen: [2, 5], volgorde: vrij}
+      sectie: 2
+    - opgave: |-
+        Bereken $\iter f3(6)$.
+      antwoord: |-
+        $6 \to 3 \to 1 \to 0$, dus $\iter f3(6) = 0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 27
+          uitleg: |-
+            Dat is $\bigl(f(6)\bigr)^3 = 3^3$. Bij $\iter f3(6)$ pas je $f$ drie keer na elkaar toe: zoek telkens de vorige uitkomst op in de tabel.
+      sectie: 1
+    - opgave: |-
+        Van hoeveel van de acht startwaarden in de tabel komt de baan in 5 terecht? Tel 5 zelf mee.
+      antwoord: |-
+        $6$: alle behalve 2 (een dekpunt) en 7 (die gaat naar 2)
+      nakijken: {getal: 6}
+      sectie: 2
+
 - id: b1-iter
   soort: bundel
   niveau: 1
@@ -123,6 +172,76 @@
       antwoord: |-
         $\dfrac{x - 2}{5 - 2x}$
       nakijken: {uitdr: '(x-2)/(5-2*x)'}
+
+- id: b1-nde
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Itereren als voorschrift
+  sectie: 1
+  tags: [iteratie, samenstellen, expliciete formule]
+  opgave: |-
+    Zoek een patroon in de iteraties van $f(x) = 4x - 3$ en van $g(x) = \sqrt{x^2 + 3}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef het voorschrift van $\iter f3$, zo eenvoudig mogelijk.
+      antwoord: |-
+        $\iter f2(x) = 16x - 15$ en $\iter f3(x) = 64x - 63$
+      nakijken: {uitdr: '64*x-63'}
+      fouten:
+        - antwoord: '64*x-27'
+          uitleg: |-
+            De constante is geen macht van 3: $4(4x - 3) - 3 = 16x - 15$, en niet $16x - 9$.
+    - opgave: |-
+        Voor welke $n$ is $\iter fn(x) = 1024x - 1023$?
+      antwoord: |-
+        $\iter fn(x) = 4^n x - (4^n - 1)$, en $4^5 = 1024$: $n = 5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        Geef het voorschrift van $\iter g2$, zo eenvoudig mogelijk.
+      antwoord: |-
+        $\sqrt{(x^2 + 3) + 3} = \sqrt{x^2 + 6}$
+      nakijken: {uitdr: 'sqrt(x^2+6)'}
+    - opgave: |-
+        Bereken $x_{16}$ van de baan van $x_0 = 1$ onder $g$, zonder alle tussenstappen.
+      antwoord: |-
+        $\iter gn(x) = \sqrt{x^2 + 3n}$, dus $x_{16} = \sqrt{1 + 48} = 7$
+      nakijken: {getal: 7}
+
+- id: b1-tweetoetsen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Itereren als voorschrift
+  tags: [samenstellen, dekpunt, afgeleide, rekentoestel, bewijs]
+  opgave: |-
+    Je tikt 100 in op je rekentoestel. Daarna herhaal je telkens twee bewerkingen: eerst de vierkantswortel $w(x) = \sqrt x$, dan 20 bijtellen, $t(x) = x + 20$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Naar welk getal gaat wat je telkens ziet na het bijtellen van 20?
+      antwoord: |-
+        het dekpunt van $t(w(x)) = \sqrt x + 20$: met $s = \sqrt x \geqslant 0$ geeft $s^2 - s - 20 = 0$ alleen $s = 5$, dus $x = 25$
+      nakijken: {getal: 25}
+      sectie: 2
+    - opgave: |-
+        Naar welk getal gaat wat je telkens ziet na de vierkantswortel?
+      antwoord: |-
+        het dekpunt van $w(t(x)) = \sqrt{x + 20}$: $x^2 = x + 20$ geeft $x = 5$ ($-4$ voldoet niet)
+      nakijken: {getal: 5}
+      sectie: 2
+    - opgave: |-
+        Bereken de afgeleide van $\sqrt x + 20$ in haar dekpunt, en dan die van $\sqrt{x + 20}$ in haar dekpunt.
+      antwoord: |-
+        $\tfrac{1}{2\sqrt{25}} = 0{,}1$ en $\tfrac{1}{2\sqrt{25}} = 0{,}1$: de twee banen naderen hun dekpunt even snel
+      nakijken: {getallen: [0.1, 0.1]}
+      sectie: 3
+    - opgave: |-
+        Neem twee willekeurige functies $u$ en $v$, en een dekpunt $p$ van $v \circ u$. Toon aan dat $u(p)$ een dekpunt is van $u \circ v$.
+      antwoord: |-
+        $v(u(p)) = p$. Pas $u$ toe op beide leden: $u\bigl(v(u(p))\bigr) = u(p)$, en dat zegt dat $u(p)$ een dekpunt is van $u \circ v$. Hier is $p = 25$ en $u(p) = \sqrt{25} = 5$.
+      sectie: 2
 
 - id: b1-dekpunt
   soort: bundel
@@ -316,6 +435,149 @@
           opties: [beide naar 1, 'naar 1 en naar $+\infty$', 'naar 2 en naar $+\infty$', beide naar 2]
       sectie: 3
 
+- id: b1-herken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het spinnenwebdiagram
+  sectie: 3
+  tags: [spinnenwebdiagram, aantrekkend, afstotend, meerkeuze]
+  figuur:
+    opties: |-
+      6.2cm
+    code: |-
+      \begin{tikzpicture}[scale=.66,font=\scriptsize]
+        \begin{scope}
+          \draw[black!14,very thin] (0,0) grid (4,4);
+          \draw[lijngrijs,thick] (0,0) -- (4,4);
+          \begin{scope}\clip (0,0) rectangle (4,4);
+          \kromme{0}{4}{1.4*\x-.8}
+          \spinnenweb{1.4*\x-.8}{2.2}{6}
+          \end{scope}
+          \fill[accent] (2,2) circle (2.4pt);
+          \node[above] at (2,4) {figuur 1};
+          \node[below] at (2,0) {$2$};\node[below] at (4,0) {$4$};\node[left] at (0,2) {$2$};\node[left] at (0,4) {$4$};
+        \end{scope}
+        \begin{scope}[xshift=5.1cm]
+          \draw[black!14,very thin] (0,0) grid (4,4);
+          \draw[lijngrijs,thick] (0,0) -- (4,4);
+          \begin{scope}\clip (0,0) rectangle (4,4);
+          \kromme{0}{4}{3.4-.7*\x}
+          \spinnenweb{3.4-.7*\x}{.3}{8}
+          \end{scope}
+          \fill[accent] (2,2) circle (2.4pt);
+          \node[above] at (2,4) {figuur 2};
+          \node[below] at (2,0) {$2$};\node[below] at (4,0) {$4$};\node[left] at (0,2) {$2$};\node[left] at (0,4) {$4$};
+        \end{scope}
+        \begin{scope}[yshift=-5.6cm]
+          \draw[black!14,very thin] (0,0) grid (4,4);
+          \draw[lijngrijs,thick] (0,0) -- (4,4);
+          \begin{scope}\clip (0,0) rectangle (4,4);
+          \kromme{0}{4}{4.6-1.3*\x}
+          \spinnenweb{4.6-1.3*\x}{2.2}{7}
+          \end{scope}
+          \fill[accent] (2,2) circle (2.4pt);
+          \node[above] at (2,4) {figuur 3};
+          \node[below] at (2,0) {$2$};\node[below] at (4,0) {$4$};\node[left] at (0,2) {$2$};\node[left] at (0,4) {$4$};
+        \end{scope}
+        \begin{scope}[xshift=5.1cm,yshift=-5.6cm]
+          \draw[black!14,very thin] (0,0) grid (4,4);
+          \draw[lijngrijs,thick] (0,0) -- (4,4);
+          \begin{scope}\clip (0,0) rectangle (4,4);
+          \kromme{0}{4}{.6*\x+.8}
+          \spinnenweb{.6*\x+.8}{.2}{6}
+          \end{scope}
+          \fill[accent] (2,2) circle (2.4pt);
+          \node[above] at (2,4) {figuur 4};
+          \node[below] at (2,0) {$2$};\node[below] at (4,0) {$4$};\node[left] at (0,2) {$2$};\node[left] at (0,4) {$4$};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Elke figuur toont een rechte $y = f(x)$, de rechte $y = x$ (grijs) en het spinnenwebdiagram van een baan. Alle vier de functies hebben het dekpunt 2. Welke figuur hoort bij $f$?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x) = 0{,}6x + 0{,}8$
+      antwoord: |-
+        (D) $f'(2) = 0{,}6$: een trap naar 2
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+    - opgave: |-
+        $f(x) = -1{,}3x + 4{,}6$
+      antwoord: |-
+        (C) $f'(2) = -1{,}3$: een spinnenweb dat naar buiten draait
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+    - opgave: |-
+        $f(x) = 1{,}4x - 0{,}8$
+      antwoord: |-
+        (A) $f'(2) = 1{,}4$: een trap weg van 2
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+    - opgave: |-
+        $f(x) = -0{,}7x + 3{,}4$
+      antwoord: |-
+        (B) $f'(2) = -0{,}7$: een spinnenweb dat naar 2 draait
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+
+- id: b1-lijnstukken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het spinnenwebdiagram
+  tags: [spinnenwebdiagram, aflezen, dekpunt, aantrekkingsgebied]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[scale=.62,font=\scriptsize]
+        \draw[black!7,very thin,step=.5] (0,0) grid (6,6);
+        \rooster{0}{1}{6}{0}{1}{6}
+        \eerstebissectrice{0}{6.2}
+        \draw[accent,thick] (0,1) -- (2,1) -- (4,5) -- (6,5);
+        \node[accent,above] at (.6,1) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek van $f$ op $[0, 6]$ bestaat uit drie lijnstukken. Neem de figuur over en teken zelf de spinnenwebdiagrammen die je nodig hebt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees alle dekpunten af.
+      antwoord: |-
+        $1$, $3$ en $5$: de snijpunten met $y = x$
+      nakijken: {getallen: [1, 3, 5], volgorde: vrij, tol: 0.1}
+      sectie: 2
+    - opgave: |-
+        In welk getal komt de baan van $x_0 = 2{,}5$ tot rust?
+      antwoord: |-
+        $2{,}5 \to 2 \to 1$: in $1$
+      nakijken: {getal: 1, tol: 0.1}
+      sectie: 1
+    - opgave: |-
+        Na hoeveel stappen is de baan van $x_0 = 3{,}25$ in een dekpunt?
+      antwoord: |-
+        $3{,}25 \to 3{,}5 \to 4 \to 5$: na $3$ stappen
+      nakijken: {getal: 3}
+      sectie: 1
+    - opgave: |-
+        Welke startwaarden in $[0, 6]$ horen bij het aantrekkingsgebied van 5?
+      antwoord: |-
+        (B) $]3, 6]$: rechts van 3 ligt de grafiek boven $y = x$ tot in 5, en vanaf 4 kom je meteen in 5. In 3 zelf blijf je staan.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['$[3, 6]$', '$]3, 6]$', '$[4, 6]$', '$]1, 6]$']
+      sectie: 3
+
 - id: b1-soort
   soort: bundel
   niveau: 1
@@ -430,6 +692,59 @@
           juist: 1
           opties: [aantrekkend, afstotend, het criterium beslist niet]
 
+- id: b1-lineair
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aantrekken of afstoten
+  sectie: 3
+  tags: [lineaire iteratie, aantrekkend, afstotend, startwaarde, meerkeuze]
+  opgave: |-
+    Wat doet de baan van $x_0$ op lange termijn? Bepaal het zonder veel termen te berekenen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = 0{,}7x + 6$, \ $x_0 = 100$
+      antwoord: |-
+        (A) dekpunt 20, met $f' = 0{,}7$: bij een lineaire functie trekt het elke baan aan
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ze gaat naar het dekpunt, 'ze gaat naar $+\infty$', 'ze gaat naar $-\infty$', ze blijft wisselen tussen twee getallen, ze springt met steeds grotere sprongen]
+    - opgave: |-
+        $f(x) = 1{,}2x - 3$, \ $x_0 = 14$
+      antwoord: |-
+        (C) dekpunt 15, afstotend, en 14 ligt links ervan
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [ze gaat naar het dekpunt, 'ze gaat naar $+\infty$', 'ze gaat naar $-\infty$', ze blijft wisselen tussen twee getallen, ze springt met steeds grotere sprongen]
+    - opgave: |-
+        $f(x) = 9 - x$, \ $x_0 = 1$
+      antwoord: |-
+        (D) $1$, $8$, $1$, $8$, \ldots\ rond het dekpunt $4{,}5$, met $f' = -1$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [ze gaat naar het dekpunt, 'ze gaat naar $+\infty$', 'ze gaat naar $-\infty$', ze blijft wisselen tussen twee getallen, ze springt met steeds grotere sprongen]
+    - opgave: |-
+        $f(x) = x + 0{,}01$, \ $x_0 = -50$
+      antwoord: |-
+        (B) geen dekpunt: elke stap komt er $0{,}01$ bij, traag maar zonder grens
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [ze gaat naar het dekpunt, 'ze gaat naar $+\infty$', 'ze gaat naar $-\infty$', ze blijft wisselen tussen twee getallen, ze springt met steeds grotere sprongen]
+    - opgave: |-
+        $f(x) = -1{,}1x + 21$, \ $x_0 = 9{,}9$
+      antwoord: |-
+        (E) dekpunt 10, met $f' = -1{,}1$: afstotend, en de baan springt om 10 heen
+      nakijken:
+        keuze:
+          juist: 4
+          opties: [ze gaat naar het dekpunt, 'ze gaat naar $+\infty$', 'ze gaat naar $-\infty$', ze blijft wisselen tussen twee getallen, ze springt met steeds grotere sprongen]
+
 - id: b1-dekpunt2
   soort: bundel
   niveau: 2
@@ -511,6 +826,63 @@
         $5$, met $f'(p) = 0{,}3$ (het enige dekpunt)
       nakijken: {getal: 5}
 
+- id: b1-schat
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aantrekken of afstoten
+  sectie: 3
+  tags: [aantrekkend, afgeleide, convergentiesnelheid, tabel]
+  figuur:
+    opties: |-
+      2.6cm
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}%
+      \begin{tabular}{|c|c|}
+      \hline
+      $n$ & $x_n$ \\ \hline
+      0 & 3,5000 \\
+      1 & 2,7928 \\
+      2 & 3,0817 \\
+      3 & 2,9671 \\
+      4 & 3,0131 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een programma itereert een functie $f$ waarvan je het voorschrift niet kent. Je weet wel dat 3 een dekpunt is. De tabel toont een baan, op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $x_n - 3$ voor $n = 0$ tot $4$, en schat daarmee $f'(3)$ op één decimaal.
+      antwoord: |-
+        $0{,}5$; $-0{,}2072$; $0{,}0817$; $-0{,}0329$; $0{,}0131$. De opeenvolgende verhoudingen zijn ongeveer $-0{,}41$; $-0{,}39$; $-0{,}40$; $-0{,}40$, dus $f'(3) \approx -0{,}4$
+      nakijken: {getal: -0.4}
+      fouten:
+        - antwoord: 0.4
+          uitleg: |-
+            Let op het teken: $x_n - 3$ is afwisselend positief en negatief, dus de verhouding is negatief.
+    - opgave: |-
+        Voorspel $x_5$ op drie decimalen.
+      antwoord: |-
+        $x_5 - 3 \approx -0{,}4 \cdot 0{,}0131 \approx -0{,}005$, dus $x_5 \approx 2{,}995$
+      nakijken: {getal: 2.995, tol: 0.001}
+    - opgave: |-
+        Na hoeveel stappen, geteld vanaf $x_0$, verwacht je voor het eerst dat ${|x_n - 3|} < 10^{-6}$? Reken verder vanaf $x_4$.
+      antwoord: |-
+        $0{,}0131 \cdot 0{,}4^{\,k} < 10^{-6}$ geeft $k > 10{,}3$, dus $k = 11$ stappen na $x_4$: bij $n = 15$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 11
+          uitleg: |-
+            Dat is het aantal stappen vanaf $x_4$. Tel de eerste vier stappen erbij.
+    - opgave: |-
+        Een tweede baan start in $3{,}001$. Aan welke kant van 3 ligt haar term $x_7$?
+      antwoord: |-
+        (A) links: $f'(3) < 0$, dus de baan springt telkens naar de andere kant. Na een oneven aantal stappen ligt ze links van 3.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [links van 3, rechts van 3]
+
 - id: b1-dosis
   soort: bundel
   niveau: 2
@@ -582,6 +954,117 @@
       nakijken: {getal: 12, eenheid: min}
       sectie: 3
 
+- id: b1-vouwen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, dekpunt, lineaire iteratie, meetkunde]
+  figuur:
+    opties: |-
+      4.7cm
+    code: |-
+      \begin{tikzpicture}[x=.145cm,y=1cm,font=\scriptsize]
+        \draw[fill=black!4] (0,0) rectangle (30,.8);
+        \draw[accent,thick] (12,0) -- (12,.8);
+        \draw[dashed] (21,0) -- (21,.8);
+        \draw[accent,thick,dashed] (10.5,0) -- (10.5,.8);
+        \node[below] at (0,0) {$0$};
+        \node[below] at (30,0) {$30$};
+        \node[above,accent] at (12.6,.8) {$x_0$};
+        \node[above] at (21,.8) {vouw 1};
+        \node[below,accent] at (10.5,0) {$x_1$ (vouw 2)};
+      \end{tikzpicture}
+  opgave: |-
+    Zo vouw je een strook papier van 30 cm in drie gelijke delen, zonder meetlat. Zet op het zicht een streepje op ongeveer een derde, op $x_0$ cm van de linkerrand. Vouw de rechterrand tot op het streepje: vouw 1 ligt midden tussen het streepje en de rechterrand. Vouw daarna de linkerrand tot op vouw 1: vouw~2 ligt midden tussen de linkerrand en vouw 1. Dat is je nieuwe streepje, op $x_1$ cm. Zo doe je ronde na ronde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $x_1$ en $x_2$ als $x_0 = 12$.
+      antwoord: |-
+        vouw 1 op 21 cm, dus $x_1 = 10{,}5$; daarna vouw 1 op $20{,}25$ cm, dus $x_2 = 10{,}125$
+      nakijken: {getallen: [10.5, 10.125]}
+      sectie: 1
+    - opgave: |-
+        Geef het voorschrift van de functie $f$ met $x_n = f(x_{n-1})$.
+      antwoord: |-
+        $f(x) = \tfrac12 \cdot \tfrac{x + 30}{2} = \tfrac{x + 30}{4}$
+      nakijken: {uitdr: '(x+30)/4'}
+      fouten:
+        - antwoord: '(x+30)/2'
+          uitleg: |-
+            Dat is de plaats van vouw 1. Vouw 2 ligt midden tussen de linkerrand en vouw 1: deel nog eens door 2.
+      sectie: 1
+    - opgave: |-
+        Bepaal het dekpunt $p$ en $f'(p)$. Waarom werkt de methode, ook als je eerste streepje slecht staat?
+      antwoord: |-
+        $p = 10$ en $f'(p) = 0{,}25$: het dekpunt is precies een derde van 30 cm. De functie is lineair, dus de afstand tot 10 wordt bij elke ronde precies 4 keer zo klein, waar je ook begint.
+      nakijken: {getallen: [10, 0.25]}
+      sectie: 3
+    - opgave: |-
+        Na hoeveel rondes ligt het streepje, met $x_0 = 12$, voor het eerst op minder dan $0{,}1$ mm van de juiste plaats?
+      antwoord: |-
+        $2 \cdot 0{,}25^n < 0{,}01$ (in cm) geeft $4^n > 200$: na $4$ rondes
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Let op de eenheid: $0{,}1$ mm is $0{,}01$ cm. Na 3 rondes is de fout nog $\tfrac{2}{64} \approx 0{,}03$ cm.
+      sectie: 3
+
+- id: b1-filter
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, dekpunt, aantrekkend, afstotend, aantrekkingsgebied]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[scale=3.4,font=\scriptsize]
+        \draw[black!14,very thin,step=.1] (0,0) grid (1,1);
+        \draw[->,grijs] (0,0) -- (1.1,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,0) -- (0,1.1) node[above,text=black] {$y$};
+        \foreach \t/\l in {.5/{0{,}5},1/1}{\node[below,inner sep=2pt] at (\t,0) {$\l$};\node[left,inner sep=2pt] at (0,\t) {$\l$};}
+        \node[below left,inner sep=2pt] at (0,0) {$0$};
+        \draw[lijngrijs,thick] (0,0) -- (1,1);
+        \kromme{0}{1}{3*(\x)^2-2*(\x)^3}
+        \node[accent,left] at (.7,.84) {$f$};
+        \node[right] at (.72,.62) {$y = x$};
+      \end{tikzpicture}
+  opgave: |-
+    Elk punt van een zwart-witfoto heeft een grijswaarde van 0 (zwart) tot 1 (wit). Een filter versterkt het contrast: het vervangt elke grijswaarde $x$ door $f(x) = 3x^2 - 2x^3$. Je past het filter telkens opnieuw toe op het resultaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke grijswaarden verandert het filter niet?
+      antwoord: |-
+        $3x^2 - 2x^3 = x$ geeft $x\,(2x - 1)(x - 1) = 0$: $0$; $0{,}5$ en $1$
+      nakijken: {getallen: [0, 0.5, 1], volgorde: vrij}
+      sectie: 2
+    - opgave: |-
+        Bereken $f'$ in die drie dekpunten, van het kleinste naar het grootste. Welke zijn aantrekkend?
+      antwoord: |-
+        $f'(x) = 6x - 6x^2$ geeft $0$; $1{,}5$ en $0$: de dekpunten 0 en 1 trekken aan, $0{,}5$ stoot af
+      nakijken: {getallen: [0, 1.5, 0]}
+      sectie: 3
+    - opgave: |-
+        Een punt heeft grijswaarde $0{,}4$. Na hoeveel keer filteren is dat voor het eerst minder dan $0{,}01$?
+      antwoord: |-
+        $0{,}352$; $0{,}284$; $0{,}197$; $0{,}101$; $0{,}028$; $0{,}002$: na $6$ keer
+      nakijken: {getal: 6}
+      sectie: 1
+    - opgave: |-
+        Hoe ziet de foto eruit als je het filter heel vaak toepast, als geen enkel punt precies grijswaarde $0{,}5$ heeft?
+      antwoord: |-
+        (C) onder $0{,}5$ daalt de baan naar 0, erboven stijgt ze naar 1
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [helemaal grijs, helemaal zwart, alleen zwart en wit, zoals de oorspronkelijke foto]
+      sectie: 3
+
 - id: b1-param
   soort: bundel
   niveau: 2
@@ -618,6 +1101,45 @@
       antwoord: |-
         $3a = 9$: $a = 3$
       nakijken: {getal: 3}
+
+- id: b1-ontwerp
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een parameter bepalen
+  tags: [dekpunt, parameter, afgeleide, voorschrift]
+  opgave: |-
+    Bepaal $a$ en $b$, in die volgorde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x) = ax + b$ heeft het dekpunt 5. Elke baan springt om 5 heen, en bij elke stap halveert de afstand tot 5.
+      antwoord: |-
+        springend en halveren: $a = -0{,}5$; $5 = -2{,}5 + b$ geeft $b = 7{,}5$
+      nakijken: {getallen: [-0.5, 7.5]}
+      fouten:
+        - antwoord: [0.5, 2.5]
+          uitleg: |-
+            Dan halveert de afstand wel, maar de baan loopt als een trap naar 5. Springen vraagt een negatieve helling.
+      sectie: 3
+    - opgave: |-
+        $f(x) = \tfrac{a}{x + b}$ heeft de dekpunten 3 en $-7$.
+      antwoord: |-
+        $x^2 + bx - a = (x - 3)(x + 7) = x^2 + 4x - 21$: $a = 21$ en $b = 4$
+      nakijken: {getallen: [21, 4]}
+      sectie: 2
+    - opgave: |-
+        $f(x) = x^2 + ax + b$ heeft het dekpunt 4, met $f'(4) = 0$.
+      antwoord: |-
+        $8 + a = 0$ geeft $a = -8$; $16 - 32 + b = 4$ geeft $b = 20$
+      nakijken: {getallen: [-8, 20]}
+      sectie: 3
+    - opgave: |-
+        $f(x) = ax^3 + bx$ heeft het dekpunt 1, met $f'(1) = 2$.
+      antwoord: |-
+        $a + b = 1$ en $3a + b = 2$: $a = 0{,}5$ en $b = 0{,}5$ (dan is $f'(0) = 0{,}5$: het dekpunt 0 trekt aan)
+      nakijken: {getallen: [0.5, 0.5]}
+      sectie: 3
 
 - id: b1-waar
   soort: bundel
@@ -716,6 +1238,105 @@
             $x_2 = f(x_1)$: vul $x_1 = 4$ in, en tel niets op.
       sectie: 1
 
+- id: b1-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout, redenering, meerkeuze]
+  opgave: |-
+    In elke redenering is precies één stap fout. Welke? Verbeter ze.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $f(x) = \sqrt{5x + 6}$. (1)~$x^2 = 5x + 6$ geeft 6 en $-1$, maar $f(-1) = 1$: alleen 6 is een dekpunt. (2)~$f'(x) = \tfrac{1}{2\sqrt{5x + 6}}$. (3)~Dus $f'(6)$ ligt tussen $-1$ en 1. (4)~Dus 6 is aantrekkend.
+      antwoord: |-
+        (B) kettingregel: $f'(x) = \tfrac{5}{2\sqrt{5x + 6}}$, dus $f'(6)~= \tfrac{5}{12}$. Het besluit klopt nog, maar de afstand krimpt per stap met ongeveer $\tfrac{5}{12}$, niet met $\tfrac{1}{12}$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [stap 1, stap 2, stap 3, stap 4]
+      sectie: 3
+    - opgave: |-
+        Neem $f(x) = x^3 - 3x^2 + 3x$. (1)~Deel $x^3 - 3x^2 + 3x = x$ door $x$: $x^2 - 3x + 2 = 0$, dus de dekpunten zijn 1 en 2. (2)~$f'(x) = 3x^2 - 6x + 3$. (3)~$f'(1)~= 0$, dus 1 is aantrekkend. (4)~$f'(2)~= 3$, dus 2 is afstotend.
+      antwoord: |-
+        (A) delen door $x$ mag alleen als $x \neq 0$: ook 0 is een dekpunt, met $f'(0)~= 3$ (afstotend)
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [stap 1, stap 2, stap 3, stap 4]
+      sectie: 2
+    - opgave: |-
+        Neem $f(x) = 1{,}5x - 4$ en $x_0 = 10$. (1)~$1{,}5x - 4 = x$ geeft het dekpunt 8. (2)~$f$ is continu, dus als een baan convergeert, is haar limiet een dekpunt. (3)~Dus de baan van 10 convergeert naar 8. (4)~Voor $x_0 = 8$ is de baan constant.
+      antwoord: |-
+        (C) de stelling zegt waar een convergente baan heen gaat, niet of een baan convergeert. Hier is $f'(8)~= 1{,}5$: $10$; $11$; $12{,}5$; \ldots\ loopt weg.
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [stap 1, stap 2, stap 3, stap 4]
+      sectie: 2
+    - opgave: |-
+        Neem $f(x) = \tfrac13 x^2$. (1)~De dekpunten zijn 0 en 3. (2)~$f'(0)~= 0$, dus 0 is aantrekkend. (3)~Voor $0 < x < 3$ is $0 < f(x) < x$, dus daar daalt elke baan naar 0. (4)~Dus het aantrekkingsgebied van 0 is $]0, 3[$.
+      antwoord: |-
+        (D) stap 3 zegt niets over andere startwaarden. Ook 0 zelf hoort erbij, en omdat $f(-x) = f(x)$ ook $\left]-3, 0\right[$: het gebied is $\left]-3, 3\right[$.
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [stap 1, stap 2, stap 3, stap 4]
+      sectie: 3
+
+- id: b1-genoeg
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Genoeg informatie?
+  sectie: 3
+  tags: [redeneren, aantrekkend, criterium, meerkeuze]
+  opgave: |-
+    De functie $f$ is overal afleidbaar. Je krijgt telkens andere informatie over $f$. Volgt daaruit dat de baan van $x_0 = 1$ naar 4 convergeert?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(4) = 4$ en $f'(4) = 0{,}3$
+      antwoord: |-
+        (C) 4 trekt aan, maar misschien alleen heel dichtbij: 1 kan zelf een dekpunt zijn
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['ja, zeker', 'nee, zeker niet', dat kun je niet weten]
+    - opgave: |-
+        $f$ is lineair, $f(4) = 4$ en $f'(4) = -0{,}9$
+      antwoord: |-
+        (A) bij een lineaire functie is $x_n - 4 = (-0{,}9)^n (x_0 - 4)$, en dat gaat naar 0 voor elke $x_0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['ja, zeker', 'nee, zeker niet', dat kun je niet weten]
+    - opgave: |-
+        $f$ is stijgend, $f(4) = 4$, en $f(x) > x$ voor $1 \leqslant x < 4$
+      antwoord: |-
+        (A) is $1 \leqslant x < 4$, dan is $x < f(x) \leqslant f(4) = 4$. De baan stijgt en blijft hoogstens 4, dus ze convergeert naar een dekpunt groter dan 1, en dat is 4.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['ja, zeker', 'nee, zeker niet', dat kun je niet weten]
+    - opgave: |-
+        $f(4) = 5$
+      antwoord: |-
+        (B) $f$ is continu, dus de limiet van een baan is een dekpunt, en 4 is er geen
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['ja, zeker', 'nee, zeker niet', dat kun je niet weten]
+    - opgave: |-
+        $f(4) = 4$ en $f'(4) = 1{,}7$
+      antwoord: |-
+        (C) 4 stoot af, maar een baan kan er wel precies in terechtkomen, bijvoorbeeld als $f(1) = 4$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['ja, zeker', 'nee, zeker niet', dat kun je niet weten]
+
 - id: b1-gebied
   soort: bundel
   niveau: 3
@@ -742,6 +1363,118 @@
       antwoord: |-
         $\left]-\tfrac12, \tfrac12\right[$: met $y_n = 2x_n$ is $y_n = y_{n-1}^3$, en dat gaat naar 0 als $|y_0| < 1$
       nakijken: {getallen: [-0.5, 0.5]}
+
+- id: b1-kwadratisch
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [denkopgave, parameter, bewijs, afgeleide]
+  opgave: |-
+    Een kwadratische functie met twee verschillende dekpunten $p$ en $q$ kun je schrijven als $f(x) = x + a\,(x - p)(x - q)$, met $a \neq 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $f'(p) + f'(q) = 2$.
+      antwoord: |-
+        $f'(x) = 1 + a\,(x - q) + a\,(x - p)$, dus $f'(p) = 1 + a(p - q)$ en $f'(q) = 1 + a(q - p)$. De termen met $a$ vallen weg in de som.
+    - opgave: |-
+        Hoeveel van de twee dekpunten trekken aan?
+      antwoord: |-
+        (B) Omdat $p \neq q$, is een van de twee afgeleiden groter dan 1: dat dekpunt stoot af. Het andere kan aantrekken, zoals 0 bij $x^2$, of ook afstoten, zoals $-3$ bij $x^2 - 12$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd precies één, hoogstens één, soms allebei, nooit een]
+    - opgave: |-
+        De dekpunten zijn 3 en 8, en $f'(3) = 0{,}4$. Bepaal $a$ en $f'(8)$, in die volgorde.
+      antwoord: |-
+        $1 - 5a = 0{,}4$ geeft $a = 0{,}12$, en $f'(8) = 2 - 0{,}4 = 1{,}6$
+      nakijken: {getallen: [0.12, 1.6]}
+    - opgave: |-
+        De dekpunten zijn 3 en 8. Voor welke $a > 0$ is $|f'(3)| < 1$? Geef de grenzen van het interval.
+      antwoord: |-
+        $-1 < 1 - 5a < 1$ geeft $0 < a < 0{,}4$
+      nakijken: {getallen: [0, 0.4]}
+
+- id: b1-dalend
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, bewijs, dalende functie, dekpunt]
+  opgave: |-
+    Neem een functie $f$ die continu en strikt dalend is op $\R$: is $u < v$, dan is $f(u) > f(v)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel dekpunten heeft $f$? Bekijk $h(x) = f(x) - x$.
+      antwoord: |-
+        (B) $h$ is strikt dalend, dus er is hoogstens één nulwaarde. Voor $x \geqslant 0$ is $h(x) \leqslant f(0) - x$, en dat wordt negatief; voor $x \leqslant 0$ is $h(x) \geqslant f(0) - x$, en dat wordt positief. Volgens de tussenwaardestelling is er dus precies één.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [geen enkel, precies één, 'geen of één, naargelang $f$', 'één of meer, naargelang $f$']
+      sectie: 2
+    - opgave: |-
+        Noem $p$ het dekpunt en neem $x_0 < p$. Waar ligt $x_1$?
+      antwoord: |-
+        (C) uit $x_0 < p$ volgt $f(x_0) > f(p) = p$: de baan springt bij elke stap naar de andere kant van $p$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['$x_1 < p$', '$x_1 = p$', '$x_1 > p$', dat hangt af van $f$]
+      sectie: 3
+    - opgave: |-
+        Toon aan dat $\iter f2$ strikt stijgend is.
+      antwoord: |-
+        Is $u < v$, dan is $f(u) > f(v)$, en dus $f(f(u)) < f(f(v))$: twee keer dalen keert de volgorde twee keer om.
+      sectie: 1
+    - opgave: |-
+        Stel dat $x_2 > x_0$. Wat doen dan de termen $x_0, x_2, x_4, x_6, \ldots$?
+      antwoord: |-
+        (A) $\iter f2$ stijgt, dus uit $x_2 > x_0$ volgt $x_4 = \iter f2(x_2) > \iter f2(x_0) = x_2$, en zo verder
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [ze stijgen, ze dalen, ze stijgen en dalen om de beurt, dat hangt af van $f$]
+      sectie: 1
+
+- id: b1-traag
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [denkopgave, bewijs, convergentiesnelheid, expliciete formule]
+  opgave: |-
+    Bij $f(x) = \tfrac{x}{1 + 3x}$ is 0 een dekpunt met $f'(0) = 1$: het criterium beslist niet. Neem een startwaarde $x_0 > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $\tfrac{1}{x_n} = \tfrac{1}{x_{n-1}} + 3$. Waarom gaat de baan dus naar 0?
+      antwoord: |-
+        $\tfrac{1}{x_n} = \tfrac{1 + 3x_{n-1}}{x_{n-1}} = \tfrac{1}{x_{n-1}} + 3$. Elke term blijft positief, en $\tfrac{1}{x_n} = \tfrac{1}{x_0} + 3n \to +\infty$, dus $x_n \to 0$.
+    - opgave: |-
+        Geef een formule voor $x_n$ als $x_0 = 1$.
+      antwoord: |-
+        $\tfrac{1}{x_n} = 1 + 3n$, dus $x_n = \dfrac{1}{1 + 3n}$
+      nakijken: {uitdr: '1/(1+3*n)', letter: n}
+    - opgave: |-
+        Na hoeveel stappen is $x_n$ voor het eerst kleiner dan $0{,}001$, als $x_0 = 1$?
+      antwoord: |-
+        $1 + 3n > 1000$ geeft $n > 333$: na $334$ stappen
+      nakijken: {getal: 334}
+      fouten:
+        - antwoord: 333
+          uitleg: |-
+            $x_{333} = \tfrac{1}{1000}$ is precies $0{,}001$, en nog niet kleiner.
+    - opgave: |-
+        Dezelfde vraag voor $g(x) = 0{,}5x$ en $x_0 = 1$. Vergelijk.
+      antwoord: |-
+        $2^n > 1000$: na $10$ stappen. Is $|f'(p)| < 1$, dan krimpt de afstand met een vaste factor; bij $f'(p) = 1$ gaat het veel trager.
+      nakijken: {getal: 10}
 
 - id: b1-denk
   soort: bundel
