@@ -2,6 +2,11 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 29 dec 2026
+
+- **Zes hoofdstukkleuren, nieuwe voorkanten en een studiewijzer per handboek in `main`** (werk van 17 tot 19 dec 2026). De zes kleuren staan per handboek in een willekeurige maar vaste volgorde (`Opmaak/kleuren.py`). Een richting ziet elk kunstwerk hoogstens één keer: `maak-voorkanten.py` stopt als dat niet klopt. `maak-studiewijzers.py --per-boek` maakt per handboek een studiewijzer, op de site alleen voor wie een account heeft. De wiskundeboeken op axiomath.be hebben de kleuren al sinds 18 dec; fysica en chemie krijgen ze bij hun volgende bouw.
+- **Volwassenenonderwijs en "geen school" bij Mijn lesopdracht** (#72), online sinds 29 dec 2026.
+
 ## 25 dec 2026
 
 - **Eigen apps voor fysica en chemie:** [axiomath.be/fysica](https://axiomath.be/fysica) en [axiomath.be/chemie](https://axiomath.be/chemie), online sinds 25 dec 2026. Een nieuw menu (leerplannen, graad, finaliteit, richting) met alle richtingen, de vijf boeken die er al zijn en hun proeven online. Zelfde server, accounts, lezer en feedback als wiskunde; zie *Fysica en chemie: eigen apps* in `Website/leerkrachten/README.md`. De indeling staat in `Fysica/indeling.yaml` en `Chemie/indeling.yaml`. Wat nog open is, staat als taakje in `taken.yaml`.

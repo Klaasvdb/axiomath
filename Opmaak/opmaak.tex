@@ -50,20 +50,28 @@
 \makeatother
 \usepackage{refcount}
 
-% Elk hoofdstuk heeft een kleur. Donker (hd) = uitleg, fel (hf) = opdrachten.
+% Elk hoofdstuk heeft een kleur, uit zes (ontwerpregels). Donker = uitleg, fel = opdrachten.
 % Contrast nagekeken: wit op donker minstens 5,3 en inkt op fel minstens 7,0.
-\definecolor{hd1}{HTML}{1257B0}\definecolor{hf1}{HTML}{5CB8FF}% blauw
-\definecolor{hd2}{HTML}{0A7A5C}\definecolor{hf2}{HTML}{2EDDA5}% groen
-\definecolor{hd3}{HTML}{B24A06}\definecolor{hf3}{HTML}{FFA62B}% oranje
-\definecolor{hd4}{HTML}{B0216F}\definecolor{hf4}{HTML}{FF7DBD}% roze
-\definecolor{hd5}{HTML}{6A35B8}\definecolor{hf5}{HTML}{BC96FF}% paars
-\definecolor{hd6}{HTML}{BF2626}\definecolor{hf6}{HTML}{FF8A7A}% rood
-\definecolor{hd7}{HTML}{0A6E8A}\definecolor{hf7}{HTML}{3FD6F0}% cyaan
-\definecolor{hd8}{HTML}{6E6300}\definecolor{hf8}{HTML}{FFD93D}% olijf
+\definecolor{blauw-donker}{HTML}{1257B0}\definecolor{blauw-fel}{HTML}{5CB8FF}
+\definecolor{groen-donker}{HTML}{0A7A5C}\definecolor{groen-fel}{HTML}{2EDDA5}
+\definecolor{oranje-donker}{HTML}{B24A06}\definecolor{oranje-fel}{HTML}{FFA62B}
+\definecolor{roze-donker}{HTML}{B0216F}\definecolor{roze-fel}{HTML}{FF7DBD}
+\definecolor{paars-donker}{HTML}{6A35B8}\definecolor{paars-fel}{HTML}{BC96FF}
+\definecolor{rood-donker}{HTML}{BF2626}\definecolor{rood-fel}{HTML}{FF8A7A}
 \definecolor{inkt}{HTML}{12202B}
-% Rubrieken, voor de labels van Koppel
-\colorlet{rubriek-analyse}{hd1}\colorlet{rubriek-algebra}{hd5}\colorlet{rubriek-meetkunde}{hd3}
-\colorlet{rubriek-discreet}{hd2}\colorlet{rubriek-data}{hd4}
+% De kleur van hoofdstuk n heet hd<n> (donker) en hf<n> (fel). De volgorde is willekeurig per handboek:
+% maak-pdf.py schrijft gen/kleuren.tex met \hoofdstukkleuren{oranje,blauw,...} (Opmaak/kleuren.py).
+% Hieronder de volgorde zonder dat bestand.
+\makeatletter
+\newcommand{\hoofdstukkleuren}[1]{\@tempcnta\z@
+  \@for\@kleur:=#1\do{\advance\@tempcnta\@ne
+    \edef\@tempa{\noexpand\colorlet{hd\the\@tempcnta}{\@kleur-donker}\noexpand\colorlet{hf\the\@tempcnta}{\@kleur-fel}}%
+    \@tempa}}
+\makeatother
+\hoofdstukkleuren{blauw,groen,oranje,roze,paars,rood,blauw,groen,oranje,roze,paars,rood,blauw,groen,oranje,roze,paars,rood,blauw,groen}
+% Rubrieken, voor de labels van Koppel: een vaste kleur per rubriek
+\colorlet{rubriek-analyse}{blauw-donker}\colorlet{rubriek-algebra}{paars-donker}\colorlet{rubriek-meetkunde}{oranje-donker}
+\colorlet{rubriek-discreet}{groen-donker}\colorlet{rubriek-data}{roze-donker}
 % Kleur van de voorkaft en de oplossingen. Per graad een eigen kleur: voorkant-gegevens.tex (uit
 % Ontwerp/voorkanten/maak-voorkanten.py) zet \omslagaccent en \omslagfel; zonder die macro's de 3de graad.
 \providecommand{\omslagaccent}{0B6470}\providecommand{\omslagfel}{3FD6F0}

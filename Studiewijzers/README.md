@@ -7,6 +7,15 @@ Per richting en per koepel één PDF voor de leerkracht en de leerling:
 
 De PDF's staan in `Studiewijzers/<graad>/<koepel>/<richting>.pdf` (koepel `KOV` of `GO`) en horen niet in git, net als de handboeken. Stand op 15 december 2026: **234 PDF's**, bij KOV en bij GO!: 106 voor de 53 richtingen van de doorstroom in de 2de en 3de graad (sinds 1 december), 126 voor de 63 richtingen van de dubbele finaliteit (2de graad pakket 6-7, 3de graad pakket 5-8) en 2 voor de arbeidsmarktfinaliteit (2de graad pakket 8, één PDF voor alle A-richtingen). Richtingen met hetzelfde pakket, dezelfde uren en dezelfde leerstof delen hun inhoud: dat zijn **34 verschillende studiewijzers** (20 doorstroom, 12 D/A, 2 A), die het script één keer bouwt en naar elke richting kopieert.
 
+## Per handboek (op axiomath.be)
+
+`--per-boek` maakt per handboek `studiewijzer.pdf` naast `handboek.pdf`: een overzicht met de lestijden per hoofdstuk, en per hoofdstuk de lessen, les per les, met dezelfde lestijden, lessen en toetsen als hierboven, maar zonder weken (die hangen van de richting af). Op axiomath.be is dat de editie *Studiewijzer* van het handboek, alleen voor leerkrachten met een account (zie `Website/leerkrachten/README.md`). Maak ze opnieuw na een nieuwe bouw van de handboeken, en draai dan `maak.py` en `uitrol.py`.
+
+```
+python Studiewijzers/maak-studiewijzers.py --per-boek                                  alle handboeken
+python Studiewijzers/maak-studiewijzers.py --per-boek --alleen "4/Analyse/Integralen"   één handboek
+```
+
 ## Maken
 
 Vanuit de hoofdmap (Python 3.13 met `pyyaml` en `pymupdf`, TeX Live met `pdflatex`):

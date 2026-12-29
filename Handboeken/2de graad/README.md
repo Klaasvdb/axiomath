@@ -112,26 +112,30 @@ Een voorstel van hoofdstukken. Tussen haakjes de pakketten waarin een hoofdstuk 
 
 ## Voorkant
 
-Bordeaux (`8C1D40`) met goud (`FFC857`) in plaats van petrol, met frissere en lichtere kunstwerken dan in de 3de graad (goedgekeurd op 13 november 2026). Een reeks verwante handboeken deelt een kunstwerk, elk handboek heeft zijn eigen motief. Alle voorkanten samen: [voorstellen-2de-graad.png](../../Ontwerp/voorkanten/voorstellen-2de-graad.png) (pakket 5, 18 handboeken).
+Bordeaux (`8C1D40`) met goud (`FFC857`) in plaats van petrol, met frissere en lichtere kunstwerken dan in de 3de graad (goedgekeurd op 13 november 2026). Elk handboek heeft een eigen kunstwerk en motief: een richting ziet elk werk maar één keer, ook bij verwante handboeken (ontwerpregels, 17 dec 2026). Alle voorkanten samen: [voorstellen-2de-graad.png](../../Ontwerp/voorkanten/voorstellen-2de-graad.png) (pakket 5, 18 handboeken).
 
 | Handboek | Kunstwerk | Link met de leerstof | Motief |
 |---|---|---|---|
 | Reële getallen | Theo van Doesburg, *Contra-compositie VI*, 1925 | Een raster gekanteld over zijn diagonaal | De diagonaal van het eenheidsvierkant met de passer op de getallenas: √2 |
-| Eerstegraadsvergelijkingen, Stelsels | Pieter de Hooch, *De goudweegster*, ca. 1664 | Een weegschaal in evenwicht | Een balans: 2x + 1 = 7, dus x = 3; twee rechten met snijpunt (2, 3) |
+| Eerstegraadsvergelijkingen | Pieter de Hooch, *De goudweegster*, ca. 1664 | Een weegschaal in evenwicht | Een balans: 2x + 1 = 7, dus x = 3 |
+| Stelsels | William Turner, *Regen, stoom en snelheid*, 1844 | Een trein en een haas op dezelfde brug: wanneer haalt de ene de andere in? Twee bewegingen, één ontmoeting | Twee rechten met snijpunt (2, 3) |
 | Functies | Utagawa Hiroshige, *Plotselinge bui boven de Shin-Ōhashibrug en Atake*, 1857 | Regen in rechte strepen met een vaste helling | De rand is een rechte met m = 1/6, met het trapje |
 | Gelijkvormigheid | Wassily Kandinsky, *Kleurstudie: vierkanten met concentrische cirkels*, 1913 | Gelijke vorm, andere grootte | Een driehoek en zijn beeld bij factor 2 |
 | Driehoeksmeting | Paul Cézanne, *De Mont Sainte-Victoire*, ca. 1892 | Een berghoogte meet je met een hoek | De driehoek 3-4-5 met tan α = 3/4 |
 | Logica | Sophie Taeuber-Arp, *Compositie*, 1931 | Vlakken vol of leeg, zoals waar en onwaar | De waarheidstabel van p ∧ q |
-| Statistiek, Spreidingsdiagrammen | Pierre-Auguste Renoir, *Bal du moulin de la Galette*, 1876 | Een menigte in één beeld | Een boxplot; een spreidingsdiagram met trendlijn |
+| Statistiek | Pierre-Auguste Renoir, *Bal du moulin de la Galette*, 1876 | Een menigte in één beeld | Een boxplot |
+| Spreidingsdiagrammen | Gustav Klimt, *Beukenbos I*, 1902 | Hoe dikker de stam, hoe hoger de boom: een verband tussen twee grootheden | Een spreidingsdiagram met trendlijn |
 | Tweedegraadsfuncties | John Singer Sargent, *De fontein, Villa Torlonia, Frascati*, 1907 | Een waterstraal beschrijft een parabool | De rand is een parabool, met top en symmetrieas |
 | Veeltermen | Kazimir Malevitsj, *Suprematisme*, 1915 | Vierkanten en rechthoeken | Algebrategels: (x + 1)(x + 2) = x² + 3x + 2 |
 | Goniometrie | Hilma af Klint, *Altaarstuk nr. 1*, 1915 | Een zonnecirkel | De goniometrische cirkel met cos α en sin α |
 | Ruimtemeetkunde | Pieter Saenredam, *Interieur van de Sint-Odulphuskerk in Assendelft*, 1649 | Rechten en vlakken in een witte kerk | Een kubus met twee kruisende ribben |
-| Vectoren, Analytische meetkunde | Paul Signac, *De haven van Saint-Tropez*, 1901-1902 | Wind in de zeilen | De som van twee vectoren |
+| Vectoren | Paul Signac, *De haven van Saint-Tropez*, 1901-1902 | Wind in de zeilen | De som van twee vectoren |
+| Analytische meetkunde | Frans Hals, *Portret van René Descartes*, 1649 | Descartes gaf elk punt twee getallen: meetkunde wordt rekenen | De rechte door (1, 1) en (4, 3), met hellingsdriehoek en vergelijking y = 2/3 x + 1/3 |
 | De cirkel | Robert Delaunay, *Cirkelvormen, maan nr. 1*, 1913 | Cirkels in volle kleur | Middelpuntshoek 120°, omtrekshoek 60° |
 | Telproblemen | Pieter Bruegel de Oude, *De volkstelling te Bethlehem*, 1566 | Een volkstelling, en kale wintertakken | Een boomdiagram: 2 · 2 · 2 = 8 |
 | Grafen | Paul Klee, *Hoofdweg en zijwegen*, 1929 | Een netwerk van paden | De bruggen van Königsberg, met de graad van elke knoop |
-| Kernvaardigheden | Edgar Degas, *De dansles*, 1871-1874 | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes. 3de jaar: breuken met een negatief getal, een macht van een negatief getal, een wortel; 4de jaar: een dubbel product, een wortel, een goniometrisch getal |
+| Kernvaardigheden 3de jaar | Edgar Degas, *Danseressen aan de barre*, 1877 | Dansers oefenen elke dag de basispassen, zoals leerlingen hun rekenvaardigheden | Drie oefenkaartjes: breuken met een negatief getal, een macht van een negatief getal, een wortel |
+| Kernvaardigheden 4de jaar | Edgar Degas, *De dansles*, 1871-1874 | Idem | Drie oefenkaartjes: een dubbel product, een wortel, een goniometrisch getal |
 
 Alle werken staan op Wikimedia Commons als publiek domein (nagekeken met `maak-omslagen.py`). Taeuber-Arp (1931) is publiek domein in de EU; in de VS pas vanaf 2027.
 

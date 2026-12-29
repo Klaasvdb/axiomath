@@ -108,7 +108,7 @@ Per hoofdstuk: pakket 5 112, 102, 91; pakket 6 en 8 119, 121, 102; pakket 7 119,
 - **Dubbele finaliteit.** De bundels van pakket 5-8 volgen de D/A-bronnen van de handboeken, niet rechtstreeks de leerplannen; nog niet met een leerkracht uit D/A besproken. Te bekijken: of de sinusfunctie in pakket 5 (keuzedoel) erin blijft, of de bundels met zo weinig opgaven volstaan, of de contexten per richting kloppen (bv. de netspanning in 6 en de CO₂ in 8), en of de getallen voor deze leerlingen niet te zwaar zijn (vier decimalen bij serie en parallel).
 - **Contexten in D/A met eigen gekozen getallen:** koelcel, getij, veer, kantoor (sinusfunctie); bakkerij, kwekerij, sneltest, camera, printplaten, garage, broedmachine (kansen); appels, vulmachines, biggen, kassa, weerstanden, ledlampen, hartslag, tomaten (normale verdeling); en de contexten per richting hierboven.
 - **Uitwerkingen.** Elke deelvraag heeft een antwoord, maar alleen een uitwerking waar een stap niet vanzelf spreekt.
-- **Voorkant.** Eigen motief `kernvaardigheden-6` bij Degas, *De dansles* (de reeks Kernvaardigheden), met de kleuren van de 3de graad: $\operatorname{bgsin}\frac12 = \frac{\pi}{6}$, $1 + 2 + \cdots + 100 = 5050$ en $P(\overline{A}) = 1 - P(A)$, leerstof die elk pakket in het 6de jaar ziet.
+- **Voorkant.** Eigen motief `kernvaardigheden-6` bij Degas, *De dansklas*, 1874 (de reeks Kernvaardigheden heeft per jaar een ander werk van Degas), met de kleuren van de 3de graad: $\operatorname{bgsin}\frac12 = \frac{\pi}{6}$, $1 + 2 + \cdots + 100 = 5050$ en $P(\overline{A}) = 1 - P(A)$, leerstof die elk pakket in het 6de jaar ziet.
 
 ## Controle
 

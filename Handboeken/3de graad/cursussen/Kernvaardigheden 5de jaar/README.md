@@ -112,7 +112,7 @@ Pakket 5 (2 uur per week) heeft drie hoofdstukken en 261 opgaven, onder de richt
 - **D/A: hoofdstuk 3 en 5 voor 6 en 8.** Het verloop uit $f'$ (`h3-o12`) en het Extra (de afgeleide uit het voorschrift) staan erin omdat Functies en verandering ze heeft; een school die het Extra niet geeft, slaat `h5-o2`, `h5-d5` en testvraag `h5-t5` over.
 - **D/A: aantallen.** Pakket 5 heeft 261 opgaven, pakket 7 343: drie en vier hoofdstukken, 2 uur per week. Uitbreiden kan met contexten uit de richting, zonder nieuwe leerstof.
 - **D/A: de voorkant** gebruikt hetzelfde motief als de doorstroom, met $\cos\frac{\pi}{3} = \frac12$: radialen ziet D/A pas in het 6de jaar (Goniometrische functies). Een eigen motief voor D/A is een kleine aanpassing in `Ontwerp/voorkanten/`.
-- **Voorkant.** Eigen motief `kernvaardigheden-5` bij Degas, *De dansles* (de reeks Kernvaardigheden), met de kleuren van de 3de graad: $8^{\frac23} = 4$, $\log_2 32 = 5$, $\cos\frac{\pi}{3} = \frac12$, leerstof die elk pakket in het 5de jaar ziet.
+- **Voorkant.** Eigen motief `kernvaardigheden-5` bij Degas, *Repetitie van een ballet op het toneel*, 1874 (de reeks Kernvaardigheden heeft per jaar een ander werk van Degas), met de kleuren van de 3de graad: $8^{\frac23} = 4$, $\log_2 32 = 5$, $\cos\frac{\pi}{3} = \frac12$, leerstof die elk pakket in het 5de jaar ziet.
 
 ## Controle
 
