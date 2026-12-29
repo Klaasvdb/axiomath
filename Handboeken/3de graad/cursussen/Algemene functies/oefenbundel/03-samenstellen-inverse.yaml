@@ -174,6 +174,81 @@
       antwoord: |-
         bestaat niet: $g(-5) = 6$ ligt niet in het domein van $f$
 
+- id: b3-grafiektabel
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 1
+  thema: |-
+    Samenstellen met getallen
+  tags: [samenstelling, grafiek, tabel]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tabular}{@{}c@{}}
+      \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize]
+        \roosterleeg{-2}{1}{4}{-1}{1}{3}
+        \foreach \t in {-2,-1,2,3}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-1,1,2,3}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \node[below right,inner sep=1.5pt] at (1,0) {$1$};
+        \node[below,inner sep=4pt] at (4,0) {$4$};
+        \draw[accent,thick] (-2,3) -- (0,-1) -- (3,2) -- (4,0);
+        \vol{(-2,3)} \vol{(4,0)}
+        \node[above,text=accent] at (3,2) {$f$};
+      \end{tikzpicture}\\[1.5mm]
+      \renewcommand{\arraystretch}{1.2}\setlength{\arraycolsep}{3pt}$\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\hline g(x) & 4 & 0 & 3 & -2 & 1 & 5 \end{array}$
+      \end{tabular}
+  opgave: |-
+    De functie $f$ is gegeven met haar grafiek (domein $[-2, 4]$), de functie $g$ met een tabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $(f \circ g)(0)$.
+      antwoord: |-
+        $f(3) = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is $(g \circ f)(0)$. Bij $f \circ g$ begin je met $g$, de functie die rechts staat.
+    - opgave: |-
+        Bereken $(g \circ f)(2)$.
+      antwoord: |-
+        $g(1) = -2$
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is $(f \circ g)(2)$. Bij $g \circ f$ lees je eerst $f(2)$ af op de grafiek.
+    - opgave: |-
+        Voor welke $x$ uit de tabel is $(f \circ g)(x) = -1$?
+      antwoord: |-
+        $f$ is alleen in $0$ gelijk aan $-1$, dus $g(x) = 0$: $x = -1$
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $0$ is wat uit $g$ moet komen. Zoek nog voor welke $x$ dat gebeurt.
+    - opgave: |-
+        Welk getal bestaat niet?
+      antwoord: |-
+        (B) $g(3) = 5$ ligt niet in het domein $[-2, 4]$ van $f$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $(f \circ g)(1)$
+            - $(f \circ g)(3)$
+            - $(g \circ f)(4)$
+            - $(g \circ f)(-2)$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $f(4) = 0$, en $g(0)$ staat in de tabel.
+        - antwoord: 3
+          uitleg: |-
+            $f(-2) = 3$, en $g(3)$ staat in de tabel. Kijk telkens of de tweede functie het tussenresultaat aankan.
+
 - id: b3-comp1
   soort: bundel
   pakketten: [2, 3, 4]
@@ -263,6 +338,58 @@
         $f \circ g$, met $f(x) = \sqrt{9 - x}$ en $g(x) = x^2$
       antwoord: |-
         $(f \circ g)(x) = \sqrt{9 - x^2}$; domein $[-3, 3]$
+
+- id: b3-domgetal
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 2
+  thema: |-
+    Domein van een samenstelling
+  tags: [samenstelling, domein]
+  opgave: |-
+    Van een functie $f$ ken je alleen het domein: $\dom f = [-1, 5]$. Bepaal het domein van $f \circ g$. Het is telkens een interval $[a, b]$: online geef je eerst $a$, dan $b$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $g(x) = 2x + 3$
+      antwoord: |-
+        $-1 \leqslant 2x + 3 \leqslant 5$: $[-2, 1]$
+      nakijken: {getallen: [-2, 1]}
+      fouten:
+        - antwoord: [1, 13]
+          uitleg: |-
+            Je vulde $-1$ en $5$ in $g$ in. Maar $g(x)$ zelf moet tussen $-1$ en $5$ liggen: los $-1 \leqslant 2x + 3 \leqslant 5$ op.
+    - opgave: |-
+        $g(x) = 1 - x$
+      antwoord: |-
+        $-1 \leqslant 1 - x \leqslant 5$: $[-4, 2]$
+      nakijken: {getallen: [-4, 2]}
+      fouten:
+        - antwoord: [2, -4]
+          uitleg: |-
+            De getallen kloppen, maar de kleinste grens komt eerst: delen door $-1$ keert de ongelijkheid om.
+    - opgave: |-
+        $g(x) = x^2 + 1$
+      antwoord: |-
+        $x^2 + 1 \leqslant 5$, en $x^2 + 1$ is altijd groter dan $-1$: $[-2, 2]$
+      nakijken: {getallen: [-2, 2]}
+      fouten:
+        - antwoord: [0, 2]
+          uitleg: |-
+            Ook negatieve getallen hebben een kwadraat dat hoogstens $4$ is.
+    - opgave: |-
+        $g(x) = \sqrt{x}$
+      antwoord: |-
+        $x \geqslant 0$ en $\sqrt{x} \leqslant 5$: $[0, 25]$
+      nakijken: {getallen: [0, 25]}
+      fouten:
+        - antwoord: [0, 5]
+          uitleg: |-
+            Niet $x$, maar $\sqrt{x}$ is hoogstens $5$.
+        - antwoord: [1, 25]
+          uitleg: |-
+            $\sqrt{x}$ is nooit negatief, dus $\sqrt{x} \geqslant -1$ geldt voor elke $x$ in het domein van $g$. Welke $x$ zijn dat?
 
 - id: b3-ontb1
   soort: bundel
@@ -522,6 +649,146 @@
       antwoord: |-
         aftrekken van $10$; terug: weer aftrekken van $10$: $\inv{f}(x) = 10 - x$
 
+- id: b3-notatie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De inverse bepalen
+  tags: [inverse, functiewaarde]
+  opgave: |-
+    Neem $f(x) = 6x - 16$. Let goed op wat de notatie betekent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\inv{f}(2)$.
+      antwoord: |-
+        $6x - 16 = 2$ geeft $\inv{f}(2) = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: -4
+          uitleg: |-
+            Dat is $f(2)$. Bij $\inv{f}(2)$ is $2$ het beeld: zoek de $x$ met $f(x) = 2$.
+        - antwoord: -0.25
+          uitleg: |-
+            Dat is $\frac{1}{f(2)}$. De inverse is iets anders: zoek de $x$ met $f(x) = 2$.
+    - opgave: |-
+        Bereken $\dfrac{1}{f(2)}$.
+      antwoord: |-
+        $\dfrac{1}{f(2)} = -\dfrac14$
+      nakijken: {getal: -0.25}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $\inv{f}(2)$. Hier bereken je eerst $f(2)$, en dan het omgekeerde van dat getal.
+    - opgave: |-
+        Welke uitdrukking is de oplossing van de vergelijking $f(x) = 11$?
+      antwoord: |-
+        (C) $\inv{f}(11)$ is de $x$ met beeld $11$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - $f(11)$
+            - $\frac{1}{f(11)}$
+            - $\inv{f}(11)$
+            - $f\bigl(\frac{1}{11}\bigr)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $f(11)$ is het beeld van $11$. Hier is $11$ zelf het beeld, en zoek je $x$.
+        - antwoord: 1
+          uitleg: |-
+            Die notatie betekent delen door een functiewaarde. Je wilt $f$ terugdraaien.
+    - opgave: |-
+        Voor welke $x$ is $\inv{f}(x) = 5$?
+      antwoord: |-
+        $x = f(5) = 14$
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 3.5
+          uitleg: |-
+            Dat is $\inv{f}(5)$. Hier is $5$ de uitkomst van $\inv{f}$, dus $x = f(5)$.
+
+- id: b3-viergelijk
+  soort: bundel
+  pakketten: [1]
+  niveau: 1
+  thema: |-
+    De inverse bepalen
+  tags: [inverse]
+  opgave: |-
+    De vier functies lijken op elkaar, maar je draait ze anders terug. Welk voorschrift heeft de inverse?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = 3x + 6$
+      antwoord: |-
+        (A) $6$ eraf, dan delen door $3$: $\dfrac{x - 6}{3} = \dfrac{x}{3} - 2$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - $\frac{x}{3} - 2$
+            - $\frac{x}{3} - 6$
+            - $3x - 18$
+            - $3x - 6$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je deelde alleen $x$ door $3$. Bij $\frac{x - 6}{3}$ deel je ook $6$ door $3$.
+        - antwoord: 3
+          uitleg: |-
+            Maal $3$ maak je ongedaan door te delen, niet door weer te vermenigvuldigen.
+    - opgave: |-
+        $f(x) = 3(x + 6)$
+      antwoord: |-
+        (B) delen door $3$, dan $6$ eraf: $\dfrac{x}{3} - 6$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $\frac{x}{3} - 2$
+            - $\frac{x}{3} - 6$
+            - $3x - 18$
+            - $3x - 6$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hier komt eerst $6$ erbij, en dan maal $3$. Draai de laatste stap eerst terug.
+    - opgave: |-
+        $f(x) = \dfrac{x}{3} + 6$
+      antwoord: |-
+        (C) $6$ eraf, dan maal $3$: $3(x - 6) = 3x - 18$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - $\frac{x}{3} - 2$
+            - $\frac{x}{3} - 6$
+            - $3x - 18$
+            - $3x - 6$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Eerst gaat er $6$ af, en dan vermenigvuldig je alles met $3$, ook die $6$.
+    - opgave: |-
+        $f(x) = \dfrac{x + 6}{3}$
+      antwoord: |-
+        (D) maal $3$, dan $6$ eraf: $3x - 6$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - $\frac{x}{3} - 2$
+            - $\frac{x}{3} - 6$
+            - $3x - 18$
+            - $3x - 6$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De laatste stap van $f$ is delen door $3$. Die draai je eerst terug, en pas daarna gaat er $6$ af.
+
 - id: b3-inv2
   soort: bundel
   niveau: 2
@@ -641,6 +908,156 @@
       antwoord: |-
         $\inv{f}(x) = -1 - \sqrt{x + 4}$; $\dom \inv{f} = \left[-4, +\infty\right[$; $\ber \inv{f} = \left]-\infty, -1\right]$
 
+- id: b3-driestukken
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het domein beperken
+  tags: [inverse, injectief, domein, grafiek]
+  figuur:
+    opties: |-
+      4.8cm
+    code: |-
+      \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize]
+        \roosterleeg{-4}{1}{4}{-1}{1}{3}
+        \foreach \t in {-4,-3,-2,-1,2,4}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-1,2,3}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \node[below left,inner sep=1.5pt] at (1,0) {$1$};
+        \node[below right,inner sep=1.5pt] at (3,0) {$3$};
+        \node[below left,inner sep=1.5pt] at (0,1) {$1$};
+        \draw[accent,thick] (-4,1) -- (-2,3) -- (2,-1) -- (4,1);
+        \vol{(-4,1)} \vol{(-2,3)} \vol{(2,-1)} \vol{(4,1)}
+        \node[above,text=accent] at (-2,3.05) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek van $f$ is de gebroken lijn van $(-4, 1)$ over $(-2, 3)$ en $(2, -1)$ tot $(4, 1)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op welk interval is $f$ injectief?
+      antwoord: |-
+        (C) daar daalt $f$; op de andere intervallen snijdt een horizontale rechte de grafiek twee keer
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - $[-4, 0]$
+            - $[0, 4]$
+            - $[-1, 2]$
+            - $[-3, 1]$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In dat interval ligt een top: $f(-3) = f(-1) = 2$.
+        - antwoord: 1
+          uitleg: |-
+            In dat interval ligt een dal: $f(1) = f(3) = 0$.
+        - antwoord: 3
+          uitleg: |-
+            In dat interval ligt nog een stukje links van de top: $f(-3) = f(-1) = 2$.
+    - opgave: |-
+        Beperk het domein tot $[-4, -2]$, tot $[-2, 2]$ of tot $[2, 4]$. Bereken telkens $\inv{f}(1)$, in die volgorde.
+      antwoord: |-
+        $-4$; $0$; $4$
+      nakijken: {getallen: [-4, 0, 4]}
+      fouten:
+        - antwoord: [0, 0, 0]
+          uitleg: |-
+            $\inv{f}(1)$ ligt altijd in het beperkte domein. Elk domein geeft dus een andere inverse.
+    - opgave: |-
+        Bij welke van de drie beperkingen bestaat $\inv{f}(2)$ niet?
+      antwoord: |-
+        (C) op $[2, 4]$ is het bereik $[-1, 1]$, en $2$ ligt daar niet in
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - $[-4, -2]$
+            - $[-2, 2]$
+            - $[2, 4]$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $f(-3) = 2$, dus daar is $\inv{f}(2) = -3$.
+        - antwoord: 1
+          uitleg: |-
+            $f(-1) = 2$, dus daar is $\inv{f}(2) = -1$.
+    - opgave: |-
+        Neem $\dom f = [-2, 2]$. Geef het domein van $\inv{f}$. Online geef je eerst de kleinste grens.
+      antwoord: |-
+        het bereik van $f$ op dat domein: $[-1, 3]$
+      nakijken: {getallen: [-1, 3]}
+      fouten:
+        - antwoord: [-2, 2]
+          uitleg: |-
+            Dat is het domein van $f$, en dus het bereik van $\inv{f}$.
+
+- id: b3-tweetakken
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het domein beperken
+  tags: [inverse, domein]
+  opgave: |-
+    Neem $f(x) = (x - 6)^2 - 5$. Er is $f(4) = f(8) = -1$, dus zonder beperking van het domein heeft $f$ geen inverse.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem eerst het domein $\left]-\infty, 6\right]$. Hoeveel is $\inv{f}(-1)$?
+      antwoord: |-
+        $\inv{f}(-1) = 4$, want $8$ ligt niet in het domein
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            $f(8)$ is ook $-1$, maar $8$ ligt niet in het domein $\left]-\infty, 6\right]$.
+        - antwoord: 44
+          uitleg: |-
+            Dat is $f(-1)$. Zoek de $x$ met $f(x) = -1$.
+    - opgave: |-
+        Welk voorschrift heeft $\inv{f}$ bij dat domein? Gebruik vraag a als controle.
+      antwoord: |-
+        (B) $x - 6 \leqslant 0$, dus de negatieve wortel; controle: $6 - \sqrt{4} = 4$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $6 + \sqrt{x + 5}$
+            - $6 - \sqrt{x + 5}$
+            - $-6 + \sqrt{x + 5}$
+            - $6 - \sqrt{x} + 5$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vul $-1$ in: dat geeft $8$. Deze formule hoort bij het domein $\left[6, +\infty\right[$.
+        - antwoord: 2
+          uitleg: |-
+            Uit $x - 6 = \ldots$ volgt $x = 6 + \ldots$: de $6$ komt er met een plusteken bij.
+        - antwoord: 3
+          uitleg: |-
+            Eerst tel je $5$ op bij $x$, en pas dan neem je de wortel: de $5$ staat onder het wortelteken.
+    - opgave: |-
+        Wat is het kleinste getal in het domein van $\inv{f}$?
+      antwoord: |-
+        het kleinste beeld van $f$: $-5$
+      nakijken: {getal: -5}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            In $6$ wordt het minimum van $f$ bereikt. Het domein van $\inv{f}$ is het bereik van $f$.
+    - opgave: |-
+        Neem nu het domein $\left[9, +\infty\right[$. Het domein van $\inv{f}$ is dan $\left[c, +\infty\right[$. Bereken $c$.
+      antwoord: |-
+        $f$ stijgt vanaf $9$, dus $c = f(9) = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: -5
+          uitleg: |-
+            De top hoort niet meer bij dit domein. Wat is nu het kleinste beeld?
+        - antwoord: 9
+          uitleg: |-
+            $9$ is het kleinste getal in het domein van $f$, en dus in het bereik van $\inv{f}$.
+
 - id: b3-grinv1
   soort: bundel
   niveau: 1
@@ -715,6 +1132,294 @@
         Stijgt of daalt $\inv{f}$?
       antwoord: |-
         $\inv{f}$ daalt, net als $f$
+
+- id: b3-vierbeelden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De grafiek van de inverse
+  tags: [inverse, transformatie, grafiek]
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[x=0.7cm,y=0.7cm,font=\scriptsize]
+        \rooster{-2}{1}{2}{-2}{1}{2}
+        \draw[accent,thick] (-1,-2) -- (0,1) -- (2,2);
+        \vol{(-1,-2)} \vol{(2,2)}
+        \node[above,text=accent] at (1,1.55) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De grote figuur toont de grafiek van $f$. De vier kleine tonen de grafieken van $\inv{f}(x)$, $-f(x)$, $f(-x)$ en $-f(-x)$, door elkaar. Welke functie hoort bij elke kleine grafiek?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[accent,thick] (1,-2) -- (0,1) -- (-2,2);
+          \vol{(1,-2)} \vol{(-2,2)}
+        \end{tikzpicture}}
+      antwoord: |-
+        (C) gespiegeld om de $y$-as
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - $\inv{f}(x)$
+            - $-f(x)$
+            - $f(-x)$
+            - $-f(-x)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De inverse van een stijgende functie stijgt ook. Deze grafiek daalt.
+        - antwoord: 1
+          uitleg: |-
+            Het snijpunt met de $y$-as is gebleven: $(0, 1)$. Bij $-f(x)$ wordt dat $(0, -1)$.
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[accent,thick] (-2,-1) -- (1,0) -- (2,2);
+          \vol{(-2,-1)} \vol{(2,2)}
+        \end{tikzpicture}}
+      antwoord: |-
+        (A) gespiegeld om $y = x$: $(0, 1)$ wordt $(1, 0)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - $\inv{f}(x)$
+            - $-f(x)$
+            - $f(-x)$
+            - $-f(-x)$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $-f(-x)$ stijgt ook, maar gaat door $(0, -1)$ en eindigt in $(1, 2)$. Volg het punt $(0, 1)$ van $f$.
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[accent,thick] (1,2) -- (0,-1) -- (-2,-2);
+          \vol{(1,2)} \vol{(-2,-2)}
+        \end{tikzpicture}}
+      antwoord: |-
+        (D) gespiegeld om beide assen: $(0, 1)$ wordt $(0, -1)$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - $\inv{f}(x)$
+            - $-f(x)$
+            - $f(-x)$
+            - $-f(-x)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij de inverse wisselen de coördinaten: $(0, 1)$ wordt $(1, 0)$, en dat punt ligt niet op deze grafiek.
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[accent,thick] (-1,2) -- (0,-1) -- (2,-2);
+          \vol{(-1,2)} \vol{(2,-2)}
+        \end{tikzpicture}}
+      antwoord: |-
+        (B) gespiegeld om de $x$-as
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $\inv{f}(x)$
+            - $-f(x)$
+            - $f(-x)$
+            - $-f(-x)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De inverse van een stijgende functie stijgt ook. Deze grafiek daalt.
+
+- id: b3-karaf
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De grafiek van de inverse
+  tags: [inverse, grafiek, context]
+  figuur:
+    opties: |-
+      5.2cm
+    code: |-
+      \begin{tikzpicture}[x=.065cm,y=.18cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=10,ystep=2] (0,0) grid (60,20);
+        \draw[->,grijs] (0,0) -- (65,0) node[below,inner sep=5pt,text=black] {$V$ (cl)};
+        \draw[->,grijs] (0,0) -- (0,21.6) node[above,text=black] {$h$ (cm)};
+        \foreach \t in {10,20,...,50}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {4,8,...,20}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[accent,thick] (0,0) -- (40,8) -- (60,20);
+        \vol{(0,0)} \vol{(60,20)}
+      \end{tikzpicture}
+  opgave: |-
+    Een karaf is onderaan breed en bovenaan smal. Zit er $V$ centiliter water in, dan staat het water $h(V)$ centimeter hoog. De karaf is vol bij $60$ cl.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $\inv{h}(4)$ af.
+      antwoord: |-
+        $\inv{h}(4) = 20$ (cl)
+      nakijken: {getal: 20, tol: 1}
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            Dat is $h(4)$. Bij $\inv{h}$ vertrek je van een hoogte, op de verticale as.
+    - opgave: |-
+        Je wilt dat het water $14$ cm hoog staat. Hoeveel centiliter giet je in de lege karaf?
+      antwoord: |-
+        $\inv{h}(14) = 50$ (cl)
+      nakijken: {getal: 50, tol: 1}
+      fouten:
+        - antwoord: 70
+          uitleg: |-
+            Dat zou kloppen als de karaf overal even breed was. Vanaf $8$ cm wordt ze smaller: lees af op de grafiek.
+    - opgave: |-
+        Wat betekent $\inv{h}(8) = 40$?
+      antwoord: |-
+        (B) $\inv{h}$ geeft bij een hoogte (in cm) de inhoud (in cl)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - Met 8 cl in de karaf staat het water 40 cm hoog.
+            - Bij 8 cm water zit er 40 cl in de karaf.
+            - Voor elke 8 cm water heb je 40 cl nodig.
+            - Per centiliter stijgt het water 8 cm.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de betekenis van $h(8) = 40$. Bij $\inv{h}$ gaat er een hoogte in.
+        - antwoord: 2
+          uitleg: |-
+            Dat geldt alleen onderaan. Boven $8$ cm is de karaf smaller, en heb je minder water nodig.
+    - opgave: |-
+        Geef het domein van $\inv{h}$. Online geef je eerst de kleinste grens.
+      antwoord: |-
+        het bereik van $h$: $[0, 20]$ (in cm)
+      nakijken: {getallen: [0, 20]}
+      fouten:
+        - antwoord: [0, 60]
+          uitleg: |-
+            Dat is het domein van $h$, in centiliter. In $\inv{h}$ gaan hoogtes.
+
+- id: b3-terugfiguur
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De grafiek van de inverse
+  tags: [inverse, grafiek, domein, nulwaarde]
+  figuur:
+    opties: |-
+      3.8cm
+    code: |-
+      \begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize]
+        \roosterleeg{-2}{1}{3}{-1}{1}{3}
+        \foreach \t in {-2,-1,1,3}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-1,1,3}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \node[below left,inner sep=1.5pt] at (2,0) {$2$};
+        \node[below left,inner sep=1.5pt] at (0,2) {$2$};
+        \draw[accent,thick] (-2,3) -- (0,2) -- (3,-1);
+        \vol{(-2,3)} \vol{(3,-1)}
+        \node[above right,text=accent] at (.8,1.1) {$\inv{f}$};
+      \end{tikzpicture}
+  opgave: |-
+    Let op: de figuur toont niet de grafiek van $f$, maar die van $\inv{f}$: de gebroken lijn van $(-2, 3)$ over $(0, 2)$ tot $(3, -1)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $f(-1)$.
+      antwoord: |-
+        $\inv{f}(3) = -1$, dus $f(-1) = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2.5
+          uitleg: |-
+            Dat is $\inv{f}(-1)$. Zoek het punt van deze grafiek met $y$-coördinaat $-1$.
+    - opgave: |-
+        Wat is de nulwaarde van $f$?
+      antwoord: |-
+        $f(x) = 0$ betekent $x = \inv{f}(0) = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Zoek de $x$ met $f(x) = 0$. Dat getal is $\inv{f}(0)$.
+    - opgave: |-
+        Voor welke $x$ is $f(x) = -1$?
+      antwoord: |-
+        $x = \inv{f}(-1) = 2{,}5$
+      nakijken: {getal: 2.5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $f(-1)$. Hier is $-1$ het beeld onder $f$: lees $\inv{f}(-1)$ af.
+    - opgave: |-
+        Geef het domein van $f$. Online geef je eerst de kleinste grens.
+      antwoord: |-
+        het bereik van $\inv{f}$: $[-1, 3]$
+      nakijken: {getallen: [-1, 3]}
+      fouten:
+        - antwoord: [-2, 3]
+          uitleg: |-
+            Dat is het domein van $\inv{f}$, en dus het bereik van $f$.
+
+- id: b3-zichzelf
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De grafiek van de inverse
+  tags: [inverse, grafiek, symmetrie]
+  opgave: |-
+    Is de functie haar eigen inverse? De streepjeslijn is de rechte $y = x$.
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[grijs,dashed] (-2,-2) -- (2,2);
+          \draw[accent,thick] (-2,-1) -- (0,0) -- (2,1);
+          \vol{(-2,-1)} \vol{(2,1)}
+        \end{tikzpicture}}
+      antwoord: |-
+        nee: $(2, 1)$ ligt op de grafiek, $(1, 2)$ niet
+      nakijken: {waar: false}
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[grijs,dashed] (-2,-2) -- (2,2);
+          \draw[accent,thick] (-2,1) -- (0,0) -- (1,-2);
+          \vol{(-2,1)} \vol{(1,-2)}
+        \end{tikzpicture}}
+      antwoord: |-
+        ja: de grafiek is symmetrisch om $y = x$
+      nakijken: {waar: true}
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[grijs,dashed] (-2,-2) -- (2,2);
+          \draw[accent,thick] (-1,2) -- (2,-1);
+          \vol{(-1,2)} \vol{(2,-1)}
+        \end{tikzpicture}}
+      antwoord: |-
+        ja: de grafiek staat loodrecht op $y = x$ en is er symmetrisch om
+      nakijken: {waar: true}
+    - opgave: |-
+        \raisebox{-.5\height}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+          \roosterleeg{-2}{1}{2}{-2}{1}{2}
+          \draw[grijs,dashed] (-2,-2) -- (2,2);
+          \draw[accent,thick] (-2,2) -- (0,1) -- (2,-2);
+          \vol{(-2,2)} \vol{(2,-2)}
+        \end{tikzpicture}}
+      antwoord: |-
+        nee: $(0, 1)$ ligt op de grafiek, $(1, 0)$ niet
+      nakijken: {waar: false}
 
 - id: b3-grinv2
   soort: bundel
@@ -814,6 +1519,78 @@
       antwoord: |-
         $(7, 2)$, $(3, 7)$ en $(2, -1)$
 
+- id: b3-oven
+  soort: bundel
+  pakketten: [1]
+  niveau: 1
+  thema: |-
+    Inverse uit een tabel
+  tags: [inverse, tabel, context]
+  figuur:
+    opties: |-
+      7.1cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.2}\setlength{\arraycolsep}{4pt}$\begin{array}{c|cccccc} t \text{ (min)} & 0 & 2 & 4 & 6 & 8 & 10 \\\hline T(t) \text{ ($^\circ$C)} & 20 & 70 & 115 & 150 & 180 & 200 \end{array}$}
+  opgave: |-
+    Een oven warmt op. De tabel geeft de temperatuur $T(t)$, $t$ minuten na het aanzetten. De temperatuur stijgt de hele tijd.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\inv{T}(150)$.
+      antwoord: |-
+        $\inv{T}(150) = 6$ (minuten)
+      nakijken: {getal: 6}
+    - opgave: |-
+        Een taart moet in de oven bij $180\,^\circ$C. Welke uitdrukking zegt hoe lang je na het aanzetten moet wachten?
+      antwoord: |-
+        (B) een temperatuur gaat erin, een tijd komt eruit; je wacht $8$ minuten
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $T(180)$
+            - $\inv{T}(180)$
+            - $T(8)$
+            - $\frac{1}{T(180)}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $T(180)$ is de temperatuur na $180$ minuten.
+        - antwoord: 2
+          uitleg: |-
+            $T(8)$ is een temperatuur, geen tijd.
+        - antwoord: 3
+          uitleg: |-
+            De inverse is niet één gedeeld door de functie.
+    - opgave: |-
+        Bereken $\inv{T}(150) - \inv{T}(70)$. Wat betekent dat getal?
+      antwoord: |-
+        $6 - 2 = 4$: het duurt $4$ minuten om van $70\,^\circ$C naar $150\,^\circ$C te gaan
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 80
+          uitleg: |-
+            Je trok de temperaturen af. Zoek eerst bij elke temperatuur het tijdstip.
+    - opgave: |-
+        De waarde $\inv{T}(100)$ staat niet in de tabel. Wat weet je er toch over?
+      antwoord: |-
+        (C) $T(2) = 70$ en $T(4) = 115$, en $T$ stijgt
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - Ze bestaat niet.
+            - Ze ligt tussen 0 en 2.
+            - Ze ligt tussen 2 en 4.
+            - Ze ligt tussen 70 en 115.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De oven is onderweg wel ergens $100\,^\circ$C: de tabel toont alleen enkele tijdstippen.
+        - antwoord: 3
+          uitleg: |-
+            $\inv{T}(100)$ is een tijd in minuten, geen temperatuur.
+
 - id: b3-waar1
   soort: bundel
   niveau: 2
@@ -849,6 +1626,80 @@
       antwoord: |-
         waar: $\inv{f}(y) = x$ als en slechts als $f(x) = y$
       nakijken: {waar: true}
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [inverse]
+  opgave: |-
+    De functie $f$ heeft een inverse. Geldt de uitspraak altijd, soms of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f$ en $\inv{f}$ hebben hetzelfde domein.
+      antwoord: |-
+        (B) wel bij $f(x) = x + 1$, niet bij $f(x) = \sqrt{x} + 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het domein van $\inv{f}$ is het bereik van $f$. Neem een functie waarbij domein en bereik verschillen.
+        - antwoord: 2
+          uitleg: |-
+            Bij een eerstegraadsfunctie zijn domein en bereik allebei $\R$.
+    - opgave: |-
+        Heeft $f$ een nulwaarde, dan snijdt de grafiek van $\inv{f}$ de $y$-as.
+      antwoord: |-
+        (A) is $f(a) = 0$, dan is $\inv{f}(0) = a$: het punt $(0, a)$ ligt op de grafiek van $\inv{f}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Noem de nulwaarde $a$. Dan ligt $(a, 0)$ op de grafiek van $f$. Welk punt ligt dan op die van $\inv{f}$?
+    - opgave: |-
+        $\inv{f}(3) = f(3)$
+      antwoord: |-
+        (B) wel bij $f(x) = -x$, niet bij $f(x) = x + 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Denk aan een functie die haar eigen inverse is.
+    - opgave: |-
+        $f$ is dalend op $\R$, en $\inv{f}$ is stijgend.
+      antwoord: |-
+        (C) de grafiek spiegelen om $y = x$ houdt een dalende grafiek dalend
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Probeer met $f(x) = 2 - x$: wat doet haar inverse?
+    - opgave: |-
+        $f$ is een eerstegraadsfunctie, en $\inv{f}$ is er ook een.
+      antwoord: |-
+        (A) uit $y = ax + b$ met $a \neq 0$ volgt $x = \dfrac1a y - \dfrac{b}{a}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Los $y = ax + b$ op naar $x$ (met $a \neq 0$). Wat voor functie krijg je?
 
 - id: b3-waar2
   soort: bundel
@@ -899,6 +1750,75 @@
         Noa: \textit{de inverse van $f(x) = \dfrac1x + 3$ is $\dfrac{1}{x + 3}$.}
       antwoord: |-
         $\dfrac1x = y - 3$ geeft $\inv{f}(x) = \dfrac{1}{x - 3}$
+
+- id: b3-foutestap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [fout zoeken, inverse, domein]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\quad}l@{}}
+      Stap 1 & $y = \sqrt{9 - 2x}$ \\
+      Stap 2 & $y^2 = 9 - 2x$ \\
+      Stap 3 & $2x = y^2 - 9$ \\
+      Stap 4 & $x = \dfrac{y^2 - 9}{2}$
+      \end{tabular}}
+  opgave: |-
+    Ilias zoekt de inverse van $f(x) = \sqrt{9 - 2x}$. Hij schrijft de stappen hiernaast. Eén stap volgt niet uit de vorige.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ilias controleert zijn resultaat. Hij berekent $f(4) = 1$ en vult $y = 1$ in stap 4 in. Welk getal vindt hij? En welk getal had hij moeten vinden? Online antwoord je in die volgorde.
+      antwoord: |-
+        hij vindt $-4$, maar het moet $4$ zijn
+      nakijken: {getallen: [-4, 4]}
+    - opgave: |-
+        Welke stap is fout?
+      antwoord: |-
+        (C) uit $y^2 = 9 - 2x$ volgt $2x = 9 - y^2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [stap 1, stap 2, stap 3, stap 4]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Beide leden zijn gekwadrateerd, en dat is juist.
+        - antwoord: 3
+          uitleg: |-
+            Stap 4 volgt wel uit stap 3: beide leden zijn door $2$ gedeeld. De fout zit vroeger.
+    - opgave: |-
+        Bereken $\inv{f}(5)$ met de juiste formule.
+      antwoord: |-
+        $\inv{f}(5) = \dfrac{9 - 25}{2} = -8$
+      nakijken: {getal: -8}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dat geeft de formule van Ilias. Controleer: $f(8)$ bestaat niet.
+    - opgave: |-
+        Voor welke $x$ bestaat $\inv{f}(x)$?
+      antwoord: |-
+        (D) het bereik van $f$ is $\left[0, +\infty\right[$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - voor elke $x$
+            - voor $x \leqslant 4{,}5$
+            - voor $x \leqslant 9$
+            - voor $x \geqslant 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je kunt elke $x$ in de formule invullen, maar $f$ geeft nooit een negatief getal. Wat betekent dat voor het domein van $\inv{f}$?
+        - antwoord: 1
+          uitleg: |-
+            Dat is het domein van $f$. Dat van $\inv{f}$ is het bereik van $f$.
 
 - id: b3-fout2
   soort: bundel
@@ -966,6 +1886,62 @@
       antwoord: |-
         $e = \dfrac{200}{1{,}08} + 3 \approx 188{,}19$ euro
 
+- id: b3-opendoos
+  soort: bundel
+  pakketten: [1]
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, inverse]
+  opgave: |-
+    Een doos heeft de vorm van een kubus met ribbe $z$ cm, maar is bovenaan open. Ze bestaat dus uit vijf vierkanten, samen goed voor $A(z) = 5z^2$ cm$^2$ karton.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waarom heeft $A$ in deze context een inverse, en de functie $5x^2$ met domein $\R$ niet?
+      antwoord: |-
+        een ribbe is positief, en daar stijgt $A$; op $\R$ hebben $z$ en $-z$ hetzelfde beeld
+    - opgave: |-
+        Bereken $\inv{A}(245)$.
+      antwoord: |-
+        $z^2 = 49$ en $z > 0$, dus $\inv{A}(245) = 7$ (cm)
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 300125
+          uitleg: |-
+            Dat is $A(245)$. Hier is $245$ de oppervlakte, en zoek je de ribbe.
+        - antwoord: 49
+          uitleg: |-
+            Dat is $z^2$. Neem nog de vierkantswortel.
+    - opgave: |-
+        Welk voorschrift heeft $\inv{A}$?
+      antwoord: |-
+        (B) $x = 5z^2$ geeft $z^2 = \dfrac{x}{5}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $\frac{\sqrt{x}}{5}$
+            - $\sqrt{\frac{x}{5}}$
+            - $5\sqrt{x}$
+            - $\frac{1}{5x^2}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De laatste stap van $A$ is maal $5$. Die draai je eerst terug, en pas dan neem je de wortel.
+        - antwoord: 3
+          uitleg: |-
+            Dat is $\frac{1}{A(x)}$, niet de inverse.
+    - opgave: |-
+        Een grotere doos vraagt vier keer zoveel karton. Hoeveel keer zo lang is haar ribbe?
+      antwoord: |-
+        $\sqrt{4} = 2$ keer zo lang
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Probeer met getallen: hoeveel karton vraagt een ribbe van $1$ cm, en een ribbe van $4$ cm?
+
 - id: b3-sms
   soort: bundel
   niveau: 2
@@ -1012,6 +1988,107 @@
         Geef het voorschrift van $c \circ k$. Voor welke prijs betaal je $40$ euro?
       antwoord: |-
         $(c \circ k)(p) = 0{,}9p - 5$; $p = 50$ euro
+
+- id: b3-dakwater
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 1
+  thema: |-
+    Contexten
+  tags: [context, samenstelling]
+  opgave: |-
+    Een gezin vangt het regenwater van het dak op en spoelt er de toiletten mee. Valt er $r$ mm regen, dan komt er $w(r) = 80r$ liter water in de put. Met $x$ liter water kun je $s(x) = \frac{x}{6}$ keer spoelen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke functie geeft het aantal spoelbeurten bij $r$ mm regen?
+      antwoord: |-
+        (B) eerst $w$ (van mm naar liter), dan $s$ (van liter naar spoelbeurten)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $w \circ s$
+            - $s \circ w$
+            - $w \cdot s$
+            - $w + s$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $w \circ s$ werkt $s$ eerst. Maar $s$ heeft liters nodig, geen millimeters.
+        - antwoord: 2
+          uitleg: |-
+            Je gebruikt de functies na elkaar: wat uit de ene komt, gaat in de andere.
+    - opgave: |-
+        Hoeveel keer kan het gezin spoelen met het water van een dag met $15$ mm regen?
+      antwoord: |-
+        $(s \circ w)(15) = s(1200) = 200$
+      nakijken: {getal: 200}
+      fouten:
+        - antwoord: 1200
+          uitleg: |-
+            Dat is het aantal liter. Bereken nog het aantal spoelbeurten.
+    - opgave: |-
+        Hoeveel millimeter regen is er nodig voor $320$ spoelbeurten?
+      antwoord: |-
+        $320 \cdot 6 = 1920$ liter, en $1920 : 80 = 24$ (mm)
+      nakijken: {getal: 24}
+      fouten:
+        - antwoord: 1920
+          uitleg: |-
+            Dat is het aantal liter. Reken nog om naar millimeter regen.
+
+- id: b3-kaderprint
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, samenstelling]
+  opgave: |-
+    Een tekening is $x$ cm breed. Op de computer kun je links en rechts een witte rand van $2$ cm toevoegen: $r(x) = x + 4$. Je kunt het geheel ook vergroten met factor $1{,}25$: $v(x) = 1{,}25x$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $(v \circ r)(12)$ en $(r \circ v)(12)$. Online antwoord je in die volgorde.
+      antwoord: |-
+        $v(16) = 20$; $r(15) = 19$
+      nakijken: {getallen: [20, 19]}
+      fouten:
+        - antwoord: [19, 20]
+          uitleg: |-
+            Je wisselde de volgorde. Bij $v \circ r$ werkt $r$ eerst.
+    - opgave: |-
+        Je vergroot eerst de tekening, en zet er dan de rand rond. Welke functie geeft de breedte van het resultaat?
+      antwoord: |-
+        (B) de functie die eerst werkt, staat rechts
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $v \circ r$
+            - $r \circ v$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Daar komt eerst de rand, en die wordt dan mee vergroot.
+    - opgave: |-
+        Hoeveel centimeter verschillen de twee resultaten bij een tekening van $x$ cm breed?
+      antwoord: |-
+        $1{,}25(x + 4) - (1{,}25x + 4) = 1$, voor elke $x$
+      nakijken: {getal: 1}
+    - opgave: |-
+        Je vergroot eerst, en wilt daarna een rand toevoegen zodat het resultaat even breed is als bij $v \circ r$. Hoe breed moet de rand aan elke kant zijn?
+      antwoord: |-
+        $1{,}25(x + 4) = 1{,}25x + 5$, dus aan elke kant $2{,}5$ (cm)
+      nakijken: {getal: 2.5}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is de rand links en rechts samen.
+        - antwoord: 2
+          uitleg: |-
+            In $v \circ r$ is ook de rand van $2$ cm vergroot.
 
 - id: b3-ballon
   soort: bundel
@@ -1095,6 +2172,45 @@
       antwoord: |-
         $x_1 < x_2$ geeft $g(x_1) < g(x_2)$, en dan $f\bigl(g(x_1)\bigr) < f\bigl(g(x_2)\bigr)$
 
+- id: b3-homparam
+  soort: bundel
+  pakketten: [3, 4]
+  niveau: 3
+  thema: |-
+    Bewijzen
+  tags: [bewijs, inverse, injectief, parameter]
+  opgave: |-
+    Neem $f(x) = \dfrac{ax + 5}{x - 3}$, waarbij $a$ een reëel getal is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $a$ is $\inv{f}(-3) = 4$?
+      antwoord: |-
+        $f(4) = 4a + 5 = -3$, dus $a = -2$
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: 9.6667
+          uitleg: |-
+            Je gebruikte $f(-3) = 4$. Maar $\inv{f}(-3) = 4$ betekent $f(4) = -3$.
+    - opgave: |-
+        Voor welke $a$ is $\R \setminus \{6\}$ het domein van $\inv{f}$?
+      antwoord: |-
+        $x(y - a) = 3y + 5$, dus $\inv{f}(x) = \dfrac{3x + 5}{x - a}$: $a = 6$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Toon aan: uit $f(x_1) = f(x_2)$ volgt $(3a + 5)(x_1 - x_2) = 0$.
+      antwoord: |-
+        kruiselings: $(ax_1 + 5)(x_2 - 3) = (ax_2 + 5)(x_1 - 3)$; uitwerken en $ax_1x_2 - 15$ schrappen geeft $-3ax_1 + 5x_2 = -3ax_2 + 5x_1$, dus $(3a + 5)(x_1 - x_2) = 0$
+    - opgave: |-
+        Voor welke $a$ heeft $f$ geen inverse? Wat is er dan bijzonder aan $f$?
+      antwoord: |-
+        $3a + 5 = 0$, dus $a = -\dfrac53$: dan is $f(x) = -\dfrac53$ voor elke $x \neq 3$, een constante functie; voor elke andere $a$ is $x_1 = x_2$, en is $f$ injectief
+      nakijken: {getal: -1.66667, tol: 0.01}
+      fouten:
+        - antwoord: 1.66667
+          uitleg: |-
+            Let op het teken: $3a + 5 = 0$ geeft een negatief getal.
+
 - id: b3-denk1
   soort: bundel
   niveau: 3
@@ -1117,6 +2233,124 @@
         Het punt $(a, a)$ ligt op de grafiek van een injectieve functie $f$. Wat weet je over $\inv{f}(a)$?
       antwoord: |-
         $\inv{f}(a) = a$: het punt ligt op de rechte $y = x$, ook op de grafiek van $\inv{f}$
+
+- id: b3-zonderformule
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, inverse]
+  opgave: |-
+    Neem $f(x) = x^3 + 3x - 12$. Een voorschrift voor $\inv{f}$ kun je niet vinden met wat je kent. Toch kun je er veel over zeggen, zonder ICT.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waarom heeft $f$ een inverse?
+      antwoord: |-
+        $x^3$ en $3x$ stijgen allebei, dus $f$ stijgt op $\R$
+    - opgave: |-
+        Bereken $\inv{f}(-8)$. Het is een geheel getal.
+      antwoord: |-
+        $f(1) = -8$, dus $\inv{f}(-8) = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: -548
+          uitleg: |-
+            Dat is $f(-8)$. Zoek het getal met beeld $-8$.
+    - opgave: |-
+        Los op: $\inv{f}(x) = 3$.
+      antwoord: |-
+        $x = f(3) = 27 + 9 - 12 = 24$
+      nakijken: {getal: 24}
+    - opgave: |-
+        Los op: $\inv{f}(x - 5) = 0$.
+      antwoord: |-
+        $x - 5 = f(0) = -12$, dus $x = -7$
+      nakijken: {getal: -7}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $\inv{f}(0)$ is niet $0$. Vraag je af welk getal je in $\inv{f}$ moet stoppen om $0$ te krijgen.
+        - antwoord: -12
+          uitleg: |-
+            Dat is $x - 5$. Bereken nog $x$.
+    - opgave: |-
+        De grafieken van $f$ en $\inv{f}$ snijden elkaar in één punt $(c, c)$, en $c$ is een geheel getal. Bepaal $c$.
+      antwoord: |-
+        $f(c) = c$ geeft $c^3 + 2c = 12$, dus $c = 2$
+      nakijken: {getal: 2}
+
+- id: b3-breukb
+  soort: bundel
+  pakketten: [1]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, inverse, parameter]
+  opgave: |-
+    Neem $f(x) = \dfrac{10}{x} + b$, waarbij $b$ een getal is dat je nog kunt kiezen. Voor welke $b$ geldt het volgende?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\inv{f}(7) = 2$
+      antwoord: |-
+        $f(2) = 5 + b = 7$, dus $b = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0.5714
+          uitleg: |-
+            Je gebruikte $f(7) = 2$. Maar $\inv{f}(7) = 2$ betekent $f(2) = 7$.
+    - opgave: |-
+        De grafiek van $\inv{f}$ gaat door het punt $(1, -5)$.
+      antwoord: |-
+        $f(-5) = -2 + b = 1$, dus $b = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: -15
+          uitleg: |-
+            Je vulde het punt in $f$ in. Wissel eerst de coördinaten.
+    - opgave: |-
+        $\inv{f}(4)$ bestaat niet.
+      antwoord: |-
+        $\dfrac{10}{x}$ is nooit $0$, dus $f(x)$ is nooit $b$: $b = 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        $f$ is haar eigen inverse.
+      antwoord: |-
+        $\inv{f}(x) = \dfrac{10}{x - b}$ heeft domein $\R \setminus \{b\}$ en $f$ heeft domein $\R \setminus \{0\}$: $b = 0$
+      nakijken: {getal: 0}
+
+- id: b3-toeval
+  soort: bundel
+  pakketten: [1]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, inverse]
+  opgave: |-
+    Rune denkt dat $\inv{f}(x)$ hetzelfde is als $\dfrac{1}{f(x)}$. Ze controleert het met één getal: ze neemt $f(x) = 4 - x$ en $x = 3$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\inv{f}(3)$ en $\dfrac{1}{f(3)}$. Online antwoord je in die volgorde.
+      antwoord: |-
+        $1$; $1$
+      nakijken: {getallen: [1, 1]}
+    - opgave: |-
+        Bereken ook $\inv{f}(2)$ en $\dfrac{1}{f(2)}$. Heeft Rune gelijk? Online antwoord je in die volgorde.
+      antwoord: |-
+        $2$; $\dfrac12$: nee, de twee zijn verschillend
+      nakijken: {getallen: [2, 0.5]}
+    - opgave: |-
+        Er is nog één getal waarvoor de controle van Rune toevallig klopt. Welk?
+      antwoord: |-
+        $4 - x = \dfrac{1}{4 - x}$ geeft $(4 - x)^2 = 1$, dus $4 - x = 1$ of $4 - x = -1$: ook voor $x = 5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        Neem nu $f(x) = \dfrac{x}{4}$. Voor welke $x$ geeft $\inv{f}(x)$ hetzelfde als $\dfrac{1}{f(x)}$? Online kies je zelf de volgorde.
+      antwoord: |-
+        $4x = \dfrac{4}{x}$ geeft $x^2 = 1$: $x = 1$ of $x = -1$
+      nakijken: {getallen: [1, -1], volgorde: vrij}
 
 - id: b3-denk2
   soort: bundel
@@ -1142,6 +2376,99 @@
         $f(x) = 3x + a$ en $g(x) = 2x - 5$. Voor welke $a$ is $f \circ g = g \circ f$?
       antwoord: |-
         $6x - 15 + a = 6x + 2a - 5$, dus $a = -10$
+
+- id: b3-zoekg
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, samenstelling, inverse]
+  opgave: |-
+    Je kent $f$ en $f \circ g$, en zoekt $g$. Dat lukt door $f$ terug te draaien, maar soms zijn er meer antwoorden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f(x) = 2x + 1$ en $(f \circ g)(x) = 6x^2 - 5$. Bepaal $g(x)$.
+      antwoord: |-
+        $2g(x) + 1 = 6x^2 - 5$, dus $g(x) = 3x^2 - 3$
+      nakijken: {uitdr: 3*x^2 - 3}
+      fouten:
+        - antwoord: 3*x^2 - 2
+          uitleg: |-
+            Trek eerst $1$ af van $6x^2 - 5$: dat geeft $6x^2 - 6$.
+        - antwoord: 12*x^2 - 9
+          uitleg: |-
+            Dat is $f\bigl((f \circ g)(x)\bigr)$. Je moet $f$ terugdraaien, niet nog eens toepassen.
+    - opgave: |-
+        $f(x) = \sqrt[3]{x}$ en $(f \circ g)(x) = 2x$. Bepaal $g(x)$.
+      antwoord: |-
+        $g(x) = (2x)^3 = 8x^3$
+      nakijken: {uitdr: 8*x^3}
+      fouten:
+        - antwoord: 2*x^3
+          uitleg: |-
+            Neem de derde macht van heel $2x$, ook van de factor $2$.
+    - opgave: |-
+        $f(x) = x^2$ en $(f \circ g)(x) = x^2 + 14x + 49$. Een mogelijke $g$ is $g(x) = x + 7$. Er is nog één andere eerstegraadsfunctie: welke?
+      antwoord: |-
+        $g(x) = -x - 7$, want $(-x - 7)^2 = (x + 7)^2$
+      nakijken: {uitdr: -x - 7}
+      fouten:
+        - antwoord: x - 7
+          uitleg: |-
+            $(x - 7)^2 = x^2 - 14x + 49$: het teken van $14x$ klopt niet.
+    - opgave: |-
+        Waarom is er bij c meer dan één antwoord, en bij a en b maar één?
+      antwoord: |-
+        $2x + 1$ en $\sqrt[3]{x}$ zijn injectief: bij elk beeld hoort één getal, dus $g(x) = \inv{f}\bigl((f \circ g)(x)\bigr)$; $x^2$ is niet injectief op $\R$
+
+- id: b3-tweekeer
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, samenstelling, parameter]
+  opgave: |-
+    Neem $f(x) = ax + b$. Je past $f$ twee keer na elkaar toe.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $a$ en $b$ met $a > 0$ zodat $(f \circ f)(x) = 9x + 8$. Online geef je eerst $a$, dan $b$.
+      antwoord: |-
+        $(f \circ f)(x) = a^2x + ab + b$: $a = 3$ en $b = 2$
+      nakijken: {getallen: [3, 2]}
+      fouten:
+        - antwoord: [3, 8]
+          uitleg: |-
+            Ook $b$ wordt een tweede keer verwerkt: de constante term van $f \circ f$ is $ab + b$.
+        - antwoord: [4.5, 4]
+          uitleg: |-
+            Twee keer toepassen is niet verdubbelen: bereken $a(ax + b) + b$.
+    - opgave: |-
+        Dezelfde vraag, maar nu met $a < 0$.
+      antwoord: |-
+        $a^2 = 9$ geeft $a = -3$; $-3b + b = 8$ geeft $b = -4$
+      nakijken: {getallen: [-3, -4]}
+      fouten:
+        - antwoord: [-3, 2]
+          uitleg: |-
+            Met een andere $a$ verandert ook $b$: los $ab + b = 8$ op met $a = -3$.
+    - opgave: |-
+        Voor welke $a$ en $b$ is $(f \circ f)(x) = x + 6$? Online geef je eerst $a$, dan $b$.
+      antwoord: |-
+        $a = 1$ en $b = 3$; met $a = -1$ is $ab + b = 0$, en dat is nooit $6$
+      nakijken: {getallen: [1, 3]}
+      fouten:
+        - antwoord: [1, 6]
+          uitleg: |-
+            Met $b = 6$ komt er twee keer $6$ bij.
+    - opgave: |-
+        Kan $(f \circ f)(x) = -4x + 1$?
+      antwoord: |-
+        nee: $a^2 = -4$ kan niet
+      nakijken: {waar: false}
 
 - id: b3-denk3
   soort: bundel
