@@ -34,17 +34,17 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 119 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (15 dec 2026), aangevuld met 45 extra oefeningen (29 en 30 dec 2026), nog na te lezen door een leerkracht. 164 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 158 van de 581 deelvragen hebben `nakijken` (een getal, een uitdrukking, een ontbinding met `vorm: ontbonden`, of waar of niet waar; een afgerond antwoord met een tolerantie). Die zijn met een script uit het antwoord van het boek gehaald; 42 ervan zijn daarna nog eens uit de opgave herrekend met SymPy, de rest is nagelezen. Zonder `nakijken` blijven vooral de primitieven (het schema kan nog niet nakijken op een constante na), het splitsen in partieelbreuken (de opgave zelf zou ook goed zijn), de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 318 van de 766 deelvragen hebben `nakijken` (een getal, een uitdrukking, een ontbinding met `vorm: ontbonden`, een keuze, of waar of niet waar; een afgerond antwoord met een tolerantie). Van de 581 oude deelvragen zijn het er 158, met een script uit het antwoord van het boek gehaald; 42 ervan zijn daarna nog eens uit de opgave herrekend met SymPy, de rest is nagelezen. Zonder `nakijken` blijven vooral de primitieven (het schema kan nog niet nakijken op een constante na), het splitsen in partieelbreuken (de opgave zelf zou ook goed zijn), de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
-| `01-rationale-functies.yaml` (Rationale functies integreren) | hoofdstuk 1: 187 | 78/94/15 | 15 |
-| `02-goniometrische-substituties.yaml` (Goniometrische substituties) | hoofdstuk 2: 155 | 71/71/13 | 16 |
-| `03-lengte-oppervlakte-volume.yaml` (Lengte, oppervlakte en volume) | hoofdstuk 3: 138 | 69/57/12 | 16 |
+| `01-rationale-functies.yaml` (Rationale functies integreren) | hoofdstuk 1: 248 | 99/122/27 | 16 |
+| `02-goniometrische-substituties.yaml` (Goniometrische substituties) | hoofdstuk 2: 216 | 91/99/26 | 19 |
+| `03-lengte-oppervlakte-volume.yaml` (Lengte, oppervlakte en volume) | hoofdstuk 3: 201 | 91/86/24 | 18 |
 | `gemengd.yaml` | 101 | 40/52/9 | 12 |
-| **Totaal** | **581** | **258/274/49** | |
+| **Totaal** | **766** | **321/359/86** | |
 
 De getallen zijn deelvragen (een drill met `meng:` telt per deelvraag).
 
@@ -56,15 +56,17 @@ Keuzes:
 - **Contexten** met verzonnen gegevens: een bal die omhoog wordt geschoten en een die wordt weggetrapt, een motorboot die uitbolt, een parfumflesje, een boogbrug, een camera naast een fietspad, een tl-buis boven een tafel, een pizza in drie stroken, een tuinsproeier, een glas, een bloembed, een gedraaide kaars en een deeltje op een rechte.
 - **Denkopgaven** (niveau 3): onder meer $\int_0^{+\infty} \frac{1}{(1 + x^2)(1 + x^k)}\,\mathrm{d}x = \frac{\pi}{4}$ voor elke $k$, een rij integralen naar $\ln 2$, de nefroïde, het blad van Descartes, een spiraal en een parabool met dezelfde lengte, de oppervlakte van een ellips in poolcoördinaten, de lengte van de grafiek van $\ln x$, en $\sqrt{1 - x^2}$ en $\frac{1}{1 + x^2}$ met dezelfde integraal op $[0, 1]$.
 - **Antwoorden** kort: de primitieve of het getal, met de methode of een tussenstap waar dat helpt; afgerond zoals de vraag zegt.
+- **Extra oefeningen (29 en 30 dec 2026):** 15 per hoofdstuk, samen 185 deelvragen, waarvan 160 met `nakijken`, voor de databank. Ze voegen toe wat ontbrak: figuren en tabellen om af te lezen, meerkeuze, een foute stap zoeken, *altijd, soms of nooit*, genoeg gegevens of niet, van de primitieve terug naar de functie, schaal en uitrekking, en uitleg bij een fout antwoord (`fouten`). Nieuwe contexten, met verzonnen gegevens: een bak met filterdoek als bodem, een elektrische motorfiets, een geluidsmeter naast een spoor, een wagentje aan een veer, een eendje aan een touw, een verkeerskegel, een bootje op een meer, een nokschijf, een kippenei en een pad rond een vijver. Een hoofdstuk is daarmee veel langer dan de richtlijn van 60 tot 100 deelvragen: of alles in de PDF van de bundel komt of een deel alleen online, beslist het team nog.
 
 **Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus of van Integralen, of uit de oefenbundel van Integralen. Nagekeken met scripts: op de tekst, op elke integraal in de hoofdstukken en, met een numerieke vingerafdruk van de integrand, op de 822 integralen in die bronnen. Wat overblijft, zijn standaardvormen in *Waar of niet waar* en in de formules die je bewijst ($\frac{1}{x^2 \pm 1}$, $\frac{1}{\sqrt{a^2 - x^2}}$) en korte zinnen als *Bereken de oppervlakte.* Opgaven die te dicht bij het handboek of bij Integralen lagen (een logistisch model, een liggende tank, een hangbrug, een logaritmische spiraal, een kettinglijn, een oneindige hoorn, een reductieformule), zijn vervangen.
 
-Nagerekend met SymPy en mpmath (scripts in de scratchpad, niet in de repo): 473 van de 581 deelvragen automatisch uit de LaTeX van opgave en antwoord. Elke primitieve door af te leiden (ook die in de uitleg van een antwoord), elke bepaalde en oneigenlijke integraal, de splitsingen als identiteit, en de lengtes, oppervlaktes en volumes numeriek. De 108 andere (bewijzen, uitleg, waar of niet waar, zoek de fout) zijn met de hand nagekeken, de getallen erin met een eigen controle. Een mutatietest (één cijfer veranderen in elk antwoord) ving 407 van de 471 mutaties. Hij vond twee gaten, die nu dicht zijn: een waarde als $\ln 0$ of een deling door 0 gaf geen fout, en een integraal in de uitleg van een antwoord werd niet nagerekend. De gemiste mutaties zitten in de uitleg bij een antwoord dat wel nagekeken is.
+Nagerekend met SymPy en mpmath (scripts in de scratchpad, niet in de repo): 473 van de 581 deelvragen van de eerste versie automatisch uit de LaTeX van opgave en antwoord. Elke primitieve door af te leiden (ook die in de uitleg van een antwoord), elke bepaalde en oneigenlijke integraal, de splitsingen als identiteit, en de lengtes, oppervlaktes en volumes numeriek. De 108 andere (bewijzen, uitleg, waar of niet waar, zoek de fout) zijn met de hand nagekeken, de getallen erin met een eigen controle. Een mutatietest (één cijfer veranderen in elk antwoord) ving 407 van de 471 mutaties. Hij vond twee gaten, die nu dicht zijn: een waarde als $\ln 0$ of een deling door 0 gaf geen fout, en een integraal in de uitleg van een antwoord werd niet nagerekend. De gemiste mutaties zitten in de uitleg bij een antwoord dat wel nagekeken is.
 
 Na te kijken door een leerkracht:
 
 - de uitleg bij *Waar of niet waar*, *Klassieke fouten*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
 - of de contexten realistisch genoeg zijn (vooral de motorboot, de tl-buis en de kaars);
-- de verdeling over de niveaus: 49 van de 581 deelvragen op niveau 3, iets minder dan een op tien;
+- de verdeling over de niveaus: 86 van de 766 deelvragen op niveau 3, iets meer dan een op tien;
+- enkele oude opgaven liggen dicht bij het boek (gezien op 30 dec 2026, niet systematisch vergeleken): `b1-bep1` c, d en g, `b1-bep2` e, `b1-geen1` a, `b1-onei` b en c, `b2-formule` a en b, `b2-cos3` c, `b3-snelheid` c, `b3-opbouw` a, `b3-herken` c, `b3-apool2` en `b3-fout` b;
 - de ellips komt twee keer voor (hoofdstuk 3 met een parameter, Gemengd in poolcoördinaten): bewust, maar te schrappen als het te veel is;
 - de bladspiegel: de door-elkaar-versie eindigt met een pagina met één oefening, en de antwoorden staan dicht op elkaar in drie kolommen.
