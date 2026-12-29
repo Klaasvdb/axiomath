@@ -137,6 +137,304 @@
         niet waar: $f(1) = -1$ maar $f(-1) = 3$
       nakijken: {waar: false}
 
+- id: b2-deler
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Periodieke punten
+  sectie: 1
+  tags: [periodiek punt, periode]
+  opgave: |-
+    Van een baan $x_0, x_1, x_2, \ldots$ met $x_n = f(x_{n-1})$ weet je alleen wat er staat. Geef de periode van $x_0$, of alle mogelijke periodes als er meer dan één kan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x_7 = x_0$ en $x_1 \neq x_0$
+      antwoord: |-
+        $7$: de periode is een deler van 7, en ze is niet 1
+      nakijken: {getal: 7}
+    - opgave: |-
+        $x_4 = x_0$, $x_6 = x_0$ en $x_1 \neq x_0$
+      antwoord: |-
+        $2$: de periode deelt 4 en 6, dus ook 2, en ze is niet 1
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Met periode 4 is de baan terug na 4 en 8 stappen, maar niet na 6.
+    - opgave: |-
+        $x_6 = x_0$, $x_2 \neq x_0$ en $x_3 \neq x_0$
+      antwoord: |-
+        $6$: de delers 1, 2 en 3 vallen af (met periode 1 was ook $x_2 = x_0$)
+      nakijken: {getal: 6}
+    - opgave: |-
+        $x_6 = x_0$ en $x_3 \neq x_0$
+      antwoord: |-
+        $2$ of $6$: de periodes 1 en 3 zouden $x_3 = x_0$ geven
+      nakijken: {getallen: [2, 6], volgorde: vrij}
+    - opgave: |-
+        $x_{10} = x_0$
+      antwoord: |-
+        $1$, $2$, $5$ of $10$: de delers van 10
+      nakijken: {getallen: [1, 2, 5, 10], volgorde: vrij}
+
+- id: b2-bewijs
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Periodieke punten
+  sectie: 1
+  tags: [periodiek punt, periode, bewijs]
+  opgave: |-
+    Welke periodes kunnen er voorkomen?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het punt $p$ heeft periode $k$, en $\iter fm(p) = p$ voor een $m \geqslant 1$. Toon aan dat $k$ een deler is van $m$.
+      antwoord: |-
+        Deel $m$ door $k$: $m = qk + s$ met $0 \leqslant s < k$. Na $qk$ stappen is de baan terug in $p$, dus $\iter fs(p) = \iter fm(p) = p$. De baan is voor het eerst terug na $k$ stappen, en $s < k$, dus $s = 0$.
+    - opgave: |-
+        Toon aan dat bij een strikt stijgende functie elk periodiek punt een dekpunt is.
+      antwoord: |-
+        Stel dat $x_1 > x_0$. Omdat $f$ strikt stijgt, is $x_2 = f(x_1) > f(x_0) = x_1$, en zo verder: $x_0 < x_1 < x_2 < \ldots$ keert nooit terug naar $x_0$. Voor $x_1 < x_0$ daalt de baan op dezelfde manier. Dus is $x_1 = x_0$.
+    - opgave: |-
+        Welke periodes kan een periodiek punt van een strikt dalende functie hebben? Geef ze allemaal, en verklaar.
+      antwoord: |-
+        $1$ en $2$: is $f$ strikt dalend, dan is $f \circ f$ strikt stijgend. Een periodiek punt van $f$ is ook periodiek voor $f \circ f$, en is dus een dekpunt van $f \circ f$. Beide komen voor, zoals bij $f(x) = -x$.
+      nakijken: {getallen: [1, 2], volgorde: vrij}
+    - opgave: |-
+        Bepaal alle periodieke punten van $f(x) = \dfrac{8}{x^2}$ met $x > 0$, welke periode ze ook hebben.
+      antwoord: |-
+        $f$ is er strikt dalend, dus elk periodiek punt voldoet aan $f(f(x)) = \tfrac{x^4}{8} = x$: $x^3 = 8$. Er is er maar één: $x = 2$, het dekpunt.
+      nakijken: {getal: 2}
+
+- id: b2-grafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een cyclus aflezen
+  sectie: 1
+  tags: [cyclus, aflezen, periodiek punt]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[scale=.62,font=\scriptsize]
+        \roosterleeg{0}{1}{6}{0}{1}{6}
+        \foreach \t in {1,...,6}{\node[below,inner sep=3pt] at (\t,0) {$\t$};}
+        \foreach \t in {1,...,6}{\node[left,inner sep=3.5pt] at (0,\t) {$\t$};}
+        \eerstebissectrice{0}{6.2}
+        \draw[accent,thick] (0,5) -- (1,4) -- (2,1) -- (3,3) -- (4,2) -- (5,0) -- (6,4);
+        \foreach \x/\y in {0/5,1/4,2/1,3/3,4/2,5/0,6/4}{\stip{\x}{\y}}
+        \node[accent,right] at (.45,4.75) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek van $f$ bestaat uit lijnstukken tussen de punten met een stip. Ook de rechte $y = x$ is getekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $x_1$, $x_2$ en $x_3$ af voor $x_0 = 1$.
+      antwoord: |-
+        $4$; $2$; $1$: de baan is terug, dus 1 heeft periode 3
+      nakijken: {getallen: [4, 2, 1]}
+    - opgave: |-
+        Welke periode heeft $5$?
+      antwoord: |-
+        $2$: $5 \to 0 \to 5$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Hoeveel dekpunten heeft $f$?
+      antwoord: |-
+        $2$: de grafiek snijdt $y = x$ in $(3, 3)$ en nog eens tussen $x = 1$ en $x = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een dekpunt hoeft geen geheel getal te zijn: zoek alle snijpunten van de grafiek met $y = x$, ook tussen de stippen.
+    - opgave: |-
+        Is $6$ periodiek, uiteindelijk periodiek of geen van beide?
+      antwoord: |-
+        (B) $6 \to 4 \to 2 \to 1 \to 4$: na één stap op de 3-cyclus, en $6$ komt niet terug
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [periodiek, uiteindelijk periodiek, geen van beide]
+
+- id: b2-pijlen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een cyclus aflezen
+  sectie: 1
+  tags: [cyclus, periode, uiteindelijk periodiek, aflezen]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize,>=latex,
+          punt/.style={circle,draw=accent,thick,inner sep=0pt,minimum size=4.6mm}]
+        \node[punt] (a8) at (0,3) {$8$};
+        \node[punt] (a6) at (1.1,3) {$6$};
+        \node[punt] (a4) at (2.2,3) {$4$};
+        \node[punt] (a7) at (3.7,3) {$7$};
+        \node[punt] (a1) at (2.95,1.8) {$1$};
+        \node[punt] (a2) at (0,1.8) {$2$};
+        \node[punt] (a5) at (1.4,1.8) {$5$};
+        \node[punt] (a9) at (0,.6) {$9$};
+        \node[punt] (a3) at (1.4,.6) {$3$};
+        \draw[->] (a8) -- (a6);
+        \draw[->] (a6) -- (a4);
+        \draw[->] (a4) -- (a7);
+        \draw[->] (a7) -- (a1);
+        \draw[->] (a1) -- (a4);
+        \draw[->] (a2) to[bend left=25] (a5);
+        \draw[->] (a5) to[bend left=25] (a2);
+        \draw[->] (a9) -- (a3);
+        \draw[->] (a3) to[out=35,in=-35,looseness=6] (a3);
+      \end{tikzpicture}
+  opgave: |-
+    Een functie $f$ stuurt elk van de getallen 1 tot 9 naar een van die getallen. De pijl uit $x$ wijst naar $f(x)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel van de negen getallen hebben periode 1, hoeveel periode 2 en hoeveel periode 3? Antwoord in die volgorde.
+      antwoord: |-
+        $1$, $2$ en $3$: het dekpunt 3, de 2-cyclus $\{2, 5\}$ en de 3-cyclus $\{4, 7, 1\}$
+      nakijken: {getallen: [1, 2, 3]}
+    - opgave: |-
+        Welke getallen zijn uiteindelijk periodiek?
+      antwoord: |-
+        $6$, $8$ en $9$: geen van de drie komt terug, maar ze komen wel op een cyclus of in een dekpunt terecht
+      nakijken: {getallen: [6, 8, 9], volgorde: vrij}
+    - opgave: |-
+        Hoeveel dekpunten heeft $\iter f2$?
+      antwoord: |-
+        $3$: het dekpunt 3 van $f$, en de twee punten 2 en 5 met periode 2
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Ook een dekpunt van $f$ is een dekpunt van $\iter f2$: tel 3 mee.
+    - opgave: |-
+        Hoeveel dekpunten heeft $\iter f6$?
+      antwoord: |-
+        $6$: na 6 stappen is elk punt met periode 1, 2 of 3 terug
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een dekpunt van $\iter f6$ hoeft geen periode 6 te hebben: het volstaat dat het na 6 stappen terug is.
+
+- id: b2-tijd
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een cyclus aflezen
+  sectie: 1
+  tags: [cyclus, aflezen, uiteindelijk periodiek, context]
+  figuur:
+    opties: |-
+      5.6cm
+    code: |-
+      \begin{tikzpicture}[x=.45cm,y=.55cm,font=\scriptsize]
+        \def\asx{n}\def\asy{x_n}
+        \roosterleeg{0}{1}{10}{0}{1}{6}
+        \foreach \t in {1,...,10}{\node[below,inner sep=3pt] at (\t,0) {$\t$};}
+        \foreach \t in {1,...,6}{\node[left,inner sep=3.5pt] at (0,\t) {$\t$};}
+        \draw[accent!45] plot coordinates {(0,2) (1,5) (2,4) (3,1) (4,3) (5,4) (6,1) (7,3) (8,4) (9,1) (10,3)};
+        \foreach \x/\y in {0/2,1/5,2/4,3/1,4/3,5/4,6/1,7/3,8/4,9/1,10/3}{\fill[accent] (\x,\y) circle (1.6pt);}
+      \end{tikzpicture}
+  opgave: |-
+    Een onderzoeker telt elke zomer de nachtvlinders in een val. De figuur toont het aantal $x_n$ na $n$ jaar, in honderdtallen. Neem aan dat het aantal van een jaar volledig vastligt door dat van het jaar ervoor: $x_n = f(x_{n-1})$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Vanaf welke $n$ herhaalt de baan zich, en met welke periode? Antwoord in die volgorde.
+      antwoord: |-
+        $2$ en $3$: vanaf $n = 2$ keert $4, 1, 3$ telkens terug
+      nakijken: {getallen: [2, 3]}
+    - opgave: |-
+        Hoeveel honderdtallen voorspelt het model na 30 jaar?
+      antwoord: |-
+        $1$: $30 - 2 = 28 = 9 \cdot 3 + 1$, dus $x_{30} = x_3 = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De cyclus begint pas bij $n = 2$: deel $30 - 2 = 28$ door 3, en niet 30.
+    - opgave: |-
+        Welke twee verschillende waarden van $x$ in de figuur hebben hetzelfde beeld $f(x)$?
+      antwoord: |-
+        $5$ en $3$: na allebei volgt 4
+      nakijken: {getallen: [5, 3], volgorde: vrij}
+    - opgave: |-
+        In een andere tuin geldt hetzelfde model, maar daar is $x_0 = 3$. Is die startwaarde periodiek, uiteindelijk periodiek of geen van beide?
+      antwoord: |-
+        (A) $3 \to 4 \to 1 \to 3$: periode 3
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [periodiek, uiteindelijk periodiek, geen van beide]
+
+- id: b2-dubbel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een cyclus aflezen
+  tags: [cyclus, aflezen, samenstellen, stabiliteit]
+  figuur:
+    opties: |-
+      5.6cm
+    code: |-
+      \begin{tikzpicture}[scale=.72,font=\scriptsize]
+        \roosterleeg{-4}{1}{4}{-4}{1}{4}
+        \foreach \t in {1,...,4}{\node[below,inner sep=3pt] at (\t,0) {$\t$};}
+        \foreach \t in {-4,-3,-2,-1,1,2,3,4}{\node[left,inner sep=.8pt] at (0,\t) {$\t$};}
+        \foreach \t in {-4,-3,-2,-1}{\node[above,inner sep=2.5pt] at (\t,0) {$\t$};}
+        \eerstebissectrice{-4}{4.1}
+        \begin{scope}
+          \clip (-4,-4) rectangle (4.1,4.1);
+          \kromme[dashed,grijs]{-3.9}{3.9}{3.5-(\x)^2/2}
+          \kromme[samples=160]{-3.9}{3.9}{3.5-(3.5-(\x)^2/2)^2/2}
+        \end{scope}
+        \stip{-1}{-1}\stip{3}{3}
+      \end{tikzpicture}
+  opgave: |-
+    De streeplijn is de grafiek van $f(x) = {3{,}5 - \tfrac12 x^2}$, de volle kromme die van $f \circ f$. Ook de rechte $y = x$ is getekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel dekpunten heeft $f$, en hoeveel heeft $f \circ f$? Antwoord in die volgorde.
+      antwoord: |-
+        $2$ en $4$: de volle kromme snijdt $y = x$ vier keer, de streeplijn maar twee keer
+      nakijken: {getallen: [2, 4]}
+      sectie: 1
+    - opgave: |-
+        Lees de 2-cyclus van $f$ af, en controleer ze met het voorschrift.
+      antwoord: |-
+        $\{-1, 3\}$, de punten waar alleen de volle kromme $y = x$ snijdt: $f(-1) = 3$ en $f(3) = -1$
+      nakijken: {getallen: [-1, 3], volgorde: vrij, tol: 0.1}
+      sectie: 1
+    - opgave: |-
+        Bereken de richtingscoëfficiënt van de raaklijn aan de grafiek van $f \circ f$ in het punt $(3, 3)$. Trekt de cyclus aan?
+      antwoord: |-
+        $f'(x) = -x$, dus $f'(3) \cdot f'(-1) = -3 \cdot 1 = -3$: de cyclus stoot af
+      nakijken: {getal: -3}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Dat is $f'(3) \cdot f'(3)$. De kettingregel geeft $f'\bigl(f(3)\bigr) \cdot f'(3)$, en $f(3) = -1$.
+      sectie: 2
+    - opgave: |-
+        Is $1$ periodiek, uiteindelijk periodiek of geen van beide?
+      antwoord: |-
+        (B) $1 \to 3 \to -1 \to 3$: na één stap op de 2-cyclus
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [periodiek, uiteindelijk periodiek, geen van beide]
+      sectie: 1
+
 - id: b2-product
   soort: bundel
   niveau: 1
@@ -174,6 +472,58 @@
       antwoord: |-
         $-4 \cdot (-0{,}25) = 1$: het criterium beslist niet
       nakijken: {getal: 1}
+
+- id: b2-keten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Stabiliteit van een cyclus
+  sectie: 2
+  tags: [cyclus, stabiliteit, afgeleide, meerkeuze]
+  opgave: |-
+    Je kent de afgeleide van $f$ in elk punt van een cyclus. Wat zegt het criterium over de cyclus?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        een 2-cyclus met afgeleiden $3$ en $-0{,}3$
+      antwoord: |-
+        (A) product $-0{,}9$: dat $|3| > 1$ is, speelt op zich geen rol
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        een 3-cyclus met afgeleiden $0{,}5$, $-2$ en $-1$
+      antwoord: |-
+        (C) product $1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        een 3-cyclus met afgeleiden $1{,}25$, $0{,}9$ en $-0{,}9$
+      antwoord: |-
+        (B) product $-1{,}0125$, en $|{-1{,}0125}| > 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        een 4-cyclus met afgeleiden $5$, $-6$, $0$ en $10$
+      antwoord: |-
+        (A) product $0$: één factor 0 volstaat
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
+    - opgave: |-
+        een 5-cyclus met in elk punt afgeleide $-1{,}1$
+      antwoord: |-
+        (B) product $(-1{,}1)^5 \approx -1{,}61$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [aantrekkend, afstotend, het criterium beslist niet]
 
 - id: b2-logdekpunt
   soort: bundel
@@ -314,6 +664,54 @@
       antwoord: |-
         Daar trekt geen cyclus meer aan: de baan komt nergens tot rust (chaos), en de punten vullen hele stukken van $[0, 1]$. In een venster trekt toch weer een cyclus aan.
 
+- id: b2-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het bifurcatiediagram
+  sectie: 3
+  tags: [periodeverdubbeling, logistische afbeelding, aflezen]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tabular}[t]{@{}ccc@{}}\toprule
+        verdubbeling & bij $r \approx$ & nieuwe periode \\\midrule
+        $r_1$ & $3$ & $2$ \\
+        $r_2$ & $3{,}4495$ & $4$ \\
+        $r_3$ & $3{,}5441$ & $8$ \\
+        $r_4$ & $3{,}5644$ & $16$ \\
+        $r_5$ & $3{,}5688$ & $32$ \\\bottomrule
+      \end{tabular}
+  opgave: |-
+    De tabel toont bij welke $r$ de aantrekkende cyclus van $f(x) = r\,x(1 - x)$ verdubbelt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke periode heeft de aantrekkende cyclus bij $r = 3{,}48$, bij $r = 3{,}55$ en bij $r = 3{,}566$?
+      antwoord: |-
+        $4$, $8$ en $16$: neem telkens de laatste verdubbeling vóór die $r$
+      nakijken: {getallen: [4, 8, 16]}
+    - opgave: |-
+        Hoeveel verdubbelingen zijn er nodig om van het dekpunt tot een 256-cyclus te komen?
+      antwoord: |-
+        $8$: $256 = 2^8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Bereken op één decimaal, in deze volgorde: ${(r_2 - r_1)/(r_3 - r_2)}$ en ${(r_3 - r_2)/(r_4 - r_3)}$.
+      antwoord: |-
+        $4{,}8$ en $4{,}7$: dicht bij de constante van Feigenbaum, $4{,}669$
+      nakijken: {getallen: [4.8, 4.7], tol: 0.05}
+      fouten:
+        - antwoord: [0.2, 0.2]
+          uitleg: |-
+            Je deelde omgekeerd: de grootste afstand staat in de teller.
+    - opgave: |-
+        Waar of niet waar: gaat de tabel zo verder, dan staat er ooit een 12-cyclus in.
+      antwoord: |-
+        niet waar: vanuit periode 1 geeft verdubbelen alleen machten van 2, en 12 is er geen
+      nakijken: {waar: false}
+
 - id: b2-hoek2
   soort: bundel
   niveau: 1
@@ -407,6 +805,51 @@
         $|x| - 1 = 0$ geeft $\pm 1$, $|x| - 1 = -1$ geeft $0$. Nieuw: alleen $1$.
       nakijken: {getal: 1}
 
+- id: b2-decimaal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Periodieke decimalen
+  tags: [periodiek punt, periode, uiteindelijk periodiek, chaos]
+  opgave: |-
+    Op $[0, 1[$ vermenigvuldigt $f$ een getal met 10 en houdt alleen het deel na de komma. Zo wordt $0{,}472$ eerst $0{,}72$ en dan $0{,}2$: bij elke stap valt de eerste decimaal weg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de periode van $\tfrac{4}{11}$, van $\tfrac{5}{37}$ en van $\tfrac17$, in die volgorde.
+      antwoord: |-
+        $2$, $3$ en $6$: $0{,}3636\ldots$, $0{,}135135\ldots$ en $0{,}142857142857\ldots$
+      nakijken: {getallen: [2, 3, 6]}
+      sectie: 1
+    - opgave: |-
+        $\tfrac{7}{12}$ is uiteindelijk periodiek. Na hoeveel stappen komt de baan in een dekpunt, en in welk (als breuk)? Antwoord in die volgorde.
+      antwoord: |-
+        $\tfrac{7}{12} = 0{,}58333\ldots$: na $2$ stappen, in $0{,}333\ldots = \tfrac13$
+      nakijken: {getallen: [2, 0.3333333333], tol: 0.001}
+      sectie: 1
+    - opgave: |-
+        Hoeveel dekpunten heeft $f$ in $[0, 1[$?
+      antwoord: |-
+        $9$: $0$; $0{,}111\ldots$; tot $0{,}888\ldots$, dus $\tfrac09$ tot $\tfrac89$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            $0{,}999\ldots = 1$, en 1 ligt niet in $[0, 1[$.
+      sectie: 1
+    - opgave: |-
+        Hoeveel punten met periode 2 heeft $f$, en hoeveel 2-cycli? Antwoord in die volgorde.
+      antwoord: |-
+        $90$ en $45$: het blok van twee cijfers dat zich herhaalt, bestaat uit twee verschillende cijfers: $10 \cdot 9$ keuzes. Elke cyclus telt twee punten.
+      nakijken: {getallen: [90, 45]}
+      sectie: 1
+    - opgave: |-
+        Van $x_0$ ken je alleen de eerste 8 decimalen. Wat is de kleinste $n$ waarvoor je geen enkele decimaal van $x_n$ kent?
+      antwoord: |-
+        $8$: per stap verlies je één decimaal, want een fout op $x_0$ wordt telkens 10 keer zo groot
+      nakijken: {getal: 8}
+      sectie: 3
+
 - id: b2-vietac
   soort: bundel
   niveau: 2
@@ -473,6 +916,42 @@
         $-1{,}76$: afstotend
       nakijken: {getal: -1.76}
 
+- id: b2-oneven
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Stabiliteit van een cyclus
+  sectie: 2
+  tags: [cyclus, stabiliteit, parameter]
+  opgave: |-
+    Neem $f(x) = x^3 - ax$ met $a > 0$. Omdat $f(-x) = -f(x)$, zoeken we een 2-cyclus van de vorm $\{p, -p\}$ met $p > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $a$ bestaat die cyclus? Geef online de grens.
+      antwoord: |-
+        $f(p) = -p$ geeft $p^2 = a - 1$: voor $a > 1$, met $p = \sqrt{a - 1}$. Dan is ook $f(-p) = p$.
+      nakijken: {getal: 1}
+    - opgave: |-
+        Schrijf het product van de afgeleiden langs de cyclus in functie van $a$.
+      antwoord: |-
+        $f'(\pm p) = 3p^2 - a = 2a - 3$, dus het product is $(2a - 3)^2$
+      nakijken: {uitdr: '(2*a-3)^2', letter: a}
+      fouten:
+        - antwoord: '-(2*a-3)^2'
+          uitleg: |-
+            $f'(x) = 3x^2 - a$ heeft in $p$ en in $-p$ dezelfde waarde, met hetzelfde teken.
+    - opgave: |-
+        Voor welke $a$ besluit het criterium dat de cyclus aantrekt? Geef de grenzen van het interval.
+      antwoord: |-
+        $(2a - 3)^2 < 1$ geeft $-1 < 2a - 3 < 1$: $1 < a < 2$. Net voorbij $a = 1$ neemt de cyclus het over van het dekpunt 0, want $f'(0) = -a$.
+      nakijken: {getallen: [1, 2]}
+    - opgave: |-
+        Voor welke $a$ is het product 0? Wat is er dan bijzonder aan de grafiek van $f$ in $x = p$?
+      antwoord: |-
+        $a = 1{,}5$: dan is $f'(p) = 0$, en $f$ bereikt een minimum in $p = \sqrt{0{,}5}$
+      nakijken: {getal: 1.5}
+
 - id: b2-cycluslog
   soort: bundel
   niveau: 2
@@ -537,6 +1016,45 @@
         De top is $\bigl(\tfrac12, \tfrac r4\bigr)$: $r = 3{,}6$
       nakijken: {getal: 3.6}
 
+- id: b2-terug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een parameter bepalen
+  tags: [cyclus, parameter]
+  opgave: |-
+    Van een functie is een cyclus gegeven. Bepaal de parameters, in de volgorde van de opgave.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $a$ en $b$, als $f(x) = ax^2 + b$ de 2-cyclus $\{2, -4\}$ heeft
+      antwoord: |-
+        $f(2) = 4a + b = -4$ en $f(-4) = 16a + b = 2$: $a = 0{,}5$ en $b = -6$
+      nakijken: {getallen: [0.5, -6]}
+      fouten:
+        - antwoord: [-0.5, 4]
+          uitleg: |-
+            Je koos $a$ en $b$ zo dat 2 en $-4$ dekpunten zijn. In een 2-cyclus is $f(2) = -4$ en $f(-4) = 2$.
+      sectie: 1
+    - opgave: |-
+        $b$ en $c$, als $f(x) = x^2 + bx + c$ de 2-cyclus $\{1, 4\}$ heeft
+      antwoord: |-
+        $1 + b + c = 4$ en $16 + 4b + c = 1$: $b = -6$ en $c = 9$, dus $f(x) = (x - 3)^2$
+      nakijken: {getallen: [-6, 9]}
+      sectie: 1
+    - opgave: |-
+        $a$, $b$ en $c$, als $f(x) = ax^2 + bx + c$ de 3-cyclus $0 \to 1 \to 2 \to 0$ heeft
+      antwoord: |-
+        $c = 1$, $a + b + c = 2$ en $4a + 2b + c = 0$: $a = -1{,}5$, $b = 2{,}5$ en $c = 1$
+      nakijken: {getallen: [-1.5, 2.5, 1]}
+      sectie: 1
+    - opgave: |-
+        Bereken het product van de afgeleiden langs die 3-cyclus. Trekt ze aan?
+      antwoord: |-
+        $f'(x) = -3x + 2{,}5$: $2{,}5 \cdot (-0{,}5) \cdot (-3{,}5) = 4{,}375$, dus ze stoot af
+      nakijken: {getal: 4.375}
+      sectie: 2
+
 - id: b2-vissen
   soort: bundel
   niveau: 2
@@ -566,6 +1084,102 @@
         keuze:
           juist: 1
           opties: [als een trap, springend]
+
+- id: b2-voorraad
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, cyclus, uiteindelijk periodiek]
+  opgave: |-
+    Een dierenwinkel verkoopt elke week 24 zakken strooisel. Telt de voorraad op maandagochtend minder dan 48 zakken, dan komen er in de loop van die week 60 bij. Noem $x_n$ de voorraad op maandagochtend, $n$ weken na de start: $f(x) = x - 24$ als $x \geqslant 48$, en $f(x) = x + 36$ als $x < 48$. Bij de start is $x_0 = 124$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $x_1$ tot $x_7$.
+      antwoord: |-
+        $100$; $76$; $52$; $28$; $64$; $40$; $76$
+      nakijken: {getallen: [100, 76, 52, 28, 64, 40, 76]}
+    - opgave: |-
+        Na hoeveel weken zit de voorraad op een cyclus, en hoe lang is die cyclus? Antwoord in die volgorde.
+      antwoord: |-
+        na $2$ weken; lengte $5$: $76 \to 52 \to 28 \to 64 \to 40 \to 76$
+      nakijken: {getallen: [2, 5]}
+    - opgave: |-
+        Hoe groot is de voorraad op maandagochtend na 50 weken?
+      antwoord: |-
+        $50 - 2 = 48 = 9 \cdot 5 + 3$, dus $x_{50} = x_5 = 64$ zakken
+      nakijken: {getal: 64}
+      fouten:
+        - antwoord: 76
+          uitleg: |-
+            De cyclus begint pas na 2 weken: deel $50 - 2 = 48$ door 5, en niet 50.
+    - opgave: |-
+        Hoeveel zakken liggen er op lange termijn gemiddeld op maandagochtend?
+      antwoord: |-
+        $\tfrac{76 + 52 + 28 + 64 + 40}{5} = 52$ zakken
+      nakijken: {getal: 52}
+    - opgave: |-
+        Toon aan dat dit model geen cyclus van minder dan 5 weken heeft, met welke voorraad je ook start.
+      antwoord: |-
+        Telt een cyclus $u$ weken zonder en $v$ weken met een levering, dan is $-24u + 36v = 0$, dus $2u = 3v$. Dan is $u$ een veelvoud van 3 en $v$ een veelvoud van 2: samen minstens $3 + 2 = 5$ weken.
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [cyclus, periode, meerkeuze]
+  opgave: |-
+    Geldt de uitspraak altijd, soms of nooit? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een punt met periode 6 van $f$ is een dekpunt van $\iter f3$.
+      antwoord: |-
+        (C) nooit: de baan is pas na 6 stappen voor het eerst terug
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      sectie: 1
+    - opgave: |-
+        Een punt met periode 6 van $f$ heeft periode 3 voor $\iter f2$.
+      antwoord: |-
+        (A) altijd: één stap van $\iter f2$ is twee stappen van $f$, en $6 : 2 = 3$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      sectie: 1
+    - opgave: |-
+        Een tweedegraadsfunctie heeft een 2-cyclus.
+      antwoord: |-
+        (B) soms: $x^2 - 7$ wel, met $\{2, -3\}$, maar $x^2$ niet: $x^4 = x$ geeft alleen de dekpunten 0 en 1
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      sectie: 1
+    - opgave: |-
+        Een continue functie op $\R$ met een 2-cyclus $\{p, q\}$ heeft een dekpunt tussen $p$ en $q$.
+      antwoord: |-
+        (A) altijd: $f(x) - x$ is $q - p$ in $p$ en $p - q$ in $q$, dus er is een tekenwissel (tussenwaardestelling)
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      sectie: 1
+    - opgave: |-
+        Een cyclus met een punt waar $f'$ nul is, is aantrekkend.
+      antwoord: |-
+        (A) altijd: het product van de afgeleiden is dan 0, en $|0| < 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      sectie: 2
 
 - id: b2-waar
   soort: bundel
@@ -663,6 +1277,53 @@
           opties: [periodiek met periode 2, uiteindelijk periodiek, geen van beide]
       sectie: 1
 
+- id: b2-fout2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout, cyclus]
+  opgave: |-
+    Zoek de fout en verbeter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Emma neemt $f(x) = \tfrac{2x + 1}{x - 2}$ en $x_0 = 3$. Ze vindt $x_4 = 3$ en besluit dat 3 periode 4 heeft. Online geef je de juiste periode.
+      antwoord: |-
+        $3 \to 7 \to 3$: de baan is al na 2 stappen terug. De periode is de kleinste $k$ waarbij dat gebeurt, dus $2$.
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Na 4 stappen is de baan inderdaad terug, maar niet voor het eerst: kijk ook naar $x_2$.
+      sectie: 1
+    - opgave: |-
+        De functie $f(x) = 2{,}22 - \tfrac12 x^2$ heeft de 2-cyclus $\{2{,}2; -0{,}2\}$. Nora berekent de afgeleide ${f'(2{,}2) = -2{,}2}$ en besluit dat de cyclus afstoot. Online geef je het getal dat beslist.
+      antwoord: |-
+        Eén punt volstaat niet: $f'(2{,}2) \cdot f'(-0{,}2) = -2{,}2 \cdot 0{,}2 = -0{,}44$, en $|{-0{,}44}| < 1$: de cyclus trekt aan.
+      nakijken: {getal: -0.44}
+      fouten:
+        - antwoord: -2.2
+          uitleg: |-
+            Dat is maar één factor: vermenigvuldig met de afgeleide in $-0{,}2$.
+      sectie: 2
+    - opgave: |-
+        Bij $f(x) = 3{,}125\,x(1 - x)$ trekt de 2-cyclus aan. Dus, zegt Jonas, eindigt ook de baan van $x_0 = 0{,}68$ op die cyclus. Online geef je $x_{100}$ (exact, zonder afrondingsfouten).
+      antwoord: |-
+        $0{,}68 = 1 - \tfrac{1}{3{,}125}$ is het dekpunt. Het stoot af, maar wie er precies in start, blijft er: $x_{100} = 0{,}68$.
+      nakijken: {getal: 0.68}
+      sectie: 3
+    - opgave: |-
+        Voor $f(x) = 4x(1 - x)$ heeft $\iter f4$ in $[0, 1]$ precies 16 dekpunten. Mira besluit dat er ${16 : 4 = 4}$ cycli van lengte 4 zijn. Online geef je het juiste aantal.
+      antwoord: |-
+        Onder die 16 zitten ook de 2 dekpunten en de 2 punten met periode 2. Er blijven $16 - 4 = 12$ punten met periode 4 over: $3$ cycli.
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Niet elk dekpunt van $\iter f4$ heeft periode 4: trek eerst de punten met periode 1 en 2 af.
+      sectie: 3
+
 - id: b2-hoek
   soort: bundel
   niveau: 2
@@ -717,6 +1378,41 @@
       antwoord: |-
         $2^{30} \cdot 10^{-d} \leqslant 0{,}1$ geeft $10^d \geqslant 2^{30} \cdot 10 \approx 1{,}07 \cdot 10^{10}$: 11 decimalen
       nakijken: {getal: 11}
+
+- id: b2-tel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Chaos bij r = 4
+  sectie: 3
+  tags: [logistische afbeelding, periodiek punt, cyclus, bewijs]
+  opgave: |-
+    Voor $f(x) = 4x(1 - x)$ heeft $\iter fn$ in $[0, 1]$ precies $2^n$ dekpunten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel punten met periode 5 zijn er in $[0, 1]$, en hoeveel 5-cycli? Antwoord in die volgorde.
+      antwoord: |-
+        $30$ en $6$: van de $2^5 = 32$ dekpunten van $\iter f5$ zijn er 2 dekpunt van $f$, en $30 : 5 = 6$
+      nakijken: {getallen: [30, 6]}
+    - opgave: |-
+        Hoeveel punten met periode 6 zijn er in $[0, 1]$, en hoeveel 6-cycli? Antwoord in die volgorde.
+      antwoord: |-
+        $54$ en $9$: trek van $2^6 = 64$ de punten met periode 1, 2 en 3 af: $64 - 2 - 2 - 6 = 54$, en $54 : 6 = 9$
+      nakijken: {getallen: [54, 9]}
+      fouten:
+        - antwoord: [60, 10]
+          uitleg: |-
+            Ook 3 is een deler van 6: trek naast de punten met periode 1 en 2 ook de 6 punten met periode 3 af.
+    - opgave: |-
+        Toon hiermee aan dat $2^p - 2$ voor elk priemgetal $p$ deelbaar is door $p$.
+      antwoord: |-
+        De periode van een dekpunt van $\iter fp$ is een deler van $p$, dus 1 of $p$. Er zijn 2 dekpunten van $f$, dus $2^p - 2$ punten met periode $p$. Die zijn verdeeld in cycli van $p$ punten zonder gemeenschappelijk punt, dus $p$ deelt $2^p - 2$.
+    - opgave: |-
+        Hoeveel 11-cycli zijn er?
+      antwoord: |-
+        $\tfrac{2^{11} - 2}{11} = \tfrac{2046}{11} = 186$
+      nakijken: {getal: 186}
 
 - id: b2-denk
   soort: bundel
