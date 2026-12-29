@@ -261,3 +261,11 @@ Beslist op 24 dec 2026: handboeken fysica zoals die van wiskunde, met dezelfde o
 ## Chemie
 
 Beslist op 24 dec 2026: handboeken chemie zoals die van wiskunde, met dezelfde opmaak, bank en site, in een eigen map `Chemie/`. Veel eigen tekeningen, in de tekenstijl van fysica, en veel actualiteit in aparte dossiers met bron en datum. Zelfde volgorde als bij Fysica.
+
+## Biologie
+
+Eerste proef op 24 dec 2026: een dierlijke cel en het menselijk lichaam, in code getekend in de stijl van Fysica, maar realistischer (`Biologie/`).
+
+- **Voor Thomas:** dezelfde twee prenten met Gemini maken, want Thomas heeft een abonnement. De stijl staat klaar als opdracht in `Biologie/stijl-gemini.md`. Taakje: `biologie-prenten-gemini`.
+- **Te beslissen door het team, na die proef:** mag een beeldgenerator bij Biologie? Nu geldt overal "geen beeldgenerator" (`Ontwerp/tekenstijl/README.md`, `Fysica/ontwerpregels.md`). Kijk ook na of de voorwaarden van Gemini passen bij onze licentie (CC BY-NC-SA).
+- **Na te kijken** door een leerkracht biologie: de vormen en de namen op de prenten.
