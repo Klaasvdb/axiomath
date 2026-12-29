@@ -655,6 +655,12 @@ def profiel_tests(b, l, x, bks):
     meld("lesopdracht: finaliteit verplicht", s == 400, d)
     s, d = l("POST", "profiel", {"koepel": "KOV", "finaliteiten": ["D"], "jaren": [5], "richtingen": ["3|Bestaat niet"]})
     meld("lesopdracht: onbekende richting telt niet (en zonder richting of opmerking: geweigerd)", s == 400, d)
+    s, d = l("POST", "profiel", {"koepel": "VO", "finaliteiten": [], "jaren": [], "richtingen": []})
+    meld("lesopdracht: volwassenenonderwijs zonder richting vraagt de opleiding", s == 400 and "opleiding" in d.get("fout", ""), d)
+    s, d = l("POST", "profiel", {"koepel": "VO", "finaliteiten": [], "jaren": [], "richtingen": [], "opmerking": "AAV en ASO3"})
+    meld("lesopdracht: volwassenenonderwijs zonder leerjaar en finaliteit", s == 200 and d["koepel"] == "VO" and "VO" in d["vrij"], d)
+    s, d = l("POST", "profiel", {"koepel": "geen", "finaliteiten": [], "jaren": [], "richtingen": []})
+    meld("lesopdracht: geen school (bijles, pensioen) mag leeg", s == 200 and d["koepel"] == "geen", d)
     s, d = l("POST", "profiel", {"koepel": "KOV", "finaliteiten": ["D", "DA", "X"], "jaren": [6, "5", 9],
                                   "richtingen": [richting, "3|Bestaat niet"], "opmerking": "Ook een uur STEM."})
     meld("lesopdracht: bewaren, ongeldige waarden weggelaten", s == 200 and d["finaliteiten"] == ["D", "DA"] and d["jaren"] == [5, 6]
