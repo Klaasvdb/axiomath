@@ -34,30 +34,31 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Tweede versie (24 dec 2026: elke deelvraag nagelezen en opnieuw nagerekend, zie *Nagelezen*), nog na te lezen door een leerkracht. 314 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Tweede versie (24 dec 2026: elke deelvraag nagelezen en opnieuw nagerekend, zie *Nagelezen*), nog na te lezen door een leerkracht. 409 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in `02-boomdiagrammen`: daar verschilt de nummering van de secties per pakket); 723 van de 1234 deelvragen hebben `nakijken` (een kans of een aantal, ook afgerond met een tolerantie, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen; bij een berekening als $400 \cdot 0{,}35 \cdot 0{,}4 = 56$ rekent het script elke stap na. Zonder `nakijken` blijven de kansverdelingen en tabellen, de verzamelingen van uitkomsten, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in `02-boomdiagrammen`: daar verschilt de nummering van de secties per pakket); 1124 van de 1643 deelvragen hebben `nakijken` (een kans of een aantal, ook afgerond met een tolerantie, waar of niet waar, en bij de extra oefeningen ook meerkeuze, een rij getallen of een formule). 723 daarvan zijn van de eerste versie: met een script uit het antwoord van het boek gehaald en nagelezen; bij een berekening als $400 \cdot 0{,}35 \cdot 0{,}4 = 56$ rekent het script elke stap na. Zonder `nakijken` blijven de kansverdelingen en tabellen, de verzamelingen van uitkomsten, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | 1, 2 en 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|
-| `01-kans.yaml` | 210 | 211 | 202 | 201 | 201 | 198 |
-| `02-voorwaardelijke-kans.yaml` | 184 | 212 | niet | niet | niet | niet |
-| `02-boomdiagrammen.yaml` | niet | niet | 163 | 174 | 162 | 178 |
-| `03-toevalsvariabelen.yaml` | niet | 174 | niet | niet | niet | niet |
-| `04-binomiale-verdeling.yaml` | niet | 166 | niet | niet | niet | niet |
+| `01-kans.yaml` | 277 | 278 | 264 | 263 | 263 | 260 |
+| `02-voorwaardelijke-kans.yaml` | 247 | 283 | niet | niet | niet | niet |
+| `02-boomdiagrammen.yaml` | niet | niet | 226 | 246 | 225 | 250 |
+| `03-toevalsvariabelen.yaml` | niet | 242 | niet | niet | niet | niet |
+| `04-binomiale-verdeling.yaml` | niet | 241 | niet | niet | niet | niet |
 | `gemengd.yaml` | 82 | 105 | 81 | 81 | 81 | 81 |
-| **Totaal** | **476** | **868** | **446** | **456** | **444** | **457** |
-| Niveau 1/2/3 | 220/219/37 | 400/394/74 | 200/210/36 | 211/209/36 | 200/209/35 | 211/209/37 |
+| **Totaal** | **606** | **1149** | **571** | **590** | **569** | **591** |
+| Niveau 1/2/3 | 265/279/62 | 489/528/132 | 246/268/57 | 257/276/57 | 246/267/56 | 257/276/58 |
 
-De getallen zijn deelvragen, na de keuze per pakket. Elk pakket krijgt alleen de hoofdstukken uit zijn `handboek.tex`; Gemengd combineert alleen hoofdstukken die het pakket ziet (`hoofdstukken:`). Per hoofdstuk 12 tot 16 thema's, in Gemengd 9 (pakket 1-3) of 11.
+De getallen zijn deelvragen, na de keuze per pakket. Elk pakket krijgt alleen de hoofdstukken uit zijn `handboek.tex`; Gemengd combineert alleen hoofdstukken die het pakket ziet (`hoofdstukken:`). Per hoofdstuk 12 tot 20 thema's, in Gemengd 9 (pakket 1-3) of 11.
 
 Keuzes:
 
 - **Volgt het handboek per pakket** (`pakketten:`). Pakket 1-3: geen combinaties en geen kanswetten als theorie; wel kruistabellen, de productregel, boomdiagrammen, onafhankelijkheid, de totale kans en Bayes met een boom of een tabel met aantallen, en een simulatie op een rekenblad. Pakket 4: ook de definitie van voorwaardelijke kans, onafhankelijk tegenover onverenigbaar, bewijzen, en de hoofdstukken toevalsvariabelen (verwachtingswaarde, standaardafwijking, eerlijke spelen, de cumulatieve verdelingsfunctie, met een figuur van $F$) en de binomiale verdeling (de formule, cumulatief met het rekentoestel, grenzen, *Is een uitkomst verrassend?*); geen simulatie op een rekenblad, net als in het handboek.
 - **D/A (5-8): rekenen en toepassen, geen theorie.** Geen notatie $P(A \gegeven B)$ en geen formule van Bayes: "welk deel van ...", met aantallen of een boom. Boomdiagrammen met het pad en meerdere paden, een boom aanvullen, minstens één, in serie en parallel (met een schema), simulaties met `ASELECT` op een rekenblad. *Tellen zonder herhaling* en *Kansen uit een kruistabel* alleen in pakket 6 en 8, zoals in het handboek. Per pakket een thema *Uit de praktijk*: 5 een hotel dat overboekt, een frituur, kiemende sla, een bloedafname, voor- en nagerechten, stekjes, zelfscannen in de supermarkt, antibiotica in melk, een klantenkaart; 6 kabelrollen, regen- en vorstdagen op een werf, een wagen die start in de winter, gespiegelde schijven, tegels op een werf, een reserveverbinding in een netwerk; 7 een tandarts en vergeten afspraken, een nieuwsbrief, een kroon die past, kleur- en snijfouten bij een drukker, kleurzwakte bij een opticien, kisten in een game, krasjes op brillenglazen; 8 contaminatie en kalibratie in een labo, een kruising van planten, fouten bij een titratie, besmette celkweken, gepoolde stalen, zuiveren van een batch.
 - **Doorstroom: ook inzicht.** Naast de drill: *Even waarschijnlijk?*, *Zoek de fout*, *Waar of niet waar*, *Welke voorwaarde?*, contexten en denkopgaven op niveau 3 (de paradox van Simpson, de urne van Pólya, de munten van Bertrand, Newton–Pepys, een toetsgrens, keuren met een steekproef).
-- **Niveau.** Per pakket 45-46 % niveau 1, 45-47 % niveau 2 en 8-9 % niveau 3.
+- **Niveau.** Per pakket 43-44 % niveau 1, 46-47 % niveau 2 en 10-11 % niveau 3.
 - **Antwoorden** kort: de kans als breuk en, waar het helpt, afgerond op drie decimalen; bij de binomiale verdeling ook de opdracht op het rekentoestel.
+- **Extra oefeningen (29 en 30 dec 2026):** 15 tot 17 per hoofdstuk voor elk pakket, samen 95 oefeningen met 409 deelvragen, waarvan 401 met `nakijken`, voor de databank. Ze voegen toe wat ontbrak: meerkeuze, figuren en tabellen om af te lezen, een verhaal koppelen aan een tabel of een boom, terugrekenen, *genoeg informatie of niet*, *altijd, soms of nooit*, de som van twee binomiale verdelingen, een voorraad bepalen, bewijzen op niveau 3, en uitleg bij een fout antwoord (636 `fouten`). Contexten, met verzonnen gegevens, onder meer: een voetgangerslicht, een camping, een bijsluiter en waterkokers (hoofdstuk 1), een concert, nestkasten, een kringloopwinkel en een bandenspoor (voorwaardelijke kans), een dierenasiel, CO-melders, legionella en steunzolen (boomdiagrammen), laadpalen, een jeugdherberg, een wassalon en kluizen (toevalsvariabelen), en een audiogids, klimgordels, satellietbits en fietsbellen (binomiale verdeling). Ze zijn apart nagerekend; de aantallen onder *Nagerekend* en *Nagelezen* gaan over de eerste oefeningen.
 
 **Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke opgave en deelvraag. Vervangen of herschreven: twee kinderen (zoals `h2-o10`, nu drie dobbelstenen), kansverdelingen uit `h3-o12`, $B(12;\,0{,}5)$ uit `h4-o21`, een labosneltest die te dicht bij `hb-o32` lag, en enkele korte algemene zinnen.
 
@@ -74,7 +75,7 @@ Na te kijken door een leerkracht:
 
 - de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: op 24 dec 2026 nagelezen met een eigen oplossing ernaast, maar nog niet door een leerkracht;
 - de gegevens uit de praktijk (alle verzonnen): of ze passen bij de richtingen van pakket 5-8. Zes zijn op 24 dec 2026 met een bron vergeleken (bloedgroep O, resten van antibiotica in melk, gasten die niet opdagen in een hotel, patiënten per tandarts, kleurzwakte, de leeftijd voor een rijbewijs). Voor kronen die opnieuw moeten en rokers die 's ochtends hoesten is geen bruikbare bron gevonden, voor de andere is er geen gezocht;
-- de lengte van Gemengd in pakket 4 (105 deelvragen, iets boven 100: daar komen vier hoofdstukken samen);
+- de lengte: elk hoofdstuk is met de extra oefeningen veel langer dan de richtlijn van 60 tot 100 deelvragen (225 tot 283). Of alles in de PDF van de bundel komt of een deel alleen online, beslist het team nog. Gemengd heeft in pakket 4 105 deelvragen: daar komen vier hoofdstukken samen;
 - de bladspiegel: de figuren (boomdiagram, schema in serie en parallel, de grafiek van $F$) staan naast de opgave; de antwoorden staan dicht op elkaar in twee kolommen. De logs van de bundels van de acht pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`). In de versie door elkaar staat op drie plaatsen een tabel niet op dezelfde pagina als (al) haar vragen: pakket 1-3 p. 18-19, pakket 4 p. 15-16 (voor- en achterkant van een blad) en pakket 5-8 p. 6-7. De schatting van de hoogte in `Opmaak/oefenbundel.py` telt een tabel niet mee.
 
 ## Na te kijken
