@@ -100,6 +100,88 @@
         $\approx 0{,}1234$
       nakijken: {getal: 0.1234, tol: 0.0005}
 
+- id: b2-kans-3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Poissonkansen
+  sectie: 2
+  tags: [poissonverdeling, exacte waarde]
+  opgave: |-
+    Bereken zonder rekentoestel. De kans is telkens van de vorm $a\,\e^{-\lambda}$. Geef $a$ als geheel getal of als breuk.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $X \sim \Poi(5)\colon\ P(X = 2)$
+      antwoord: |-
+        $a = \frac{5^2}{2!} = \frac{25}{2}$
+      nakijken: {getal: 12.5}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Je vergat te delen door $k! = 2!$.
+    - opgave: |-
+        $X \sim \Poi(2)\colon\ P(X = 4)$
+      antwoord: |-
+        $a = \frac{2^4}{4!} = \frac23$
+      nakijken: {getal: 0.6667, tol: 0.0005}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Je vergat te delen door $k! = 4! = 24$.
+        - antwoord: 4
+          uitleg: |-
+            Je deelde door 4, maar in de noemer staat $4! = 24$.
+        - antwoord: 8
+          uitleg: |-
+            Je verwisselde $\lambda$ en $k$: het is $\frac{\lambda^k}{k!}$ met $\lambda = 2$ en $k = 4$.
+    - opgave: |-
+        $X \sim \Poi(4)\colon\ P(X \leqslant 1)$
+      antwoord: |-
+        $a = 1 + 4 = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat hoort bij $P(X = 1)$. Bij $X \leqslant 1$ hoort ook $P(X = 0) = 1 \cdot \e^{-4}$.
+    - opgave: |-
+        $X \sim \Poi(6)\colon\ P(X = 4)$
+      antwoord: |-
+        $a = \frac{6^4}{4!} = 54$
+      nakijken: {getal: 54}
+      fouten:
+        - antwoord: 1296
+          uitleg: |-
+            Je vergat te delen door $k! = 4!$.
+        - antwoord: 324
+          uitleg: |-
+            Je deelde door 4, maar in de noemer staat $4! = 24$.
+    - opgave: |-
+        $X \sim \Poi(1)\colon\ P(X \leqslant 3)$
+      antwoord: |-
+        $a = 1 + 1 + \frac12 + \frac16 = \frac83$
+      nakijken: {getal: 2.6667, tol: 0.0005}
+      fouten:
+        - antwoord: 0.1667
+          uitleg: |-
+            Dat hoort bij $P(X = 3)$. Tel ook de kansen op 0, 1 en 2 erbij.
+        - antwoord: 1.6667
+          uitleg: |-
+            Je vergat de kans op 0: $\frac{1^0}{0!} = 1$.
+    - opgave: |-
+        $X \sim \Poi(3)\colon\ P(1 \leqslant X \leqslant 3)$
+      antwoord: |-
+        $a = 3 + \frac92 + \frac{27}{6} = 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Je telde de kans op 0 mee, maar $X$ is hier minstens 1.
+        - antwoord: 9
+          uitleg: |-
+            Je vergat de kans op 1: bij $1 \leqslant X$ hoort ook $X = 1$.
+
 - id: b2-cum-1
   soort: bundel
   niveau: 1
@@ -241,6 +323,184 @@
       antwoord: |-
         $\approx 0{,}0663$
       nakijken: {getal: 0.0663, tol: 0.0005}
+
+- id: b2-cum-5
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cumulatieve kansen
+  sectie: 2
+  tags: [poissonverdeling, cumulatief, tabel, context]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|c|c|}\hline
+      $k$ & $P(X \leqslant k)$ \\\hline
+      0 & 0,0608 \\\hline
+      1 & 0,2311 \\\hline
+      2 & 0,4695 \\\hline
+      3 & 0,6919 \\\hline
+      4 & 0,8477 \\\hline
+      5 & 0,9349 \\\hline
+      6 & 0,9756 \\\hline
+      7 & 0,9919 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Op een strand vind je per uur zoeken gemiddeld 2,8 fossiele haaientanden. $X$ is het aantal in een uur, en $X \sim \Poi(2{,}8)$. Gebruik alleen de tabel, geen \texttt{poissonpdf} of \texttt{poissoncdf}. Geef vier decimalen. Wat is de kans dat je in een uur
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        minder dan 4 tanden vindt?
+      antwoord: |-
+        $P(X \leqslant 3) \approx 0{,}6919$
+      nakijken: {getal: 0.6919, tol: 0.0003}
+      fouten:
+        - antwoord: 0.8477
+          uitleg: |-
+            Dat is $P(X \leqslant 4)$. Bij \textit{minder dan 4} hoort 4 zelf niet.
+    - opgave: |-
+        minstens 5 tanden vindt?
+      antwoord: |-
+        $1 - P(X \leqslant 4) \approx 0{,}1523$
+      nakijken: {getal: 0.1523, tol: 0.0003}
+      fouten:
+        - antwoord: 0.0651
+          uitleg: |-
+            Je berekende $1 - P(X \leqslant 5)$. Zo valt 5 zelf weg, en die hoort er bij \textit{minstens 5} wel bij.
+        - antwoord: 0.9349
+          uitleg: |-
+            Dat is de kans op \textit{hoogstens} 5.
+        - antwoord: 0.8477
+          uitleg: |-
+            Dat is $P(X \leqslant 4)$, het complement. Trek ze nog af van 1.
+    - opgave: |-
+        precies 3 tanden vindt?
+      antwoord: |-
+        $P(X \leqslant 3) - P(X \leqslant 2) \approx 0{,}2224$
+      nakijken: {getal: 0.2224, tol: 0.0003}
+      fouten:
+        - antwoord: 0.6919
+          uitleg: |-
+            Dat is de kans op \textit{hoogstens} 3. Trek er de kans op hoogstens 2 af.
+    - opgave: |-
+        2, 3 of 4 tanden vindt?
+      antwoord: |-
+        $P(X \leqslant 4) - P(X \leqslant 1) \approx 0{,}6166$
+      nakijken: {getal: 0.6166, tol: 0.0003}
+      fouten:
+        - antwoord: 0.3782
+          uitleg: |-
+            Je trok $P(X \leqslant 2)$ af. Dan valt 2 zelf weg.
+
+- id: b2-cum-6
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cumulatieve kansen
+  sectie: 2
+  tags: [poissonverdeling, cumulatief, rekentoestel, context]
+  opgave: |-
+    Op een veerpont is plaats voor 6 auto's. Het aantal auto's dat bij een afvaart staat te wachten, is $\Poi(4{,}5)$-verdeeld. Wat typ je in voor de kans dat
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        er minder dan 3 auto's staan?
+      antwoord: |-
+        (B): $P(X < 3) = P(X \leqslant 2)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\texttt{poissoncdf(4.5,3)}$
+            - |-
+              $\texttt{poissoncdf(4.5,2)}$
+            - |-
+              $\texttt{poissonpdf(4.5,2)}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            \texttt{poissoncdf(4.5,3)} is $P(X \leqslant 3)$, en daar telt 3 mee.
+        - antwoord: 2
+          uitleg: |-
+            \texttt{poissonpdf} geeft de kans op \textit{precies} 2 auto's. 0 en 1 zijn ook minder dan 3.
+    - opgave: |-
+        niet alle auto's mee kunnen?
+      antwoord: |-
+        (A): $P(X \geqslant 7) = 1 - P(X \leqslant 6)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $1 - \texttt{poissoncdf(4.5,6)}$
+            - |-
+              $1 - \texttt{poissoncdf(4.5,7)}$
+            - |-
+              $1 - \texttt{poissoncdf(4.5,5)}$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is $P(X \geqslant 8)$. Bij 7 auto's blijft er ook al één achter.
+        - antwoord: 2
+          uitleg: |-
+            Dat is $P(X \geqslant 6)$. Bij precies 6 auto's kan iedereen nog mee.
+    - opgave: |-
+        de pont vol zit en er niemand achterblijft?
+      antwoord: |-
+        (C): $P(X = 6)$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\texttt{poissoncdf(4.5,6)}$
+            - |-
+              $1 - \texttt{poissoncdf(4.5,5)}$
+            - |-
+              $\texttt{poissonpdf(4.5,6)}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de kans dat iedereen mee kan, ook als de pont niet vol zit.
+        - antwoord: 1
+          uitleg: |-
+            Dat is de kans dat de pont vol zit, maar dan kunnen er ook auto's achterblijven.
+    - opgave: |-
+        er minstens 2 auto's staan, maar de pont niet vol raakt?
+      antwoord: |-
+        (B): $P(2 \leqslant X \leqslant 5) = P(X \leqslant 5) - P(X \leqslant 1)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\texttt{poissoncdf(4.5,6)} - \texttt{poissoncdf(4.5,2)}$
+            - |-
+              $\texttt{poissoncdf(4.5,5)} - \texttt{poissoncdf(4.5,1)}$
+            - |-
+              $\texttt{poissoncdf(4.5,5)} - \texttt{poissoncdf(4.5,2)}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is $P(3 \leqslant X \leqslant 6)$. Bij 6 auto's is de pont vol, en 2 auto's mag wel.
+        - antwoord: 2
+          uitleg: |-
+            Dat is $P(3 \leqslant X \leqslant 5)$: je trekt ook de kans op precies 2 auto's af.
+    - opgave: |-
+        Bereken de kans dat niet alle auto's mee kunnen. Rond af op vier decimalen.
+      antwoord: |-
+        $\approx 0{,}1689$
+      nakijken: {getal: 0.1689, tol: 0.0005}
+      fouten:
+        - antwoord: 0.0866
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 7) = P(X \geqslant 8)$. Vanaf 7 auto's blijft er al één achter.
+        - antwoord: 0.2971
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 5) = P(X \geqslant 6)$. Met 6 auto's kan iedereen mee.
+        - antwoord: 0.8311
+          uitleg: |-
+            Dat is de kans dat iedereen \textit{wel} mee kan.
 
 - id: b2-cum-3
   soort: bundel
@@ -543,6 +803,147 @@
         $\approx 0{,}1944$
       nakijken: {getal: 0.1944, tol: 0.0005}
 
+- id: b2-tempo-6
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het tempo omrekenen
+  sectie: 4
+  tags: [poissonverdeling, tempo, context]
+  opgave: |-
+    De Vlaamse kust moet beschermd zijn tegen een \textit{1000-jarige storm}: een storm die gemiddeld één keer in 1000 jaar voorkomt. Neem aan dat zulke stormen een Poissonproces vormen. Rond kansen af op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $\lambda$ voor een mensenleven van 80 jaar.
+      antwoord: |-
+        $\lambda = \frac{80}{1000} = 0{,}08$
+      nakijken: {getal: 0.08}
+      fouten:
+        - antwoord: 12.5
+          uitleg: |-
+            Je deelde 1000 door 80. $\lambda$ is het gemiddelde aantal stormen in 80 jaar, en dat is veel kleiner dan 1.
+        - antwoord: 0.001
+          uitleg: |-
+            Dat is het gemiddelde voor één jaar. Reken het om naar 80 jaar.
+    - opgave: |-
+        Wat is de kans op minstens één zo'n storm in die 80 jaar?
+      antwoord: |-
+        $1 - \e^{-0{,}08} \approx 0{,}0769$
+      nakijken: {getal: 0.0769, tol: 0.0005}
+      fouten:
+        - antwoord: 0.9231
+          uitleg: |-
+            Dat is de kans op geen enkele storm. Neem het complement.
+        - antwoord: 0.0738
+          uitleg: |-
+            Dat is de kans op precies één storm. \textit{Minstens één} is $1 - P(X = 0)$.
+    - opgave: |-
+        Wat is de kans dat er in een periode van 1000 jaar geen enkele zo'n storm komt?
+      antwoord: |-
+        $\lambda = 1$: $P(X = 0) = \e^{-1} \approx 0{,}3679$
+      nakijken: {getal: 0.3679, tol: 0.0005}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            \textit{Gemiddeld} één keer in 1000 jaar betekent niet dat er in elke 1000 jaar één komt.
+        - antwoord: 0.6321
+          uitleg: |-
+            Dat is de kans op minstens één storm in 1000 jaar.
+    - opgave: |-
+        Stel dat er dit jaar zo'n storm was. Wat weet je dan over de kans op zo'n storm volgend jaar?
+      antwoord: |-
+        (B): in een Poissonproces zijn voorvallen onafhankelijk van elkaar
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Ze is nu kleiner.
+            - |-
+              Ze is even groot als anders.
+            - |-
+              Ze is nu groter.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het proces onthoudt niet wanneer de vorige storm was. De voorvallen zijn onafhankelijk.
+        - antwoord: 2
+          uitleg: |-
+            In een Poissonproces lokt een voorval geen nieuw voorval uit: het tempo blijft gelijk.
+
+- id: b2-tempo-7
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het tempo omrekenen
+  sectie: 4
+  tags: [poissonverdeling, tempo, context]
+  opgave: |-
+    Een draaibrug over een kanaal gaat open voor elk schip dat te hoog is. Tussen 6 en 10 uur komen er gemiddeld 0,5 zulke schepen per uur, tussen 10 en 18 uur gemiddeld 1,5 per uur. Binnen elk van die twee periodes is het een Poissonproces, en de aantallen voor en na 10 uur zijn onafhankelijk. Rond kansen af op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel keer gaat de brug gemiddeld open tussen 6 en 18 uur?
+      antwoord: |-
+        $4 \cdot 0{,}5 + 8 \cdot 1{,}5 = 14$ keer
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Je nam het gewone gemiddelde van de twee tempo's, 1 per uur. De drukke periode duurt dubbel zo lang en telt dus zwaarder.
+        - antwoord: 2
+          uitleg: |-
+            Je telde de tempo's per uur op. Vermenigvuldig elk tempo eerst met het aantal uren.
+    - opgave: |-
+        Wat is de kans dat ze tussen 9 en 11 uur dicht blijft?
+      antwoord: |-
+        $\e^{-0{,}5} \cdot \e^{-1{,}5} = \e^{-2} \approx 0{,}1353$
+      nakijken: {getal: 0.1353, tol: 0.0005}
+      fouten:
+        - antwoord: 0.8297
+          uitleg: |-
+            Je telde de twee kansen op. De brug moet in het eerste uur \textit{en} in het tweede uur dicht blijven: vermenigvuldig.
+        - antwoord: 0.097
+          uitleg: |-
+            Je rekende met het gemiddelde tempo over de hele dag, $\frac{14}{12}$ per uur. Tussen 9 en 11 uur is het tempo anders.
+    - opgave: |-
+        Wat is de kans dat ze tussen 9 en 11 uur precies één keer opengaat?
+      antwoord: |-
+        $0{,}5\,\e^{-0{,}5} \cdot \e^{-1{,}5} + \e^{-0{,}5} \cdot 1{,}5\,\e^{-1{,}5} = 2\,\e^{-2} \approx 0{,}2707$
+      nakijken: {getal: 0.2707, tol: 0.0005}
+      fouten:
+        - antwoord: 0.1015
+          uitleg: |-
+            Dat is de kans op één schip in \textit{elk} van de twee uren, dus twee keer open.
+        - antwoord: 0.0677
+          uitleg: |-
+            Dat is alleen het geval met een schip voor 10 uur en geen erna. Het kan ook omgekeerd.
+        - antwoord: 0.203
+          uitleg: |-
+            Dat is alleen het geval met geen schip voor 10 uur en één erna. Het kan ook omgekeerd.
+    - opgave: |-
+        Iemand rekent de hele dag met het gemiddelde tempo uit a. Hoe wordt dan de kans dat de brug tussen 7 en 8 uur dicht blijft?
+      antwoord: |-
+        (A): $\e^{-14/12} \approx 0{,}3114$ in plaats van $\e^{-0{,}5} \approx 0{,}6065$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              te klein
+            - |-
+              juist
+            - |-
+              te groot
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het tempo tussen 7 en 8 uur is 0,5 per uur, niet $\frac{14}{12}$. De kans verandert dus.
+        - antwoord: 2
+          uitleg: |-
+            Het gemiddelde tempo is hoger dan 0,5 per uur. Bij een hogere $\lambda$ is $\e^{-\lambda}$ kleiner.
+
 - id: b2-mu-1
   soort: bundel
   niveau: 1
@@ -646,6 +1047,78 @@
         In welke winkel schommelt het aantal klanten relatief het sterkst? Wat betekent dat voor de planning van het personeel?
       antwoord: |-
         in A: daar kan een kwartier makkelijk dubbel zo druk zijn als gemiddeld; in B ligt het aantal bijna altijd tussen 80 en 120
+
+- id: b2-mu-5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Verwachting en spreiding
+  sectie: 3
+  tags: [poissonverdeling, verwachtingswaarde, context]
+  opgave: |-
+    Op een open avond tafelvoetbal komen $X$ spelers, met $X \sim \Poi(8)$. Elk tweetal speelt één partij tegen elkaar, dus er zijn $\frac{X(X - 1)}{2}$ partijen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\E(X^2)$ met de formules voor de verwachtingswaarde en de variantie.
+      antwoord: |-
+        $\E(X^2) = \Var(X) + \mu^2 = 8 + 64 = 72$
+      nakijken: {getal: 72}
+      fouten:
+        - antwoord: 64
+          uitleg: |-
+            Dat is $\bigl(\E(X)\bigr)^2$. Uit $\Var(X) = \E(X^2) - \mu^2$ volgt dat $\E(X^2)$ groter is.
+        - antwoord: 56
+          uitleg: |-
+            Je trok de variantie af. Uit $\Var(X) = \E(X^2) - \mu^2$ volgt $\E(X^2) = \mu^2 + \Var(X)$.
+    - opgave: |-
+        Hoeveel partijen zijn er gemiddeld op zo'n avond?
+      antwoord: |-
+        $\frac12\bigl(\E(X^2) - \E(X)\bigr) = \frac{72 - 8}{2} = 32$
+      nakijken: {getal: 32}
+      fouten:
+        - antwoord: 28
+          uitleg: |-
+            Dat is het aantal partijen bij precies 8 spelers. Het gemiddelde van $X(X - 1)$ is niet $8 \cdot 7$.
+        - antwoord: 36
+          uitleg: |-
+            Je berekende $\frac12\E(X^2)$ en vergat $\E(X)$ af te trekken.
+        - antwoord: 64
+          uitleg: |-
+            Dat is het gemiddelde van $X(X - 1)$. Deel nog door 2: elk tweetal speelt één partij.
+    - opgave: |-
+        Waarom is het gemiddelde aantal partijen niet gelijk aan het aantal partijen bij 8 spelers?
+      antwoord: |-
+        (B): 4 spelers meer geeft 38 partijen meer, 4 spelers minder maar 22 minder
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Er komen gemiddeld meer dan 8 spelers.
+            - |-
+              Extra spelers geven meer partijen bij dan evenveel afwezigen er kosten.
+            - |-
+              Er zijn vaker meer dan 8 spelers dan minder dan 8.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $\Poi(8)$ is het gemiddelde precies 8.
+        - antwoord: 2
+          uitleg: |-
+            Dat klopt niet: $P(X > 8) \approx 0{,}41$ en $P(X < 8) \approx 0{,}45$.
+    - opgave: |-
+        Er is tijd voor 45 partijen. Wat is de kans dat dat niet volstaat? Rond af op vier decimalen.
+      antwoord: |-
+        10 spelers geven precies 45 partijen: $P(X \geqslant 11) \approx 0{,}1841$
+      nakijken: {getal: 0.1841, tol: 0.0005}
+      fouten:
+        - antwoord: 0.2834
+          uitleg: |-
+            Dat is $P(X \geqslant 10)$. Bij 10 spelers zijn er precies 45 partijen, en dat lukt nog.
+        - antwoord: 0.1119
+          uitleg: |-
+            Dat is $P(X \geqslant 12)$. Bij 11 spelers zijn er al 55 partijen.
 
 - id: b2-benader-1
   soort: bundel
@@ -752,6 +1225,100 @@
       antwoord: |-
         $\approx 0{,}0497$ en $\approx 0{,}0498$: zeer goed
 
+- id: b2-benader-5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Poissonbenadering
+  sectie: 1
+  tags: [poissonverdeling, binomiale verdeling, benadering, limiet]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|c|c|}\hline
+      $n$ & $P(\text{nooit winnen})$ \\\hline
+      10 & 0,348678 \\\hline
+      100 & 0,366032 \\\hline
+      1000 & 0,367695 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Bij een spelletje win je met kans $\frac1n$. Je speelt het $n$ keer, telkens onafhankelijk. $X$ is het aantal keer dat je wint.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de kans dat je nooit wint als functie van $n$.
+      antwoord: |-
+        $\bigl(1 - \frac1n\bigr)^n$
+      nakijken: {letter: n, uitdr: (1 - 1/n)^n}
+      fouten:
+        - antwoord: (1/n)^n
+          uitleg: |-
+            Dat is de kans dat je elke keer wint. De kans om één keer niet te winnen, is $1 - \frac1n$.
+        - antwoord: 1 - 1/n
+          uitleg: |-
+            Dat is de kans dat je één keer niet wint. Je speelt $n$ keer.
+    - opgave: |-
+        Naar welk getal gaat die kans voor $n \to +\infty$? Rond af op vier decimalen.
+      antwoord: |-
+        $\e^{-1} \approx 0{,}3679$
+      nakijken: {getal: 0.3679, tol: 0.0003}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $1 - \frac1n$ gaat naar 1, maar de exponent groeit mee. Gebruik de limiet voor $\e^x$ met $x = -1$.
+        - antwoord: 0
+          uitleg: |-
+            De exponent groeit, maar het grondtal gaat naar 1. Gebruik de limiet voor $\e^x$ met $x = -1$.
+        - antwoord: 2.7183
+          uitleg: |-
+            Dat is $\e$, de limiet van $\bigl(1 + \frac1n\bigr)^n$. Hier staat een minteken, en een kans is nooit groter dan 1.
+    - opgave: |-
+        Vergelijk de tabel met die limiet. Hoe groot is het verschil ongeveer bij $n = 10\,000$?
+      antwoord: |-
+        (C): de verschillen zijn $0{,}0192$, $0{,}0018$ en $0{,}00018$: bij een $n$ die 10 keer zo groot is, wordt het verschil ongeveer 10 keer zo klein
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $0{,}0018$
+            - |-
+              $0{,}00009$
+            - |-
+              $0{,}00002$
+            - |-
+              $0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is het verschil bij $n = 100$. Bereken het verschil voor elke rij van de tabel, en zoek het patroon.
+        - antwoord: 1
+          uitleg: |-
+            Dat is de helft van het verschil bij $n = 1000$. In de tabel wordt het verschil telkens ongeveer 10 keer zo klein.
+        - antwoord: 3
+          uitleg: |-
+            De limiet wordt nooit precies bereikt. Er blijft een klein verschil.
+    - opgave: |-
+        Een spelletje heeft 1 kans op 1000 en je speelt 1000 keer. Welke uitspraak klopt?
+      antwoord: |-
+        (B): $1 - 0{,}3677 \approx 0{,}63$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Je wint zeker één keer.
+            - |-
+              Je wint minstens één keer met kans $\approx 0{,}63$.
+            - |-
+              Je wint minstens één keer met kans $\approx 0{,}37$.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je wint \textit{gemiddeld} één keer, maar de kans dat je nooit wint, staat in de tabel: ongeveer $0{,}37$.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de kans dat je \textit{nooit} wint.
+
 - id: b2-herken-1
   soort: bundel
   niveau: 1
@@ -787,6 +1354,71 @@
         $X$ is het aantal auto's per minuut dat langs een punt vlak na een verkeerslicht rijdt.
       antwoord: |-
         nee: de auto's komen in groepjes, telkens als het licht groen wordt
+
+- id: b2-herken-2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Poisson of niet?
+  sectie: 4
+  tags: [poissonverdeling, model, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.1cm,y=1cm,font=\scriptsize]
+        \foreach \r/\naam in {0/3,1.15/2,2.3/1}{
+          \draw[->,grijs] (0,\r) -- (63,\r);
+          \foreach \u in {0,10,...,60}{\draw[grijs] (\u,\r-.07) -- (\u,\r+.07); \node[below] at (\u,\r-.05) {\u};}
+          \node[anchor=west,font=\small] at (0,\r+.5) {lijn \naam};}
+        \foreach \t in {2.5,7.6,12.3,17.8,22.4,27.5,32.7,37.3,42.6,47.4,52.8,57.5}{\fill[accent] (\t,2.48) circle (1.5pt);}
+        \foreach \t in {1.4,4.1,8.7,15.9,31.2,33,36.8,38.1,44.6,48.2,52.3,57.9}{\fill[accent] (\t,1.33) circle (1.5pt);}
+        \foreach \t in {11.5,12.9,14.2,15.6,17.1,41.2,42.5,44,45.3,46.8,48.2,57.3}{\fill[accent] (\t,.18) circle (1.5pt);}
+      \end{tikzpicture}
+  opgave: |-
+    Elke lijn toont een uur, in minuten, met 12 voorvallen: elke stip is er één. Welke lijn past het best bij de beschrijving?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Om de 5 minuten rijdt er een tram voorbij, soms een beetje te vroeg of te laat.
+      antwoord: |-
+        (A): de stippen liggen bijna even ver uit elkaar
+      nakijken: {keuze: {juist: 0, opties: [lijn 1, lijn 2, lijn 3]}}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Op lijn 2 zit er tussen 16 en 31 minuten geen enkele stip. Een tram om de 5 minuten laat geen gat van een kwartier.
+    - opgave: |-
+        De voorvallen vormen een Poissonproces.
+      antwoord: |-
+        (B): de stippen liggen willekeurig, soms dicht bij elkaar en soms ver uit elkaar
+      nakijken: {keuze: {juist: 1, opties: [lijn 1, lijn 2, lijn 3]}}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Zo regelmatig is toeval niet: op lijn 1 hangt een voorval af van het vorige.
+        - antwoord: 2
+          uitleg: |-
+            Op lijn 3 komen de voorvallen in groepjes: ze zijn niet onafhankelijk.
+    - opgave: |-
+        Reizigers komen uit een klein station, telkens als er een trein gestopt is.
+      antwoord: |-
+        (C): de stippen liggen in groepjes
+      nakijken: {keuze: {juist: 2, opties: [lijn 1, lijn 2, lijn 3]}}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Als er een trein stopt, komen er meteen veel reizigers na elkaar. Zoek de lijn met duidelijke groepjes.
+    - opgave: |-
+        Tel de stippen in elk stuk van 10 minuten. De variantie van die zes aantallen is het grootst.
+      antwoord: |-
+        (C): $0, 5, 0, 0, 6, 1$, met variantie $\approx 6{,}3$ bij gemiddelde 2
+      nakijken: {keuze: {juist: 2, opties: [lijn 1, lijn 2, lijn 3]}}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Lijn 2 geeft $3, 1, 0, 4, 2, 2$, met variantie $\approx 1{,}7$. De groepjes op lijn 3 geven veel grotere verschillen.
+        - antwoord: 0
+          uitleg: |-
+            Op lijn 1 telt elk stuk precies 2 stippen: de variantie is 0.
 
 - id: b2-past-1
   soort: bundel
@@ -868,6 +1500,83 @@
         Lijkt het model te passen?
       antwoord: |-
         ja, de verschillen zijn klein (in hoofdstuk 4 toets je dat)
+
+- id: b2-past-4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Past het model?
+  sectie: 4
+  tags: [poissonverdeling, model, aflezen, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.85cm,y=.85cm]
+        \draw[grijs] (0,0) grid[xstep=1,ystep=1] (6,5);
+        \foreach \x/\y in {1.25/0.71,1.23/0.14,2.77/0.29,4.3/0.85,5.77/0.35,0.83/1.53,0.63/1.29,0.84/1.78,0.36/1.4,1.26/1.24,1.57/1.14,2.63/1.38,3.36/1.73,4.49/1.37,4.49/1.65,4.18/1.84,0.16/2.68,1.75/2.15,2.71/2.4,2.56/2.15,1.17/3.27,3.83/3.28,4.68/3.81,4.82/3.39,5.4/3.52,5.7/3.22,5.68/3.71,0.76/4.17,0.39/4.58,1.8/4.38,1.36/4.37,2.27/4.2,3.25/4.64,3.86/4.26,4.17/4.85,5.52/4.43}{\fill[accent] (\x,\y) circle (1.6pt);}
+      \end{tikzpicture}
+  opgave: |-
+    Het begint te regenen op een terras van 30 even grote tegels. De figuur toont de eerste 36 druppels.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel tegels zijn nog helemaal droog?
+      antwoord: |-
+        $8$ tegels
+      nakijken: {getal: 8}
+    - opgave: |-
+        $X$ is het aantal druppels op een tegel. Welke $\lambda$ kies je voor een Poissonmodel?
+      antwoord: |-
+        $\lambda = \frac{36}{30} = 1{,}2$
+      nakijken: {getal: 1.2}
+      fouten:
+        - antwoord: 0.8333
+          uitleg: |-
+            Je deelde het aantal tegels door het aantal druppels. $\lambda$ is het gemiddelde aantal druppels per tegel.
+        - antwoord: 36
+          uitleg: |-
+            Dat is het aantal druppels op het hele terras. Reken om naar één tegel.
+    - opgave: |-
+        Hoeveel droge tegels verwacht je bij dat model? Rond af op één decimaal.
+      antwoord: |-
+        $30 \cdot \e^{-1{,}2} \approx 9{,}0$
+      nakijken: {getal: 9.0, tol: 0.05}
+      fouten:
+        - antwoord: 0.3
+          uitleg: |-
+            Dat is de kans dat één tegel droog blijft. Vermenigvuldig met het aantal tegels.
+    - opgave: |-
+        Op 7 tegels liggen precies 2 druppels. Hoeveel verwacht je er bij het model? Rond af op één decimaal.
+      antwoord: |-
+        $30 \cdot \e^{-1{,}2} \cdot \frac{1{,}2^2}{2} \approx 6{,}5$
+      nakijken: {getal: 6.5, tol: 0.05}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Je vergat te delen door $2!$ in de Poissonformule.
+        - antwoord: 0.2
+          uitleg: |-
+            Dat is de kans voor één tegel. Vermenigvuldig met het aantal tegels.
+    - opgave: |-
+        Op een ander terras liggen ook 36 druppels op 30 tegels, maar de variantie van de aantallen per tegel is $4{,}5$. Wat is de beste verklaring?
+      antwoord: |-
+        (C): de variantie is veel groter dan het gemiddelde $1{,}2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              De druppels vallen volgens een Poissonproces.
+            - |-
+              De druppels liggen gelijkmatiger verspreid dan bij toeval.
+            - |-
+              Er druipt water van een tak: veel druppels vallen op dezelfde paar tegels.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij een Poissonverdeling is de variantie gelijk aan het gemiddelde, hier $1{,}2$. $4{,}5$ is bijna vier keer zo groot.
+        - antwoord: 1
+          uitleg: |-
+            Dan zou op bijna elke tegel ongeveer evenveel liggen, en was de variantie net klein.
 
 - id: b2-plan-1
   soort: bundel
@@ -951,6 +1660,66 @@
       antwoord: |-
         $\sigma = \sqrt{\lambda}$ groeit trager dan $\lambda$: relatief schommelt een groot aantal minder
 
+- id: b2-plan-4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Capaciteit plannen
+  sectie: 4
+  tags: [poissonverdeling, context]
+  opgave: |-
+    Een museumcafé koopt elke ochtend een aantal glutenvrije taartjes voor 1,60 euro per stuk, en verkoopt ze voor 4 euro. Wat 's avonds overblijft, gaat weg. Het aantal klanten dat er een wil, is $\Poi(3{,}5)$-verdeeld, en elke klant koopt er hoogstens één.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het café koopt vier taartjes. Wat is de kans dat het vierde verkocht wordt? Rond af op vier decimalen.
+      antwoord: |-
+        $P(X \geqslant 4) = 1 - P(X \leqslant 3) \approx 0{,}4634$
+      nakijken: {getal: 0.4634, tol: 0.0005}
+      fouten:
+        - antwoord: 0.1888
+          uitleg: |-
+            Dat is de kans op precies 4 klanten. Bij 5 of meer klanten wordt het vierde taartje ook verkocht.
+        - antwoord: 0.2746
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 4) = P(X \geqslant 5)$. Bij precies 4 klanten wordt het vierde taartje ook verkocht.
+        - antwoord: 0.5366
+          uitleg: |-
+            Dat is de kans dat het vierde taartje blijft liggen.
+    - opgave: |-
+        Hoeveel euro brengt het vierde taartje gemiddeld op, na aftrek van de aankoopprijs? Rond af op twee decimalen.
+      antwoord: |-
+        $4 \cdot 0{,}4634 - 1{,}60 \approx 0{,}25$ euro
+      nakijken: {getal: 0.25, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 1.11
+          uitleg: |-
+            Je berekende $2{,}40 \cdot 0{,}4634$. De aankoopprijs betaalt het café altijd, ook als het taartje niet verkocht wordt.
+        - antwoord: 1.85
+          uitleg: |-
+            Dat is de gemiddelde ontvangst. Trek nog de aankoopprijs af.
+    - opgave: |-
+        Met hoeveel taartjes maakt het café gemiddeld de meeste winst?
+      antwoord: |-
+        $4$: een $n$-de taartje loont zolang $4 \cdot P(X \geqslant n) > 1{,}60$, dus $P(X \geqslant n) > 0{,}4$; het vierde haalt dat, het vijfde niet ($0{,}2746$)
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Het vierde taartje brengt gemiddeld nog altijd meer op dan het kost.
+        - antwoord: 5
+          uitleg: |-
+            Het vijfde taartje brengt gemiddeld $4 \cdot 0{,}2746 \approx 1{,}10$ euro op, minder dan het kost.
+    - opgave: |-
+        De aankoopprijs stijgt naar 2,50 euro, en de verkoopprijs blijft gelijk. Hoeveel taartjes koopt het café dan het best?
+      antwoord: |-
+        $3$: nu moet $P(X \geqslant n) > \frac{2{,}50}{4} = 0{,}625$; $P(X \geqslant 3) \approx 0{,}6792$ en $P(X \geqslant 4) \approx 0{,}4634$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Het vierde taartje brengt gemiddeld $1{,}85$ euro op, en dat is nu minder dan het kost.
+
 - id: b2-lambda-1
   soort: bundel
   niveau: 2
@@ -1008,6 +1777,124 @@
       antwoord: |-
         $\approx 0{,}1214$
       nakijken: {getal: 0.1214, tol: 0.0005}
+
+- id: b2-lambda-3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Onbekende $\lambda$
+  sectie: 2
+  tags: [poissonverdeling, parameter, meerkeuze]
+  opgave: |-
+    $X \sim \Poi(\lambda)$. Voor hoeveel waarden van $\lambda > 0$ klopt de gelijkheid? Bekijk waar nodig de grafiek van $f(\lambda) = \lambda\,\e^{-\lambda}$.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $P(X = 0) = 0{,}2$
+      antwoord: |-
+        (B): $\e^{-\lambda}$ daalt van 1 naar 0; $\lambda = \ln 5 \approx 1{,}61$
+      nakijken: {keuze: {juist: 1, opties: [geen enkele, precies één, precies twee]}}
+    - opgave: |-
+        $P(X = 1) = 0{,}3$
+      antwoord: |-
+        (C): $f$ stijgt tot $\e^{-1} \approx 0{,}37$ en daalt dan; $\lambda \approx 0{,}49$ en $\lambda \approx 1{,}78$
+      nakijken: {keuze: {juist: 2, opties: [geen enkele, precies één, precies twee]}}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De grafiek van $f$ stijgt tot bij $\lambda = 1$ en daalt daarna: de hoogte $0{,}3$ komt twee keer voor.
+    - opgave: |-
+        $P(X = 1) = 0{,}4$
+      antwoord: |-
+        (A): $f$ heeft als maximum $f(1) = \e^{-1} \approx 0{,}37$
+      nakijken: {keuze: {juist: 0, opties: [geen enkele, precies één, precies twee]}}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $0{,}4$ ligt boven het maximum van $f$, dat $\e^{-1} \approx 0{,}37$ is.
+    - opgave: |-
+        $P(X \geqslant 1) = 0{,}4$
+      antwoord: |-
+        (B): $1 - \e^{-\lambda}$ stijgt van 0 naar 1; $\lambda = -\ln 0{,}6 \approx 0{,}51$
+      nakijken: {keuze: {juist: 1, opties: [geen enkele, precies één, precies twee]}}
+    - opgave: |-
+        $P(X = 1) = \e^{-1}$
+      antwoord: |-
+        (B): alleen het maximum, bij $\lambda = 1$
+      nakijken: {keuze: {juist: 1, opties: [geen enkele, precies één, precies twee]}}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $\e^{-1}$ is precies het maximum van $f$, en dat wordt maar één keer bereikt.
+    - opgave: |-
+        $P(X = 1) = P(X = 4)$
+      antwoord: |-
+        (B): $1 = \frac{\lambda^3}{24}$, dus $\lambda = \sqrt[3]{24} \approx 2{,}88$
+      nakijken: {keuze: {juist: 1, opties: [geen enkele, precies één, precies twee]}}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Schrijf de twee kansen op en deel door $\lambda\,\e^{-\lambda}$: dan blijft $1 = \frac{\lambda^3}{24}$ over.
+
+- id: b2-lambda-4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Onbekende $\lambda$
+  sectie: 2
+  tags: [poissonverdeling, parameter, staafdiagram, aflezen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.75cm,y=.3cm,font=\scriptsize]
+        \draw[black!30,very thin] (-.5,0) grid[xstep=20,ystep=1] (6.5,13);
+        \foreach \k/\h in {0/4,1/10,2/12.5,4/6.51,5/3.26,6/1.36}{\staaf{\k}{\h}{.6}}
+        \kansassen{-.5}{6.9}{14}{$k$}
+        \foreach \k in {0,...,6}{\node[below] at (\k,0) {\k};}
+        \node[font=\small] at (3,.9) {?};
+      \end{tikzpicture}
+  opgave: |-
+    In dit staafdiagram van $X \sim \Poi(\lambda)$ ontbreken de schaal op de verticale as en de staaf bij 3. De horizontale lijnen liggen telkens één hokje uit elkaar: de staaf bij 0 is precies 4 hokjes hoog, die bij 1 precies 10.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $\lambda$.
+      antwoord: |-
+        $\frac{P(X = 1)}{P(X = 0)} = \frac{\lambda\,\e^{-\lambda}}{\e^{-\lambda}} = \lambda$, dus $\lambda = \frac{10}{4} = 2{,}5$
+      nakijken: {getal: 2.5}
+      fouten:
+        - antwoord: 0.4
+          uitleg: |-
+            Je deelde de staaf bij 0 door die bij 1. Het is omgekeerd: $P(X = 1) = \lambda \cdot P(X = 0)$.
+        - antwoord: 2
+          uitleg: |-
+            De hoogste staaf staat bij 2, maar $\lambda$ hoeft geen geheel getal te zijn. Vergelijk de staven bij 0 en 1.
+    - opgave: |-
+        Hoeveel hokjes hoog is de staaf bij 3? Rond af op één decimaal.
+      antwoord: |-
+        $\frac{2{,}5^3}{3!} \cdot 4 \approx 10{,}4$
+      nakijken: {getal: 10.4, tol: 0.05}
+      fouten:
+        - antwoord: 62.5
+          uitleg: |-
+            Je vergat te delen door $3!$.
+        - antwoord: 31.3
+          uitleg: |-
+            Je vermenigvuldigde de staaf bij 2 met $\lambda$. Van 2 naar 3 komt er ook een factor 3 bij in de noemer.
+    - opgave: |-
+        Hoe groot is $P(X = 0)$? Rond af op vier decimalen.
+      antwoord: |-
+        $\e^{-2{,}5} \approx 0{,}0821$
+      nakijken: {getal: 0.0821, tol: 0.0005}
+    - opgave: |-
+        Hoeveel hokjes hoog zijn alle staven samen, ook de staven die niet meer getekend zijn? Rond af op één decimaal.
+      antwoord: |-
+        alle kansen zijn samen 1, dus $\frac{4}{\e^{-2{,}5}} = 4\,\e^{2{,}5} \approx 48{,}7$
+      nakijken: {getal: 48.7, tol: 0.1}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De \textit{kansen} zijn samen 1. Hoeveel hokjes is dat, als $P(X = 0)$ met 4 hokjes overeenkomt?
 
 - id: b2-ctx-1
   soort: bundel
@@ -1117,6 +2004,72 @@
         Na het eerste uur zag hij nog niets. Wat is de kans dat hij in het tweede uur minstens één ree ziet?
       antwoord: |-
         de twee uren zijn onafhankelijk: $1 - \e^{-1{,}1} \approx 0{,}6671$
+
+- id: b2-voorw-2
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Voorwaardelijke kansen
+  sectie: 4
+  tags: [poissonverdeling, voorwaardelijke kans, bewijs]
+  opgave: |-
+    Op een weegbrug komen vrachtwagens aan volgens een Poissonproces met tempo $c$ per uur. Aantallen in stukken tijd die elkaar niet overlappen, zijn onafhankelijk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In een uur kwam er precies één vrachtwagen. Toon aan dat de kans dat hij in de eerste 20 minuten kwam, niet van $c$ afhangt.
+      antwoord: |-
+        één in 20 minuten en geen in de volgende 40: $\dfrac{\frac{c}{3}\,\e^{-c/3} \cdot \e^{-2c/3}}{c\,\e^{-c}} = \frac13$
+    - opgave: |-
+        In een uur kwamen er precies twee vrachtwagens. Wat is de kans dat ze allebei in de eerste $t$ minuten kwamen, met $0 < t \leqslant 60$?
+      antwoord: |-
+        $\bigl(\frac{t}{60}\bigr)^2$
+      nakijken: {letter: t, uitdr: (t/60)^2}
+      fouten:
+        - antwoord: t/60
+          uitleg: |-
+            Dat is de kans bij één vrachtwagen. Bij twee moet elk van de twee in de eerste $t$ minuten vallen.
+        - antwoord: (t/60)^2/2
+          uitleg: |-
+            De factor $\frac{1}{2!}$ staat in de teller en in de noemer, en valt dus weg.
+    - opgave: |-
+        In een uur kwamen er precies twee vrachtwagens. Wat is de kans dat er precies één in de eerste 20 minuten kwam? Rond af op vier decimalen.
+      antwoord: |-
+        $2 \cdot \frac13 \cdot \frac23 = \frac49 \approx 0{,}4444$
+      nakijken: {getal: 0.4444, tol: 0.0005}
+      fouten:
+        - antwoord: 0.2222
+          uitleg: |-
+            Het kan de eerste of de tweede zijn: er ontbreekt een factor 2.
+        - antwoord: 0.3333
+          uitleg: |-
+            Dat is de kans bij precies één vrachtwagen in het uur.
+    - opgave: |-
+        In een uur kwamen er precies $n$ vrachtwagens. Welke verdeling heeft het aantal in de eerste 20 minuten?
+      antwoord: |-
+        (C): elk van de $n$ valt met kans $\frac13$ in de eerste 20 minuten, onafhankelijk van de andere
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\Poi\bigl(\frac{n}{3}\bigr)$
+            - |-
+              $\Poi\bigl(\frac{c}{3}\bigr)$
+            - |-
+              $B\bigl(n, \frac13\bigr)$
+            - |-
+              $B\bigl(n, \frac12\bigr)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het gemiddelde klopt, maar er kunnen er nooit meer dan $n$ zijn. Een Poissonvariabele heeft geen grootste waarde.
+        - antwoord: 1
+          uitleg: |-
+            Dat is de verdeling als je het aantal in het uur nog niet kent. Nu weet je dat het er $n$ zijn.
+        - antwoord: 3
+          uitleg: |-
+            20 minuten is een derde van een uur, niet de helft.
 
 - id: b2-wnw-1
   soort: bundel
@@ -1337,6 +2290,70 @@
       antwoord: |-
         ja, de kans is altijd groter dan $\frac12$; $\approx 0{,}5677$
 
+- id: b2-bewijs-4
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  sectie: 3
+  tags: [poissonverdeling, verwachtingswaarde, bewijs, denkopgave]
+  opgave: |-
+    Nora bakt een taart voor een opendeurdag. Er komen $X$ bezoekers, met $X \sim \Poi(\lambda)$. Ze verdeelt de taart eerlijk onder zichzelf en de bezoekers, dus zij krijgt het deel $\frac{1}{X + 1}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $\lambda = 3$. Wat is de kans dat Nora minstens een kwart van de taart krijgt? Rond af op vier decimalen.
+      antwoord: |-
+        $\frac{1}{X + 1} \geqslant \frac14 \iff X \leqslant 3$: $\approx 0{,}6472$
+      nakijken: {getal: 0.6472, tol: 0.0005}
+      fouten:
+        - antwoord: 0.8153
+          uitleg: |-
+            Je rekende met hoogstens 4 bezoekers. Nora eet zelf mee, dus dan zijn er 5 stukken.
+        - antwoord: 0.4232
+          uitleg: |-
+            Dat is $P(X \leqslant 2)$. Bij 3 bezoekers krijgt Nora precies een kwart, en dat telt mee.
+        - antwoord: 0.3528
+          uitleg: |-
+            Dat is de kans dat ze minder dan een kwart krijgt.
+    - opgave: |-
+        Toon aan dat $\displaystyle\E\Bigl(\frac{1}{X + 1}\Bigr) = \sum_{k=0}^{+\infty} \frac{1}{k + 1}\,P(X = k) = \frac{1 - \e^{-\lambda}}{\lambda}$.
+      antwoord: |-
+        $\frac{1}{(k + 1)\,k!} = \frac{1}{(k + 1)!}$, dus de som is $\frac{\e^{-\lambda}}{\lambda} \sum_{k \geqslant 0} \frac{\lambda^{k+1}}{(k + 1)!} = \frac{\e^{-\lambda}}{\lambda}\bigl(\e^{\lambda} - 1\bigr)$
+    - opgave: |-
+        Welk deel van de taart krijgt Nora gemiddeld als $\lambda = 3$? Rond af op vier decimalen.
+      antwoord: |-
+        $\frac{1 - \e^{-3}}{3} \approx 0{,}3167$
+      nakijken: {getal: 0.3167, tol: 0.0005}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is het deel bij precies 3 bezoekers. Het gemiddelde van $\frac{1}{X + 1}$ is niet $\frac{1}{\E(X) + 1}$.
+        - antwoord: 0.3333
+          uitleg: |-
+            Je vergat de factor $1 - \e^{-3}$.
+    - opgave: |-
+        Vergelijk $\E\bigl(\frac{1}{X + 1}\bigr)$ met $\frac{1}{\lambda + 1}$, het deel bij precies $\lambda$ bezoekers. Wat geldt voor elke $\lambda > 0$? Bewijs het.
+      antwoord: |-
+        (A): $\frac{1 - \e^{-\lambda}}{\lambda} > \frac{1}{\lambda + 1} \iff \lambda + 1 - (\lambda + 1)\,\e^{-\lambda} > \lambda \iff (\lambda + 1)\,\e^{-\lambda} < 1$, en dat klopt: links staat $P(X \leqslant 1)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\E\bigl(\frac{1}{X + 1}\bigr)$ is altijd groter.
+            - |-
+              $\E\bigl(\frac{1}{X + 1}\bigr)$ is altijd kleiner.
+            - |-
+              Het hangt van $\lambda$ af.
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Kijk naar $\lambda = 3$: $0{,}3167$ tegenover $0{,}25$.
+        - antwoord: 2
+          uitleg: |-
+            Werk de ongelijkheid uit tot $(\lambda + 1)\,\e^{-\lambda} < 1$. Links staat $P(X \leqslant 1)$.
+
 - id: b2-denk-1
   soort: bundel
   niveau: 3
@@ -1359,6 +2376,75 @@
         Waarom is het eerste getal niet 0, al is de tas groot genoeg voor het gemiddelde?
       antwoord: |-
         op de drukke dagen blijven er pakjes liggen, en op de rustige dagen compenseert niets dat: een lege plaats neemt geen pakje van een andere dag over
+
+- id: b2-denk-3
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  sectie: 4
+  tags: [poissonverdeling, model, context, denkopgave]
+  opgave: |-
+    Een vervoersmaatschappij heeft 250 buslijnen. Neem aan dat het aantal pannes per lijn en per maand $\Poi(1{,}2)$-verdeeld is, voor elke lijn hetzelfde en onafhankelijk van de andere lijnen. Vorige maand had lijn 48 zes pannes. Een krant schrijft: \textit{Er is iets mis met lijn 48.}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de kans dat een vooraf gekozen lijn in een maand minstens 6 pannes heeft? Rond af op vier decimalen.
+      antwoord: |-
+        $1 - P(X \leqslant 5) \approx 0{,}0015$
+      nakijken: {getal: 0.0015, tol: 0.00005}
+      fouten:
+        - antwoord: 0.0003
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 6)$. Bij \textit{minstens 6} hoort 6 zelf ook.
+        - antwoord: 0.0077
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 4) = P(X \geqslant 5)$.
+    - opgave: |-
+        Wat is de kans dat er in een maand bij de 250 lijnen minstens één is met minstens 6 pannes? Rond af op twee decimalen.
+      antwoord: |-
+        $1 - (1 - 0{,}0015)^{250} \approx 0{,}31$
+      nakijken: {getal: 0.31, tol: 0.005}
+      fouten:
+        - antwoord: 0.38
+          uitleg: |-
+            $250 \cdot 0{,}0015$ is het gemiddelde \textit{aantal} zulke lijnen, niet de kans op minstens één.
+        - antwoord: 0.69
+          uitleg: |-
+            Dat is de kans dat geen enkele lijn minstens 6 pannes heeft.
+    - opgave: |-
+        Vanaf hoeveel pannes op één lijn zou je wel verbaasd zijn? Zoek de kleinste $k$ waarvoor de kans dat minstens één van de 250 lijnen $k$ of meer pannes heeft, kleiner is dan 5~\%. Reken met niet-afgeronde kansen.
+      antwoord: |-
+        $k = 8$: bij $k = 7$ is die kans $\approx 0{,}061$, bij $k = 8$ nog $\approx 0{,}009$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Bij $k = 7$ is die kans ongeveer $0{,}061$, net te groot.
+        - antwoord: 4
+          uitleg: |-
+            Dat is de grens voor één vooraf gekozen lijn: $P(X \geqslant 4) \approx 0{,}034$. Hier kijk je naar alle 250 lijnen samen.
+    - opgave: |-
+        Welk besluit past het best bij deze gegevens?
+      antwoord: |-
+        (B): in ongeveer 3 op de 10 maanden heeft er wel ergens een lijn minstens 6 pannes; verdacht wordt het als lijn 48 de volgende maanden opnieuw opvalt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              De krant heeft gelijk: de kans op zoveel pannes is maar $0{,}0015$, dus dit is geen toeval.
+            - |-
+              Toeval is een goede verklaring: bij zoveel lijnen is er vaak wel één met zoveel pannes.
+            - |-
+              Het is bewezen dat lijn 48 even goed is als de andere lijnen.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $0{,}0015$ geldt voor een lijn die je \textit{vooraf} kiest. De krant koos lijn 48 net omdat ze opviel.
+        - antwoord: 2
+          uitleg: |-
+            Dat toeval een goede verklaring is, bewijst niet dat er niets mis is.
 
 - id: b2-denk-2
   soort: bundel
