@@ -122,6 +122,67 @@
         $64\,000 \cdot 1{,}026^{-18} \approx 40\,320{,}65$ euro
       nakijken: {getal: 40320.65, tol: 0.05, eenheid: euro}
 
+- id: b1-tijdlijn
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Tijdlijn en beginwaarde
+  sectie: 1
+  tags: [tijdlijn, rentefactor, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.62cm,font=\scriptsize]
+        \tijdas{8}{0/$0$,1/$1$,2/$2$,3/$3$,4/$4$,5/$5$,6/$6$,7/$7$,8/$8$}
+        \fill[accent] (5,0) circle (1.9pt) node[above=1.5pt] {$K$};
+        \draw[->,fel!80!black,thick] (5.35,.4) to[bend left=30] node[above] {pijl 1} (8,.2);
+        \draw[->,accent,thick] (4.65,.4) to[bend right=30] node[above] {pijl 2} (2,.2);
+        \draw[->,accent,thick] (5,-.5) to[bend left=22] node[below] {pijl 3} (0,-.5);
+      \end{tikzpicture}
+  opgave: |-
+    Een kapitaal $K$ staat op tijdstip 5 van een tijdlijn in jaar. De rentefactor is $u$ per jaar. Met welke factor vermenigvuldig je?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        bij pijl 1
+      antwoord: |-
+        (C) $u^{3}$: drie jaar verder in de tijd
+      nakijken:
+        keuze:
+          juist: 2
+          opties: &factoren
+            - |-
+              $u^{-5}$
+            - |-
+              $u^{-3}$
+            - |-
+              $u^{3}$
+            - |-
+              $u^{5}$
+    - opgave: |-
+        bij pijl 2
+      antwoord: |-
+        (B) $u^{-3}$: van tijdstip 5 naar 2 is drie jaar terug
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *factoren
+    - opgave: |-
+        bij pijl 3
+      antwoord: |-
+        (A) $u^{-5}$: zo vind je de beginwaarde van $K$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *factoren
+    - opgave: |-
+        bij een pijl van tijdstip 3 naar tijdstip 8 (niet getekend)
+      antwoord: |-
+        (D) $u^{5}$: alleen het verschil $8 - 3$ telt
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *factoren
+
 - id: b1-looptijd
   soort: bundel
   niveau: 1
@@ -204,6 +265,51 @@
         $u = 1{,}25^{\frac18}$: $i \approx 2{,}83\,\%$
       nakijken: {getal: 2.83, tol: 0.01, eenheid: '%'}
 
+- id: b1-schat
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Looptijd en rentevoet
+  sectie: 1
+  tags: [looptijd, schatten]
+  opgave: |-
+    Een vuistregel zegt: aan $p\,\%$ per periode verdubbelt een kapitaal na ongeveer $\frac{72}{p}$ periodes. Schat met die regel, zonder rekentoestel (behalve bij e).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Na hoeveel jaar is een kapitaal aan 4,5\,\% per jaar verdubbeld?
+      antwoord: |-
+        $\frac{72}{4{,}5} = 16$: na ongeveer 16 jaar
+      nakijken: {getal: 16, tol: 0.3, eenheid: jaar}
+    - opgave: |-
+        Welke rentevoet per jaar is nodig om een kapitaal in 12 jaar te verdubbelen? Antwoord in procent.
+      antwoord: |-
+        $\frac{72}{12} = 6$: ongeveer $6\,\%$
+      nakijken: {getal: 6, tol: 0.1, eenheid: '%'}
+    - opgave: |-
+        Hoeveel wordt \eur 1500 na 40 jaar aan 3,6\,\% per jaar?
+      antwoord: |-
+        verdubbeld na 20 jaar en nog eens na 40 jaar: $4 \cdot 1500 = 6000$ euro, ongeveer
+      nakijken: {getal: 6000, tol: 200, eenheid: euro}
+      fouten:
+        - antwoord: 4500
+          uitleg: |-
+            In de tweede 20 jaar verdubbelt het bedrag dat er dan staat, 3000 euro, en niet het beginkapitaal.
+    - opgave: |-
+        Een schuld groeit met 1\,\% per maand, en er wordt niets afbetaald. Na hoeveel maanden is ze verdubbeld?
+      antwoord: |-
+        $\frac{72}{1} = 72$: na ongeveer 72 maanden, dus 6 jaar
+      nakijken: {getal: 72, tol: 2.5, eenheid: maanden}
+    - opgave: |-
+        Aan 36\,\% per jaar geeft de regel 2 jaar. Bereken met een logaritme de echte verdubbelingstijd, in jaar op twee decimalen.
+      antwoord: |-
+        $\frac{\log 2}{\log 1{,}36} \approx 2{,}25$ jaar: de regel werkt alleen goed bij een kleine rentevoet
+      nakijken: {getal: 2.25, tol: 0.01, eenheid: jaar}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de schatting. Na 2 jaar is de factor maar $1{,}36^2 \approx 1{,}85$. Los $1{,}36^t = 2$ op.
+
 - id: b1-gelijkwaardig
   soort: bundel
   niveau: 1
@@ -268,6 +374,56 @@
         - antwoord: 0.8
           uitleg: |-
             Dat is de proportionele rentevoet. Gelijkwaardig is: dezelfde groei na een jaar, dus een wortel van de rentefactor.
+
+- id: b1-exponent
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gelijkwaardige rentevoeten
+  sectie: 2
+  tags: [gelijkwaardige rentevoet, rentefactor]
+  opgave: |-
+    De rentevoeten $i$, $i_2$, $i_4$ en $\im$ zijn gelijkwaardig. Welke exponent hoort op de plaats van het vraagteken? Een breuk mag.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $1 + i_4 = (1 + \im)^{\,?}$
+      antwoord: |-
+        $3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Een jaar telt 4 trimesters, maar hier tel je de maanden in één trimester.
+    - opgave: |-
+        $1 + i_2 = (1 + i_4)^{\,?}$
+      antwoord: |-
+        $2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        $1 + \im = (1 + i_2)^{\,?}$
+      antwoord: |-
+        $\frac16$
+      nakijken: {getal: 0.166667, tol: 0.005}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Je gaat van een lange naar een korte periode: dat is een wortel, dus een exponent kleiner dan 1.
+    - opgave: |-
+        $1 + i_4 = (1 + i_2)^{\,?}$
+      antwoord: |-
+        $\frac12$
+      nakijken: {getal: 0.5, tol: 0.001}
+    - opgave: |-
+        $(1 + i)^3 = (1 + i_4)^{\,?}$
+      antwoord: |-
+        $12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat klopt voor één jaar. Links staat de groei over 3 jaar, en dat zijn 12 trimesters.
 
 - id: b1-deeljaar
   soort: bundel
@@ -417,6 +573,130 @@
             - |-
               rentefactor
       sectie: 1
+
+- id: b1-gegevens
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Begrippen
+  tags: [begrippen, meerkeuze]
+  opgave: |-
+    Kun je de vraag beantwoorden met wat er staat? Reken niets uit.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een kapitaal groeit aan 2,9\,\% per jaar tot het vier keer zo groot is. Hoeveel jaar duurt dat?
+      antwoord: |-
+        (A): $1{,}029^n = 4$, het beginkapitaal valt weg
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &gegevens
+            - |-
+              ja, met alle gegevens
+            - |-
+              ja, en er is een gegeven te veel
+            - |-
+              nee, er ontbreekt een gegeven
+      sectie: 1
+    - opgave: |-
+        Op een rekening met een vaste rentevoet staat \eur 2300. Hoeveel staat er na 5 jaar op?
+      antwoord: |-
+        (C): de rentevoet ontbreekt
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *gegevens
+      sectie: 1
+    - opgave: |-
+        Een kapitaal van \eur 5000 groeit in 6 jaar met 14\,\%. Welke vaste rentevoet per jaar hoort daarbij?
+      antwoord: |-
+        (B): $u^6 = 1{,}14$, de \eur 5000 is niet nodig
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *gegevens
+      sectie: 1
+    - opgave: |-
+        Een rekening geeft 1,9\,\% per jaar. Na 4 jaar staat er \eur 3200 op. Hoeveel stond er na 1 jaar op?
+      antwoord: |-
+        (A): drie jaar terug, $3200 \cdot 1{,}019^{-3}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *gegevens
+      sectie: 1
+    - opgave: |-
+        De nominale rentevoet van een lening is 6\,\% per jaar. Wat is de effectieve rentevoet?
+      antwoord: |-
+        (C): je weet niet hoeveel keer per jaar de rente wordt aangerekend
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *gegevens
+      sectie: 3
+
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Begrippen
+  tags: [begrippen, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? De rentevoeten zijn positief. Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij een lening met maandelijkse aanrekening is de effectieve rentevoet kleiner dan de nominale.
+      antwoord: |-
+        (C) nooit: $\bigl(1 + \frac{j}{12}\bigr)^{12} > 1 + j$, door de rente op rente
+      nakijken:
+        keuze:
+          juist: 2
+          opties: &altijd
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 3
+    - opgave: |-
+        Van twee bedragen op verschillende tijdstippen is het grootste vandaag het meest waard.
+      antwoord: |-
+        (B) soms: aan 2\,\% per jaar is \eur 1100 over 3 jaar meer waard dan \eur 1000 nu, maar \eur 1010 over 3 jaar niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *altijd
+      sectie: 1
+    - opgave: |-
+        De semesterrente die gelijkwaardig is met een jaarrente, is precies de helft van die jaarrente.
+      antwoord: |-
+        (C) nooit: twee keer $\frac i2$ geeft $\bigl(1 + \frac i2\bigr)^2 = 1 + i + \frac{i^2}{4} > 1 + i$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *altijd
+      sectie: 2
+    - opgave: |-
+        Rekening A begint met minder geld dan rekening B (maar niet met nul) en heeft een grotere rentevoet per jaar. Zonder stortingen of opnames staat er ooit meer op A dan op B.
+      antwoord: |-
+        (A) altijd: $\frac{K_A}{K_B}$ groeit elk jaar met dezelfde factor $\frac{u_A}{u_B} > 1$, en wordt dus ooit groter dan 1
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *altijd
+      sectie: 1
+    - opgave: |-
+        Bij twee leningen wordt de rente niet even vaak aangerekend. De lening met de grootste nominale rentevoet heeft ook de grootste effectieve rentevoet.
+      antwoord: |-
+        (B) soms: 6\,\% maandelijks is effectief $6{,}168\,\%$, meer dan 6,1\,\% één keer per jaar, maar minder dan 7\,\% één keer per jaar
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *altijd
+      sectie: 3
 
 - id: b1-netto
   soort: bundel
@@ -588,6 +868,71 @@
             Vier keer 1,5 % vergeet de rente op rente. Vermenigvuldig vier keer met 1,015.
       sectie: 3
 
+- id: b1-stappen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout, meerkeuze]
+  opgave: |-
+    In elke uitwerking is precies één stap fout. De stappen erna rekenen met die fout verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Na hoeveel volle maanden is \eur 2400 voor het eerst minstens \eur 2600, aan de maandrente die gelijkwaardig is met 3,6\,\% per jaar? Welke stap is fout?
+      antwoord: |-
+        (C): 0,263 jaar is $12 \cdot 0{,}263 \approx 3{,}16$ maanden, niet 2,63 maanden
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              Met $t$ in jaar is $2400 \cdot 1{,}036^t = 2600$.
+            - |-
+              Dus is $t = \log (2600/2400) / \log 1{,}036 \approx 2{,}263$.
+            - |-
+              Dat is 2 jaar en ongeveer 2,63 maanden.
+            - |-
+              Na 2 jaar en 3 maanden is het zover: na 27 maanden.
+      sectie: 2
+    - opgave: |-
+        Wat is het juiste aantal maanden bij a?
+      antwoord: |-
+        $12 \cdot 2{,}263 \approx 27{,}16$: na 28 maanden
+      nakijken: {getal: 28, eenheid: maanden}
+      fouten:
+        - antwoord: 27
+          uitleg: |-
+            Na 27 maanden staat er ongeveer 2598,79 euro op, net te weinig. Zet 2,263 jaar om naar maanden (maal 12) en rond naar boven af.
+      sectie: 2
+    - opgave: |-
+        Een kapitaal groeit in 5 jaar met 18\,\%. Welke trimesterrente hoort daarbij? Welke stap is fout?
+      antwoord: |-
+        (B): groeien met 18\,\% is vermenigvuldigen met 1,18, dus $u_4^{20} = 1{,}18$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              In 5 jaar zitten 20 trimesters.
+            - |-
+              Voor de rentefactor per trimester geldt $u_4^{20} = 0{,}18$.
+            - |-
+              Dus is $u_4 = 0{,}18^{1/20} \approx 0{,}918$.
+            - |-
+              De trimesterrente is $0{,}918 - 1 = -0{,}082 = -8{,}2\,\%$.
+      sectie: 2
+    - opgave: |-
+        Wat is de juiste trimesterrente bij c, in procent op drie decimalen?
+      antwoord: |-
+        $1{,}18^{\frac{1}{20}} - 1 \approx 0{,}831\,\%$
+      nakijken: {getal: 0.831, tol: 0.001, eenheid: '%'}
+      fouten:
+        - antwoord: 0.9
+          uitleg: |-
+            Delen door 20 vergeet de rente op rente. Neem de 20ste-machtswortel van 1,18.
+      sectie: 2
+
 - id: b1-tijdstip
   soort: bundel
   niveau: 2
@@ -655,6 +1000,53 @@
               B
             - |-
               C
+
+- id: b1-schuld
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Tijdlijn en beginwaarde
+  sectie: 1
+  tags: [tijdlijn, beginwaarde, looptijd, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.95cm,font=\scriptsize]
+        \tijdas{5}{0/$0$,1/$1$,2/$2$,3/$3$,4/$4$,5/$5$}
+        \betaling{1}{\eur 1800}
+        \betaling{5}{\eur 2500}
+      \end{tikzpicture}
+  opgave: |-
+    Een fanfare moet aan dezelfde persoon nog \eur 1800 betalen over 1 jaar en \eur 2500 over 5 jaar. Ze wil die twee betalingen vervangen door iets dat evenveel waard is, aan 3\,\% per jaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel moet ze betalen als ze alles in één keer betaalt op tijdstip 3? Rond af op de cent.
+      antwoord: |-
+        $1800 \cdot 1{,}03^2 + 2500 \cdot 1{,}03^{-2} \approx 4266{,}11$ euro
+      nakijken: {getal: 4266.11, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 4300
+          uitleg: |-
+            Bedragen op verschillende tijdstippen mag je niet zomaar optellen. Breng ze eerst allebei naar tijdstip 3.
+    - opgave: |-
+        Hoeveel moet ze betalen als ze alles vandaag betaalt? Rond af op de cent.
+      antwoord: |-
+        $1800 \cdot 1{,}03^{-1} + 2500 \cdot 1{,}03^{-5} \approx 3904{,}09$ euro
+      nakijken: {getal: 3904.09, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Op welk tijdstip zou één betaling van precies \eur 4300 (de som) evenveel waard zijn? Antwoord in jaar op twee decimalen.
+      antwoord: |-
+        met $V$ het bedrag van b: $V \cdot 1{,}03^t = 4300$, dus $t = \frac{\log (4300/V)}{\log 1{,}03} \approx 3{,}27$ jaar
+      nakijken: {getal: 3.27, tol: 0.01, eenheid: jaar}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Het midden tussen tijdstip 1 en 5 klopt niet: op tijdstip 3 is de waarde 4266,11 euro (zie a), nog geen 4300 euro.
+    - opgave: |-
+        Ze betaalt liever twee gelijke bedragen, op tijdstip 2 en op tijdstip 4. Hoeveel is elk bedrag? Rond af op de cent.
+      antwoord: |-
+        op tijdstip 3: $x \cdot 1{,}03 + x \cdot 1{,}03^{-1}$ is het bedrag van a, dus $x \approx 2132{,}12$ euro
+      nakijken: {getal: 2132.12, tol: 0.01, eenheid: euro}
 
 - id: b1-kies
   soort: bundel
@@ -763,6 +1155,50 @@
         $1{,}13^{\frac1{12}} - 1 \approx 1{,}024\,\%$ per maand, minder dan $1{,}05\,\%$: de bank is goedkoper
       nakijken: {getal: 1.024, tol: 0.001, eenheid: '%'}
 
+- id: b1-krediet
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Nominaal en effectief
+  sectie: 3
+  tags: [nominale rentevoet, effectieve rentevoet, jkp, context]
+  opgave: |-
+    Een fotografe koopt een lens van \eur 850 op krediet. De winkel rekent elke maand dezelfde rentevoet aan, zonder andere kosten. Ze betaalt voorlopig niets terug. Op haar overzicht na 5 maanden staat een schuld van \eur 891,15.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de maandrente, in procent op twee decimalen.
+      antwoord: |-
+        $\bigl(\frac{891{,}15}{850}\bigr)^{\frac15} - 1 \approx 0{,}95\,\%$
+      nakijken: {getal: 0.95, tol: 0.005, eenheid: '%'}
+      fouten:
+        - antwoord: 0.97
+          uitleg: |-
+            Delen door 5 vergeet de rente op rente. Neem de vijfdemachtswortel van de factor over 5 maanden.
+    - opgave: |-
+        Wat is de nominale rentevoet per jaar, in procent op één decimaal?
+      antwoord: |-
+        $12 \cdot 0{,}95\,\% = 11{,}4\,\%$
+      nakijken: {getal: 11.4, tol: 0.01, eenheid: '%'}
+    - opgave: |-
+        Wat is het JKP, in procent op twee decimalen?
+      antwoord: |-
+        $1{,}0095^{12} - 1 \approx 12{,}01\,\%$
+      nakijken: {getal: 12.01, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 11.4
+          uitleg: |-
+            Dat is de nominale rentevoet. Het JKP is de effectieve jaarrente: laat de maandrente twaalf keer werken.
+    - opgave: |-
+        Een andere winkel heeft hetzelfde JKP, maar rekent de rente per trimester aan. Wat is daar de nominale rentevoet, in procent op twee decimalen?
+      antwoord: |-
+        per trimester $1{,}0095^3 - 1 \approx 2{,}877\,\%$, dus nominaal $4 \cdot (1{,}0095^3 - 1) \approx 11{,}51\,\%$
+      nakijken: {getal: 11.51, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 11.4
+          uitleg: |-
+            Bij hetzelfde JKP hangt de nominale rentevoet af van hoe vaak de rente wordt aangerekend. Zoek eerst de gelijkwaardige trimesterrente.
+
 - id: b1-aflezen
   soort: bundel
   niveau: 2
@@ -796,6 +1232,178 @@
         $6200 \cdot 1{,}0235^n \geqslant 7500$ geeft $n \approx 8{,}19$: op het einde van jaar 9
       nakijken: {getal: 9}
 
+- id: b1-grafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflezen
+  sectie: 1
+  tags: [aflezen, grafiek, rentevoet]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.22cm,y=.00068cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=5,ystep=1000] (0,3000) grid (20,9000);
+        \draw[->,grijs] (0,3000) -- (21.5,3000) node[right,text=black] {jaar};
+        \draw[->,grijs] (0,3000) -- (0,9600) node[above,text=black] {euro};
+        \foreach \t in {0,5,...,20}{\node[below,inner sep=4.5pt] at (\t,3000) {$\t$};}
+        \foreach \k/\l in {3000/3000,4000/4000,5000/5000,6000/6000,7000/7000,8000/8000,9000/9000}{\node[left,inner sep=2pt] at (0,\k) {$\l$};}
+        \kromme{0}{20}{4000*1.5^(\x/10)}
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek toont een kapitaal met samengestelde intrest aan een vaste rentevoet. De verticale as begint bij \eur 3000.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees het beginkapitaal af.
+      antwoord: |-
+        \eur 4000
+      nakijken: {getal: 4000, tol: 60, eenheid: euro}
+      fouten:
+        - antwoord: 3000
+          uitleg: |-
+            Daar begint de as, niet de grafiek. Lees af waar de grafiek de verticale as raakt.
+    - opgave: |-
+        Na hoeveel jaar is het kapitaal \eur 9000?
+      antwoord: |-
+        na 20 jaar
+      nakijken: {getal: 20, tol: 0.3, eenheid: jaar}
+    - opgave: |-
+        Na 10 jaar is het kapitaal \eur 6000. Bereken daarmee de rentevoet per jaar, in procent op twee decimalen.
+      antwoord: |-
+        $\bigl(\frac{6000}{4000}\bigr)^{\frac{1}{10}} - 1 \approx 4{,}14\,\%$
+      nakijken: {getal: 4.14, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            50 % verdelen over 10 jaar vergeet de rente op rente. Neem de tiendemachtswortel van 1,5.
+    - opgave: |-
+        Hoeveel is het kapitaal na 30 jaar? Gebruik de rentevoet niet.
+      antwoord: |-
+        elke 10 jaar maal 1,5: $9000 \cdot 1{,}5 = 13\,500$ euro
+      nakijken: {getal: 13500, tol: 50, eenheid: euro}
+      fouten:
+        - antwoord: 12000
+          uitleg: |-
+            De groei per 10 jaar is geen vast bedrag, maar een vaste factor: 4000, 6000, 9000, dus telkens maal 1,5.
+
+- id: b1-enkelvoudig
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aflezen
+  sectie: 1
+  tags: [aflezen, grafiek, enkelvoudige intrest, samengestelde intrest]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.2cm,y=.00095cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=4,ystep=500] (0,1500) grid (24,6500);
+        \draw[->,grijs] (0,1500) -- (25.6,1500) node[right,text=black] {jaar};
+        \draw[->,grijs] (0,1500) -- (0,6950) node[above,text=black] {euro};
+        \foreach \t in {0,4,...,24}{\node[below,inner sep=2pt] at (\t,1500) {$\t$};}
+        \foreach \k/\l in {2000/2000,3000/3000,4000/4000,5000/5000,6000/6000}{\node[left,inner sep=2pt] at (0,\k) {$\l$};}
+        \kromme{0}{24}{2000*1.05^\x}
+        \draw[fel!80!black,thick] (0,2000) -- (24,5600);
+        \node[right,inner sep=2pt,text=fel!80!black] at (24,5600) {A};
+        \node[right,inner sep=2pt,text=accent] at (24,6400) {B};
+      \end{tikzpicture}
+  opgave: |-
+    Op twee rekeningen staat in het begin \eur 2000. De ene geeft \emph{enkelvoudige intrest}: elk jaar dezelfde rente, berekend op het beginkapitaal. De andere geeft samengestelde intrest, aan 5\,\% per jaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke grafiek hoort bij enkelvoudige intrest?
+      antwoord: |-
+        (A): elk jaar komt er evenveel bij, dus is de grafiek een rechte
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              grafiek A
+            - |-
+              grafiek B
+    - opgave: |-
+        Op rekening A staat na 20 jaar \eur 5000. Hoeveel rente komt er elk jaar bij?
+      antwoord: |-
+        $\frac{5000 - 2000}{20} = 150$ euro
+      nakijken: {getal: 150, eenheid: euro}
+      fouten:
+        - antwoord: 250
+          uitleg: |-
+            In de 5000 euro zit ook het beginkapitaal van 2000 euro. Alleen de rest is rente.
+    - opgave: |-
+        Welke rentevoet per jaar geeft rekening A op het beginkapitaal, in procent?
+      antwoord: |-
+        $\frac{150}{2000} = 7{,}5\,\%$
+      nakijken: {getal: 7.5, tol: 0.001, eenheid: '%'}
+    - opgave: |-
+        De rente komt er telkens op het einde van het jaar bij. Na hoeveel jaar staat er op B voor het eerst meer dan op A? Lees af en controleer met een berekening.
+      antwoord: |-
+        na 16 jaar $4365{,}75 < 4400$ euro, een jaar later $4584{,}04 > 4550$ euro: na 17 jaar
+      nakijken: {getal: 17, eenheid: jaar}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            De grafieken snijden elkaar net na 16 jaar: na 16 jaar staat er op B nog iets minder dan op A.
+    - opgave: |-
+        Hoeveel staat er na 30 jaar meer op B dan op A? Rond af op de cent.
+      antwoord: |-
+        $2000 \cdot 1{,}05^{30} - (2000 + 30 \cdot 150) \approx 2143{,}88$ euro
+      nakijken: {getal: 2143.88, tol: 0.01, eenheid: euro}
+
+- id: b1-staaf
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aflezen
+  sectie: 1
+  tags: [aflezen, grafiek, gemiddelde rentevoet, rentefactor]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.85cm,y=.8cm,font=\scriptsize]
+        \draw[black!14,very thin,ystep=.5,xstep=10] (0,0) grid (5.4,4.5);
+        \draw[->,grijs] (0,0) -- (5.7,0) node[right,text=black] {jaar};
+        \draw[->,grijs] (0,0) -- (0,4.8) node[above,text=black] {rentevoet (\%)};
+        \foreach \k in {0,1,2,3,4}{\node[left,inner sep=2pt] at (0,\k) {$\k$};}
+        \foreach \t/\p in {1/.5,2/1,3/4,4/3,5/2.5}{\draw[accent,fill=accent!30] ({\t-.3},0) rectangle ({\t+.3},\p); \node[below,inner sep=2pt] at (\t,0) {$\t$};}
+      \end{tikzpicture}
+  opgave: |-
+    Een rekening heeft een wisselende rentevoet. De figuur toont hem voor de jaren 1 tot 5. De rente wordt op het einde van elk jaar bijgeschreven. In het begin staat er \eur 8000 op.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met hoeveel procent is het kapitaal na de eerste drie jaar gegroeid? Rond af op twee decimalen.
+      antwoord: |-
+        $1{,}005 \cdot 1{,}01 \cdot 1{,}04 \approx 1{,}0557$: met ongeveer $5{,}57\,\%$
+      nakijken: {getal: 5.57, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 5.5
+          uitleg: |-
+            Percentages van opeenvolgende jaren tel je niet op: vermenigvuldig de rentefactoren.
+    - opgave: |-
+        Hoeveel staat er na 5 jaar op de rekening? Rond af op de cent.
+      antwoord: |-
+        $8000 \cdot 1{,}005 \cdot 1{,}01 \cdot 1{,}04 \cdot 1{,}03 \cdot 1{,}025 \approx 8916{,}04$ euro
+      nakijken: {getal: 8916.04, tol: 0.02, eenheid: euro}
+      fouten:
+        - antwoord: 8880
+          uitleg: |-
+            Je telde de percentages op. Vermenigvuldig de vijf rentefactoren, want de rente brengt zelf rente op.
+    - opgave: |-
+        Welke vaste rentevoet per jaar geeft na 5 jaar hetzelfde bedrag? Geef hem in procent op drie decimalen.
+      antwoord: |-
+        de vijfdemachtswortel van het product van de vijf rentefactoren, min 1: $\approx 2{,}192\,\%$
+      nakijken: {getal: 2.192, tol: 0.001, eenheid: '%'}
+      fouten:
+        - antwoord: 2.2
+          uitleg: |-
+            Dat is het gewone gemiddelde van de vijf percentages. Neem de vijfdemachtswortel van het product van de rentefactoren.
+    - opgave: |-
+        Welke rentevoet is in jaar 6 nodig om over de zes jaar samen evenveel te krijgen als aan een vaste rentevoet van 2,5\,\% per jaar? Geef hem in procent op twee decimalen.
+      antwoord: |-
+        $1{,}025^6$ gedeeld door het product van de vijf rentefactoren, min 1: $\approx 4{,}05\,\%$
+      nakijken: {getal: 4.05, tol: 0.01, eenheid: '%'}
+
 - id: b1-context
   soort: bundel
   niveau: 2
@@ -828,6 +1436,50 @@
       nakijken: {getal: 4672.95, tol: 0.01, eenheid: euro}
       sectie: 2
 
+- id: b1-instap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, looptijd, rentevoeten vergelijken]
+  opgave: |-
+    Je wilt \eur 6000 beleggen. Een beleggingsfonds houdt 1,5\,\% instapkosten af: alleen de overige 98,5\,\% wordt belegd. We veronderstellen dat het fonds daarna elk jaar met 3,1\,\% groeit. Een termijnrekening zonder kosten geeft netto 2,6\,\% per jaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is je belegging in het fonds na 1 jaar waard? Rond af op de cent.
+      antwoord: |-
+        $6000 \cdot 0{,}985 \cdot 1{,}031 = 6093{,}21$ euro
+      nakijken: {getal: 6093.21, tol: 0.02, eenheid: euro}
+      fouten:
+        - antwoord: 6186
+          uitleg: |-
+            Er wordt geen 6000 euro belegd: eerst gaan de instapkosten eraf.
+    - opgave: |-
+        Hoeveel meer staat er na 1 jaar op de termijnrekening? Rond af op de cent.
+      antwoord: |-
+        $6000 \cdot 1{,}026 - 6093{,}21 = 62{,}79$ euro
+      nakijken: {getal: 62.79, tol: 0.02, eenheid: euro}
+    - opgave: |-
+        Na hoeveel volle jaren is het fonds voor het eerst meer waard dan de termijnrekening?
+      antwoord: |-
+        $0{,}985 \cdot 1{,}031^n > 1{,}026^n$ geeft $n > \frac{\log (1/0{,}985)}{\log (1{,}031/1{,}026)} \approx 3{,}11$: na 4 jaar
+      nakijken: {getal: 4, eenheid: jaar}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Rond naar boven af: na 3 jaar staat er op de termijnrekening nog net iets meer.
+    - opgave: |-
+        Je verkoopt het fonds na 5 jaar, zonder andere kosten. Welke rentevoet per jaar heb je dan echt gekregen op je \eur 6000? Geef hem in procent op drie decimalen.
+      antwoord: |-
+        $u^5 = 0{,}985 \cdot 1{,}031^5$, dus $i = 0{,}985^{\frac15} \cdot 1{,}031 - 1 \approx 2{,}789\,\%$
+      nakijken: {getal: 2.789, tol: 0.001, eenheid: '%'}
+      fouten:
+        - antwoord: 2.8
+          uitleg: |-
+            De kosten gelijk verdelen over 5 jaar ($3{,}1 - \frac{1{,}5}{5}$) is maar een benadering. Reken met rentefactoren.
+
 - id: b1-woeker
   soort: bundel
   niveau: 3
@@ -858,6 +1510,141 @@
           uitleg: |-
             35,003 is net iets meer dan 35: na 35 maanden is de schuld nog net geen 2000 euro.
       sectie: 1
+
+- id: b1-gemiddelde
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [denkopgave, gemiddelde rentevoet, bewijs]
+  opgave: |-
+    Een belegging groeit in jaar 1 met een rentevoet $p$ en in jaar 2 met een rentevoet $q$. De vaste rentevoet $i$ geeft na die 2 jaar hetzelfde kapitaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $i$ voor $p = 2\,\%$ en $q = 6\,\%$, in procent op drie decimalen.
+      antwoord: |-
+        $\sqrt{1{,}02 \cdot 1{,}06} - 1 \approx 3{,}981\,\%$
+      nakijken: {getal: 3.981, tol: 0.001, eenheid: '%'}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is het gewone gemiddelde. De factor over 2 jaar is $1{,}02 \cdot 1{,}06$: neem daar de vierkantswortel van.
+    - opgave: |-
+        In jaar 1 is $p = 1\,\%$. Hoe groot moet $q$ zijn om $i = 4\,\%$ te halen? Geef $q$ in procent op drie decimalen.
+      antwoord: |-
+        $q = \frac{1{,}04^2}{1{,}01} - 1 \approx 7{,}089\,\%$
+      nakijken: {getal: 7.089, tol: 0.001, eenheid: '%'}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Het gewone gemiddelde van 1 % en 7 % is 4 %, maar $1{,}01 \cdot 1{,}07 < 1{,}04^2$.
+    - opgave: |-
+        Een fonds verliest in jaar 1 precies 15\,\% van zijn waarde en wint in jaar 2 precies 15\,\%. Bereken $i$, in procent op twee decimalen.
+      antwoord: |-
+        $p = -0{,}15$ en $q = 0{,}15$: $i = \sqrt{0{,}85 \cdot 1{,}15} - 1 \approx -1{,}13\,\%$
+      nakijken: {getal: -1.13, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De winst van 15 % wordt berekend op een kleiner bedrag dan het verlies: $0{,}85 \cdot 1{,}15 < 1$.
+    - opgave: |-
+        Toon aan dat $i$ altijd kleiner is dan $\frac{p + q}{2}$ als $p \neq q$ (met $p$ en $q$ groter dan $-1$).
+      antwoord: |-
+        met $m = \frac{p + q}{2}$ en $d = \frac{p - q}{2}$ is $(1 + i)^2 = (1 + p)(1 + q) = (1 + m + d)(1 + m - d) = (1 + m)^2 - d^2 < (1 + m)^2$, want $d \neq 0$. Omdat $1 + i$ en $1 + m$ positief zijn, volgt $i < m$.
+
+- id: b1-korting
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkopgave, gelijkwaardige rentevoet, niet-gehele looptijd, context]
+  opgave: |-
+    Een meubelmaker krijgt een factuur van \eur 1200 voor hout. Betaalt hij op dag 10, dan krijgt hij 2\,\% korting. Anders betaalt hij op dag 40 het volle bedrag. Wie wacht, leent dus eigenlijk het bedrag met korting voor 30 dagen. Een jaar telt 365 dagen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke rentevoet voor 30 dagen betaalt hij als hij wacht? Geef hem in procent op twee decimalen.
+      antwoord: |-
+        met korting is het $0{,}98 \cdot 1200 = 1176$ euro, dus $\frac{1200}{1176} - 1 \approx 2{,}04\,\%$
+      nakijken: {getal: 2.04, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De korting is 2 % van 1200 euro, maar hij leent maar 1176 euro: deel de rente van 24 euro door dat bedrag.
+    - opgave: |-
+        Welke jaarrente is daarmee gelijkwaardig, in procent op één decimaal?
+      antwoord: |-
+        $\bigl(\frac{1200}{1176}\bigr)^{\frac{365}{30}} - 1 \approx 27{,}9\,\%$
+      nakijken: {getal: 27.9, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 24.8
+          uitleg: |-
+            Dat is de rente van 30 dagen maal $\frac{365}{30}$: een nominale rentevoet. Gelijkwaardig is een macht van de rentefactor.
+    - opgave: |-
+        Hij kan ook op dag 10 betalen met geld van de bank, dat hij op dag 40 in één keer teruggeeft met rente, aan effectief 9\,\% per jaar. Hoeveel spaart hij daarmee uit tegenover wachten? Rond af op de cent.
+      antwoord: |-
+        $1200 - 1176 \cdot 1{,}09^{\frac{30}{365}} \approx 15{,}64$ euro
+      nakijken: {getal: 15.64, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Dat is de korting. De rente die hij 30 dagen lang aan de bank betaalt, gaat daar nog af.
+    - opgave: |-
+        Bij welk kortingspercentage zijn wachten en lenen bij de bank even duur? Rond af op twee decimalen.
+      antwoord: |-
+        met korting $k$: $(1 - k) \cdot 1{,}09^{\frac{30}{365}} = 1$, dus $k = 1 - 1{,}09^{-\frac{30}{365}} \approx 0{,}71\,\%$
+      nakijken: {getal: 0.71, tol: 0.01, eenheid: '%'}
+
+- id: b1-evenwicht
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [denkopgave, tijdlijn, rentevoet, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.7cm,font=\scriptsize]
+        \tijdas{2}{0/$0$,1/$1$,2/$2$}
+        \betaling{0}{\eur 1200}
+        \betaling{1}{\eur 1300}
+        \node[left] at (-.35,0) {A};
+        \begin{scope}[yshift=-1.35cm]
+          \tijdas{2}{0/$0$,1/$1$,2/$2$}
+          \betaling{2}{\eur 2600}
+          \node[left] at (-.35,0) {B};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Je verkoopt je oude piano. De koper stelt twee manieren van betalen voor. A: \eur 1200 nu en \eur 1300 over 1 jaar. B: \eur 2600 over 2 jaar. Je kunt elk bedrag dat je krijgt beleggen aan een rentevoet $i$ per jaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is A waard op tijdstip 2 als $i = 2\,\%$? Rond af op de cent.
+      antwoord: |-
+        $1200 \cdot 1{,}02^2 + 1300 \cdot 1{,}02 = 2574{,}48$ euro, minder dan B
+      nakijken: {getal: 2574.48, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Bij welke rentevoet zijn A en B even voordelig? Geef hem in procent op twee decimalen.
+      antwoord: |-
+        $1200\,u^2 + 1300\,u = 2600$ is een vierkantsvergelijking met positieve oplossing $u = \frac{-1300 + \sqrt{1300^2 + 4 \cdot 1200 \cdot 2600}}{2400}$, dus $i \approx 2{,}68\,\%$
+      nakijken: {getal: 2.68, tol: 0.01, eenheid: '%'}
+    - opgave: |-
+        Voor welke rentevoeten kies je het best A? Verklaar.
+      antwoord: |-
+        voor elke $i$ groter dan de rentevoet van b: op tijdstip 2 is A $1200\,u^2 + 1300\,u$ waard, en dat stijgt als $u$ stijgt, terwijl B \eur 2600 blijft
+    - opgave: |-
+        De koper wil het bedrag van B veranderen. Wat is het grootste bedrag waarbij A voor elke rentevoet $i \geqslant 0$ minstens even voordelig is als B?
+      antwoord: |-
+        A is op tijdstip 2 het minst waard als $u = 1$, namelijk $1200 + 1300 = 2500$ euro: B mag hoogstens \eur 2500 zijn
+      nakijken: {getal: 2500, eenheid: euro}
+      fouten:
+        - antwoord: 2574.48
+          uitleg: |-
+            Dat is de waarde van A bij 2 %. Bij een kleinere rentevoet is A minder waard: kijk naar $i = 0$.
 
 - id: b1-denk
   soort: bundel
