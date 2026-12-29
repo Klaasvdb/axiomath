@@ -74,6 +74,77 @@
       antwoord: |-
         $6$ waarden: 0 tot 5
 
+- id: b3-tv3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toevalsvariabelen
+  sectie: 1
+  tags: [kans, toevalsvariabele, gebeurtenis]
+  opgave: |-
+    Je gooit een munt drie keer na elkaar. Er zijn 8 even waarschijnlijke uitkomsten, zoals $KKM$ ($K$ is kop, $M$ is munt). $X$ is het aantal keer dat een worp hetzelfde geeft als de worp net ervoor. Zo is $X = 1$ bij $KKM$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke waarde heeft $X$ bij de uitkomst $KKK$?
+      antwoord: |-
+        $2$: de tweede en de derde worp
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Je telde het aantal keer kop. De eerste worp heeft geen worp ervoor en telt dus niet mee.
+    - opgave: |-
+        Hoeveel van de 8 uitkomsten horen bij de gebeurtenis $X = 1$?
+      antwoord: |-
+        $4$, namelijk $KKM$, $MMK$, $KMM$ en $MKK$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De twee gelijke worpen kunnen vooraan staan ($KKM$, $MMK$), maar ook achteraan ($KMM$, $MKK$).
+        - antwoord: 6
+          uitleg: |-
+            Bij $KMK$ en $MKM$ is geen enkele worp gelijk aan de worp ervoor: daar is $X = 0$.
+    - opgave: |-
+        Bereken $P(X = 0)$.
+      antwoord: |-
+        $\tfrac{2}{8} = 0{,}25$
+      nakijken: {getal: 0.25}
+      fouten:
+        - antwoord: 0.125
+          uitleg: |-
+            Er zijn twee uitkomsten met $X = 0$: $KMK$ en $MKM$.
+        - antwoord: 0.3333
+          uitleg: |-
+            $X$ heeft drie waarden, maar die zijn niet even waarschijnlijk. Tel de uitkomsten bij $X = 0$.
+    - opgave: |-
+        Welke zin beschrijft de gebeurtenis $X \geqslant 1$?
+      antwoord: |-
+        (B): in alle uitkomsten behalve $KMK$ en $MKM$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Je gooit minstens één keer kop.
+            - |-
+              Ergens gooi je twee keer na elkaar hetzelfde.
+            - |-
+              Je gooit drie keer hetzelfde.
+            - |-
+              Kop en munt wisselen elkaar telkens af.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $KMK$ gooi je kop, maar is $X = 0$. $X$ telt niet het aantal keer kop.
+        - antwoord: 2
+          uitleg: |-
+            Dat is alleen $X = 2$. Ook de uitkomsten met $X = 1$ horen bij $X \geqslant 1$.
+        - antwoord: 3
+          uitleg: |-
+            Dan is geen enkele worp gelijk aan de vorige: dat is $X = 0$, het complement.
+
 - id: b3-kv1
   soort: bundel
   niveau: 1
@@ -199,6 +270,182 @@
         Een student legt drie examens af en slaagt voor elk met kans $0{,}8$, los van elkaar. $X$ is het aantal examens waarvoor hij slaagt.
       antwoord: |-
         $P(X = 0) = 0{,}008$, $P(X = 1) = 0{,}096$, $P(X = 2) = 0{,}384$, $P(X = 3) = 0{,}512$
+
+- id: b3-kv7
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De kansverdeling
+  sectie: 1
+  tags: [kans, kansverdeling, staafdiagram, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.85cm,y=9cm,font=\scriptsize]
+        \draw[black!14,very thin] (-.6,0) grid[xstep=5,ystep=.05] (4.6,.35);
+        \foreach \x/\h in {0/.1,1/.2,3/.25,4/.15}{\staaf{\x}{\h}{.55}}
+        \draw[->,grijs] (-.6,0) -- (4.8,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (-.6,0) -- (-.6,.38) node[above,text=black] {$P(X = x)$};
+        \foreach \x in {0,...,4}{\node[below] at (\x,0) {\x};}
+        \foreach \t/\l in {.1/{0,1},.2/{0,2},.3/{0,3}}{\node[left] at (-.6,\t) {\l};}
+        \node[text=black] at (2,.025) {?};
+      \end{tikzpicture}
+  opgave: |-
+    Op een parking staan vier laadpalen. $X$ is het aantal bezette laadpalen om 12 uur, op een willekeurige dag. In het staafdiagram ontbreekt de staaf bij 2.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $P(X = 3)$ af.
+      antwoord: |-
+        $0{,}25$
+      nakijken: {getal: 0.25, tol: 0.01}
+    - opgave: |-
+        Hoe hoog moet de staaf bij 2 zijn?
+      antwoord: |-
+        $1 - 0{,}1 - 0{,}2 - 0{,}25 - 0{,}15 = 0{,}3$
+      nakijken: {getal: 0.3}
+      fouten:
+        - antwoord: 0.7
+          uitleg: |-
+            Dat is de som van de andere staven. Alle kansen zijn samen 1.
+    - opgave: |-
+        Wat is de kans dat er minstens één laadpaal vrij is?
+      antwoord: |-
+        $P(X \leqslant 3) = 1 - 0{,}15 = 0{,}85$
+      nakijken: {getal: 0.85}
+      fouten:
+        - antwoord: 0.9
+          uitleg: |-
+            Dat is $P(X \geqslant 1)$: minstens één laadpaal is \textit{bezet}. Eén vrije laadpaal betekent dat er hoogstens 3 bezet zijn.
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is de kans op \textit{precies} één vrije laadpaal. Er mogen er ook meer vrij zijn.
+    - opgave: |-
+        Je komt aan met twee wagens die allebei moeten laden. Wat is de kans dat er voor allebei plaats is?
+      antwoord: |-
+        minstens twee vrij: $P(X \leqslant 2) = 0{,}1 + 0{,}2 + 0{,}3 = 0{,}6$
+      nakijken: {getal: 0.6}
+      fouten:
+        - antwoord: 0.3
+          uitleg: |-
+            Dat is $P(X = 2)$: precies twee vrij. Zijn er drie of vier vrij, dan is er ook plaats.
+        - antwoord: 0.85
+          uitleg: |-
+            Dat is de kans dat er minstens \textit{één} vrij is. Voor twee wagens mogen er hoogstens 2 laadpalen bezet zijn.
+
+- id: b3-kv8
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De kansverdeling
+  sectie: 1
+  tags: [kans, kansverdeling, staafdiagram, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \foreach \naam/\dx/\dy/\ha/\hb/\hc/\hd in {I/0/0/3/2/1/0,II/3.7/0/1/4/1/0,III/0/-3.1/0/1/2/3,IV/3.7/-3.1/0/3/2/1}{
+          \begin{scope}[shift={(\dx,\dy)},x=.6cm,y=.4cm]
+            \draw[black!14,very thin] (-.6,0) grid[xstep=5,ystep=1] (3.6,4);
+            \foreach \x/\h in {0/\ha,1/\hb,2/\hc,3/\hd}{\ifnum\h>0 \staaf{\x}{\h}{.55}\fi}
+            \draw[->,grijs] (-.6,0) -- (3.9,0) node[right,text=black] {$x$};
+            \draw[->,grijs] (-.6,0) -- (-.6,4.7);
+            \foreach \x in {0,...,3}{\node[below] at (\x,0) {\x};}
+            \foreach \t in {2,4}{\node[left,inner sep=2pt] at (-.6,\t) {$\tfrac{\t}{6}$};}
+            \node[font=\small] at (1.5,4.9) {diagram \naam};
+          \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    Op vier kaartjes staan de getallen 0, 1, 2 en 3. Je trekt lukraak twee kaartjes tegelijk. Welk staafdiagram toont de kansverdeling van $X$?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $X$ is het grootste van de twee getallen.
+      antwoord: |-
+        (C) diagram III: de 6 paren geven 1 keer 1, 2 keer 2 en 3 keer 3
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              diagram I
+            - |-
+              diagram II
+            - |-
+              diagram III
+            - |-
+              diagram IV
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de kansverdeling van het kleinste getal. Het grootste getal kan nooit 0 zijn.
+        - antwoord: 3
+          uitleg: |-
+            Het getal 3 zit in drie van de zes paren, dus $P(X = 3) = \tfrac{3}{6}$.
+    - opgave: |-
+        $X$ is het grootste getal min het kleinste.
+      antwoord: |-
+        (D) diagram IV: verschil 1 bij 3 paren, 2 bij 2 paren, 3 bij 1 paar
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              diagram I
+            - |-
+              diagram II
+            - |-
+              diagram III
+            - |-
+              diagram IV
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het verschil kan nooit 0 zijn: de twee kaartjes hebben een verschillend getal.
+        - antwoord: 2
+          uitleg: |-
+            Het verschil 3 komt maar bij één paar voor (0 en 3), het verschil 1 bij drie paren.
+    - opgave: |-
+        $X$ is het aantal even getallen dat je trekt (0 is even).
+      antwoord: |-
+        (B) diagram II: 0 en 2 zijn even; 4 van de 6 paren hebben er precies één
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              diagram I
+            - |-
+              diagram II
+            - |-
+              diagram III
+            - |-
+              diagram IV
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Alleen het paar 1 en 3 heeft geen even getal, dus $P(X = 0) = \tfrac{1}{6}$.
+    - opgave: |-
+        $X$ is het kleinste van de twee getallen.
+      antwoord: |-
+        (A) diagram I: 3 paren met een 0, dan 2 paren met kleinste getal 1, en 1 paar met 2
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              diagram I
+            - |-
+              diagram II
+            - |-
+              diagram III
+            - |-
+              diagram IV
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Het kleinste getal is 0 in drie van de zes paren, en het kan nooit 3 zijn.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de kansverdeling van het grootste getal.
 
 - id: b3-ev1
   soort: bundel
@@ -345,6 +592,105 @@
       antwoord: |-
         $10c = 1$, dus $c = 0{,}1$; $\E(X) = 0{,}1 \cdot (1 + 4 + 9 + 16) = 3$
 
+- id: b3-ev7
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De verwachtingswaarde
+  sectie: 2
+  tags: [kans, verwachtingswaarde, meerkeuze]
+  opgave: |-
+    Is $\E(X)$ kleiner dan, gelijk aan of groter dan 3? Probeer het te zien zonder $\E(X)$ te berekenen: ligt het staafdiagram bij 3 in evenwicht?
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\begin{array}{c|ccccc} x_i & 1 & 2 & 3 & 4 & 5 \\ \hline p_i & 0{,}1 & 0{,}2 & 0{,}4 & 0{,}2 & 0{,}1 \end{array}$
+      antwoord: |-
+        (B): symmetrisch rond 3
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              kleiner dan 3
+            - |-
+              gelijk aan 3
+            - |-
+              groter dan 3
+    - opgave: |-
+        $\begin{array}{c|ccccc} x_i & 1 & 2 & 3 & 4 & 5 \\ \hline p_i & 0{,}3 & 0{,}3 & 0{,}2 & 0{,}1 & 0{,}1 \end{array}$
+      antwoord: |-
+        (A): de grote kansen staan links; $\mu = 2{,}4$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              kleiner dan 3
+            - |-
+              gelijk aan 3
+            - |-
+              groter dan 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            3 is het gewone gemiddelde van de waarden, maar de kleine waarden hebben de grootste kansen.
+    - opgave: |-
+        $\begin{array}{c|ccc} x_i & 1 & 3 & 6 \\ \hline p_i & 0{,}3 & 0{,}4 & 0{,}3 \end{array}$
+      antwoord: |-
+        (C): 6 ligt verder van 3 dan 1; $\mu = 3{,}3$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              kleiner dan 3
+            - |-
+              gelijk aan 3
+            - |-
+              groter dan 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De kansen zijn symmetrisch, maar de waarden niet: 6 ligt 3 boven 3, en 1 ligt er maar 2 onder.
+    - opgave: |-
+        $\begin{array}{c|ccc} x_i & 0 & 3 & 5 \\ \hline p_i & 0{,}2 & 0{,}5 & 0{,}3 \end{array}$
+      antwoord: |-
+        (B): $0{,}2 \cdot 3 = 0{,}3 \cdot 2$, dus in evenwicht
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              kleiner dan 3
+            - |-
+              gelijk aan 3
+            - |-
+              groter dan 3
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De kans op 5 is groter dan de kans op 0, maar 0 ligt verder van 3. Die twee houden elkaar in evenwicht: $0{,}2 \cdot 3 = 0{,}3 \cdot 2$.
+    - opgave: |-
+        $\begin{array}{c|ccc} x_i & 2 & 3 & 10 \\ \hline p_i & 0{,}8 & 0{,}1 & 0{,}1 \end{array}$
+      antwoord: |-
+        (A): $0{,}8 \cdot 1 > 0{,}1 \cdot 7$; $\mu = 2{,}9$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              kleiner dan 3
+            - |-
+              gelijk aan 3
+            - |-
+              groter dan 3
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            10 ligt ver van 3, maar heeft een kleine kans: rechts $0{,}1 \cdot 7 = 0{,}7$, links $0{,}8 \cdot 1 = 0{,}8$.
+
 - id: b3-es1
   soort: bundel
   niveau: 2
@@ -428,6 +774,97 @@
         De vereniging maakt van de 25 euro een kleinere prijs $x$, zodat ze 50 cent per draai verdient. Bepaal $x$.
       antwoord: |-
         $\tfrac{x + 21}{20} = 1{,}5$, dus $x = 9$ euro
+
+- id: b3-es5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Eerlijke spelen
+  tags: [kans, verwachtingswaarde, standaardafwijking, spel]
+  opgave: |-
+    Een roulettewiel heeft 37 even grote vakken: 18 rode, 18 zwarte en 1 groen vak met het getal 0. Je zet 10 euro in. Win je, dan krijg je je inzet terug, en daarbovenop 10 euro als je op \textit{rood} speelde, of 350 euro als je op \textit{één getal} speelde. Verlies je, dan ben je je inzet kwijt. $X$ is je winst in euro.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je speelt op rood. Bereken $\E(X)$, afgerond op de cent.
+      antwoord: |-
+        $10 \cdot \tfrac{18}{37} - 10 \cdot \tfrac{19}{37} = -\tfrac{10}{37} \approx -0{,}27$ euro
+      nakijken: {getal: -0.27, tol: 0.005, eenheid: euro}
+      sectie: 2
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Rood en zwart hebben elk 18 vakken, maar ook bij de groene 0 verlies je: 19 van de 37 vakken zijn niet rood.
+        - antwoord: 4.86
+          uitleg: |-
+            Je vergat het verlies: met kans $\tfrac{19}{37}$ is $X = -10$.
+        - antwoord: 0.27
+          uitleg: |-
+            Dat is wat het casino verwacht te winnen. $X$ is jouw winst, en die is negatief.
+    - opgave: |-
+        Je speelt op het getal 17. Bereken $\E(X)$, afgerond op de cent.
+      antwoord: |-
+        $350 \cdot \tfrac{1}{37} - 10 \cdot \tfrac{36}{37} = -\tfrac{10}{37} \approx -0{,}27$ euro
+      nakijken: {getal: -0.27, tol: 0.005, eenheid: euro}
+      sectie: 2
+      fouten:
+        - antwoord: 9.46
+          uitleg: |-
+            Je vergat het verlies: met kans $\tfrac{36}{37}$ is $X = -10$.
+        - antwoord: 0
+          uitleg: |-
+            Er zijn 37 vakken en geen 36: ook de 0 telt mee.
+    - opgave: |-
+        Op een avond wordt er 4000 keer 10 euro ingezet. Hoeveel winst verwacht het casino? Rond af op de euro.
+      antwoord: |-
+        $4000 \cdot \tfrac{10}{37} \approx 1081$ euro
+      nakijken: {getal: 1081, tol: 1, eenheid: euro}
+      sectie: 2
+      fouten:
+        - antwoord: -1081
+          uitleg: |-
+            Wat de spelers verliezen, is winst voor het casino: het teken keert om.
+    - opgave: |-
+        Bij welke manier van spelen is de standaardafwijking van $X$ het grootst?
+      antwoord: |-
+        (B): $\sigma \approx 58{,}4$ euro tegenover $\approx 10{,}0$ euro bij rood
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              op rood
+            - |-
+              op één getal
+            - |-
+              bij allebei even groot
+      sectie: 3
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De verwachtingswaarden zijn gelijk, de spreiding niet: 350 euro winst ligt veel verder van $\mu$ dan 10 euro.
+    - opgave: |-
+        Welk besluit volgt uit de verwachtingswaarde?
+      antwoord: |-
+        (A): na $n$ keer spelen verwacht je $\tfrac{10}{37}n$ euro verlies
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Hoe vaker je speelt, hoe groter het totale verlies dat je verwacht.
+            - |-
+              Na een reeks verliesbeurten wordt een winstbeurt waarschijnlijker.
+            - |-
+              Je verliest elke keer 27 cent.
+      sectie: 2
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De draaien zijn onafhankelijk: het wiel onthoudt niet wat er eerder viel.
+        - antwoord: 2
+          uitleg: |-
+            27 cent is een gemiddelde op lange termijn. Bij één beurt verlies je 10 euro, of win je.
 
 - id: b3-sd1
   soort: bundel
@@ -577,6 +1014,121 @@
       antwoord: |-
         $B$ geeft altijd minstens 4 euro; $A$ geeft kans op 10 euro, maar ook op niets
 
+- id: b3-sd7
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Standaardafwijking
+  sectie: 3
+  tags: [kans, standaardafwijking, variantie, context]
+  figuur:
+    code: |-
+      $\begin{array}{c|cccc} x_i & 1 & 2 & 4 & 8 \\ \hline p_i & 0{,}4 & 0{,}3 & 0{,}2 & 0{,}1 \end{array}$
+  opgave: |-
+    Een jeugdherberg heeft kamers voor 1, 2, 4 en 8 personen. $X$ is het aantal bedden in de kamer van een willekeurige boeking.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\mu = \E(X)$.
+      antwoord: |-
+        $0{,}4 + 0{,}6 + 0{,}8 + 0{,}8 = 2{,}6$ bedden
+      nakijken: {getal: 2.6}
+      fouten:
+        - antwoord: 3.75
+          uitleg: |-
+            Dat is het gewone gemiddelde van 1, 2, 4 en 8. Weeg elke waarde met haar kans.
+    - opgave: |-
+        Bereken $\E(X^2)$.
+      antwoord: |-
+        $0{,}4 + 1{,}2 + 3{,}2 + 6{,}4 = 11{,}2$
+      nakijken: {getal: 11.2}
+      fouten:
+        - antwoord: 6.76
+          uitleg: |-
+            Dat is $\mu^2$, het kwadraat van het gemiddelde. Neem eerst het kwadraat van elke waarde, en dan het gewogen gemiddelde.
+    - opgave: |-
+        Bereken $\Var(X)$.
+      antwoord: |-
+        $11{,}2 - 2{,}6^2 = 4{,}44$
+      nakijken: {getal: 4.44}
+      fouten:
+        - antwoord: 8.6
+          uitleg: |-
+            Je trok $\mu$ af in plaats van $\mu^2$.
+        - antwoord: 11.2
+          uitleg: |-
+            Dat is $\E(X^2)$. Trek daar nog $\mu^2$ van af.
+    - opgave: |-
+        Bereken $\sigma$, afgerond op twee decimalen.
+      antwoord: |-
+        $\sqrt{4{,}44} \approx 2{,}11$ bedden
+      nakijken: {getal: 2.11, tol: 0.005}
+      fouten:
+        - antwoord: 4.44
+          uitleg: |-
+            Dat is de variantie. De standaardafwijking is haar vierkantswortel.
+        - antwoord: 3.35
+          uitleg: |-
+            Dat is $\sqrt{\E(X^2)}$. Trek eerst $\mu^2$ af, en neem dan de wortel.
+        - antwoord: 19.71
+          uitleg: |-
+            Je nam het kwadraat van de variantie. De standaardafwijking is de vierkantswortel.
+
+- id: b3-sd8
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Standaardafwijking
+  sectie: 3
+  tags: [kans, standaardafwijking, variantie, onbekende]
+  opgave: |-
+    Een toevalsvariabele $X$ heeft de waarden 0, 2 en 5, met $\E(X) = 2$ en $\Var(X) = 4{,}5$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\E(X^2)$.
+      antwoord: |-
+        $\Var(X) + \mu^2 = 4{,}5 + 4 = 8{,}5$
+      nakijken: {getal: 8.5}
+      fouten:
+        - antwoord: 6.5
+          uitleg: |-
+            Je telde $\mu$ op in plaats van $\mu^2$.
+        - antwoord: 0.5
+          uitleg: |-
+            Uit $\Var(X) = \E(X^2) - \mu^2$ volgt $\E(X^2) = \Var(X) + \mu^2$: tel op, trek niet af.
+    - opgave: |-
+        Bepaal de kansen op 0, 2 en 5, in die volgorde.
+      antwoord: |-
+        met $q$ op 2 en $r$ op 5: $2q + 5r = 2$ en $4q + 25r = 8{,}5$, dus $0{,}45$; $0{,}25$; $0{,}3$
+      nakijken: {getallen: [0.45, 0.25, 0.3]}
+    - opgave: |-
+        Kun je de drie kansen ook bepalen als je alleen $\E(X)$ kent, en niet $\Var(X)$?
+      antwoord: |-
+        nee: met som 1 heb je dan twee vergelijkingen voor drie kansen; ook $0{,}3$; $0{,}5$; $0{,}2$ geeft bijvoorbeeld $\E(X) = 2$
+      nakijken: {waar: false}
+    - opgave: |-
+        $Y$ heeft twee waarden, elk met kans $\tfrac12$. Er geldt $\E(Y) = 20$ en $\sigma(Y) = 3$. Bepaal de waarden, de kleinste eerst.
+      antwoord: |-
+        $17$ en $23$: beide waarden liggen op afstand $\sigma$ van $\mu$
+      nakijken: {getallen: [17, 23]}
+      fouten:
+        - antwoord: [18.5, 21.5]
+          uitleg: |-
+            Dan liggen de waarden op 3 van \textit{elkaar}. $\sigma$ is hier de afstand van elke waarde tot $\mu$.
+    - opgave: |-
+        $Z$ is 0 met kans $0{,}8$ en $a$ met kans $0{,}2$, met $a > 0$. De standaardafwijking is 6. Bepaal $a$.
+      antwoord: |-
+        $0{,}2a^2 - (0{,}2a)^2 = 0{,}16a^2 = 36$, dus $a = 15$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 13.42
+          uitleg: |-
+            Je stelde $\E(Z^2) = 0{,}2a^2$ gelijk aan 36. Trek er eerst $\mu^2 = (0{,}2a)^2$ van af.
+        - antwoord: 30
+          uitleg: |-
+            Je stelde $\E(Z) = 0{,}2a$ gelijk aan 6. Gegeven is de standaardafwijking, niet de verwachtingswaarde.
+
 - id: b3-lt1
   soort: bundel
   niveau: 2
@@ -604,6 +1156,60 @@
         Controleer met de kansverdeling $\begin{array}{c|ccc} x_i & 0 & 1 & 2 \\ \hline p_i & 0{,}2 & 0{,}5 & 0{,}3 \end{array}$ dat $Y = 3X - 1$ als verwachtingswaarde $3\mu - 1$ heeft.
       antwoord: |-
         $Y$ neemt $-1$, $2$ en $5$ aan: $\E(Y) = -0{,}2 + 1 + 1{,}5 = 2{,}3 = 3 \cdot 1{,}1 - 1$
+
+- id: b3-lt2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Omrekenen
+  sectie: 3
+  tags: [kans, transformatie, verwachtingswaarde, standaardafwijking, context]
+  opgave: |-
+    Een oude bestelwagen valt per jaar $X$ keer in panne: 0, 1 of 2 keer, met kansen $0{,}7$; $0{,}22$ en $0{,}08$. Zonder abonnement kost een sleepdienst 160 euro per panne. Met een abonnement betaal je 40 euro per jaar, en 50 euro per panne. Gebruik $\E(aX + b) = a\,\E(X) + b$ en $\sigma(aX + b) = |a|\,\sigma(X)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\E(X)$ en $\sigma(X)$. Rond $\sigma(X)$ af op twee decimalen.
+      antwoord: |-
+        $\E(X) = 0{,}38$; $\sigma(X) = \sqrt{0{,}54 - 0{,}38^2} \approx 0{,}63$
+      nakijken: {getallen: [0.38, 0.63], tol: 0.005}
+      fouten:
+        - antwoord: [0.38, 0.40]
+          uitleg: |-
+            $0{,}40$ is de variantie. Neem nog de vierkantswortel.
+        - antwoord: [1, 0.82]
+          uitleg: |-
+            Dat zijn het gewone gemiddelde en de standaardafwijking van 0, 1 en 2, alsof ze even waarschijnlijk zijn. Weeg met de kansen.
+    - opgave: |-
+        Bereken de verwachte kosten per jaar, eerst zonder en dan met abonnement.
+      antwoord: |-
+        $160 \cdot 0{,}38 = 60{,}8$ euro; $50 \cdot 0{,}38 + 40 = 59$ euro
+      nakijken: {getallen: [60.8, 59]}
+      fouten:
+        - antwoord: [60.8, 19]
+          uitleg: |-
+            Je vergat de vaste 40 euro van het abonnement.
+        - antwoord: [160, 90]
+          uitleg: |-
+            Dat zijn de kosten bij precies één panne. Reken met het verwachte aantal pannes.
+    - opgave: |-
+        Bereken de standaardafwijking van die kosten, eerst zonder en dan met abonnement. Rond af op de euro.
+      antwoord: |-
+        $160 \cdot \sigma(X) \approx 101$ euro; $50 \cdot \sigma(X) \approx 31$ euro
+      nakijken: {getallen: [101, 31], tol: 1}
+      fouten:
+        - antwoord: [101, 71]
+          uitleg: |-
+            Een vaste kost verschuift alle bedragen evenveel. De spreiding verandert er niet door: tel 40 niet mee op.
+    - opgave: |-
+        Bij welke prijs per panne zonder abonnement zijn de verwachte kosten zonder en met abonnement gelijk? Rond af op de cent.
+      antwoord: |-
+        $0{,}38a = 59$, dus $a \approx 155{,}26$ euro
+      nakijken: {getal: 155.26, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            Dat klopt voor een jaar met precies één panne. Je verwacht maar $0{,}38$ pannes per jaar.
 
 - id: b3-cu1
   soort: bundel
@@ -747,6 +1353,183 @@
         $1 - F(0) = \tfrac{91}{216} \approx 0{,}421$
       nakijken: {getal: 0.421, tol: 0.005}
 
+- id: b3-cu7
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De cumulatieve verdelingsfunctie
+  sectie: 4
+  tags: [kans, cumulatief, grafiek, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \foreach \naam/\dx/\pa/\pb/\ya/\yb/\yc in {I/0/1/3/.5/.7/1,II/3.2/1/3/.2/.7/1,III/6.4/2/3/.2/.7/1}{
+          \begin{scope}[shift={(\dx,0)},x=.49cm,y=2.4cm]
+            \draw[black!14,very thin] (-.8,0) grid[xstep=1,ystep=.1] (3.8,1);
+            \draw[->,grijs] (-.9,0) -- (4,0) node[right,inner sep=1pt,text=black] {$x$};
+            \draw[->,grijs] (0,0) -- (0,1.15);
+            \foreach \x in {1,2,3}{\node[below] at (\x,0) {\x};}
+            \node[left,inner sep=3.5pt] at (0,\ya) {\pgfmathprintnumber[use comma]{\ya}};
+            \node[left,inner sep=3.5pt] at (0,.7) {0,7};
+            \node[left,inner sep=3.5pt] at (0,1) {1};
+            \draw[accent,very thick] (-.8,0) -- (0,0) (0,\ya) -- (\pa,\ya) (\pa,\yb) -- (\pb,\yb) (\pb,\yc) -- (3.8,\yc);
+            \foreach \x/\y in {0/\ya,\pa/\yb,\pb/\yc}{\fill[accent] (\x,\y) circle (1.6pt);}
+            \foreach \x/\y in {0/0,\pa/\ya,\pb/\yb}{\draw[accent,fill=white] (\x,\y) circle (1.6pt);}
+            \node[font=\small] at (1.7,1.27) {grafiek \naam};
+          \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont drie cumulatieve verdelingsfuncties. Bij welke grafiek hoort het gegeven?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\begin{array}{c|ccc} x_i & 0 & 1 & 3 \\ \hline p_i & 0{,}2 & 0{,}5 & 0{,}3 \end{array}$
+      antwoord: |-
+        (B) grafiek II: sprongen van $0{,}2$; $0{,}5$ en $0{,}3$ bij 0, 1 en 3
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              grafiek I
+            - |-
+              grafiek II
+            - |-
+              grafiek III
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij grafiek I is de sprong bij 0 even groot als $0{,}5$. $P(X = 0) = 0{,}2$ is de sprong bij 0.
+        - antwoord: 2
+          uitleg: |-
+            De sprongen hebben de juiste hoogte, maar de tweede staat bij 2 en niet bij 1.
+    - opgave: |-
+        $P(X = 1) = 0{,}2$
+      antwoord: |-
+        (A) grafiek I: bij 1 springt $F$ van $0{,}5$ naar $0{,}7$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              grafiek I
+            - |-
+              grafiek II
+            - |-
+              grafiek III
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij grafiek III is $F(1) = 0{,}2$, maar bij 1 is er geen sprong: daar is $P(X = 1) = 0$.
+        - antwoord: 1
+          uitleg: |-
+            Bij grafiek II springt $F$ bij 1 van $0{,}2$ naar $0{,}7$: de kans is de hele sprong, $0{,}5$.
+    - opgave: |-
+        $F(1) = 0{,}2$
+      antwoord: |-
+        (C) grafiek III: $F$ blijft $0{,}2$ tot net voor 2
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              grafiek I
+            - |-
+              grafiek II
+            - |-
+              grafiek III
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij 1 geldt het volle bolletje: bij grafiek II is $F(1) = 0{,}7$.
+        - antwoord: 0
+          uitleg: |-
+            Bij grafiek I is $P(X = 1) = 0{,}2$, maar $F(1) = P(X \leqslant 1) = 0{,}7$.
+    - opgave: |-
+        $\E(X)$ is het kleinst van de drie.
+      antwoord: |-
+        (A) grafiek I: de grootste kans op 0; $\mu$ is $1{,}1$; $1{,}4$ en $1{,}9$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              grafiek I
+            - |-
+              grafiek II
+            - |-
+              grafiek III
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Hier ligt $F$ lang laag, maar dat betekent dat er weinig kans zit bij kleine waarden: $\E(X)$ is er het grootst.
+
+- id: b3-cu8
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De cumulatieve verdelingsfunctie
+  sectie: 4
+  tags: [kans, cumulatief, context]
+  figuur:
+    code: |-
+      $\begin{array}{c|ccccc} x & 5 & 10 & 15 & 20 & 25 \\ \hline F(x) & 0{,}15 & 0{,}4 & 0{,}7 & 0{,}9 & 1 \end{array}$
+  opgave: |-
+    In een wassalon laad je een kaart op met 5, 10, 15, 20 of 25 euro. $X$ is het bedrag van een willekeurige oplaadbeurt, en $F$ is de cumulatieve verdelingsfunctie van $X$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $P(X = 15)$.
+      antwoord: |-
+        $F(15) - F(10) = 0{,}3$
+      nakijken: {getal: 0.3}
+      fouten:
+        - antwoord: 0.7
+          uitleg: |-
+            Dat is $F(15) = P(X \leqslant 15)$. Trek $F(10)$ af om alleen 15 over te houden.
+    - opgave: |-
+        Wat is de kans dat iemand minstens 15 euro oplaadt?
+      antwoord: |-
+        $1 - F(10) = 0{,}6$
+      nakijken: {getal: 0.6}
+      fouten:
+        - antwoord: 0.3
+          uitleg: |-
+            Dat is $1 - F(15)$, de kans op \textit{meer dan} 15 euro. Het bedrag 15 hoort er hier bij.
+    - opgave: |-
+        Bereken $P(10 \leqslant X \leqslant 20)$.
+      antwoord: |-
+        $F(20) - F(5) = 0{,}75$
+      nakijken: {getal: 0.75}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is $F(20) - F(10) = P(10 < X \leqslant 20)$. Het bedrag 10 hoort er hier bij: trek $F(5)$ af.
+    - opgave: |-
+        Bereken $F(18)$.
+      antwoord: |-
+        $F(15) = 0{,}7$: tussen 15 en 20 ligt geen waarde van $X$
+      nakijken: {getal: 0.7}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $P(X = 18)$ is 0, maar $F(18)$ is de kans op \textit{hoogstens} 18 euro.
+        - antwoord: 0.82
+          uitleg: |-
+            $F$ stijgt niet geleidelijk van 15 naar 20: de grafiek is een trap, vlak tussen twee waarden.
+    - opgave: |-
+        Bereken het verwachte bedrag per oplaadbeurt.
+      antwoord: |-
+        kansen $0{,}15$; $0{,}25$; $0{,}3$; $0{,}2$; $0{,}1$: $\E(X) = 14{,}25$ euro
+      nakijken: {getal: 14.25, eenheid: euro}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Dat is het gewone gemiddelde van de vijf bedragen. Weeg elk bedrag met zijn kans.
+        - antwoord: 58.25
+          uitleg: |-
+            Je gebruikte de waarden van $F$ als kansen. De kansen zijn de sprongen van $F$.
+
 - id: b3-cx1
   soort: bundel
   niveau: 2
@@ -838,6 +1621,86 @@
         $990 : 3{,}3 = 300$
       nakijken: {getal: 300}
 
+- id: b3-cx6
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [kans, verwachtingswaarde, standaardafwijking, parameter, context]
+  opgave: |-
+    Een vereniging organiseert een rommelmarkt. Op het plein is de winst 2400 euro bij droog weer, en $-600$ euro (verlies) bij regen. In een gehuurde zaal is de winst 1800 euro bij droog weer en 1200 euro bij regen. De kans op regen is $p$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $p = 0{,}2$. Bereken de verwachte winst, eerst op het plein en dan in de zaal.
+      antwoord: |-
+        $1920 - 120 = 1800$ euro; $1440 + 240 = 1680$ euro
+      nakijken: {getallen: [1800, 1680]}
+      sectie: 2
+      fouten:
+        - antwoord: [900, 1500]
+          uitleg: |-
+            Dat zijn de gewone gemiddelden, alsof regen en droog weer even waarschijnlijk zijn. Weeg met $0{,}8$ en $0{,}2$.
+        - antwoord: [0, 1320]
+          uitleg: |-
+            Je wisselde de kansen: $0{,}2$ is de kans op regen, $0{,}8$ de kans op droog weer.
+        - antwoord: [2040, 1680]
+          uitleg: |-
+            Bij regen is er op het plein verlies: tel $0{,}2 \cdot (-600)$ op, niet $0{,}2 \cdot 600$.
+    - opgave: |-
+        Bereken voor $p = 0{,}2$ de standaardafwijking van de winst, eerst op het plein en dan in de zaal.
+      antwoord: |-
+        $\sqrt{600^2 \cdot 0{,}8 + 2400^2 \cdot 0{,}2} = 1200$ euro; $\sqrt{120^2 \cdot 0{,}8 + 480^2 \cdot 0{,}2} = 240$ euro
+      nakijken: {getallen: [1200, 240]}
+      sectie: 3
+      fouten:
+        - antwoord: [1440000, 57600]
+          uitleg: |-
+            Dat zijn de varianties, in euro in het kwadraat. Neem nog de vierkantswortel.
+        - antwoord: [1500, 300]
+          uitleg: |-
+            Dat is de helft van het verschil tussen de twee bedragen. Dat klopt alleen als beide kansen $\tfrac12$ zijn.
+    - opgave: |-
+        Schrijf de verwachte winst op het plein als een formule in $p$.
+      antwoord: |-
+        $2400(1 - p) - 600p = 2400 - 3000p$
+      nakijken: {uitdr: 2400 - 3000*p}
+      sectie: 2
+      fouten:
+        - antwoord: 2400*p - 600*(1 - p)
+          uitleg: |-
+            $p$ is de kans op regen. Bij droog weer, met kans $1 - p$, is de winst 2400 euro.
+        - antwoord: 2400 - 600*p
+          uitleg: |-
+            De winst van 2400 euro is niet zeker: weeg ze met de kans op droog weer, $1 - p$.
+    - opgave: |-
+        Voor welke $p$ is de verwachte winst op beide plaatsen gelijk?
+      antwoord: |-
+        $2400 - 3000p = 1800 - 600p$, dus $p = 0{,}25$
+      nakijken: {getal: 0.25}
+      sectie: 2
+    - opgave: |-
+        Het weerbericht geeft 30~\% kans op regen. Welk advies volgt uit de verwachtingswaarde en de standaardafwijking?
+      antwoord: |-
+        (B): verwacht $1620$ euro in de zaal tegenover $1500$ euro op het plein
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Het plein: de verwachte winst is er groter, maar ook het risico.
+            - |-
+              De zaal: de verwachte winst is er groter, en het risico kleiner.
+            - |-
+              De zaal: de verwachte winst is er kleiner, maar het risico ook.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt alleen als $p$ kleiner is dan $0{,}25$. Hier is $p = 0{,}3$.
+        - antwoord: 2
+          uitleg: |-
+            Bij $p = 0{,}3$ is de verwachte winst in de zaal net groter: 1620 euro tegenover 1500 euro.
+
 - id: b3-zf1
   soort: bundel
   niveau: 2
@@ -910,6 +1773,121 @@
         niet waar: alleen gemiddeld, op lange termijn; één spel kan verlies geven
       nakijken: {waar: false}
 
+- id: b3-wn2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [kans, verwachtingswaarde, variantie, cumulatief, meerkeuze]
+  opgave: |-
+    $X$ is een discrete toevalsvariabele met verwachtingswaarde $\mu$. Klopt de uitspraak altijd, soms of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\mu$ is een van de waarden van $X$.
+      antwoord: |-
+        (B) soms: niet bij de ogen van een dobbelsteen ($\mu = 3{,}5$), wel bij de som van twee dobbelstenen ($\mu = 7$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij het aantal ogen van een dobbelsteen is $\mu = 3{,}5$, en dat kun je niet gooien.
+        - antwoord: 2
+          uitleg: |-
+            Bij de som van twee dobbelstenen is $\mu = 7$, en 7 is een mogelijke som.
+    - opgave: |-
+        Zijn alle waarden van $X$ minstens 5, dan is $\mu \geqslant 5$.
+      antwoord: |-
+        (A) altijd: $\mu = \sum x_i p_i \geqslant \sum 5p_i = 5$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $\mu$ is een gewogen gemiddelde van de waarden, met kansen die samen 1 zijn. Dat ligt nooit onder de kleinste waarde.
+    - opgave: |-
+        $\E(X^2) < \mu^2$
+      antwoord: |-
+        (C) nooit: het verschil $\E(X^2) - \mu^2$ is de variantie, en die is minstens 0
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan was $\Var(X) = \E(X^2) - \mu^2$ negatief. Dat kan niet: het is een som van kwadraten maal kansen.
+    - opgave: |-
+        $\Var(X) > \sigma$
+      antwoord: |-
+        (B) soms: wel als $\sigma > 1$, niet als $\sigma \leqslant 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 3
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Is $\sigma = 0{,}5$, dan is $\Var(X) = 0{,}25$: het kwadraat van een getal tussen 0 en 1 is kleiner dan dat getal.
+        - antwoord: 2
+          uitleg: |-
+            Is $\sigma = 2$, dan is $\Var(X) = 4$.
+    - opgave: |-
+        $F(3) = P(X < 3)$
+      antwoord: |-
+        (B) soms: alleen als $P(X = 3) = 0$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $F(3) = P(X \leqslant 3)$. Heeft 3 een positieve kans, dan is $F(3)$ groter dan $P(X < 3)$.
+        - antwoord: 2
+          uitleg: |-
+            Als 3 geen waarde van $X$ is, dan is $P(X = 3) = 0$, en zijn de twee kansen gelijk.
+
 - id: b3-bw1
   soort: bundel
   niveau: 3
@@ -932,6 +1910,75 @@
         $\Var(X) = 0$ alleen als $X$ met kans 1 dezelfde waarde aanneemt.
       antwoord: |-
         elke term $(x_i - \mu)^2 p_i$ is minstens 0; de som is alleen 0 als elke waarde met een positieve kans gelijk is aan $\mu$
+
+- id: b3-bw2
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  tags: [kans, bewijs, verwachtingswaarde, cumulatief]
+  opgave: |-
+    $X$ heeft de waarden 0, 1, 2 en 3. $S$ is de som van $P(X \geqslant 1)$, $P(X \geqslant 2)$ en $P(X \geqslant 3)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De kansen op 0, 1, 2 en 3 zijn $0{,}1$; $0{,}4$; $0{,}3$ en $0{,}2$. Bereken $S$, en vergelijk met $\E(X)$.
+      antwoord: |-
+        $S = 0{,}9 + 0{,}5 + 0{,}2 = 1{,}6$, en ook $\E(X) = 0{,}4 + 0{,}6 + 0{,}6 = 1{,}6$
+      nakijken: {getal: 1.6}
+      fouten:
+        - antwoord: 0.9
+          uitleg: |-
+            Je telde $P(X = 1)$, $P(X = 2)$ en $P(X = 3)$ op. In $S$ staat drie keer \textit{minstens}.
+    - opgave: |-
+        Toon aan dat $S = \E(X)$ voor alle kansen $p_0$, $p_1$, $p_2$ en $p_3$.
+      antwoord: |-
+        $S = (p_1 + p_2 + p_3) + (p_2 + p_3) + p_3 = p_1 + 2p_2 + 3p_3 = 0 \cdot p_0 + p_1 + 2p_2 + 3p_3 = \E(X)$
+    - opgave: |-
+        Welke formule geeft $\E(X)$ met de cumulatieve verdelingsfunctie $F$?
+      antwoord: |-
+        (B): $P(X \geqslant k) = 1 - F(k - 1)$ voor $k = 1, 2, 3$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $F(1) + F(2) + F(3)$
+            - |-
+              $3 - F(0) - F(1) - F(2)$
+            - |-
+              $3 - F(1) - F(2) - F(3)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $F(k)$ is de kans op \textit{hoogstens} $k$, niet op minstens $k$.
+        - antwoord: 2
+          uitleg: |-
+            $1 - F(k)$ is de kans op \textit{meer dan} $k$. Voor minstens $k$ heb je $1 - F(k - 1)$ nodig.
+    - opgave: |-
+        Je gooit drie dobbelstenen. $Y$ is het kleinste getal. Bereken $P(Y \geqslant 4)$.
+      antwoord: |-
+        alle drie minstens 4: $\bigl(\tfrac12\bigr)^3 = 0{,}125$
+      nakijken: {getal: 0.125}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is de kans dat \textit{één} dobbelsteen minstens 4 toont. Het kleinste getal is alleen minstens 4 als ze dat alle drie doen.
+        - antwoord: 0.875
+          uitleg: |-
+            Dat is de kans dat minstens één dobbelsteen 4 of meer toont: dan is het \textit{grootste} getal minstens 4.
+    - opgave: |-
+        Ook voor $Y$ is $\E(Y) = P(Y \geqslant 1) + P(Y \geqslant 2) + \cdots + P(Y \geqslant 6)$. Bereken $\E(Y)$, afgerond op twee decimalen.
+      antwoord: |-
+        $\tfrac{6^3 + 5^3 + 4^3 + 3^3 + 2^3 + 1^3}{6^3} = \tfrac{441}{216} \approx 2{,}04$
+      nakijken: {getal: 2.04, tol: 0.005}
+      fouten:
+        - antwoord: 1.04
+          uitleg: |-
+            Je vergat de eerste term: $P(Y \geqslant 1) = 1$.
+        - antwoord: 3.5
+          uitleg: |-
+            Dat is de verwachtingswaarde van één dobbelsteen. Het kleinste van drie getallen is gemiddeld kleiner.
 
 - id: b3-dk1
   soort: bundel
@@ -993,6 +2040,109 @@
       antwoord: |-
         $\tfrac{1 + 8 + 27}{14} = \tfrac{18}{7} \approx 2{,}57$
       nakijken: {getal: 2.57, tol: 0.01}
+
+- id: b3-dk7
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [kans, verwachtingswaarde, parameter, denkopgave]
+  opgave: |-
+    In een computerspel kraak je kluizen. Een kluis lukt met kans $p$, los van de vorige, en levert 100 munten op. Na elke kluis mag je stoppen. Mislukt er een, dan is het spel gedaan en verlies je al je munten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $p = 0{,}8$. Je hebt 200 munten, probeert nog precies één kluis en stopt dan. Hoeveel munten verwacht je dan te hebben?
+      antwoord: |-
+        $0{,}8 \cdot 300 = 240$ munten: meer dan 200, dus proberen is gemiddeld beter
+      nakijken: {getal: 240}
+      fouten:
+        - antwoord: 280
+          uitleg: |-
+            Bij een mislukking verlies je ook de 200 munten die je al had: die zijn niet zeker.
+        - antwoord: 80
+          uitleg: |-
+            Dat zijn alleen de munten van de nieuwe kluis. Lukt hij, dan heb je er 300.
+    - opgave: |-
+        Je hebt $k$ kluizen gekraakt en probeert nog precies één kluis. Schrijf het verwachte aantal munten als een formule in $p$ en $k$.
+      antwoord: |-
+        $100p(k + 1)$
+      nakijken: {uitdr: 100*p*(k + 1)}
+      fouten:
+        - antwoord: 100*k + 100*p
+          uitleg: |-
+            De $100k$ munten die je hebt, zijn niet zeker: bij een mislukking ben je ze kwijt.
+        - antwoord: 100*p*k
+          uitleg: |-
+            Lukt de kluis, dan heb je er 100 munten bij: samen $100(k + 1)$.
+    - opgave: |-
+        Neem $p = 0{,}8$. Voor welke $k$ is nog één kluis proberen gemiddeld even goed als stoppen?
+      antwoord: |-
+        $80(k + 1) = 100k$, dus $k = 4$; met minder kluizen ga je beter door, met meer stop je beter
+      nakijken: {getal: 4}
+    - opgave: |-
+        Neem $p = 0{,}8$. Je beslist vooraf om te stoppen na 4 gekraakte kluizen. Hoeveel munten verwacht je? Rond af op een geheel getal.
+      antwoord: |-
+        $400 \cdot 0{,}8^4 \approx 164$ munten
+      nakijken: {getal: 164, tol: 0.5}
+      fouten:
+        - antwoord: 320
+          uitleg: |-
+            Dat is $400 \cdot 0{,}8$. Alle vier de kluizen moeten lukken: de kans is $0{,}8^4$.
+    - opgave: |-
+        Toon aan: vooraf kiezen voor $n + 1$ kluizen geeft een grotere verwachting dan $n$ kluizen als $n < \frac{p}{1 - p}$ (met $0 < p < 1$).
+      antwoord: |-
+        $100(n + 1)p^{n + 1} > 100np^n$ als $(n + 1)p > n$ (deel door $100p^n > 0$), dus als $p > n(1 - p)$, dus als $n < \tfrac{p}{1 - p}$
+
+- id: b3-dk8
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [kans, standaardafwijking, bewijs, denkopgave]
+  opgave: |-
+    $X$ heeft de waarden $-6$, 0 en 6, met kansen $\tfrac18$, $\tfrac34$ en $\tfrac18$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\sigma$.
+      antwoord: |-
+        $\mu = 0$ en $\Var(X) = 36 \cdot \tfrac18 + 36 \cdot \tfrac18 = 9$, dus $\sigma = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Dat is de variantie. Neem nog de vierkantswortel.
+    - opgave: |-
+        Bereken de kans dat $X$ minstens $2\sigma$ van $\mu$ ligt.
+      antwoord: |-
+        $P(X = -6) + P(X = 6) = 0{,}25$
+      nakijken: {getal: 0.25}
+      fouten:
+        - antwoord: 0.125
+          uitleg: |-
+            Tel beide kanten: $-6$ en 6 liggen allebei op $2\sigma$ van $\mu$.
+        - antwoord: 0
+          uitleg: |-
+            $-6$ en 6 liggen op precies $2\sigma = 6$ van $\mu$, en dat telt mee bij \textit{minstens}.
+    - opgave: |-
+        Toon aan dat die kans voor geen enkele discrete toevalsvariabele met $\sigma > 0$ groter is dan $\tfrac14$.
+      antwoord: |-
+        noem die kans $q$. In $\sigma^2 = \sum (x_i - \mu)^2 p_i$ is geen enkele term negatief, en voor de waarden op minstens $2\sigma$ is $(x_i - \mu)^2 \geqslant 4\sigma^2$. Dus $\sigma^2 \geqslant 4\sigma^2 \cdot q$, en $q \leqslant \tfrac14$
+    - opgave: |-
+        Van een toevalsvariabele $Y$ weet je alleen dat $\mu = 50$ en $\sigma = 4$. Hoe groot kan de kans dat $Y \leqslant 38$ of $Y \geqslant 62$ hoogstens zijn? Geef een breuk, of rond af op drie decimalen.
+      antwoord: |-
+        minstens $3\sigma$ van $\mu$: met dezelfde redenering is $q \leqslant \tfrac19 \approx 0{,}111$
+      nakijken: {getal: 0.111, tol: 0.001}
+      fouten:
+        - antwoord: 0.333
+          uitleg: |-
+            De afwijkingen staan in het kwadraat: $\sigma^2 \geqslant (3\sigma)^2 \cdot q = 9\sigma^2 \cdot q$.
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is de grens voor $2\sigma$. Hier liggen 38 en 62 op $12 = 3\sigma$ van 50.
 
 - id: b3-cu5
   soort: bundel
