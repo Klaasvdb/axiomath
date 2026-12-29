@@ -254,9 +254,55 @@ Beslist op 24 dec 2026. Het materiaal laat leerlingen later terughalen wat ze le
 - **Afbouwbladen:** een volledig voorbeeld, dan half ingevuld, dan zelf.
 - **Toetsen in twee gelijkwaardige reeksen**, met verbetersleutel en foutenanalyse. Te beslissen door het team: waar ze staan, want leerlingen mogen ze niet kunnen vinden.
 
+## Kleine vragen voor het team (uit de pull requests van 24 en 25 dec 2026)
+
+Korte beslissingen, met tussen haakjes de pull request waar de uitleg staat. Antwoord met een reactie bij dit punt, met het nummer erbij.
+
+**Online oefenen**
+
+1. Eerstegraadsvergelijkingen: de zin "Een term die van lid verandert, krijgt het tegengestelde teken" komt 94 keer terug. Laten, of meer afwisseling? (#63)
+2. Geven twee denkfouten hetzelfde getal, dan vraagt de uitleg om twee of drie dingen na te kijken (15 keer). Duidelijk genoeg voor een leerling van 15? (#63)
+3. Lineaire regressie: bij "Met hoeveel euro daalt de huur?" weigert de site een negatief getal, met uitleg. Zo laten? (#62)
+4. Kansrekenen: bij 72 deelvragen is het antwoord alleen een breuk met een grote noemer, zoals 171/200. Het kommagetal erbij zetten? (#68)
+
+**Contexten**
+
+5. Lineaire regressie: de huur van een kot (345 tot 480 euro) is laag; gemiddeld was dat 490 euro in 2023-2024. Verhogen? (#62)
+6. Driehoeksmeting, praktijkopdracht van pakket 6: het podium volgt de regels voor gebouwen, zonder leuning, rand en tussenstuk. Goed zo? (#67)
+7. Driehoeksmeting, `h1-t7`: de ladder staat onder 67°, terwijl hoofdstuk 2 75° aanraadt. Met een ladder van 2,50 m en de voet op 0,70 m is het 74°. Veranderen? (#67)
+8. Driehoeksmeting, `h2-o44` (pakket 7): een M10-bout heeft sleutelwijdte 17 mm (DIN 933) of 16 mm (ISO 4017). Welke gebruiken de leerlingen? (#67)
+9. Exponentiële functies, `b2-ctx3`: een schuld groeit met 1,5 % per maand, dus 19,6 % per jaar, boven het wettelijke maximum van 15,50 %. Verlagen? (#69)
+10. Exponentiële functies, `h1-o18`: 80 mg van een radioactieve stof met een halveringstijd van 6 uur is onrealistisch veel. In MBq zetten, zoals `h1-o47`? (#69)
+11. Logaritmen, het probleem van hoofdstuk 2: "minstens 100 mg in het bloed" moet "in het lichaam" zijn, of een concentratie. Aanpassen? (#69)
+
+**Opmaak**
+
+12. Afgeleiden: in pakket 1 (p. 20) en 2 (p. 43) blijft nu 24 % van de bladzijde wit, zodat de schetsen bij hun inleiding staan. Goed zo, of 15 % wit met de titel onderaan? (#64)
+
+**Fysica en tekeningen**
+
+13. De afleesfout is een heel schaaldeel; veel scholen nemen de helft. En het boek zegt *meetfout*, niet *meetonzekerheid*. Akkoord? (#70)
+14. Een contactoppervlak en een gemeten lengte zijn allebei blauw. Te veel? (#70)
+15. *Halfschaduw* (niet *bijschaduw*) en *verlicht voorwerp* (niet *donker lichaam*). Goed zo? (#70)
+16. De lichtsnelheid staat in geen van beide leerplannen. Houden? (#70)
+17. De voorkanten van Meten en bewegen, Druk en drijven en Licht zijn voorlopig. Welke worden het? (#70)
+18. In de handboeken wiskunde staat een pijl boven de letter van een vector, in de tekeningen van fysica niet. Zo laten? (#65)
+19. Een component is een volle blauwe pijl; op een grijze kopie zie je alleen aan de letter dat het geen kracht is. Gestreept maken? (#65)
+
+**Voor een vakleerkracht, geen bron gevonden:** rugsteun van 80 cm en doek van 9,50 euro per m² (#67); chloor in een zwembad (4 % per dag), waarde van een koelwagen (15 % per jaar), verdoving bij de tandarts, onkruidzaden en zuurdesem (#69).
+
+**Klein werk, geen beslissing nodig**
+
+- Online staat bij 30 vragen letterlijk `15\,%`: `Website/maak-site.py` zet `\,` buiten een formule niet om (#63).
+- Reële getallen, `b3-vgl` 1, 2, 4, 5 en 6: het foute antwoord is één getal, maar er worden er twee gevraagd, dus die uitleg verschijnt nooit (#63).
+- `Website/leerkrachten/studiemateriaal.py`: de nieuwe hoofdstukken fysica toevoegen (#70).
+- `Fysica/README.md`: bovenaan de nieuwe hoofdstukken noemen (#70).
+
 ## Fysica
 
 Beslist op 24 dec 2026: handboeken fysica zoals die van wiskunde, met dezelfde opmaak, bank en site, in een eigen map `Fysica/`. Veel eigen tekeningen: zachte, ingekleurde lijntekeningen die deels echt lijken, maar vooral getekend. Volgorde: leerplannen en indeling, ontwerpregels en tekenstijl, één proefhoofdstuk, nalezen door een leerkracht fysica. Pas daarna taakjes per hoofdstuk.
+
+Beslist op 25 dec 2026: de tekenstijl van `Ontwerp/tekenstijl/` is goedgekeurd, ook voor chemie. De zwaartekracht heet overal $F_z$, ook in de handboeken wiskunde (Vectoren).
 
 ## Chemie
 

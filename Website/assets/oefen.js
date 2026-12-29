@@ -169,7 +169,8 @@
   function lees(ruw, { letters = [], eenheid = '', leerling = false } = {}) {
     const s = normaliseer(ruw, eenheid, leerling);
     if (!s) throw new Onleesbaar('');
-    return { f: ontleed(tokens(s, letters, leerling)), decimaal: /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s) };
+    const cijfers = /^[-+]?\d*\.(\d+)$/.exec(s);  // zoveel cijfers na de komma, in een gewoon kommagetal
+    return { f: ontleed(tokens(s, letters, leerling)), decimaal: /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s), cijfers: cijfers ? cijfers[1].length : 0 };
   }
 
   function leesGetal(ruw, eenheid = '') {
@@ -208,6 +209,13 @@
   const uitBank = (tekst, letters) => (BANK[tekst + '|' + letters.join(' ')] ??= lees(tekst, { letters }).f);
 
   const EXACT = 'Klopt, maar geef ook de exacte waarde.';
+  /* Is w de juiste waarde, maar afgerond op minder cijfers dan gevraagd? Dan is het geen denkfout: de leerling krijgt een
+     melding en verliest geen poging. Alleen voor een getypt kommagetal, dus 0,86 bij 0,855, maar niet 1 bij 0,855. */
+  const isAfgerond = (w, cijfers, waarde) => cijfers > 0 && w !== 0 && w * waarde > 0
+    && Math.abs(Math.floor(Math.abs(waarde) * 10 ** cijfers + .5 + 1e-7) / 10 ** cijfers - Math.abs(w)) < 1e-9;
+  const eindig = w => Math.abs(w * 1e4 - Math.round(w * 1e4)) < 1e-7;  // hoogstens vier cijfers na de komma: die kan je uitschrijven
+  const meldAfgerond = velden => velden.every(v => eindig(v.waarde)) ? 'Bijna: je hebt te veel afgerond. Geef alle decimalen.'
+    : 'Bijna: je hebt te veel afgerond. Geef meer decimalen, of de exacte waarde met een breuk of een wortel, zoals 5/3 of 2√3.';
   /* Eén getalveld: { waarde, tol, eenheid, exact }. exact: het antwoord is exact (met π, een breuk of een wortel) en
      waarde is afgerond (tol > 0); een decimaal getal binnen tol is dan goed, met een opmerking. */
   function beoordeel(veld, ruw) {
@@ -217,7 +225,7 @@
     if (!isFinite(w)) return { staat: 'onleesbaar' };
     const tol = veld.tol ?? 1e-6, d = Math.abs(w - veld.waarde);
     const decimaal = veld.exact && gelezen.decimaal;
-    if (d > tol + 1e-9 * Math.max(1, Math.abs(veld.waarde))) return { staat: 'fout', w };
+    if (d > tol + 1e-9 * Math.max(1, Math.abs(veld.waarde))) return { staat: 'fout', w, cijfers: gelezen.cijfers };
     return decimaal && tol > 0 ? { staat: 'goed', opmerking: EXACT, w } : { staat: 'goed', w };
   }
 
@@ -237,7 +245,7 @@
 
   const VORM = { ontbonden: 'ontbonden', uitgewerkt: 'uitgewerkt', product: 'als product', topvorm: 'in de topvorm' };
   /* Kijkt een antwoord na (zonder de pagina): ctrl is de controle uit oefeningen.js, invoer de getypte teksten.
-     Geeft { staat: goed | fout | onleesbaar, velden: de staat per veld, opmerking, uitleg (bij een gekende fout), reden }. */
+     Geeft { staat: goed | fout | afgerond | onleesbaar, velden: de staat per veld, opmerking, uitleg (bij een gekende fout), reden }. */
   function kijkNa(ctrl, invoer) {
     if (ctrl.uitdr != null) {
       const letters = ctrl.letters || [];
@@ -270,6 +278,17 @@
       const velden = lijst.map((w, i) => ({ waarde: w, tol: Math.max(ctrl.velden[i].tol ?? 0, 1e-4 * Math.max(1, Math.abs(w))) }));
       return ctrl.vrij ? koppel(waarden, velden).every(j => j >= 0) : velden.every((v, i) => koppel([waarden[i]], [v])[0] === 0);
     });
+    if (!fout) {  // is elk veld dat niet goed is, de afgeronde waarde van zijn veld (bij vrij: van een veld dat nog open is)?
+      const open = ctrl.vrij ? (bij => ctrl.velden.filter((_, j) => !bij.includes(j)))(koppel(waarden, ctrl.velden)) : null, te = [];
+      const rond = staten.map((s, i) => {
+        if (s === 'goed') return s;
+        const over = open || [ctrl.velden[i]], j = over.findIndex(v => isAfgerond(waarden[i], uitslagen[i].cijfers, v.waarde));
+        if (j < 0) return 'fout';
+        te.push(...over.splice(j, 1));
+        return 'afgerond';
+      });
+      if (!rond.includes('fout')) return { ...uit, velden: rond, staat: 'afgerond', reden: meldAfgerond(te) };
+    }
     return { ...uit, staat: 'fout', uitleg: fout && fout.uitleg };
   }
 
@@ -278,7 +297,25 @@
     const fout = (ctrl.fouten || []).find(f => f.antwoord === k);
     return k === ctrl.juist ? { staat: 'goed' } : { staat: 'fout', uitleg: fout && fout.uitleg };
   }
-  Object.assign(AX, { leesGetal, lees, zelfde, beoordeel, kijkNa, kijkKeuze, Onleesbaar });
+  /* Knopjes voor tekens die niet op elk toetsenbord staan. Ze typen in het veld dat het laatst gekozen was. */
+  const TEKENS = [['√', '√()', 'wortel'], ['a/b', '/', 'breukstreep'], ['xⁿ', '^', 'macht'], ['π', 'π', 'pi']];
+  function tekenbalk(invoer) {
+    const b = document.createElement('div');
+    b.className = 'tekens'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Tekens invoegen');
+    b.innerHTML = TEKENS.map(([t, , naam], i) => `<button type="button" data-t="${i}" aria-label="${naam}">${t}</button>`).join('');
+    let veld = invoer[0];
+    invoer.forEach(x => x.addEventListener('focus', () => { veld = x; }));
+    b.addEventListener('pointerdown', e => e.preventDefault());  // het veld houdt de focus, dus het toetsenbord van een gsm blijft open
+    $$('button', b).forEach(k => k.addEventListener('click', () => {
+      if (veld.readOnly) return;
+      const [, t] = TEKENS[+k.dataset.t], a = veld.selectionStart, z = veld.selectionEnd, keuze = veld.value.slice(a, z), wortel = t === '√()';
+      veld.focus();
+      veld.setRangeText(wortel ? `√(${keuze})` : t, a, z, 'end');
+      if (wortel && !keuze) veld.setSelectionRange(a + 2, a + 2);  // tussen de haakjes
+    }));
+    return b;
+  }
+  Object.assign(AX, { leesGetal, lees, zelfde, beoordeel, kijkNa, kijkKeuze, tekenbalk, Onleesbaar });
 
   function schud(e) {
     if (rust()) return;
@@ -311,7 +348,7 @@
 
   /* --- antwoordvelden ----------------------------------------------------------------------- */
   let teller = 0;
-  const TYP = { getal: 'Typ bijvoorbeeld 4,5 of 9pi/2 of 3/4.', uitdr: 'Typ bijvoorbeeld 2x e^(x^2) of sin(3x)/x.' };
+  const TYP = { getal: 'Typ bijvoorbeeld 4,5 of 3/4 of 2√3 of 9π/2.', uitdr: 'Typ bijvoorbeeld 2x e^(x^2) of sin(3x)/x.' };
   /* Bouwt invulvelden of keuzeknoppen. op(uitslag) krijgt 'goed' of 'fout'. */
   function controleBlok(ctrl, op) {
     const b = document.createElement('div');
@@ -345,6 +382,7 @@
     const vrij = ctrl.vrij ? '<p class="ctrl-hint">De volgorde maakt niet uit.</p>' : '';
     b.innerHTML = `${vrij}<form class="invul" novalidate>${html}<button class="knop" type="submit">Controleer</button></form><p class="ctrl-bericht" role="status" hidden></p>`;
     const invoer = $$('input', b), bericht = $('.ctrl-bericht', b);
+    bericht.before(tekenbalk(invoer));
     $('form', b).addEventListener('submit', e => {
       e.preventDefault();
       const u = kijkNa(ctrl, invoer.map(x => x.value));
@@ -360,7 +398,7 @@
         bericht.textContent = u.opmerking || 'Juist.';
         spat($('.invul', b), 8);
         op('goed');
-      } else if (u.staat === 'onleesbaar') {
+      } else if (u.staat === 'onleesbaar' || u.staat === 'afgerond') {
         Geluid.tik(.2);
         meldIn(bericht, '');
         bericht.textContent = u.reden && u.reden !== LEES ? u.reden : `${LEES} ${TYP[soort]}`;

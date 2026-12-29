@@ -210,6 +210,20 @@ for (const [t, staat] of [['1/(x ln 10)', 'goed'], ['1/(x*log(10))', 'fout']]) {
   if (u.staat !== staat) fout('log/ln:', t, u.staat, 'in plaats van', staat); else telOp('log/ln: leerling tegen bank');
 }
 
+/* te veel afgerond: een melding, geen fout; een exact antwoord met een wortel of een breuk is goed */
+const veld = (...w) => ({ velden: w.map(x => ({ waarde: x, tol: 0 })) });
+for (const [c, invoer, staat] of [
+  [veld(0.855), ['0,86'], 'afgerond'], [veld(0.855), ['0,9'], 'afgerond'], [veld(0.855), ['0,85'], 'fout'], [veld(0.855), ['1'], 'fout'],
+  [veld(0.855), ['0,855'], 'goed'], [veld(0.855), ['171/200'], 'goed'], [veld(-2.375), ['-2,38'], 'afgerond'], [veld(-2.375), ['2,38'], 'fout'],
+  [veld(12), ['12,5'], 'fout'], [veld(0.04), ['0,0'], 'fout'], [veld(Math.sqrt(12)), ['3,46'], 'afgerond'], [veld(Math.sqrt(12)), ['√12'], 'goed'],
+  [veld(Math.sqrt(12)), ['2√(3)'], 'goed'], [veld(5 / 3), ['1,67'], 'afgerond'], [veld(0.855, 2), ['0,86', '2'], 'afgerond'], [veld(0.855, 2), ['0,86', '3'], 'fout'],
+  [{ ...veld(0.855, 2), vrij: true }, ['2', '0,86'], 'afgerond'], [{ ...veld(0.855, 0.125), vrij: true }, ['0,13', '0,13'], 'fout'],
+  [{ ...veld(0.855), fouten: [{ antwoord: 0.86, uitleg: 'eigen uitleg' }] }, ['0,86'], 'fout'],
+]) {
+  const u = AX.kijkNa(c, invoer);
+  if (u.staat !== staat || (staat === 'afgerond' && !u.reden)) fout('afgerond:', JSON.stringify(invoer), u.staat, 'in plaats van', staat); else telOp('afgerond en exact');
+}
+
 console.log(JSON.stringify({ tel, fouten, letOp }));
 """
 

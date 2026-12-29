@@ -34,6 +34,7 @@
   }
 
   function reeks(sleutels) {
+    app.onchange = null;  // de vinkjes van het startscherm
     const lijst = kies(sleutels), eerste = lijst.length, staat = lijst.map(() => '');
     let i = 0;
     const volgende = () => { i++; if (i < lijst.length) toon(); else einde(sleutels, staat.slice(0, eerste), lijst.length - eerste, staat.slice(eerste).filter(s => s === 'goed').length); };
@@ -50,6 +51,7 @@
         <div class="melding" role="status" hidden></div>
         <div class="acties">${c.keuze ? '' : '<button class="knop" type="submit">Controleer</button>'}<button type="button" class="knop" id="verder" hidden>${i + 1 < lijst.length ? 'Volgende vraag' : 'Naar het overzicht'}</button><button type="button" class="knop-tekst" id="stop">Stop</button></div></form></article>`;
       const m = $('.melding', app), verder = $('#verder'), controleer = $('[type=submit]', app), invoer = $$('input', app);
+      if (!c.keuze) $('.velden', app).after(AX.tekenbalk(invoer));
       const meld = (soort, tekst) => { m.hidden = false; m.className = 'melding ' + soort; m.innerHTML = tekst; };
       const oplossing = () => `<div class="oplossing"><b>Antwoord</b> ${wiskunde(v.a)}${v.u ? `<details><summary>Uitwerking</summary>${wiskunde(v.u)}</details>` : ''}</div>`;
       function klaar(goed) {
@@ -62,7 +64,8 @@
         verder.hidden = false; verder.focus({ preventScroll: true });
       }
       function verwerk(u) {
-        if (u.staat === 'onleesbaar') return meld('let', c.uitdr != null ? 'Dat kan ik niet lezen. Typ bijvoorbeeld 2x + 3 of -x/2.' : 'Dat kan ik niet lezen. Typ een getal, bijvoorbeeld 4,5 of 3/4.');
+        if (u.staat === 'onleesbaar') return meld('let', c.uitdr != null ? 'Dat kan ik niet lezen. Typ bijvoorbeeld 2x + 3 of -x/2.' : 'Dat kan ik niet lezen. Typ een getal, bijvoorbeeld 4,5 of 3/4 of 2√3.');
+        if (u.staat === 'afgerond') return meld('let', u.reden);  // geen denkfout, dus geen poging kwijt
         if (u.staat === 'goed') { meld('goed', `<b>Juist.</b> ${u.opmerking && u.opmerking !== 'Juist.' ? u.opmerking : ''}`); return klaar(true); }
         const tip = u.uitleg ? wiskunde(u.uitleg) : '';
         if (pogingen === 0 && !(c.keuze && c.keuze.length === 2)) {

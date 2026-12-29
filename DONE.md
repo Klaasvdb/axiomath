@@ -5,6 +5,8 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 ## 25 dec 2026
 
 - **Eigen apps voor fysica en chemie:** [axiomath.be/fysica](https://axiomath.be/fysica) en [axiomath.be/chemie](https://axiomath.be/chemie), online sinds 25 dec 2026. Een nieuw menu (leerplannen, graad, finaliteit, richting) met alle richtingen, de vijf boeken die er al zijn en hun proeven online. Zelfde server, accounts, lezer en feedback als wiskunde; zie *Fysica en chemie: eigen apps* in `Website/leerkrachten/README.md`. De indeling staat in `Fysica/indeling.yaml` en `Chemie/indeling.yaml`. Wat nog open is, staat als taakje in `taken.yaml`.
+- **Online antwoorden: te veel afgerond is geen fout meer, en knopjes voor √, breuk, macht en π** (beslist op 25 dec 2026, na #68): wie 0,86 typt bij 0,855, krijgt "Geef alle decimalen" en verliest geen poging. Kan je het getal niet uitschrijven, zoals 5/3 of √12, dan vraagt de melding meer decimalen of de exacte waarde. Een wortel of een breuk typen werkte al; nu staat het ook bij het veld. In `Website/assets/oefen.js`, met controles in `Website/test-nakijken.py`
+- **De zwaartekracht heet $F_z$** in Vectoren (2de graad pakket 7, 3de graad D/A) en in het formularium van het 4de jaar, zoals in fysica. Waar het woord *gewicht* zonder symbool staat, bleef het staan
 
 ## 24 dec 2026
 
