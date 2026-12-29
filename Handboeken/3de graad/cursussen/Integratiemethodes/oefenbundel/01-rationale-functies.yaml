@@ -64,6 +64,69 @@
       antwoord: |-
         $\tfrac32 x^2 + x + \tfrac12\ln|2x - 1| + C$
 
+- id: b1-asym
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eerst delen
+  sectie: 1
+  tags: [rationale functie, euclidische deling, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.55cm,y=.32cm,font=\scriptsize]
+        \gebiedtussen{3}{4}{\x-1+4/(\x-2)}{\x-1}
+        \roosterleeg{-2}{1}{7}{-6}{2}{8}
+        \draw[grijs,dashed] (2,-6) -- (2,8) (-2,-3) -- (7,6);
+        \kromme{-2}{1.372}{\x-1+4/(\x-2)}
+        \kromme{2.628}{7}{\x-1+4/(\x-2)}
+        \node[below left,inner sep=1.5pt] at (2,0) {2};
+        \foreach \t in {4,6} \node[below,inner sep=1.5pt] at (\t,0) {\t};
+        \foreach \t in {2,4,6} \node[left,inner sep=1.5pt] at (0,\t) {\t};
+        \stip[above]{4}{5}{$P$}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een rationale functie, met haar asymptoten. De deling geeft
+    \[ f(x) = \frac{A(x)}{x - 2} = Q(x) + \frac{r}{x - 2} \]
+    met $Q(x)$ een veelterm en $r$ een getal. De schuine asymptoot gaat door $(1, 0)$ en $(3, 2)$, en $P(4, 5)$ ligt op de grafiek.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het quotiënt $Q(x)$.
+      antwoord: |-
+        $Q(x) = x - 1$: voor grote $x$ is $\tfrac{r}{x - 2}$ bijna 0, dus $y = Q(x)$ is de schuine asymptoot
+      nakijken: {uitdr: x - 1}
+      fouten:
+        - antwoord: x + 1
+          uitleg: |-
+            De rechte snijdt de $y$-as in $-1$. Controleer met het punt $(1, 0)$.
+    - opgave: |-
+        Bepaal de rest $r$.
+      antwoord: |-
+        in $x = 4$ is $5 = 3 + \tfrac r2$, dus $r = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de afstand van $P$ tot de asymptoot. Die is $\tfrac{r}{4 - 2}$, dus nog maal 2.
+    - opgave: |-
+        Bepaal de teller $A(x)$.
+      antwoord: |-
+        $A(x) = (x - 1)(x - 2) + 4 = x^2 - 3x + 6$
+      nakijken: {uitdr: x^2 - 3*x + 6}
+      fouten:
+        - antwoord: x^2 - 3*x + 2
+          uitleg: |-
+            Dat is alleen $Q(x)(x - 2)$. Tel de rest er nog bij.
+    - opgave: |-
+        Bereken de oppervlakte van het gekleurde gebied tussen de grafiek en de schuine asymptoot. Rond af op 0,01.
+      antwoord: |-
+        $\ig_3^4 \dfrac{4}{x - 2}\dx = 4\ln 2 \approx 2{,}77$
+      nakijken: {getal: 2.77, tol: 0.01}
+      fouten:
+        - antwoord: 0.69
+          uitleg: |-
+            Dat is $\ln 2$. De rest is 4, dus de integraal is $4\ln 2$.
+
 - id: b1-twee1
   soort: bundel
   niveau: 1
@@ -522,6 +585,192 @@
       antwoord: |-
         $\dfrac{A}{x} + \dfrac{B}{x^2} + \dfrac{Cx + D}{x^2 + 1}$
 
+- id: b1-tellers
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Splitsen zonder te integreren
+  sectie: 5
+  tags: [splitsen in partieelbreuken]
+  opgave: |-
+    De vorm van de splitsing is gegeven. Bereken de onbekenden. Geef ze online in alfabetische volgorde.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\dfrac{x - 17}{(x - 5)(x + 1)} = \dfrac{A}{x - 5} + \dfrac{B}{x + 1}$
+      antwoord: |-
+        $A = -2$, $B = 3$
+      nakijken: {getallen: [-2, 3]}
+      fouten:
+        - antwoord: [3, -2]
+          uitleg: |-
+            Je wisselde de tellers om. Voor $A$ bedek je $x - 5$ en vul je $x = 5$ in.
+        - antwoord: [2, -3]
+          uitleg: |-
+            Let op de tekens: $A = \tfrac{5 - 17}{5 + 1}$ en $B = \tfrac{-1 - 17}{-1 - 5}$.
+    - opgave: |-
+        $\dfrac{5x - 13}{(x - 4)^2} = \dfrac{A}{x - 4} + \dfrac{B}{(x - 4)^2}$
+      antwoord: |-
+        $A = 5$, $B = 7$
+      nakijken: {getallen: [5, 7]}
+      fouten:
+        - antwoord: [5, -13]
+          uitleg: |-
+            $B$ is niet de constante term, maar de teller in $x = 4$: $5 \cdot 4 - 13$.
+    - opgave: |-
+        $\dfrac{3x^2 - 4x + 14}{x(x^2 + 7)} = \dfrac{A}{x} + \dfrac{Bx + C}{x^2 + 7}$
+      antwoord: |-
+        $A = 2$, $B = 1$, $C = -4$
+      nakijken: {getallen: [2, 1, -4]}
+      fouten:
+        - antwoord: [2, 3, -4]
+          uitleg: |-
+            De coëfficiënt van $x^2$ is $A + B = 3$. Trek $A = 2$ er nog af.
+    - opgave: |-
+        $\dfrac{2x^2 - 2x + 8}{x^2(x + 4)} = \dfrac{A}{x} + \dfrac{B}{x^2} + \dfrac{C}{x + 4}$
+      antwoord: |-
+        $A = -1$, $B = 2$, $C = 3$
+      nakijken: {getallen: [-1, 2, 3]}
+      fouten:
+        - antwoord: [2, 2, 3]
+          uitleg: |-
+            De coëfficiënt van $x^2$ is $A + C$, niet $A$ alleen: $A = 2 - 3$.
+
+- id: b1-vier
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Splitsen zonder te integreren
+  sectie: 5
+  tags: [splitsen in partieelbreuken, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.34cm,y=.34cm,font=\scriptsize]
+        \begin{scope}
+          \roosterleeg{-5}{1}{5}{-4}{1}{4}
+          \draw[grijs,dashed] (-1,-4) -- (-1,4) (2,-4) -- (2,4);
+          \begin{scope}
+            \clip (-5,-4) rectangle (5,4);
+            \kromme{-5}{-1.1}{2/(\x+1)-1/(\x-2)+1/(\x-2)^2}
+            \kromme{-.9}{1.8}{2/(\x+1)-1/(\x-2)+1/(\x-2)^2}
+            \kromme{2.2}{5}{2/(\x+1)-1/(\x-2)+1/(\x-2)^2}
+          \end{scope}
+          \node[below left,inner sep=1pt] at (-1,0) {$-1$};
+          \node[below right,inner sep=1pt] at (2,0) {2};
+          \node[below] at (0,-4.2) {figuur 1};
+        \end{scope}
+        \begin{scope}[shift={(12.4,0)}]
+          \roosterleeg{-5}{1}{5}{-4}{1}{4}
+          \draw[grijs,dashed] (-1,-4) -- (-1,4) (2,-4) -- (2,4);
+          \begin{scope}
+            \clip (-5,-4) rectangle (5,4);
+            \kromme{-5}{-1.1}{1/(\x+1)+1/(\x-2)}
+            \kromme{-.9}{1.9}{1/(\x+1)+1/(\x-2)}
+            \kromme{2.1}{5}{1/(\x+1)+1/(\x-2)}
+          \end{scope}
+          \node[above left,inner sep=1pt] at (-1,0) {$-1$};
+          \node[below right,inner sep=1pt] at (2,0) {2};
+          \node[below] at (0,-4.2) {figuur 2};
+        \end{scope}
+        \begin{scope}[shift={(0,-12)}]
+          \roosterleeg{-5}{1}{5}{-4}{1}{4}
+          \kromme{-5}{5}{(\x+3)/((\x)^2+2*\x+2)}
+          \node[below,inner sep=1.5pt] at (-1,0) {$-1$};
+          \node[below,inner sep=1.5pt] at (2,0) {2};
+          \node[below] at (0,-4.2) {figuur 3};
+        \end{scope}
+        \begin{scope}[shift={(12.4,-12)}]
+          \roosterleeg{-5}{1}{5}{-4}{1}{4}
+          \draw[grijs,dashed] (-1,-4) -- (-1,4) (2,-4) -- (2,4);
+          \begin{scope}
+            \clip (-5,-4) rectangle (5,4);
+            \kromme{-5}{-1.2}{1/(\x+1)+1/(\x+1)^2+1/(\x-2)}
+            \kromme{-.8}{1.9}{1/(\x+1)+1/(\x+1)^2+1/(\x-2)}
+            \kromme{2.1}{5}{1/(\x+1)+1/(\x+1)^2+1/(\x-2)}
+          \end{scope}
+          \node[below right,inner sep=1pt] at (-1,0) {$-1$};
+          \node[below right,inner sep=1pt] at (2,0) {2};
+          \node[below] at (0,-4.2) {figuur 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Elke figuur toont de grafiek van een echte rationale functie. Welke splitsing hoort erbij, met $p$, $q$ en $r$ niet nul? Kijk hoeveel verticale asymptoten er zijn, en of de grafiek links en rechts ervan naar dezelfde kant gaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        figuur 1
+      antwoord: |-
+        (D): bij $x = 2$ gaat de grafiek aan beide kanten naar $+\infty$, dus er is een term met $(x - 2)^2$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2}$
+            - |-
+              $\tfrac{px + q}{x^2 + 2x + 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{(x + 1)^2} + \tfrac{r}{x - 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2} + \tfrac{r}{(x - 2)^2}$
+            - |-
+              $\tfrac{p}{x - 2} + \tfrac{q}{(x - 2)^2}$
+    - opgave: |-
+        figuur 2
+      antwoord: |-
+        (A): twee asymptoten, en bij allebei wisselt de grafiek van kant
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2}$
+            - |-
+              $\tfrac{px + q}{x^2 + 2x + 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{(x + 1)^2} + \tfrac{r}{x - 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2} + \tfrac{r}{(x - 2)^2}$
+            - |-
+              $\tfrac{p}{x - 2} + \tfrac{q}{(x - 2)^2}$
+    - opgave: |-
+        figuur 3
+      antwoord: |-
+        (B): er is geen asymptoot, dus de noemer heeft geen nulwaarden
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2}$
+            - |-
+              $\tfrac{px + q}{x^2 + 2x + 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{(x + 1)^2} + \tfrac{r}{x - 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2} + \tfrac{r}{(x - 2)^2}$
+            - |-
+              $\tfrac{p}{x - 2} + \tfrac{q}{(x - 2)^2}$
+    - opgave: |-
+        figuur 4
+      antwoord: |-
+        (C): bij $x = -1$ gaat de grafiek aan beide kanten naar $+\infty$, dus er is een term met $(x + 1)^2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2}$
+            - |-
+              $\tfrac{px + q}{x^2 + 2x + 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{(x + 1)^2} + \tfrac{r}{x - 2}$
+            - |-
+              $\tfrac{p}{x + 1} + \tfrac{q}{x - 2} + \tfrac{r}{(x - 2)^2}$
+            - |-
+              $\tfrac{p}{x - 2} + \tfrac{q}{(x - 2)^2}$
+
 - id: b1-ontb1
   soort: bundel
   niveau: 1
@@ -575,6 +824,67 @@
         $x^2(x - 1)^2$
       nakijken: {uitdr: x^2*(x - 1)^2, vorm: ontbonden}
 
+- id: b1-paar
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Ontbinden
+  sectie: 4
+  tags: [ontbinden, complexe nulwaarde]
+  opgave: |-
+    De veelterm $p(x) = x^3 - x^2 + 17x + 87$ heeft $z = 2 + 5i$ als nulwaarde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal is dan zeker ook een nulwaarde van $p$?
+      antwoord: |-
+        (B) $2 - 5i$: de coëfficiënten zijn reëel, dus de niet-reële nulwaarden komen in toegevoegde paren
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $-2 + 5i$
+            - |-
+              $2 - 5i$
+            - |-
+              $-2 - 5i$
+            - |-
+              $5 + 2i$
+    - opgave: |-
+        De twee factoren samen geven een reële factor $x^2 + bx + c$. Bereken $b$ en $c$.
+      antwoord: |-
+        $b = -4$ en $c = 29$
+      nakijken: {getallen: [-4, 29]}
+      fouten:
+        - antwoord: [4, 29]
+          uitleg: |-
+            De som van de nulwaarden is 4, en $b$ is min die som.
+        - antwoord: [-4, -21]
+          uitleg: |-
+            $z\conj{z} = 2^2 + 5^2$: het is een som, want $i^2 = -1$.
+    - opgave: |-
+        Bepaal de reële nulwaarde van $p$.
+      antwoord: |-
+        $p(x) = (x + 3)(x^2 - 4x + 29)$, dus $-3$
+      nakijken: {getal: -3}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De constante term is $87 = 3 \cdot 29$, dus de factor is $x + 3$. Die is nul in $x = -3$.
+    - opgave: |-
+        Een andere veelterm met reële coëfficiënten heeft onder meer de nulwaarden $2 + 5i$, $3i$ en $1$. Wat is de kleinst mogelijke graad?
+      antwoord: |-
+        $5$: ook $2 - 5i$ en $-3i$ zijn nulwaarden
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Bij elke niet-reële nulwaarde hoort ook de toegevoegde.
+        - antwoord: 6
+          uitleg: |-
+            Het getal 1 is reëel: het is zijn eigen toegevoegde en telt maar één keer.
+
 - id: b1-ontb2
   soort: bundel
   niveau: 2
@@ -607,6 +917,56 @@
       antwoord: |-
         $(x + 1)(x - 2)^2$
       nakijken: {uitdr: (x - 2)^2*(x + 1), vorm: ontbonden}
+
+- id: b1-terug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Van de primitieve terug
+  tags: [rationale functie, primitieve, afgeleide]
+  opgave: |-
+    $F$ is een primitieve van een rationale functie $f$. Bepaal $f$ en schrijf ze als één breuk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $F(x) = 3\ln|x + 2| - \ln|x - 4|$. Bepaal $a$ en $b$ in $f(x) = \dfrac{ax + b}{x^2 - 2x - 8}$.
+      antwoord: |-
+        $\dfrac{3}{x + 2} - \dfrac{1}{x - 4}$ heeft teller $3(x - 4) - (x + 2)$: $a = 2$ en $b = -14$
+      nakijken: {getallen: [2, -14]}
+      fouten:
+        - antwoord: [2, -10]
+          uitleg: |-
+            Zet haakjes: $-(x + 2) = -x - 2$.
+        - antwoord: [2, 10]
+          uitleg: |-
+            Op gelijke noemer krijgt elke teller de factor van de andere breuk: $3(x - 4) - (x + 2)$.
+    - opgave: |-
+        $F(x) = 2\ln|x + 5| + \dfrac{4}{x + 5}$. Bepaal $a$ en $b$ in $f(x) = \dfrac{ax + b}{(x + 5)^2}$.
+      antwoord: |-
+        $\dfrac{2}{x + 5} - \dfrac{4}{(x + 5)^2}$ heeft teller $2(x + 5) - 4$: $a = 2$ en $b = 6$
+      nakijken: {getallen: [2, 6]}
+      fouten:
+        - antwoord: [2, 14]
+          uitleg: |-
+            De afgeleide van $\tfrac1u$ is $-\tfrac{1}{u^2}$: let op het minteken.
+    - opgave: |-
+        $F(x) = \ln(x^2 + 2x + 17) - \tfrac12\bgtan\dfrac{x + 1}{4}$. Bepaal $a$ en $b$ in $f(x) = \dfrac{ax + b}{x^2 + 2x + 17}$.
+      antwoord: |-
+        de tweede term geeft $-\tfrac12 \cdot \dfrac{4}{(x + 1)^2 + 16}$, dus de teller is $2x + 2 - 2$: $a = 2$ en $b = 0$
+      nakijken: {getallen: [2, 0]}
+      fouten:
+        - antwoord: [2, 1.5]
+          uitleg: |-
+            De afgeleide van $\bgtan\tfrac u4$ is $\tfrac{4}{u^2 + 16}$, niet $\tfrac{1}{u^2 + 16}$.
+    - opgave: |-
+        $F(x) = \dfrac{x^2}{2} + \ln|x| - \ln|x - 3|$. Welke graad heeft de teller van $f$, als de noemer $x^2 - 3x$ is?
+      antwoord: |-
+        graad $3$, want $f(x) = x - \dfrac{3}{x^2 - 3x} = \dfrac{x^3 - 3x^2 - 3}{x^2 - 3x}$: de breuk is niet echt
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Vergeet de term $x$ niet: op de noemer $x^2 - 3x$ wordt hij $x(x^2 - 3x)$.
 
 - id: b1-bep1
   soort: bundel
@@ -704,6 +1064,75 @@
         $\ln 3 - \tfrac12\ln 2$
       nakijken: {getal: 0.752, tol: 0.001}
 
+- id: b1-over
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Bepaalde integralen
+  tags: [rationale functie, bepaalde integraal, grafiek, "fout: asymptoot in het interval"]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.5cm,y=.5cm,font=\scriptsize]
+        \roosterleeg{-5}{1}{7}{-4}{1}{4}
+        \draw[grijs,dashed] (-2,-4) -- (-2,4) (4,-4) -- (4,4);
+        \begin{scope}
+          \clip (-5,-4) rectangle (7,4);
+          \kromme{-5}{-2.1}{2/(\x-4)+1/(\x+2)}
+          \kromme{-1.9}{3.9}{2/(\x-4)+1/(\x+2)}
+          \kromme{4.1}{7}{2/(\x-4)+1/(\x+2)}
+        \end{scope}
+        \node[above,inner sep=1.5pt] at (-4,0) {$-4$};
+        \node[above left,inner sep=1.5pt] at (-2,0) {$-2$};
+        \node[above,inner sep=1.5pt] at (2,0) {2};
+        \node[below right,inner sep=1.5pt] at (4,0) {4};
+        \node[below,inner sep=1.5pt] at (6,0) {6};
+        \foreach \t in {-3,-2,-1,1,2,3} \node[left,inner sep=1.5pt] at (0,\t) {$\t$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van
+    \[ f(x) = \frac{3x}{x^2 - 2x - 8} . \]
+    Je mag gebruiken dat $F(x) = 2\ln|x - 4| + \ln|x + 2|$ een primitieve van $f$ is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op welk interval mag je de integraal van $f$ berekenen als $F(b) - F(a)$?
+      antwoord: |-
+        (C) $[0, 3]$: in de andere intervallen ligt een nulwaarde van de noemer, $-2$ of $4$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $[-3, 0]$
+            - |-
+              $[2, 6]$
+            - |-
+              $[0, 3]$
+            - |-
+              $[-5, 5]$
+    - opgave: |-
+        Bereken de integraal op dat interval. Rond af op 0,01.
+      antwoord: |-
+        $F(3) - F(0) = \ln 5 - 5\ln 2 \approx -1{,}86$
+      nakijken: {getal: -1.86, tol: 0.01}
+      fouten:
+        - antwoord: 1.86
+          uitleg: |-
+            Op $[0, 3]$ ligt de grafiek onder de $x$-as, dus de integraal is negatief.
+    - opgave: |-
+        Bram berekent $F(6) - F(2) = \ln 2$ en besluit: $\ig_2^6 f(x)\dx = \ln 2$. Waarom klopt dat niet?
+      antwoord: |-
+        in $x = 4$ is er een verticale asymptoot. De oneigenlijke integraal divergeert, want $2\ln|x - 4| \to -\infty$
+    - opgave: |-
+        Neem $G(x) = F(x)$ als $x < 4$, en $G(x) = F(x) + 5$ als $x > 4$. Leg uit waarom ook $G'(x) = f(x)$ voor elke $x$ in het domein van $f$, en bereken $G(6) - G(2)$. Rond af op 0,01. Wat leert dat over de uitkomst van Bram?
+      antwoord: |-
+        een constante valt weg bij het afleiden, en 4 hoort niet bij het domein. $G(6) - G(2) = 5 + \ln 2 \approx 5{,}69$: over een asymptoot heen hangt het verschil af van de gekozen primitieve, dus het heeft geen betekenis
+      nakijken: {getal: 5.69, tol: 0.01}
+      fouten:
+        - antwoord: 0.69
+          uitleg: |-
+            Dat is $F(6) - F(2)$. In $x = 6$ is $G$ nog 5 groter dan $F$.
+
 - id: b1-onei
   soort: bundel
   niveau: 2
@@ -748,6 +1177,108 @@
       antwoord: |-
         $\tfrac12\ln\tfrac43$
       nakijken: {getal: 0.1438, tol: 0.001}
+
+- id: b1-soort
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Welke methode?
+  tags: [rationale functie, methode kiezen, discriminant]
+  opgave: |-
+    Welke soort termen staan er in de primitieve, naast de constante? Kies zonder ze te berekenen: kijk naar de discriminant van de noemer en naar de teller.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $\ig \dfrac{x}{x^2 + 8x + 16}\dx$
+      antwoord: |-
+        (D): $D = 0$ en er staat een $x$ in de teller
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              alleen logaritmen (één of twee)
+            - |-
+              alleen een boogtangens
+            - |-
+              een logaritme en een boogtangens
+            - |-
+              een logaritme en een breuk
+            - |-
+              alleen een breuk
+    - opgave: |-
+        $\ig \dfrac{3}{x^2 + 8x + 17}\dx$
+      antwoord: |-
+        (B): $D < 0$ en de teller is constant
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen logaritmen (één of twee)
+            - |-
+              alleen een boogtangens
+            - |-
+              een logaritme en een boogtangens
+            - |-
+              een logaritme en een breuk
+            - |-
+              alleen een breuk
+    - opgave: |-
+        $\ig \dfrac{x - 1}{x^2 + 8x + 7}\dx$
+      antwoord: |-
+        (A): $D > 0$, twee nulwaarden
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen logaritmen (één of twee)
+            - |-
+              alleen een boogtangens
+            - |-
+              een logaritme en een boogtangens
+            - |-
+              een logaritme en een breuk
+            - |-
+              alleen een breuk
+    - opgave: |-
+        $\ig \dfrac{x}{x^2 + 8x + 25}\dx$
+      antwoord: |-
+        (C): $D < 0$ en $x = \tfrac12(2x + 8) - 4$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              alleen logaritmen (één of twee)
+            - |-
+              alleen een boogtangens
+            - |-
+              een logaritme en een boogtangens
+            - |-
+              een logaritme en een breuk
+            - |-
+              alleen een breuk
+    - opgave: |-
+        $\ig \dfrac{2x + 8}{x^2 + 8x + 20}\dx$
+      antwoord: |-
+        (A): $D < 0$, maar de teller is precies de afgeleide van de noemer
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen logaritmen (één of twee)
+            - |-
+              alleen een boogtangens
+            - |-
+              een logaritme en een boogtangens
+            - |-
+              een logaritme en een breuk
+            - |-
+              alleen een breuk
 
 - id: b1-keuze
   soort: bundel
@@ -840,6 +1371,73 @@
       antwoord: |-
         uitwerken geeft $x^3 + x^2 + x + 1$. De som van twee derdemachten: $(x + 1)(x^2 - x + 1)$
 
+- id: b1-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [rationale functie, fout zoeken]
+  opgave: |-
+    In elke uitwerking is juist één van de drie genummerde gelijkheden fout. Welke? Geef ook de juiste primitieve.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\ig \dfrac{x^2}{x^2 - 25}\dx \stackrel{(1)}{=} \ig \dfrac{x^2}{(x - 5)(x + 5)}\dx \stackrel{(2)}{=} \ig \Bigl(\dfrac{5/2}{x - 5} - \dfrac{5/2}{x + 5}\Bigr)\dx \stackrel{(3)}{=} \tfrac52\ln\Bigl|\dfrac{x - 5}{x + 5}\Bigr| + C$
+      antwoord: |-
+        (B): de breuk is niet echt, dus eerst delen: $1 + \dfrac{25}{x^2 - 25}$. Juist is $x + \tfrac52\ln\Bigl|\dfrac{x - 5}{x + 5}\Bigr| + C$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+    - opgave: |-
+        $\ig \dfrac{x + 9}{x^2 + 10x + 25}\dx \stackrel{(1)}{=} \ig \dfrac{x + 9}{(x + 5)^2}\dx \stackrel{(2)}{=} \ig \Bigl(\dfrac{1}{x + 5} + \dfrac{4}{(x + 5)^2}\Bigr)\dx$ \newline $\stackrel{(3)}{=} \ln|x + 5| + \dfrac{4}{x + 5} + C$
+      antwoord: |-
+        (C): $\ig (x + 5)^{-2}\dx = -(x + 5)^{-1} + C$. Juist is $\ln|x + 5| - \dfrac{4}{x + 5} + C$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+    - opgave: |-
+        $\ig \dfrac{6}{x^2 - 4x - 5}\dx \stackrel{(1)}{=} \ig \dfrac{6}{(x - 1)(x + 5)}\dx \stackrel{(2)}{=} \ig \Bigl(\dfrac{1}{x - 1} - \dfrac{1}{x + 5}\Bigr)\dx \stackrel{(3)}{=} \ln\Bigl|\dfrac{x - 1}{x + 5}\Bigr| + C$
+      antwoord: |-
+        (A): $x^2 - 4x - 5 = (x - 5)(x + 1)$. Juist is $\ln\Bigl|\dfrac{x - 5}{x + 1}\Bigr| + C$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+    - opgave: |-
+        $\ig \dfrac{5}{(2x + 1)(x - 2)}\dx \stackrel{(1)}{=} \ig \Bigl(\dfrac{1}{x - 2} - \dfrac{2}{2x + 1}\Bigr)\dx \stackrel{(2)}{=} \ln|x - 2| - 2\ln|2x + 1| + C$ \newline $\stackrel{(3)}{=} \ln\dfrac{|x - 2|}{(2x + 1)^2} + C$
+      antwoord: |-
+        (B): in $\tfrac{2}{2x + 1}$ is de teller de afgeleide van de noemer, dus de primitieve is $\ln|2x + 1|$. Juist is $\ln\Bigl|\dfrac{x - 2}{2x + 1}\Bigr| + C$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+
 - id: b1-waar1
   soort: bundel
   niveau: 1
@@ -901,6 +1499,73 @@
       antwoord: |-
         waar: op $[-1, 1]$ is $x^2 - 4 < 0$. Ze is $-\tfrac12\ln 3$
       nakijken: {waar: true}
+
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [rationale functie, altijd soms of nooit]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar. Bij \emph{soms} geef je een voorbeeld waarvoor ze waar is en een waarvoor ze niet waar is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De noemer van een echte breuk heeft graad 3. Dan staat er een logaritme in de primitieve.
+      antwoord: |-
+        (B) soms: wel bij $\dfrac{1}{x^3 - x}$, niet bij $\dfrac{1}{(x - 1)^3}$, met primitieve $-\dfrac{1}{2(x - 1)^2} + C$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Een veelterm van graad 4 met reële coëfficiënten heeft precies drie niet-reële nulwaarden, als je een dubbele nulwaarde twee keer telt.
+      antwoord: |-
+        (C) nooit: de niet-reële nulwaarden komen in toegevoegde paren, dus hun aantal is even
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        De som van twee echte rationale functies is weer een echte rationale functie.
+      antwoord: |-
+        (A) altijd: in $\dfrac{A}{N} + \dfrac{B}{M} = \dfrac{AM + BN}{NM}$ hebben $AM$ en $BN$ allebei een kleinere graad dan $NM$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        De noemer $x^2 + bx + c$ heeft geen reële nulwaarden, en de teller is $px + q$ met $p \neq 0$. Dan staat er een boogtangens in de primitieve.
+      antwoord: |-
+        (B) soms: wel bij $\dfrac{x + 1}{x^2 + 1}$, niet bij $\dfrac{x}{x^2 + 1}$. Er is geen boogtangens als de teller een veelvoud van $2x + b$ is
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
 
 - id: b1-bal
   soort: bundel
@@ -1001,6 +1666,102 @@
       antwoord: |-
         $36\pi\ln 2 \approx 78{,}4$~cm\textsuperscript{3}
 
+- id: b1-bak
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [rationale functie, euclidische deling, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.6cm,y=.6cm,font=\scriptsize]
+        \fill[accent!25] (-1,0) -- (1,0) -- (1.9,3) -- (-1.9,3) -- cycle;
+        \draw[accent] (-1.9,3) -- (1.9,3);
+        \draw[thick] (-2.8,6) -- (-1,0) (1,0) -- (2.8,6);
+        \draw[thick,dashed] (-1,0) -- (1,0);
+        \draw[<->,grijs] (0,0) -- (0,3) node[midway,right,text=black] {$h$};
+        \draw[->,thick,accent] (0,6.6) -- (0,4.2);
+        \node[right] at (.1,5.6) {30 l/min};
+        \draw[->,thick,accent] (-.5,-.2) -- (-.5,-1.1);
+        \draw[->,thick,accent] (.5,-.2) -- (.5,-1.1);
+        \node[right] at (.6,-.75) {$6h$ l/min};
+      \end{tikzpicture}
+  opgave: |-
+    Een bak met schuine wanden heeft een bodem van filterdoek. Staat het water $h$~dm hoog, dan is het wateroppervlak $20 + 6h$~dm\textsuperscript{2}. Er stroomt 30~liter per minuut in de bak, en door de bodem sijpelt $6h$~liter per minuut weg. In het begin is de bak leeg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Leg uit waarom het water ongeveer $\tfrac{20 + 6h}{30 - 6h}\,\Delta h$ minuten nodig heeft om van $h$ naar $h + \Delta h$ te stijgen, voor een kleine $\Delta h$.
+      antwoord: |-
+        daarvoor is ongeveer $(20 + 6h)\,\Delta h$~dm\textsuperscript{3} of liter water nodig, en er komt per minuut $30 - 6h$~liter bij
+    - opgave: |-
+        Bepaal de getallen $q$ en $r$ in $\tfrac{20 + 6h}{30 - 6h} = q + \tfrac{r}{30 - 6h}$. Geef online eerst $q$, dan $r$.
+      antwoord: |-
+        $q = -1$ en $r = 50$
+      nakijken: {getallen: [-1, 50]}
+      fouten:
+        - antwoord: [-1, -10]
+          uitleg: |-
+            $-1 \cdot (30 - 6h) = -30 + 6h$. Om $20 + 6h$ te krijgen, tel je er 50 bij.
+    - opgave: |-
+        Na hoeveel minuten staat het water 3~dm hoog? Rond af op 0,01.
+      antwoord: |-
+        $\grens{-h - \tfrac{25}{3}\ln(30 - 6h)}{0}{3} = -3 + \tfrac{25}{3}\ln\tfrac52 \approx 4{,}64$~min
+      nakijken: {getal: 4.64, tol: 0.01, eenheid: min}
+      fouten:
+        - antwoord: 42.81
+          uitleg: |-
+            De afgeleide van $30 - 6h$ is $-6$: deel de logaritme nog door 6.
+    - opgave: |-
+        Welke hoogte nadert het water, zonder ze ooit te halen? Verklaar met de integraal.
+      antwoord: |-
+        $30 - 6h = 0$ geeft $5$~dm. De integraal van 0 tot 5 divergeert, want $-\ln(30 - 6h) \to +\infty$
+      nakijken: {getal: 5, eenheid: dm}
+
+- id: b1-motor
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [rationale functie, splitsen in partieelbreuken, context]
+  opgave: |-
+    Een elektrische motorfiets trekt op met een constant vermogen. De motor geeft bij een snelheid $v$ (in m/s) een versnelling $\dfrac{80}{v}$, de banden remmen met $0{,}4$ en de lucht met $0{,}04\,v$, alles in m/s\textsuperscript{2}. Vanaf $v = 10$ is de versnelling dus $a(v) = \dfrac{80}{v} - 0{,}4 - 0{,}04\,v$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $\dfrac{1}{a(v)} = \dfrac{25\,v}{(40 - v)(50 + v)}$.
+      antwoord: |-
+        $a(v) = \dfrac{0{,}04\,(2000 - 10v - v^2)}{v}$, $2000 - 10v - v^2 = (40 - v)(50 + v)$ en $\tfrac{1}{0{,}04} = 25$
+    - opgave: |-
+        Welke snelheid nadert de motorfiets, in km/h?
+      antwoord: |-
+        $a(v) = 0$ bij $v = 40$~m/s, dat is $144$~km/h
+      nakijken: {getal: 144, eenheid: km/h}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Dat is de snelheid in m/s. Vermenigvuldig met 3,6.
+    - opgave: |-
+        Bepaal $A$ en $B$ in $\dfrac{v}{(40 - v)(50 + v)} = \dfrac{A}{40 - v} + \dfrac{B}{50 + v}$. Geef online een breuk, of rond af op 0,001.
+      antwoord: |-
+        $A = \tfrac49$ en $B = -\tfrac59$
+      nakijken: {getallen: [0.4444, -0.5556], tol: 0.001}
+      fouten:
+        - antwoord: [0.4444, 0.5556]
+          uitleg: |-
+            Bedek $50 + v$ en vul $v = -50$ in: de teller is dan $-50$, dus $B$ is negatief.
+    - opgave: |-
+        Hoeveel seconden duurt het om van 10~m/s naar 30~m/s op te trekken? Rond af op 0,01.
+      antwoord: |-
+        $\ig_{10}^{30} \dfrac{1}{a(v)}\dv = 25\grens{-\tfrac49\ln(40 - v) - \tfrac59\ln(50 + v)}{10}{30} = \tfrac{25}{9}\bigl(4\ln 3 - 5\ln\tfrac43\bigr) \approx 8{,}21$~s
+      nakijken: {getal: 8.21, tol: 0.01, eenheid: s}
+      fouten:
+        - antwoord: 16.2
+          uitleg: |-
+            Je rekende met $B = \tfrac59$. $B$ is negatief: $-\tfrac59$.
+
 - id: b1-param1
   soort: bundel
   niveau: 2
@@ -1062,6 +1823,44 @@
         Voor welke $p$ heeft $\ig \dfrac{x + p}{x^2 + 2x + 2}\dx$ geen boogtangens?
       antwoord: |-
         $x + p = \tfrac12(2x + 2) + (p - 1)$: voor $p = 1$
+
+- id: b1-geenln
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Parameter
+  tags: [rationale functie, parameter, splitsen in partieelbreuken]
+  opgave: |-
+    Kies $p$ zo dat er een term uit de primitieve verdwijnt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $p$ is er geen logaritme in $\ig \dfrac{x^2 + px + 3}{(x - 2)^2}\dx$?
+      antwoord: |-
+        delen: $1 + \dfrac{(p + 4)x - 1}{(x - 2)^2}$, dus $p = -4$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De breuk is niet echt. Deel eerst: de coëfficiënt van $x$ in de rest is $p + 4$, niet $p$.
+    - opgave: |-
+        Voor welke twee waarden van $p$ heeft $\dfrac{px + 6}{x^2 - 9}$ maar één partieelbreuk?
+      antwoord: |-
+        $A = \tfrac{3p + 6}{6}$ en $B = \tfrac{3p - 6}{6}$: voor $p = -2$ en $p = 2$. Dan kun je de breuk vereenvoudigen
+      nakijken: {getallen: [-2, 2], volgorde: vrij}
+    - opgave: |-
+        Voor welke $p$ is er geen term met $\ln(x^2 + 4)$ in $\ig \dfrac{x^2 + p}{x^3 + 4x}\dx$?
+      antwoord: |-
+        $\dfrac{p/4}{x} + \dfrac{(1 - p/4)\,x}{x^2 + 4}$, dus $p = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan verdwijnt juist $\ln|x|$, en blijft $\tfrac12\ln(x^2 + 4)$ over.
+    - opgave: |-
+        Toon aan dat er voor elke $p$ een logaritme staat in $\ig \dfrac{x^2 + p}{(x - 1)^2}\dx$.
+      antwoord: |-
+        delen: $1 + \dfrac{2x + p - 1}{(x - 1)^2}$. De teller bij $x - 1$ is de coëfficiënt van $x$, dus altijd 2
 
 - id: b1-limiet
   soort: bundel
@@ -1180,6 +1979,117 @@
         Waarom gaat $I_n$ naar 0? Besluit dat $\ln 2 = 1 - \tfrac12 + \tfrac13 - \tfrac14 + \cdots$
       antwoord: |-
         $0 \leqslant I_n \leqslant \ig_0^1 x^n\dx = \tfrac{1}{n + 1}$. Herhaal de formule: $I_0 = 1 - I_1 = 1 - \tfrac12 + I_2 = \ldots$, met een rest $\pm I_n \to 0$
+
+- id: b1-schuif
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [rationale functie, oneigenlijke integraal, telescopische som, denkopgave]
+  opgave: |-
+    Neem een natuurlijk getal $n \geqslant 1$, en voor $x > 0$ de som
+    \[ S_n(x) = \frac{1}{x(x + 1)} + \frac{1}{(x + 1)(x + 2)} + \cdots + \frac{1}{(x + n - 1)(x + n)} . \]
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $S_n(x) = \dfrac1x - \dfrac{1}{x + n}$.
+      antwoord: |-
+        $\dfrac{1}{(x + k)(x + k + 1)} = \dfrac{1}{x + k} - \dfrac{1}{x + k + 1}$: in de som valt alles weg, behalve de eerste en de laatste term
+    - opgave: |-
+        Bereken $\ig_1^{+\infty} S_n(x)\dx$ voor een willekeurige $n$.
+      antwoord: |-
+        $\ln\dfrac{x}{x + n}$ gaat naar 0, dus de integraal is $-\ln\dfrac{1}{1 + n} = \ln(n + 1)$
+      nakijken: {uitdr: ln(n + 1), letter: n}
+      fouten:
+        - antwoord: -ln(n + 1)
+          uitleg: |-
+            De integrand is positief, dus de integraal ook. Trek de waarde in de ondergrens af.
+        - antwoord: ln(n)
+          uitleg: |-
+            In de ondergrens is $x + n = 1 + n$, niet $n$.
+    - opgave: |-
+        Wat is de kleinste $n$ waarvoor die integraal groter is dan 5?
+      antwoord: |-
+        $n + 1 > \e^5 \approx 148{,}4$, dus $n = 148$
+      nakijken: {getal: 148}
+      fouten:
+        - antwoord: 147
+          uitleg: |-
+            Dan is $n + 1 = 148 < \e^5$: de integraal is nog net kleiner dan 5.
+        - antwoord: 149
+          uitleg: |-
+            $n + 1$ moet groter zijn dan $148{,}4$, niet $n$.
+    - opgave: |-
+        Naar welke functie gaat $S_n(x)$ als $n \to +\infty$, voor een vaste $x$? Hoe past dat bij het antwoord op b?
+      antwoord: |-
+        naar $\dfrac1x$. De integraal $\ig_1^{+\infty} \dfrac1x\dx$ divergeert, en $\ln(n + 1) \to +\infty$
+
+- id: b1-even
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 5
+  tags: [splitsen in partieelbreuken, even en oneven functies, bewijs, denkopgave]
+  opgave: |-
+    De echte breuk $f$ heeft een noemer met alleen enkele, reële nulwaarden, en 0 is er geen van. In de splitsing staat $\dfrac{A}{x - a}$, met $A \neq 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Stel dat $f$ even is: $f(-x) = f(x)$. Toon aan dat ook $-\dfrac{A}{x + a}$ in de splitsing staat.
+      antwoord: |-
+        vervang $x$ door $-x$: $\dfrac{A}{-x - a} = -\dfrac{A}{x + a}$ is een term van $f(-x) = f(x)$, en een functie is maar op één manier een som van partieelbreuken
+    - opgave: |-
+        Splits $\tfrac{12}{x^4 - 5x^2 + 4}$, met zo weinig mogelijk rekenwerk. Geef online de tellers bij $x - 1$, $x + 1$, $x - 2$ en $x + 2$, in die volgorde.
+      antwoord: |-
+        bedek $x - 1$ en $x - 2$; de andere twee volgen uit a: $\dfrac{-2}{x - 1} + \dfrac{2}{x + 1} + \dfrac{1}{x - 2} + \dfrac{-1}{x + 2}$
+      nakijken: {getallen: [-2, 2, 1, -1]}
+      fouten:
+        - antwoord: [-2, -2, 1, 1]
+          uitleg: |-
+            De functie is even, dus de tellers bij $a$ en $-a$ zijn tegengesteld.
+    - opgave: |-
+        Welke teller hoort bij $x + a$ als $f$ oneven is? Splits zo $\tfrac{6x}{x^4 - 5x^2 + 4}$. Geef online de tellers in dezelfde volgorde als bij b.
+      antwoord: |-
+        $f(x) = -f(-x)$ geeft $\dfrac{A}{x + a}$, dezelfde teller: $\dfrac{-1}{x - 1} + \dfrac{-1}{x + 1} + \dfrac{1}{x - 2} + \dfrac{1}{x + 2}$
+      nakijken: {getallen: [-1, -1, 1, 1]}
+      fouten:
+        - antwoord: [-1, 1, 1, -1]
+          uitleg: |-
+            Deze functie is oneven, niet even: de tellers bij $a$ en $-a$ zijn gelijk.
+    - opgave: |-
+        Toon aan: een primitieve van $f$ is een som van termen $A\ln\Bigl|\dfrac{x - a}{x + a}\Bigr|$ als $f$ even is, en een som van termen $A\ln|x^2 - a^2|$ als $f$ oneven is.
+      antwoord: |-
+        neem de partieelbreuken bij $a$ en $-a$ samen: $A\ln|x - a| - A\ln|x + a|$ als $f$ even is, en $A\ln|x - a| + A\ln|x + a|$ als $f$ oneven is
+
+- id: b1-kwadraten
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [ontbinden, stelling van d'alembert, bewijs, denkopgave]
+  opgave: |-
+    Een positieve veelterm kun je altijd schrijven als een som van twee kwadraten van veeltermen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $(a^2 + b^2)(c^2 + d^2) = (ac - bd)^2 + (ad + bc)^2$.
+      antwoord: |-
+        beide leden zijn $a^2c^2 + a^2d^2 + b^2c^2 + b^2d^2$, want $-2abcd$ en $2abcd$ vallen weg
+    - opgave: |-
+        Schrijf $(x^2 + 4)(x^2 + 2x + 2)$ als een som van twee kwadraten van veeltermen.
+      antwoord: |-
+        met $a = x$, $b = 2$, $c = x + 1$ en $d = 1$: $(x^2 + x - 2)^2 + (3x + 2)^2$. Ook juist is $(x^2 + x + 2)^2 + (x + 2)^2$, met $b = -2$
+    - opgave: |-
+        De veelterm $p$ heeft reële coëfficiënten, en $p(x) > 0$ voor elke reële $x$. Bewijs met de stelling van d'Alembert dat $p$ een som van twee kwadraten van veeltermen is.
+      antwoord: |-
+        er is geen factor $x - a$, want $p$ heeft geen reële nulwaarden. Elke factor van de tweede graad heeft $D < 0$ en is dus een som van twee kwadraten, $(x + m)^2 + k^2$. Met a wordt hun product, stap voor stap, ook zo'n som. De constante is positief: breng haar vierkantswortel in beide kwadraten
+    - opgave: |-
+        Waar of niet waar: omgekeerd is elke som van twee kwadraten van veeltermen, niet allebei de nulveelterm, positief voor elke reële $x$.
+      antwoord: |-
+        niet waar: ze is nooit negatief, maar kan 0 zijn, zoals $x^2 + (x^2)^2$ in $x = 0$
+      nakijken: {waar: false}
 
 - id: b1-zelf
   soort: bundel
