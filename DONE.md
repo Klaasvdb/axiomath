@@ -6,6 +6,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 
 - **Zes hoofdstukkleuren, nieuwe voorkanten en een studiewijzer per handboek in `main`** (werk van 17 tot 19 dec 2026). De zes kleuren staan per handboek in een willekeurige maar vaste volgorde (`Opmaak/kleuren.py`). Een richting ziet elk kunstwerk hoogstens één keer: `maak-voorkanten.py` stopt als dat niet klopt. `maak-studiewijzers.py --per-boek` maakt per handboek een studiewijzer, op de site alleen voor wie een account heeft. De wiskundeboeken op axiomath.be hebben de kleuren al sinds 18 dec; fysica en chemie krijgen ze bij hun volgende bouw.
 - **Volwassenenonderwijs en "geen school" bij Mijn lesopdracht** (#72), online sinds 29 dec 2026.
+- **83 handboeken herbouwd voor axiomath.be** (29 dec 2026): alles wat achterliep op `main`, met 33 nieuwe oefenbundels, de studiewijzers per handboek en Kernvaardigheden 5de en 6de jaar voor de dubbele finaliteit. In de uitgewerkte oplossingen staat bij een verwijzing naar een opdracht of een voorbeeld nu het nummer in plaats van "??" (`schrijf_nummers()` in `Opmaak/maak-pdf.py`); de andere handboeken krijgen dat bij hun volgende bouw.
 
 ## 25 dec 2026
 
