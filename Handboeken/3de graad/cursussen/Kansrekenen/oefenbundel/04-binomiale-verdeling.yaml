@@ -286,6 +286,76 @@
       antwoord: |-
         $1 - P(X \leqslant 0)$, of $1 - P(X = 0)$
 
+- id: b4-gr2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Grenzen
+  sectie: 1
+  tags: [kans, grenzen, cumulatief, tabel, context]
+  figuur:
+    code: |-
+      $\begin{array}{c|c} k & P(X \leqslant k) \\ \hline
+      0 & 0{,}0319 \\ 1 & 0{,}1691 \\ 2 & 0{,}4278 \\ 3 & 0{,}7064 \\ 4 & 0{,}8939 \\ 5 & 0{,}9747 \\ 6 & 0{,}9964 \\ 7 & 0{,}9998 \\ 8 & 1 \end{array}$
+  opgave: |-
+    Een koerier levert 8 pakjes op 8 adressen. Op elk adres is er niemand thuis met kans $0{,}35$, los van de andere. $X$ is het aantal adressen waar niemand thuis is. Bereken alleen met de tabel. Rond af op vier decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de kans dat er op minder dan 3 adressen niemand thuis is?
+      antwoord: |-
+        $P(X \leqslant 2) = 0{,}4278$
+      nakijken: {getal: 0.4278, tol: 0.0005}
+      fouten:
+        - antwoord: 0.7064
+          uitleg: |-
+            Dat is $P(X \leqslant 3)$: daar telt 3 mee.
+    - opgave: |-
+        Wat is de kans dat er op precies 3 adressen niemand thuis is?
+      antwoord: |-
+        $P(X \leqslant 3) - P(X \leqslant 2) = 0{,}7064 - 0{,}4278 = 0{,}2786$
+      nakijken: {getal: 0.2786, tol: 0.0005}
+      fouten:
+        - antwoord: 0.7064
+          uitleg: |-
+            Dat is de kans op \textit{hoogstens} 3. Trek er $P(X \leqslant 2)$ van af.
+    - opgave: |-
+        Wat is de kans dat er op minstens 4 adressen niemand thuis is?
+      antwoord: |-
+        $1 - P(X \leqslant 3) = 0{,}2936$
+      nakijken: {getal: 0.2936, tol: 0.0005}
+      fouten:
+        - antwoord: 0.1061
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 4)$: zo valt 4 weg. Het complement van \textit{minstens 4} is \textit{hoogstens 3}.
+        - antwoord: 0.8939
+          uitleg: |-
+            Dat is de kans op \textit{hoogstens} 4.
+    - opgave: |-
+        Bereken $P(2 \leqslant X \leqslant 5)$.
+      antwoord: |-
+        $P(X \leqslant 5) - P(X \leqslant 1) = 0{,}9747 - 0{,}1691 = 0{,}8056$
+      nakijken: {getal: 0.8056, tol: 0.0005}
+      fouten:
+        - antwoord: 0.5469
+          uitleg: |-
+            Je trok $P(X \leqslant 2)$ af, maar 2 moet erbij blijven. Trek $P(X \leqslant 1)$ af.
+        - antwoord: 0.7248
+          uitleg: |-
+            Je nam $P(X \leqslant 4)$, maar 5 hoort erbij.
+    - opgave: |-
+        Wat is de kans dat er op minstens 5 van de 8 adressen wél iemand thuis is?
+      antwoord: |-
+        dan is $X \leqslant 3$: $0{,}7064$
+      nakijken: {getal: 0.7064, tol: 0.0005}
+      fouten:
+        - antwoord: 0.1061
+          uitleg: |-
+            Dat is de kans dat er op minstens 5 adressen \textit{niemand} thuis is.
+        - antwoord: 0.2936
+          uitleg: |-
+            Dat is $P(X \geqslant 4)$. Op minstens 5 adressen iemand thuis betekent op \textit{hoogstens} 3 adressen niemand.
+
 - id: b4-ms1
   soort: bundel
   niveau: 1
@@ -389,6 +459,207 @@
         $X \sim B(n;\, 0{,}5)$ en $\sigma = 4$. Bepaal $n$.
       antwoord: |-
         $\tfrac{n}{4} = 16$, dus $n = 64$
+
+- id: b4-ms4
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verwachtingswaarde en standaardafwijking
+  sectie: 2
+  tags: [kans, verwachtingswaarde, standaardafwijking, aandeel, context]
+  opgave: |-
+    20~\% van de inwoners van een grote stad heeft een bibliotheekkaart. Je vraagt het aan $n$ willekeurige inwoners. $X$ is het aantal met een bibliotheekkaart, en $\tfrac{X}{n}$ is hun aandeel. De standaardafwijking van dat aandeel is $\tfrac{\sigma}{n}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $n = 100$. Bereken $\mu$ en $\sigma$ van $X$, in die volgorde.
+      antwoord: |-
+        $\mu = 20$; $\sigma = \sqrt{16} = 4$
+      nakijken: {getallen: [20, 4]}
+      fouten:
+        - antwoord: [20, 16]
+          uitleg: |-
+            16 is de variantie $np(1 - p)$. Neem nog de vierkantswortel.
+        - antwoord: [20, 4.47]
+          uitleg: |-
+            Dat is $\sqrt{np}$. Je vergat de factor $1 - p = 0{,}8$.
+    - opgave: |-
+        Neem $n = 400$. Bereken $\mu$ en $\sigma$ van $X$, in die volgorde.
+      antwoord: |-
+        $\mu = 80$; $\sigma = \sqrt{64} = 8$
+      nakijken: {getallen: [80, 8]}
+      fouten:
+        - antwoord: [80, 16]
+          uitleg: |-
+            $\mu$ wordt vier keer zo groot, maar $\sigma$ groeit met $\sqrt{n}$: maar twee keer zo groot.
+        - antwoord: [80, 64]
+          uitleg: |-
+            64 is de variantie. Neem nog de vierkantswortel.
+    - opgave: |-
+        Bereken de standaardafwijking van het aandeel $\tfrac{X}{n}$, eerst voor ${n = 100}$ en dan voor ${n = 400}$.
+      antwoord: |-
+        $\tfrac{4}{100} = 0{,}04$; $\tfrac{8}{400} = 0{,}02$
+      nakijken: {getallen: [0.04, 0.02]}
+      fouten:
+        - antwoord: [0.04, 0.08]
+          uitleg: |-
+            Je deelde ook de tweede keer door 100. Deel nu door $n = 400$.
+        - antwoord: [0.2, 0.2]
+          uitleg: |-
+            Dat is $\tfrac{\mu}{n}$, het verwachte aandeel. Deel $\sigma$ door $n$.
+    - opgave: |-
+        Je bevraagt vier keer zoveel inwoners. Wat gebeurt er met de standaardafwijking van het aandeel?
+      antwoord: |-
+        (B): $\sigma$ verdubbelt en $n$ wordt vier keer zo groot
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ze blijft gelijk
+            - |-
+              ze wordt gehalveerd
+            - |-
+              ze verdubbelt
+            - |-
+              ze wordt door 4 gedeeld
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de standaardafwijking van het \textit{aantal} $X$. Het aandeel schommelt net minder.
+        - antwoord: 3
+          uitleg: |-
+            Je deelt door een vier keer zo grote $n$, maar $\sigma$ zelf wordt ook twee keer zo groot.
+        - antwoord: 0
+          uitleg: |-
+            Het verwachte aandeel blijft $0{,}2$, maar het schommelt minder als $n$ groter is.
+    - opgave: |-
+        Bij welke $n$ is de standaardafwijking van het aandeel $0{,}01$?
+      antwoord: |-
+        nog een keer halveren: $n = 4 \cdot 400 = 1600$
+      nakijken: {getal: 1600}
+      fouten:
+        - antwoord: 800
+          uitleg: |-
+            $n$ verdubbelen volstaat niet: om de standaardafwijking van het aandeel te halveren, neem je vier keer zoveel inwoners.
+
+- id: b4-ms5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Verwachtingswaarde en standaardafwijking
+  sectie: 2
+  tags: [kans, verwachtingswaarde, standaardafwijking, onbekende, meerkeuze]
+  opgave: |-
+    Hoeveel binomiale verdelingen $B(n, p)$ met $0 < p < 1$ voldoen aan het gegeven?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\E(X) = 6$ en $\Var(X) = 2$
+      antwoord: |-
+        (B): $1 - p = \tfrac26$, dus $p = \tfrac23$ en $n = 9$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              geen
+            - |-
+              precies één
+            - |-
+              precies twee
+            - |-
+              oneindig veel
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Deel $np(1 - p) = 2$ door $np = 6$: dan ken je $1 - p$, en daarna $n$.
+    - opgave: |-
+        $\E(X) = 5$
+      antwoord: |-
+        (D): elke $n \geqslant 6$ met $p = \tfrac5n$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              geen
+            - |-
+              precies één
+            - |-
+              precies twee
+            - |-
+              oneindig veel
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $B(10;\, 0{,}5)$ voldoet, maar ook $B(20;\, 0{,}25)$ en $B(50;\, 0{,}1)$.
+        - antwoord: 0
+          uitleg: |-
+            $B(10;\, 0{,}5)$ voldoet al.
+    - opgave: |-
+        $\E(X) = 4$ en $\Var(X) = 5$
+      antwoord: |-
+        (A): $\Var(X) = \E(X) \cdot (1 - p)$ is altijd kleiner dan $\E(X)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              geen
+            - |-
+              precies één
+            - |-
+              precies twee
+            - |-
+              oneindig veel
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je vindt $1 - p = \tfrac54$, dus een negatieve $p$. Dat kan niet.
+    - opgave: |-
+        $n = 25$ en $\sigma = 2$
+      antwoord: |-
+        (C): $p(1 - p) = 0{,}16$, dus $p = 0{,}2$ of $p = 0{,}8$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              geen
+            - |-
+              precies één
+            - |-
+              precies twee
+            - |-
+              oneindig veel
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $p$ en $1 - p$ mogen van rol wisselen: er is nog een tweede oplossing.
+        - antwoord: 0
+          uitleg: |-
+            $\sigma = 2$ geeft $25p(1 - p) = 4$. Die vergelijking heeft oplossingen tussen 0 en 1.
+    - opgave: |-
+        $\E(X) = 7$ en $\Var(X) = 2$
+      antwoord: |-
+        (A): $p = \tfrac57$ geeft $n = 9{,}8$, en dat is geen geheel getal
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              geen
+            - |-
+              precies één
+            - |-
+              precies twee
+            - |-
+              oneindig veel
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je vindt één $p$, maar bereken ook $n = \tfrac{7}{p}$. Is dat een aantal herhalingen?
 
 - id: b4-cx1
   soort: bundel
@@ -678,6 +949,184 @@
       antwoord: |-
         $0{,}1n \geqslant 5$: $n \geqslant 50$
 
+- id: b4-vo4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vorm van de verdeling
+  tags: [kans, vorm, staafdiagram, standaardafwijking, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.46cm,font=\scriptsize]
+        \begin{scope}[shift={(0,-0cm)},y=4.4cm]
+          \draw[black!14,very thin] (-.6,0) grid[xstep=20,ystep=.1] (10.6,.4);
+          \foreach \x/\h in {0/.0115,1/.0576,2/.1369,3/.2054,4/.2182,5/.1746,6/.1091,7/.0545,8/.0222,9/.0074,10/.0020}{\staaf{\x}{\h}{.6}}
+          \draw[->,grijs] (-.6,0) -- (11,0) node[right,text=black] {$k$};
+          \draw[->,grijs] (-.6,0) -- (-.6,.45);
+          \foreach \x in {0,...,10}{\node[below] at (\x,0) {\x};}
+          \foreach \t/\l in {.2/{0,2},.4/{0,4}}{\node[left] at (-.6,\t) {\l};}
+          \node[font=\small,anchor=north east] at (10.6,.44) {diagram I};
+        \end{scope}
+        \begin{scope}[shift={(0,-2.75cm)},y=4.4cm]
+          \draw[black!14,very thin] (-.6,0) grid[xstep=20,ystep=.1] (10.6,.4);
+          \foreach \x/\h in {1/.0064,2/.0512,3/.2048,4/.4096,5/.3277}{\staaf{\x}{\h}{.6}}
+          \draw[->,grijs] (-.6,0) -- (11,0) node[right,text=black] {$k$};
+          \draw[->,grijs] (-.6,0) -- (-.6,.45);
+          \foreach \x in {0,...,10}{\node[below] at (\x,0) {\x};}
+          \foreach \t/\l in {.2/{0,2},.4/{0,4}}{\node[left] at (-.6,\t) {\l};}
+          \node[font=\small,anchor=north east] at (10.6,.44) {diagram II};
+        \end{scope}
+        \begin{scope}[shift={(0,-5.5cm)},y=4.4cm]
+          \draw[black!14,very thin] (-.6,0) grid[xstep=20,ystep=.1] (10.6,.4);
+          \foreach \x/\h in {0/.0039,1/.0312,2/.1094,3/.2188,4/.2734,5/.2188,6/.1094,7/.0312,8/.0039}{\staaf{\x}{\h}{.6}}
+          \draw[->,grijs] (-.6,0) -- (11,0) node[right,text=black] {$k$};
+          \draw[->,grijs] (-.6,0) -- (-.6,.45);
+          \foreach \x in {0,...,10}{\node[below] at (\x,0) {\x};}
+          \foreach \t/\l in {.2/{0,2},.4/{0,4}}{\node[left] at (-.6,\t) {\l};}
+          \node[font=\small,anchor=north east] at (10.6,.44) {diagram III};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De staafdiagrammen horen bij $B(5;\, 0{,}8)$, $B(8;\, 0{,}5)$ en $B(20;\, 0{,}2)$, in een andere volgorde. Alle drie hebben ze $\mu = 4$. Heel kleine kansen zijn niet getekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk diagram toont $B(8;\, 0{,}5)$?
+      antwoord: |-
+        (C): symmetrisch rond 4, want $p = 0{,}5$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              diagram I
+            - |-
+              diagram II
+            - |-
+              diagram III
+      sectie: 3
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $p = 0{,}5$ zijn de staven bij 3 en 5 even hoog. Dat is hier niet zo.
+        - antwoord: 1
+          uitleg: |-
+            Daar is 5 de grootste waarde. Bij $n = 8$ kunnen er meer dan 5 successen zijn.
+    - opgave: |-
+        Welk diagram toont $B(20;\, 0{,}2)$?
+      antwoord: |-
+        (A): ook meer dan 8 successen zijn mogelijk, met een langere staart naar rechts
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              diagram I
+            - |-
+              diagram II
+            - |-
+              diagram III
+      sectie: 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Daar is 5 de grootste waarde, dus $n = 5$.
+        - antwoord: 2
+          uitleg: |-
+            Dat diagram is symmetrisch, dus $p = 0{,}5$.
+    - opgave: |-
+        Bereken $\sigma$ bij diagram I, II en III, in die volgorde. Rond af op twee decimalen.
+      antwoord: |-
+        $\sqrt{3{,}2} \approx 1{,}79$; $\sqrt{0{,}8} \approx 0{,}89$; $\sqrt2 \approx 1{,}41$
+      nakijken: {getallen: [1.79, 0.89, 1.41], tol: 0.01}
+      sectie: 2
+      fouten:
+        - antwoord: [3.2, 0.8, 2]
+          uitleg: |-
+            Dat zijn de varianties. Neem nog de vierkantswortel.
+    - opgave: |-
+        $B(n, p)$ heeft ook $\mu = 4$, en haar variantie is 3. Geef $n$ en $p$, in die volgorde.
+      antwoord: |-
+        $1 - p = \tfrac34$: $n = 16$, $p = 0{,}25$
+      nakijken: {getallen: [16, 0.25]}
+      sectie: 2
+      fouten:
+        - antwoord: [5.33, 0.75]
+          uitleg: |-
+            $\tfrac34$ is $1 - p$, niet $p$. Je ziet het ook aan $n$: die moet een geheel getal zijn.
+    - opgave: |-
+        Voor elke binomiale verdeling met $\mu = 4$ is $\sigma < c$. Wat is de kleinste $c$ waarvoor dat klopt?
+      antwoord: |-
+        $\sigma^2 = 4(1 - p) < 4$, en $1 - p$ komt zo dicht bij 1 als je wilt: $c = 2$
+      nakijken: {getal: 2}
+      sectie: 2
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            4 is de grens voor de variantie. Neem de vierkantswortel.
+        - antwoord: 1.79
+          uitleg: |-
+            Dat is $\sigma$ bij $B(20;\, 0{,}2)$. Met een grotere $n$ en een kleinere $p$ wordt $\sigma$ nog groter.
+
+- id: b4-vo5
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Vorm van de verdeling
+  sectie: 3
+  tags: [kans, vorm, meest waarschijnlijke waarde, onbekende]
+  opgave: |-
+    Soms zijn twee opeenvolgende waarden even waarschijnlijk. Neem eerst $X \sim B(11;\, 0{,}25)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Vereenvoudig $\dfrac{P(X = k + 1)}{P(X = k)}$ tot een breuk in $k$, zonder combinaties en zonder machten.
+      antwoord: |-
+        $\dfrac{11 - k}{k + 1} \cdot \dfrac{0{,}25}{0{,}75} = \dfrac{11 - k}{3(k + 1)}$
+      nakijken: {uitdr: "(11-k)/(3*(k+1))"}
+      fouten:
+        - antwoord: "(11-k)/(k+1)"
+          uitleg: |-
+            Je vergat de machten van $p$ en $1 - p$. Hun verhouding is $\tfrac{0{,}25}{0{,}75} = \tfrac13$.
+        - antwoord: "(11-k)/(4*(k+1))"
+          uitleg: |-
+            Er komt een factor $p$ bij, maar er valt ook een factor $1 - p$ weg: vermenigvuldig met $\tfrac{p}{1 - p}$, niet met $p$.
+    - opgave: |-
+        Voor welke $k$ is $P(X = k + 1) = P(X = k)$?
+      antwoord: |-
+        $11 - k = 3k + 3$, dus $k = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Je stelde $\tfrac{11 - k}{k + 1}$ gelijk aan 1. De factor $\tfrac{p}{1 - p} = \tfrac13$ hoort erbij.
+    - opgave: |-
+        Welke twee waarden van $X$ zijn het meest waarschijnlijk? De kleinste eerst.
+      antwoord: |-
+        $2$ en $3$, allebei met kans $\approx 0{,}258$: tot 2 stijgen de staven, na 3 dalen ze
+      nakijken: {getallen: [2, 3]}
+    - opgave: |-
+        $X \sim B(14, p)$ en $P(X = 5) = P(X = 6)$. Bepaal $p$.
+      antwoord: |-
+        $\tfrac{9}{6} \cdot \tfrac{p}{1 - p} = 1$, dus $9p = 6 - 6p$ en $p = 0{,}4$
+      nakijken: {getal: 0.4}
+      fouten:
+        - antwoord: 0.393
+          uitleg: |-
+            Je nam $5{,}5 : 14$, het midden van 5 en 6 gedeeld door $n$. Dat komt in de buurt, maar stel de twee kansen echt aan elkaar gelijk.
+        - antwoord: 0.6
+          uitleg: |-
+            Je wisselde $p$ en $1 - p$. Dan zijn 8 en 9 even waarschijnlijk.
+    - opgave: |-
+        $X \sim B(n;\, 0{,}35)$. Wat is de kleinste $n$ waarvoor de grootste kans bij twee waarden tegelijk voorkomt?
+      antwoord: |-
+        $\tfrac{n - k}{k + 1} \cdot \tfrac{7}{13} = 1$ geeft $k + 1 = 0{,}35(n + 1)$; dat is geheel als $n + 1$ een veelvoud is van 20: $n = 19$
+      nakijken: {getal: 19}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            Niet $0{,}35n$ maar $0{,}35(n + 1)$ moet een geheel getal zijn.
+
 - id: b4-ve1
   soort: bundel
   niveau: 2
@@ -731,6 +1180,101 @@
         Wat besluit je?
       antwoord: |-
         de kans is kleiner dan 5~\%: 11 is verrassend; misschien klopt de 2~\% niet meer
+
+- id: b4-zf3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 1
+  tags: [kans, fout zoeken, complement, meerkeuze, context]
+  opgave: |-
+    In elke redenering is één stap fout. De stappen erna rekenen met die fout verder.\par\smallskip
+    \textbf{Redenering 1.} Je neemt een groepsfoto van 12 personen. Elke persoon knippert net op dat moment met kans $0{,}05$, los van de andere. Hoeveel foto's neem je minstens, om met minstens 95~\% kans een foto te hebben waarop niemand knippert?\\
+    \textbf{Stap 1.} De kans dat op één foto niemand knippert, is $0{,}95^{12} \approx 0{,}540$.\\
+    \textbf{Stap 2.} De kans dat er bij $m$ foto's minstens één goede is, is $1 - 0{,}540^m$.\\
+    \textbf{Stap 3.} Voor $m = 4$ is dat $\approx 0{,}915$, en voor $m = 5$ is het $\approx 0{,}954$.\\
+    \textbf{Stap 4.} Je neemt dus minstens 5 foto's.\par\smallskip
+    \textbf{Redenering 2.} $X \sim B(14;\, 0{,}7)$. Bereken $P(X \geqslant 10)$ met het aantal mislukkingen.\\
+    \textbf{Stap 1.} Het aantal mislukkingen is $Y = 14 - X$, met $Y \sim B(14;\, 0{,}3)$.\\
+    \textbf{Stap 2.} $X \geqslant 10$ betekent $Y \geqslant 4$.\\
+    \textbf{Stap 3.} $P(Y \geqslant 4) = 1 - P(Y \leqslant 3)$.\\
+    \textbf{Stap 4.} Dat is $1 - 0{,}355 = 0{,}645$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke stap in redenering 1 is fout?
+      antwoord: |-
+        (B): het complement is \textit{alle $m$ foto's mislukt}: $1 - (1 - 0{,}540)^m = 1 - 0{,}460^m$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Niemand knippert als alle 12 personen de ogen open hebben: $0{,}95^{12}$ klopt.
+        - antwoord: 2
+          uitleg: |-
+            De getallen zijn juist berekend met de formule van stap 2. Kijk die formule na.
+        - antwoord: 3
+          uitleg: |-
+            5 volgt uit stap 3, en er wordt juist afgerond. De fout zit vroeger.
+    - opgave: |-
+        Hoeveel foto's neem je wel minstens?
+      antwoord: |-
+        $1 - 0{,}460^3 \approx 0{,}903$ en $1 - 0{,}460^4 \approx 0{,}955$: $4$ foto's
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is het besluit van de foute redenering. $0{,}540^m$ is de kans dat \textit{alle} foto's goed zijn.
+        - antwoord: 3
+          uitleg: |-
+            Met 3 foto's is de kans maar $\approx 0{,}903$, en dat is minder dan 95~\%.
+    - opgave: |-
+        Welke stap in redenering 2 is fout?
+      antwoord: |-
+        (B): 10 of meer successen betekent 4 of \textit{minder} mislukkingen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $Y$ telt de mislukkingen, en die hebben kans $1 - 0{,}7 = 0{,}3$. Dat klopt.
+        - antwoord: 2
+          uitleg: |-
+            Het complement van $Y \geqslant 4$ is $Y \leqslant 3$. Dat klopt.
+    - opgave: |-
+        Bereken $P(X \geqslant 10)$. Rond af op drie decimalen.
+      antwoord: |-
+        $P(Y \leqslant 4) \approx 0{,}584$
+      nakijken: {getal: 0.584, tol: 0.001}
+      fouten:
+        - antwoord: 0.645
+          uitleg: |-
+            Dat is de uitkomst van de foute redenering: $P(Y \geqslant 4)$.
+        - antwoord: 0.355
+          uitleg: |-
+            Dat is $P(Y \leqslant 3)$, dus $P(X \geqslant 11)$. Bij 4 mislukkingen zijn er 10 successen, en die tellen mee.
 
 - id: b4-zf1
   soort: bundel
@@ -826,6 +1370,56 @@
         Controleer de kapiteinsregel $k \tbinom{n}{k} = n \tbinom{n - 1}{k - 1}$ voor $n = 6$ en $k = 4$.
       antwoord: |-
         $4 \cdot 15 = 60$ en $6 \cdot 10 = 60$
+
+- id: b4-bw2
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  sectie: 1
+  tags: [kans, bewijs, binomium, even en oneven]
+  opgave: |-
+    $X \sim B(n, p)$ met $0 < p < 1$. Je onderzoekt de kans $E_n$ dat het aantal successen even is (0 is even).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $E_3$ voor $p = 0{,}2$.
+      antwoord: |-
+        $P(X = 0) + P(X = 2) = 0{,}512 + 0{,}096 = 0{,}608$
+      nakijken: {getal: 0.608}
+      fouten:
+        - antwoord: 0.096
+          uitleg: |-
+            Je vergat $X = 0$: ook 0 is even.
+        - antwoord: 0.392
+          uitleg: |-
+            Dat is de kans op een \textit{oneven} aantal: $P(X = 1) + P(X = 3)$.
+    - opgave: |-
+        Toon aan dat $E_n = \tfrac12\bigl(1 + (1 - 2p)^n\bigr)$. Werk daarvoor $\bigl((1 - p) + p\bigr)^n$ en $\bigl((1 - p) - p\bigr)^n$ uit met het binomium van Newton, en tel ze op.
+      antwoord: |-
+        de eerste uitwerking heeft als termen alle kansen $P(X = k)$, samen 1; in de tweede krijgt $P(X = k)$ het teken $(-1)^k$, samen $(1 - 2p)^n$; in de som vallen de oneven $k$ weg en staan de even $k$ dubbel: $1 + (1 - 2p)^n = 2E_n$
+    - opgave: |-
+        Voor welke $p$ is $E_n = \tfrac12$, voor elke $n$?
+      antwoord: |-
+        $(1 - 2p)^n = 0$, dus $p = 0{,}5$
+      nakijken: {getal: 0.5}
+    - opgave: |-
+        Neem $p = 0{,}9$. Bereken $E_{10}$ en $E_{11}$, in die volgorde. Rond af op drie decimalen.
+      antwoord: |-
+        $\tfrac12(1 + (-0{,}8)^{10}) \approx 0{,}554$; $\tfrac12(1 + (-0{,}8)^{11}) \approx 0{,}457$
+      nakijken: {getallen: [0.554, 0.457], tol: 0.001}
+      fouten:
+        - antwoord: [0.446, 0.457]
+          uitleg: |-
+            $(-0{,}8)^{10}$ is positief. Zet haakjes rond $-0{,}8$ op je rekentoestel.
+        - antwoord: [0.554, 0.543]
+          uitleg: |-
+            $(-0{,}8)^{11}$ is negatief: een oneven macht houdt het minteken.
+    - opgave: |-
+        Waar of niet waar: is $p < \tfrac12$, dan is een even aantal successen waarschijnlijker dan een oneven aantal, voor elke $n$.
+      antwoord: |-
+        waar: $1 - 2p > 0$, dus $(1 - 2p)^n > 0$ en $E_n > \tfrac12$
+      nakijken: {waar: true}
 
 - id: b4-dk1
   soort: bundel
@@ -931,6 +1525,77 @@
         $\tbinom{8}{2} \cdot 0{,}3^{2} \cdot 0{,}7^{6} \approx 0{,}2965$
       nakijken: {getal: 0.2965, tol: 0.0005}
 
+- id: b4-fo5
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De formule
+  sectie: 1
+  tags: [kans, binomiale verdeling, formule lezen, meerkeuze]
+  opgave: |-
+    Lees de formule $P(X = k) = \tbinom{n}{k}\, p^k (1 - p)^{n - k}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $P(X = k) = \tbinom{9}{2} \cdot 0{,}35^2 \cdot 0{,}65^7$. Geef $n$, $p$ en $k$, in die volgorde.
+      antwoord: |-
+        $n = 9$, $p = 0{,}35$, $k = 2$
+      nakijken: {getallen: [9, 0.35, 2]}
+      fouten:
+        - antwoord: [9, 0.65, 2]
+          uitleg: |-
+            $p$ is het grondtal bij de exponent $k = 2$. Het andere grondtal, $0{,}65$, is de kans op een mislukking.
+        - antwoord: [7, 0.35, 2]
+          uitleg: |-
+            7 is het aantal mislukkingen. Het aantal herhalingen staat bovenaan in $\tbinom{9}{2}$.
+    - opgave: |-
+        In $P(X = \square) = \tbinom{12}{\square} \cdot 0{,}2^{\square} \cdot 0{,}8^{9}$ staat drie keer hetzelfde getal. Welk?
+      antwoord: |-
+        $12 - 9 = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            9 is het aantal mislukkingen. De twee exponenten zijn samen $n = 12$.
+    - opgave: |-
+        Een scanner leest een ticket meteen met kans $0{,}9$, los van de andere tickets. Je scant 6 tickets. Hoe bereken je de kans dat er precies 5 meteen gelezen worden?
+      antwoord: |-
+        (C): 5 successen, 1 mislukking, en $\tbinom65 = 6$ volgordes
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $0{,}9^5\cdot0{,}1$
+            - |-
+              $6\cdot0{,}9^5$
+            - |-
+              $6\cdot0{,}9^5\cdot0{,}1$
+            - |-
+              $6\cdot0{,}1^5\cdot0{,}9$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de kans op één bepaalde volgorde. Er zijn $\tbinom65 = 6$ volgordes.
+        - antwoord: 1
+          uitleg: |-
+            Je vergat het ene ticket dat niet meteen gelezen wordt.
+        - antwoord: 3
+          uitleg: |-
+            Dat is de kans op precies 5 tickets die \textit{niet} meteen gelezen worden.
+    - opgave: |-
+        $X \sim B(4, p)$ en $P(X = 4) = 0{,}0081$. Bepaal $p$.
+      antwoord: |-
+        $p^4 = 0{,}0081$, dus $p = 0{,}3$
+      nakijken: {getal: 0.3}
+      fouten:
+        - antwoord: 0.002025
+          uitleg: |-
+            Je deelde door 4. Vier successen na elkaar geven $p^4$, niet $4p$: neem de vierdemachtswortel.
+        - antwoord: 0.09
+          uitleg: |-
+            Dat is de vierkantswortel, en dus $p^2$. Neem de wortel nog een keer.
+
 - id: b4-rt3
   soort: bundel
   niveau: 1
@@ -972,6 +1637,137 @@
       antwoord: |-
         \texttt{binompdf(60,1/6,10)} $\approx 0{,}137$
 
+- id: b4-rt4
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Met het rekentoestel
+  sectie: 1
+  tags: [kans, rekentoestel, grenzen, meerkeuze, context]
+  opgave: |-
+    40~\% van de bezoekers van een museum neemt een audiogids, los van elkaar. $X$ is het aantal met een audiogids bij 18 willekeurige bezoekers. Welke invoer geeft de kans?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Minder dan 5 van de 18 nemen een audiogids.
+      antwoord: |-
+        (B): $X < 5$ is $X \leqslant 4$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{binomcdf(18,0.4,5)}
+            - |-
+              \texttt{binomcdf(18,0.4,4)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,5)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,4)}
+            - |-
+              \texttt{binompdf(18,0.4,5)}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Daar telt 5 mee. \textit{Minder dan 5} is hoogstens 4.
+        - antwoord: 2
+          uitleg: |-
+            Dat is \textit{meer} dan 5.
+    - opgave: |-
+        Minstens 5 van de 18 nemen een audiogids.
+      antwoord: |-
+        (D): het complement van $X \leqslant 4$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              \texttt{binomcdf(18,0.4,5)}
+            - |-
+              \texttt{binomcdf(18,0.4,4)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,5)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,4)}
+            - |-
+              \texttt{binompdf(18,0.4,5)}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Daar trek je ook $P(X = 5)$ af. Maar 5 hoort bij \textit{minstens 5}.
+        - antwoord: 0
+          uitleg: |-
+            Dat is \textit{hoogstens} 5.
+    - opgave: |-
+        Precies 13 van de 18 nemen er \textit{geen}.
+      antwoord: |-
+        (E): dan nemen er precies 5 wel een, dus $X = 5$
+      nakijken:
+        keuze:
+          juist: 4
+          opties:
+            - |-
+              \texttt{binomcdf(18,0.4,5)}
+            - |-
+              \texttt{binomcdf(18,0.4,4)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,5)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,4)}
+            - |-
+              \texttt{binompdf(18,0.4,5)}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is hoogstens 5 audiogidsen. \textit{Precies} vraagt \texttt{binompdf}.
+    - opgave: |-
+        Meer dan 5 van de 18 nemen een audiogids.
+      antwoord: |-
+        (C): het complement van $X \leqslant 5$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              \texttt{binomcdf(18,0.4,5)}
+            - |-
+              \texttt{binomcdf(18,0.4,4)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,5)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,4)}
+            - |-
+              \texttt{binompdf(18,0.4,5)}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $P(X \geqslant 5)$: daar telt 5 mee.
+    - opgave: |-
+        Minstens 13 van de 18 nemen er \textit{geen}.
+      antwoord: |-
+        (A): dan nemen er hoogstens 5 wel een, dus $X \leqslant 5$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              \texttt{binomcdf(18,0.4,5)}
+            - |-
+              \texttt{binomcdf(18,0.4,4)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,5)}
+            - |-
+              1 $-$ \texttt{binomcdf(18,0.4,4)}
+            - |-
+              \texttt{binompdf(18,0.4,5)}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij precies 13 zonder audiogids is $X = 5$, en dat telt mee.
+        - antwoord: 3
+          uitleg: |-
+            Meer bezoekers \textit{zonder} betekent minder bezoekers \textit{met} audiogids: de ongelijkheid keert om.
+
 - id: b4-bn2
   soort: bundel
   niveau: 1
@@ -1007,6 +1803,72 @@
         In een grote stad heeft 22~\% een hond. Wat is de kans dat van 50 lukraak gekozen inwoners er tussen 8 en 12 een hond hebben, grenzen inbegrepen?
       antwoord: |-
         $X \sim B(50;\, 0{,}22)$, $P(8 \leqslant X \leqslant 12)$
+
+- id: b4-bn3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Binomiaal of niet
+  tags: [kans, binomiale verdeling, som, context]
+  opgave: |-
+    Elif en Bas gooien proppen papier naar een papierbak. Elke worp raakt met kans $0{,}4$, los van de andere worpen. Elif gooit 6 keer en Bas 9 keer. $X$ is het aantal treffers van Elif, $Y$ dat van Bas.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het totaal $X + Y$ is ook binomiaal verdeeld. Geef $n$ en $p$, in die volgorde.
+      antwoord: |-
+        $n = 15$, $p = 0{,}4$: samen zijn het 15 worpen met dezelfde kans
+      nakijken: {getallen: [15, 0.4]}
+      sectie: 1
+      fouten:
+        - antwoord: [15, 0.8]
+          uitleg: |-
+            Het aantal worpen tel je op, de kans niet: elke worp raakt nog altijd met kans $0{,}4$.
+        - antwoord: [54, 0.4]
+          uitleg: |-
+            Er zijn $6 + 9$ worpen, niet $6 \cdot 9$.
+    - opgave: |-
+        Wat is de kans op precies 6 treffers samen? Rond af op drie decimalen.
+      antwoord: |-
+        $\tbinom{15}{6} \cdot 0{,}4^6 \cdot 0{,}6^9 \approx 0{,}207$
+      nakijken: {getal: 0.207, tol: 0.001}
+      sectie: 1
+      fouten:
+        - antwoord: 0.078
+          uitleg: |-
+            Dat is de kans op 2 treffers van Elif én 4 van Bas. Er zijn nog andere manieren om samen 6 treffers te halen.
+    - opgave: |-
+        Wat is de kans dat Elif precies 2 keer raakt en Bas precies 4 keer? Rond af op drie decimalen.
+      antwoord: |-
+        $P(X = 2) \cdot P(Y = 4) \approx 0{,}3110 \cdot 0{,}2508 \approx 0{,}078$
+      nakijken: {getal: 0.078, tol: 0.001}
+      sectie: 1
+      fouten:
+        - antwoord: 0.562
+          uitleg: |-
+            Je telde de twee kansen op. Het moet allebei gebeuren, en de worpen zijn onafhankelijk: vermenigvuldig.
+        - antwoord: 0.207
+          uitleg: |-
+            Dat is de kans op 6 treffers samen, hoe ze ook verdeeld zijn.
+    - opgave: |-
+        Bas gaat dichterbij staan: hij raakt nu met kans $0{,}6$, Elif nog altijd met kans $0{,}4$. Waar of niet waar: het totaal van de 15 worpen is nog altijd binomiaal verdeeld.
+      antwoord: |-
+        niet waar: de kans op een treffer is niet meer bij elke worp dezelfde
+      nakijken: {waar: false}
+      sectie: 1
+    - opgave: |-
+        Hoeveel treffers verwacht je dan samen, als Bas met kans $0{,}6$ raakt?
+      antwoord: |-
+        $6 \cdot 0{,}4 + 9 \cdot 0{,}6 = 7{,}8$
+      nakijken: {getal: 7.8}
+      sectie: 2
+      fouten:
+        - antwoord: 7.5
+          uitleg: |-
+            Je rekende met de gemiddelde kans $0{,}5$. Bas gooit vaker dan Elif, dus zijn kans weegt zwaarder.
+        - antwoord: 6
+          uitleg: |-
+            Dat is het verwachte aantal als Bas ook met kans $0{,}4$ raakt.
 
 - id: b4-cx9
   soort: bundel
@@ -1104,6 +1966,102 @@
       antwoord: |-
         $\mu = 50$; $P(X \geqslant 58) \approx 0{,}067$: niet verrassend genoeg
 
+- id: b4-ve5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Is een uitkomst verrassend?
+  sectie: 3
+  tags: [kans, binomiale verdeling, verrassend, meerkeuze, context]
+  opgave: |-
+    Een muziekapp speelt je lijst in willekeurige volgorde: bij elk nummer kiest ze lukraak uit de hele lijst, los van de vorige keuzes. 20~\% van je lijst is van je favoriete groep. $X$ is hoe vaak je die groep hoort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je luistert naar 40 nummers en hoort de groep 11 keer. Hoeveel keer verwacht je de groep te horen?
+      antwoord: |-
+        $40 \cdot 0{,}2 = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Met welke kans beoordeel je of 11 keer verrassend veel is?
+      antwoord: |-
+        (C): minstens zo ver boven $\mu = 8$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $P(X = 11)$
+            - |-
+              $P(X > 11)$
+            - |-
+              $P(X \geqslant 11)$
+            - |-
+              $P(X \leqslant 11)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Elke uitkomst op zich heeft een kleine kans, ook een gewone. Kijk naar alle uitkomsten die \textit{minstens zo extreem} zijn.
+        - antwoord: 1
+          uitleg: |-
+            De uitkomst 11 zelf hoort erbij: \textit{minstens} zo extreem.
+        - antwoord: 3
+          uitleg: |-
+            11 ligt boven $\mu = 8$. Kijk dan naar 11 of meer.
+    - opgave: |-
+        Bereken die kans. Rond af op drie decimalen.
+      antwoord: |-
+        $1 - P(X \leqslant 10) \approx 0{,}161$
+      nakijken: {getal: 0.161, tol: 0.001}
+      fouten:
+        - antwoord: 0.088
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 11)$: zo valt 11 zelf weg.
+        - antwoord: 0.073
+          uitleg: |-
+            Dat is de kans op \textit{precies} 11 keer.
+        - antwoord: 0.839
+          uitleg: |-
+            Dat is $P(X \leqslant 10)$. Neem nog het complement.
+    - opgave: |-
+        Na 200 nummers heb je de groep 55 keer gehoord. Hoe groot is de kans op minstens 55 keer? Rond af op vier decimalen.
+      antwoord: |-
+        $\mu = 40$; $1 - P(X \leqslant 54) \approx 0{,}0066$
+      nakijken: {getal: 0.0066, tol: 0.0002}
+      fouten:
+        - antwoord: 0.0041
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 55)$: zo valt 55 zelf weg.
+        - antwoord: 0.0025
+          uitleg: |-
+            Dat is de kans op \textit{precies} 55 keer.
+    - opgave: |-
+        11 van de 40 en 55 van de 200 zijn allebei $27{,}5$~\%. Wat besluit je, met 5~\% als grens?
+      antwoord: |-
+        (B): $0{,}161 > 0{,}05$, maar $0{,}0066 < 0{,}05$; bij een grote $n$ schommelt het aandeel minder
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Geen van de twee is verrassend: het verschil met 20~\% is klein.
+            - |-
+              Alleen 55 van de 200 is verrassend: je twijfelt of de app echt lukraak kiest.
+            - |-
+              Allebei zijn ze even verrassend, want het aandeel is hetzelfde.
+            - |-
+              55 van de 200 bewijst dat de app niet lukraak kiest.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Of een verschil klein is, hangt af van $n$. Vergelijk de twee kansen met $0{,}05$.
+        - antwoord: 2
+          uitleg: |-
+            Het aandeel is hetzelfde, maar de kansen zijn $0{,}161$ en $0{,}0066$. Hoe groter $n$, hoe minder het aandeel schommelt.
+        - antwoord: 3
+          uitleg: |-
+            Een kleine kans is een sterke aanwijzing, geen bewijs: ook bij een lukrake keuze gebeurt het soms.
+
 - id: b4-zf2
   soort: bundel
   niveau: 2
@@ -1145,6 +2103,118 @@
         waar: $np + n(1 - p) = n$
       nakijken: {waar: true}
 
+- id: b4-wn3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [kans, altijd soms of nooit, meerkeuze]
+  opgave: |-
+    $X \sim B(n, p)$ met $n \geqslant 2$ en $0 < p < 1$. Klopt de uitspraak altijd, soms of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\Var(X)$ is kleiner dan $\E(X)$.
+      antwoord: |-
+        (A): $\Var(X) = \E(X) \cdot (1 - p)$ en $1 - p < 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Voor $\sigma$ zou \textit{soms} kloppen. De variantie is $np \cdot (1 - p)$: vergelijk dat met $np$.
+    - opgave: |-
+        $P(X = 0) + P(X = n) = 1$
+      antwoord: |-
+        (C): $X = 1$ heeft ook een positieve kans, dus de som is kleiner dan 1
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 1
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            \textit{Geen enkele} is niet het complement van \textit{allemaal}: er zijn nog waarden tussen 0 en $n$.
+        - antwoord: 1
+          uitleg: |-
+            Bij $n = 1$ zou het kloppen, maar hier is $n \geqslant 2$.
+    - opgave: |-
+        $X$ kan gelijk zijn aan $\E(X)$.
+      antwoord: |-
+        (B): wel bij $B(10;\, 0{,}5)$, niet bij $B(5;\, 0{,}5)$ met $\mu = 2{,}5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $X$ is een geheel getal, maar $np$ is dat niet altijd.
+        - antwoord: 2
+          uitleg: |-
+            Is $np$ een geheel getal, zoals bij $B(10;\, 0{,}5)$, dan kan het wel.
+    - opgave: |-
+        0 is de meest waarschijnlijke waarde van $X$.
+      antwoord: |-
+        (B): wel bij $B(3;\, 0{,}1)$, niet bij $B(3;\, 0{,}5)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 3
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Neem een kleine $p$: bij $B(3;\, 0{,}1)$ is $P(X = 0) = 0{,}729$.
+    - opgave: |-
+        Doe je één herhaling meer, met dezelfde $p$, dan wordt $P(X \leqslant 1)$ kleiner.
+      antwoord: |-
+        (A): wie na $n + 1$ herhalingen hoogstens 1 succes heeft, had dat na $n$ ook al, maar niet omgekeerd
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 1
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een extra herhaling kan het aantal successen alleen gelijk laten of groter maken, welke $p$ je ook neemt.
+
 - id: b4-dk5
   soort: bundel
   niveau: 3
@@ -1175,6 +2245,107 @@
       antwoord: |-
         nee: zelfs een slechte partij met 10~\% defect wordt nog in ongeveer $39$~\% van de gevallen goedgekeurd
 
+- id: b4-dk6
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [kans, denkopgave, grafiek, functie, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.27cm,y=3.8cm,font=\scriptsize]
+        \draw[black!14,very thin] (0,0) grid[xstep=5,ystep=.2] (20,1);
+        \draw[->,grijs] (0,0) -- (21,0) node[right,text=black] {$p$};
+        \draw[->,grijs] (0,0) -- (0,1.12);
+        \foreach \x in {5,10,15,20}{\node[below] at (\x,0) {\x~\%};}
+        \foreach \t/\l in {0/0,.2/{0,2},.4/{0,4},.6/{0,6},.8/{0,8},1/1}{\node[left] at (0,\t) {\l};}
+        \draw[accent,very thick] plot[domain=0:20,samples=80,smooth] (\x,{(1-\x/100)^10});
+        \draw[fel!80!black,very thick] plot[domain=0:20,samples=80,smooth] (\x,{(1-\x/100)^39*(1+.39*\x)});
+        \node[font=\small] at (11.6,.4) {I};
+        \node[font=\small] at (4.2,.3) {II};
+      \end{tikzpicture}
+  opgave: |-
+    Een winkel krijgt een partij van duizenden fietsbellen. Een onbekend deel $p$ is defect. De winkel neemt een steekproef, en kiest tussen twee plannen:\par\smallskip
+    \textbf{Plan A.} Test 10 bellen, en keur de partij goed als er geen enkele defect is.\\
+    \textbf{Plan B.} Test 40 bellen, en keur de partij goed als er hoogstens 1 defect is.\par\smallskip
+    $A(p)$ en $B(p)$ zijn de kansen op goedkeuring. De figuur toont hun grafieken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef het voorschrift van $A(p)$.
+      antwoord: |-
+        $A(p) = (1 - p)^{10}$
+      nakijken: {uitdr: "(1-p)^10"}
+      fouten:
+        - antwoord: "1-p^10"
+          uitleg: |-
+            Dat is de kans dat ze niet \textit{allemaal} defect zijn. Alle 10 bellen moeten goed zijn, elk met kans $1 - p$.
+        - antwoord: "p^10"
+          uitleg: |-
+            Dat is de kans dat alle 10 bellen defect zijn.
+    - opgave: |-
+        Geef het voorschrift van $B(p)$.
+      antwoord: |-
+        $B(p) = (1 - p)^{40} + 40p(1 - p)^{39}$
+      nakijken: {uitdr: "(1-p)^40+40*p*(1-p)^39"}
+      fouten:
+        - antwoord: "40*p*(1-p)^39"
+          uitleg: |-
+            Dat is de kans op \textit{precies} 1 defecte bel. Ook 0 defecte bellen is goed.
+        - antwoord: "(1-p)^40+p*(1-p)^39"
+          uitleg: |-
+            De ene defecte bel kan elk van de 40 zijn: je vergat de factor $\tbinom{40}{1}$.
+    - opgave: |-
+        Welke grafiek hoort bij plan B?
+      antwoord: |-
+        (B): bij $p = 0{,}1$ is $A \approx 0{,}349$ en $B \approx 0{,}080$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              grafiek I
+            - |-
+              grafiek II
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij plan B mag er 1 defecte zijn, maar je test ook vier keer zoveel bellen. Bereken beide kansen bij $p = 0{,}1$.
+    - opgave: |-
+        Een goede partij heeft 1~\% defecte bellen, een slechte 10~\%. Welk plan keurt een goede partij vaker goed én een slechte minder vaak?
+      antwoord: |-
+        (B): bij 1~\% is $A \approx 0{,}904$ en $B \approx 0{,}939$, bij 10~\% is $A \approx 0{,}349$ en $B \approx 0{,}080$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              plan A
+            - |-
+              plan B
+            - |-
+              geen van de twee
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Plan A keurt een slechte partij in 35~\% van de gevallen goed. Bereken ook plan B.
+        - antwoord: 2
+          uitleg: |-
+            De grafieken snijden elkaar dicht bij 2~\%. Bereken de kansen bij 1~\% en bij 10~\%.
+    - opgave: |-
+        Bij hoeveel procent defecte bellen keurt plan A de partij goed met kans $0{,}5$? Rond af op één decimaal.
+      antwoord: |-
+        $1 - p = \sqrt[10]{0{,}5} \approx 0{,}933$, dus $\approx 6{,}7$~\%
+      nakijken: {getal: 6.7, tol: 0.05, eenheid: '%'}
+      fouten:
+        - antwoord: 93.3
+          uitleg: |-
+            Dat is $1 - p$, het deel \textit{goede} bellen.
+        - antwoord: 5
+          uitleg: |-
+            Dan verwacht je $0{,}5$ defecte bellen, maar de kans op goedkeuring is $0{,}95^{10} \approx 0{,}599$.
+
 - id: b4-cx12
   soort: bundel
   niveau: 1
@@ -1204,6 +2375,199 @@
       antwoord: |-
         $0{,}196$
       nakijken: {getal: 0.196, tol: 0.005}
+
+- id: b4-cx13
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  tags: [kans, context, complement]
+  opgave: |-
+    In een escaperoom raakt 65~\% van de groepen op tijd buiten, los van elkaar. Op zaterdag spelen er 9 groepen. Rond kansen af op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $Y$ is het aantal groepen dat \textit{niet} op tijd buiten raakt. Geef $n$ en $p$ voor $Y$, in die volgorde.
+      antwoord: |-
+        $Y \sim B(9;\, 0{,}35)$
+      nakijken: {getallen: [9, 0.35]}
+      sectie: 1
+      fouten:
+        - antwoord: [9, 0.65]
+          uitleg: |-
+            $0{,}65$ is de kans dat een groep wel buiten raakt. $Y$ telt de andere groepen.
+    - opgave: |-
+        Wat is de kans dat er precies 6 groepen op tijd buiten raken?
+      antwoord: |-
+        $\tbinom96 \cdot 0{,}65^6 \cdot 0{,}35^3 \approx 0{,}272$
+      nakijken: {getal: 0.272, tol: 0.002}
+      sectie: 1
+      fouten:
+        - antwoord: 0.003
+          uitleg: |-
+            Je vergat $\tbinom96 = 84$: elk zestal groepen kan het zijn.
+        - antwoord: 0.042
+          uitleg: |-
+            Dat is de kans dat er precies 6 \textit{niet} op tijd buiten raken.
+    - opgave: |-
+        Wat is de kans dat er minstens 7 groepen op tijd buiten raken?
+      antwoord: |-
+        $1 - P(X \leqslant 6) \approx 0{,}337$
+      nakijken: {getal: 0.337, tol: 0.002}
+      sectie: 1
+      fouten:
+        - antwoord: 0.121
+          uitleg: |-
+            Dat is $1 - P(X \leqslant 7)$, de kans op minstens 8 groepen.
+        - antwoord: 0.663
+          uitleg: |-
+            Dat is $P(X \leqslant 6)$. Neem nog het complement.
+    - opgave: |-
+        Wat is de kans dat minstens één groep niet op tijd buiten raakt?
+      antwoord: |-
+        $1 - 0{,}65^9 \approx 0{,}979$
+      nakijken: {getal: 0.979, tol: 0.002}
+      sectie: 1
+      fouten:
+        - antwoord: 0.021
+          uitleg: |-
+            Dat is de kans dat alle groepen op tijd buiten raken. Neem nog het complement.
+        - antwoord: 1
+          uitleg: |-
+            Je berekende $1 - 0{,}35^9$: minstens één groep raakt \textit{wel} op tijd buiten.
+
+- id: b4-cx14
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [kans, context, cumulatief, hoeveel minstens]
+  opgave: |-
+    In een klimzaal huurt 30~\% van de klimmers een klimgordel, los van elkaar. De gordels hebben één maat die iedereen past.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Er komen 40 klimmers. De zaal legt net zoveel gordels klaar als ze er verwacht te verhuren. Wat is de kans dat dat volstaat? Rond af op drie decimalen.
+      antwoord: |-
+        $40 \cdot 0{,}3 = 12$ gordels; $P(X \leqslant 12) \approx 0{,}577$
+      nakijken: {getal: 0.577, tol: 0.002}
+      sectie: 1
+      fouten:
+        - antwoord: 0.137
+          uitleg: |-
+            Dat is de kans dat er \textit{precies} 12 gehuurd worden. Met minder huurders volstaat het ook.
+        - antwoord: 0.441
+          uitleg: |-
+            Dat is $P(X \leqslant 11)$. Bij precies 12 huurders volstaan 12 gordels ook.
+    - opgave: |-
+        Hoeveel gordels legt de zaal minstens klaar om bij 40 klimmers met minstens 95~\% kans genoeg te hebben?
+      antwoord: |-
+        $P(X \leqslant 16) \approx 0{,}937$ en $P(X \leqslant 17) \approx 0{,}968$: $17$ gordels
+      nakijken: {getal: 17}
+      sectie: 1
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Bij 16 gordels is de kans $\approx 0{,}937$. Dat is net te weinig.
+        - antwoord: 38
+          uitleg: |-
+            Je nam 95~\% van 40. De 95~\% is een kans, geen deel van de klimmers.
+    - opgave: |-
+        Hoeveel gordels zijn er minstens nodig bij 80 klimmers, met dezelfde zekerheid?
+      antwoord: |-
+        $P(X \leqslant 30) \approx 0{,}941$ en $P(X \leqslant 31) \approx 0{,}964$: $31$ gordels
+      nakijken: {getal: 31}
+      sectie: 1
+      fouten:
+        - antwoord: 34
+          uitleg: |-
+            Je verdubbelde 17. Dat volstaat zeker, maar het kan met minder.
+        - antwoord: 30
+          uitleg: |-
+            Bij 30 gordels is de kans $\approx 0{,}941$. Dat is net te weinig.
+    - opgave: |-
+        Waarom heb je bij twee keer zoveel klimmers niet twee keer zoveel gordels nodig?
+      antwoord: |-
+        (C): $\mu$ gaat van 12 naar 24, maar $\sigma$ maar van $\approx 2{,}90$ naar $\approx 4{,}10$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\mu$ verdubbelt niet.
+            - |-
+              $\mu$ en $\sigma$ blijven gelijk.
+            - |-
+              $\mu$ verdubbelt, maar $\sigma$ wordt maar $\sqrt2$ keer zo groot.
+            - |-
+              $\sigma$ verdubbelt, maar $\mu$ niet.
+      sectie: 2
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $\mu = np$ verdubbelt wel: van 12 naar 24.
+        - antwoord: 1
+          uitleg: |-
+            $n$ verandert, dus $np$ en $np(1 - p)$ ook.
+        - antwoord: 3
+          uitleg: |-
+            Net omgekeerd: $\mu = np$ groeit met $n$, en $\sigma$ met $\sqrt{n}$.
+
+- id: b4-cx15
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [kans, context, meerderheid, betrouwbaarheid]
+  opgave: |-
+    Een satelliet stuurt bits (0 of 1) naar de aarde. Door storing komt elke bit met kans $0{,}1$ verkeerd aan, los van de andere. Daarom stuurt de satelliet elke bit een paar keer. De ontvanger kiest wat het vaakst aankomt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De satelliet stuurt een bit 3 keer. Wat is de kans dat de ontvanger verkeerd kiest?
+      antwoord: |-
+        minstens 2 van de 3 verkeerd: $3 \cdot 0{,}1^2 \cdot 0{,}9 + 0{,}1^3 = 0{,}028$
+      nakijken: {getal: 0.028}
+      fouten:
+        - antwoord: 0.027
+          uitleg: |-
+            Dat is de kans op \textit{precies} 2 verkeerde. Bij 3 verkeerde kiest de ontvanger ook verkeerd.
+        - antwoord: 0.271
+          uitleg: |-
+            Dat is de kans op minstens 1 verkeerde. Bij 1 verkeerde wint de juiste bit nog met 2 tegen 1.
+        - antwoord: 0.001
+          uitleg: |-
+            Dat is de kans dat ze alle 3 verkeerd zijn. 2 van de 3 volstaat al.
+    - opgave: |-
+        En als de satelliet een bit 5 keer stuurt? Rond af op vier decimalen.
+      antwoord: |-
+        $P(X \geqslant 3) = 1 - P(X \leqslant 2) \approx 0{,}0086$
+      nakijken: {getal: 0.0086, tol: 0.0001}
+      fouten:
+        - antwoord: 0.0081
+          uitleg: |-
+            Dat is de kans op \textit{precies} 3 verkeerde. Ook 4 of 5 verkeerde tellen mee.
+        - antwoord: 0.0815
+          uitleg: |-
+            Dat is de kans op minstens 2 verkeerde. Bij 2 van de 5 wint de juiste bit nog.
+    - opgave: |-
+        Een teken bestaat uit 8 bits. Wat is de kans dat alle 8 bits juist gekozen worden, eerst als elke bit 1 keer gestuurd wordt, en dan als elke bit 3 keer gestuurd wordt? Rond af op drie decimalen.
+      antwoord: |-
+        $0{,}9^8 \approx 0{,}430$; $0{,}972^8 \approx 0{,}797$
+      nakijken: {getallen: [0.43, 0.797], tol: 0.001}
+      fouten:
+        - antwoord: [0.43, 0.08]
+          uitleg: |-
+            $0{,}9^{24}$ is de kans dat alle 24 gestuurde bits juist aankomen. Dat is niet nodig: per bit volstaan 2 van de 3.
+        - antwoord: [0.57, 0.203]
+          uitleg: |-
+            Dat is de kans op minstens één fout in het teken. Neem het complement.
+    - opgave: |-
+        Waar of niet waar: een bit 3 keer sturen maakt de kans op een verkeerde keuze altijd kleiner, hoe groot de kans op storing ook is.
+      antwoord: |-
+        niet waar: met kans $0{,}6$ op een verkeerde bit wordt het $3 \cdot 0{,}6^2 \cdot 0{,}4 + 0{,}6^3 = 0{,}648$
+      nakijken: {waar: false}
 
 - id: b4-ve4
   soort: bundel
