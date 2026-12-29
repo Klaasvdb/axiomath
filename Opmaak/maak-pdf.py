@@ -266,6 +266,15 @@ def bouw(job, hoofd, extra=""):
     print(f"  {job}.pdf: {rondes} rondes, {time.time() - begin:.0f} s")
 
 
+def schrijf_nummers():
+    """gen/nummers.tex: de nummers van de opdrachten en voorbeelden uit handboek.aux. De PDF met de oplossingen
+    zet het boek niet, en kent die nummers anders niet: een \\ref in een uitwerking gaf daar "??"."""
+    aux = (MAP / "handboek.aux").read_text(encoding="utf-8", errors="replace")
+    labels = re.findall(r"\\newlabel\{((?:oef|vb):[^{}]+)\}\{\{([^{}]*)\}", aux)
+    (GEN / "nummers.tex").write_text("% maak-pdf.py, uit handboek.aux\n" + "".join(
+        rf"\nummervan{{{label}}}{{{nummer}}}" + "\n" for label, nummer in labels), encoding="utf-8")
+
+
 def zet_cursus(naam):
     """Zoekt de map van de cursus en zet de paden die ervan afhangen."""
     global MAP, CACHE, GEN, HOOFDMAP, BRON, PAKKET, NAAM, GRAAD, KLEUREN
@@ -334,6 +343,7 @@ def main():
         bouw(f"leerkracht-{KOEPEL}", "leerkracht")
     else:
         bouw("handboek", "handboek")
+        schrijf_nummers()
         for uitvoer, omschrijving in OPLOSSINGEN:
             job = f"handboek - {omschrijving}"
             bouw(job, "handboek", rf"\def\uitvoer{{{uitvoer}}}")

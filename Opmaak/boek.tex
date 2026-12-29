@@ -78,7 +78,16 @@
 
 \ifcursus\else
 \renewcommand{\cursusondertitel}{\ifdefstring{\uitvoer}{numeriek}{Numerieke oplossingen}{Uitgewerkte oplossingen}}
-\ifbundel\renewcommand{\cursusondertitel}{Oefenbundel: antwoorden}\fi
+\ifbundel\renewcommand{\cursusondertitel}{Oefenbundel: antwoorden}\else
+% De nummers waarnaar een uitwerking verwijst, uit het handboek (maak-pdf.py, schrijf_nummers). Zonder link: het
+% voorbeeld of de opdracht staat niet in deze PDF.
+\makeatletter
+\newcommand{\nummervan}[2]{\@namedef{r@#1}{{#2}{}{}{}{}}}
+\makeatother
+\InputIfFileExists{gen/nummers}{}{}
+\let\refmetlink\ref
+\renewcommand{\ref}[1]{\refmetlink*{#1}}
+\fi
 \fi
 \maakomslag
 
