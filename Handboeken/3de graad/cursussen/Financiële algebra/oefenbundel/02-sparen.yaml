@@ -150,6 +150,67 @@
         $7{,}5 \cdot 2 = 15$
       nakijken: {getal: 15}
 
+- id: b2-lijnlezen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Annuïteiten
+  sectie: 1
+  tags: [tijdlijn, aflezen, prenumerando, postnumerando]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.7cm,font=\scriptsize]
+        \tijdas{8}{0/$0$,1/$1$,2/$2$,3/$3$,4/$4$,5/$5$,6/$6$,7/$7$,8/$8$}
+        \foreach \t in {0,...,7}{\betaling{\t}{$a$}}
+        \node[left,font=\scriptsize\bfseries] at (-.4,0) {plan A};
+        \begin{scope}[yshift=-1.35cm]
+        \tijdas{8}{0/$0$,1/$1$,2/$2$,3/$3$,4/$4$,5/$5$,6/$6$,7/$7$,8/$8$}
+        \foreach \t in {1,...,8}{\betaling{\t}{$a$}}
+        \node[left,font=\scriptsize\bfseries] at (-.4,0) {plan B};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De tijdlijnen tonen twee spaarplannen met dezelfde storting $a$ per trimester, allebei aan 0,5\,\% per trimester. Het getal onder de as is het aantal trimesters.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk plan is postnumerando?
+      antwoord: |-
+        (B) plan B: de eerste storting valt op het einde van het eerste trimester
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              plan A
+            - |-
+              plan B
+            - |-
+              allebei
+    - opgave: |-
+        Hoeveel trimesters staat de derde storting van plan A uit op tijdstip 8?
+      antwoord: |-
+        de derde storting valt op tijdstip 2, dus $8 - 2 = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            De eerste storting van plan A valt op tijdstip 0. De derde valt dus op tijdstip 2, en niet op tijdstip 3.
+    - opgave: |-
+        De hoeveelste storting van plan B is op tijdstip 8 evenveel waard als de zesde storting van plan A?
+      antwoord: |-
+        de zesde storting van A valt op tijdstip 5; bij B valt daar de storting met nummer 5
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De zesde storting van plan B valt op tijdstip 6, een trimester later dan de zesde van plan A, en brengt dus minder rente op.
+    - opgave: |-
+        Op tijdstip 8 staat er met plan B \eur 2035,35 op de rekening. Hoeveel staat er dan met plan A? Rond af op de cent.
+      antwoord: |-
+        elke storting van A staat een trimester langer uit: $2035{,}35 \cdot 1{,}005 \approx 2045{,}53$ euro
+      nakijken: {getal: 2045.53, tol: 0.01, eenheid: euro}
+
 - id: b2-eind
   soort: bundel
   niveau: 1
@@ -227,6 +288,126 @@
         $E \approx 5213{,}99$ euro, je stort zelf $32 \cdot 150 = 4800$ euro: rente $\approx 413{,}99$ euro
       nakijken: {getal: 413.99, tol: 0.01, eenheid: euro}
 
+- id: b2-grafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eindwaarde
+  sectie: 2
+  tags: [aflezen, grafiek, eindwaarde, rente]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.25cm,y=.105cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=5,ystep=4] (0,0) grid (25,52);
+        \draw[->,grijs] (0,0) -- (26.5,0) node[right,text=black] {jaar};
+        \draw[->,grijs] (0,0) -- (0,54.5) node[above,text=black] {euro};
+        \foreach \t in {5,10,...,25}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \k in {8,16,...,48}{\node[left,inner sep=1.5pt] at (0,\k) {$\k\,000$};}
+        \draw[grijs,thick,dashed] (0,0) -- (25,30);
+        \draw[accent,thick] plot[smooth] coordinates {(0,0.0000) (5,6.7035) (10,14.7498) (15,24.4077) (20,36.0000) (25,49.9143)};
+        \node[text=accent,left] at (19.4,37.6) {saldo};
+        \node[text=grijs,right] at (17.2,17.6) {zelf gestort};
+      \end{tikzpicture}
+  opgave: |-
+    Je stort 25 jaar lang aan het begin van elk jaar hetzelfde bedrag. De volle lijn toont het saldo op het einde van elk jaar, de streeplijn wat je tot dan zelf gestort hebt (beide vloeiend getekend).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel stort je per jaar?
+      antwoord: |-
+        na 10 jaar heb je 12\,000 euro gestort: $\frac{12\,000}{10} = 1200$ euro
+      nakijken: {getal: 1200, tol: 40, eenheid: euro}
+    - opgave: |-
+        Hoeveel staat er na 20 jaar op de rekening? Lees af op 1000 euro nauwkeurig.
+      antwoord: |-
+        36\,000 euro
+      nakijken: {getal: 36000, tol: 1000, eenheid: euro}
+      fouten:
+        - antwoord: 24000
+          uitleg: |-
+            Dat is wat je zelf gestort hebt. Het saldo lees je af op de volle lijn.
+    - opgave: |-
+        Welk deel van het saldo na 20 jaar is rente?
+      antwoord: |-
+        (B): de rente is het verschil tussen de lijnen, $36\,000 - 24\,000 = 12\,000$ euro, en dat is een derde van 36\,000 euro
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ongeveer een vierde
+            - |-
+              ongeveer een derde
+            - |-
+              ongeveer de helft
+            - |-
+              ongeveer twee derde
+    - opgave: |-
+        Waar of niet waar: na 20 jaar heb je dubbel zoveel rente gekregen als na 10 jaar.
+      antwoord: |-
+        niet waar: na 10 jaar is het verschil tussen de lijnen minder dan 3000 euro, na 20 jaar 12\,000 euro, meer dan vier keer zoveel
+      nakijken: {waar: false}
+
+- id: b2-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eindwaarde
+  tags: [aflezen, tabel, eindwaarde, termijnbedrag]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|c|c|c|}\hline
+      & 1,5\,\% & 2,5\,\% & 3,5\,\% \\\hline
+      5 jaar & 62,328 & 63,927 & 65,563 \\\hline
+      10 jaar & 129,474 & 136,254 & 143,432 \\\hline
+      20 jaar & 279,733 & 310,671 & 345,756 \\\hline
+      \end{tabular}}
+  opgave: |-
+    De tabel geeft de eindwaarde, in euro, als je aan het begin van elke maand \eur 1 stort, voor drie looptijden en drie rentevoeten per jaar. Gebruik alleen de tabel, en rond bedragen af op de euro.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel heb je na 10 jaar met \eur 85 per maand, aan 2,5\,\% per jaar?
+      antwoord: |-
+        elke euro per maand groeit aan tot 136,254 euro: $85 \cdot 136{,}254 \approx 11\,582$ euro
+      nakijken: {getal: 11582, tol: 1, eenheid: euro}
+      sectie: 2
+    - opgave: |-
+        Hoeveel moet je ongeveer per maand storten om na 20 jaar \eur 30\,000 te hebben, aan 1,5\,\% per jaar?
+      antwoord: |-
+        $\frac{30\,000}{279{,}733} \approx 107$ euro
+      nakijken: {getal: 107, tol: 1, eenheid: euro}
+      fouten:
+        - antwoord: 125
+          uitleg: |-
+            Dat is 30 000/240: zo vergeet je de rente.
+      sectie: 3
+    - opgave: |-
+        Hoeveel rente krijg je in 20 jaar als je \eur 60 per maand stort, aan 1,5\,\% per jaar?
+      antwoord: |-
+        $60 \cdot 279{,}733 - 240 \cdot 60 \approx 2384$ euro
+      nakijken: {getal: 2384, tol: 1, eenheid: euro}
+      fouten:
+        - antwoord: 16784
+          uitleg: |-
+            Dat is de eindwaarde. Trek er nog af wat je zelf gestort hebt: 240 keer 60 euro.
+      sectie: 2
+    - opgave: |-
+        Met \eur 200 per maand heeft iemand na 5 jaar ongeveer \eur 12\,785. Welke rentevoet uit de tabel is dat?
+      antwoord: |-
+        (B): $\frac{12\,785}{200} = 63{,}925$, en dat staat in de rij van 5 jaar bij 2,5\,\%
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              1,5\,\%
+            - |-
+              2,5\,\%
+            - |-
+              3,5\,\%
+      sectie: 4
+
 - id: b2-termijn
   soort: bundel
   niveau: 1
@@ -276,6 +457,68 @@
       antwoord: |-
         $i_2 = 1{,}014^{\frac1{2}} - 1 \approx 0{,}006\,976$, $n = 6$: $a \approx 243{,}97$ euro
       nakijken: {getal: 243.97, tol: 0.01, eenheid: euro}
+
+- id: b2-grenzen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Termijnbedrag
+  tags: [schatten, termijnbedrag, eindwaarde, meerkeuze]
+  opgave: |-
+    Beantwoord zonder rekentoestel: vergelijk met de situatie zonder rente. De stortingen vallen aan het begin van elke maand, en de rentevoet is positief.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je spaart in 3 jaar \eur 1800 voor je rijopleiding, aan 2\,\% per jaar. Welk maandbedrag kan juist zijn?
+      antwoord: |-
+        (A): zonder rente is het $\frac{1800}{36} = 50$ euro, en met rente dus iets minder
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              \eur 48,49
+            - |-
+              \eur 50,00
+            - |-
+              \eur 51,57
+      sectie: 3
+    - opgave: |-
+        Je stort 5 jaar lang \eur 200 per maand, aan 2\,\% per jaar. Welke eindwaarde kan juist zijn?
+      antwoord: |-
+        (B): je stort zelf 12\,000 euro, en zelfs als alles er al vanaf het begin op stond, kwam er in 5 jaar maar iets meer dan 10\,\% bij, tot ongeveer 13\,250 euro
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \eur 11\,870
+            - |-
+              \eur 12\,625
+            - |-
+              \eur 14\,400
+      sectie: 2
+    - opgave: |-
+        Je stort \eur 125 per maand tot je minstens \eur 3000 hebt. De rentevoet ken je niet. Hoeveel stortingen heb je hoogstens nodig?
+      antwoord: |-
+        zonder rente zijn het er $\frac{3000}{125} = 24$, en met rente zeker niet meer
+      nakijken: {getal: 24}
+      sectie: 4
+    - opgave: |-
+        Een spaarplan met kosten belooft \eur 4500 na 48 stortingen van \eur 95. Wat weet je dan?
+      antwoord: |-
+        (C): je stort zelf $48 \cdot 95 = 4560$ euro, meer dan je terugkrijgt
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              je krijgt meer terug dan je stortte
+            - |-
+              je krijgt precies terug wat je stortte
+            - |-
+              je krijgt minder terug dan je stortte
+      sectie: 4
 
 - id: b2-looptijd
   soort: bundel
@@ -349,6 +592,82 @@
       antwoord: |-
         $S_1 \approx 30{,}12$, $S_2 \approx 60{,}36$, $S_3 \approx 90{,}72$, $S_4 \approx 121{,}20$ euro
       nakijken: {getal: 121.2, tol: 0.01, eenheid: euro}
+
+- id: b2-genoeg
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Welke formule?
+  tags: [gegevens, formule kiezen, meerkeuze]
+  opgave: |-
+    Kun je de vraag beantwoorden met de gegevens die er staan? Zeg wat er ontbreekt, of hoe je begint. Je hoeft het antwoord niet te berekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Aan het begin van elke maand stort je \eur 55 op een rekening aan 2,1\,\% per jaar. Hoeveel staat er op het einde op?
+      antwoord: |-
+        (B): het aantal stortingen $n$ ontbreekt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              genoeg gegevens
+            - |-
+              niet genoeg gegevens
+      sectie: 2
+    - opgave: |-
+        Een spaarplan van 4 jaar, met een vaste storting aan het begin van elk trimester, geeft op het einde \eur 6000, aan 1,9\,\% per jaar. Hoeveel is de storting?
+      antwoord: |-
+        (A): $E = 6000$, $n = 16$, en $i_4$ volgt uit de jaarrente: dan ken je $a$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              genoeg gegevens
+            - |-
+              niet genoeg gegevens
+      sectie: 3
+    - opgave: |-
+        Je stort 5 jaar lang elke maand \eur 40, aan 2,5\,\% per jaar. Hoeveel staat er na precies 5 jaar op?
+      antwoord: |-
+        (B): er staat niet of je aan het begin of op het einde van de maand stort, en dat scheelt een factor $\um$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              genoeg gegevens
+            - |-
+              niet genoeg gegevens
+      sectie: 1
+    - opgave: |-
+        Je stort 36 keer \eur 80 aan het begin van de maand, en op het einde van de 36ste maand heb je \eur 2970. Welke maandrente kreeg je?
+      antwoord: |-
+        (A): $a$, $n$ en $E$ zijn gekend; je sluit $\im$ in met een tabel
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              genoeg gegevens
+            - |-
+              niet genoeg gegevens
+      sectie: 4
+    - opgave: |-
+        Je stort 5 jaar lang aan het begin van elke maand hetzelfde bedrag, aan 2,3\,\% per jaar. Hoeveel procent van de eindwaarde is rente?
+      antwoord: |-
+        (A): $E$ en $n\,a$ zijn allebei evenredig met $a$, dus $a$ valt weg in $\frac{E - n\,a}{E}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              genoeg gegevens
+            - |-
+              niet genoeg gegevens
+      sectie: 2
 
 - id: b2-formule
   soort: bundel
@@ -446,6 +765,49 @@
         - antwoord: 5591.43
           uitleg: |-
             De eindwaarde valt een trimester na de laatste storting. Drie jaar na de laatste storting is dus nog 2,75 jaar na de eindwaarde.
+
+- id: b2-gemist
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Eindwaarde
+  sectie: 2
+  tags: [tijdlijn, gemiste storting, eindwaarde]
+  opgave: |-
+    Wout wil 36 maanden lang aan het begin van elke maand \eur 90 storten, aan 2,4\,\% per jaar. Aan het begin van maand 10 vergeet hij het. De andere stortingen doet hij wel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel maanden zou de vergeten storting uitgestaan hebben op het einde van maand 36?
+      antwoord: |-
+        maand 10 begint op tijdstip 9: $36 - 9 = 27$
+      nakijken: {getal: 27}
+      fouten:
+        - antwoord: 26
+          uitleg: |-
+            De storting valt aan het begin van maand 10, dus op tijdstip 9. Maand 10 telt zelf ook mee.
+    - opgave: |-
+        Hoeveel heeft Wout op het einde van maand 36 minder dan gepland? Rond af op de cent.
+      antwoord: |-
+        $90 \cdot \um^{27} = 90 \cdot 1{,}024^{\frac{27}{12}} \approx 94{,}93$ euro
+      nakijken: {getal: 94.93, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            Hij mist niet alleen de storting, maar ook de rente die ze had opgebracht.
+        - antwoord: 94.75
+          uitleg: |-
+            Dat is met 26 maanden rente. De storting aan het begin van maand 10 zou 27 maanden uitgestaan hebben.
+    - opgave: |-
+        Aan het begin van maand 22 merkt hij het. Welk bedrag moet hij dan bovenop zijn gewone storting betalen om toch de geplande eindwaarde te halen?
+      antwoord: |-
+        maand 22 is precies een jaar na maand 10: $90 \cdot 1{,}024 = 92{,}16$ euro
+      nakijken: {getal: 92.16, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Waar of niet waar: had hij de storting van maand 30 vergeten in plaats van die van maand 10, dan miste hij op het einde minder.
+      antwoord: |-
+        waar: die storting had maar 7 maanden rente opgebracht
+      nakijken: {waar: true}
 
 - id: b2-insluiten
   soort: bundel
@@ -581,6 +943,80 @@
         $S_{36} = 120 \cdot 1{,}0025 \cdot \frac{1{,}0025^{36} - 1}{0{,}0025} \approx 4525{,}75$ euro
       nakijken: {getal: 4525.75, tol: 0.01, eenheid: euro}
 
+- id: b2-speuren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rekenblad
+  sectie: 5
+  tags: [rekenblad, recursie, aflezen, gemiste storting]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.2}\setlength{\arrayrulewidth}{.4pt}\arrayrulecolor{lijngrijs}\begin{tabular}{|>{\columncolor{black!8}}c|r|r|}\hline
+      \rowcolor{black!8} & A & B \\\hline
+      1 & maand & saldo \\\hline
+      2 & 0 & 0,00 \\\hline
+      3 & 1 & 150,30 \\\hline
+      4 & 2 & 300,90 \\\hline
+      5 & 3 & 451,80 \\\hline
+      6 & 4 & 452,71 \\\hline
+      7 & 5 & 603,91 \\\hline
+      8 & 6 & 905,72 \\\hline
+      9 & 7 & 1057,83 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Iemand stort normaal aan het begin van elke maand \eur 150. In één maand stortte hij niets, en in een latere maand het dubbele. Het rekenblad toont het saldo op het einde van elke maand.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De eerste storting was \eur 150. Bereken de maandrente, in procent op één decimaal.
+      antwoord: |-
+        $\um = \frac{150{,}30}{150} = 1{,}002$, dus $\im = 0{,}2\,\%$
+      nakijken: {getal: 0.2, tol: 0.001, eenheid: '%'}
+    - opgave: |-
+        In welke maand stortte hij niets?
+      antwoord: |-
+        in maand 4: $451{,}80 \cdot 1{,}002 \approx 452{,}70$, op een cent na het saldo (afronding), dus kwam er alleen rente bij
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Rij 6 hoort bij maand 4: lees het nummer van de maand in kolom A.
+    - opgave: |-
+        In welke maand stortte hij het dubbele?
+      antwoord: |-
+        in maand 6: $(603{,}91 + 300) \cdot 1{,}002 \approx 905{,}72$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Rij 8 hoort bij maand 6: lees het nummer van de maand in kolom A.
+    - opgave: |-
+        Hij zet voortaan elke storting in kolom C, op de rij van haar maand, en de maandrente in cel E1. Welke formule zet hij in B3, om ze naar beneden te kopiëren?
+      antwoord: |-
+        (C): de storting van de maand zelf (C3) schuift mee, de maandrente (E1) blijft vast
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              \texttt{=(B2+\$C\$3)*(1+\$E\$1)}
+            - |-
+              \texttt{=(B2+C3)*(1+E1)}
+            - |-
+              \texttt{=(B2+C3)*(1+\$E\$1)}
+            - |-
+              \texttt{=B2*(1+\$E\$1)+C3}
+    - opgave: |-
+        Aan het begin van maand 8 stort hij opnieuw \eur 150. Welk saldo komt er in B10? Rond af op de cent.
+      antwoord: |-
+        $(1057{,}83 + 150) \cdot 1{,}002 \approx 1210{,}25$ euro
+      nakijken: {getal: 1210.25, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 1209.95
+          uitleg: |-
+            De storting valt aan het begin van de maand en brengt in maand 8 ook al rente op: tel ze op vóór je met 1,002 vermenigvuldigt.
+
 - id: b2-waar
   soort: bundel
   niveau: 2
@@ -627,6 +1063,167 @@
         waar: de rente van maand $k$ is $i\,(S_{k-1} + a)$, en het saldo stijgt
       nakijken: {waar: true}
       sectie: 5
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [altijd soms nooit, redeneren, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar. De stortingen zijn prenumerando, er zijn er minstens twee, en de rentevoet is positief.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Net na de laatste storting staat er minder op de rekening dan de eindwaarde.
+      antwoord: |-
+        (A) altijd: de eindwaarde valt een periode later, dus er komt nog een factor $u$ bij
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+    - opgave: |-
+        Van twee spaarplannen met evenveel stortingen heeft het plan met de hoogste rentevoet de grootste eindwaarde.
+      antwoord: |-
+        (B) soms: bij gelijke termijnbedragen wel, maar het andere plan kan een veel groter termijnbedrag hebben
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+    - opgave: |-
+        Het termijnbedrag dat je nodig hebt, is groter dan het doel gedeeld door het aantal stortingen.
+      antwoord: |-
+        (C) nooit: dan was $E > n\,a$ nog groter dan het doel; de rente maakt $a$ kleiner dan $\frac En$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 3
+    - opgave: |-
+        Wie elke maand dubbel zoveel stort, krijgt over dezelfde looptijd en aan dezelfde rentevoet dubbel zoveel rente.
+      antwoord: |-
+        (A) altijd: $E$ en $n\,a$ zijn evenredig met $a$, dus hun verschil ook
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+    - opgave: |-
+        Ilke stort in de eerste helft van de looptijd elke maand een vast bedrag en daarna niets. Jef stort alleen in de tweede helft, elke maand een groter bedrag dan Ilke. Op het einde heeft Ilke het meest.
+      antwoord: |-
+        (B) soms: Ilke heeft $u^n$ keer zoveel als wanneer ze pas in de tweede helft was begonnen; ze heeft het meest als het bedrag van Jef kleiner is dan $u^n$ keer het hare ($n$ is het aantal stortingen van elk)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+
+- id: b2-stappen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [zoek de fout, termijnbedrag, looptijd, stappen]
+  opgave: |-
+    In elke uitwerking zit precies één foute stap; de stappen daarna rekenen ermee verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een fanfare spaart 4 jaar voor nieuwe uniformen van \eur 9000, aan 2,7\,\% per jaar, met een vaste storting aan het begin van elke maand.\\
+        \textit{Stap 1:} $\im = 1{,}027^{\frac1{12}} - 1 \approx 0{,}002\,223$.\\[.6ex]
+        \textit{Stap 2:} $n = 4 \cdot 12 = 48$.\\[.6ex]
+        \textit{Stap 3:} $9000 = a\,\um \cdot \frac{\um^{48} - 1}{\im}$.\\[.9ex]
+        \textit{Stap 4:} $a = \frac{9000 \cdot \im \cdot \um}{\um^{48} - 1} \approx 178{,}28$ euro.\\[.9ex]
+        Welke stap is fout?
+      antwoord: |-
+        (D) stap 4: $\um$ is een factor in het rechterlid, dus je deelt erdoor; $\um$ hoort in de noemer
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+      sectie: 3
+    - opgave: |-
+        Hoeveel moet de fanfare echt per maand storten? Rond af op de cent.
+      antwoord: |-
+        $a = \frac{9000 \cdot \im}{\um\,(\um^{48} - 1)} \approx 177{,}49$ euro
+      nakijken: {getal: 177.49, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 177.88
+          uitleg: |-
+            Dat is het bedrag bij stortingen op het einde van elke maand. Deel ook nog door de rentefactor.
+      sectie: 3
+    - opgave: |-
+        Hoeveel stortingen van \eur 420 aan het begin van elk trimester zijn nodig om minstens \eur 7000 te hebben, aan 2,4\,\% per jaar?\\
+        \textit{Stap 1:} $i_4 = 1{,}024^{\frac14} - 1 \approx 0{,}005\,947$.\\[.6ex]
+        \textit{Stap 2:} $7000 = 420\,u_4 \cdot \frac{u_4^{\,n} - 1}{i_4}$.\\[.9ex]
+        \textit{Stap 3:} $u_4^{\,n} = \frac{7000 \cdot i_4}{420 \cdot u_4} \approx 0{,}0985$.\\[.9ex]
+        \textit{Stap 4:} $n = \frac{\log 0{,}0985}{\log u_4} \approx -390{,}9$.\\[.9ex]
+        Welke stap is fout? Hoe zie je aan het resultaat dat er iets niet klopt?
+      antwoord: |-
+        (C) stap 3: na het delen staat er $u_4^{\,n} - 1$ en niet $u_4^{\,n}$, dus de term 1 ontbreekt; een aantal stortingen kan niet negatief zijn
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+      sectie: 4
+    - opgave: |-
+        Hoeveel stortingen zijn er echt nodig?
+      antwoord: |-
+        $u_4^{\,n} = 1 + \frac{7000 \cdot i_4}{420 \cdot u_4} \approx 1{,}0985$ geeft $n \approx 15{,}85$: 16 stortingen
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Rond naar boven af: na 15 stortingen is de eindwaarde nog kleiner dan 7000 euro.
+      sectie: 4
 
 - id: b2-fout
   soort: bundel
@@ -718,6 +1315,69 @@
       nakijken: {getal: 1425.74, tol: 0.01, eenheid: euro}
       sectie: 3
 
+- id: b2-pauze
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, tijdlijn, aflezen, pauze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.82cm,font=\scriptsize]
+        \tijdas{8}{0/$0$,1/$1$,2/$2$,3/$3$,4/$4$,5/$5$,6/$6$,7/$7$,8/$8$}
+        \foreach \t in {0,1,2}{\betaling{\t}{600}}
+        \foreach \t in {5,6,7}{\betaling{\t}{900}}
+        \fill[fel!80!black] (8,0) circle (1.8pt) node[above=1pt,text=black] {?};
+        \node[right] at (8.45,0) {jaar};
+      \end{tikzpicture}
+  opgave: |-
+    Farah spaart voor een tweedehands kampeerwagen, aan 2,5\,\% per jaar. Een tijdje stort ze niets, omdat ze verbouwt. De tijdlijn toont haar stortingen in euro.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel stortingen doet Farah, en hoeveel stort ze in totaal? Geef eerst het aantal.
+      antwoord: |-
+        6 stortingen, samen $3 \cdot 600 + 3 \cdot 900 = 4500$ euro
+      nakijken: {getallen: [6, 4500]}
+      sectie: 1
+    - opgave: |-
+        Welke berekening geeft de waarde van de eerste drie stortingen samen op tijdstip 8?
+      antwoord: |-
+        (C): de eindwaarde van drie prenumerando stortingen valt op tijdstip 3, en daarna groeit ze nog 5 jaar
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $600 \cdot \frac{1{,}025^3 - 1}{0{,}025} \cdot 1{,}025^5$
+            - |-
+              $600 \cdot 1{,}025 \cdot \frac{1{,}025^3 - 1}{0{,}025} \cdot 1{,}025^2$
+            - |-
+              $600 \cdot 1{,}025 \cdot \frac{1{,}025^3 - 1}{0{,}025} \cdot 1{,}025^5$
+            - |-
+              $600 \cdot 1{,}025 \cdot \frac{1{,}025^8 - 1}{0{,}025}$
+      sectie: 2
+    - opgave: |-
+        Hoeveel staat er op tijdstip 8 op de rekening? Rond af op de cent.
+      antwoord: |-
+        $\approx 2140{,}07$ van de eerste drie en $900 \cdot 1{,}025 \cdot \frac{1{,}025^3 - 1}{0{,}025} \approx 2837{,}26$ van de laatste drie: samen $\approx 4977{,}33$ euro
+      nakijken: {getal: 4977.33, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 4925.14
+          uitleg: |-
+            Je laat de eerste drie stortingen een jaar te kort aangroeien: hun eindwaarde valt op tijdstip 3, en dan zijn er nog 5 jaar tot tijdstip 8.
+      sectie: 2
+    - opgave: |-
+        Met welk vast bedrag aan het begin van elk van de acht jaren had ze hetzelfde saldo gehaald? Rond af op de cent.
+      antwoord: |-
+        $n = 8$ en $E \approx 4977{,}33$ (niet afronden): $a = \frac{E \cdot 0{,}025}{1{,}025\,(1{,}025^8 - 1)} \approx 555{,}85$ euro
+      nakijken: {getal: 555.85, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 569.74
+          uitleg: |-
+            Dat is het bedrag bij stortingen op het einde van elk jaar. Aan het begin van het jaar staat er nog een factor 1,025 in de noemer.
+      sectie: 3
+
 - id: b2-scooter
   soort: bundel
   niveau: 2
@@ -754,6 +1414,56 @@
             - |-
               ze hebben het tegelijk
 
+- id: b2-lift
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, termijnbedrag, eindwaarde, opname]
+  opgave: |-
+    De eigenaars van een appartementsgebouw sparen 6 jaar voor een nieuwe lift. Aan het begin van elk trimester storten ze samen \eur 1500, aan 2,2\,\% per jaar. Na precies 3 jaar, net voor de volgende storting, betalen ze met dat geld een dringende herstelling van \eur 5000. Rond af op de cent.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel staat er na 3 jaar op de rekening, net voor de herstelling?
+      antwoord: |-
+        $i_4 = 1{,}022^{\frac14} - 1$, $n = 12$: $E \approx 18\,651{,}20$ euro
+      nakijken: {getal: 18651.2, tol: 0.02, eenheid: euro}
+      sectie: 2
+    - opgave: |-
+        Ze blijven daarna \eur 1500 per trimester storten. Hoeveel minder hebben ze na 6 jaar door de herstelling?
+      antwoord: |-
+        de 5000 euro mist ook 3 jaar rente: $5000 \cdot 1{,}022^3 \approx 5337{,}31$ euro
+      nakijken: {getal: 5337.31, tol: 0.02, eenheid: euro}
+      fouten:
+        - antwoord: 5000
+          uitleg: |-
+            Zonder de herstelling had dat geld nog 3 jaar rente opgebracht.
+      sectie: 2
+    - opgave: |-
+        De lift kost \eur 38\,000. Hoeveel moeten ze na de herstelling per trimester storten om dat na 6 jaar toch te hebben?
+      antwoord: |-
+        de $18\,651{,}20 - 5000 = 13\,651{,}20$ euro groeit aan tot $13\,651{,}20 \cdot 1{,}022^3 \approx 14\,572{,}15$; de 12 stortingen moeten de rest opleveren, $\approx 23\,427{,}85$: $a \approx 1884{,}16$ euro
+      nakijken: {getal: 1884.16, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 1958.22
+          uitleg: |-
+            Het geld dat na de herstelling overblijft, brengt ook nog 3 jaar rente op.
+      sectie: 3
+    - opgave: |-
+        Hadden ze zonder de herstelling met \eur 1500 per trimester genoeg gehad voor de lift?
+      antwoord: |-
+        (A) ja: na 24 stortingen $E \approx 38\,560{,}66$ euro, meer dan 38\,000
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ja
+            - |-
+              nee
+      sectie: 2
+
 - id: b2-plannen
   soort: bundel
   niveau: 2
@@ -780,6 +1490,60 @@
       antwoord: |-
         bij A staan de stortingen gemiddeld langer uit, dus brengen ze meer rente op
 
+- id: b2-kruising
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, grafiek, aflezen, beginkapitaal, looptijd]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.105cm,y=.27cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=5,ystep=2] (0,0) grid (60,16);
+        \draw[->,grijs] (0,0) -- (62.5,0) node[right,text=black] {maand};
+        \draw[->,grijs] (0,0) -- (0,17) node[above,text=black] {euro};
+        \foreach \t in {10,20,...,60}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \k in {4,8,12,16}{\node[left,inner sep=1.5pt] at (0,\k) {$\k\,000$};}
+        \draw[accent,thick] plot[smooth] coordinates {(0,0.0000) (10,2.5342) (20,5.1315) (30,7.7937) (40,10.5222) (50,13.3187) (60,16.1851)};
+        \draw[accent,thick,dashed] plot[smooth] coordinates {(0,4.0000) (10,5.4175) (20,6.8704) (30,8.3595) (40,9.8857) (50,11.4500) (60,13.0533)};
+        \node[text=accent,left] at (53,14.8) {Nora};
+        \node[text=accent,left] at (18,7.2) {Elif};
+      \end{tikzpicture}
+  opgave: |-
+    Nora en Elif sparen voor een rondreis, allebei aan 3\,\% per jaar. Nora begint zonder spaargeld en stort aan het begin van elke maand \eur 250. Elif heeft al wat geld op haar rekening, en stort aan het begin van elke maand \eur 130. De lijnen tonen het saldo op het einde van elke maand (vloeiend getekend).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel had Elif al op haar rekening bij het begin?
+      antwoord: |-
+        4000 euro (de streeplijn op tijdstip 0)
+      nakijken: {getal: 4000, tol: 200, eenheid: euro}
+    - opgave: |-
+        Lees af na ongeveer hoeveel maanden ze evenveel hebben.
+      antwoord: |-
+        na ongeveer 35 maanden
+      nakijken: {getal: 35, tol: 2}
+    - opgave: |-
+        Bereken na hoeveel maanden Nora op het einde van een maand voor het eerst meer heeft dan Elif.
+      antwoord: |-
+        $250\,\um \cdot \frac{\um^n - 1}{\im} = 4000\,\um^n + 130\,\um \cdot \frac{\um^n - 1}{\im}$, dus $120\,\um \cdot \frac{\um^n - 1}{\im} = 4000\,\um^n$ en $\um^n = \frac{1}{1 - \frac{4000\,\im}{120\,\um}}$: $n \approx 34{,}74$, dus na 35 maanden
+      nakijken: {getal: 35}
+      fouten:
+        - antwoord: 34
+          uitleg: |-
+            Op het einde van maand 34 heeft Elif nog iets meer. Vergeet niet dat haar beginkapitaal ook rente opbrengt.
+      sectie: 4
+    - opgave: |-
+        Hoeveel heeft Nora na 5 jaar meer dan Elif? Rond af op de cent.
+      antwoord: |-
+        Nora $\approx 16\,185{,}06$; Elif $4000 \cdot 1{,}03^5 + 130\,\um \cdot \frac{\um^{60} - 1}{\im} \approx 13\,053{,}33$; verschil $\approx 3131{,}73$ euro
+      nakijken: {getal: 3131.73, tol: 0.01, eenheid: euro}
+      fouten:
+        - antwoord: 3768.83
+          uitleg: |-
+            Het beginkapitaal van Elif groeit ook 5 jaar aan: reken met 4000 maal 1,03 tot de vijfde.
+      sectie: 2
+
 - id: b2-maandrente
   soort: bundel
   niveau: 3
@@ -800,6 +1564,85 @@
       antwoord: |-
         $a\,(\um^k - 1) > a \iff \um^k > 2 \iff 1{,}03^{k/12} > 2$, dus $k > 12 \cdot \frac{\log 2}{\log 1{,}03} \approx 281{,}40$: vanaf maand 282, voor elke $a$
       nakijken: {getal: 282}
+
+- id: b2-inhalen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, bewijs, looptijd, vergelijken]
+  opgave: |-
+    Vroeg stort $n$ jaar lang aan het begin van elk jaar een bedrag $a$, en laat het geld daarna staan. Laat begint precies $n$ jaar na Vroeg, stort aan het begin van elk jaar hetzelfde bedrag $a$, en blijft dat doen. Beide rekeningen geven $i > 0$ per jaar, met $u = 1 + i$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan: ${u^k\,(2 - u^n) = 1}$ als en slechts als ze $k$ jaar na de start van Laat evenveel hebben.
+      antwoord: |-
+        Vroeg heeft dan $a\,u\,\frac{u^n - 1}{i} \cdot u^k$ en Laat $a\,u\,\frac{u^k - 1}{i}$; deel door $\frac{a\,u}{i} \neq 0$: $(u^n - 1)\,u^k = u^k - 1 \iff 1 = u^k\,(2 - u^n)$
+      sectie: 2
+    - opgave: |-
+        Neem $n = 10$ en 4\,\% per jaar. Hoeveel jaar na zijn start heeft Laat, op het einde van een jaar, voor het eerst meer dan Vroeg?
+      antwoord: |-
+        $1{,}04^k = \frac{1}{2 - 1{,}04^{10}}$, dus $k = -\frac{\log(2 - 1{,}04^{10})}{\log 1{,}04} \approx 16{,}68$: na 17 jaar
+      nakijken: {getal: 17}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Na 10 jaar hebben ze evenveel gestort, maar het geld van Vroeg staat al veel langer uit.
+        - antwoord: 16
+          uitleg: |-
+            Rond naar boven af: na 16 jaar heeft Vroeg nog iets meer.
+      sectie: 4
+    - opgave: |-
+        Hoeveel jaar moet Vroeg minstens storten, aan 4\,\% per jaar, opdat Laat hem nooit inhaalt?
+      antwoord: |-
+        Laat haalt hem nooit in als $2 - u^n \leqslant 0$, dus als $1{,}04^n \geqslant 2$: $n \geqslant \frac{\log 2}{\log 1{,}04} \approx 17{,}67$, minstens 18 jaar
+      nakijken: {getal: 18}
+      sectie: 4
+    - opgave: |-
+        Waar of niet waar: storten ze allebei een dubbel zo groot bedrag, dan haalt Laat Vroeg sneller in.
+      antwoord: |-
+        niet waar: in $u^k\,(2 - u^n) = 1$ komt $a$ niet voor
+      nakijken: {waar: false}
+      sectie: 2
+
+- id: b2-blokken
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, bewijs, meetkundige rij, rentevoet]
+  opgave: |-
+    Iemand stort aan het begin van elke maand hetzelfde bedrag, aan een vaste rentevoet. Je kent geen van beide. Na 6 jaar is het saldo \eur 12\,620,25, na 12 jaar \eur 27\,689,49.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Noem $E_m$ het saldo na $m$ maanden. Toon aan dat $E_n$, $E_{2n} - E_n$ en $E_{3n} - E_{2n}$ opeenvolgende termen van een meetkundige rij zijn, met quotiënt $\um^{\,n}$.
+      antwoord: |-
+        $E_{(j+1)n} - E_{jn} = a\,\um \cdot \frac{\um^{\,(j+1)n} - \um^{\,jn}}{\im} = \um^{\,jn} \cdot a\,\um \cdot \frac{\um^{\,n} - 1}{\im} = \um^{\,jn} \cdot E_n$, voor $j = 0, 1, 2$
+      sectie: 2
+    - opgave: |-
+        Bereken het saldo na 18 jaar, zonder eerst de rentevoet te berekenen. Rond af op de euro.
+      antwoord: |-
+        de toenames zijn $12\,620{,}25$, dan $15\,069{,}24$, dan $\frac{15\,069{,}24^2}{12\,620{,}25} \approx 17\,993{,}46$: samen ongeveer 45\,683 euro
+      nakijken: {getal: 45683, tol: 1, eenheid: euro}
+      fouten:
+        - antwoord: 42759
+          uitleg: |-
+            De toename van het saldo is niet elke 6 jaar even groot: ze wordt telkens met dezelfde factor vermenigvuldigd.
+      sectie: 2
+    - opgave: |-
+        Bereken de jaarrente, in procent op twee decimalen.
+      antwoord: |-
+        $(1 + i)^6 = \frac{15\,069{,}24}{12\,620{,}25} \approx 1{,}194\,05$, dus $i = \sqrt[6]{\frac{15\,069{,}24}{12\,620{,}25}} - 1 \approx 3{,}00\,\%$
+      nakijken: {getal: 3, tol: 0.01, eenheid: '%'}
+      sectie: 4
+    - opgave: |-
+        Hoeveel stort hij per maand? Rond af op de euro.
+      antwoord: |-
+        $\im = 1{,}03^{\frac1{12}} - 1$, $n = 72$, $E = 12\,620{,}25$: $a \approx 160$ euro
+      nakijken: {getal: 160, tol: 0.5, eenheid: euro}
+      sectie: 3
 
 - id: b2-kosten
   soort: bundel
@@ -826,6 +1669,41 @@
       antwoord: |-
         zoek $\im$ met $60\,\um \cdot \frac{\um^{60} - 1}{\im} = 3730{,}27$ (tabel): per jaar ongeveer $1{,}40\,\%$
       nakijken: {getal: 1.4, tol: 0.01, eenheid: '%'}
+
+- id: b2-ondergrens
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkopgave, bewijs, schatten, rente]
+  opgave: |-
+    Je doet $n$ stortingen van $a$ aan het begin van elke periode, aan een rentevoet $i > 0$ per periode. Met samengestelde intrest krijg je minstens zoveel als met enkelvoudige. Je mag dus gebruiken dat ${u^k \geqslant 1 + k\,i}$ voor elk natuurlijk getal $k \geqslant 1$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat je in totaal minstens $a\,i \cdot \frac{n\,(n + 1)}{2}$ rente krijgt.
+      antwoord: |-
+        $E = a\,u + a\,u^2 + \cdots + a\,u^n \geqslant a\,\bigl(n + i\,(1 + 2 + \cdots + n)\bigr) = n\,a + a\,i \cdot \frac{n\,(n + 1)}{2}$, en je stort zelf $n\,a$
+    - opgave: |-
+        Schat zo de rente van 24 maandelijkse stortingen van \eur 100, aan 0,2\,\% per maand.
+      antwoord: |-
+        $100 \cdot 0{,}002 \cdot \frac{24 \cdot 25}{2} = 60$ euro
+      nakijken: {getal: 60, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel is die rente echt? Rond af op de cent.
+      antwoord: |-
+        $100 \cdot 1{,}002 \cdot \frac{1{,}002^{24} - 1}{0{,}002} - 2400 \approx 60{,}93$ euro
+      nakijken: {getal: 60.93, tol: 0.01, eenheid: euro}
+    - opgave: |-
+        Hoeveel procent van de echte rente mist de schatting bij 240 stortingen in plaats van 24? Rond af op één decimaal, en verklaar waarom het nu zoveel meer is.
+      antwoord: |-
+        schatting $100 \cdot 0{,}002 \cdot \frac{240 \cdot 241}{2} = 5784$, echte rente $\approx 6826{,}53$ euro: de schatting mist $\frac{6826{,}53 - 5784}{6826{,}53} \approx 15{,}3\,\%$; ze telt geen rente op rente, en die weegt zwaar bij een lange looptijd
+      nakijken: {getal: 15.3, tol: 0.05, eenheid: '%'}
+      fouten:
+        - antwoord: 18.0
+          uitleg: |-
+            Dat is het verschil in procent van de schatting. Deel door de echte rente.
 
 - id: b2-gevoelig
   soort: bundel
