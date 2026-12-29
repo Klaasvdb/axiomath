@@ -78,6 +78,15 @@ Zie [Ontwerp/koepels.md](Ontwerp/koepels.md) en [Handboeken/koepels.yaml](Handbo
   - Het servicedocument voor 6 uur van KOV (III-WisS''-d, "Wiskundeplan", mei 2024) naast pakket 4 leggen.
   - GO! D/A: tien leerplannen van de 3de graad geven nu een 404 (gelezen via het Internet Archive); kijk na of er nieuwe versies komen. Richtingen die alleen GO! heeft (Elektronicatechnieken, Binnenvaart- en Maritieme technieken) staan nog niet in `koepels.yaml`. Zie "Nog na te gaan" in `Ontwerp/koepels.md`.
 
+## Tweedekansonderwijs (CVO)
+
+Leerkrachten uit het TKO stellen hun cursussen zelf samen en vragen naar Axiomath (nov 2026). Ze hebben een eigen keuze bij *Mijn lesopdracht* (Volwassenenonderwijs). Welke modules er zijn, wat er op 1 sep 2027 verandert en welke handboeken passen, staat in [Ontwerp/tko.md](Ontwerp/tko.md), met onderaan een voorstel waarover het team nog beslist. Nog te doen:
+
+- **Opvolgen:** het decreet (advies van de Raad van State en stemming in het Parlement), daarna de opleidingsprofielen en de leerplannen. Wat gebeurt er met Opfris derde graad aso?
+- **Afstemmen:** zodra de opleidingsprofielen er zijn, per module nagaan welke handboeken erbij passen. Dat kan als een eigen "koepel" VO in `koepels.yaml`, met de modules als richtingen.
+- **Arbeidsmarktfinaliteit:** de Basisvorming arbeidsmarktfinaliteit volgt de doelen van de 2de én de 3de graad. Axiomath heeft daar alleen het handboek op aanvraag van de 2de graad. Vraag uit het TKO telt mee voor de beslissing (zie Arbeidsmarktfinaliteit hierboven).
+- **Later:** de minimumdoelen van het secundair worden afgestemd op die van het basisonderwijs (voorontwerp van decreet, 23 okt 2026; eerst de 1ste graad, vanaf 2030-2031). Het TKO volgt die doelen mee.
+
 ## Studiewijzers
 
 Gemaakt op 1 dec 2026 (zie DONE.md en [Studiewijzers/README.md](Studiewijzers/README.md)), met de dubbele finaliteit en de arbeidsmarktfinaliteit sinds 15 dec 2026: voor elke richting (2de en 3de graad, KOV en GO!) een PDF met een graadoverzicht in een kalender met vier semesters en per hoofdstuk een studiewijzer les per les, met de nummers uit het handboek van het pakket. `python Studiewijzers/maak-studiewijzers.py`; de lestijden, uren, kalender, marge en jaarverdeling staan in `Studiewijzers/lestijden.yaml`. Na te kijken:
