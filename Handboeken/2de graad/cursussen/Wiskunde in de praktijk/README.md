@@ -60,9 +60,16 @@ Echte regels die in het boek staan, nagegaan op 15 december 2026 maar nog na te 
 - contant betalen in België: het totaal afronden op 5 cent (0,01 en 0,02 naar beneden, 0,03 en 0,04 naar boven, enzovoort); met de kaart het exacte bedrag;
 - btw: 21 % en 6 % (voeding); 6 % voor renovatiewerk van een aannemer aan een woning ouder dan 10 jaar, en 21 % voor verf die je zelf in de winkel koopt (opdracht `h1-o13`, `h4-o13`, de praktijkopdracht);
 - overuren met 50 % toeslag (`h1-o7`, `h4-o7`);
-- de dosis van een koortsremmer (15 mg per kg, siroop van 24 mg per ml, `h2-o9`): als oefening gemarkeerd, met de zin dat het voorschrift van de arts of apotheker geldt;
+- hoofdstuk 2, tweede versie (29 dec 2026), opgezochte praktijkgegevens:
+  - de koortsremmer in `h2-o9` (15 mg per kg per keer, siroop van 32 mg per ml): [bijsluiter Perdolan Kinderen, FAGG](https://app.fagg-afmps.be/pharma-status/api/files/62bc75b91e5c015ab3f8cf09); één dosis paracetamol in de opvang, na afspraak met de ouders en volgens de bijsluiter: [stroomdiagram koorts, Opgroeien](https://www.opgroeien.be/sites/default/files/intern/koorts-stroomdiagram-kinderopvang.pdf). Als oefening gemarkeerd; laat dit nalezen door een leerkracht verzorging;
+  - nooit twee poetsproducten mengen, zeker geen bleekwater met ontkalker of azijn: [Antigifcentrum](https://www.antigifcentrum.be/app/uploads/2026/06/Voorkom-vergiftiging-door-chemische-producten.pdf);
+  - vloerreiniger 1 : 4 en 1 : 5 voor een vloer met olie en vet: [productfiche basisreiniger (1 op 3 tot 1 op 5)](https://media.hornbach.nl/hb/datasheet/as.46696972.pdf); gewoon poetsmiddel is veel dunner;
+  - haarkleuring 1 : 1,5 en 1 : 2: [kleurenkaart Neäl & Wølf](https://cdn.shopify.com/s/files/1/0131/9318/3291/files/Neal_Wolf_Colour_Chart_-_Single_Page_-_Digital_Quality.pdf);
+  - alleen uit een zoekresultaat, de pagina zelf niet gelezen: 15 % verlies bij visgraat en 5 tot 10 % bij recht leggen (bouwmarkten), eerst water en dan product in de emmer (Consumentenbond), ontvetter 1 : 9 (Weicon noemt 1 : 10), beton 1 : 2 : 3 en mortel 1 : 4 (geen norm gevonden), 65 g waspoeder per wasbeurt;
+  - zonder bron: ontsmettingsmiddel van 1, 2 en 3 % (hangt af van het product), het rendement van verf van 8 en 10 m² per liter (één winkelpagina noemt 12), 5 % verlies bij plinten;
+  - de dieselprijs van 1,72 euro (`h2-o14`) ligt onder de maximumprijs van december 2026 (2,11 euro, La Libre, 18 dec 2026); de oefenbundel rekent ook met 1,68 tot 1,79 euro;
 - afkoelen van soep tot 10 °C binnen 2 uur (`h4-t4`) en de norm van 4 °C voor de koelcel (als afspraak van de zaak gemarkeerd);
-- mengverhoudingen (haarkleuring 1 : 1,5 en 1 : 2, mortel 1 : 4, beton 1 : 2 : 3), het rendement van verf (8 tot 10 m² per liter), het verlies bij tegels, plinten en laminaat (5 tot 10 %), de verdeling van afval;
+- de verdeling van afval;
 - de inbouwvaatwasser van 59,8 cm in een nis van 60 cm;
 - de oefenbundel nalezen (23 dec 2026): de prijzen en praktijkgegevens zijn verzonnen, maar moeten kloppen met de praktijk: de solidariteitsbijdrage van 2,71 % voor een jobstudent (`b1-jobstudent`, `bg-jobstudent`), 13,07 % RSZ op een brutoloon (`b1-deel`), 1 % intrest per maand te laat als verzonnen tarief (`b1-intrest`), 6 % btw voor schilderwerk in een woning ouder dan tien jaar (`b1-btwwissel`, `bg-offertes`), de dosering van meststof, poetsmiddel en siroop (`b2-dosering`), het rendement van verf (8 en 10 m² per liter) en het verlies bij vinyl en tegels (8 en 10 %).
 
