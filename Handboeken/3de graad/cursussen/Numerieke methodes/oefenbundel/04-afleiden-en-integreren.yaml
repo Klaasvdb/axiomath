@@ -43,6 +43,85 @@
         $\frac{\cos 1 - \cos 0{,}9}{0{,}1} \approx -0{,}8131$ (exact: $-\sin 1 \approx -0{,}8415$)
       nakijken: {getal: -0.8131, tol: 0.0001}
 
+- id: b4-koorden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Voorwaarts en achterwaarts
+  sectie: 1
+  tags: [voorwaartse differentie, achterwaartse differentie, centrale differentie, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.9cm,y=.75cm,font=\scriptsize]
+        \rooster{0}{1}{5}{0}{1}{6}
+        \kromme{0}{4.4}{.25*(\x)^2+1}
+        \draw[fel!80!black,thick] (0,1) -- (2,2);
+        \draw[fel!80!black,thick] (2,2) -- (4,5);
+        \draw[fel!80!black,thick,dashed] (0,1) -- (4,5);
+        \foreach \x/\y in {0/1,2/2,4/5}{\fill (\x,\y) circle (1.6pt);}
+        \node[below right,inner sep=1pt] at (1.25,1.33) {$p$};
+        \node[below right,inner sep=1pt] at (3.1,3.35) {$q$};
+        \node[above left,inner sep=1pt] at (1.95,3) {$r$};
+        \node[right,text=accent] at (4.4,5.75) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een parabool, de grafiek van $f$, met drie koorden $p$, $q$ en $r$. Je benadert $f'(2)$ met de stap $h = 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke koorde hoort bij de voorwaartse differentie?
+      antwoord: |-
+        (B) $q$, door de punten met $x = 2$ en $x = 2 + h = 4$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p$
+            - |-
+              $q$
+            - |-
+              $r$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $p$ gaat door de punten met $x = 0$ en $x = 2$: dat is de achterwaartse differentie.
+        - antwoord: 2
+          uitleg: |-
+            $r$ gaat door de punten met $x = 0$ en $x = 4$, links en rechts van 2: dat is de centrale differentie.
+    - opgave: |-
+        Lees de centrale differentie af.
+      antwoord: |-
+        de richtingscoëfficiënt van $r$: $\frac{5 - 1}{4} = 1$
+      nakijken: {getal: 1, tol: 0.001}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Deel door $2h = 4$, niet door $h$.
+        - antwoord: 1.5
+          uitleg: |-
+            Dat is de voorwaartse differentie.
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is de achterwaartse differentie.
+    - opgave: |-
+        Hoe groot is de fout van de voorwaartse differentie (benadering min $f'(2)$)?
+      antwoord: |-
+        Bij een parabool is de centrale differentie exact, dus $f'(2) = 1$. De fout is $\frac{5 - 2}{2} - 1 = 0{,}5$.
+      nakijken: {getal: 0.5, tol: 0.001}
+      fouten:
+        - antwoord: -0.5
+          uitleg: |-
+            Trek $f'(2)$ af van de benadering, niet omgekeerd.
+        - antwoord: 1
+          uitleg: |-
+            Dat is het verschil tussen de voorwaartse en de achterwaartse differentie. Vergelijk met $f'(2)$.
+    - opgave: |-
+        Waar of niet waar: de achterwaartse differentie in 2 is hier voor elke stap $h > 0$ kleiner dan $f'(2)$.
+      antwoord: |-
+        waar: de grafiek is hol, dus een koorde naar links is minder steil dan de raaklijn
+      nakijken: {waar: true}
+
 - id: b4-centraal
   soort: bundel
   niveau: 1
@@ -88,6 +167,121 @@
       antwoord: |-
         $\frac{f(3{,}7) - f(2{,}3)}{1{,}4} = \frac{-4{,}81 - (-6{,}21)}{1{,}4} = 1$, exact, want $f$ is een parabool
       nakijken: {getal: 1, tol: 0.0001}
+
+- id: b4-terugrekenen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Centrale differentie
+  sectie: 1
+  tags: [centrale differentie, voorwaartse differentie, achterwaartse differentie, terugredeneren, parameter]
+  opgave: |-
+    Van een tweedegraadsfunctie $f(x) = px^2 + qx + r$ ken je $f(3) = 5$ en twee differenties in 3 met de stap $h = 0{,}2$: voorwaarts $3{,}4$ en achterwaarts $2{,}8$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $f'(3)$.
+      antwoord: |-
+        De centrale differentie is het gemiddelde van de twee, en bij een parabool is ze exact: $f'(3) = \frac{3{,}4 + 2{,}8}{2} = 3{,}1$.
+      nakijken: {getal: 3.1, tol: 0.001}
+    - opgave: |-
+        Bereken $f(3{,}2)$.
+      antwoord: |-
+        $f(3{,}2) = f(3) + h \cdot 3{,}4 = 5 + 0{,}68 = 5{,}68$
+      nakijken: {getal: 5.68, tol: 0.001}
+      fouten:
+        - antwoord: 8.4
+          uitleg: |-
+            $3{,}4$ is een richtingscoëfficiënt. Vermenigvuldig nog met $h = 0{,}2$.
+        - antwoord: 5.62
+          uitleg: |-
+            Je gebruikte $f'(3)$, dus de raaklijn. Het punt met $x = 3{,}2$ ligt op de koorde van de voorwaartse differentie.
+    - opgave: |-
+        Bereken $p$.
+      antwoord: |-
+        De fout van de voorwaartse differentie is $ph$: $3{,}4 - 3{,}1 = 0{,}2p$, dus $p = 1{,}5$.
+      nakijken: {getal: 1.5, tol: 0.001}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $\frac{3{,}4 - 2{,}8}{0{,}2} = 2p$. Vergelijk één differentie met $f'(3)$.
+        - antwoord: 0.3
+          uitleg: |-
+            Dat is de fout $ph$. Deel nog door $h$.
+    - opgave: |-
+        Hoeveel is de voorwaartse differentie in 3 met de stap $h = 0{,}1$?
+      antwoord: |-
+        De fout halveert van $0{,}3$ naar $0{,}15$: $3{,}1 + 0{,}15 = 3{,}25$.
+      nakijken: {getal: 3.25, tol: 0.001}
+      fouten:
+        - antwoord: 1.7
+          uitleg: |-
+            Alleen de fout halveert, niet de hele benadering.
+        - antwoord: 3.175
+          uitleg: |-
+            Bij de voorwaartse differentie is de fout evenredig met $h$, niet met $h^2$.
+
+- id: b4-factor
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Centrale differentie
+  sectie: 1
+  tags: [centrale differentie, voorwaartse differentie, denkopgave, parameter]
+  opgave: |-
+    Bij sommige functies is een differentie in elk punt $a$ gelijk aan $c \cdot f'(a)$, met een factor $c$ die alleen van de stap $h > 0$ afhangt. Reken in radialen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $c$ voor de voorwaartse differentie van $f(x) = \e^x$.
+      antwoord: |-
+        $\frac{\e^{a + h} - \e^a}{h} = \e^a \cdot \frac{\e^h - 1}{h}$ en $f'(a) = \e^a$, dus $c = \frac{\e^h - 1}{h}$
+      nakijken: {letter: h, uitdr: (exp(h) - 1)/h}
+      fouten:
+        - antwoord: exp(h) - 1
+          uitleg: |-
+            Je vergat te delen door $h$.
+    - opgave: |-
+        Bereken $c$ voor de centrale differentie van $f(x) = \sin x$. Gebruik de formules voor $\sin(a + h)$ en $\sin(a - h)$.
+      antwoord: |-
+        $\sin(a + h) - \sin(a - h) = 2\cos a \sin h$, en $f'(a) = \cos a$: $c = \frac{2\sin h}{2h} = \frac{\sin h}{h}$
+      nakijken: {letter: h, uitdr: sin(h)/h}
+      fouten:
+        - antwoord: 2*sin(h)/h
+          uitleg: |-
+            Deel bij de centrale differentie door $2h$, niet door $h$.
+    - opgave: |-
+        Hoeveel procent is die centrale differentie van $\sin x$ in 0 kleiner dan de afgeleide, als $h = 0{,}1$? Rond af op 0,01\,\%.
+      antwoord: |-
+        $1 - \frac{\sin 0{,}1}{0{,}1} \approx 0{,}001\,67$: ongeveer 0,17\,\%, en in elk ander punt is dat evenveel
+      nakijken: {getal: 0.17, tol: 0.005, eenheid: '%'}
+      fouten:
+        - antwoord: 99.83
+          uitleg: |-
+            Dat is hoeveel procent de differentie van de afgeleide is. Gevraagd is hoeveel procent ze kleiner is.
+    - opgave: |-
+        In welk punt van $[0, \pi]$ is de centrale differentie van $\sin x$ exact voor elke stap $h$?
+      antwoord: |-
+        (C) $a = \frac\pi2$: daar is $\cos a = 0$, dus de differentie en de afgeleide zijn allebei 0. In de andere punten van $[0, \pi]$ is $\cos a \neq 0$, en $c < 1$.
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $a = 0$
+            - |-
+              $a = \frac\pi4$
+            - |-
+              $a = \frac\pi2$
+            - |-
+              in geen enkel punt
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In 0 is de afgeleide 1 en de differentie $\frac{\sin h}{h} < 1$.
+        - antwoord: 3
+          uitleg: |-
+            De factor $c$ is nooit 1, maar $c \cdot f'(a)$ is wel gelijk aan $f'(a)$ als $f'(a) = 0$.
 
 - id: b4-foutstap
   soort: bundel
@@ -209,6 +403,76 @@
             - |-
               $h = 10^{-9}$
 
+- id: b4-ruistabel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Te kleine stappen
+  sectie: 1
+  tags: [afrondingsfout, afbreekfout, stap, rekentoestel, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|c|}\hline
+      $h$ & fout bij $A$ & fout bij $B$ \\ \hline
+      $10^{-1}$ & $1{,}9 \cdot 10^{-1}$ & $6{,}6 \cdot 10^{-3}$ \\ \hline
+      $10^{-2}$ & $1{,}8 \cdot 10^{-2}$ & $6{,}6 \cdot 10^{-5}$ \\ \hline
+      $10^{-3}$ & $1{,}8 \cdot 10^{-3}$ & $6{,}3 \cdot 10^{-7}$ \\ \hline
+      $10^{-4}$ & $1{,}8 \cdot 10^{-4}$ & $3{,}1 \cdot 10^{-6}$ \\ \hline
+      $10^{-5}$ & $6{,}3 \cdot 10^{-5}$ & $1{,}3 \cdot 10^{-5}$ \\ \hline
+      $10^{-6}$ & $1{,}6 \cdot 10^{-4}$ & $1{,}6 \cdot 10^{-4}$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een rekentoestel met 10 beduidende cijfers benadert $f'(1)$ voor $f(x) = 3^x$ met de voorwaartse en met de centrale differentie. De tabel geeft de grootte van de fout.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke kolom hoort bij de centrale differentie?
+      antwoord: |-
+        (B) kolom $B$: van $h = 10^{-1}$ naar $10^{-2}$ wordt de fout honderd keer kleiner, bij $A$ maar tien keer
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              kolom $A$
+            - |-
+              kolom $B$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $A$ wordt de fout tien keer kleiner als $h$ tien keer kleiner wordt: ze is evenredig met $h$, niet met $h^2$.
+    - opgave: |-
+        Met welke stap $h = 10^{-k}$ uit de tabel is de centrale differentie het nauwkeurigst? Geef $k$.
+      antwoord: |-
+        $k = 3$: daarna wordt de fout weer groter door het afronden
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is de beste stap voor de voorwaartse differentie.
+        - antwoord: 6
+          uitleg: |-
+            De kleinste stap is niet de beste: daar overheerst de afrondingsfout.
+    - opgave: |-
+        Hoeveel keer kleiner zou de fout van de centrale differentie ongeveer worden van \mbox{$h = 10^{-2}$} naar \mbox{$h = 10^{-4}$}, als het toestel niet afrondde?
+      antwoord: |-
+        $h$ wordt 100 keer kleiner, de afbreekfout dus $100^2 = 10\,000$ keer (in de tabel is dat maar ongeveer 20 keer)
+      nakijken: {getal: 10000}
+      fouten:
+        - antwoord: 100
+          uitleg: |-
+            Dat klopt voor de voorwaartse differentie. Bij de centrale is de fout evenredig met $h^2$.
+    - opgave: |-
+        De functiewaarden liggen dicht bij 3 en hebben op dit toestel 9 decimalen. De teller van de centrale differentie is dus een veelvoud van $10^{-9}$. Van welk getal is de centrale differentie zelf een veelvoud, als $h = 10^{-6}$?
+      antwoord: |-
+        $\frac{10^{-9}}{2h} = \frac{10^{-9}}{2 \cdot 10^{-6}} = 0{,}0005$: tussen 3,2955 en 3,2960 kan het toestel niets vinden, terwijl $f'(1) \approx 3{,}295\,84$
+      nakijken: {getal: 0.0005, tol: 0.000001}
+      fouten:
+        - antwoord: 0.001
+          uitleg: |-
+            Deel door $2h$, niet door $h$.
+
 - id: b4-lift
   soort: bundel
   niveau: 1
@@ -304,6 +568,118 @@
         de teller hoogstens $0{,}5$, gedeeld door $2h = 2$: $0{,}25$ (in $1000\ \text{m}^3$ per uur)
       nakijken: {getal: 0.25}
 
+- id: b4-skipiste
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Uit meetwaarden
+  sectie: 1
+  tags: [meetwaarden, centrale differentie, voorwaartse differentie, context, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|}\hline
+      $x$ (m) & $H$ (m) \\ \hline
+      0 & 1840 \\ \hline
+      50 & 1829 \\ \hline
+      100 & 1812 \\ \hline
+      150 & 1790 \\ \hline
+      200 & 1775 \\ \hline
+      250 & 1766 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    De tabel geeft de hoogte $H$ van een skipiste op een horizontale afstand $x$ van de start. Het hellingspercentage in een punt is $100 \cdot |H'(x)|$. Gebruik binnenin de tabel de centrale differentie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schat $H'(100)$.
+      antwoord: |-
+        $\frac{1790 - 1829}{100} = -0{,}39$: een helling van 39\,\%
+      nakijken: {getal: -0.39, tol: 0.001}
+      fouten:
+        - antwoord: -0.78
+          uitleg: |-
+            De buren van 100 liggen 100 m uit elkaar: deel door $2h = 100$, niet door $h = 50$.
+        - antwoord: 0.39
+          uitleg: |-
+            De piste daalt, dus $H'(100)$ is negatief.
+    - opgave: |-
+        Schat het hellingspercentage aan de start.
+      antwoord: |-
+        Aan de rand kan alleen de voorwaartse differentie: $\frac{1829 - 1840}{50} = -0{,}22$, dus 22\,\%.
+      nakijken: {getal: 22, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 11
+          uitleg: |-
+            Dat is het hoogteverschil in meter. Deel nog door de afstand van 50 m.
+    - opgave: |-
+        In welke van de punten met $x = 50$, 100, 150 en 200 is de geschatte helling het steilst?
+      antwoord: |-
+        De schattingen zijn 28\,\%, 39\,\%, 37\,\% en 24\,\%: het steilst bij $x = 100$.
+      nakijken: {getal: 100, eenheid: m}
+      fouten:
+        - antwoord: 150
+          uitleg: |-
+            Bij 150 is de achterwaartse differentie het grootst, maar de centrale is 37\,\%.
+    - opgave: |-
+        Waar of niet waar: volgens de tabel is de piste nergens steiler dan 40\,\%.
+      antwoord: |-
+        niet waar: tussen $x = 100$ en $x = 150$ daalt ze 22 m over 50 m, gemiddeld 44\,\%, dus ergens is ze minstens zo steil
+      nakijken: {waar: false}
+
+- id: b4-rand
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Uit meetwaarden
+  sectie: 1
+  tags: [voorwaartse differentie, meetwaarden, denkopgave, bewijs, parameter]
+  opgave: |-
+    Aan de linkerrand $a$ van een tabel kan de centrale differentie niet. Naast de voorwaartse differentie bestaat er een formule met drie punten:
+    \[ R(h) = \frac{-3f(a) + k\,f(a + h) - f(a + 2h)}{2h} . \]
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor een constante functie moet $R(h) = 0$ zijn. Bereken $k$.
+      antwoord: |-
+        $-3 + k - 1 = 0$, dus $k = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Ook voor $f(a + 2h)$ staat een minteken: $-3 + k - 1$ moet 0 zijn.
+    - opgave: |-
+        Toon aan dat $R(h)$ met die $k$ exact is voor $f(x) = x$ en voor $f(x) = x^2$, en dus voor elke tweedegraadsfunctie.
+      antwoord: |-
+        Voor $x$: $\frac{-3a + 4(a + h) - (a + 2h)}{2h} = \frac{2h}{2h} = 1$. Voor $x^2$: $\frac{-3a^2 + 4(a + h)^2 - (a + 2h)^2}{2h} = \frac{4ah}{2h} = 2a$. Voor $px^2 + qx + r$ tel je de drie delen op: de constante geeft 0.
+    - opgave: |-
+        Bereken de fout $R(h) - f'(a)$ voor $f(x) = x^3$.
+      antwoord: |-
+        De teller is $-3a^3 + 4(a + h)^3 - (a + 2h)^3 = 6a^2h - 4h^3$, dus $R(h) = 3a^2 - 2h^2$ en de fout is $-2h^2$.
+      nakijken: {letter: h, uitdr: -2*h^2}
+      fouten:
+        - antwoord: h^2
+          uitleg: |-
+            Dat is de fout van de centrale differentie bij $x^3$.
+        - antwoord: 2*h^2
+          uitleg: |-
+            Let op het teken: $R(h)$ is hier kleiner dan $f'(a)$.
+        - antwoord: -4*h^3
+          uitleg: |-
+            Dat staat in de teller. Deel nog door $2h$.
+    - opgave: |-
+        In een tabel is $f(0) = 5{,}0$, $f(2) = 8{,}6$ en $f(4) = 10{,}8$. Schat $f'(0)$ met $R(2)$.
+      antwoord: |-
+        $\frac{-15 + 34{,}4 - 10{,}8}{4} = 2{,}15$ (voorwaarts: $1{,}8$)
+      nakijken: {getal: 2.15, tol: 0.001}
+      fouten:
+        - antwoord: 1.8
+          uitleg: |-
+            Dat is de voorwaartse differentie. Gebruik de formule met drie punten.
+        - antwoord: 4.3
+          uitleg: |-
+            Deel door $2h = 4$, niet door $h$.
+
 - id: b4-midden
   soort: bundel
   niveau: 1
@@ -336,6 +712,85 @@
       antwoord: |-
         $1 \cdot (\sqrt{0{,}5} + \sqrt{1{,}5} + \sqrt{2{,}5} + \sqrt{3{,}5}) \approx 5{,}3838$ (exact: $\frac{16}{3}$)
       nakijken: {getal: 5.3838, tol: 0.0001}
+
+- id: b4-vijf-punten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Trapeziumregel
+  sectie: 2
+  tags: [trapeziumregel, middelpuntsregel, simpson, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.6cm,y=.65cm,font=\scriptsize]
+        \gebied[accent!15]{0}{8}{((((\x)/384-1/32)*(\x)-13/96)*(\x)+1.875)*(\x)+1}
+        \rooster{0}{2}{8}{0}{1}{6}
+        \kromme{0}{8}{((((\x)/384-1/32)*(\x)-13/96)*(\x)+1.875)*(\x)+1}
+        \foreach \x/\y in {0/1,2/4,4/5,6/4,8/2}{\fill (\x,\y) circle (1.8pt);}
+      \end{tikzpicture}
+  opgave: |-
+    Van de functie $f$ in de figuur kun je alleen de vijf punten nauwkeurig aflezen. Benader $\displaystyle\int_0^8 f(x)\dx$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $T_4$.
+      antwoord: |-
+        $h = 2$: $2\,\bigl(\frac12 + 4 + 5 + 4 + \frac22\bigr) = 29$
+      nakijken: {getal: 29, tol: 0.001}
+      fouten:
+        - antwoord: 32
+          uitleg: |-
+            De eindpunten tellen maar half.
+        - antwoord: 14.5
+          uitleg: |-
+            De deelintervallen zijn 2 breed: vermenigvuldig nog met $h = 2$.
+    - opgave: |-
+        Bereken $S_4$.
+      antwoord: |-
+        $\frac23\,(1 + 4 \cdot 4 + 2 \cdot 5 + 4 \cdot 4 + 2) = \frac23 \cdot 45 = 30$
+      nakijken: {getal: 30, tol: 0.001}
+      fouten:
+        - antwoord: 26
+          uitleg: |-
+            Je verwisselde de gewichten 4 en 2. De volgorde is $1, 4, 2, 4, 1$.
+        - antwoord: 90
+          uitleg: |-
+            Vermenigvuldig met $\frac h3$, niet met $h$.
+        - antwoord: 15
+          uitleg: |-
+            De stap is $h = 2$, niet 1.
+    - opgave: |-
+        Bereken $M_2$.
+      antwoord: |-
+        Twee deelintervallen van breedte 4, met middens 2 en 6: $4\,(4 + 4) = 32$.
+      nakijken: {getal: 32, tol: 0.001}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Bij $M_2$ is $h = \frac82 = 4$, niet 2.
+    - opgave: |-
+        Welke benadering kun je niet berekenen met alleen deze vijf punten?
+      antwoord: |-
+        (D) $M_4$: daarvoor heb je de middens 1, 3, 5 en 7 nodig
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $T_1$
+            - |-
+              $T_2$
+            - |-
+              $S_2$
+            - |-
+              $M_4$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $T_2$ gebruikt de punten met $x = 0$, 4 en 8.
+        - antwoord: 2
+          uitleg: |-
+            $S_2$ gebruikt de punten met $x = 0$, 4 en 8, met $h = 4$.
 
 - id: b4-trapezium
   soort: bundel
@@ -407,6 +862,68 @@
         $\frac{1}{12}(\ln 1 + 4\ln 1{,}25 + 2\ln 1{,}5 + 4\ln 1{,}75 + \ln 2) \approx 0{,}3863$
       nakijken: {getal: 0.3863, tol: 0.0001}
 
+- id: b4-kwartier
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Uit meetwaarden
+  sectie: 2
+  tags: [meetwaarden, simpson, middelpuntsregel, aantal deelintervallen, eenheden, context]
+  opgave: |-
+    Een sensor meet het elektrische vermogen (in kW) van een oven in een bakkerij. Hij meet om de 15 minuten, van 6 tot 9 uur, met een meting om 6 uur en een om 9 uur.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel metingen zijn er?
+      antwoord: |-
+        3 uur is 12 keer een kwartier: 12 deelintervallen, dus 13 metingen
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is het aantal deelintervallen. Er is één meting meer.
+    - opgave: |-
+        Waar of niet waar: je kunt de regel van Simpson toepassen met al die metingen.
+      antwoord: |-
+        waar: er zijn 12 deelintervallen, een even aantal
+      nakijken: {waar: true}
+    - opgave: |-
+        De som van alle metingen met de gewichten $1, 4, 2, 4, \ldots, 2, 4, 1$ is 432 kW. Schat de energie die de oven verbruikte, in kWh.
+      antwoord: |-
+        $h = 0{,}25$ uur: $\frac{0{,}25}{3} \cdot 432 = 36$ kWh
+      nakijken: {getal: 36, tol: 0.01, eenheid: kWh}
+      fouten:
+        - antwoord: 2160
+          uitleg: |-
+            Je nam $h = 15$ minuten. Voor kWh moet $h$ in uur staan: $h = 0{,}25$.
+        - antwoord: 108
+          uitleg: |-
+            Vermenigvuldig met $\frac h3$, niet met $h$.
+        - antwoord: 144
+          uitleg: |-
+            Je vergat de stap $h = 0{,}25$ uur.
+    - opgave: |-
+        Hoe groot was het gemiddelde vermogen volgens die schatting?
+      antwoord: |-
+        $\frac{36}{3} = 12$ kW
+      nakijken: {getal: 12, tol: 0.01, eenheid: kW}
+      fouten:
+        - antwoord: 2.77
+          uitleg: |-
+            Deel de energie door de duur van 3 uur, niet door het aantal metingen.
+        - antwoord: 33.23
+          uitleg: |-
+            In die som telt een meting tot vier keer mee: delen door 13 geeft geen gemiddelde. Deel de energie door de tijd.
+    - opgave: |-
+        Je neemt deelintervallen van een half uur en berekent $M_6$. Hoeveel van de metingen gebruik je?
+      antwoord: |-
+        6: de middens, om 6.15, 6.45, \ldots, 8.45 uur
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Dat zijn de deelpunten, voor $T_6$. De middelpuntsregel gebruikt de middens.
+
 - id: b4-zon
   soort: bundel
   niveau: 1
@@ -471,6 +988,149 @@
         Waarom ligt de schatting met de trapeziumregel lager?
       antwoord: |-
         De grafiek van $v$ is bol: de trapezia liggen onder de grafiek.
+
+- id: b4-rivier
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Uit meetwaarden
+  sectie: 2
+  tags: [meetwaarden, trapeziumregel, simpson, ongelijke stappen, context, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.72cm,y=1.6cm,font=\scriptsize]
+        \fill[accent!15] (0,0) -- (1,-.6) -- (2,-.9) -- (4,-1.4) -- (6,-1) -- (7,-.5) -- (8,0) -- cycle;
+        \draw[accent,thick] (0,0) -- (8,0);
+        \draw[grijs,dashed] (0,0) -- (1,-.6) -- (2,-.9) -- (4,-1.4) -- (6,-1) -- (7,-.5) -- (8,0);
+        \foreach \x/\y/\l in {1/.6/{0,6},2/.9/{0,9},4/1.4/{1,4},6/1/{1,0},7/.5/{0,5}}{%
+          \draw[grijs] (\x,0) -- (\x,-\y);
+          \fill (\x,-\y) circle (1.5pt);
+          \node[below,inner sep=3pt] at (\x,-\y) {\l};}
+        \fill (0,0) circle (1.5pt) (8,0) circle (1.5pt);
+        \foreach \t in {0,1,2,4,6,7,8}{\node[above,inner sep=2pt] at (\t,0) {$\t$};}
+        \node[above] at (4,.2) {afstand tot de oever (m)};
+        \node[below] at (4,-1.62) {diepte (m)};
+      \end{tikzpicture}
+  opgave: |-
+    Een riviertje is 8 m breed. Op enkele afstanden van de oever is de diepte gemeten. Aan de oevers is ze 0. De metingen liggen niet overal even ver uit elkaar. Je schat de oppervlakte van de dwarsdoorsnede.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tel de oppervlakten van de zes trapezia op, elk met zijn eigen breedte. (De twee buitenste zijn driehoeken.)
+      antwoord: |-
+        $0{,}3 + 0{,}75 + 2 \cdot \frac{0{,}9 + 1{,}4}{2} + 2 \cdot \frac{1{,}4 + 1}{2} + 0{,}75 + 0{,}25 = 6{,}75$ m²
+      nakijken: {getal: 6.75, tol: 0.001, eenheid: m²}
+      fouten:
+        - antwoord: 4.4
+          uitleg: |-
+            Je nam overal breedte 1. De twee middelste trapezia zijn 2 m breed.
+    - opgave: |-
+        Pas de regel van Simpson apart toe op $[0, 2]$, op $[2, 6]$ en op $[6, 8]$, en tel op.
+      antwoord: |-
+        $\frac13(0 + 2{,}4 + 0{,}9) + \frac23(0{,}9 + 5{,}6 + 1) + \frac13(1 + 2 + 0) = 1{,}1 + 5 + 1 = 7{,}1$ m²
+      nakijken: {getal: 7.1, tol: 0.001, eenheid: m²}
+      fouten:
+        - antwoord: 4.6
+          uitleg: |-
+            Op $[2, 6]$ is de stap $h = 2$, niet 1.
+    - opgave: |-
+        Waar of niet waar: met de metingen op 1, 2 en 4~m kun je Simpson toepassen op $[1, 4]$.
+      antwoord: |-
+        niet waar: 2 is niet het midden van $[1, 4]$, en Simpson vraagt twee even brede deelintervallen
+      nakijken: {waar: false}
+    - opgave: |-
+        Hoe diep is het riviertje gemiddeld, volgens de schatting met Simpson? Rond af op 0,01~m.
+      antwoord: |-
+        $\frac{7{,}1}{8} \approx 0{,}89$ m
+      nakijken: {getal: 0.89, tol: 0.005, eenheid: m}
+      fouten:
+        - antwoord: 0.63
+          uitleg: |-
+            Dat is het gemiddelde van de zeven dieptes. Maar in het midden liggen de metingen verder uit elkaar: die tellen zwaarder mee.
+
+- id: b4-tekeningen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Middelpunt tegen trapezium
+  sectie: 2
+  tags: [middelpuntsregel, trapeziumregel, bol, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.95cm,y=.76cm,font=\scriptsize]
+        \begin{scope}[yshift=4.1cm]
+          \riemann{3}{0}{3}{2-.2*(\x-3)^2}{0}
+          \kromme{0}{3}{2-.2*(\x-3)^2}
+          \draw[->,grijs] (-.2,0) -- (3.4,0) node[right,text=black] {$x$};
+          \node[left] at (-.3,1) {tekening 1};
+        \end{scope}
+        \begin{scope}[yshift=2.05cm]
+          \trapezia{3}{0}{3}{2-.2*(\x-3)^2}
+          \kromme{0}{3}{2-.2*(\x-3)^2}
+          \draw[->,grijs] (-.2,0) -- (3.4,0) node[right,text=black] {$x$};
+          \node[left] at (-.3,1) {tekening 2};
+        \end{scope}
+        \begin{scope}
+          \riemann{3}{0}{3}{2-.2*(\x-3)^2}{.5}
+          \kromme{0}{3}{2-.2*(\x-3)^2}
+          \draw[->,grijs] (-.2,0) -- (3.4,0) node[right,text=black] {$x$};
+          \node[left] at (-.3,1) {tekening 3};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De drie tekeningen tonen dezelfde stijgende functie $f$, met telkens een andere benadering van haar integraal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke tekening toont $T_3$?
+      antwoord: |-
+        (B) tekening 2: op elk deelinterval vervangt een lijnstuk de grafiek
+      nakijken:
+        keuze:
+          juist: 1
+          opties: &tekening
+            - |-
+              tekening 1
+            - |-
+              tekening 2
+            - |-
+              tekening 3
+    - opgave: |-
+        Welke tekening toont $M_3$?
+      antwoord: |-
+        (C) tekening 3: de hoogte van elke rechthoek is de functiewaarde in het midden
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *tekening
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In tekening 1 raakt de grafiek elke rechthoek in de linkerbovenhoek: de hoogte is de functiewaarde links, niet in het midden.
+    - opgave: |-
+        In hoeveel van de drie tekeningen is de gekleurde oppervlakte kleiner dan de integraal?
+      antwoord: |-
+        2: tekening 1, want $f$ stijgt, en tekening 2, want de grafiek is bol; $M_3$ is dan te groot
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Bij een bolle grafiek is $M_3$ te groot: wat elke rechthoek links te veel heeft, is meer dan wat ze rechts te weinig heeft.
+        - antwoord: 1
+          uitleg: |-
+            Kijk ook naar de trapezia: bij een bolle grafiek liggen de lijnstukken eronder.
+    - opgave: |-
+        Hoeveel functiewaarden heb je nodig om $T_3$ te berekenen?
+      antwoord: |-
+        4: drie deelintervallen hebben samen vier deelpunten
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is het aantal deelintervallen. Er is één deelpunt meer.
+        - antwoord: 6
+          uitleg: |-
+            De tussenpunten horen bij twee trapezia, maar je berekent hun functiewaarde maar één keer.
 
 - id: b4-orde
   soort: bundel
@@ -564,6 +1224,53 @@
         $\frac{T_4 - M_4}{3} \approx 0{,}0210$ (echt: $0{,}0211$)
       nakijken: {getal: 0.021, tol: 0.0005}
 
+- id: b4-briefjes
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Middelpunt tegen trapezium
+  sectie: 2
+  tags: [middelpuntsregel, trapeziumregel, simpson, hol, bol, terugredeneren]
+  opgave: |-
+    Noor berekende voor een functie $f$ met een holle grafiek op $[a, b]$ de benaderingen $M_5$, $T_5$, $T_{10}$ en $S_{10}$ van $I = \int_a^b f(x)\dx$. Ze noteerde de vier getallen, maar niet welk getal waarbij hoort: 1,32; 1,35; 1,365 en 1,41.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef $M_5$ en $T_5$, in die volgorde.
+      antwoord: |-
+        $M_5 = 1{,}32$ en $T_5 = 1{,}41$. Bij een holle grafiek is $M_5 < T_5$, en $T_{10} = \frac{M_5 + T_5}{2}$ en $S_{10} = \frac{2M_5 + T_5}{3}$ liggen ertussen.
+      nakijken: {getallen: [1.32, 1.41], tol: 0.0001}
+      fouten:
+        - antwoord: [1.41, 1.32]
+          uitleg: |-
+            Dat zou kunnen bij een bolle grafiek. Bij een holle is $M_5$ te klein en $T_5$ te groot.
+    - opgave: |-
+        Geef $T_{10}$ en $S_{10}$, in die volgorde.
+      antwoord: |-
+        $T_{10} = \frac{1{,}32 + 1{,}41}{2} = 1{,}365$ en $S_{10} = \frac{2 \cdot 1{,}32 + 1{,}41}{3} = 1{,}35$
+      nakijken: {getallen: [1.365, 1.35], tol: 0.0001}
+      fouten:
+        - antwoord: [1.35, 1.365]
+          uitleg: |-
+            $T_{10}$ is het gewone gemiddelde van $M_5$ en $T_5$. Bij $S_{10}$ telt $M_5$ dubbel, dus $S_{10}$ ligt dichter bij $M_5$.
+    - opgave: |-
+        Geef het kleinste interval waarin $I$ volgens deze vier getallen zeker ligt.
+      antwoord: |-
+        $[1{,}32;\ 1{,}365]$: $M_5$ is te klein, en $T_5$ en $T_{10}$ zijn allebei te groot. Van $S_{10}$ weet je niet aan welke kant van $I$ het ligt.
+      nakijken: {getallen: [1.32, 1.365], tol: 0.0001}
+      fouten:
+        - antwoord: [1.32, 1.41]
+          uitleg: |-
+            Dat klopt, maar het kan kleiner: ook $T_{10}$ is te groot.
+        - antwoord: [1.35, 1.365]
+          uitleg: |-
+            Van $S_{10}$ weet je niet of het te groot of te klein is.
+    - opgave: |-
+        Waar of niet waar: dezelfde vier getallen kunnen ook horen bij een functie met een bolle grafiek.
+      antwoord: |-
+        niet waar: dan was $M_5 = 1{,}41$ en $T_5 = 1{,}32$, dus $S_{10} = \frac{2 \cdot 1{,}41 + 1{,}32}{3} = 1{,}38$, en dat getal staat er niet bij
+      nakijken: {waar: false}
+
 - id: b4-exact
   soort: bundel
   niveau: 1
@@ -605,6 +1312,52 @@
       antwoord: |-
         niet waar: de grafiek is hol, $M_2 = 2{,}5 < \frac83$
       nakijken: {waar: false}
+
+- id: b4-derdegraads
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Regel van Simpson
+  sectie: 2
+  tags: [simpson, trapeziumregel, exact, terugredeneren, veelterm]
+  opgave: |-
+    Van een derdegraadsfunctie $f$ ken je $f(0) = 3$, $f(2) = 1$ en $f(4) = 8$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\int_0^4 f(x)\dx$ exact.
+      antwoord: |-
+        Simpson is exact voor derdegraadsfuncties: $S_2 = \frac23\,(3 + 4 \cdot 1 + 8) = 10$.
+      nakijken: {getal: 10, tol: 0.001}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Dat is $T_2$. De trapeziumregel is hier niet exact, die van Simpson wel.
+        - antwoord: 5
+          uitleg: |-
+            De stap is $h = 2$, niet 1.
+        - antwoord: 20
+          uitleg: |-
+            Bij $S_2$ op $[0, 4]$ is $h = \frac42 = 2$, niet 4.
+    - opgave: |-
+        Je weet ook dat $f(1) = 1{,}25$. Bereken $f(3)$.
+      antwoord: |-
+        Ook $S_4$ is exact: $\frac13\,\bigl(3 + 4 \cdot 1{,}25 + 2 \cdot 1 + 4f(3) + 8\bigr) = 10$, dus $18 + 4f(3) = 30$ en $f(3) = 3$.
+      nakijken: {getal: 3, tol: 0.001}
+      fouten:
+        - antwoord: 6.25
+          uitleg: |-
+            Je verwisselde de gewichten 4 en 2. De volgorde is $1, 4, 2, 4, 1$.
+    - opgave: |-
+        Waar of niet waar: elke derdegraadsfunctie met dezelfde waarden in 0, 2 en 4 als $f$ heeft dezelfde integraal over $[0, 4]$.
+      antwoord: |-
+        waar: $S_2$ gebruikt alleen die drie waarden, en is exact voor elke derdegraadsfunctie
+      nakijken: {waar: true}
+    - opgave: |-
+        Van een andere functie $g$ is op $[0, 4]$ gegeven dat $T_2 = 14$ en $S_2 = 12$. Bereken $g(2)$.
+      antwoord: |-
+        Met $s = g(0) + g(4)$ is $2\bigl(\frac s2 + g(2)\bigr) = 14$ en $\frac23\bigl(s + 4g(2)\bigr) = 12$, dus $s + 2g(2) = 14$ en $s + 4g(2) = 18$: $g(2) = 2$.
+      nakijken: {getal: 2, tol: 0.001}
 
 - id: b4-foutgrens
   soort: bundel
@@ -678,6 +1431,68 @@
       antwoord: |-
         $K = 1$: $\frac{1}{12n^2} < 10^{-4}$, $n^2 > 833{,}3$: $n = 29$
       nakijken: {getal: 29}
+
+- id: b4-tweede-afgeleide
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Foutgrens
+  sectie: 2
+  tags: [foutgrens, trapeziumregel, aantal deelintervallen, bol, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.75cm,y=.6cm,font=\scriptsize]
+        \roosterleeg{0}{1}{6}{-5}{1}{3}
+        \foreach \t in {1,2,3,4,5,6}{\node[above,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-4,-2,2}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \kromme{0}{6}{.375*(\x-2)^2-4}
+        \node[right,text=accent] at (3.6,-3.3) {$y = f''(x)$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van de \textit{tweede afgeleide} $f''$ van een functie $f$ op $[0, 6]$. Is $|f''(x)| \leqslant K$ op $[a, b]$, dan is de fout van $T_n$ hoogstens $\frac{(b - a)\,h^2}{12}K$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de kleinste $K$ die je op $[0, 6]$ kunt nemen?
+      antwoord: |-
+        $f''$ gaat van $-4$ (in $x = 2$) tot 2 (in $x = 6$), dus $|f''(x)| \leqslant 4$: $K = 4$
+      nakijken: {getal: 4, tol: 0.05}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de grootste waarde van $f''$. Maar je zoekt de grootste waarde van $|f''|$.
+        - antwoord: -4
+          uitleg: |-
+            Neem de absolute waarde: $K$ is een grens voor $|f''(x)|$.
+    - opgave: |-
+        Bereken daarmee de foutgrens van $T_6$.
+      antwoord: |-
+        $h = 1$: $\frac{6 \cdot 1^2}{12} \cdot 4 = 2$
+      nakijken: {getal: 2, tol: 0.05}
+      fouten:
+        - antwoord: 72
+          uitleg: |-
+            De stap is $h = \frac{6 - 0}{6} = 1$, niet 6.
+        - antwoord: 1
+          uitleg: |-
+            Neem $K = 4$, niet de grootste waarde 2 van $f''$. Halveer de grens ook niet: dat geldt voor $M_6$.
+    - opgave: |-
+        Hoeveel deelintervallen zijn minstens nodig, zodat de foutgrens van $T_n$ hoogstens 0,01 is?
+      antwoord: |-
+        $h = \frac6n$: $\frac{6 \cdot 36}{12n^2} \cdot 4 = \frac{72}{n^2} \leqslant 0{,}01$ geeft $n^2 \geqslant 7200$: $n = 85$
+      nakijken: {getal: 85}
+      fouten:
+        - antwoord: 84
+          uitleg: |-
+            $84^2 = 7056$ is net te weinig. Rond naar boven af.
+        - antwoord: 1200
+          uitleg: |-
+            De foutgrens moet 200 keer kleiner, maar ze is evenredig met $h^2$: $n$ hoeft geen 200 keer groter te zijn.
+    - opgave: |-
+        Waar of niet waar: op $[0, 5]$ is $T_5$ zeker kleiner dan de integraal van $f$.
+      antwoord: |-
+        waar: op $[0, 5]$ is $f''(x) < 0$, dus de grafiek van $f$ is bol en de trapezia liggen eronder
+      nakijken: {waar: true}
 
 - id: b4-waar
   soort: bundel
@@ -761,6 +1576,144 @@
         Tussen $t = 4$ en $t = 8$ liggen 4 s: $\frac{8}{4} = 2$ m/s²
       nakijken: {getal: 2, eenheid: m/s²}
       sectie: 1
+
+- id: b4-programma
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 2
+  tags: [programma, trapeziumregel, zoek de fout, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.1}%
+      \begin{tabular}{|l|}\hline
+      \texttt{def trapezium(f, a, b, n):} \\
+      \texttt{\ \ \ \ h = (b - a) / n} \\
+      \texttt{\ \ \ \ som = f(a) + f(b)} \\
+      \texttt{\ \ \ \ for i in range(1, n):} \\
+      \texttt{\ \ \ \ \ \ \ \ som += f(a + i * h)} \\
+      \texttt{\ \ \ \ return h / 2 * som} \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Dit programma moet $T_n$ berekenen, maar er zit een fout in. De regel onder \texttt{for} telt bij \texttt{som} de functiewaarde in elk tussenpunt op, van $i = 1$ tot $i = n - 1$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal geeft dit programma voor $f(x) = x^2$, met $a = 0$, $b = 4$ en $n = 4$?
+      antwoord: |-
+        $h = 1$: $\frac12\,(0 + 16 + 1 + 4 + 9) = 15$
+      nakijken: {getal: 15, tol: 0.001}
+      fouten:
+        - antwoord: 22
+          uitleg: |-
+            Dat is de juiste $T_4$. Volg het programma regel per regel: hoe vaak telt het een tussenpunt mee?
+        - antwoord: 30
+          uitleg: |-
+            Dat is \texttt{som}. De laatste regel vermenigvuldigt nog met \texttt{h / 2}.
+    - opgave: |-
+        Welk getal had het moeten geven?
+      antwoord: |-
+        $T_4 = 1 \cdot \bigl(\frac02 + 1 + 4 + 9 + \frac{16}{2}\bigr) = 22$
+      nakijken: {getal: 22, tol: 0.001}
+      fouten:
+        - antwoord: 21.33
+          uitleg: |-
+            Dat is de integraal zelf. Het programma moet $T_4$ geven, en die is hier iets te groot.
+    - opgave: |-
+        Welke regel moet je hoe veranderen om het programma juist te maken?
+      antwoord: |-
+        (B): met de factor $\frac h2$ vooraan telt elk tussenpunt twee keer mee
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              regel 3: \texttt{som = (f(a) + f(b)) / 2}
+            - |-
+              regel 5: \texttt{som += 2 * f(a + i * h)}
+            - |-
+              regel 6: \texttt{return h * som}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan moet ook de laatste regel veranderen in \texttt{return h * som}. Nu geeft het programma 11.
+        - antwoord: 2
+          uitleg: |-
+            Dan tellen de eindpunten volledig mee in plaats van half, en geeft het programma 30.
+    - opgave: |-
+        Hoeveel functiewaarden berekent het programma voor $n = 1000$?
+      antwoord: |-
+        1001: twee in de eindpunten en 999 in de tussenpunten
+      nakijken: {getal: 1001}
+      fouten:
+        - antwoord: 1000
+          uitleg: |-
+            Dat is het aantal deelintervallen. Er is één deelpunt meer.
+        - antwoord: 999
+          uitleg: |-
+            Tel ook de twee eindpunten mee.
+        - antwoord: 1002
+          uitleg: |-
+            \texttt{range(1, n)} stopt bij $n - 1$: dat zijn 999 tussenpunten, geen 1000.
+
+- id: b4-gewichten
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [simpson, trapeziumregel, meetfout, denkopgave, parameter]
+  opgave: |-
+    Je schat een integraal over een interval met lengte $L$ uit $n + 1$ metingen op gelijke afstand ($n$ even). Elke meting kan hoogstens $m$ afwijken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is de som van de gewichten $1, 4, 2, 4, \ldots, 2, 4, 1$ van Simpson voor $n = 6$?
+      antwoord: |-
+        $1 + 4 + 2 + 4 + 2 + 4 + 1 = 18$
+      nakijken: {getal: 18}
+    - opgave: |-
+        Druk die som uit in $n$, voor elke even $n$.
+      antwoord: |-
+        Elk paar deelintervallen draagt $1 + 4 + 1 = 6$ bij, en er zijn $\frac n2$ paren: $3n$.
+      nakijken: {letter: n, uitdr: 3*n}
+      fouten:
+        - antwoord: 3*n + 3
+          uitleg: |-
+            Test met $n = 6$. Je telde per meting, maar er zijn $n$ deelintervallen en $n + 1$ metingen.
+    - opgave: |-
+        Hoeveel kan $S_n$ door de meetfouten hoogstens afwijken? Geef een formule met $L$ en $m$.
+      antwoord: |-
+        In het slechtste geval wijken alle metingen $m$ af in dezelfde richting: $\frac h3 \cdot 3n \cdot m = nh \cdot m = Lm$
+      nakijken: {uitdr: L*m}
+      fouten:
+        - antwoord: L*m/3
+          uitleg: |-
+            Tel elke meetfout met haar gewicht mee: de gewichten zijn samen $3n$, niet $n$.
+    - opgave: |-
+        Hoeveel kan $T_n$ door dezelfde meetfouten hoogstens afwijken, vergeleken met $S_n$?
+      antwoord: |-
+        (B) evenveel: $h\,\bigl(\frac12 + (n - 1) + \frac12\bigr) \cdot m = nh \cdot m = Lm$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              minder
+            - |-
+              evenveel
+            - |-
+              meer
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De gewichten van Simpson zijn groter, maar vooraan staat $\frac h3$ in plaats van $h$.
+    - opgave: |-
+        Waar of niet waar: meet je dubbel zo vaak met hetzelfde toestel, dan wordt die grens twee keer kleiner.
+      antwoord: |-
+        niet waar: de grens $Lm$ hangt niet van $n$ af (de afbreekfout wordt wel kleiner)
+      nakijken: {waar: false}
 
 - id: b4-denk
   soort: bundel
