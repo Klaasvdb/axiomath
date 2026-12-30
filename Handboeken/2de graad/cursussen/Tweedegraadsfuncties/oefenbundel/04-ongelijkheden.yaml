@@ -169,6 +169,101 @@
             - |-
               negatief
 
+- id: b4-schemafout
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het tekenschema
+  sectie: 1
+  tags: [tekentabel, fout zoeken, functiewaarde]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}l@{\quad}l@{}}
+        schema 1 & \tekenschema{5}{ & -2 & & 3 & }{+ & 0 & - & 0 & +} \\[11mm]
+        schema 2 & \tekenschema{5}{ & -3 & & 2 & }{- & 0 & + & 0 & -} \\[11mm]
+        schema 3 & \tekenschema{5}{ & -2 & & 3 & }{- & 0 & + & 0 & -} \\[11mm]
+        schema 4 & \tekenschema{5}{ & 3 & & -2 & }{- & 0 & + & 0 & -}
+      \end{tabular}
+  opgave: |-
+    Vier leerlingen maken het tekenschema van $f(x) = -2(x - 3)(x + 2)$. Slechts één schema is juist.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $f(0)$.
+      antwoord: |-
+        $12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: -12
+          uitleg: |-
+            $-2 \cdot (-3) \cdot 2$ heeft twee mintekens.
+        - antwoord: -6
+          uitleg: |-
+            Vergeet de factor $-2$ vooraan niet.
+    - opgave: |-
+        Welk schema geeft $f(0)$ het verkeerde teken? Online geef je het nummer.
+      antwoord: |-
+        schema 1: daar is $f(x)$ negatief tussen $-2$ en $3$, dus ook in $0$
+      nakijken: {getal: 1}
+    - opgave: |-
+        Welk schema is juist? Online geef je het nummer.
+      antwoord: |-
+        schema 3
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Kijk naar de nulwaarden: $x - 3 = 0$ geeft $x = 3$, niet $-3$.
+        - antwoord: 4
+          uitleg: |-
+            In de bovenste rij staan de getallen van klein naar groot.
+    - opgave: |-
+        Welke fout zie je in schema 2, en welke in schema 4?
+      antwoord: |-
+        schema 2: de nulwaarden hebben het verkeerde teken; schema 4: de nulwaarden staan niet van klein naar groot
+
+- id: b4-schemavoorschrift
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het tekenschema
+  sectie: 1
+  tags: [tekentabel, voorschrift opstellen]
+  figuur:
+    code: |-
+      \tekenschema{5}{ & -1 & & 4 & }{- & 0 & + & 0 & -}
+  opgave: |-
+    Hiernaast staat het tekenschema van een tweedegraadsfunctie $f$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Kan $f(x) = (x + 1)(4 - x)$ het voorschrift zijn?
+      antwoord: |-
+        ja: nulwaarden $-1$ en $4$, en $a = -1 < 0$
+      nakijken: {waar: true}
+    - opgave: |-
+        Kan $f(x) = x^2 - 3x - 4$ het voorschrift zijn?
+      antwoord: |-
+        nee: de nulwaarden kloppen, maar $a > 0$
+      nakijken: {waar: false}
+    - opgave: |-
+        Kan $f(x) = -3x^2 + 9x + 12$ het voorschrift zijn?
+      antwoord: |-
+        ja: $-3(x^2 - 3x - 4) = -3(x + 1)(x - 4)$
+      nakijken: {waar: true}
+    - opgave: |-
+        Je weet ook dat $f(0) = 2$. Geef het voorschrift.
+      antwoord: |-
+        $f(x) = -\tfrac12 (x + 1)(x - 4) = -\tfrac12 x^2 + \tfrac32 x + 2$
+      nakijken: {uitdr: "-0.5*x^2 + 1.5*x + 2"}
+      fouten:
+        - antwoord: "-x^2 + 3*x + 4"
+          uitleg: |-
+            De nulwaarden kloppen, maar hier is $f(0) = 4$. Zoek het getal $a$ in $a(x + 1)(x - 4)$.
+        - antwoord: "0.5*x^2 - 1.5*x - 2"
+          uitleg: |-
+            Vul $x = 0$ in: je krijgt $-2$. Let op het teken van $a$.
+
 - id: b4-los1
   soort: bundel
   niveau: 1
@@ -283,6 +378,151 @@
       antwoord: |-
         $V = \ivoo{-\sqrt5}{\sqrt5}$
 
+- id: b4-kiesinterval
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De oplossing herkennen
+  sectie: 2
+  tags: [ongelijkheid]
+  opgave: |-
+    Welke oplossing hoort bij de ongelijkheid? Je mag een oplossing meer dan één keer kiezen.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $(x - 2)(x - 7) > 0$
+      antwoord: |-
+        $V = \ivoo{\minf}{2} \cup \ivoo{7}{\pinf}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: &intervallen
+            - |-
+              $\ivoo{2}{7}$
+            - |-
+              $\ivgg{2}{7}$
+            - |-
+              $\ivoo{\minf}{2} \cup \ivoo{7}{\pinf}$
+            - |-
+              $\ivog{\minf}{2} \cup \ivgo{7}{\pinf}$
+    - opgave: |-
+        $x^2 + 14 \leqslant 9x$
+      antwoord: |-
+        $V = \ivgg{2}{7}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *intervallen
+    - opgave: |-
+        $(x - 2)(7 - x) \leqslant 0$
+      antwoord: |-
+        $V = \ivog{\minf}{2} \cup \ivgo{7}{\pinf}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *intervallen
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Let op het teken van $a$: $(x - 2)(7 - x)$ begint met $-x^2$.
+    - opgave: |-
+        $9x > x^2 + 14$
+      antwoord: |-
+        $V = \ivoo{2}{7}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *intervallen
+    - opgave: |-
+        $-x^2 + 9x \geqslant 14$
+      antwoord: |-
+        $V = \ivgg{2}{7}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *intervallen
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De parabool $y = -x^2 + 9x - 14$ is naar onder geopend. Waar ligt ze boven de $x$-as?
+
+- id: b4-vierfiguren
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De oplossing herkennen
+  sectie: 2
+  tags: [ongelijkheid, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.42cm,y=0.3cm,font=\scriptsize]
+        \begin{scope}
+          \roosterleeg{-4}{1}{2}{-5}{1}{5}
+          \node[above left,inner sep=3pt] at (-3,0) {$-3$};\node[above right,inner sep=3pt] at (1,0) {$1$};
+          \asdeel{-3}{1}
+          \parabool{-1}{-1}{4}{-4}{2}
+          \openpunt{-3}{0}\openpunt{1}{0}
+          \node[below,font=\small] at (-1,-5.2) {figuur 1};
+        \end{scope}
+        \begin{scope}[xshift=3.7cm]
+          \roosterleeg{-4}{1}{2}{-5}{1}{5}
+          \node[below left,inner sep=3pt] at (-3,0) {$-3$};\node[below right,inner sep=3pt] at (1,0) {$1$};
+          \asdeel{-4}{-3}\asdeel{1}{2}
+          \parabool{1}{-1}{-4}{-4}{2}
+          \punt{-3}{0}\punt{1}{0}
+          \node[below,font=\small] at (-1,-5.2) {figuur 2};
+        \end{scope}
+        \begin{scope}[yshift=-4.6cm]
+          \roosterleeg{-4}{1}{2}{-5}{1}{5}
+          \node[below left,inner sep=3pt] at (-3,0) {$-3$};\node[below right,inner sep=3pt] at (1,0) {$1$};
+          \asdeel{-3}{1}
+          \parabool{1}{-1}{-4}{-4}{2}
+          \punt{-3}{0}\punt{1}{0}
+          \node[below,font=\small] at (-1,-5.2) {figuur 3};
+        \end{scope}
+        \begin{scope}[xshift=3.7cm,yshift=-4.6cm]
+          \roosterleeg{-4}{1}{2}{-5}{1}{5}
+          \node[above left,inner sep=3pt] at (-3,0) {$-3$};\node[above right,inner sep=3pt] at (1,0) {$1$};
+          \asdeel{-4}{-3}\asdeel{1}{2}
+          \parabool{-1}{-1}{4}{-4}{2}
+          \openpunt{-3}{0}\openpunt{1}{0}
+          \node[below,font=\small] at (-1,-5.2) {figuur 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Breng in de ongelijkheid alles naar het linkerlid. Elke figuur toont de parabool van zo'n linkerlid, met de oplossing in kleur op de $x$-as. Een open bolletje hoort niet bij de oplossing. Welke figuur past? Online geef je het nummer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x^2 + 2x \leqslant 3$
+      antwoord: |-
+        figuur 3: $x^2 + 2x - 3 \leqslant 0$
+      nakijken: {getal: 3}
+    - opgave: |-
+        $3 - 2x > x^2$
+      antwoord: |-
+        figuur 1: $-x^2 - 2x + 3 > 0$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De parabool klopt. Zoek nu waar ze boven de $x$-as ligt.
+    - opgave: |-
+        $x^2 + 2x \geqslant 3$
+      antwoord: |-
+        figuur 2: $x^2 + 2x - 3 \geqslant 0$
+      nakijken: {getal: 2}
+    - opgave: |-
+        In welke figuur is $-4$ een oplossing, maar $-3$ niet?
+      antwoord: |-
+        figuur 4
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In figuur 2 staat bij $-3$ een vol bolletje: $-3$ is daar wel een oplossing.
+
 - id: b4-bijzonder
   soort: bundel
   niveau: 2
@@ -349,6 +589,100 @@
         $4$: $V = \ivoo{-3}{5}$
       nakijken: {getal: 4}
 
+- id: b4-nipt
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gehele oplossingen
+  sectie: 2
+  tags: [ongelijkheid]
+  opgave: |-
+    De grenzen van de oplossing zijn hier geen gehele getallen. Schat ze, en probeer de gehele getallen net voor en net na de grens.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is het grootste gehele getal dat voldoet aan $x^2 + 3x < 20$?
+      antwoord: |-
+        $3$: voor $x = 3$ is $x^2 + 3x = 18$, voor $x = 4$ is het $28$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Vul $4$ in: $16 + 12 = 28$, en dat is niet kleiner dan $20$.
+    - opgave: |-
+        Wat is het kleinste gehele getal dat voldoet aan $x^2 + 3x < 20$?
+      antwoord: |-
+        $-6$: voor $x = -6$ is $x^2 + 3x = 18$, voor $x = -7$ is het $28$
+      nakijken: {getal: -6}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            De oplossing ligt niet symmetrisch rond $0$. Probeer ook $-4$, $-5$ …
+        - antwoord: 0
+          uitleg: |-
+            Ook negatieve getallen kunnen voldoen.
+    - opgave: |-
+        Hoeveel gehele getallen voldoen aan $x^2 - 2x - 6 < 0$?
+      antwoord: |-
+        $5$: $V = \ivoo{1 - \sqrt7}{1 + \sqrt7}$, dus van $-1$ tot $3$
+      nakijken: {getal: 5}
+    - opgave: |-
+        Hoeveel gehele getallen voldoen \emph{niet} aan $x^2 - 7x + 1 \geqslant 0$?
+      antwoord: |-
+        $6$: van $1$ tot $6$, want in $0$ en in $7$ is het linkerlid $1$, en in $1$ en in $6$ is het $-5$
+      nakijken: {getal: 6}
+
+- id: b4-gegevenv
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De oplossing is gegeven
+  sectie: 2
+  tags: [ongelijkheid, nulwaarden]
+  opgave: |-
+    Je kent de oplossing $V$ van de ongelijkheid. Bereken de ontbrekende getallen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x^2 + bx + c < 0$ \ met \ $V = \ivoo{-4}{1}$. Online geef je eerst $b$, dan $c$.
+      antwoord: |-
+        $b = 3$ en $c = -4$: $(x + 4)(x - 1) = x^2 + 3x - 4$
+      nakijken: {getallen: [3, -4]}
+      fouten:
+        - antwoord: [-3, -4]
+          uitleg: |-
+            Bij de nulwaarde $-4$ hoort de factor $x + 4$, en bij $1$ hoort $x - 1$.
+        - antwoord: [-4, 1]
+          uitleg: |-
+            Dat zijn de nulwaarden. Schrijf er eerst een product mee en werk het uit.
+    - opgave: |-
+        $-x^2 + bx < 0$ \ met \ $V = \ivoo{\minf}{0} \cup \ivoo{8}{\pinf}$
+      antwoord: |-
+        $b = 8$: $-x^2 + 8x = -x(x - 8)$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: -8
+          uitleg: |-
+            $-x^2 - 8x = -x(x + 8)$ heeft de nulwaarden $0$ en $-8$.
+    - opgave: |-
+        $2x^2 \leqslant c$ \ met \ $V = \ivgg{-3}{3}$
+      antwoord: |-
+        $c = 18$: in de grenzen is $2x^2 = 2 \cdot 9$
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Vergeet de factor $2$ bij $x^2$ niet.
+    - opgave: |-
+        $ax^2 + 8x + 10 \geqslant 0$ \ met \ $V = \ivgg{-1}{5}$
+      antwoord: |-
+        $a = -2$: vul $x = -1$ in, dan is $a - 8 + 10 = 0$; controle met $x = 5$: $-50 + 40 + 10 = 0$
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De ongelijkheid klopt tussen de nulwaarden, dus de parabool is naar onder geopend.
+
 - id: b4-voldoet
   soort: bundel
   niveau: 1
@@ -411,6 +745,64 @@
       antwoord: |-
         de parabool ligt volledig boven de $x$-as: $V = \R$
 
+- id: b4-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Fouten zoeken
+  sectie: 2
+  tags: [ongelijkheid, fout zoeken]
+  opgave: |-
+    In elke uitwerking is precies één stap fout. De stappen erna rekenen met die fout verder. Welke stap is fout? Geef ook de juiste oplossing.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x^2 - 3x \leqslant 0$ \\
+        stap 1: $x^2 \leqslant 3x$ \quad\ stap 2: $x \leqslant 3$ \quad\ stap 3: $V = \ivog{\minf}{3}$
+      antwoord: |-
+        stap 2: je mag niet delen door $x$, want $x$ kan negatief of nul zijn; $V = \ivgg{0}{3}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: &stappen
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+    - opgave: |-
+        $-x^2 + 5x - 6 > 0$ \\
+        stap 1: $x^2 - 5x + 6 > 0$ \quad\ stap 2: $(x - 2)(x - 3) > 0$ \quad\  stap 3: $V = \ivoo{\minf}{2} \cup \ivoo{3}{\pinf}$
+      antwoord: |-
+        stap 1: delen door $-1$ keert het ongelijkheidsteken om; $V = \ivoo{2}{3}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *stappen
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Stap 3 past bij stap 2. De fout zit vroeger: probeer eens $x = 0$ in de opgave en in stap 1.
+    - opgave: |-
+        $(x - 2)(x - 5) < 10$ \\
+        stap 1: $x^2 - 7x + 10 < 10$ \quad\ stap 2: $x(x - 7) < 0$ \quad\ stap 3: $V = \ivoo{\minf}{7}$
+      antwoord: |-
+        stap 3: het product is alleen negatief tussen de nulwaarden; $V = \ivoo{0}{7}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *stappen
+    - opgave: |-
+        $\dfrac{x^2}{2} + 2x + 2 > 0$ \\[1mm]
+        stap 1: $x^2 + 4x + 4 > 0$ \quad\ stap 2: $(x + 2)^2 > 0$ \quad\ stap 3: $V = \R$
+      antwoord: |-
+        stap 3: in $-2$ is het linkerlid $0$, en dat is niet groter dan $0$; $V = \R \setminus \{-2\}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *stappen
+
 - id: b4-waar
   soort: bundel
   niveau: 2
@@ -447,6 +839,68 @@
       antwoord: |-
         niet waar: $-x^2 - 1 < 0$ voor elke $x$, dus $V = \emptyset$
       nakijken: {waar: false}
+
+- id: b4-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  sectie: 2
+  tags: [ongelijkheid, discriminant, aantal oplossingen]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Neem telkens $a \neq 0$, en verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Als $D > 0$, heeft $ax^2 + bx + c < 0$ oneindig veel oplossingen.
+      antwoord: |-
+        altijd: de oplossing ligt tussen of buiten de twee nulwaarden, en daar liggen telkens oneindig veel getallen
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &altijd
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Als $D < 0$, heeft $ax^2 + bx + c < 0$ geen oplossingen.
+      antwoord: |-
+        soms: het klopt als $a > 0$ (zoals bij $x^2 + 1 < 0$), maar als $a < 0$ is $V = \R$ (zoals bij $-x^2 - 1 < 0$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *altijd
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Geen nulwaarden is niet hetzelfde als geen oplossingen. Probeer eens een parabool die volledig onder de $x$-as ligt.
+    - opgave: |-
+        Als $D = 0$, heeft $ax^2 + bx + c \geqslant 0$ precies één oplossing.
+      antwoord: |-
+        soms: het klopt als $a < 0$ (zoals bij $-x^2 \geqslant 0$), maar als $a > 0$ is $V = \R$ (zoals bij $x^2 \geqslant 0$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *altijd
+    - opgave: |-
+        Als $a < 0$, voldoet elk getal aan $ax^2 + bx + c > 0$.
+      antwoord: |-
+        nooit: de parabool is naar onder geopend, dus ver genoeg naar links en naar rechts ligt ze onder de $x$-as
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *altijd
+    - opgave: |-
+        Als $5$ voldoet aan $ax^2 + c > 0$, dan voldoet ook $-5$.
+      antwoord: |-
+        altijd: $5^2 = (-5)^2$, dus het linkerlid is in beide getallen even groot
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *altijd
 
 - id: b4-figuur
   soort: bundel
@@ -486,6 +940,135 @@
         $f(x) < g(x)$
       antwoord: |-
         $V = \ivoo{\minf}{-1} \cup \ivoo{2}{\pinf}$
+
+- id: b4-nachtvorst
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Grafisch oplossen
+  sectie: 3
+  tags: [grafisch oplossen, ongelijkheid, grafiek, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.42cm,y=0.4cm]
+        \roosterleeg[$t$ (uur)][$T$ ($^\circ$C)]{0}{1}{12}{-5}{1}{5}
+        \xlabels{4/4,6/6,8/8,12/12}
+        \node[below left,inner sep=1.5pt,font=\scriptsize] at (2,0) {$2$};
+        \node[below right,inner sep=1.5pt,font=\scriptsize] at (10,0) {$10$};
+        \ygetallen{-4,-3,-2,-1,1,2,3,4,5}
+        \parabool{0.25}{6}{-4}{0}{12}
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek toont de temperatuur $T$ in een boomgaard tijdens een lentenacht, $t$ uur na 22 uur.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $t$ is het kouder dan $0\,^\circ$C? Online geef je de twee grenzen, de kleinste eerst.
+      antwoord: |-
+        $2 < t < 10$: van middernacht tot 8 uur
+      nakijken: {getallen: [2, 10], tol: 0.2}
+    - opgave: |-
+        De fruitteler besproeit de bloesems zolang het kouder is dan $-3\,^\circ$C. Hoeveel uur duurt dat?
+      antwoord: |-
+        $4$ uur: $T(t) < -3$ voor $4 < t < 8$
+      nakijken: {getal: 4, tol: 0.4, eenheid: uur}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Zo lang is het kouder dan $0\,^\circ$C. Kijk naar de hoogte $-3$.
+    - opgave: |-
+        Hoe laat begint hij met sproeien? Geef het uur op de klok.
+      antwoord: |-
+        om $2$ uur 's nachts ($t = 4$)
+      nakijken: {getal: 2, tol: 0.2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is $t$: het aantal uren na 22 uur. Welk uur is het dan op de klok?
+    - opgave: |-
+        Het voorschrift is \mbox{$T(t) = 0,25t^2 - 3t + 5$}. Welke ongelijkheid heeft dezelfde oplossingen als \mbox{$T(t) < -3$}?
+      antwoord: |-
+        $t^2 - 12t + 32 < 0$: tel $3$ op bij beide leden en vermenigvuldig met $4$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $t^2 - 12t + 8 < 0$
+            - |-
+              $t^2 - 12t + 32 < 0$
+            - |-
+              $t^2 - 12t + 32 > 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vermenigvuldig elke term met $4$, ook de constante term.
+        - antwoord: 2
+          uitleg: |-
+            Het teken keert alleen om als je met een negatief getal vermenigvuldigt.
+
+- id: b4-tweefuncties
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Grafisch oplossen
+  sectie: 3
+  tags: [grafisch oplossen, ongelijkheid, grafiek, denkopgave]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.5cm,y=0.4cm]
+        \roosterleeg{-3}{1}{7}{-5}{1}{5}
+        \ygetallen{2,4}
+        \parabool{1}{1}{-4}{-2}{4}
+        \parabool[inkt]{-0.5}{3}{2}{-0.7416}{6.7416}
+        \node[below left,inner sep=1.5pt,font=\scriptsize] at (-1,0) {$-1$};
+        \node[above left,inner sep=1.5pt,font=\scriptsize] at (1,0) {$1$};
+        \node[below right,inner sep=1.5pt,font=\scriptsize] at (3,0) {$3$};
+        \node[above right,inner sep=1.5pt,font=\scriptsize] at (5,0) {$5$};
+        \punt{-1}{0}\punt{3}{0}
+        \punt[inkt]{1}{0}\punt[inkt]{5}{0}
+        \node[accent,font=\scriptsize] at (-2.3,3.6) {$f$};
+        \node[inkt,font=\scriptsize] at (6.7,-2.7) {$g$};
+      \end{tikzpicture}
+  opgave: |-
+    De nulwaarden van $f$ zijn $-1$ en $3$, die van $g$ zijn $1$~en~$5$. Gebruik de grafieken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $x$ zijn $f(x)$ en $g(x)$ allebei positief?
+      antwoord: |-
+        $V = \ivoo{3}{5}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\ivoo{1}{5}$
+            - |-
+              $\ivoo{3}{5}$
+            - |-
+              $\ivoo{1}{3}$
+            - |-
+              $\ivoo{-1}{1}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Daar is $g(x)$ positief. Is $f(x)$ het daar ook overal?
+    - opgave: |-
+        Voor welk geheel getal $x$ zijn $f(x)$ en $g(x)$ allebei negatief?
+      antwoord: |-
+        $0$: allebei negatief op $\ivoo{-1}{1}$
+      nakijken: {getal: 0}
+    - opgave: |-
+        Is $f(2) \cdot g(2)$ positief?
+      antwoord: |-
+        nee: $f(2) < 0$ en $g(2) > 0$
+      nakijken: {waar: false}
+    - opgave: |-
+        Voor welke gehele getallen $x$ is $f(x) \cdot g(x) > 0$?
+      antwoord: |-
+        $0$ en $4$: de functiewaarden hebben hetzelfde teken op $\ivoo{-1}{1}$ en op $\ivoo{3}{5}$
+      nakijken: {getallen: [0, 4], volgorde: vrij}
 
 - id: b4-boven
   soort: bundel
@@ -584,6 +1167,139 @@
         $6$ m, bij $x = 15$
       nakijken: {getal: 6, eenheid: m}
 
+- id: b4-kanaal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Problemen met een ongelijkheid
+  sectie: 3
+  tags: [context, ongelijkheid]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.24cm,y=0.42cm,font=\scriptsize]
+        \fill[accent,fill opacity=.15] (0,0) -- (0,-4) -- plot[domain=0:20,samples=60] (\x,{0.02*\x*\x-0.2*\x-4}) -- cycle;
+        \draw[inkt,thick] (-3,1) -- (0,1) -- (0,-4) -- plot[domain=0:20,samples=60] (\x,{0.02*\x*\x-0.2*\x-4}) -- (22,1);
+        \draw[accent,thick] (0,0) -- (20,0);
+        \node[inkt] at (-1.7,.4) {kade};
+        \draw[<->,grijs] (0,.45) -- (12,.45) node[midway,above,text=black] {$x$};
+        \draw[<->,grijs] (12,0) -- (12,-3.52) node[midway,right,text=black] {$d(x)$};
+      \end{tikzpicture}
+  opgave: |-
+    Aan de linkerkant van een kanaal is een kade. Op $x$ meter van de kade is het water \mbox{$d(x) = -0,02x^2 + 0,2x + 4$} meter diep.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe breed is het water?
+      antwoord: |-
+        $20$ m: $d(x) = 0$ geeft $x = 20$ ($x = -10$ heeft geen zin)
+      nakijken: {getal: 20, eenheid: m}
+      fouten:
+        - antwoord: 30
+          uitleg: |-
+            Dat is de afstand tussen de nulwaarden. Het water begint pas aan de kade, bij $x = 0$.
+    - opgave: |-
+        Een vrachtschip heeft minstens $2,5$~m diep water nodig. Tot op hoeveel meter van de kade is het water diep genoeg?
+      antwoord: |-
+        tot $15$ m: $x^2 - 10x - 75 \leqslant 0$ geeft $-5 \leqslant x \leqslant 15$, en $x$ is niet negatief
+      nakijken: {getal: 15, eenheid: m}
+    - opgave: |-
+        Is het water overal minstens $4$ m diep tussen de kade en $10$ m van de kade?
+      antwoord: |-
+        ja: $d(x) \geqslant 4$ geeft $x^2 - 10x \leqslant 0$, dus $0 \leqslant x \leqslant 10$
+      nakijken: {waar: true}
+    - opgave: |-
+        Tijdens een droge zomer zakt het water $1,5$~m. Tot op hoeveel meter van de kade is het nu diep genoeg voor het vrachtschip?
+      antwoord: |-
+        tot $10$ m: het water moet er gewoonlijk $2,5 + 1,5 = 4$ m diep zijn
+      nakijken: {getal: 10, eenheid: m}
+      fouten:
+        - antwoord: 13.5
+          uitleg: |-
+            Het water zakt $1,5$ m: dat trek je af van de diepte, niet van de afstand.
+
+- id: b4-oogst
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Problemen met een ongelijkheid
+  sectie: 3
+  tags: [context, ongelijkheid, extremum]
+  opgave: |-
+    Stel dat een veld aardappelen $O(x) = -0,0005x^2 + 0,2x + 30$ ton per hectare opbrengt als de landbouwer $x$ kg stikstof per hectare strooit.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $x$ is de opbrengst minstens $45$ ton per hectare? Online geef je de twee grenzen, de kleinste eerst.
+      antwoord: |-
+        $100 \leqslant x \leqslant 300$: $x^2 - 400x + 30\,000 \leqslant 0$
+      nakijken: {getallen: [100, 300]}
+    - opgave: |-
+        In een beschermd gebied mag hij hoogstens $150$ kg per hectare strooien. Hoeveel kan hij daar strooien als hij ook minstens $45$ ton per hectare wil? Online geef je de twee grenzen, de kleinste eerst.
+      antwoord: |-
+        $100 \leqslant x \leqslant 150$
+      nakijken: {getallen: [100, 150]}
+    - opgave: |-
+        Hoeveel ton per hectare kan hij in dat gebied hoogstens oogsten?
+      antwoord: |-
+        $48,75$ ton, bij $150$ kg: de opbrengst stijgt tot $x = 200$
+      nakijken: {getal: 48.75, eenheid: ton}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            Dat is de opbrengst in de top, bij $200$ kg. Zoveel mag hij in dat gebied niet strooien.
+    - opgave: |-
+        Brengt een veld met $300$ kg stikstof per hectare meer op dan een veld met $100$ kg?
+      antwoord: |-
+        nee: allebei $45$ ton, want $100$ en $300$ liggen even ver van $200$
+      nakijken: {waar: false}
+
+- id: b4-plantenbak
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Problemen met een ongelijkheid
+  sectie: 3
+  tags: [context, ongelijkheid, voorschrift opstellen]
+  opgave: |-
+    Een houten plantenbak zonder deksel heeft een vierkante bodem met zijde $x$ cm en is $30$~cm hoog. Reken zonder de dikte van het hout.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel cm$^2$ hout is er nodig voor de bodem en de vier zijwanden samen? Geef een formule met $x$.
+      antwoord: |-
+        $x^2 + 120x$
+      nakijken: {uitdr: "x^2 + 120*x"}
+      fouten:
+        - antwoord: "2*x^2 + 120*x"
+          uitleg: |-
+            De bak heeft geen deksel: tel de bodem maar één keer.
+        - antwoord: "x^2 + 30*x"
+          uitleg: |-
+            Er zijn vier zijwanden van $30x$ cm$^2$.
+    - opgave: |-
+        Er is $1$ m$^2$ hout. Hoe lang kan de zijde hoogstens zijn, in een geheel aantal cm?
+      antwoord: |-
+        $56$ cm: $x^2 + 120x \leqslant 10\,000$ geeft $x \leqslant -60 + \sqrt{13\,600} \approx 56,6$
+      nakijken: {getal: 56, eenheid: cm}
+      fouten:
+        - antwoord: 57
+          uitleg: |-
+            Met $57$ cm heb je $10\,089$ cm$^2$ nodig, meer dan $1$ m$^2$. Rond hier naar beneden af.
+    - opgave: |-
+        De bak moet minstens $48$ liter aarde kunnen bevatten. Hoe lang is de zijde dan minstens? ($1$ liter is $1000$ cm$^3$.)
+      antwoord: |-
+        $40$ cm: $30x^2 \geqslant 48\,000$, dus $x^2 \geqslant 1600$, en $x$ is positief
+      nakijken: {getal: 40, eenheid: cm}
+    - opgave: |-
+        Hoeveel gehele aantallen cm voldoen voor de zijde aan beide voorwaarden?
+      antwoord: |-
+        $17$: van $40$ tot en met $56$
+      nakijken: {getal: 17}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Tel ook de twee grenzen mee: $40$ en $56$ voldoen allebei.
+
 - id: b4-param
   pakketten: [4, 5]
   soort: bundel
@@ -637,6 +1353,107 @@
         Toon aan dat $x^2 - 4x + 5 > 0$ voor elke $x$.
       antwoord: |-
         $x^2 - 4x + 5 = (x - 2)^2 + 1 \geqslant 1 > 0$
+
+- id: b4-zeker
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [denkopgave, tekentabel, nulwaarden]
+  opgave: |-
+    Van $f(x) = ax^2 + bx + c$ weet je alleen dat $a > 0$, $f(-3) > 0$, $f(1) < 0$ en $f(4) > 0$. Is de uitspraak zeker waar, mogelijk of onmogelijk? Maak een schets.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $f$ heeft twee nulwaarden.
+      antwoord: |-
+        zeker waar: de ene ligt tussen $-3$ en $1$, de andere tussen $1$ en $4$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &zeker
+            - |-
+              zeker waar
+            - |-
+              mogelijk, maar niet zeker
+            - |-
+              onmogelijk
+    - opgave: |-
+        $f(6) > 0$
+      antwoord: |-
+        zeker waar: $6$ ligt rechts van beide nulwaarden, en $a > 0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *zeker
+    - opgave: |-
+        $f(2) < 0$
+      antwoord: |-
+        mogelijk: het klopt met de nulwaarden $-2$ en $3$, maar niet met $-2$ en $1,5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *zeker
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De grootste nulwaarde ligt tussen $1$ en $4$. Kan ze ook kleiner dan $2$ zijn?
+    - opgave: |-
+        De nulwaarden van $f$ zijn $0$ en $5$.
+      antwoord: |-
+        onmogelijk: dan is $f(4) < 0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *zeker
+    - opgave: |-
+        De symmetrieas van de parabool is $x = 3$.
+      antwoord: |-
+        onmogelijk: de as ligt midden tussen de nulwaarden, dus links van $\tfrac{1 + 4}{2} = 2,5$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *zeker
+
+- id: b4-kwadraatgrens
+  pakketten: [4, 5]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkopgave, ongelijkheid, parameter]
+  opgave: |-
+    Neem de ongelijkheid $x^2 < n$, met $n$ een positief geheel getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $n$ zijn er precies vijf gehele oplossingen? Online geef je de kleinste $n$ en de grootste $n$.
+      antwoord: |-
+        van $n = 5$ tot en met $n = 9$: $-2$, $-1$, $0$, $1$ en $2$ voldoen, dus $4 < n$, en $3$ voldoet niet, dus $9 \geqslant n$
+      nakijken: {getallen: [5, 9]}
+      fouten:
+        - antwoord: [5, 8]
+          uitleg: |-
+            Probeer ook $n = 9$: voldoet $x = 3$ aan $x^2 < 9$?
+        - antwoord: [4, 9]
+          uitleg: |-
+            Probeer $n = 4$: voldoet $x = 2$ aan $x^2 < 4$?
+    - opgave: |-
+        Kan het aantal gehele oplossingen even zijn?
+      antwoord: |-
+        nee: $0$ voldoet altijd, en de andere oplossingen komen per twee voor ($x$ en $-x$)
+      nakijken: {waar: false}
+    - opgave: |-
+        Bij hoeveel waarden van $n$ zijn er precies $21$ gehele oplossingen?
+      antwoord: |-
+        $21$: de oplossingen gaan van $-10$ tot $10$, dus $100 < n \leqslant 121$
+      nakijken: {getal: 21}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            Tel ook $n = 121$ mee: $x = 11$ voldoet niet aan $x^2 < 121$.
 
 - id: b4-denk2
   soort: bundel
