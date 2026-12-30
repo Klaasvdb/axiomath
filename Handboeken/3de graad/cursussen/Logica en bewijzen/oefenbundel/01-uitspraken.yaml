@@ -65,6 +65,96 @@
         vals
       nakijken: {waar: false}
 
+- id: b1-getallenas
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Open zinnen
+  tags: [open zin, connectieven, implicatie, aflezen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.62cm,y=.78cm,font=\scriptsize]
+        \foreach \i in {1,...,6} {
+          \draw[->,grijs] (-4.3,-\i) -- (4.5,-\i);
+          \foreach \t in {-4,-2,0,2,4} \draw[grijs] (\t,-\i) ++(0,-.06) -- ++(0,.12);
+          \foreach \t in {-4,-2,0,2,4} \node[below,text=grijs,inner sep=2.5pt] at (\t,-\i) {$\t$};
+          \node[font=\small\bfseries] at (-5,-\i) {\i};
+        }
+        \begin{scope}[accent,line width=1.6pt]
+          \draw (-4.3,-1) -- (-2,-1) (2,-1) -- (4.3,-1);
+          \draw (0,-2) -- (2,-2);
+          \draw (-4.3,-3) -- (-2,-3) (0,-3) -- (4.3,-3);
+          \draw (-2,-4) -- (4.3,-4);
+          \draw (-4.3,-5) -- (2,-5);
+          \draw (-4.3,-6) -- (-2,-6);
+        \end{scope}
+        \foreach \p in {(2,-1),(0,-2),(0,-3),(-2,-4)} \fill[accent] \p circle (2.2pt);
+        \foreach \p in {(-2,-1),(2,-2),(-2,-3),(2,-5),(-2,-6)} \draw[accent,thick,fill=white] \p circle (2.2pt);
+      \end{tikzpicture}
+  opgave: |-
+    Neem de open zinnen $p$: $-2 \leqslant x < 2$ en $q$: $x \geqslant 0$, met $x \in \R$. Op elke genummerde as zijn alle $x$ gekleurd waarvoor één bepaalde open zin waar is. Een volle stip hoort erbij, een open stip niet. Een lijn tot aan de rand loopt altijd door. Welke as hoort bij de open zin? Geef het nummer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $p \en q$
+      sectie: 1
+      antwoord: |-
+        as $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Op die as is minstens één van de twee waar. Bij $p \en q$ moeten ze allebei waar zijn.
+    - opgave: |-
+        $\niet p$
+      sectie: 1
+      antwoord: |-
+        as $1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is nog niet alles: $p$ is ook vals voor $x = 3$. De zin $p$ bestaat uit twee voorwaarden met \textit{en} ertussen.
+    - opgave: |-
+        $p \dan q$
+      sectie: 2
+      antwoord: |-
+        as $3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Daar zijn $p$ en $q$ allebei waar. Maar wat is een implicatie waard als $p$ vals is, zoals bij $x = 3$?
+        - antwoord: 5
+          uitleg: |-
+            Die as hoort bij de omgekeerde. Kijk naar $x = -1$: daar is $p$ waar en $q$ vals.
+    - opgave: |-
+        $q \dan p$
+      sectie: 2
+      antwoord: |-
+        as $5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Die as hoort bij $p \dan q$. Voor welke $x$ is $q$ waar en $p$ vals?
+        - antwoord: 2
+          uitleg: |-
+            Daar zijn $p$ en $q$ allebei waar. Maar wat is de implicatie waard als $q$ vals is, zoals bij $x = -3$?
+    - opgave: |-
+        $\niet p \en \niet q$
+      sectie: 1
+      antwoord: |-
+        as $6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is $\niet p$ alleen. Is $\niet q$ ook waar voor $x = 3$?
+        - antwoord: 4
+          uitleg: |-
+            Dat is $p \of q$. Volgens De Morgan is $\niet p \en \niet q$ daar net de ontkenning van.
+
 - id: b1-tabel
   soort: bundel
   niveau: 1
@@ -204,6 +294,126 @@
               W\,V\,V\,V
             - |-
               V\,W\,W\,W
+
+- id: b1-genoeg
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Waarheidstabellen
+  tags: [waarheidstabel, waarheidswaarde, inzicht]
+  figuur:
+    code: |-
+      {\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.25}%
+      \begin{tabular}{|c|c|c|l|}\hline
+      rij & $p$ & $q$ & gegeven \\ \hline
+      1 & V & ? & $p \dan q$ is W \\ \hline
+      2 & ? & W & $p \of q$ is W \\ \hline
+      3 & ? & W & $p \en q$ is V \\ \hline
+      4 & ? & V & $p \dan q$ is W \\ \hline
+      5 & W & ? & $p \dan q$ is V \\ \hline
+      \end{tabular}}
+  opgave: |-
+    In elke rij ken je de waarheidswaarde van één letter en van een samengestelde uitspraak. De rijen staan los van elkaar. Wat komt er op de plaats van het vraagteken?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        rij 1
+      sectie: 2
+      antwoord: |-
+        (C) dat kun je niet weten: is $p$ vals, dan is $p \dan q$ altijd waar
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              W
+            - |-
+              V
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Met $q$ waar klopt het. Probeer nu ook $q$ vals: wat is $p \dan q$ dan, als $p$ vals is?
+        - antwoord: 1
+          uitleg: |-
+            Met $q$ vals klopt het. Probeer nu ook $q$ waar: wat is $p \dan q$ dan, als $p$ vals is?
+    - opgave: |-
+        rij 2
+      sectie: 1
+      antwoord: |-
+        (C) dat kun je niet weten: $q$ alleen maakt $p \of q$ al waar
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              W
+            - |-
+              V
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je leest \textit{of} als \textit{ofwel}. In de wiskunde mogen $p$ en $q$ ook allebei waar zijn.
+    - opgave: |-
+        rij 3
+      sectie: 1
+      antwoord: |-
+        (B) V
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              W
+            - |-
+              V
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Probeer het: wat is $p \en q$ als $p$ waar is en $q$ ook?
+    - opgave: |-
+        rij 4
+      sectie: 2
+      antwoord: |-
+        (B) V: dat zegt de contrapositie
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              W
+            - |-
+              V
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Probeer het: wat is $p \dan q$ als $p$ waar is en $q$ vals?
+    - opgave: |-
+        rij 5
+      sectie: 2
+      antwoord: |-
+        (B) V
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              W
+            - |-
+              V
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Een implicatie is maar in één rij van haar waarheidstabel vals. Welke rij is dat?
 
 - id: b1-gelijk
   soort: bundel
@@ -370,6 +580,127 @@
             - |-
               $x \geqslant -1$ en $x \leqslant 3$
 
+- id: b1-kassa
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De wetten van De Morgan
+  sectie: 1
+  tags: [connectieven, de morgan, context]
+  opgave: |-
+    Een winkel heeft twee kassa's. Neem $p$: \textit{kassa 1 is open} en $q$: \textit{kassa 2 is open}. Welke uitspraak is gelijkwaardig met de zin? Een uitspraak mag bij meer dan één zin horen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geen van beide kassa's is open.
+      antwoord: |-
+        (C) $\niet p \en \niet q$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+            - |-
+              $(p \en \niet q) \of (\niet p \en q)$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Die uitspraak is al waar als één kassa dicht is.
+    - opgave: |-
+        De kassa's zijn niet allebei open.
+      antwoord: |-
+        (B) $\niet p \of \niet q$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+            - |-
+              $(p \en \niet q) \of (\niet p \en q)$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat zegt dat ze allebei dicht zijn. Wat als alleen kassa 1 open is?
+        - antwoord: 3
+          uitleg: |-
+            Wat als beide kassa's dicht zijn? Ook dan zijn ze niet allebei open.
+    - opgave: |-
+        Minstens één kassa is open.
+      antwoord: |-
+        (A) $p \of q$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+            - |-
+              $(p \en \niet q) \of (\niet p \en q)$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is precies één. Bij \textit{minstens één} mogen ze ook allebei open zijn.
+    - opgave: |-
+        Precies één kassa is open.
+      antwoord: |-
+        (D) $(p \en \niet q) \of (\niet p \en q)$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+            - |-
+              $(p \en \niet q) \of (\niet p \en q)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het teken $\of$ sluit \textit{beide} niet uit: $p \of q$ is ook waar als de twee kassa's open zijn.
+        - antwoord: 1
+          uitleg: |-
+            Die uitspraak is ook waar als de twee kassa's dicht zijn.
+    - opgave: |-
+        Hoogstens één kassa is open.
+      antwoord: |-
+        (B) $\niet p \of \niet q$: dat is hetzelfde als \textit{niet allebei open}
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+            - |-
+              $(p \en \niet q) \of (\niet p \en q)$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is precies één. \textit{Hoogstens één} klopt ook als er geen enkele kassa open is.
+        - antwoord: 0
+          uitleg: |-
+            Dat is \textit{minstens één}.
+
 - id: b1-impl
   soort: bundel
   niveau: 1
@@ -421,6 +752,89 @@
       antwoord: |-
         waar: beide delen zijn vals
       nakijken: {waar: true}
+
+- id: b1-pijlen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Implicatie en equivalentie
+  sectie: 2
+  tags: [implicatie, contrapositie, equivalentie, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.35cm,y=1.05cm,font=\small,
+        u/.style={circle,draw=accent,thick,fill=accent!10,minimum size=6.5mm,inner sep=0pt},
+        pijl/.style={-{Stealth[length=2.4mm]},thick}]
+        \node[u] (1) at (0,1) {1};
+        \node[u] (2) at (1,1) {2};
+        \node[u] (3) at (1,-1) {3};
+        \node[u] (4) at (2,0) {4};
+        \node[u] (5) at (3,0) {5};
+        \node[u] (6) at (3,-1) {6};
+        \draw[pijl] (1) -- (2);
+        \draw[pijl] (2) -- (4);
+        \draw[pijl] (3) -- (4);
+        \draw[pijl] (4) -- (5);
+        \draw[pijl] (6) -- (5);
+      \end{tikzpicture}
+  opgave: |-
+    De cijfers 1 tot 6 stellen zes uitspraken voor. Elke pijl is een ware implicatie: de pijl van 1 naar 2 betekent \textit{als uitspraak 1 waar is, dan is uitspraak 2 waar}. Meer dan die vijf pijlen weet je niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Uitspraak 2 is waar. Welke andere uitspraken zijn dan zeker waar? Geef de nummers.
+      antwoord: |-
+        $4$ en $5$
+      nakijken: {getallen: [4, 5], volgorde: vrij}
+      fouten:
+        - antwoord: [4]
+          uitleg: |-
+            Uitspraak 4 is waar, dus je kunt nog verder: welke pijl vertrekt er bij 4?
+        - antwoord: [1, 4, 5]
+          uitleg: |-
+            Van 2 naar 1 is er geen pijl. Je gebruikt de omgekeerde van een implicatie.
+    - opgave: |-
+        Uitspraak 4 is vals. Welke andere uitspraken zijn dan zeker vals? Geef de nummers.
+      antwoord: |-
+        $1$, $2$ en $3$ (contrapositie)
+      nakijken: {getallen: [1, 2, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [2, 3]
+          uitleg: |-
+            Uitspraak 2 is vals, dus je kunt nog een pijl verder terug.
+        - antwoord: [5]
+          uitleg: |-
+            Is het eerste deel van een implicatie vals, dan weet je niets over het tweede deel. Kijk naar de pijlen die in 4 aankomen.
+        - antwoord: [1, 2, 3, 5]
+          uitleg: |-
+            Uitspraak 5 kan nog waar zijn: is het eerste deel van een implicatie vals, dan weet je niets over het tweede deel.
+    - opgave: |-
+        Uitspraak 5 is waar. Hoeveel van de andere uitspraken zijn dan zeker waar?
+      antwoord: |-
+        $0$: er vertrekt geen pijl bij 5
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Alle pijlen lopen naar 5 toe. Wie ze terug volgt, gebruikt telkens de omgekeerde.
+        - antwoord: 2
+          uitleg: |-
+            Van 4 en 6 gaat er een pijl naar 5, niet van 5 naar 4 of 6. Je gebruikt de omgekeerde.
+    - opgave: |-
+        Je tekent één pijl bij, tussen twee van de uitspraken 1, 2 en 4. Daarna zijn 1, 2 en 4 gelijkwaardig. Van welk nummer naar welk nummer loopt die pijl? Geef eerst het nummer waar hij vertrekt.
+      antwoord: |-
+        van $4$ naar $1$: dan kun je van elk van de drie naar elk ander
+      nakijken: {getallen: [4, 1]}
+      fouten:
+        - antwoord: [1, 4]
+          uitleg: |-
+            Dat 4 volgt uit 1, wist je al, via 2. Je moet ook van 4 terug naar 1 en 2 kunnen.
+        - antwoord: [4, 2]
+          uitleg: |-
+            Dan zijn 2 en 4 gelijkwaardig, maar uit 2 of 4 volgt 1 nog niet.
+        - antwoord: [2, 1]
+          uitleg: |-
+            Dan zijn 1 en 2 gelijkwaardig, maar uit 4 volgen 1 en 2 nog niet.
 
 - id: b1-contra
   soort: bundel
@@ -513,6 +927,96 @@
               de uitspraak is vals, de omgekeerde waar
             - |-
               allebei waar
+
+- id: b1-vierhoeken
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Omgekeerde en contrapositie
+  sectie: 2
+  tags: [tegenvoorbeeld, implicatie, contrapositie, nodig en voldoende]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.5cm,y=.5cm,font=\small\bfseries]
+        \draw[black!32,very thin,step=.5cm] (-.5,-.5) grid (10.5,8.5);
+        \begin{scope}[accent,thick,fill=accent!12]
+          \filldraw (1,6) -- (4,6) -- (4,8) -- (1,8) -- cycle;
+          \filldraw (6,7) -- (7,6) -- (10,7) -- (7,8) -- cycle;
+          \filldraw (0,3) -- (3,3) -- (4,5) -- (1,5) -- cycle;
+          \filldraw (7,3) -- (9,3) -- (9,5) -- (7,5) -- cycle;
+          \filldraw (0,1) -- (2,0) -- (4,1) -- (2,2) -- cycle;
+          \filldraw (6,0) -- (10,0) -- (9,2) -- (7,2) -- cycle;
+        \end{scope}
+        \node at (2.5,7) {1};
+        \node at (7.7,7) {2};
+        \node at (2,4) {3};
+        \node at (8,4) {4};
+        \node at (2,1) {5};
+        \node at (8,1) {6};
+      \end{tikzpicture}
+  opgave: |-
+    De hoekpunten van de zes vierhoeken liggen op de punten van een rooster. Een vierhoek waarvoor de voorwaarde waar is en het gevolg vals, is een tegenvoorbeeld van een implicatie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{Als de diagonalen even lang zijn, dan is de vierhoek een rechthoek.} Welke van de zes vierhoeken is een tegenvoorbeeld? Geef het nummer.
+      antwoord: |-
+        vierhoek $6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is geen rechthoek, maar zijn de diagonalen wel even lang?
+        - antwoord: 4
+          uitleg: |-
+            Een vierkant is ook een rechthoek: het gevolg is waar.
+    - opgave: |-
+        Welke vierhoek is een tegenvoorbeeld van de contrapositie van de implicatie in a? Geef het nummer.
+      antwoord: |-
+        weer vierhoek $6$: hij is geen rechthoek, en zijn diagonalen zijn toch even lang
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De contrapositie zegt: geen rechthoek, dan geen even lange diagonalen. Voor vierhoek 3 klopt dat.
+        - antwoord: 5
+          uitleg: |-
+            De contrapositie zegt: geen rechthoek, dan geen even lange diagonalen. Voor vierhoek 5 klopt dat.
+    - opgave: |-
+        \textit{Als de diagonalen loodrecht op elkaar staan, dan zijn de vier zijden even lang.} Vul elk van de zes vierhoeken in. Voor hoeveel van de zes is deze implicatie waar?
+      antwoord: |-
+        voor $5$: alleen vierhoek 2 is een tegenvoorbeeld
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Je telt de vierhoeken waarvoor beide delen waar zijn. Wat is een implicatie waard als de voorwaarde vals is?
+        - antwoord: 1
+          uitleg: |-
+            Eén vierhoek is een tegenvoorbeeld. Voor hoeveel is de implicatie dus waar?
+    - opgave: |-
+        Zijn loodrechte diagonalen voor een vierhoek een nodige of een voldoende voorwaarde om vier even lange zijden te hebben?
+      antwoord: |-
+        (A) nodig, niet voldoende: in elke ruit staan de diagonalen loodrecht, maar vierhoek 2 is geen ruit
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              nodig, niet voldoende
+            - |-
+              voldoende, niet nodig
+            - |-
+              nodig en voldoende
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Voldoende betekent: uit loodrechte diagonalen volgen vier even lange zijden. Kijk naar vierhoek 2.
+        - antwoord: 2
+          uitleg: |-
+            Is het ook voldoende? Kijk naar vierhoek 2.
 
 - id: b1-nodig
   soort: bundel
@@ -654,6 +1158,93 @@
             - |-
               geen van beide
 
+- id: b1-verhuur
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Nodige en voldoende voorwaarde
+  sectie: 2
+  tags: [nodig en voldoende, implicatie, equivalentie, context]
+  opgave: |-
+    In het reglement van een botenverhuur staan drie regels. Lees ze letterlijk. \textbf{Regel 1:} \textit{Je mag alleen varen als je een zwemvest draagt.} \textbf{Regel 2:} \textit{Een stuurbewijs hebben is voldoende om de motorboot te mogen huren.} \textbf{Regel 3:} \textit{Je krijgt je waarborg terug als en slechts als je de boot zonder schade terugbrengt.}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $v$: \textit{je mag varen} en $z$: \textit{je draagt een zwemvest}. Welke implicatie zegt hetzelfde als regel 1?
+      antwoord: |-
+        (B) $v \dan z$: mag je varen, dan draag je zeker een zwemvest
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $z \dan v$
+            - |-
+              $v \dan z$
+            - |-
+              $\niet v \dan \niet z$
+            - |-
+              $\niet z \dan v$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je leest \textit{alleen als} zoals \textit{als}. Regel 1 zegt niet dat een zwemvest genoeg is om te mogen varen.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de contrapositie van $z \dan v$. Regel 1 zegt niets over wie wel een zwemvest draagt.
+    - opgave: |-
+        Wat is een zwemvest dragen volgens regel 1, om te mogen varen?
+      antwoord: |-
+        (A) een nodige voorwaarde: zonder zwemvest mag je niet varen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              een nodige voorwaarde, en of ze voldoende is, staat er niet
+            - |-
+              een voldoende voorwaarde, en of ze nodig is, staat er niet
+            - |-
+              een nodige en voldoende voorwaarde
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Mag je zonder zwemvest varen? Een voorwaarde waar je niet zonder kunt, heet nodig.
+        - antwoord: 2
+          uitleg: |-
+            Nodig is juist. Maar staat er ook dat iedereen met een zwemvest mag varen?
+    - opgave: |-
+        Noor mag de motorboot huren. Waar of vals: door regel 2 weet je dan dat ze een stuurbewijs heeft.
+      antwoord: |-
+        vals: dat is de omgekeerde van regel 2. Misschien mag het ook op een andere manier, bijvoorbeeld met een schipper aan boord.
+      nakijken: {waar: false}
+    - opgave: |-
+        Neem $w$: \textit{Joris krijgt zijn waarborg terug} en $g$: \textit{Joris brengt de boot zonder schade terug}. Joris brengt de boot met schade terug en krijgt toch zijn waarborg terug. Welke implicatie is dan vals?
+      antwoord: |-
+        (B) alleen $w \dan g$: $w$ is waar en $g$ is vals
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen $g \dan w$
+            - |-
+              alleen $w \dan g$
+            - |-
+              $g \dan w$ en $w \dan g$ allebei
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hier is $g$ vals. Kan een implicatie die met $g$ begint dan vals zijn?
+        - antwoord: 2
+          uitleg: |-
+            De equivalentie is vals, maar daarvoor volstaat het dat één van de twee implicaties vals is.
+        - antwoord: 3
+          uitleg: |-
+            Dan zou regel 3 gevolgd zijn. Welk van beide is waar, $w$ of $g$?
+
 - id: b1-kwantor
   soort: bundel
   niveau: 1
@@ -705,6 +1296,314 @@
       antwoord: |-
         waar: $n(n + 1)$ is een product van twee opeenvolgende getallen
       nakijken: {waar: true}
+
+- id: b1-dozen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren
+  sectie: 3
+  tags: [kwantoren, ontkennen, context]
+  figuur:
+    code: |-
+      {\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.25}%
+      \begin{tabular}{|c|c|c|}\hline
+      doos & rode knopen & blauwe knopen \\ \hline
+      1 & 4 & 0 \\ \hline
+      2 & 2 & 3 \\ \hline
+      3 & 0 & 0 \\ \hline
+      4 & 0 & 5 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een kleermaker heeft vier dozen met knopen. Voor welke dozen is de uitspraak waar? Geef de nummers. Denk eraan: een uitspraak met \textit{alle} is alleen vals als er een tegenvoorbeeld is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Er is een rode knoop in de doos.
+      antwoord: |-
+        $1$ en $2$
+      nakijken: {getallen: [1, 2], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            \textit{Er is een} betekent: er is er minstens één. Er mogen ook andere knopen bij liggen.
+    - opgave: |-
+        Alle knopen in de doos zijn rood.
+      antwoord: |-
+        $1$ en $3$: in doos 3 is er geen tegenvoorbeeld, want ze is leeg
+      nakijken: {getallen: [1, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            Kijk ook naar doos 3. Kun je daar een knoop aanwijzen die niet rood is?
+        - antwoord: [1, 2]
+          uitleg: |-
+            In doos 2 zit een rode knoop, maar daar zit ook een tegenvoorbeeld in.
+    - opgave: |-
+        De ontkenning van de uitspraak uit b.
+      antwoord: |-
+        $2$ en $4$: er is een knoop die niet rood is
+      nakijken: {getallen: [2, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [3, 4]
+          uitleg: |-
+            In die dozen is geen enkele knoop rood, maar dat is niet de ontkenning. De ontkenning van \textit{alle knopen zijn rood} begint met \textit{er is}.
+        - antwoord: [4]
+          uitleg: |-
+            De ontkenning is al waar zodra er één knoop is die niet rood is. Kijk nog eens naar doos 2.
+        - antwoord: [2, 3, 4]
+          uitleg: |-
+            Is er in doos 3 een knoop die niet rood is? Een uitspraak en haar ontkenning zijn nooit allebei waar.
+    - opgave: |-
+        Elke knoop in de doos is rood of blauw.
+      antwoord: |-
+        $1$, $2$, $3$ en $4$
+      nakijken: {getallen: [1, 2, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 3, 4]
+          uitleg: |-
+            Neem de knopen van doos 2 één voor één vast: is elke knoop rood of blauw?
+        - antwoord: [1, 2, 4]
+          uitleg: |-
+            Kijk ook naar doos 3. Is er een knoop die niet rood en niet blauw is?
+    - opgave: |-
+        Alle knopen in de doos zijn rood, of alle knopen in de doos zijn blauw.
+      antwoord: |-
+        $1$, $3$ en $4$: in doos 2 zijn beide delen vals
+      nakijken: {getallen: [1, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 2, 3, 4]
+          uitleg: |-
+            Dat zijn de dozen uit d. Onderzoek de twee delen elk apart voor doos 2.
+        - antwoord: [1, 4]
+          uitleg: |-
+            Kijk ook naar doos 3: vind je daar voor elk van de twee delen een tegenvoorbeeld?
+
+- id: b1-euler
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwantoren
+  sectie: 3
+  tags: [kwantoren, eulerdiagram, implicatie, ontkennen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \foreach \n/\x/\y in {1/0/0,2/3.3/0,3/0/-2.3,4/3.3/-2.3} {
+          \draw[grijs] (\x-1.5,\y-1) rectangle (\x+1.5,\y+1);
+          \node[below right,font=\small\bfseries,inner sep=2pt] at (\x-1.5,\y+1) {\n};
+        }
+        \draw[verz] (-.68,-.1) circle (.56);
+        \draw[verz] (.72,-.1) circle (.56);
+        \node at (-.68,-.1) {$P$};
+        \node at (.72,-.1) {$Q$};
+        \draw[verz] (3.4,-.05) ellipse (1.2 and .8);
+        \draw[verz,fill opacity=.22] (3.05,-.15) ellipse (.55 and .42);
+        \node at (3.05,-.15) {$Q$};
+        \node at (4.1,.1) {$P$};
+        \draw[verz] (-.38,-2.4) circle (.7);
+        \draw[verz] (.42,-2.4) circle (.7);
+        \node at (-.68,-2.4) {$P$};
+        \node at (.72,-2.4) {$Q$};
+        \draw[verz] (3.4,-2.35) ellipse (1.2 and .8);
+        \draw[verz,fill opacity=.22] (3.05,-2.45) ellipse (.55 and .42);
+        \node at (3.05,-2.45) {$P$};
+        \node at (4.1,-2.2) {$Q$};
+      \end{tikzpicture}
+  opgave: |-
+    In elk diagram is $P$ de verzameling van de $x$ waarvoor $P(x)$ waar is, en $Q$ die van de $x$ waarvoor $Q(x)$ waar is. In elk gebied van een diagram ligt minstens één element. In welke diagrammen is de uitspraak waar? Geef alle nummers.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x : P(x) \dan Q(x)$
+      antwoord: |-
+        $4$
+      nakijken: {getallen: [4], volgorde: vrij}
+      fouten:
+        - antwoord: [2]
+          uitleg: |-
+            Daar ligt $Q$ binnen $P$: dat is de omgekeerde implicatie.
+        - antwoord: [3, 4]
+          uitleg: |-
+            In diagram 3 ligt er ook een element in $P$ dat niet in $Q$ ligt. Dat is een tegenvoorbeeld.
+    - opgave: |-
+        $\exists x : P(x) \en Q(x)$
+      antwoord: |-
+        $2$, $3$ en $4$
+      nakijken: {getallen: [2, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [3]
+          uitleg: |-
+            Er zijn er nog. Ligt een verzameling binnen de andere, dan liggen haar elementen in allebei.
+    - opgave: |-
+        $\forall x : P(x) \dan \niet Q(x)$
+      antwoord: |-
+        $1$
+      nakijken: {getallen: [1], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 2, 3]
+          uitleg: |-
+            Dat zijn de diagrammen met minstens één element in $P$ en buiten $Q$. Hier staat er iets over alle elementen van $P$.
+    - opgave: |-
+        $\niet \bigl(\forall x : Q(x) \dan P(x)\bigr)$
+      antwoord: |-
+        $1$, $3$ en $4$: er is een $x$ in $Q$ die niet in $P$ ligt
+      nakijken: {getallen: [1, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            Daar ligt geen enkel element van $Q$ in $P$. Voor de ontkenning volstaat één element van $Q$ dat niet in $P$ ligt.
+        - antwoord: [2]
+          uitleg: |-
+            Daar is de uitspraak tussen de haakjes waar, en dus haar ontkenning vals.
+        - antwoord: [1, 2, 3]
+          uitleg: |-
+            Dat hoort bij $P(x) \dan Q(x)$. Hier staat de implicatie andersom.
+
+- id: b1-parameter
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Kwantoren
+  sectie: 3
+  tags: [kwantoren, parameter, ontkennen, inzicht]
+  opgave: |-
+    Voor welke gehele getallen $a$ van $-3$ tot en met $3$ is de uitspraak waar? Geef ze allemaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x \in \R : x^2 \geqslant a$
+      antwoord: |-
+        $-3, -2, -1, 0$
+      nakijken: {getallen: [-3, -2, -1, 0], volgorde: vrij}
+      fouten:
+        - antwoord: [-3, -2, -1]
+          uitleg: |-
+            Probeer ook $a = 0$: is er een $x$ met $x^2 < 0$?
+        - antwoord: [-3, -2, -1, 0, 1, 2, 3]
+          uitleg: |-
+            Voor elke $a$ vind je wel een $x$ die werkt, maar hier moet het voor alle $x$ gelden. Probeer $x = 0$.
+    - opgave: |-
+        $\exists x \in \R : x^2 < a$
+      antwoord: |-
+        $1, 2, 3$: dit is de ontkenning van de vorige uitspraak, dus net de andere getallen
+      nakijken: {getallen: [1, 2, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [0, 1, 2, 3]
+          uitleg: |-
+            Probeer $a = 0$: welke $x$ heeft een kwadraat dat kleiner is dan $0$?
+        - antwoord: [2, 3]
+          uitleg: |-
+            Probeer ook $a = 1$. De letter $x$ hoeft geen geheel getal te zijn, en $x = 0$ mag ook.
+    - opgave: |-
+        $\forall x \in \R : x > a \dan x^2 > 4$
+      antwoord: |-
+        $2, 3$: is $a < 2$, dan is $x = 2$ een tegenvoorbeeld, want $2^2 > 4$ is vals
+      nakijken: {getallen: [2, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [3]
+          uitleg: |-
+            Probeer ook $a = 2$: is er een $x > 2$ met $x^2 \leqslant 4$?
+        - antwoord: [-3, -2, 2, 3]
+          uitleg: |-
+            Neem $a = -3$ en $x = 0$. Dan is $x > a$ waar, maar $x^2 > 4$ vals.
+    - opgave: |-
+        $\forall y \in \R\ \exists x \in \R : x^2 = y^2 + a$
+      antwoord: |-
+        $0, 1, 2, 3$: dan is $y^2 + a \geqslant 0$ voor elke $y$; is $a < 0$, dan is $y = 0$ een tegenvoorbeeld
+      nakijken: {getallen: [0, 1, 2, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [-3, -2, -1, 0, 1, 2, 3]
+          uitleg: |-
+            Voor een grote $y$ lukt het altijd, maar het moet voor elke $y$ lukken. Probeer $y = 0$ met $a = -1$.
+        - antwoord: [0]
+          uitleg: |-
+            Bij $a = 0$ kun je $x = y$ nemen. Maar $x$ mag ook een wortel zijn: probeer $a = 1$.
+    - opgave: |-
+        $\exists x \in \R\ \forall y \in \R : x + y^2 \geqslant a$
+      antwoord: |-
+        $-3, -2, -1, 0, 1, 2, 3$: neem telkens $x = a$
+      nakijken: {getallen: [-3, -2, -1, 0, 1, 2, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [-3, -2, -1, 0]
+          uitleg: |-
+            Je mag $x$ zelf kiezen, afhankelijk van $a$. Welke $x$ werkt voor $a = 3$ en alle $y$ tegelijk?
+
+- id: b1-vijvers
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De volgorde van kwantoren
+  sectie: 3
+  tags: [kwantoren, ontkennen, tabel, context]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.25}%
+      \begin{tabular}{|c|c|c|c|}\hline
+      vijver & kikker & pad & salamander \\ \hline
+      1 & & $\times$ & \\ \hline
+      2 & $\times$ & & \\ \hline
+      3 & $\times$ & $\times$ & $\times$ \\ \hline
+      4 & & & $\times$ \\ \hline
+      5 & & $\times$ & $\times$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een natuurgroep onderzoekt vijf vijvers. Een kruisje betekent dat de diersoort in de vijver leeft. Neem $L(v, d)$: \textit{in vijver $v$ leeft diersoort $d$}, met $v$ een van de vijf vijvers en $d$ een van de drie diersoorten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar of vals: $\forall v\ \exists d : L(v, d)$
+      antwoord: |-
+        waar: in elke rij staat minstens één kruisje
+      nakijken: {waar: true}
+    - opgave: |-
+        Waar of vals: $\exists d\ \forall v : L(v, d)$
+      antwoord: |-
+        vals: geen enkele kolom is vol
+      nakijken: {waar: false}
+    - opgave: |-
+        Waar of vals: $\exists v\ \forall d : L(v, d)$
+      antwoord: |-
+        waar: vijver 3
+      nakijken: {waar: true}
+    - opgave: |-
+        Welke uitspraak is de ontkenning van \mbox{$\exists d\ \forall v : L(v, d)$}?
+      antwoord: |-
+        (C) $\forall d\ \exists v : \niet L(v, d)$: elke diersoort ontbreekt in minstens één vijver
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\exists d\ \forall v : \niet L(v, d)$
+            - |-
+              $\forall d\ \forall v : \niet L(v, d)$
+            - |-
+              $\forall d\ \exists v : \niet L(v, d)$
+            - |-
+              $\exists v\ \forall d : \niet L(v, d)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je ontkent alleen de bewering op het einde. Ook elke kwantor wisselt.
+        - antwoord: 1
+          uitleg: |-
+            Dat zegt dat er nergens een dier leeft. De kwantor $\forall v$ moet ook wisselen.
+        - antwoord: 3
+          uitleg: |-
+            De kwantoren wisselen, maar de letters blijven in dezelfde volgorde staan: eerst $d$, dan $v$.
+    - opgave: |-
+        Later leven de drie diersoorten in meer van de vijf vijvers, en ze verdwijnen nergens. Hoeveel kruisjes moeten er minstens bij komen, zodat $\exists d\ \forall v : L(v, d)$ waar wordt?
+      antwoord: |-
+        $2$: de kolom van de pad (vijver 2 en 4) of die van de salamander (vijver 1 en 2)
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat zou kloppen voor $\forall v\ \exists d$. Hier moet één diersoort in alle vijvers leven.
+        - antwoord: 7
+          uitleg: |-
+            Dan staan alle vakjes vol. Eén volle kolom volstaat.
 
 - id: b1-volgorde
   soort: bundel
@@ -840,6 +1739,153 @@
             - |-
               $\exists \varepsilon > 0\ \exists \delta > 0 : \delta \geqslant \varepsilon$
 
+- id: b1-archief
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [connectieven, de morgan, tellen, context]
+  opgave: |-
+    Een digitaal archief bewaart 400 oude foto's. Een zoekopdracht toont elke foto waarvoor de voorwaarde waar is. Het woord \textit{brug} staat bij 90 foto's, het woord \textit{winter} bij 60 foto's, en bij 15 van die foto's staan beide woorden. De computer gebruikt de \textit{of} van de wiskunde. Hoeveel foto's toont de zoekopdracht?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \texttt{brug OF winter}
+      antwoord: |-
+        $135$
+      nakijken: {getal: 135}
+      fouten:
+        - antwoord: 150
+          uitleg: |-
+            De 15 foto's met beide woorden tel je nu twee keer.
+        - antwoord: 120
+          uitleg: |-
+            Je laat de foto's met beide woorden weg. De \textit{of} van de wiskunde sluit \textit{beide} niet uit.
+    - opgave: |-
+        \texttt{brug EN (NIET winter)}
+      antwoord: |-
+        $75$
+      nakijken: {getal: 75}
+      fouten:
+        - antwoord: 30
+          uitleg: |-
+            Je trekt alle winterfoto's af. Hoeveel daarvan staan er bij de 90 foto's met \textit{brug}?
+    - opgave: |-
+        \texttt{NIET (brug OF winter)}
+      antwoord: |-
+        $265$
+      nakijken: {getal: 265}
+      fouten:
+        - antwoord: 250
+          uitleg: |-
+            De 15 foto's met beide woorden trek je nu twee keer af.
+        - antwoord: 385
+          uitleg: |-
+            Dat zijn de foto's waar niet beide woorden bij staan. Hier mag geen van beide woorden erbij staan.
+    - opgave: |-
+        \texttt{(NIET brug) OF (NIET winter)}
+      antwoord: |-
+        $385$: volgens De Morgan zijn dat alle foto's behalve de 15 met beide woorden
+      nakijken: {getal: 385}
+      fouten:
+        - antwoord: 265
+          uitleg: |-
+            Dat is het antwoord bij $\niet p \en \niet q$. Hier staat \textit{of} tussen de twee ontkenningen.
+        - antwoord: 650
+          uitleg: |-
+            Er zijn maar 400 foto's. De foto's zonder \textit{brug} en zonder \textit{winter} tel je twee keer.
+
+- id: b1-robot
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [connectieven, de morgan, waarheidstabel, context]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.2}%
+      \begin{tabular}{|l|}\hline
+      \texttt{ALS (b < 20)} \\
+      \texttt{~~~~OF ((b >= 20) EN klaar)} \\
+      \texttt{DAN rijd naar laadstation} \\
+      \texttt{ANDERS zuig verder} \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Zo beslist een robotstofzuiger wat hij doet. Daarin is \texttt{b} de lading van de batterij in procent, en \texttt{klaar} de uitspraak \textit{de hele vloer is gezogen}. Tussen \texttt{ALS} en \texttt{DAN} staat de voorwaarde. In de code betekent \texttt{>=} hetzelfde als $\geqslant$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De lading is precies 20\,\% en de vloer is nog niet klaar. Waar of vals: de robot rijdt naar zijn laadstation.
+      antwoord: |-
+        vals: \texttt{b < 20} is vals, en \texttt{klaar} is vals
+      nakijken: {waar: false}
+    - opgave: |-
+        Welke kortere voorwaarde is gelijkwaardig met die van de robot?
+      antwoord: |-
+        (D) \texttt{(b < 20) OF klaar}
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              \texttt{klaar}
+            - |-
+              \texttt{(b < 20) EN klaar}
+            - |-
+              \texttt{(b >= 20) EN klaar}
+            - |-
+              \texttt{(b < 20) OF klaar}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Wat doet de robot bij een lading van 10\,\% als de vloer nog niet klaar is?
+        - antwoord: 1
+          uitleg: |-
+            Wat doet de robot bij een lading van 10\,\% als de vloer nog niet klaar is? De \texttt{OF} mag niet zomaar verdwijnen.
+        - antwoord: 2
+          uitleg: |-
+            Dat is alleen het laatste deel. Wat doet de robot bij een lading van 10\,\%?
+    - opgave: |-
+        Wanneer zuigt de robot verder?
+      antwoord: |-
+        (B) \texttt{(b >= 20) EN (NIET klaar)}: De Morgan
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{(b >= 20) OF (NIET klaar)}
+            - |-
+              \texttt{(b >= 20) EN (NIET klaar)}
+            - |-
+              \texttt{(b > 20) EN (NIET klaar)}
+            - |-
+              \texttt{(b < 20) EN (NIET klaar)}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je ontkent de delen, maar de \texttt{OF} moet ook een \texttt{EN} worden.
+        - antwoord: 2
+          uitleg: |-
+            De ontkenning van $<$ is $\geqslant$. Kijk nog eens naar vraag a.
+        - antwoord: 3
+          uitleg: |-
+            Je hebt maar één van de twee delen ontkend.
+    - opgave: |-
+        Een programmeur wil de voorwaarde om verder te zuigen schrijven, en typt \mbox{\texttt{NIET ((b < 20) EN klaar)}}. Er zijn vier gevallen: \texttt{b < 20} is waar of vals, en \texttt{klaar} is waar of vals. In hoeveel van die vier gevallen geeft zijn voorwaarde een ander resultaat dan de juiste?
+      antwoord: |-
+        in $2$ gevallen: als precies één van \texttt{b < 20} en \texttt{klaar} waar is, zuigt de robot ten onrechte verder
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Zijn voorwaarde is $\niet (p \en k)$, de juiste is $\niet (p \of k)$. Vergelijk de waarheidstabellen.
+        - antwoord: 4
+          uitleg: |-
+            Kijk naar het geval waarin \texttt{b < 20} en \texttt{klaar} allebei vals zijn: beide voorwaarden zijn dan waar.
+
 - id: b1-fout
   soort: bundel
   niveau: 2
@@ -868,6 +1914,250 @@
         \textit{Als $x > 2$, dan is $x^2 > 4$. Dus als $x^2 > 4$, dan is $x > 2$.}
       antwoord: |-
         Dat is de omgekeerde, en die is vals: $x = -3$.
+
+- id: b1-foutestap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken, ontkennen, implicatie, kwantoren]
+  opgave: |-
+    In elke redenering is precies één stap fout: ze volgt niet uit wat ervoor staat. De stappen erna bouwen daar soms op voort. Geef het nummer van de foute stap.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{Ontken $\forall x \in \R\ \exists y \in \R : x + 2y = 5$.} (1)~Dat geeft \mbox{$\exists x \in \R : \niet \bigl(\exists y \in \R : x + 2y = 5\bigr)$}. (2)~Dat is $\exists x \in \R\ \exists y \in \R : x + 2y \neq 5$. (3)~Met $x = 2$ en $y = 3$ is $x + 2y \neq 5$, dus de uitspraak uit (2) is waar.
+      sectie: 3
+      antwoord: |-
+        stap $2$: ook $\exists y$ wisselt, dus het is $\exists x \in \R\ \forall y \in \R : x + 2y \neq 5$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Hier wisselt alleen de eerste kwantor, en de ontkenning staat voor de rest. Dat mag.
+        - antwoord: 3
+          uitleg: |-
+            Eén voorbeeld volstaat om een uitspraak met alleen $\exists$ te bewijzen. Maar is die uitspraak wel de juiste?
+    - opgave: |-
+        \textit{Als $n$ deelbaar is door $10$, dan is $n$ even.} (1)~De contrapositie is: als $n$ oneven is, dan is $n$ niet deelbaar door $10$. (2)~$37$ is oneven, dus $37$ is niet deelbaar door $10$. (3)~De omgekeerde is: als $n$ even is, dan is $n$ deelbaar door $10$. (4)~$14$ is even, dus $14$ is deelbaar door $10$.
+      sectie: 2
+      antwoord: |-
+        stap $4$: ze gebruikt de omgekeerde, en die is niet waar
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De omgekeerde is juist opgeschreven. Er staat nog niet dat ze waar is.
+        - antwoord: 1
+          uitleg: |-
+            De twee delen zijn verwisseld en ontkend: dat is de contrapositie.
+    - opgave: |-
+        \textit{Als $x > 4$, dan is $3x > 12$. Is dat waar voor $x = 1$?} (1)~De ontkenning is: als $x > 4$, dan is $3x \leqslant 12$. (2)~Voor $x = 1$ is $x > 4$ vals. (3)~Dus de implicatie uit (1) is waar voor $x = 1$. (4)~De ontkenning is waar, dus de gegeven implicatie is vals voor $x = 1$.
+      sectie: 2
+      antwoord: |-
+        stap $1$: de ontkenning van $p \dan q$ is $p \en \niet q$, dus \textit{$x > 4$ en $3x \leqslant 12$}
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Een implicatie met een valse voorwaarde is waar, dus dit klopt. Zoek vroeger.
+        - antwoord: 4
+          uitleg: |-
+            Als de ontkenning waar is, is de uitspraak zelf inderdaad vals. Maar is het wel de ontkenning?
+    - opgave: |-
+        \textit{In welke rijen is $\niet (p \of \niet q)$ waar?} (1)~Ze is gelijkwaardig met $\niet p \en \niet (\niet q)$. (2)~Dat is \mbox{$\niet p \en q$}. (3)~Die uitspraak is waar in de rijen VW en VV. (4)~Dus $p \of \niet q$ is waar in de andere rijen, WW en WV.
+      sectie: 1
+      antwoord: |-
+        stap $3$: in de rij VV is $q$ vals; ze is alleen waar in de rij VW
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is De Morgan: elk deel wordt ontkend, en \textit{of} wordt \textit{en}.
+        - antwoord: 4
+          uitleg: |-
+            Een uitspraak is waar in precies de rijen waar haar ontkenning vals is. De denkwijze klopt, maar de rijen uit (3) niet.
+
+- id: b1-noch
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [connectieven, de morgan, waarheidstabel, inzicht]
+  opgave: |-
+    We spreken een nieuw teken af: $p \downarrow q$ betekent \textit{noch $p$, noch $q$}. Die uitspraak is waar als $p$ en $q$ allebei vals zijn, en anders vals.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waarmee is $p \downarrow p$ gelijkwaardig?
+      antwoord: |-
+        (B) $\niet p$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p$
+            - |-
+              $\niet p$
+            - |-
+              $p \of \niet p$
+            - |-
+              $p \en \niet p$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Die uitspraak is altijd vals. Vul eens $p$ vals in: is \textit{noch $p$, noch $p$} dan waar?
+        - antwoord: 0
+          uitleg: |-
+            Vul $p$ waar in: is \textit{noch $p$, noch $p$} dan waar?
+    - opgave: |-
+        Waarmee is $(p \downarrow q) \downarrow (p \downarrow q)$ gelijkwaardig?
+      antwoord: |-
+        (A) $p \of q$: volgens a is het $\niet (p \downarrow q)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $p \en q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $p \downarrow q$ zelf. Gebruik vraag a, met $p \downarrow q$ in de plaats van $p$.
+        - antwoord: 2
+          uitleg: |-
+            Ontken $\niet p \en \niet q$ met De Morgan: ontken ook de delen, en twee keer ontkennen valt weg.
+    - opgave: |-
+        Waarmee is $(p \downarrow p) \downarrow (q \downarrow q)$ gelijkwaardig?
+      antwoord: |-
+        (B) $p \en q$: noch $\niet p$, noch $\niet q$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p \of q$
+            - |-
+              $p \en q$
+            - |-
+              $\niet p \of \niet q$
+            - |-
+              $\niet p \en \niet q$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Met vraag a staat er \textit{noch $\niet p$, noch $\niet q$}. Wat betekent dat voor $p$ en $q$?
+        - antwoord: 0
+          uitleg: |-
+            Neem $p$ waar en $q$ vals. Is \textit{noch $\niet p$, noch $\niet q$} dan waar?
+    - opgave: |-
+        Welke uitspraak is gelijkwaardig met $p \dan q$?
+      sectie: 2
+      antwoord: |-
+        (D) $\bigl((p \downarrow p) \downarrow q\bigr) \downarrow \bigl((p \downarrow p) \downarrow q\bigr)$: dat is $\niet p \of q$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $(p \downarrow p) \downarrow q$
+            - |-
+              $p \downarrow (q \downarrow q)$
+            - |-
+              $\bigl((q \downarrow q) \downarrow p\bigr) \downarrow \bigl((q \downarrow q) \downarrow p\bigr)$
+            - |-
+              $\bigl((p \downarrow p) \downarrow q\bigr) \downarrow \bigl((p \downarrow p) \downarrow q\bigr)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is $p \en \niet q$, de ontkenning van $p \dan q$. Hoe ontken je met het nieuwe teken?
+        - antwoord: 2
+          uitleg: |-
+            Dat is $\niet q \of p$, dus de omgekeerde $q \dan p$.
+    - opgave: |-
+        In hoeveel van de acht rijen van de waarheidstabel is $(p \downarrow q) \downarrow r$ waar?
+      antwoord: |-
+        in $3$ rijen: $r$ is vals en $p \of q$ is waar
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je leest \textit{noch $p$, noch $q$, noch $r$}. Maar $p \downarrow q$ moet hier zelf vals zijn, en niet $p$ en $q$ apart.
+
+- id: b1-voorspel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [implicatie, waarheidstabel, raadsel, context]
+  opgave: |-
+    Aya, Bas en Cleo zijn uitgenodigd op een feest. Een vriend doet drie voorspellingen. (1)~\textit{Als Aya komt, dan komt Bas.} (2)~\textit{Als Bas komt, dan komt Cleo.} (3)~\textit{Als Cleo komt, dan komt Aya niet.} Neem $p$: \textit{Aya komt}, $q$: \textit{Bas komt} en $r$: \textit{Cleo komt}, en bekijk de acht mogelijke gevallen. De deelvragen staan los van elkaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De drie voorspellingen zijn waar. Waar of vals: Aya komt.
+      antwoord: |-
+        vals: als Aya kwam, dan kwam Bas, dus Cleo, en dan kwam Aya niet
+      nakijken: {waar: false}
+    - opgave: |-
+        In hoeveel van de acht gevallen is precies één voorspelling vals?
+      antwoord: |-
+        in $4$ gevallen: alleen Aya komt, Aya en Bas komen, alleen Bas komt, of ze komen alle drie
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Voorspelling (2) kan op twee manieren als enige vals zijn: met Aya en zonder Aya.
+        - antwoord: 5
+          uitleg: |-
+            Kijk na of er in elk geval dat je telt maar één voorspelling vals is. Komen alleen Aya en Cleo, dan zijn er twee vals.
+    - opgave: |-
+        Precies één voorspelling is vals, en Bas komt niet. Wie komt er?
+      antwoord: |-
+        (A) alleen Aya: dan is alleen (1) vals
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen Aya
+            - |-
+              alleen Cleo
+            - |-
+              Aya en Cleo
+            - |-
+              niemand
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan zijn de drie voorspellingen waar: bij (1) en (2) is de voorwaarde vals.
+        - antwoord: 2
+          uitleg: |-
+            Dan is (1) vals, maar (3) ook.
+        - antwoord: 3
+          uitleg: |-
+            Dan is de voorwaarde van elke voorspelling vals. Zijn de voorspellingen dan vals?
+    - opgave: |-
+        Hoeveel van de drie voorspellingen kunnen er hoogstens tegelijk vals zijn?
+      antwoord: |-
+        $2$: (1) en (3), als alleen Aya en Cleo komen; is (2) vals, dan is ze de enige
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Is (1) vals, dan komt Bas niet. Kan (2) dan nog vals zijn?
+        - antwoord: 1
+          uitleg: |-
+            Bekijk het geval waarin Aya en Cleo komen en Bas niet.
 
 - id: b1-denk
   soort: bundel
