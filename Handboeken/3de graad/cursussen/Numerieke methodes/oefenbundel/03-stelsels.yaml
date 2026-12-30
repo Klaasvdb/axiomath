@@ -67,6 +67,67 @@
         $\bigl(\frac12\bigr)^3 = \frac18$
       nakijken: {getal: 0.125}
 
+- id: b3-stippen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rekenwerk
+  sectie: 1
+  tags: [rekenwerk, gauss-seidel, gauss-jordan]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.42cm,y=-.42cm]
+        \foreach \i in {0,...,8}{\draw[black!18,very thin] (\i,0) -- (\i,8) (0,\i) -- (8,\i);}
+        \foreach \i in {0,...,7}{\fill[accent] (\i+.5,\i+.5) circle (2.4pt);}
+        \foreach \i in {0,...,6}{\fill[accent] (\i+1.5,\i+.5) circle (2.4pt); \fill[accent] (\i+.5,\i+1.5) circle (2.4pt);}
+        \fill[accent] (7.5,.5) circle (2.4pt); \fill[accent] (.5,7.5) circle (2.4pt);
+        \draw[thick] (.15,-.1) -- (-.15,-.1) -- (-.15,8.1) -- (.15,8.1);
+        \draw[thick] (7.85,-.1) -- (8.15,-.1) -- (8.15,8.1) -- (7.85,8.1);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de coëfficiëntenmatrix van een stelsel met 8 onbekenden. Waar een stip staat, is de coëfficiënt niet 0. Een stap Gauss-Seidel gebruikt elke coëfficiënt die niet 0 is één keer: tel één bewerking per stip.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel bewerkingen vraagt één stap?
+      antwoord: |-
+        drie stippen in elke rij: $8 \cdot 3 = 24$
+      nakijken: {getal: 24}
+      fouten:
+        - antwoord: 64
+          uitleg: |-
+            Dat zijn alle plaatsen van de matrix. Met de coëfficiënten die 0 zijn, hoef je niet te rekenen.
+        - antwoord: 16
+          uitleg: |-
+            Tel ook de stippen op de diagonaal: je deelt door die coëfficiënten.
+    - opgave: |-
+        Een stelsel met $50\,000$ onbekenden heeft hetzelfde patroon: drie stippen in elke rij. Hoeveel bewerkingen vraagt één stap?
+      antwoord: |-
+        $3 \cdot 50\,000 = 150\,000$
+      nakijken: {getal: 150000}
+      fouten:
+        - antwoord: 2500000000
+          uitleg: |-
+            Dat is $n^2$, het aantal plaatsen in de matrix. Er staan maar drie stippen in elke rij.
+    - opgave: |-
+        Een ander stelsel heeft $2000$ onbekenden en geen enkele coëfficiënt 0. Een stap Gauss-Seidel vraagt dan $n^2$ bewerkingen. Hoeveel keer minder werk is Gauss-Seidel met 50 stappen dan Gauss-Jordan, met $n^3$ bewerkingen?
+      antwoord: |-
+        $\frac{n^3}{50\,n^2} = \frac{2000}{50} = 40$
+      nakijken: {getal: 40}
+      fouten:
+        - antwoord: 2000
+          uitleg: |-
+            Dat klopt voor één stap. Je doet er 50.
+    - opgave: |-
+        Weer is geen enkele coëfficiënt 0, en Gauss-Seidel heeft 40 stappen nodig. Wat is het kleinste aantal onbekenden waarbij Gauss-Seidel minder bewerkingen vraagt dan Gauss-Jordan?
+      antwoord: |-
+        $40\,n^2 < n^3$ als $n > 40$: vanaf $41$
+      nakijken: {getal: 41}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Bij $n = 40$ vragen de twee methodes precies evenveel bewerkingen.
+
 - id: b3-afronden
   soort: bundel
   niveau: 1
@@ -178,6 +239,56 @@
         $x \approx 1{,}0008$ en $y \approx 1{,}9996$: alleen het resultaat met spilkeuze
       nakijken: {getallen: [1.0008, 1.9996], tol: 0.0001}
 
+- id: b3-factoren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Afronden en spilkeuze
+  sectie: 1
+  tags: [spilkeuze, afronden, gauss-jordan, inzicht]
+  opgave: |-
+    In de eerste kolom van een stelsel met drie onbekenden staan, van boven naar onder, de coëfficiënten $0{,}02$, $-5$ en $4$. Met de rijbewerking $R_i - m\,R$ maak je een nul in rij $R_i$. Hier is $R$ de rij met de spil.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je wisselt niet: de spil is $0{,}02$. Bereken $m$ voor de rij met $-5$ en voor de rij met $4$, in die volgorde.
+      antwoord: |-
+        $m = \frac{-5}{0{,}02} = -250$ en $m = \frac{4}{0{,}02} = 200$
+      nakijken: {getallen: [-250, 200]}
+      fouten:
+        - antwoord: [250, -200]
+          uitleg: |-
+            Let op het minteken in $R_i - m\,R$: met $m = 250$ krijg je $-5 - 5 = -10$, geen 0.
+        - antwoord: [-0.004, 0.005]
+          uitleg: |-
+            Je deelt de spil door de coëfficiënt. Het is omgekeerd: deel door de spil.
+    - opgave: |-
+        Je past gedeeltelijke spilkeuze toe. Bereken $m$ voor de rij met $0{,}02$ en voor de rij met $4$, in die volgorde.
+      antwoord: |-
+        de spil is $-5$: $m = \frac{0{,}02}{-5} = -0{,}004$ en $m = \frac{4}{-5} = -0{,}8$
+      nakijken: {getallen: [-0.004, -0.8]}
+      fouten:
+        - antwoord: [0.005, -1.25]
+          uitleg: |-
+            Je neemt 4 als spil. Vergelijk de absolute waarden: $|{-5}| > 4$.
+        - antwoord: [-250, -1.25]
+          uitleg: |-
+            Je deelt de spil door de coëfficiënt. Het is omgekeerd: deel door de spil.
+    - opgave: |-
+        Een getal in de rij met de spil heeft een afrondingsfout van $0{,}005$. Hoe groot is de fout die daardoor in de rij met $4$ komt, eerst zonder en dan met spilkeuze? Geef de absolute waarden.
+      antwoord: |-
+        de fout wordt met $|m|$ vermenigvuldigd: $200 \cdot 0{,}005 = 1$ en $0{,}8 \cdot 0{,}005 = 0{,}004$
+      nakijken: {getallen: [1, 0.004]}
+      fouten:
+        - antwoord: [0.005, 0.005]
+          uitleg: |-
+            Je trekt niet de rij zelf af, maar $m$ keer de rij. De fout wordt dus ook met $|m|$ vermenigvuldigd.
+    - opgave: |-
+        Hoe groot kan $|m|$ hoogstens zijn als je altijd gedeeltelijke spilkeuze toepast?
+      antwoord: |-
+        $1$: de spil heeft de grootste absolute waarde, dus de noemer is nooit kleiner dan de teller. Een afrondingsfout wordt zo niet groter.
+      nakijken: {getal: 1}
+
 - id: b3-conditie
   soort: bundel
   niveau: 2
@@ -258,6 +369,217 @@
           juist: 1
           opties: [goed geconditioneerd, slecht geconditioneerd]
 
+- id: b3-bijnaevenwijdig
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Conditie
+  sectie: 1
+  tags: [slecht geconditioneerd, grafiek, aflezen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize]
+        \begin{scope}[shift={(0,5.7)}]
+          \draw[black!14,very thin,step=.5] (0,0) grid (6.5,4);
+          \draw[->,grijs] (0,0) -- (6.8,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,0) -- (0,4.3) node[above,text=black] {$y$};
+          \foreach \t in {1,...,6}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+          \foreach \t in {1,...,4}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+          \draw[accent,thick] (0,1) -- (6,4) node[right,inner sep=1.5pt] {$r$};
+          \draw[fel!80!black,thick] (0,3) -- (6,0) node[above right,inner sep=2pt] {$s$};
+          \draw[fel!80!black,thick,dashed] (0,2.5) -- (5,0); \node[below left,inner sep=1pt] at (3,1) {$s'$};
+          \fill (2,2) circle (1.5pt); \fill (1.5,1.75) circle (1.5pt);
+          \node[font=\small] at (3.25,-.85) {figuur 1};
+        \end{scope}
+        \draw[black!14,very thin,step=.5] (0,0) grid (6.5,4);
+        \draw[->,grijs] (0,0) -- (6.8,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,0) -- (0,4.3) node[above,text=black] {$y$};
+        \foreach \t in {1,...,6}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {1,...,4}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[accent,thick] (0,1) -- (6,4); \node[above,inner sep=2pt] at (.4,1.25) {$r$};
+        \draw[fel!80!black,thick] (0,.75) -- (5.2,4) node[above,inner sep=2pt] {$s$};
+        \draw[fel!80!black,thick,dashed] (0,.25) -- (6,4); \node[below right,inner sep=1pt] at (3.2,2.2) {$s'$};
+        \fill (2,2) circle (1.5pt); \fill (6,4) circle (1.5pt);
+        \node[font=\small] at (3.25,-.85) {figuur 2};
+      \end{tikzpicture}
+  opgave: |-
+    Elke figuur hoort bij een stelsel: de rechten $r$ en $s$ snijden elkaar in de oplossing $(2, 2)$. Door een kleine wijziging van het rechterlid schuift $s$ over $0{,}5$ naar beneden: dat is $s'$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Over welke afstand verschuift de $x$-waarde van de oplossing in figuur 1?
+      antwoord: |-
+        van $2$ naar $1{,}5$: over $0{,}5$
+      nakijken: {getal: 0.5, tol: 0.1}
+      fouten:
+        - antwoord: 1.5
+          uitleg: |-
+            Dat is de nieuwe $x$-waarde. De vraag is hoeveel ze verschilt van 2.
+    - opgave: |-
+        Over welke afstand verschuift de $x$-waarde van de oplossing in figuur 2?
+      antwoord: |-
+        van $2$ naar $6$: over $4$
+      nakijken: {getal: 4, tol: 0.2}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is de nieuwe $x$-waarde. De vraag is hoeveel ze verschilt van 2.
+        - antwoord: 0.5
+          uitleg: |-
+            Zoveel schuift de rechte $s$ naar beneden. Kijk waar $s'$ de rechte $r$ snijdt.
+    - opgave: |-
+        Welke figuur hoort bij een slecht geconditioneerd stelsel?
+      antwoord: |-
+        (B): de rechten zijn bijna evenwijdig, en een kleine wijziging verschuift de oplossing ver
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [figuur 1, figuur 2]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In figuur 1 snijden de rechten elkaar duidelijk, en blijft de oplossing dicht bij $(2, 2)$.
+    - opgave: |-
+        Welk stelsel hoort bij de rechten $r$ en $s$ in figuur 2?
+      antwoord: |-
+        (B): $s$ heeft richtingscoëfficiënt $\frac58 = 0{,}625$, bijna de $0{,}5$ van $r$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\begin{cases} x - 2y = -2 \\ x + 2y = 6 \end{cases}$
+            - |-
+              $\begin{cases} x - 2y = -2 \\ 5x - 8y = -6 \end{cases}$
+            - |-
+              $\begin{cases} x - 2y = -2 \\ 8x - 5y = 6 \end{cases}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De tweede rechte daalt: dat is de $s$ van figuur 1.
+        - antwoord: 2
+          uitleg: |-
+            De tweede rechte heeft richtingscoëfficiënt $\frac85$: ze is veel steiler dan $s$.
+
+- id: b3-afwijking
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Conditie
+  sectie: 1
+  tags: [slecht geconditioneerd, fout, inzicht]
+  opgave: |-
+    Het stelsel $\begin{cases} 11x + 7y = 18 \\ 8x + 5y = 13 \end{cases}$ heeft de oplossing $(1, 1)$. Twee programma's geven een benadering: $P\,(1{,}7;\ {-0{,}1})$ en $Q\,(1{,}02;\ 1{,}02)$. Vul je een benadering in, dan is de \textit{afwijking} in een vergelijking het verschil tussen het linkerlid en het rechterlid, in absolute waarde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de grootste van de twee afwijkingen bij $P$.
+      antwoord: |-
+        $18{,}7 - 0{,}7 = 18$ en $13{,}6 - 0{,}5 = 13{,}1$: de afwijkingen zijn 0 en $0{,}1$, dus $0{,}1$
+      nakijken: {getal: 0.1}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In de eerste vergelijking klopt $P$ precies. Vul ook de tweede in.
+        - antwoord: 1.1
+          uitleg: |-
+            Dat is de fout: hoe ver $P$ van de oplossing ligt. De afwijking vind je door $P$ in te vullen in de vergelijkingen.
+    - opgave: |-
+        Bereken de grootste van de twee afwijkingen bij $Q$.
+      antwoord: |-
+        $18{,}36$ en $13{,}26$: de afwijkingen zijn $0{,}36$ en $0{,}26$, dus $0{,}36$
+      nakijken: {getal: 0.36}
+      fouten:
+        - antwoord: 0.26
+          uitleg: |-
+            Dat is de afwijking in de tweede vergelijking. In de eerste is ze groter.
+        - antwoord: 0.02
+          uitleg: |-
+            Dat is de fout: hoe ver $Q$ van de oplossing ligt. De afwijking vind je door $Q$ in te vullen in de vergelijkingen.
+    - opgave: |-
+        Hoe groot is de grootste fout bij $P$, en bij $Q$? Vergelijk elke onbekende met de oplossing $(1, 1)$.
+      antwoord: |-
+        $P$: $|{-0{,}1} - 1| = 1{,}1$; $Q$: $|1{,}02 - 1| = 0{,}02$
+      nakijken: {getallen: [1.1, 0.02]}
+      fouten:
+        - antwoord: [0.7, 0.02]
+          uitleg: |-
+            Bij $P$ is $0{,}7$ de fout in $x$. De fout in $y$ is groter.
+        - antwoord: [0.9, 0.02]
+          uitleg: |-
+            Het verschil tussen $-0{,}1$ en 1 is $1{,}1$, niet $0{,}9$.
+    - opgave: |-
+        Waar of niet waar: \textit{kloppen de vergelijkingen op $0{,}1$ na, dan kloppen ook $x$ en $y$ op $0{,}1$ na.}
+      antwoord: |-
+        niet waar: bij $P$ is de afwijking hoogstens $0{,}1$, maar de fout is $1{,}1$. Het stelsel is slecht geconditioneerd ($\det = -1$, het verschil van $55$ en $56$): invullen zegt dan weinig over de fout.
+      nakijken: {waar: false}
+
+- id: b3-rook
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Conditie
+  sectie: 1
+  tags: [slecht geconditioneerd, context, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.3cm,y=.3cm,font=\scriptsize]
+        \draw[->,grijs] (0,0) -- (19,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,0) -- (0,11) node[above,text=black] {$y$};
+        \foreach \x/\n in {2/2,18/18}{\node[below=11pt,inner sep=1pt] at (\x,0) {$\n$};}
+        \draw[accent,thick] (0,0) -- (12,9.6);
+        \draw[accent,thick] (2,0) -- (12,10);
+        \draw[accent,thick] (18,0) -- (8,10);
+        \fill[fel!80!black] (10,8) circle (2.6pt); \node[right=4pt,fill=white,inner sep=1pt] at (10.2,8) {rook};
+        \foreach \x/\n in {0/A,2/B,18/C}{\fill (\x-.3,-.3) rectangle (\x+.3,.3); \node[below=3pt,inner sep=1pt] at (\x,0) {$\n$};}
+      \end{tikzpicture}
+  opgave: |-
+    In een natuurgebied staan drie uitkijktorens: $A\,(0, 0)$, $B\,(2, 0)$ en $C\,(18, 0)$, in kilometer. Elke toren meet de richting waarin hij rook ziet, als de richtingscoëfficiënt van een rechte: $0{,}8$ vanuit $A$, $1$ vanuit $B$ en $-1$ vanuit $C$. De rook hangt in het snijpunt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de plaats van de rook uit de metingen van $A$ en $B$.
+      antwoord: |-
+        $y = 0{,}8x$ en $y = x - 2$ geven $0{,}2x = 2$: $(10, 8)$
+      nakijken: {getallen: [10, 8]}
+      fouten:
+        - antwoord: [-10, -8]
+          uitleg: |-
+            De rechte door $B\,(2, 0)$ is $y = x - 2$, niet $y = x + 2$.
+    - opgave: |-
+        Toren $B$ meet een beetje verkeerd: $1{,}05$ in plaats van $1$. Welke plaats geven $A$ en $B$ nu? Rond af op $0{,}1$ km.
+      antwoord: |-
+        $0{,}8x = 1{,}05(x - 2)$ geeft $0{,}25x = 2{,}1$: $(8{,}4;\ 6{,}7)$
+      nakijken: {getallen: [8.4, 6.7], tol: 0.05}
+      fouten:
+        - antwoord: [8, 6.4]
+          uitleg: |-
+            Je rekent met $y = 1{,}05x - 2$. Die rechte gaat niet door $B$: het is $y = 1{,}05(x - 2)$.
+    - opgave: |-
+        Nu meten $A$ en $C$, en meet $C$ verkeerd: $-1{,}05$ in plaats van $-1$. Welke plaats geven $A$ en $C$? Rond af op $0{,}1$ km.
+      antwoord: |-
+        $0{,}8x = -1{,}05(x - 18)$ geeft $1{,}85x = 18{,}9$: $(10{,}2;\ 8{,}2)$
+      nakijken: {getallen: [10.2, 8.2], tol: 0.05}
+      fouten:
+        - antwoord: [9.7, 7.8]
+          uitleg: |-
+            Je rekent met $y = -1{,}05x + 18$. Die rechte gaat niet door $C$: het is $y = -1{,}05(x - 18)$.
+    - opgave: |-
+        Welke twee torens gebruik je het best, als elke toren een kleine meetfout kan maken?
+      antwoord: |-
+        (B): dezelfde meetfout verschuift $x$ met $0{,}2$ km in plaats van $1{,}6$ km. De rechten uit $A$ en $B$ zijn bijna evenwijdig: dat stelsel is slecht geconditioneerd.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['$A$ en $B$', '$A$ en $C$', dat maakt niet uit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vanuit $A$ en $B$ zijn de rechten bijna evenwijdig: een kleine meetfout verschuift het snijpunt ver.
+        - antwoord: 2
+          uitleg: |-
+            Vergelijk b en c: dezelfde meetfout geeft bij $A$ en $B$ een veel grotere verschuiving.
+
 - id: b3-jacobi
   soort: bundel
   niveau: 1
@@ -314,6 +636,132 @@
         $(0{,}5;\ -1{,}8)$, $(0{,}95;\ -1{,}98)$
       nakijken: {getallen: [0.5, -1.8, 0.95, -1.98], tol: 0.0001}
 
+- id: b3-figuurpad
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gauss-Seidel
+  sectie: 3
+  tags: [gauss-seidel, jacobi, grafiek, aflezen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize]
+        \draw[black!14,very thin,step=.5] (0,0) grid (7,7);
+        \draw[->,grijs] (0,0) -- (7.3,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,0) -- (0,7.3) node[above,text=black] {$y$};
+        \foreach \t in {1,...,7}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$}; \node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[accent,thick] (.5,7) -- (4,0); \node[right,inner sep=3pt] at (3.6,.8) {$r$};
+        \draw[accent!60,thick] (0,5) -- (7,1.5); \node[above,inner sep=3pt] at (6.5,1.75) {$s$};
+        \draw[black,very thick] (6,6) -- (1,6) -- (1,4.5) -- (1.75,4.5) -- (1.75,4.125);
+        \draw[black,thick,dashed] (6,6) -- (1,2) -- (3,4.5);
+        \fill (6,6) circle (1.8pt) node[right,inner sep=3pt] {start};
+        \fill (1,2) circle (1.5pt); \fill (3,4.5) circle (1.5pt);
+        \node[above,inner sep=2pt] at (3.6,6) {pad 1};
+        \node[below right,inner sep=2pt] at (4.6,4.85) {pad 2};
+      \end{tikzpicture}
+  opgave: |-
+    Het stelsel bestaat uit $r\!: 2x + y = 8$ en $s\!: x + 2y = 10$. De methode van Jacobi en de methode van Gauss-Seidel starten allebei in $(6, 6)$. De figuur toont van elke methode het begin van het pad.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk pad hoort bij Gauss-Seidel?
+      antwoord: |-
+        (A): eerst verandert alleen $x$ (horizontaal), dan alleen $y$ (verticaal)
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [pad 1, pad 2]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Op pad 2 veranderen $x$ en $y$ tegelijk: dat is Jacobi. Gauss-Seidel past ze na elkaar aan.
+    - opgave: |-
+        Welke vergelijking wordt opgelost naar $x$?
+      antwoord: |-
+        (A): pad 1 gaat eerst horizontaal, tot op $r$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ['die van $r$', 'die van $s$']
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Verandert alleen $x$, dan ga je horizontaal. Kijk op welke rechte pad 1 na het eerste stuk aankomt.
+    - opgave: |-
+        Pad 2 is in $(3;\ 4{,}5)$ aangekomen. Wat is het volgende punt?
+      antwoord: |-
+        $x = \frac{8 - 4{,}5}{2} = 1{,}75$ en $y = \frac{10 - 3}{2} = 3{,}5$: $(1{,}75;\ 3{,}5)$
+      nakijken: {getallen: [1.75, 3.5]}
+      fouten:
+        - antwoord: [1.75, 4.125]
+          uitleg: |-
+            Je berekent $y$ met de nieuwe $x$. Pad 2 is Jacobi: gebruik voor $y$ nog de oude $x = 3$.
+        - antwoord: [3.5, 7]
+          uitleg: |-
+            Je vergeet te delen door de coëfficiënt 2 van $x$ en van $y$.
+    - opgave: |-
+        Naar welk punt gaan de twee paden?
+      antwoord: |-
+        naar het snijpunt van $r$ en $s$: $(2, 4)$
+      nakijken: {getallen: [2, 4]}
+      fouten:
+        - antwoord: [4, 2]
+          uitleg: |-
+            Geef eerst $x$ en dan $y$.
+
+- id: b3-start
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gauss-Seidel
+  sectie: 3
+  tags: [gauss-seidel, jacobi, startwaarde, inzicht]
+  opgave: |-
+    Het stelsel $\begin{cases} 3x + y = 9 \\ x - 4y = -10 \end{cases}$ heeft de oplossing $(2, 3)$. De eerste vergelijking dient voor $x$, de tweede voor $y$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je start toevallig in de oplossing, $\stap{\mathbf x}{0} = (2, 3)$. Wat is $\stap{\mathbf x}{1}$ met de methode van Jacobi?
+      antwoord: |-
+        weer $(2, 3)$: de oplossing verandert niet meer
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [3, 2.5]
+          uitleg: |-
+            Dat is de eerste stap vanaf $(0, 0)$. Vul $x = 2$ en $y = 3$ in.
+    - opgave: |-
+        Je start in $(50, 3)$: alleen $x$ is fout. Wat is $\stap{\mathbf x}{1}$ met de methode van Gauss-Seidel?
+      antwoord: |-
+        $x = \frac{9 - 3}{3} = 2$ en $y = \frac{2 + 10}{4} = 3$: meteen de oplossing $(2, 3)$
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [2, 15]
+          uitleg: |-
+            Dat is Jacobi. Gauss-Seidel gebruikt voor $y$ al de nieuwe $x = 2$.
+    - opgave: |-
+        Je start weer in $(50, 3)$. Wat is $\stap{\mathbf x}{1}$ met de methode van Jacobi?
+      antwoord: |-
+        $x = \frac{9 - 3}{3} = 2$ en $y = \frac{50 + 10}{4} = 15$: $(2, 15)$
+      nakijken: {getallen: [2, 15]}
+      fouten:
+        - antwoord: [2, 3]
+          uitleg: |-
+            Dat is Gauss-Seidel. Jacobi gebruikt voor $y$ nog de oude $x = 50$.
+    - opgave: |-
+        En wat is dan $\stap{\mathbf x}{2}$ met de methode van Jacobi?
+      antwoord: |-
+        $x = \frac{9 - 15}{3} = -2$ en $y = \frac{2 + 10}{4} = 3$: $(-2, 3)$
+      nakijken: {getallen: [-2, 3]}
+      fouten:
+        - antwoord: [-2, 2]
+          uitleg: |-
+            Je berekent $y$ met de nieuwe $x = -2$. Jacobi gebruikt de $x$ van de vorige stap: 2.
+    - opgave: |-
+        Waar of niet waar: \textit{bereken je met Gauss-Seidel eerst $x$ en dan $y$, dan speelt de startwaarde van $x$ geen rol.}
+      antwoord: |-
+        waar: de eerste stap berekent $x$ alleen uit $y$, en $y$ uit de nieuwe $x$
+      nakijken: {waar: true}
+
 - id: b3-jacobi3
   soort: bundel
   niveau: 2
@@ -339,6 +787,69 @@
       antwoord: |-
         $|2{,}325 - 2| = 0{,}325$, bij $z$
       nakijken: {getal: 0.325}
+
+- id: b3-terugzoeken
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Jacobi
+  sectie: 2
+  tags: [jacobi, tabel, terugrekenen]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{c|cc} $k$ & $\stap{x}{k}$ & $\stap{y}{k}$ \\ \hline 0 & 0 & 0 \\ 1 & 0,8 & 4,5 \\ 2 & 2,6 & 3,9 \end{tabular}}
+  opgave: |-
+    Van het stelsel $\begin{cases} a\,x + b\,y = 4 \\ c\,x + 4y = d \end{cases}$ zijn vier getallen onleesbaar. De tabel toont twee stappen van de methode van Jacobi. Zoek de getallen terug.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $a$.
+      antwoord: |-
+        $\stap{x}{1} = \frac{4 - b \cdot 0}{a} = 0{,}8$, dus $a = \frac{4}{0{,}8} = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3.2
+          uitleg: |-
+            Uit $\frac4a = 0{,}8$ volgt $a = \frac{4}{0{,}8}$, niet $4 \cdot 0{,}8$.
+        - antwoord: 0.2
+          uitleg: |-
+            Uit $\frac4a = 0{,}8$ volgt $a = \frac{4}{0{,}8}$. Je deelt omgekeerd.
+    - opgave: |-
+        Bereken $d$.
+      antwoord: |-
+        $\stap{y}{1} = \frac{d - c \cdot 0}{4} = 4{,}5$, dus $d = 18$
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 4.5
+          uitleg: |-
+            Vergeet niet dat je bij $y$ door de coëfficiënt 4 deelt.
+    - opgave: |-
+        Bereken $b$.
+      antwoord: |-
+        $\stap{x}{2} = \frac{4 - 4{,}5\,b}{5} = 2{,}6$ geeft $4 - 4{,}5\,b = 13$, dus $b = -2$
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Let op het teken: in het voorschrift staat $4 - b\,y$, want $b\,y$ gaat naar het andere lid.
+    - opgave: |-
+        Bereken $c$.
+      antwoord: |-
+        $\stap{y}{2} = \frac{18 - 0{,}8\,c}{4} = 3{,}9$ geeft $18 - 0{,}8\,c = 15{,}6$, dus $c = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            Let op het teken: in het voorschrift staat $18 - c\,x$, want $c\,x$ gaat naar het andere lid.
+    - opgave: |-
+        Wat zou $\stap{y}{1}$ zijn met de methode van Gauss-Seidel, vanaf $(0, 0)$?
+      antwoord: |-
+        $\frac{18 - 3 \cdot 0{,}8}{4} = 3{,}9$: dezelfde $y$ als in de tweede stap van Jacobi
+      nakijken: {getal: 3.9}
+      fouten:
+        - antwoord: 4.5
+          uitleg: |-
+            Dat is de waarde van Jacobi, met de oude $x = 0$. Gauss-Seidel gebruikt al $x = 0{,}8$.
 
 - id: b3-gs3
   soort: bundel
@@ -367,6 +878,78 @@
         $|0{,}9317 - 1| \approx 0{,}068$: bijna vijf keer kleiner
       nakijken: {getal: 0.068, tol: 0.001}
 
+- id: b3-programma
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gauss-Seidel
+  sectie: 3
+  tags: [gauss-seidel, jacobi, computer, fout zoeken]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|l|} \hline \texttt{x = 0} \\ \texttt{y = 0} \\ \texttt{for stap in range(2):} \\ \texttt{\ \ \ \ x = (7 + y) / 4} \\ \texttt{\ \ \ \ y = (7 - x) / 5} \\ \texttt{print(x, y)} \\ \hline \end{tabular}}
+  opgave: |-
+    Robin wil twee stappen van de methode van Jacobi laten uitvoeren op $\begin{cases} 4x - y = 7 \\ x + 5y = 7 \end{cases}$ en schrijft het programma in de figuur. De oplossing is $(2, 1)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke methode voert het programma echt uit?
+      antwoord: |-
+        (B): bij de berekening van \texttt{y} is \texttt{x} al overschreven, dus het programma gebruikt de nieuwe waarde
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [Jacobi, Gauss-Seidel]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Kijk welke \texttt{x} in de regel van \texttt{y} staat. De regel erboven heeft hem net veranderd.
+    - opgave: |-
+        Welke getallen drukt het programma af?
+      antwoord: |-
+        na stap 1 is $x = 1{,}75$ en $y = 1{,}05$; na stap 2 drukt het af: $2{,}0125$ en $0{,}9975$
+      nakijken: {getallen: [2.0125, 0.9975], tol: 0.0001}
+      fouten:
+        - antwoord: [2.1, 1.05]
+          uitleg: |-
+            Dat zijn twee stappen Jacobi. Het programma rekent met de nieuwe \texttt{x}.
+        - antwoord: [1.75, 1.05]
+          uitleg: |-
+            Dat is het resultaat na één stap. De lus loopt twee keer.
+    - opgave: |-
+        Door welke regels vervang je de twee regels in de lus, zodat het echt Jacobi wordt?
+      antwoord: |-
+        (C): \texttt{u} en \texttt{v} worden allebei met de oude waarden berekend, en pas daarna verander je \texttt{x} en \texttt{y}
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              \mbox{\texttt{y = (7 - x) / 5}}, dan \mbox{\texttt{x = (7 + y) / 4}}
+            - |-
+              \mbox{\texttt{x = (7 + y) / 4}}, dan \mbox{\texttt{u = x}}, dan \mbox{\texttt{y = (7 - u) / 5}}
+            - |-
+              \mbox{\texttt{u = (7 + y) / 4}}, dan \mbox{\texttt{v = (7 - x) / 5}}, dan \mbox{\texttt{x = u}}, dan \mbox{\texttt{y = v}}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is nog altijd Gauss-Seidel, maar in een andere volgorde: nu gebruikt \texttt{x} de nieuwe \texttt{y}.
+        - antwoord: 1
+          uitleg: |-
+            De hulpletter \texttt{u} krijgt de nieuwe \texttt{x}. Dan verandert er niets.
+    - opgave: |-
+        Het programma blijft zoals in de figuur, maar je past het getal in \texttt{range(2)} aan. Vanaf welk getal is de fout in \texttt{x} en in \texttt{y} kleiner dan $0{,}001$?
+      antwoord: |-
+        na 2 stappen is de fout in \texttt{x} nog $0{,}0125$, na 3 stappen $0{,}000\,625$ (en in \texttt{y} $0{,}000\,125$): vanaf $3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Na 2 stappen is $x = 2{,}0125$: de fout is nog $0{,}0125$.
+        - antwoord: 6
+          uitleg: |-
+            Zoveel stappen heeft Jacobi nodig. Het programma voert Gauss-Seidel uit.
+
 - id: b3-plaat
   soort: bundel
   niveau: 2
@@ -392,6 +975,163 @@
       antwoord: |-
         $(43{,}75;\ 46{,}875;\ 26{,}875;\ 28{,}4375)$; invullen: $\frac14(120 + 50 + 30) = 50$ en $\frac14(40 + 50 + 30) = 30$
       nakijken: {getallen: [43.75, 46.875, 26.875, 28.4375], tol: 0.001}
+
+- id: b3-weerstanden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, gauss-seidel, diagonaal dominant, aantal stappen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.35cm,y=1.35cm,font=\scriptsize]
+        \draw[thick] (0,1.3) -- (4.35,1.3) -- (4.35,0) -- (0,0) (2.9,1.3) -- (2.9,0);
+        \foreach \x in {.725,2.175,3.625}{\draw[thick,fill=white] (\x-.28,1.2) rectangle (\x+.28,1.4);}
+        \foreach \x in {2.9,4.35}{\draw[thick,fill=white] (\x-.1,.37) rectangle (\x+.1,.93);}
+        \fill (0,1.3) circle (1.8pt) node[above=2pt] {24 V};
+        \fill (0,0) circle (1.8pt) node[above=2pt] {0 V};
+        \fill[accent] (1.45,1.3) circle (2.2pt) node[above=2pt,text=black] {$U_1$};
+        \fill[accent] (2.9,1.3) circle (2.2pt) node[above=2pt,text=black] {$U_2$};
+        \fill[accent] (4.35,1.3) circle (2.2pt) node[above=2pt,text=black] {$U_3$};
+        \fill (2.9,0) circle (1.3pt);
+      \end{tikzpicture}
+  opgave: |-
+    In het netwerk zijn alle weerstanden (de rechthoeken) gelijk. Een bron houdt het punt links boven op 24 V en de hele onderste draad op 0 V. Dan is de spanning $U_1$, $U_2$ en $U_3$ telkens het gemiddelde van de spanningen in de buurpunten: de punten aan de andere kant van een weerstand.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke vergelijking hoort bij $U_2$?
+      antwoord: |-
+        (B): $U_2$ heeft drie buren, met spanning $U_1$, $U_3$ en $0$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $2U_2 = U_1 + U_3$
+            - |-
+              $3U_2 = U_1 + U_3$
+            - |-
+              $3U_2 = 24 + U_1 + U_3$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je vergeet de onderste draad. Die heeft spanning 0, maar telt wel mee als derde buur.
+        - antwoord: 2
+          uitleg: |-
+            Tussen het punt van 24 V en $U_2$ ligt $U_1$: het is geen buur van $U_2$.
+    - opgave: |-
+        Doe één stap van Gauss-Seidel vanaf 0. Geef $U_1$, $U_2$ en $U_3$.
+      antwoord: |-
+        $U_1 = \frac{24 + 0}{2} = 12$, $U_2 = \frac{12 + 0}{3} = 4$, $U_3 = \frac42 = 2$
+      nakijken: {getallen: [12, 4, 2]}
+      fouten:
+        - antwoord: [12, 0, 0]
+          uitleg: |-
+            Dat is een stap Jacobi. Gauss-Seidel gebruikt voor $U_2$ al de nieuwe $U_1 = 12$.
+        - antwoord: [12, 6, 3]
+          uitleg: |-
+            $U_2$ is het gemiddelde van drie buren: deel door 3.
+    - opgave: |-
+        Bereken $q$.
+      antwoord: |-
+        $q = \max\bigl(\frac12, \frac23, \frac12\bigr) = \frac23$
+      nakijken: {getal: 0.6667, tol: 0.001}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            $q$ is het grootste quotiënt van alle rijen. Kijk ook naar de rij van $U_2$.
+        - antwoord: 1.5
+          uitleg: |-
+            Deel de som van de andere coëfficiënten door het getal op de diagonaal, niet omgekeerd.
+    - opgave: |-
+        De oplossing is $(15, 6, 3)$. Hoeveel stappen garandeert de stelling vanaf 0, voor een fout kleiner dan $0{,}1$ V?
+      antwoord: |-
+        $E^{(0)} = 15$ en $15 \cdot \bigl(\frac23\bigr)^k < 0{,}1$ geeft $k > 12{,}36$: $13$ stappen
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            $k$ moet groter zijn dan $12{,}36$: na 12 stappen is de grens nog $0{,}12$ V.
+    - opgave: |-
+        Reken verder met Gauss-Seidel vanaf 0. Na hoeveel stappen is de fout in elke spanning echt kleiner dan $0{,}1$ V?
+      antwoord: |-
+        stap 4 geeft $U_1 \approx 14{,}89$, nog $0{,}11$ te laag; stap 5 geeft $(14{,}96;\ 5{,}98;\ 2{,}99)$: na $5$ stappen
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Na 4 stappen is $U_1 \approx 14{,}89$. Dat verschilt nog $0{,}11$ van 15.
+
+- id: b3-schattingen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, jacobi, gauss-seidel, inzicht]
+  opgave: |-
+    Ana, Bo en Cleo schatten hoeveel knikkers er in een pot zitten: $x = 200$, $y = 260$ en \mbox{$z = 320$}. In elke ronde vervangt elk van hen de eigen schatting door het gemiddelde van de twee andere. Rond niet af.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ze doen dat alle drie tegelijk. Wat zijn $x$, $y$ en $z$ na één ronde?
+      antwoord: |-
+        $\frac{260 + 320}{2} = 290$, $\frac{200 + 320}{2} = 260$ en $\frac{200 + 260}{2} = 230$: $(290, 260, 230)$
+      nakijken: {getallen: [290, 260, 230]}
+      fouten:
+        - antwoord: [290, 305, 297.5]
+          uitleg: |-
+            Zo gaat het om beurten. Tegelijk betekent: iedereen gebruikt de oude schattingen, zoals bij Jacobi.
+    - opgave: |-
+        Ze blijven dat tegelijk doen. Naar welk getal gaan de drie schattingen? Kijk wat er met de som $x + y + z$ gebeurt.
+      antwoord: |-
+        elke schatting telt twee keer voor de helft mee, dus de som blijft 780. De verschillen halveren elke ronde: alle drie gaan naar $\frac{780}{3} = 260$
+      nakijken: {getal: 260, tol: 0.5}
+      fouten:
+        - antwoord: 300
+          uitleg: |-
+            Dat krijg je als ze om beurten aanpassen. Doen ze het tegelijk, dan blijft de som 780.
+    - opgave: |-
+        Ze beginnen opnieuw, maar nu om beurten: eerst Ana, dan Bo, dan Cleo, telkens met de nieuwste schattingen. Wat zijn $x$, $y$ en $z$ na één ronde?
+      antwoord: |-
+        $x = 290$, $y = \frac{290 + 320}{2} = 305$ en $z = \frac{290 + 305}{2} = 297{,}5$: $(290;\ 305;\ 297{,}5)$
+      nakijken: {getallen: [290, 305, 297.5]}
+      fouten:
+        - antwoord: [290, 260, 230]
+          uitleg: |-
+            Zo gaat het als ze alle drie tegelijk aanpassen. Bo kent de nieuwe schatting van Ana al.
+    - opgave: |-
+        Naar welk getal gaan de schattingen als ze om beurten blijven aanpassen? Gebruik een rekenblad, of je rekentoestel.
+      antwoord: |-
+        ronde 2 geeft $(301{,}25;\ 299{,}375;\ 300{,}3125)$: ze gaan naar $300$
+      nakijken: {getal: 300, tol: 0.5}
+      fouten:
+        - antwoord: 260
+          uitleg: |-
+            Om beurten blijft de som niet gelijk: na één ronde is ze al $892{,}5$.
+    - opgave: |-
+        De eindwaarden voldoen telkens aan $\begin{cases} 2x - y - z = 0 \\ -x + 2y - z = 0 \\ -x - y + 2z = 0 \end{cases}$ Hoe komt het dat Jacobi en Gauss-Seidel hier niet hetzelfde geven?
+      antwoord: |-
+        (C): elke $(t, t, t)$ is een oplossing. De matrix is niet strikt diagonaal dominant ($2 = 1 + 1$), dus de stelling geldt niet. De start en de methode bepalen welke oplossing je krijgt.
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              Een van de methodes divergeert.
+            - |-
+              Gauss-Seidel is sneller, en Jacobi komt later ook op 300 uit.
+            - |-
+              Het stelsel heeft oneindig veel oplossingen.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Beide methodes convergeren: de drie schattingen naderen telkens één getal.
+        - antwoord: 1
+          uitleg: |-
+            Bij Jacobi blijft de som altijd 780. De schattingen kunnen dus niet alle drie naar 300 gaan.
 
 - id: b3-dominant
   soort: bundel
@@ -430,6 +1170,53 @@
       antwoord: |-
         niet waar, maar na het wisselen van de rijen wel
       nakijken: {waar: false}
+
+- id: b3-invullen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Diagonaal dominant
+  sectie: 4
+  tags: [diagonaal dominant, parameter, terugrekenen]
+  opgave: |-
+    Op de diagonaal van $A = \begin{pmatrix} a & 3 & -2 \\ -4 & b & 1 \\ 0 & -6 & c \end{pmatrix}$ mag je natuurlijke getallen $a$, $b$ en $c$ kiezen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat zijn de kleinste $a$, $b$ en $c$ waarvoor $A$ strikt diagonaal dominant is?
+      antwoord: |-
+        $a > 3 + 2$, $b > 4 + 1$ en $c > 0 + 6$: $a = 6$, $b = 6$, $c = 7$
+      nakijken: {getallen: [6, 6, 7]}
+      fouten:
+        - antwoord: [5, 5, 6]
+          uitleg: |-
+            Strikt betekent groter dan de som van de andere, niet gelijk aan.
+        - antwoord: [5, 10, 4]
+          uitleg: |-
+            Je telt de getallen in de kolommen op. Kijk in elke rij.
+    - opgave: |-
+        Bereken $q$ voor $a = 6$, $b = 6$ en $c = 7$.
+      antwoord: |-
+        $q = \max\bigl(\frac56, \frac56, \frac67\bigr) = \frac67 \approx 0{,}857$
+      nakijken: {getal: 0.8571, tol: 0.001}
+      fouten:
+        - antwoord: 0.8333
+          uitleg: |-
+            $q$ is het grootste quotiënt, en $\frac67$ is groter dan $\frac56$.
+    - opgave: |-
+        Wat zijn de kleinste $a$, $b$ en $c$ waarvoor $q \leqslant \frac12$?
+      antwoord: |-
+        de diagonaal is dan minstens twee keer de som van de andere: $a = 10$, $b = 10$, $c = 12$
+      nakijken: {getallen: [10, 10, 12]}
+      fouten:
+        - antwoord: [11, 11, 13]
+          uitleg: |-
+            Hier mag het gelijk zijn: $q = \frac12$ voldoet ook aan $q \leqslant \frac12$.
+    - opgave: |-
+        Waar of niet waar: \textit{met $a = -6$, $b = 6$ en $c = 7$ is $A$ ook strikt diagonaal dominant.}
+      antwoord: |-
+        waar: alleen de absolute waarde telt, en $|{-6}| > 5$
+      nakijken: {waar: true}
 
 - id: b3-herschik
   soort: bundel
@@ -543,6 +1330,81 @@
       nakijken: {waar: false}
       sectie: 4
 
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  sectie: 4
+  tags: [convergentie, diagonaal dominant, inzicht, meerkeuze]
+  opgave: |-
+    Is de bewering altijd, soms of nooit waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De matrix is strikt diagonaal dominant, en je start heel ver van de oplossing. Dan convergeert Jacobi.
+      antwoord: |-
+        (A): de stelling geldt voor elke start
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &asn [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een slechte start kost meer stappen, maar $q^k\,E^{(0)}$ gaat voor elke $E^{(0)}$ naar 0.
+    - opgave: |-
+        Een stelsel met één oplossing heeft een matrix die niet strikt diagonaal dominant is. Dan convergeert Gauss-Seidel voor elke start.
+      antwoord: |-
+        (B): bij $5x + 4y = 9$, $3x + 2y = 5$ divergeert ze, maar bij $5x + 4y = 9$, $2x + 2y = 4$ convergeert ze. De voorwaarde is voldoende, niet nodig.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *asn
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Zonder strikt diagonaal dominant heb je geen garantie. Dat betekent niet dat de methode altijd divergeert.
+    - opgave: |-
+        Een strikt diagonaal dominante matrix heeft een 0 op de diagonaal.
+      antwoord: |-
+        (C): dan zou $0$ groter zijn dan een som van absolute waarden
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *asn
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het diagonaalelement is in absolute waarde groter dan de som van de andere, en die som is minstens 0.
+    - opgave: |-
+        Een stelsel is strikt diagonaal dominant. Je wisselt twee vergelijkingen. Dan is het nog altijd strikt diagonaal dominant.
+      antwoord: |-
+        (C): in elke rij is maar één getal groter dan de som van de andere. Na het wisselen staat dat in twee rijen niet meer op de diagonaal.
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *asn
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De oplossing blijft dezelfde, maar er komen andere getallen op de diagonaal.
+        - antwoord: 1
+          uitleg: |-
+            Zoek een voorbeeld: in elke rij is maar één getal groter dan de som van de andere. Waar staat het na het wisselen?
+    - opgave: |-
+        Een stelsel is strikt diagonaal dominant. Een stap Gauss-Seidel maakt de fout in elke onbekende kleiner.
+      antwoord: |-
+        (B): de grootste fout wordt kleiner, maar een andere fout kan groeien. Is $x$ in het begin juist en $y$ niet, dan is $x$ na één stap meestal niet meer juist.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *asn
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De stelling gaat over de grootste fout $E^{(k)}$, niet over de fout in elke onbekende apart.
+
 - id: b3-fouten
   soort: bundel
   niveau: 2
@@ -581,6 +1443,73 @@
         $k$ is geheel en groter dan 9,97: 10 stappen.
       nakijken: {getal: 10}
       sectie: 4
+
+- id: b3-verrekend
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 3
+  tags: [gauss-seidel, fout zoeken, tabel, inzicht]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{c|cc} $k$ & $\stap{x}{k}$ & $\stap{y}{k}$ \\ \hline 0 & 0 & 0 \\ 1 & 3,2 & $-0{,}9$ \\ 2 & 3,02 & 0,99 \\ 3 & 3,398 & $-0{,}801$ \\ 4 & 3,0398 & $-0{,}9801$ \end{tabular}}
+  opgave: |-
+    Noor past Gauss-Seidel toe op $\begin{cases} 5x - y = 16 \\ x - 2y = 5 \end{cases}$ De oplossing is $(3, -1)$. In haar tabel is één getal verkeerd berekend. Daarna rekende ze juist verder met dat getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke rij $k$ zit de rekenfout?
+      antwoord: |-
+        rij $2$: uit $x = 3{,}02$ volgt een andere $y$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Rij 3 wijkt sterk af, maar volgt juist uit de $y$ van rij 2: $\frac{16 + 0{,}99}{5} = 3{,}398$.
+    - opgave: |-
+        Wat had er in de plaats van dat getal moeten staan?
+      antwoord: |-
+        $y = \frac{3{,}02 - 5}{2} = -0{,}99$
+      nakijken: {getal: -0.99}
+      fouten:
+        - antwoord: -0.9
+          uitleg: |-
+            Dan gebruik je nog de oude $x = 3{,}2$. Gauss-Seidel gebruikt de nieuwe $x = 3{,}02$.
+        - antwoord: -1.98
+          uitleg: |-
+            Je vergeet te delen door 2.
+    - opgave: |-
+        Wat deed Noor verkeerd?
+      antwoord: |-
+        (B): ze berekende $\frac{5 - 3{,}02}{2} = 0{,}99$, maar uit $x - 2y = 5$ volgt $y = \frac{x - 5}{2}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Ze gebruikte de oude $x$.
+            - |-
+              Ze maakte een tekenfout.
+            - |-
+              Ze vergat te delen.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Met de oude $x = 3{,}2$ zou er $-0{,}9$ staan.
+        - antwoord: 2
+          uitleg: |-
+            Zonder te delen zou er $-1{,}98$ staan.
+    - opgave: |-
+        Waar of niet waar: \textit{rekent Noor verder zonder nieuwe fouten, dan nadert de tabel door die ene fout een ander punt dan $(3, -1)$.}
+      antwoord: |-
+        niet waar: het is alsof ze opnieuw start in $(3{,}02;\ 0{,}99)$, en de methode convergeert hier voor elke start. De fout kost alleen extra stappen.
+      nakijken: {waar: false}
+    - opgave: |-
+        Waar of niet waar: \textit{ook een rekenfout halverwege de methode van Gauss-Jordan verdwijnt vanzelf in de volgende stappen.}
+      antwoord: |-
+        niet waar: Gauss-Jordan rekent verder met een ander stelsel, en geeft dus meestal een verkeerde oplossing
+      nakijken: {waar: false}
 
 - id: b3-kiezen
   soort: bundel
@@ -625,6 +1554,130 @@
         keuze:
           juist: 0
           opties: [Gauss-Jordan met spilkeuze, Gauss-Seidel]
+
+- id: b3-scherp
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [jacobi, gauss-seidel, convergentie, parameter, bewijs]
+  opgave: |-
+    Het stelsel $\begin{cases} a\,x + y + z = a + 2 \\ x + a\,y + z = a + 2 \\ x + y + a\,z = a + 2 \end{cases}$ heeft de oplossing $(1, 1, 1)$. Hierin is \mbox{$a > 0$}. Je start in $(0, 0, 0)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $a = 4$. Bij Jacobi zijn $x$, $y$ en $z$ na elke stap gelijk. Geef hun waarde na stap 1 en na stap 2.
+      antwoord: |-
+        $\frac64 = 1{,}5$ en $\frac{6 - 1{,}5 - 1{,}5}{4} = 0{,}75$
+      nakijken: {getallen: [1.5, 0.75]}
+      fouten:
+        - antwoord: [1.5, 1.125]
+          uitleg: |-
+            Je trekt maar één andere onbekende af. In elke vergelijking staan er twee.
+        - antwoord: [6, -6]
+          uitleg: |-
+            Je vergeet te delen door $a = 4$.
+    - opgave: |-
+        Toon aan: zijn de fouten in $x$, $y$ en $z$ alle drie gelijk aan $e$, dan zijn ze na een stap Jacobi alle drie gelijk aan $-\frac2a\,e$.
+      antwoord: |-
+        met $y = z = 1 + e$ is de nieuwe $x = \frac{a + 2 - 2(1 + e)}{a} = 1 - \frac2a\,e$, en zo ook voor $y$ en $z$
+    - opgave: |-
+        Neem weer $a = 4$. Hoe groot is $E^{(5)}$ bij Jacobi? Geef een breuk, of rond af op vier decimalen.
+      antwoord: |-
+        $E^{(0)} = 1$, en elke stap halveert de fout: $E^{(5)} = \bigl(\frac12\bigr)^5 = \frac{1}{32} \approx 0{,}0313$. Hier is $q = \frac12$: de fout is precies zo groot als de grens $q^5\,E^{(0)}$ van de stelling.
+      nakijken: {getal: 0.03125, tol: 0.0001}
+      fouten:
+        - antwoord: 0.0625
+          uitleg: |-
+            Dat is $E^{(4)}$. De start is stap 0, met fout 1.
+    - opgave: |-
+        Neem $a = 2$. Wat is $x$ na 100 stappen Jacobi?
+      antwoord: |-
+        de fout wordt telkens met $-1$ vermenigvuldigd: $x$ springt tussen $0$ en $2$, en is na een even aantal stappen $0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met $a = 2$ is de matrix niet strikt diagonaal dominant. De fout wordt per stap met $-\frac22 = -1$ vermenigvuldigd: ze wordt niet kleiner.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de waarde na een oneven aantal stappen.
+    - opgave: |-
+        Neem weer $a = 2$, maar nu met Gauss-Seidel. Geef $x$, $y$ en $z$ na één stap. Reken daarna verder met een rekenblad: wat valt op?
+      antwoord: |-
+        $\frac42 = 2$, $\frac{4 - 2}{2} = 1$ en $\frac{4 - 2 - 1}{2} = 0{,}5$: $(2;\ 1;\ 0{,}5)$. Gauss-Seidel nadert wel $(1, 1, 1)$: na 6 stappen is de fout al kleiner dan $0{,}01$.
+      nakijken: {getallen: [2, 1, 0.5]}
+      fouten:
+        - antwoord: [2, 2, 2]
+          uitleg: |-
+            Dat is een stap Jacobi. Gauss-Seidel gebruikt voor $y$ al de nieuwe $x$, en voor $z$ de nieuwe $x$ en $y$.
+
+- id: b3-keten
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [jacobi, gauss-seidel, volgorde, inzicht]
+  opgave: |-
+    Een stelsel heeft 20 onbekenden $x_1, x_2, \ldots, x_{20}$, met de vergelijkingen \mbox{$3x_n = x_{n-1} + x_{n+1}$} voor $n = 1$ tot $20$. Hierin zijn $x_0 = 81$ en \mbox{$x_{21} = 0$} vaste getallen. Je start met alle onbekenden gelijk aan 0.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Doe twee stappen van de methode van Jacobi. Geef $x_1$, $x_2$ en $x_3$ na de tweede stap.
+      antwoord: |-
+        stap 1 geeft $x_1 = \frac{81}{3} = 27$ en verder nullen; stap 2 geeft $(27, 9, 0)$
+      nakijken: {getallen: [27, 9, 0]}
+      fouten:
+        - antwoord: [27, 9, 3]
+          uitleg: |-
+            Dat is een stap Gauss-Seidel. Bij Jacobi is $x_2$ na de eerste stap nog 0, en dat getal gebruik je voor $x_3$.
+        - antwoord: [27, 0, 0]
+          uitleg: |-
+            Dat is de eerste stap. Doe er nog een.
+      sectie: 2
+    - opgave: |-
+        Na hoeveel stappen van Jacobi is $x_{20}$ voor het eerst niet 0?
+      antwoord: |-
+        na elke stap is er één onbekende meer niet 0: na $20$ stappen
+      nakijken: {getal: 20}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij Jacobi verandert $x_{20}$ pas als een buur in de vorige stap al niet meer 0 was.
+        - antwoord: 19
+          uitleg: |-
+            Na stap 1 is alleen $x_1$ niet 0, na stap 2 ook $x_2$. Ga zo verder tot $x_{20}$.
+      sectie: 2
+    - opgave: |-
+        Nu doe je één stap Gauss-Seidel, in de volgorde $x_1, x_2, \ldots, x_{20}$. Geef een formule voor $x_n$ na die stap, in $n$.
+      antwoord: |-
+        elke onbekende is een derde van de vorige, want de volgende is nog 0: $x_n = \frac{81}{3^n}$
+      nakijken: {uitdr: "81/3^n", letter: n}
+      fouten:
+        - antwoord: "81/3^(n-1)"
+          uitleg: |-
+            Controleer met $n = 1$: $x_1$ is $\frac{81}{3} = 27$, niet 81.
+        - antwoord: "27/3^n"
+          uitleg: |-
+            Controleer met $n = 1$: $x_1$ is 27. Begin te tellen bij $x_0 = 81$.
+      sectie: 3
+    - opgave: |-
+        Je begint opnieuw vanaf 0 met Gauss-Seidel, maar in de omgekeerde volgorde: $x_{20}, x_{19}, \ldots, x_1$. Na hoeveel stappen is $x_{20}$ voor het eerst niet 0?
+      antwoord: |-
+        elke stap berekent $x_n$ vóór $x_{n-1}$, dus met de oude $x_{n-1}$: weer pas na $20$ stappen, zoals bij Jacobi
+      nakijken: {getal: 20}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat klopt in de volgorde $x_1, x_2, \ldots$ Nu bereken je $x_{20}$ als eerste, en dan is $x_{19}$ nog 0.
+      sectie: 3
+    - opgave: |-
+        Waar of niet waar: \textit{in de omgekeerde volgorde convergeert Gauss-Seidel hier niet.}
+      antwoord: |-
+        niet waar: $3 > 1 + 1$, dus het stelsel is strikt diagonaal dominant, en dat blijft zo als je de onbekenden en hun vergelijkingen in een andere volgorde neemt
+      nakijken: {waar: false}
+      sectie: 4
 
 - id: b3-denk
   soort: bundel
