@@ -30,18 +30,20 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (21 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags` (in Gemengd `hoofdstukken`), en 388 van de 411 deelvragen hebben `nakijken`. Open blijven de bewijzen en de uitleg. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (21 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags` (in Gemengd `hoofdstukken`), en 646 van de 676 deelvragen hebben `nakijken`. Open blijven de bewijzen en de uitleg. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
 | Bestand | Aantal | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
-| `01-discrete-processen.yaml` | 92 | 46/38/8 | 16 |
-| `02-continue-processen.yaml` | 96 | 49/40/7 | 16 |
-| `03-eerste-orde.yaml` | 87 | 39/41/7 | 12 |
-| `04-tweede-orde.yaml` | 89 | 46/36/7 | 18 |
+| `01-discrete-processen.yaml` | 156 | 68/68/20 | 18 |
+| `02-continue-processen.yaml` | 165 | 72/73/20 | 16 |
+| `03-eerste-orde.yaml` | 153 | 60/72/21 | 16 |
+| `04-tweede-orde.yaml` | 155 | 67/68/20 | 22 |
 | `gemengd.yaml` | 47 | 25/19/3 | 9 |
-| **Totaal** | **411** | **205/174/32** | |
+| **Totaal** | **676** | **292/300/84** | |
 
 - **Soorten:** termen en expliciete voorschriften van recursievergelijkingen (door elkaar, met de letter $n$), evenwicht en stabiliteit (meerkeuze), spinnenwebdiagrammen lezen, differentievergelijkingen, oplossingen controleren, beginwaardeproblemen door elkaar (primitieve, exponentieel, naar een evenwicht, scheiden, integrerende factor, tweede orde met reële, dubbele en complexe wortels, niet-homogeen), halveringstijd en verdubbelingstijd, opstellen (meerkeuze), richtingsvelden en grafieken koppelen aan een vergelijking, de methode van Euler, logistische groei, constante en singuliere oplossingen, mengvaten, de karakteristieke vergelijking, particuliere oplossingen, de vorm van de algemene oplossing en de soort demping (meerkeuze), parameters, contexten met eenheden (afkoeling, verval, parachutist, slib, vis, zonnepanelen, gist, CO$_2$ in een klaslokaal, veer, boei, deurdranger, meetnaald, rente, vijver), klassieke fouten, waar of niet waar en denkopgaven. Gemengd koppelt discreet en continu (Euler als recursievergelijking, jaarlijkse en continue rente, hetzelfde proces in beide modellen) en laat de methode kiezen.
+- **Extra oefeningen (29 dec 2026):** 15 per hoofdstuk (60 in totaal, 265 deelvragen), voor de oefeningendatabank; de cijfers hierboven tellen ze mee. Overal meerkeuze, figuren om af te lezen, altijd/soms/nooit, een foute stap die je zoekt en `fouten` met een uitleg (244). In hoofdstuk 1: terugrekenen naar de beginwaarde, de volgorde van de stappen, een grafiek of tabel van een rij, twee processen vergelijken, een regel die verandert. In hoofdstuk 2: een halveringstijd of $k$ aflezen, de eenheid van $k$, $y'$ als functie van $y$, Euler te groot of te klein, een ingreep halverwege. In hoofdstuk 3: aflezen zonder op te lossen, van oplossingen naar de vergelijking, tot waar een oplossing bestaat, krommen met een eigenschap van de raaklijn. In hoofdstuk 4: het gedrag op lange termijn, hoe vaak de oplossing nul is, twee waarden van $y$ in plaats van $y(0)$ en $y'(0)$, het effect van $m$, $k$ en $c$ op de demping. Nieuwe contexten: klei, zand op een strand, spelotheken, Spaanse woorden, een voederplank, een luchtbed, ganzen, pijnstillers, aquaria, een sloep, een wafelijzer, ijs op een kanaal, een bruisbal, een kegelvormige filter, een hangbrug, een elektrische kring, een trampoline (alle gegevens verzonnen). *Nagerekend* en *Overlap* hieronder gaan over de eerste versie; de extra oefeningen zijn apart nagerekend en vergeleken.
+- **Lengte en niveau:** met de extra oefeningen heeft elk hoofdstuk meer deelvragen (153 tot 165) dan de richtlijn van 60 tot 100, en is 12 % niveau 3.
 - **Nagerekend met een script** (scratchpad, niet in de repo): elke oplossing met SymPy ingevuld in de vergelijking en de beginvoorwaarden, elke recursievergelijking exact doorgerekend en vergeleken met het voorschrift, de tabellen van Euler met exacte breuken, alle afgeronde getallen en waar/niet waar met een controle, en elk `nakijken` tegen het antwoord met de functies van `Opmaak/controleer-bank.py` (1741 controles).
 - **Overlap met het boek:** gecontroleerd met een script op formules (hoofdstukken en `oefeningen/*.yaml`); vergelijkingen die er toch in stonden, zijn vervangen. Wat overblijft, is notatie en algemene vormen ($t_n = a\,t_{n-1} + b$, $y' = k\,(y - A)$, de drie vormen van de algemene oplossing).
 - **Onzeker:** de halveringstijd van technetium-99m (6 uur) komt uit het geheugen; de constanten van de gist, de zonnebloem, het CO$_2$ in het klaslokaal, de deurdranger en de meetnaald zijn bedacht.
