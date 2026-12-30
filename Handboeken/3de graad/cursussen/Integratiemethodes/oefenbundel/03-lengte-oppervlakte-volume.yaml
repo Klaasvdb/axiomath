@@ -132,6 +132,52 @@
         $\ig_0^{2\pi} \sqrt{9\sin^2 t + \cos^2 t}\dt \approx 13{,}36$
       nakijken: {getal: 13.36, tol: 0.01}
 
+- id: b3-breuk
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Booglengte met een parameter
+  sectie: 1
+  tags: [booglengte, parametervoorstelling, snelheid, t-formules]
+  opgave: |-
+    Een punt beweegt volgens $x = \dfrac{1 - u^2}{1 + u^2}$, $y = \dfrac{2u}{1 + u^2}$, met $u \geqslant 0$ de tijd.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat het punt over de eenheidscirkel loopt. Waar is het als $u = 0$, en waar als $u = 1$?
+      antwoord: |-
+        $(1 - u^2)^2 + (2u)^2 = (1 + u^2)^2$; in $(1, 0)$ en in $(0, 1)$
+    - opgave: |-
+        Bereken de snelheid in functie van $u$, en vereenvoudig.
+      antwoord: |-
+        $x' = \dfrac{-4u}{(1 + u^2)^2}$ en $y' = \dfrac{2(1 - u^2)}{(1 + u^2)^2}$, dus de snelheid is $\dfrac{2}{1 + u^2}$
+      nakijken: {uitdr: 2/(1 + u^2), letter: u}
+      fouten:
+        - antwoord: 4/(1 + u^2)^2
+          uitleg: |-
+            Dat is $x'^2 + y'^2$. Trek nog de wortel.
+        - antwoord: 2/(1 + u^2)^2
+          uitleg: |-
+            In de teller staat onder de wortel $4(1 + u^2)^2$: vereenvoudig met de noemer.
+    - opgave: |-
+        Bereken de lengte van de baan voor $u \in [0, 1]$. Rond af op 0,01. Klopt dat met de meetkunde?
+      antwoord: |-
+        $\grens{2\bgtan u}{0}{1} = \tfrac{\pi}{2} \approx 1{,}57$: een kwart van de eenheidscirkel
+      nakijken: {getal: 1.57, tol: 0.01}
+      fouten:
+        - antwoord: 1.41
+          uitleg: |-
+            Dat is de koorde van $(1, 0)$ naar $(0, 1)$. De boog is langer.
+    - opgave: |-
+        Hoe lang is de hele baan, voor $u \in [0, +\infty[$? Rond af op 0,01.
+      antwoord: |-
+        $\ig_0^{+\infty} \dfrac{2}{1 + u^2}\du = \pi \approx 3{,}14$: de bovenste halve cirkel, zonder $(-1, 0)$
+      nakijken: {getal: 3.14, tol: 0.01}
+      fouten:
+        - antwoord: 6.28
+          uitleg: |-
+            Voor $u \geqslant 0$ is $y \geqslant 0$: het punt blijft op de bovenste helft.
+
 - id: b3-lpool2
   soort: bundel
   niveau: 2
@@ -201,6 +247,78 @@
       antwoord: |-
         $2\pi$
       nakijken: {getal: 6.2832, tol: 0.01}
+
+- id: b3-rand
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Oppervlakte met een parameter
+  sectie: 2
+  tags: [oppervlakte, parametervoorstelling, grafiek, "fout: teken"]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.72cm,y=.72cm,font=\scriptsize]
+        \fill[accent!30] (1,1) -- (1,4) -- (5,3) -- (5,1) -- cycle;
+        \rooster{0}{1}{6}{0}{1}{5}
+        \draw[accent,thick] (1,1) -- (1,4) -- (5,3) -- (5,1) -- cycle;
+        \draw[accent,very thick,->] (1,1) -- (1,2.7);
+        \draw[accent,very thick,->] (1,4) -- (3.2,3.45);
+        \draw[accent,very thick,->] (5,3) -- (5,1.8);
+        \draw[accent,very thick,->] (5,1) -- (2.8,1);
+        \stip[below left]{1}{1}{$A$}
+        \stip[above left]{1}{4}{$B$}
+        \stip[above right]{5}{3}{$C$}
+        \stip[below right]{5}{1}{$D$}
+      \end{tikzpicture}
+  opgave: |-
+    Een punt loopt één keer rond over de vierhoek $ABCD$, in de zin van de pijlen, zonder ooit terug te keren. Op elke zijde is $x = x(t)$, $y = y(t)$. Je kunt $\int y(t)\,x'(t)\dt$ over een zijde bepalen zonder die functies te kennen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is de integraal over de zijde van $A$ naar $B$?
+      antwoord: |-
+        $0$, want $x$ verandert niet, dus $x'(t) = 0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is de lengte van de zijde. Hier is $x'(t) = 0$.
+    - opgave: |-
+        Hoeveel is de integraal over de zijde van $B$ naar $C$?
+      antwoord: |-
+        $x$ stijgt: de oppervlakte tussen $[BC]$ en de $x$-as is $\tfrac{4 + 3}{2} \cdot 4 = 14$
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Dat is de oppervlakte van de vierhoek. De formule rekent tot aan de $x$-as.
+    - opgave: |-
+        Hoeveel is de integraal over de zijde van $D$ naar $A$?
+      antwoord: |-
+        $x$ daalt: min de oppervlakte onder $[DA]$, dus $-4$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Van $D$ naar $A$ daalt $x$, dus $x'(t) < 0$.
+    - opgave: |-
+        Tel de vier integralen op. Wat stelt de som voor?
+      antwoord: |-
+        $0 + 14 + 0 - 4 = 10$, de oppervlakte van de vierhoek
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Het stuk onder $[DA]$ telt negatief: $14 - 4$.
+    - opgave: |-
+        Het punt loopt nu in de andere zin rond. Welke som krijg je dan?
+      antwoord: |-
+        elke integraal wisselt van teken: $-10$
+      nakijken: {getal: -10}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Waar $x$ eerst steeg, daalt $x$ nu, en omgekeerd.
 
 - id: b3-apool1
   soort: bundel
@@ -419,6 +537,70 @@
       antwoord: |-
         $f^2 + (ff')^2 = 2x + 1$: \ $\tfrac{52\pi}{3} \approx 54{,}5$
 
+- id: b3-verkeer
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Manteloppervlakte
+  sectie: 3
+  tags: [manteloppervlakte, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.072cm,y=.072cm,font=\scriptsize]
+        \lichaam{0}{66}{3+\x/6}
+        \fill[fel!60] (12,5) -- (24,7) -- (24,-7) -- (12,-5) -- cycle;
+        \draw[accent,thick] (0,3) -- (66,14) (0,-3) -- (66,-14);
+        \draw[->,lijngrijs] (-4,0) -- (76,0) node[right,text=black] {$x$};
+        \draw[lijngrijs] (12,-5) -- (12,-17) (24,-7) -- (24,-17) (0,-3) -- (0,-17) (66,-14) -- (66,-17);
+        \node[below] at (0,-17) {0};
+        \node[below] at (12,-17) {12};
+        \node[below] at (24,-17) {24};
+        \node[below] at (66,-17) {66};
+      \end{tikzpicture}
+  opgave: |-
+    Een verkeerskegel is een afgeknotte kegel van 66~cm hoog. De straal is bovenaan 3~cm en onderaan 14~cm. In de figuur ligt de kegel plat: de as is de $x$-as, met $x = 0$ bovenaan. Hij krijgt een weerkaatsende band van $x = 12$ tot $x = 24$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De mantel ontstaat door een rechte $y = f(x)$ te wentelen. Bepaal $f(x)$.
+      antwoord: |-
+        $f(x) = 3 + \tfrac{11}{66}x = 3 + \tfrac x6$
+      nakijken: {uitdr: 3 + x/6}
+      fouten:
+        - antwoord: x/6
+          uitleg: |-
+            Bovenaan, bij $x = 0$, is de straal 3 en niet 0.
+        - antwoord: 3 + 14*x/66
+          uitleg: |-
+            De straal groeit van 3 tot 14, dus met 11 over 66~cm.
+    - opgave: |-
+        Bereken de manteloppervlakte van de hele kegel. Rond af op 1~cm\textsuperscript{2}.
+      antwoord: |-
+        $2\pi\ig_0^{66} \bigl(3 + \tfrac x6\bigr)\tfrac{\sqrt{37}}{6}\dx = 187\sqrt{37}\,\pi \approx 3573$~cm\textsuperscript{2}
+      nakijken: {getal: 3573, tol: 1.0}
+      fouten:
+        - antwoord: 3525
+          uitleg: |-
+            De factor $\sqrt{1 + f'(x)^2}$ ontbreekt: de wand staat schuin.
+    - opgave: |-
+        Hoeveel cm\textsuperscript{2} weerkaatsend materiaal vraagt de band? Rond af op 1~cm\textsuperscript{2}.
+      antwoord: |-
+        $\pi(5 + 7) \cdot 2\sqrt{37} = 24\sqrt{37}\,\pi \approx 459$~cm\textsuperscript{2}
+      nakijken: {getal: 459, tol: 1.0}
+      fouten:
+        - antwoord: 452
+          uitleg: |-
+            Je rekende met 12~cm als breedte. Langs de schuine wand is de band $2\sqrt{37} \approx 12{,}17$~cm breed.
+    - opgave: |-
+        Een tweede band, lager op de kegel, is langs de as ook 12~cm hoog, maar vraagt precies twee keer zoveel materiaal. Bij welke $x$ begint hij?
+      antwoord: |-
+        de som van de stralen moet 24 zijn: $f(x) + f(x + 12) = 8 + \tfrac x3 = 24$, dus $x = 48$
+      nakijken: {getal: 48}
+      fouten:
+        - antwoord: 42
+          uitleg: |-
+            Daar is de straal twee keer zo groot als bij $x = 12$. Reken met de som van de twee stralen van de band.
+
 - id: b3-mantel2
   soort: bundel
   niveau: 2
@@ -501,6 +683,117 @@
       antwoord: |-
         $\tfrac12\ig_{-\pi/10}^{\pi/10} \cos^2 5\theta\dth$
 
+- id: b3-kwartslag
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Integraal opstellen
+  tags: [integraal opstellen, poolcoördinaten, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.3cm,y=.3cm,font=\scriptsize]
+        \begin{scope}
+          \fill[accent!35] plot[domain=180:360,samples=80,variable=\t] ({\t/90*cos(\t)},{\t/90*sin(\t)}) -- (0,0) -- cycle;
+          \poolrooster{5}{1}
+          \poolkromme[thin]{0}{450}{\t/90}
+          \node at (0,-6) {figuur 1};
+        \end{scope}
+        \begin{scope}[shift={(12,0)}]
+          \fill[accent!35] plot[domain=360:450,samples=60,variable=\t] ({\t/90*cos(\t)},{\t/90*sin(\t)}) -- plot[domain=90:0,samples=40,variable=\t] ({\t/90*cos(\t)},{\t/90*sin(\t)}) -- cycle;
+          \poolrooster{5}{1}
+          \poolkromme[thin]{0}{450}{\t/90}
+          \node at (0,-6) {figuur 2};
+        \end{scope}
+        \begin{scope}[shift={(0,-13)}]
+          \poolrooster{5}{1}
+          \poolkromme[thin]{0}{450}{\t/90}
+          \poolkromme[line width=2pt]{180}{360}{\t/90}
+          \node at (0,-6) {figuur 3};
+        \end{scope}
+        \begin{scope}[shift={(12,-13)}]
+          \fill[accent!35] plot[domain=0:180,samples=80,variable=\t] ({\t/90*cos(\t)},{\t/90*sin(\t)}) -- (0,0) -- cycle;
+          \poolrooster{5}{1}
+          \poolkromme[thin]{0}{450}{\t/90}
+          \node at (0,-6) {figuur 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De spiraal $r = \dfrac{2\theta}{\pi}$ komt bij elke kwartslag 1 verder van de pool. Ze is getekend voor $\theta \in \bigl[0, \tfrac{5\pi}{2}\bigr]$. Welke integraal geeft de oppervlakte van het gekleurde gebied, of de lengte van het dikke stuk? Eén keuze blijft over.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        figuur 1: de oppervlakte
+      antwoord: |-
+        (B): onder de poolas, waar $r$ van 2 naar 4 gaat
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\tfrac12\int_0^{\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{\pi}^{2\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth - \tfrac12\int_0^{\pi/2} r^2\dth$
+            - |-
+              $\int_{\pi}^{2\pi} \sqrt{r^2 + r'^2}\dth$
+    - opgave: |-
+        figuur 2: de oppervlakte
+      antwoord: |-
+        (D): het verschil van de tweede en de eerste winding, in het eerste kwadrant
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $\tfrac12\int_0^{\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{\pi}^{2\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth - \tfrac12\int_0^{\pi/2} r^2\dth$
+            - |-
+              $\int_{\pi}^{2\pi} \sqrt{r^2 + r'^2}\dth$
+    - opgave: |-
+        figuur 3: de lengte
+      antwoord: |-
+        (E): een lengte, zonder $\tfrac12$ en met de wortel
+      nakijken:
+        keuze:
+          juist: 4
+          opties:
+            - |-
+              $\tfrac12\int_0^{\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{\pi}^{2\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth - \tfrac12\int_0^{\pi/2} r^2\dth$
+            - |-
+              $\int_{\pi}^{2\pi} \sqrt{r^2 + r'^2}\dth$
+    - opgave: |-
+        figuur 4: de oppervlakte
+      antwoord: |-
+        (A): boven de poolas, op de eerste halve toer
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\tfrac12\int_0^{\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{\pi}^{2\pi} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth$
+            - |-
+              $\tfrac12\int_{2\pi}^{5\pi/2} r^2\dth - \tfrac12\int_0^{\pi/2} r^2\dth$
+            - |-
+              $\int_{\pi}^{2\pi} \sqrt{r^2 + r'^2}\dth$
+
 - id: b3-doorlopen
   soort: bundel
   niveau: 1
@@ -536,6 +829,81 @@
         $x = \cos t$, $y = \sin^2 t$
       antwoord: |-
         $[0, \pi]$: daarna gaat het punt terug over hetzelfde stuk parabool
+
+- id: b3-vierblad
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Eén keer doorlopen
+  sectie: 2
+  tags: [oppervlakte, poolcoördinaten, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize]
+        \fill[accent!30] plot[domain=-60:60,samples=90,variable=\t] ({(1+2*cos(2*\t))*cos(\t)},{(1+2*cos(2*\t))*sin(\t)}) -- cycle;
+        \roosterleeg{-3}{1}{3}{-2}{1}{2}
+        \poolkromme{0}{360}{1+2*cos(2*\t)}
+        \foreach \t in {-2,-1,1,2} \node[below,inner sep=1.5pt] at (\t,0) {$\t$};
+        \node[below left,inner sep=1.5pt] at (-3,0) {$-3$};
+        \node[below right,inner sep=1.5pt] at (3,0) {3};
+        \node[above left,inner sep=1.5pt] at (-.08,1) {1};
+        \node[below left,inner sep=1.5pt] at (-.08,-1) {$-1$};
+      \end{tikzpicture}
+  opgave: |-
+    De kromme $r = 1 + 2\cos 2\theta$ heeft twee grote en twee kleine bladen. Voor $\theta \in [0, 2\pi]$ wordt ze één keer doorlopen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke twee hoeken $\theta \in [0, \pi]$ is $r = 0$? Online geef je ze in radialen, de kleinste eerst, afgerond op 0,01.
+      antwoord: |-
+        $\cos 2\theta = -\tfrac12$, dus $\theta = \tfrac{\pi}{3} \approx 1{,}05$ en $\theta = \tfrac{2\pi}{3} \approx 2{,}09$
+      nakijken: {getallen: [1.05, 2.09], tol: 0.01}
+      fouten:
+        - antwoord: [2.09, 4.19]
+          uitleg: |-
+            Dat zijn de waarden van $2\theta$. Deel nog door 2.
+    - opgave: |-
+        Welk blad hoort bij het interval tussen die twee hoeken? Let op het teken van $r$.
+      antwoord: |-
+        (D): $r < 0$, dus elk punt ligt in de tegengestelde richting. Bij $\theta = \tfrac{\pi}{2}$ is $r = -1$: het punt $(0, -1)$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              het grote blad rechts
+            - |-
+              het grote blad links
+            - |-
+              het kleine blad boven
+            - |-
+              het kleine blad onder
+    - opgave: |-
+        Bereken de oppervlakte van het gekleurde blad. Rond af op 0,01.
+      antwoord: |-
+        $\tfrac12\ig_{-\pi/3}^{\pi/3} (1 + 2\cos 2\theta)^2\dth = \pi + \tfrac{3\sqrt3}{4} \approx 4{,}44$
+      nakijken: {getal: 4.44, tol: 0.01}
+      fouten:
+        - antwoord: 2.22
+          uitleg: |-
+            Voor $\theta \in \bigl[0, \tfrac{\pi}{3}\bigr]$ heb je maar de helft van het blad.
+        - antwoord: 8.88
+          uitleg: |-
+            De factor $\tfrac12$ ontbreekt.
+    - opgave: |-
+        Waar of niet waar? $\tfrac12\ig_0^{2\pi} r^2\dth$ is de oppervlakte van de vier bladen samen, ook al is $r$ soms negatief.
+      antwoord: |-
+        waar: $r^2$ verandert niet als $r$ van teken wisselt, en de bladen overlappen niet. De uitkomst is $3\pi$
+      nakijken: {waar: true}
+    - opgave: |-
+        Bepaal nu de oppervlakte van één klein blad. Rond af op 0,01.
+      antwoord: |-
+        $\tfrac12\Bigl(3\pi - 2\bigl(\pi + \tfrac{3\sqrt3}{4}\bigr)\Bigr) = \tfrac{\pi}{2} - \tfrac{3\sqrt3}{4} \approx 0{,}27$
+      nakijken: {getal: 0.27, tol: 0.01}
+      fouten:
+        - antwoord: 0.54
+          uitleg: |-
+            Dat zijn de twee kleine bladen samen.
 
 - id: b3-herken
   soort: bundel
@@ -573,6 +941,77 @@
       antwoord: |-
         $x^2 + y^2 = 2x + 2y$: de cirkel met middelpunt $(1, 1)$ en straal $\sqrt2$
 
+- id: b3-genoeg
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Genoeg gegevens?
+  tags: [inzicht, booglengte, oppervlakte, manteloppervlakte]
+  opgave: |-
+    Kun je het gevraagde berekenen met alleen deze gegevens? Bereken het als dat kan, en geef anders een voorbeeld dat toont waarom het niet kan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een punt beweegt 8~s lang met een constante snelheid van 3~m/s over een onbekende kromme. Welke weg legt het af?
+      antwoord: |-
+        (A): $\ig_0^8 3\dt = 24$~m, voor elke kromme
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              dat kan
+            - |-
+              dat kan niet
+    - opgave: |-
+        Een kromme in poolcoördinaten wordt één keer doorlopen voor $\theta \in [0, 2\pi]$. Je kent alleen $r^2 = 5 + 3\sin\theta$. Welke oppervlakte ligt er binnen de kromme?
+      antwoord: |-
+        (A): de formule gebruikt alleen $r^2$, dus $\tfrac12\ig_0^{2\pi} (5 + 3\sin\theta)\dth = 5\pi$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              dat kan
+            - |-
+              dat kan niet
+    - opgave: |-
+        De oppervlakte binnen een gesloten kromme is $\pi$. Hoe lang is de kromme?
+      antwoord: |-
+        (B): een cirkel met straal 1 heeft lengte $2\pi$, maar een ellips met halve assen 10 en $\tfrac1{10}$ heeft ook oppervlakte $\pi$ en is langer dan 40
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              dat kan
+            - |-
+              dat kan niet
+    - opgave: |-
+        Een kromme gaat van $(0, 0)$ naar $(4, 3)$. Hoe lang is ze?
+      antwoord: |-
+        (B): je weet alleen dat ze minstens 5 lang is, zoals het lijnstuk. Elke omweg is langer
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              dat kan
+            - |-
+              dat kan niet
+    - opgave: |-
+        Twee evenwijdige vlakken op 3~cm van elkaar snijden allebei een bol met straal 10~cm. Welke oppervlakte heeft het stuk van de bol ertussen?
+      antwoord: |-
+        (A): $2\pi rh = 60\pi$~cm\textsuperscript{2}, waar je ook snijdt
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              dat kan
+            - |-
+              dat kan niet
+
 - id: b3-snelheid
   soort: bundel
   niveau: 1
@@ -596,6 +1035,116 @@
         $x = t\cos t$, $y = t\sin t$ \ voor $t \in [0, 2\pi]$
       antwoord: |-
         snelheid $\sqrt{1 + t^2}$; weg $\pi\sqrt{1 + 4\pi^2} + \tfrac12\ln\bigl(2\pi + \sqrt{1 + 4\pi^2}\bigr) \approx 21{,}3$~m
+
+- id: b3-bodem
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Snelheid en afgelegde weg
+  sectie: 1
+  tags: [booglengte, snelheid, schatten, tabel, context]
+  figuur:
+    code: |-
+      \begin{tabular}[t]{@{}ccc@{}}
+      \toprule
+      $t$ (s) & $x$ (m) & $y$ (m) \\
+      \midrule
+      0 & 0 & 0 \\
+      30 & 60 & 80 \\
+      60 & 140 & 140 \\
+      90 & 260 & 190 \\
+      120 & 400 & 190 \\
+      \bottomrule
+      \end{tabular}
+  opgave: |-
+    Een onbemand bootje brengt de bodem van een meer in kaart. Elke 30~s bewaart het zijn plaats $(x, y)$. Je kent dus alleen vijf punten van de baan, geen functies $x(t)$ en $y(t)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schat de lengte van de baan met de gebroken lijn door de vijf punten.
+      antwoord: |-
+        $100 + 100 + 130 + 140 = 470$~m
+      nakijken: {getal: 470, eenheid: m}
+      fouten:
+        - antwoord: 443
+          uitleg: |-
+            Dat is de afstand in rechte lijn van het eerste naar het laatste punt.
+        - antwoord: 590
+          uitleg: |-
+            Je telde $\Delta x$ en $\Delta y$ op. Gebruik Pythagoras op elk stuk.
+    - opgave: |-
+        Hoe groot is de gemiddelde snelheid volgens die schatting? Rond af op 0,1~m/s.
+      antwoord: |-
+        $\tfrac{470}{120} \approx 3{,}9$~m/s
+      nakijken: {getal: 3.9, tol: 0.05, eenheid: m/s}
+      fouten:
+        - antwoord: 3.7
+          uitleg: |-
+            Deel de lengte van de baan door de tijd, niet de afstand in rechte lijn.
+    - opgave: |-
+        Schat opnieuw, nu alleen met de punten op $t = 0$, $60$ en $120$. Rond af op 1~m.
+      antwoord: |-
+        $\sqrt{140^2 + 140^2} + \sqrt{260^2 + 50^2} \approx 463$~m
+      nakijken: {getal: 463, tol: 1.0, eenheid: m}
+    - opgave: |-
+        Wat weet je zeker over de echte lengte $L$ van de baan, in meter?
+      antwoord: |-
+        (C): elk stuk van de baan is minstens zo lang als zijn koorde. Meer punten geven een betere, grotere schatting
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $L \leqslant 463$
+            - |-
+              $463 \leqslant L < 470$
+            - |-
+              $L \geqslant 470$
+
+- id: b3-rek
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Schaal en uitrekking
+  tags: [booglengte, oppervlakte, volume, manteloppervlakte, schaal, inzicht]
+  opgave: |-
+    Een kromme $x = x(t)$, $y = y(t)$ heeft $x'(t) > 0$ en $y(t) \geqslant 0$. Ze is 10 lang, de oppervlakte tussen de kromme en de $x$-as is 24, en als ze om de $x$-as wentelt, is het volume $96\pi$. De functies zelf ken je niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Vervang $x(t)$ door $3x(t)$ én $y(t)$ door $3y(t)$. Hoeveel keer zo groot worden de lengte, de oppervlakte, het volume en de manteloppervlakte? Antwoord in die volgorde.
+      antwoord: |-
+        $3$, $9$, $27$ en $9$ keer
+      nakijken: {getallen: [3, 9, 27, 9]}
+      fouten:
+        - antwoord: [3, 9, 27, 27]
+          uitleg: |-
+            Een manteloppervlakte is een oppervlakte: de straal en de booglengte worden elk 3 keer zo groot.
+        - antwoord: [3, 3, 3, 3]
+          uitleg: |-
+            In $y(t)\,x'(t)$ staan twee factoren die elk 3 keer zo groot worden.
+    - opgave: |-
+        Vervang alleen $x(t)$ door $3x(t)$. Bereken de nieuwe oppervlakte en het nieuwe volume. Online geef je bij het volume $k\pi$ alleen $k$.
+      antwoord: |-
+        $x'(t)$ wordt 3 keer zo groot: oppervlakte $72$ en volume $288\pi$
+      nakijken: {getallen: [72, 288]}
+      fouten:
+        - antwoord: [72, 864]
+          uitleg: |-
+            In $\pi\int y^2x'\dt$ staat alleen $y$ in het kwadraat, en $y$ verandert niet.
+    - opgave: |-
+        Vervang alleen $y(t)$ door $3y(t)$. Bereken weer de oppervlakte en het volume, en antwoord zoals bij b.
+      antwoord: |-
+        oppervlakte $72$, en $y^2$ wordt 9 keer zo groot: volume $864\pi$
+      nakijken: {getallen: [72, 864]}
+      fouten:
+        - antwoord: [72, 288]
+          uitleg: |-
+            De straal van elke schijf wordt 3 keer zo groot, dus haar oppervlakte 9 keer.
+    - opgave: |-
+        Bij b kun je de nieuwe lengte $L$ niet berekenen. Waarom niet? Toon wel aan dat $L$ minstens 10 en hoogstens 30 is.
+      antwoord: |-
+        $L = \ig \sqrt{9x'^2 + y'^2}\dt$: de 3 komt niet voor de wortel, want horizontale stukken worden 3 keer zo lang en steile stukken bijna niet langer. $x'^2 + y'^2 \leqslant 9x'^2 + y'^2 \leqslant 9(x'^2 + y'^2)$; trek de wortel en integreer
 
 - id: b3-bal
   soort: bundel
@@ -696,6 +1245,135 @@
   antwoord: |-
     $\pi\ig_0^2 \bigl(4 + 2\sin(\pi t)\bigr)^2 \cdot 10\dt = 360\pi \approx 1131$~cm\textsuperscript{3}
 
+- id: b3-nok
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [oppervlakte, booglengte, poolcoördinaten, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.62cm,y=.62cm,font=\scriptsize]
+        \fill[accent!25] plot[domain=0:180,samples=90,variable=\t] ({(2+sin(\t)^2)*cos(\t)},{(2+sin(\t)^2)*sin(\t)}) arc[start angle=180,end angle=360,radius=2] -- cycle;
+        \draw[lijngrijs,dashed] (2,0) arc[start angle=0,end angle=180,radius=2];
+        \poolkromme{0}{180}{2+sin(\t)^2}
+        \draw[accent,thick] (-2,0) arc[start angle=180,end angle=360,radius=2];
+        \draw[grijs] (0,0) -- (2,0) node[midway,below,text=black] {2};
+        \fill (0,0) circle (1.6pt) node[left] {$O$};
+        \draw[thick,fill=black!12] (0,3) -- (.18,3.35) -- (.18,5) -- (-.18,5) -- (-.18,3.35) -- cycle;
+        \draw[<->,grijs] (.7,3.5) -- (.7,4.8);
+        \node[left] at (-.25,4.3) {stang};
+      \end{tikzpicture}
+  opgave: |-
+    Een nokschijf draait rond een as door de pool $O$. Recht boven $O$ rust een stang op de rand: zo wordt draaien omgezet in op en neer gaan. De rand is $r = 2 + \sin^2\theta$ voor $\theta \in [0, \pi]$ en $r = 2$ voor $\theta \in [\pi, 2\pi]$, in cm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel cm gaat de stang omhoog, van haar laagste naar haar hoogste stand?
+      antwoord: |-
+        $r$ gaat van 2 tot 3: $1$~cm
+      nakijken: {getal: 1, eenheid: cm}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is de grootste afstand tot de as. Trek de kleinste ervan af.
+    - opgave: |-
+        Bereken de oppervlakte van de schijf. Rond af op 0,01~cm\textsuperscript{2}.
+      antwoord: |-
+        $\tfrac12\ig_0^{\pi} (4 + 4\sin^2\theta + \sin^4\theta)\dth + 2\pi = \tfrac{51\pi}{16} + 2\pi = \tfrac{83\pi}{16} \approx 16{,}30$~cm\textsuperscript{2}
+      nakijken: {getal: 16.3, tol: 0.01}
+      fouten:
+        - antwoord: 10.01
+          uitleg: |-
+            Dat is alleen de bovenste helft. Tel de halve cirkelschijf eronder erbij.
+        - antwoord: 32.59
+          uitleg: |-
+            De factor $\tfrac12$ ontbreekt.
+    - opgave: |-
+        De schijf is 0,8~cm dik, uit staal van 7,8~g/cm\textsuperscript{3}. Hoeveel weegt ze? Rond af op 1~g.
+      antwoord: |-
+        $\tfrac{83\pi}{16} \cdot 0{,}8 \cdot 7{,}8 \approx 102$~g
+      nakijken: {getal: 102, tol: 1.0, eenheid: g}
+      fouten:
+        - antwoord: 127
+          uitleg: |-
+            Vermenigvuldig ook met de dikte, 0,8~cm.
+    - opgave: |-
+        Hoe lang is de rand van de schijf? Gebruik het rekentoestel en rond af op 0,01~cm.
+      antwoord: |-
+        $r' = 2\sin\theta\cos\theta = \sin 2\theta$: \ $\ig_0^{\pi} \sqrt{(2 + \sin^2\theta)^2 + \sin^2 2\theta}\dth + 2\pi \approx 14{,}45$~cm
+      nakijken: {getal: 14.45, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 14.14
+          uitleg: |-
+            De term $r'^2$ onder de wortel ontbreekt.
+        - antwoord: 8.16
+          uitleg: |-
+            Dat is alleen de bovenste helft. Tel de halve cirkel erbij.
+
+- id: b3-ei
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [volume, manteloppervlakte, parametervoorstelling, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.72cm,y=.72cm,font=\scriptsize]
+        \fill[accent!22] plot[domain=0:360,samples=120,variable=\t] ({2.8*cos(\t)},{(2.1+.3*cos(\t))*sin(\t)}) -- cycle;
+        \draw[->,lijngrijs] (-3.4,0) -- (3.6,0) node[right,text=black] {$x$};
+        \draw[->,lijngrijs] (0,-2.4) -- (0,2.9) node[above,text=black] {$y$};
+        \pkromme[very thick]{0}{180}{2.8*cos(\t)}{(2.1+.3*cos(\t))*sin(\t)}
+        \pkromme[thin]{180}{360}{2.8*cos(\t)}{(2.1+.3*cos(\t))*sin(\t)}
+        \draw[accent,dashed] (1.4,0) ellipse (.3 and 1.949);
+        \node[below right] at (2.75,0) {$t = 0$};
+        \node[below left] at (-2.75,0) {$t = \pi$};
+      \end{tikzpicture}
+  opgave: |-
+    Een kippenei heeft ongeveer de vorm van de kromme $x = 2{,}8\cos t$, $y = (2{,}1 + 0{,}3\cos t)\sin t$, met $t \in [0, \pi]$, gewenteld om de $x$-as (in cm).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang is het ei, langs de $x$-as gemeten?
+      antwoord: |-
+        van $x = -2{,}8$ tot $x = 2{,}8$: $5{,}6$~cm
+      nakijken: {getal: 5.6, eenheid: cm}
+      fouten:
+        - antwoord: 2.8
+          uitleg: |-
+            Dat is de helft: $x$ loopt van $-2{,}8$ tot $2{,}8$.
+    - opgave: |-
+        Bereken het volume. Rond af op 0,1~cm\textsuperscript{3}. Tip: stel $u = \cos t$.
+      antwoord: |-
+        $x$ daalt, dus $\pi\ig_0^{\pi} y^2 \cdot 2{,}8\sin t\dt = 2{,}8\pi\ig_{-1}^{1} (2{,}1 + 0{,}3u)^2(1 - u^2)\du \approx 51{,}9$~cm\textsuperscript{3}
+      nakijken: {getal: 51.9, tol: 0.1}
+      fouten:
+        - antwoord: 16.5
+          uitleg: |-
+            De factor $\pi$ ontbreekt.
+        - antwoord: -51.9
+          uitleg: |-
+            Als $t$ stijgt, daalt $x$. Keer de grenzen om.
+    - opgave: |-
+        Met een parameter is de manteloppervlakte $2\pi\ig y\,\sqrt{x'^2 + y'^2}\dt$. Bereken ze met het rekentoestel. Rond af op 0,1~cm\textsuperscript{2}.
+      antwoord: |-
+        met $x' = -2{,}8\sin t$ en $y' = 2{,}1\cos t + 0{,}3\cos 2t$: ongeveer $68{,}3$~cm\textsuperscript{2}
+      nakijken: {getal: 68.3, tol: 0.1}
+      fouten:
+        - antwoord: 34.2
+          uitleg: |-
+            Een punt op hoogte $y$ legt een cirkel met omtrek $2\pi y$ af, niet $\pi y$.
+    - opgave: |-
+        De schaal is 0,33~mm dik, en 1~cm\textsuperscript{3} schaal weegt 2,3~g. Hoeveel weegt de schaal ongeveer? Rond af op 0,1~g.
+      antwoord: |-
+        $68{,}3 \cdot 0{,}033 \cdot 2{,}3 \approx 5{,}2$~g
+      nakijken: {getal: 5.2, tol: 0.1, eenheid: g}
+      fouten:
+        - antwoord: 51.8
+          uitleg: |-
+            Reken om naar cm: 0,33~mm is 0,033~cm.
+
 - id: b3-fout
   soort: bundel
   niveau: 2
@@ -726,6 +1404,77 @@
         De lengte van de spiraal $r = \theta$ voor $\theta \in [0, \pi]$ is $\ig_0^{\pi} \theta\dth = \tfrac{\pi^2}{2}$.
       antwoord: |-
         de term $r'^2$ ontbreekt: $\ig_0^{\pi} \sqrt{\theta^2 + 1}\dth \approx 6{,}11$
+
+- id: b3-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken, booglengte, oppervlakte, volume, manteloppervlakte]
+  opgave: |-
+    In elke uitwerking is juist één van de drie genummerde gelijkheden fout. Welke? Geef ook de juiste uitkomst.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De oppervlakte van één blad van $r = 4\sin 5\theta$: \newline
+        $A \stackrel{(1)}{=} \tfrac12\ig_0^{\pi/5} (4\sin 5\theta)^2\dth \stackrel{(2)}{=} 2\ig_0^{\pi/5} \sin^2 5\theta\dth \stackrel{(3)}{=} \tfrac{\pi}{5}$
+      antwoord: |-
+        (B): ook de 4 staat in het kwadraat, dus er komt $8$ voor de integraal. Juist is $\tfrac{4\pi}{5}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+    - opgave: |-
+        De lengte van $r = 4\e^{3\theta/4}$ voor $\theta \in [0, 2]$: \newline
+        $L \stackrel{(1)}{=} \ig_0^2 \sqrt{16\e^{3\theta/2} + 9\e^{3\theta/2}}\dth \stackrel{(2)}{=} \ig_0^2 \bigl(4\e^{3\theta/4} + 3\e^{3\theta/4}\bigr)\dth \stackrel{(3)}{=} \tfrac{28}{3}\bigl(\e^{3/2} - 1\bigr)$
+      antwoord: |-
+        (B): de wortel van een som is niet de som van de wortels. Er staat $\sqrt{25\e^{3\theta/2}} = 5\e^{3\theta/4}$, en juist is $\tfrac{20}{3}\bigl(\e^{3/2} - 1\bigr)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+    - opgave: |-
+        De manteloppervlakte als $y = \sqrt{8x}$ op $[0, 6]$ om de $x$-as wentelt: \newline
+        $S \stackrel{(1)}{=} 2\pi\ig_0^6 \sqrt{8x}\,\sqrt{1 + \tfrac2x}\dx \stackrel{(2)}{=} 2\pi\ig_0^6 \sqrt{8x + 16}\dx \stackrel{(3)}{=} 2\pi\grens{\tfrac23(8x + 16)^{3/2}}{0}{6}$
+      antwoord: |-
+        (C): deel nog door 8, de afgeleide van $8x + 16$. Juist is $\tfrac{\pi}{6}(512 - 64) = \tfrac{224\pi}{3}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
+    - opgave: |-
+        Het volume als $x = t^2$, $y = 3t$ met $t \in [0, 2]$ om de $x$-as wentelt: \newline
+        $V \stackrel{(1)}{=} \pi\ig_0^2 (3t)^2\dt \stackrel{(2)}{=} 9\pi\ig_0^2 t^2\dt \stackrel{(3)}{=} 24\pi$
+      antwoord: |-
+        (A): de factor $x'(t) = 2t$ ontbreekt. Juist is $\pi\ig_0^2 9t^2 \cdot 2t\dt = 72\pi$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              gelijkheid 1
+            - |-
+              gelijkheid 2
+            - |-
+              gelijkheid 3
 
 - id: b3-waar1
   soort: bundel
@@ -788,6 +1537,73 @@
       antwoord: |-
         niet waar: voor $t < 0$ daalt $x$ en is $y < 0$. De kromme gaat twee keer over $[0, 1]$, en het gebied bestaat uit twee stukken met elk oppervlakte $\tfrac25$
       nakijken: {waar: false}
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [altijd soms of nooit, booglengte, oppervlakte, manteloppervlakte]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar. Bij \emph{soms} geef je een voorbeeld waarvoor ze waar is en een waarvoor ze niet waar is. De functie $f$ is overal positief en heeft een continue afgeleide.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een punt loopt van $A$ naar een ander punt $B$. De weg die het aflegt, is gelijk aan de afstand $|AB|$.
+      antwoord: |-
+        (B) soms: wel als het recht van $A$ naar $B$ gaat zonder terug te keren, niet langs een halve cirkel
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Vervang de kromme $r = f(\theta)$ door $r = 2f(\theta)$, op hetzelfde interval. De oppervlakte tussen de pool en de kromme wordt vier keer zo groot.
+      antwoord: |-
+        (A) altijd: $\tfrac12\ig (2f(\theta))^2\dth = 4 \cdot \tfrac12\ig f(\theta)^2\dth$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        De lengte van de kromme $r = f(\theta)$ op $[0, 1]$ is groter dan $\ig_0^1 f(\theta)\dth$.
+      antwoord: |-
+        (B) soms: wel bij $r = 1 + \theta$, want daar is $\sqrt{r^2 + r'^2} > r$. Niet bij de cirkelboog $r = 1$: daar is $r' = 0$ en zijn ze gelijk
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        De grafiek van $f$ op $[0, 1]$ wentelt om de $x$-as. De manteloppervlakte is kleiner dan $2\pi\ig_0^1 f(x)\dx$.
+      antwoord: |-
+        (C) nooit: $\sqrt{1 + f'(x)^2} \geqslant 1$, dus de manteloppervlakte is minstens zo groot
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
 
 - id: b3-formule
   soort: bundel
@@ -859,6 +1675,50 @@
       antwoord: |-
         $\tfrac92 \cdot \Bigl[-\dfrac{1}{3(1 + u^3)}\Bigr]_0^{+\infty} = \tfrac32$
 
+- id: b3-gemhoogte
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [manteloppervlakte, booglengte, parametervoorstelling, denkopgave]
+  opgave: |-
+    Een kromme met lengte $L$ wordt één keer doorlopen voor $t \in [\alpha, \beta]$, met $y(t) \geqslant 0$ en snelheid $v(t) = \sqrt{x'(t)^2 + y'(t)^2}$. Als ze om de $x$-as wentelt, is de manteloppervlakte \mbox{$S = 2\pi\ig_\alpha^\beta y(t)\,v(t)\dt$.} Haar \emph{gemiddelde hoogte} is $h = \dfrac1L\ig_\alpha^\beta y(t)\,v(t)\dt$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $S = 2\pi h \cdot L$. Wat betekent de factor $2\pi h$?
+      antwoord: |-
+        $\ig_\alpha^\beta y(t)\,v(t)\dt = hL$; $2\pi h$ is de weg die een punt op de gemiddelde hoogte aflegt bij één toer
+    - opgave: |-
+        De halve cirkel $x = r\cos t$, $y = r\sin t$ met $t \in [0, \pi]$ geeft een bol, met oppervlakte $4\pi r^2$. Leid daaruit de gemiddelde hoogte van de halve cirkel af, zonder een integraal te berekenen.
+      antwoord: |-
+        $4\pi r^2 = 2\pi h \cdot \pi r$, dus $h = \dfrac{2r}{\pi}$
+      nakijken: {uitdr: 2*r/pi, letter: r}
+      fouten:
+        - antwoord: r/pi
+          uitleg: |-
+            De halve cirkel is $\pi r$ lang, niet $2\pi r$.
+        - antwoord: pi*r/4
+          uitleg: |-
+            Dat is de oppervlakte onder de halve cirkel gedeeld door $2r$: het gemiddelde over de $x$-as, niet langs de boog.
+    - opgave: |-
+        Een vierkant met zijde 2~cm heeft zijn middelpunt 5~cm boven de $x$-as, en mag schuin staan. De rand wentelt om de $x$-as. Verklaar waarom $h = 5$, en bereken de oppervlakte van de ring. Rond af op 0,1~cm\textsuperscript{2}.
+      antwoord: |-
+        bij elk punt van de rand hoort een punt aan de andere kant van het middelpunt, en hun hoogtes zijn gemiddeld 5; $S = 2\pi \cdot 5 \cdot 8 = 80\pi \approx 251{,}3$~cm\textsuperscript{2}
+      nakijken: {getal: 251.3, tol: 0.1}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Vermenigvuldig de lengte met de weg $2\pi h$, niet met $h$.
+        - antwoord: 125.7
+          uitleg: |-
+            De hoogte 5 is de straal van de cirkel, niet de diameter.
+    - opgave: |-
+        Een kromme schuift een afstand $c > 0$ naar boven. Toon aan dat $S$ dan met $2\pi cL$ toeneemt, wat de vorm van de kromme ook is.
+      antwoord: |-
+        $v(t)$ en $L$ veranderen niet, en $\ig (y + c)\,v\dt = \ig y\,v\dt + cL$, dus $h$ wordt $h + c$
+
 - id: b3-parabool
   soort: bundel
   niveau: 3
@@ -879,6 +1739,51 @@
         $\sqrt3 + \tfrac12\ln(2 + \sqrt3) \approx 2{,}391$
       nakijken: {getal: 2.391, tol: 0.005}
 
+- id: b3-rozen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [oppervlakte, booglengte, poolcoördinaten, denkopgave]
+  opgave: |-
+    Neem de roos $r = \cos n\theta$, met $n \geqslant 2$ een natuurlijk getal. Ze heeft $n$ bladen als $n$ oneven is, en $2n$ bladen als $n$ even is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de oppervlakte van één blad, in functie van $n$.
+      antwoord: |-
+        $\tfrac12\ig_{-\pi/(2n)}^{\pi/(2n)} \cos^2 n\theta\dth = \dfrac{\pi}{4n}$
+      nakijken: {uitdr: pi/(4*n), letter: n}
+      fouten:
+        - antwoord: pi/(2*n)
+          uitleg: |-
+            De factor $\tfrac12$ voor de integraal ontbreekt.
+        - antwoord: pi/(8*n)
+          uitleg: |-
+            Voor $\theta$ van 0 tot $\tfrac{\pi}{2n}$ heb je maar een half blad.
+    - opgave: |-
+        Hoe groot is de oppervlakte van alle bladen samen? Geef online eerst het antwoord voor oneven $n$, dan dat voor even $n$, afgerond op 0,01.
+      antwoord: |-
+        $\tfrac{\pi}{4} \approx 0{,}79$ voor oneven $n$ en $\tfrac{\pi}{2} \approx 1{,}57$ voor even $n$: de uitkomst hangt niet af van hoe groot $n$ is
+      nakijken: {getallen: [0.79, 1.57], tol: 0.01}
+      fouten:
+        - antwoord: [0.79, 0.79]
+          uitleg: |-
+            Voor even $n$ zijn er $2n$ bladen.
+    - opgave: |-
+        Toon aan dat de rand van één blad langer is dan 2, maar hoogstens $2 + \tfrac2n$. Gebruik $\sqrt{r^2 + r'^2} \leqslant |r| + |r'|$.
+      antwoord: |-
+        van de pool naar de top is de afstand 1, en terug ook: samen meer dan 2, want de rand is krom. $\ig |r'|\dth = 2$, want $r$ gaat van 0 naar 1 en terug, en $\ig_{-\pi/(2n)}^{\pi/(2n)} \cos n\theta\dth = \tfrac2n$
+    - opgave: |-
+        Neem $n$ even. Vanaf welke $n$ ben je door c zeker dat de hele roos langer is dan 1000? Wat gebeurt er met de lengte en met de oppervlakte als $n \to +\infty$?
+      antwoord: |-
+        $2n$ bladen, elk langer dan 2: de lengte is groter dan $4n$, dus vanaf $n = 250$. De lengte gaat naar $+\infty$, terwijl de oppervlakte $\tfrac{\pi}{2}$ blijft
+      nakijken: {getal: 250}
+      fouten:
+        - antwoord: 500
+          uitleg: |-
+            Voor even $n$ zijn er $2n$ bladen, niet $n$.
+
 - id: b3-herparam
   soort: bundel
   niveau: 3
@@ -897,6 +1802,60 @@
         Toon met de substitutie $t = s^2$ aan dat de formule toch de lengte $2\pi$ geeft.
       antwoord: |-
         $\ig_0^{\sqrt{2\pi}} 2s\,\mathrm{d}s$ wordt $\ig_0^{2\pi} 1\dt = 2\pi$
+
+- id: b3-pad
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [booglengte, parametervoorstelling, snelheid, bewijs, denkopgave, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+        \fill[accent!22] (0,0) ellipse (1.9 and 1.15);
+        \pkromme{0}{360}{1.9*cos(\t)}{1.15*sin(\t)}
+        \draw[thick,dashed] plot[domain=0:360,samples=150,smooth,variable=\t] ({1.9*cos(\t)+.8*1.15*cos(\t)/sqrt((1.15*cos(\t))^2+(1.9*sin(\t))^2)},{1.15*sin(\t)+.8*1.9*sin(\t)/sqrt((1.15*cos(\t))^2+(1.9*sin(\t))^2)});
+        \draw[lijngrijs] (1.556,-.66) -- (2.42,-.66);
+        \draw[->,thick] (1.556,-.66) -- ++(40.84:1.1) node[above,inner sep=2pt] {$\vec v$};
+        \draw (2.056,-.66) arc[start angle=0,end angle=40.84,radius=.5];
+        \node at ($(1.556,-.66)+(20:.68)$) {$\varphi$};
+        \draw[thick] (1.556,-.66) -- ++(-49.16:.8) node[midway,below left,inner sep=1pt] {$d$};
+        \fill (1.556,-.66) circle (1.5pt) node[above left,inner sep=2pt] {$P$};
+        \fill ($(1.556,-.66)+(-49.16:.8)$) circle (1.5pt) node[below right,inner sep=2pt] {$Q$};
+        \node at (-.5,.2) {vijver};
+        \node at (-2.15,-1.65) {pad};
+      \end{tikzpicture}
+  opgave: |-
+    Een pad loopt op een vaste afstand $d$ rond een vijver met een bolle rand (zonder inhammen). Een punt $P(x, y)$ gaat één keer tegen de klok in rond over de rand, met snelheid $v(t) > 0$. De snelheidsvector maakt een hoek $\varphi(t)$ met de $x$-as, dus $x' = v\cos\varphi$ en $y' = v\sin\varphi$, en $\varphi$ stijgt in totaal met $2\pi$. Het punt $Q$ met coördinaten $x + d\sin\varphi$ en $y - d\cos\varphi$ beschrijft het pad.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem eerst een ronde vijver met straal 20~m en een pad op 5~m van de rand. Hoeveel meter is het pad langer dan de rand? Rond af op 0,1~m.
+      antwoord: |-
+        $2\pi \cdot 25 - 2\pi \cdot 20 = 10\pi \approx 31{,}4$~m
+      nakijken: {getal: 31.4, tol: 0.1, eenheid: m}
+      fouten:
+        - antwoord: 15.7
+          uitleg: |-
+            De straal wordt 5~m groter, dus de diameter 10~m.
+    - opgave: |-
+        Toon aan dat $[PQ]$ lengte $d$ heeft en loodrecht staat op de snelheidsvector.
+      antwoord: |-
+        $\overrightarrow{PQ} = (d\sin\varphi, -d\cos\varphi)$ heeft lengte $d$, en het scalair product met $(v\cos\varphi, v\sin\varphi)$ is $0$
+    - opgave: |-
+        Toon aan dat $Q$ snelheid $v + d\,\varphi'$ heeft, en dat het pad dus precies $2\pi d$ langer is dan de rand.
+      antwoord: |-
+        de afgeleiden zijn $(v + d\varphi')\cos\varphi$ en $(v + d\varphi')\sin\varphi$, en $\varphi' \geqslant 0$. $\ig (v + d\varphi')\dt = L + d \cdot 2\pi$
+    - opgave: |-
+        Een vijver met een bolle, onregelmatige vorm heeft een omtrek van 180~m. Hoe lang is een pad op 3~m van de rand? Rond af op 0,1~m.
+      antwoord: |-
+        $180 + 6\pi \approx 198{,}8$~m, wat de vorm ook is
+      nakijken: {getal: 198.8, tol: 0.1, eenheid: m}
+      fouten:
+        - antwoord: 186
+          uitleg: |-
+            Het verschil is $2\pi \cdot 3$, niet $2 \cdot 3$.
 
 - id: b3-schaal
   soort: bundel
