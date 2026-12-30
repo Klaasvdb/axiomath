@@ -65,6 +65,135 @@
         $1$
       nakijken: {getal: 1}
 
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rekenen met congruenties
+  tags: [congruentie, omgekeerde, inzicht]
+  opgave: |-
+    Neem natuurlijke getallen $a$ en $b$, verschillend van 0. Is de uitspraak altijd, soms of nooit waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - sectie: 1
+      opgave: |-
+        Als $a \equiv b \md{4}$, dan $a \equiv b \md{8}$.
+      antwoord: |-
+        (B) soms: wel voor $1$ en $9$, niet voor $1$ en $5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        Als $a \equiv 3 \md{7}$, dan $a^2 \equiv 2 \md{7}$.
+      antwoord: |-
+        (A) altijd: $a^2 \equiv 3^2 = 9 \equiv 2$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        Als $a \equiv b \md{5}$, dan $2^a \equiv 2^b \md{5}$.
+      antwoord: |-
+        (B) soms: niet voor $1$ en $6$ ($2 \not\equiv 64$), wel voor $1$ en $21$, want $2^{20} = 16^5 \equiv 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        $a^2 \equiv 2 \md{4}$
+      antwoord: |-
+        (C) nooit: een kwadraat is modulo $4$ congruent met $0$ of $1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 3
+      opgave: |-
+        $a$ heeft een omgekeerde modulo $a + 1$.
+      antwoord: |-
+        (A) altijd: $a \equiv -1 \md{a + 1}$, dus $a \cdot a \equiv 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+
+- id: b3-modulus
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Congruenties
+  sectie: 1
+  tags: [congruentie, deler, rest]
+  opgave: |-
+    Nu is de modulus $n$ onbekend. Het is een natuurlijk getal met $n \geqslant 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $n$ is $47 \equiv 12 \md{n}$?
+      antwoord: |-
+        $n \deelt 35$: $n = 5$, $7$ of $35$
+      nakijken: {getallen: [5, 7, 35], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 5, 7, 35]
+          uitleg: |-
+            De modulus is minstens $2$.
+    - opgave: |-
+        Bij deling door $n$ hebben $200$ en $156$ allebei rest $2$. Welke waarden kan $n$ hebben?
+      antwoord: |-
+        $n$ deelt $198$ en $154$, dus $n \deelt \ggd(198, 154) = 22$, en $n > 2$: $n = 11$ of $n = 22$
+      nakijken: {getallen: [11, 22], volgorde: vrij}
+      fouten:
+        - antwoord: [2, 11, 22]
+          uitleg: |-
+            De rest is kleiner dan de deler, dus $n > 2$.
+        - antwoord: [11, 22, 44]
+          uitleg: |-
+            $44$ deelt het verschil, maar de rest is dan $24$ en niet $2$.
+    - opgave: |-
+        Wat is de grootste $n$ waarvoor $35$, $83$ en $155$ allemaal congruent zijn modulo $n$?
+      antwoord: |-
+        de verschillen zijn $48$ en $72$, met $\ggd(48, 72) = 24$: $n = 24$ (telkens rest $11$)
+      nakijken: {getal: 24}
+    - opgave: |-
+        Voor welke $n$ zijn alle oneven getallen congruent met elkaar?
+      antwoord: |-
+        ook $1$ en $3$, dus $n \deelt 2$: $n = 2$
+      nakijken: {getal: 2}
+
 - id: b3-congr
   soort: bundel
   niveau: 1
@@ -118,6 +247,69 @@
         waar: $64 - (1) = 63$ is een veelvoud van $9$
       nakijken: {waar: true}
 
+- id: b3-sprong
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Congruenties
+  tags: [congruentie, omgekeerde, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \klokmod[1.25]{9}
+        \foreach \van/\naar in {0/4,4/8,8/3}{%
+          \draw[->,fel!85!black,thick,shorten >=3pt,shorten <=3pt] ({90-40*\van}:1.25) -- ({90-40*\naar}:1.25);}
+      \end{tikzpicture}
+  opgave: |-
+    Een pion staat op 0 op een klok met 9 plaatsen. Elke beurt springt hij evenveel plaatsen verder, met de wijzers van de klok mee. De pijlen tonen de eerste drie beurten.
+  lijst: enumerate
+  delen:
+    - sectie: 2
+      opgave: |-
+        Waar staat de pion na 100 beurten?
+      antwoord: |-
+        telkens $4$ verder: $100 \cdot 4 \equiv 1 \cdot 4 = 4 \md{9}$, dus op $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $1$ is de rest van $100$. Elke beurt springt de pion $4$ plaatsen.
+    - sectie: 2
+      opgave: |-
+        Na hoeveel beurten staat hij voor het eerst op 1?
+      antwoord: |-
+        $4k \equiv 1 \md{9}$: na $7$ beurten
+      nakijken: {getal: 7}
+    - sectie: 2
+      opgave: |-
+        Een tweede pion vertrekt samen met de eerste op 0 en springt elke beurt 5 plaatsen verder. Na hoeveel beurten staan ze voor het eerst weer samen?
+      antwoord: |-
+        $5k \equiv 4k$, dus $k \equiv 0 \md{9}$: na $9$ beurten
+      nakijken: {getal: 9}
+    - sectie: 1
+      opgave: |-
+        Op een klok met 12 plaatsen vertrekt een pion op 0 en springt hij telkens 8 plaatsen verder. Op welke plaatsen komt hij, 0 meegerekend?
+      antwoord: |-
+        $0$, $8$ en $4$
+      nakijken: {getallen: [0, 4, 8], volgorde: vrij}
+      fouten:
+        - antwoord: [0, 8]
+          uitleg: |-
+            Vanaf $8$ springt hij naar $16 \equiv 4$.
+    - sectie: 3
+      opgave: |-
+        Op die klok met 12 plaatsen vertrekt een pion op 0 en springt hij telkens $k$ plaatsen verder, met $1 \leqslant k \leqslant 11$. Voor welke $k$ komt hij op elke plaats?
+      antwoord: |-
+        hij moet op $1$ komen, dus $k$ heeft een omgekeerde: $\ggd(k, 12) = 1$, dus $k = 1$, $5$, $7$ of $11$
+      nakijken: {getallen: [1, 5, 7, 11], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 11]
+          uitleg: |-
+            Ook met sprongen van $5$ of $7$ bezoekt hij elke plaats: $5$ en $12$ zijn relatief priem.
+        - antwoord: [1, 2, 3, 4, 6]
+          uitleg: |-
+            Bij een deler van $12$ sla je plaatsen over, behalve bij $k = 1$.
+
 - id: b3-kenmerk
   soort: bundel
   niveau: 1
@@ -160,6 +352,151 @@
       antwoord: |-
         $0$
       nakijken: {getal: 0}
+
+- id: b3-negenproef
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kenmerken van deelbaarheid
+  sectie: 2
+  tags: [congruentie, deelbaarheid, cijfers]
+  opgave: |-
+    De \emph{negenproef} controleert een berekening: vervang elk getal door zijn rest bij deling door 9, en kijk of de uitkomst modulo 9 klopt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een leerling berekent $4387 \cdot 562$ en vindt $2\,465\,594$. Welke rest moet het product hebben bij deling door 9, en welke rest heeft de uitkomst van de leerling? Online geef je ze in die volgorde.
+      antwoord: |-
+        $4 \cdot 4 = 16 \equiv 7$, maar de cijfersom $35$ geeft $8$: de uitkomst is fout. De resten zijn $7$ en $8$.
+      nakijken: {getallen: [7, 8]}
+    - opgave: |-
+        In $3{?}7 \cdot 47 = 18\,189$ is een cijfer onleesbaar. Bepaal het met de negenproef.
+      antwoord: |-
+        $(10 + x) \cdot 2 \equiv 0 \md{9}$, dus $x + 1 \equiv 0$: het cijfer is $8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Welke fout in de uitkomst merkt de negenproef nooit?
+      antwoord: |-
+        (B): een wissel verandert de som van de cijfers niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              één cijfer is 3 te groot
+            - |-
+              twee cijfers zijn van plaats gewisseld
+            - |-
+              achteraan staat een 5 te veel
+            - |-
+              één cijfer is 1 te klein, een ander 2 te groot
+    - opgave: |-
+        Waar of niet waar: als een foute uitkomst klopt met de negenproef en ook met dezelfde proef modulo 11, dan wijkt ze minstens 99 af van de juiste uitkomst.
+      antwoord: |-
+        waar: $9$ en $11$ delen het verschil en zijn relatief priem, dus $99$ deelt het verschil, en dat is niet $0$
+      nakijken: {waar: true}
+
+- id: b3-spiegel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Kenmerken van deelbaarheid
+  sectie: 2
+  tags: [deelbaarheid, cijfers, bewijs]
+  opgave: |-
+    Schrijf je de cijfers van een getal $N$ in de omgekeerde volgorde, dan krijg je $N'$. Zo hoort bij $N = 5281$ het getal $N' = 1825$. Het laatste cijfer van $N$ is niet 0.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $N - N'$ altijd een veelvoud van 9 is.
+      antwoord: |-
+        $N$ en $N'$ hebben dezelfde cijfersom, dus $N \equiv N' \md{9}$.
+    - opgave: |-
+        $N$ heeft een oneven aantal cijfers. Toon aan dat $N - N'$ een veelvoud van 99 is.
+      antwoord: |-
+        De alternerende som begint en eindigt dan met een plusteken, dus ze is dezelfde van links naar rechts als van rechts naar links: $N \equiv N' \md{11}$. Uit vraag a en $\ggd(9, 11) = 1$ volgt $99 \deelt N - N'$.
+    - opgave: |-
+        $N$ heeft een even aantal cijfers. Welk getal is dan zeker een veelvoud van 11?
+      antwoord: |-
+        (C): van achter naar voor gelezen verandert elk teken, dus $N' \equiv -N \md{11}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $N$
+            - |-
+              $N - N'$
+            - |-
+              $N + N'$
+            - |-
+              $N \cdot N'$
+    - opgave: |-
+        Voor een getal $N$ van vijf cijfers is $N - N' = 4{?}\,986$. Welk cijfer staat op de plaats van het vraagteken?
+      antwoord: |-
+        Modulo $9$ kan het 0 of 9 zijn. Modulo $11$: $6 - 8 + 9 - x + 4 = 11 - x \equiv 0$, dus het cijfer is $0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            $49\,986$ is een veelvoud van $9$, maar niet van $11$.
+
+- id: b3-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het omgekeerde modulo n
+  sectie: 3
+  tags: [omgekeerde, congruentie, fout zoeken]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.42,font=\scriptsize]
+        \node[text=accent] at (.5,8.5) {$\cdot$};
+        \foreach \i in {1,...,8}{\node[text=accent] at ({\i+.5},8.5) {$\i$}; \node[text=accent] at (.5,{8.5-\i}) {$\i$};}
+        \foreach \i in {1,...,8}{\foreach \j in {1,...,8}{%
+          \pgfmathtruncatemacro{\g}{mod(\i*\j,9)}\getalvak{\j}{8-\i}{\g}}}
+        \getalvak[accent!20]{7}{4}{A}
+        \getalvak[accent!20]{8}{3}{B}
+        \getalvak[accent!20]{6}{1}{C}
+        \getalvak{4}{2}{3}
+      \end{tikzpicture}
+  opgave: |-
+    Dit is de tafel van vermenigvuldiging modulo 9, zonder de rij en de kolom van 0. Drie getallen zijn vervangen door een letter, en één ander getal is fout.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $A$, $B$ en $C$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $A = 1$, $B = 4$, $C = 6$
+      nakijken: {getallen: [1, 4, 6]}
+    - opgave: |-
+        In welke rij en in welke kolom staat het foute getal? Online geef je eerst de rij.
+      antwoord: |-
+        rij $6$, kolom $4$: $24 \equiv 6$, niet 3
+      nakijken: {getallen: [6, 4]}
+      fouten:
+        - antwoord: [4, 6]
+          uitleg: |-
+            Rij 4, kolom 6 is juist: $24 \equiv 6$. Geef eerst de rij.
+    - opgave: |-
+        Welke getallen van 1 tot 8 hebben geen omgekeerde modulo 9?
+      antwoord: |-
+        $3$ en $6$: in hun rij staat geen 1
+      nakijken: {getallen: [3, 6], volgorde: vrij}
+    - opgave: |-
+        Welk getal van 2 tot 8 is zijn eigen omgekeerde?
+      antwoord: |-
+        $8$, want $8 \cdot 8 = 64 \equiv 1$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Lees af: welke $x$ van 1 tot 8 voldoen aan $3x \equiv 6 \md{9}$?
+      antwoord: |-
+        $x = 2$, $5$ of $8$
+      nakijken: {getallen: [2, 5, 8], volgorde: vrij}
+      fouten:
+        - antwoord: [2]
+          uitleg: |-
+            Kijk de hele rij van 3 na: $6$ staat er meer dan één keer.
 
 - id: b3-inv
   soort: bundel
@@ -277,6 +614,102 @@
         $3$: 4, 9, 14
       nakijken: {getal: 3}
 
+- id: b3-param
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Lineaire congruenties
+  sectie: 3
+  tags: [lineaire congruentie, ggd, bewijs]
+  opgave: |-
+    We zoeken de oplossingen $x$ van 0 tot en met 17 van $ax \equiv 12 \md{18}$. Ook $a$ kies je van 0 tot en met 17.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $a$ is er geen oplossing?
+      antwoord: |-
+        $\ggd(a, 18)$ mag $12$ niet delen, dus is de ggd $9$ of $18$: $a = 0$ of $a = 9$
+      nakijken: {getallen: [0, 9], volgorde: vrij}
+      fouten:
+        - antwoord: [9]
+          uitleg: |-
+            Ook voor $a = 0$ is er geen oplossing: $0 \not\equiv 12$.
+    - opgave: |-
+        Voor hoeveel waarden van $a$ is er precies één oplossing?
+      antwoord: |-
+        $\ggd(a, 18) = 1$ voor $a = 1, 5, 7, 11, 13, 17$: $6$ waarden
+      nakijken: {getal: 6}
+    - opgave: |-
+        Voor welke $a$ zijn er precies zes oplossingen?
+      antwoord: |-
+        $\ggd(a, 18) = 6$: $a = 6$ of $a = 12$
+      nakijken: {getallen: [6, 12], volgorde: vrij}
+    - opgave: |-
+        Neem nu $n \geqslant 2$, $d = \ggd(a, n)$ en $d \deelt b$. Toon aan dat $ax \equiv b \md{n}$ precies $d$ oplossingen heeft van $0$ tot en met $n - 1$.
+      antwoord: |-
+        Deel alles door $d$: $\tfrac ad x \equiv \tfrac bd \md{\tfrac nd}$. Omdat $\ggd\bigl(\tfrac ad, \tfrac nd\bigr) = 1$, is er één oplossing $x_0$ modulo $\tfrac nd$, met $0 \leqslant x_0 < \tfrac nd$. Van 0 tot en met $n - 1$ zijn dat $x_0 + k \cdot \tfrac nd$ met $k = 0, 1, \ldots, d - 1$. (Is $\tfrac nd = 1$, dan voldoet elk getal.)
+    - opgave: |-
+        Voor hoeveel getallen $b$ van 0 tot en met 17 heeft $4x \equiv b \md{18}$ minstens één oplossing?
+      antwoord: |-
+        $\ggd(4, 18) = 2 \deelt b$: voor de $9$ even getallen
+      nakijken: {getal: 9}
+
+- id: b3-tweerijen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De Chinese reststelling
+  sectie: 4
+  tags: [chinese reststelling, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.21cm,font=\scriptsize]
+        \getallenas{0}{24}{4}
+        \foreach \t in {3,8,...,23}{\fill[accent] (\t,.55) circle (2.2pt);}
+        \foreach \t in {1,5,...,21}{\draw[fel!85!black,thick] (\t,.25) circle (2.2pt);}
+      \end{tikzpicture}
+  opgave: |-
+    De volle stippen zijn de getallen met \mbox{$x \equiv a \md{m}$}, de open stippen de getallen met \mbox{$x \equiv b \md{n}$}. Daarbij is $0 \leqslant a < m$ en $0 \leqslant b < n$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $a$, $m$, $b$ en $n$ af. Online geef je ze in die volgorde.
+      antwoord: |-
+        $a = 3$, $m = 5$, $b = 1$, $n = 4$
+      nakijken: {getallen: [3, 5, 1, 4]}
+    - opgave: |-
+        Welk getal tussen 100 en 120 hoort bij beide rijen?
+      antwoord: |-
+        $x \equiv 13 \md{20}$, dus $113$
+      nakijken: {getal: 113}
+    - opgave: |-
+        Welk getal tussen $-20$ en 0 hoort bij beide rijen?
+      antwoord: |-
+        $13 - 20 = -7$
+      nakijken: {getal: -7}
+      fouten:
+        - antwoord: -13
+          uitleg: |-
+            De rij is niet symmetrisch rond 0. Trek 20 af van 13.
+    - opgave: |-
+        Hoeveel getallen van 1 tot en met 200 horen bij beide rijen?
+      antwoord: |-
+        $13, 33, \ldots, 193$: $10$ getallen
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Van 13 tot 193 zijn het 9 stappen van 20, dus een getal meer.
+    - opgave: |-
+        Je schuift alle volle stippen één plaats naar rechts. De open stippen blijven staan. Welk natuurlijk getal hoort nu als eerste bij beide rijen?
+      antwoord: |-
+        $x \equiv 4 \md{5}$ en $x \equiv 1 \md{4}$: $9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Alleen de volle stippen schuiven op: 14 is geen open stip.
+
 - id: b3-crt
   soort: bundel
   niveau: 2
@@ -319,6 +752,41 @@
         $x \equiv 109 \md{130}$
       nakijken: {getal: 109}
 
+- id: b3-bellen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De Chinese reststelling
+  sectie: 4
+  tags: [chinese reststelling, kgv, context]
+  opgave: |-
+    In een geluidskunstwerk hangen twee bellen. Bel $A$ luidt $x$ seconden na de start als \mbox{$x \equiv 3 \md{8}$}, bel $B$ als $x \equiv b \md{12}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $b = 7$. Hoeveel seconden na de start luiden de bellen voor het eerst samen?
+      antwoord: |-
+        $x = 7 + 12k \equiv 3 \md{8}$ geeft $k = 1$: na $19$ seconden
+      nakijken: {getal: 19}
+    - opgave: |-
+        Neem $b = 7$. Hoeveel seconden verlopen er tussen twee keren dat ze samen luiden?
+      antwoord: |-
+        $\kgv(8, 12) = 24$ (s)
+      nakijken: {getal: 24}
+      fouten:
+        - antwoord: 96
+          uitleg: |-
+            $8$ en $12$ zijn niet relatief priem: neem het kgv, niet het product.
+    - opgave: |-
+        Neem $b = 5$. Toon aan dat de bellen nooit samen luiden.
+      antwoord: |-
+        Uit $x \equiv 3 \md{8}$ volgt $x \equiv 3 \md{4}$, uit $x \equiv 5 \md{12}$ volgt $x \equiv 1 \md{4}$. Dat kan niet tegelijk.
+    - opgave: |-
+        Voor welke $b$ van 0 tot en met 11 luiden de bellen soms samen?
+      antwoord: |-
+        $b \equiv 3 \md{4}$: $b = 3$, $7$ of $11$
+      nakijken: {getallen: [3, 7, 11], volgorde: vrij}
+
 - id: b3-context
   soort: bundel
   niveau: 2
@@ -350,6 +818,204 @@
       antwoord: |-
         $1000 \equiv 6 \md{7}$: vrijdag
       nakijken: {getal: 6}
+
+- id: b3-bewaker
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Resten in context
+  sectie: 4
+  tags: [chinese reststelling, congruentie, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.33cm,y=.42cm,font=\tiny]
+        \foreach \d in {1,...,16}{%
+          \pgfmathtruncatemacro{\r}{mod(\d-1,8)}%
+          \ifnum\r<5 \def\kl{accent!35}\else\def\kl{white}\fi
+          \fill[\kl] (\d,0) rectangle ++(1,1);
+          \draw[lijngrijs] (\d,0) rectangle ++(1,1);
+          \node at ({\d+.5},.5) {$\d$};}
+        \foreach \t [count=\d] in {ma,di,wo,do,vr,za,zo,ma,di,wo,do,vr,za,zo,ma,di}{\node[anchor=base] at ({\d+.5},1.25) {\t};}
+        \fill[accent!35] (1,-1.2) rectangle ++(.8,.7); \draw[lijngrijs] (1,-1.2) rectangle ++(.8,.7);
+        \node[anchor=base west,font=\scriptsize] at (1.9,-1.06) {werken};
+        \draw[lijngrijs] (6.4,-1.2) rectangle ++(.8,.7);
+        \node[anchor=base west,font=\scriptsize] at (7.3,-1.06) {vrij};
+      \end{tikzpicture}
+  opgave: |-
+    Een bewaker in een museum werkt telkens 5 dagen en is dan 3 dagen vrij. Dag 1 is een maandag en de eerste van 5 werkdagen. De figuur toont de eerste 16 dagen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal de rest van $100$ bij deling door 8 en bij deling door 7. Werkt de bewaker op dag 100, en welke dag van de week is het? Online geef je de twee resten in die volgorde.
+      antwoord: |-
+        de resten zijn $4$ en $2$: hij werkt (zijn vierde werkdag), en het is dinsdag
+      nakijken: {getallen: [4, 2]}
+    - opgave: |-
+        Wat is de eerste dag na dag 1 waarop opnieuw een reeks van 5 werkdagen begint op een maandag?
+      antwoord: |-
+        $x \equiv 1$ modulo $8$ en modulo $7$, dus modulo $56$: dag $57$
+      nakijken: {getal: 57}
+      fouten:
+        - antwoord: 56
+          uitleg: |-
+            Na 56 dagen herhaalt alles zich, dus op dag $1 + 56$.
+    - opgave: |-
+        Op welke dag begint er voor het eerst een reeks van 5 werkdagen op een zaterdag?
+      antwoord: |-
+        $x \equiv 1 \md{8}$ en $x \equiv 6 \md{7}$: dag $41$
+      nakijken: {getal: 41}
+    - opgave: |-
+        Op hoeveel zondagen is hij vrij van dag 1 tot en met dag 56?
+      antwoord: |-
+        $x \equiv 0 \md{7}$ met $x \equiv 6$, $7$ of $0 \md{8}$: elk stelsel heeft één oplossing in die 56 dagen, dus $3$ zondagen
+      nakijken: {getal: 3}
+    - opgave: |-
+        In hoeveel weekends van dag 1 tot en met dag 56 is hij zaterdag én zondag vrij?
+      antwoord: |-
+        zaterdag is dan zijn eerste of zijn tweede vrije dag, $x \equiv 6$ of $7 \md{8}$: $2$ weekends
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Is zaterdag zijn derde vrije dag, dan werkt hij op zondag.
+
+- id: b3-vracht
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Resten in context
+  tags: [congruentie, deelbaarheid, cijfers, context]
+  opgave: |-
+    Een zending met het vliegtuig krijgt een volgnummer van zeven cijfers met daarachter een controlecijfer: de rest van het volgnummer bij deling door 7. (Zo werkt het echt. De volgnummers hier zijn verzonnen.)
+  lijst: enumerate
+  delen:
+    - sectie: 2
+      opgave: |-
+        Bereken het controlecijfer van het volgnummer $4\,816\,205$.
+      antwoord: |-
+        $4\,816\,205 = 7 \cdot 688\,029 + 2$: $2$
+      nakijken: {getal: 2}
+    - sectie: 2
+      opgave: |-
+        In een volgnummer staat een 2. Iemand tikt daar een ander cijfer in, en toch klopt het controlecijfer nog. Welk cijfer tikte hij in?
+      antwoord: |-
+        $7 \deelt d \cdot 10^k$, dus $7$ deelt het verschil $d$ van de cijfers: een $9$
+      nakijken: {getal: 9}
+    - sectie: 2
+      opgave: |-
+        Iemand wisselt in een volgnummer twee verschillende cijfers $a$ en $b$ die naast elkaar staan. Wanneer merkt de controle dat niet?
+      antwoord: |-
+        (D): het volgnummer verandert met $\pm 9(a - b) \cdot 10^k$, en dat is een zevenvoud als $7 \deelt a - b$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              nooit: de controle merkt elke wissel
+            - |-
+              als $a + b = 7$
+            - |-
+              als $a$ of $b$ gelijk is aan 7
+            - |-
+              als $a$ en $b$ precies 7 verschillen
+    - sectie: 3
+      opgave: |-
+        Van het volgnummer $305{?}418$ is een cijfer onleesbaar. Het controlecijfer is 5. Welke cijfers kunnen er staan?
+      antwoord: |-
+        $3\,050\,418 + 1000x \equiv 0 - x \equiv 5 \md{7}$, dus $x \equiv 2 \md{7}$: $2$ of $9$
+      nakijken: {getallen: [2, 9], volgorde: vrij}
+      fouten:
+        - antwoord: [2]
+          uitleg: |-
+            Ook $9$ is een cijfer met $9 \equiv 2 \md{7}$.
+        - antwoord: [5]
+          uitleg: |-
+            $1000 \equiv -1 \md{7}$, dus $-x \equiv 5$.
+
+- id: b3-toeval
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Resten in context
+  tags: [congruentie, lineaire congruentie, context]
+  opgave: |-
+    Een computerspel maakt getallen die toevallig lijken: $x_{k+1}$ is de rest van $5x_k + 3$ bij deling door 16. Het begint met $x_1 = 1$.
+  lijst: enumerate
+  delen:
+    - sectie: 2
+      opgave: |-
+        Bereken $x_2$, $x_3$, $x_4$ en $x_5$.
+      antwoord: |-
+        $8$, $11$, $10$, $5$
+      nakijken: {getallen: [8, 11, 10, 5]}
+    - sectie: 3
+      opgave: |-
+        Het spel toont het getal 2. Welk getal kwam er net voor?
+      antwoord: |-
+        $5x + 3 \equiv 2$, dus $5x \equiv 15 \md{16}$: $x = 3$
+      nakijken: {getal: 3}
+    - sectie: 1
+      opgave: |-
+        Waarom herhaalt zo'n rij zich ten laatste na 16 getallen?
+      antwoord: |-
+        Er zijn maar 16 resten, dus bij 17 getallen komt er zeker een twee keer voor. Vanaf dan komen telkens dezelfde getallen terug, want elk getal hangt alleen af van het vorige.
+    - sectie: 2
+      opgave: |-
+        Een programmeur vervangt $5x_k + 3$ door $4x_k + 3$, met dezelfde start. Welk getal toont het spel dan vanaf $x_3$ altijd?
+      antwoord: |-
+        $1, 7, 15, 15, \ldots$: altijd $15$
+      nakijken: {getal: 15}
+    - sectie: 3
+      opgave: |-
+        Hoeveel getallen $x$ van 0 tot en met 15 worden met de nieuwe regel $4x + 3$ allemaal het getal 7?
+      antwoord: |-
+        $4x \equiv 4 \md{16}$, dus $x \equiv 1 \md{4}$: $4$ getallen ($1$, $5$, $9$ en $13$)
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je mag $4$ niet schrappen modulo $16$: $\ggd(4, 16) = 4$.
+
+- id: b3-letters
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Resten in context
+  sectie: 3
+  tags: [omgekeerde, lineaire congruentie, context]
+  opgave: |-
+    Een geheimschrift vervangt elke letter door een getal ($A = 0$, $B = 1$, \ldots, $Z = 25$). Het getal $x$ wordt $y \equiv 7x + 12 \md{26}$, met $0 \leqslant y \leqslant 25$, en dat wordt weer een letter. Online geef je telkens getallen in plaats van letters.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Versleutel het woord ZON.
+      antwoord: |-
+        $Z, O, N$ zijn $25$, $14$, $13$ en worden 5, 6, 25: FGZ
+      nakijken: {getallen: [5, 6, 25]}
+    - opgave: |-
+        Om te ontcijferen gebruik je $x \equiv cy + d \md{26}$, met $c$ en $d$ van 0 tot en met 25. Bepaal $c$ en $d$.
+      antwoord: |-
+        $7 \cdot 15 = 105 \equiv 1$, dus $x \equiv 15(y - 12) \equiv 15y + 2$: $c = 15$ en $d = 2$
+      nakijken: {getallen: [15, 2]}
+    - opgave: |-
+        Ontcijfer het woord SWQI.
+      antwoord: |-
+        18, 22, 16, 8 worden 12, 20, 8, 18: MUIS
+      nakijken: {getallen: [12, 20, 8, 18]}
+    - opgave: |-
+        Welke letters veranderen niet?
+      antwoord: |-
+        $6x \equiv -12 \equiv 14 \md{26}$, dus $3x \equiv 7 \md{13}$: $x = 11$ of $x = 24$, de letters L en Y
+      nakijken: {getallen: [11, 24], volgorde: vrij}
+      fouten:
+        - antwoord: [11]
+          uitleg: |-
+            $\ggd(6, 26) = 2$: er zijn twee oplossingen modulo $26$.
+    - opgave: |-
+        Iemand gebruikt $y \equiv 6x + 12 \md{26}$. Welke letter wordt dan hetzelfde als de letter A?
+      antwoord: |-
+        $6x \equiv 0 \md{26}$, dus $3x \equiv 0 \md{13}$: $x = 13$, de letter N. Zo kun je niet meer ontcijferen.
+      nakijken: {getal: 13}
 
 - id: b3-laatste
   soort: bundel
@@ -408,6 +1074,120 @@
       antwoord: |-
         $10^5 \equiv 1^5 = 1$: machten nemen, niet vermenigvuldigen.
       nakijken: {getal: 1}
+
+- id: b3-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 3
+  tags: [lineaire congruentie, omgekeerde, fout zoeken]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}r@{\quad}l@{}}
+        (1) & $12x \equiv 20 \md{28}$ \\
+        (2) & $3x \equiv 5 \md{28}$ \\
+        (3) & $x \equiv 19 \cdot 5 = 95 \md{28}$ \\
+        (4) & $x \equiv 11 \md{28}$
+      \end{tabular}
+  opgave: |-
+    Yara lost $12x \equiv 20 \md{28}$ op. Ze gebruikt dat \mbox{$3 \cdot 19 = 57 \equiv 1 \md{28}$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar of niet waar: $x = 11$ is een oplossing van de opgave.
+      antwoord: |-
+        waar: $12 \cdot 11 = 132 = 4 \cdot 28 + 20$
+      nakijken: {waar: true}
+    - opgave: |-
+        Toch is er een fout. In welke regel staat ze? Geef het nummer.
+      antwoord: |-
+        regel $2$: delen door $4$ mag, maar dan deel je ook de modulus, dus $3x \equiv 5 \md{7}$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Regel (3) volgt juist uit regel (2). De fout staat vroeger.
+        - antwoord: 4
+          uitleg: |-
+            Regel (4) is juist gerekend: $95 = 3 \cdot 28 + 11$. De fout staat vroeger.
+    - opgave: |-
+        Geef alle oplossingen van 0 tot en met 27.
+      antwoord: |-
+        $x \equiv 4 \md{7}$: $4$, $11$, $18$ en $25$
+      nakijken: {getallen: [4, 11, 18, 25], volgorde: vrij}
+      fouten:
+        - antwoord: [11]
+          uitleg: |-
+            $\ggd(12, 28) = 4$, dus er zijn vier oplossingen.
+    - opgave: |-
+        Bij welke congruentie mag je beide leden door 4 delen en de modulus behouden?
+      antwoord: |-
+        (C): $\ggd(4, 15) = 1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $4x \equiv 8 \md{14}$
+            - |-
+              $8x \equiv 12 \md{20}$
+            - |-
+              $8x \equiv 4 \md{15}$
+            - |-
+              $12x \equiv 8 \md{16}$
+
+- id: b3-kwadratisch
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [congruentie, chinese reststelling, bewijs, inzicht]
+  opgave: |-
+    Een product kan modulo $n$ ook 0 zijn zonder dat een factor 0 is. Dat verandert hoe je kwadratische vergelijkingen oplost.
+  lijst: enumerate
+  delen:
+    - sectie: 3
+      opgave: |-
+        Welke $x$ van 0 tot en met 6 voldoen aan $(x - 2)(x - 3) \equiv 0 \md{7}$?
+      antwoord: |-
+        $7$ is priem en deelt dus een van de factoren: $x = 2$ of $x = 3$
+      nakijken: {getallen: [2, 3], volgorde: vrij}
+    - sectie: 3
+      opgave: |-
+        Welke $x$ van 0 tot en met 5 voldoen aan $(x - 2)(x - 3) \equiv 0 \md{6}$?
+      antwoord: |-
+        $x = 0$, $2$, $3$ of $5$
+      nakijken: {getallen: [0, 2, 3, 5], volgorde: vrij}
+      fouten:
+        - antwoord: [2, 3]
+          uitleg: |-
+            $6$ is niet priem: probeer ook de andere getallen, zoals $x = 0$.
+    - sectie: 3
+      opgave: |-
+        Neem een priemgetal $p$ en een geheel getal $a$. Toon aan dat uit $x^2 \equiv a^2 \md{p}$ volgt dat $x \equiv a$ of $x \equiv -a \md{p}$.
+      antwoord: |-
+        $p \deelt x^2 - a^2 = (x - a)(x + a)$, dus $p \deelt x - a$ of $p \deelt x + a$ (lemma van Euclides).
+    - sectie: 4
+      opgave: |-
+        Welke $x$ van 0 tot en met 34 voldoen aan $x^2 \equiv 4 \md{35}$?
+      antwoord: |-
+        $x \equiv \pm 2 \md{5}$ en $x \equiv \pm 2 \md{7}$, vier stelsels: $x = 2$, $12$, $23$ of $33$
+      nakijken: {getallen: [2, 12, 23, 33], volgorde: vrij}
+      fouten:
+        - antwoord: [2, 33]
+          uitleg: |-
+            $35$ is niet priem. Combineer ook $x \equiv 2 \md{5}$ met $x \equiv -2 \md{7}$, en omgekeerd.
+    - sectie: 4
+      opgave: |-
+        Hoeveel $x$ van 0 tot en met 104 voldoen aan $x^2 \equiv 4 \md{105}$?
+      antwoord: |-
+        $105 = 3 \cdot 5 \cdot 7$, met telkens twee mogelijke resten: $2 \cdot 2 \cdot 2 = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De keuzes modulo 3, 5 en 7 combineer je: vermenigvuldigen, niet optellen.
 
 - id: b3-denk
   soort: bundel
