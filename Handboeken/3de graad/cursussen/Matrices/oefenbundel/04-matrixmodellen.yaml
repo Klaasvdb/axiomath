@@ -120,6 +120,81 @@
       antwoord: |-
         $V^3 = \begin{bmatrix} 0 & 3 & 1 & 1 \\ 3 & 2 & 4 & 4 \\ 1 & 4 & 2 & 3 \\ 1 & 4 & 3 & 2 \end{bmatrix}$; $(V^3)_{DA} = 1$: $A$, $B$, $C$, $D$
 
+- id: b4-platforms
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verbindingsmatrix
+  sectie: 1
+  tags: [graaf, verbindingsmatrix, context]
+  opgave: |-
+    In een klimpark hangen vier platforms $P$, $Q$, $R$ en $S$ tussen de bomen. Elk obstakel (een brug, een net of een kabel) volg je in één richting. De verbindingsmatrix, in die volgorde, is $V = \begin{bmatrix} 0 & 1 & 2 & 0 \\ 1 & 1 & 1 & 1 \\ 1 & 0 & 0 & 3 \\ 0 & 1 & 1 & 0 \end{bmatrix}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel obstakels vertrekken er op platform $S$?
+      antwoord: |-
+        de som van kolom $S$: $0 + 1 + 3 + 0 = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de som van rij $S$: zoveel obstakels komen er aan op $S$. Het vertrek staat in de kolommen.
+    - opgave: |-
+        Wat betekent het getal $3$ in $V$?
+      antwoord: |-
+        (B): kolom $S$ is het vertrek, rij $R$ de aankomst
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              er zijn drie obstakels van $R$ naar $S$
+            - |-
+              er zijn drie obstakels van $S$ naar $R$
+            - |-
+              van $S$ naar $R$ moet je over drie obstakels na elkaar
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De kolom is van, de rij is naar. Het getal $3$ staat in rij $R$ en kolom $S$.
+        - antwoord: 2
+          uitleg: |-
+            $V$ telt bogen, dus rechtstreekse verbindingen. Je kiest één van de drie.
+    - opgave: |-
+        Hoeveel obstakels heeft het klimpark in totaal?
+      antwoord: |-
+        de som van alle elementen van $V$: $13$
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Je telt de elementen die niet $0$ zijn. Een $2$ of een $3$ staat voor meer dan één obstakel.
+        - antwoord: 12
+          uitleg: |-
+            Vergeet de lus niet: de $1$ op de hoofddiagonaal is een obstakel dat op $Q$ begint en eindigt.
+    - opgave: |-
+        Een van de obstakels van $R$ naar $P$ wordt afgebroken. Welk element van $V$ verandert er? Online geef je eerst de rij en dan de kolom.
+      antwoord: |-
+        $v_{13}$ (rij $P$, kolom $R$): het wordt $1$ in plaats van $2$
+      nakijken: {getallen: [1, 3]}
+      fouten:
+        - antwoord: [3, 1]
+          uitleg: |-
+            Dat element telt de obstakels van $P$ naar $R$.
+    - opgave: |-
+        Je vertrekt weer van de matrix $V$ hierboven. Door een storm sluit platform $S$, met alle obstakels ernaartoe en ervandaan. Hoeveel obstakels blijven er open?
+      antwoord: |-
+        rij $S$ en kolom $S$ vallen weg: $13 - 2 - 4 = 7$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Je schrapt alleen kolom $S$. Ook de obstakels die op $S$ aankomen, gaan dicht.
+        - antwoord: 11
+          uitleg: |-
+            Je schrapt alleen rij $S$. Ook de obstakels die op $S$ vertrekken, gaan dicht.
+
 - id: b4-graaf4
   soort: bundel
   niveau: 2
@@ -189,6 +264,137 @@
       antwoord: |-
         ongericht (symmetrisch), met de lijnen $A - B$, $A - C$, $B - C$, $B - D$
 
+- id: b4-welkegraaf
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Van matrix naar graaf
+  sectie: 1
+  tags: [graaf, verbindingsmatrix, getransponeerde]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \begin{scope}[shift={(0,3.7)}]
+          \node[knoop] (A) at (0,0) {A}; \node[knoop] (B) at (1.9,0) {B}; \node[knoop] (C) at (.95,1.5) {C};
+          \draw[boog] (B) -- (A);
+          \draw[boog] (C) -- (B);
+          \draw[boog] (C) to[bend left=16] (A);
+          \draw[boog] (A) to[bend left=16] (C);
+          \node at (.95,-.75) {graaf 1};
+        \end{scope}
+        \begin{scope}[shift={(3.1,3.7)}]
+          \node[knoop] (A) at (0,0) {A}; \node[knoop] (B) at (1.9,0) {B}; \node[knoop] (C) at (.95,1.5) {C};
+          \draw[boog] (A) -- (B);
+          \draw[boog] (B) -- (C);
+          \draw[boog] (A) to[bend left=16] (C);
+          \draw[boog] (C) to[bend left=16] (A);
+          \node at (.95,-.75) {graaf 2};
+        \end{scope}
+        \begin{scope}[shift={(0,0)}]
+          \node[knoop] (A) at (0,0) {A}; \node[knoop] (B) at (1.9,0) {B}; \node[knoop] (C) at (.95,1.5) {C};
+          \draw[boog] (A) -- (B);
+          \draw[boog] (C) -- (B);
+          \draw[boog] (A) to[bend left=16] (C);
+          \draw[boog] (C) to[bend left=16] (A);
+          \node at (.95,-.75) {graaf 3};
+        \end{scope}
+        \begin{scope}[shift={(3.1,0)}]
+          \node[knoop] (A) at (0,0) {A}; \node[knoop] (B) at (1.9,0) {B}; \node[knoop] (C) at (.95,1.5) {C};
+          \draw[boog] (A) -- (B);
+          \draw[boog] (B) to[bend left=16] (C);
+          \draw[boog] (C) to[bend left=16] (B);
+          \draw[boog] (C) to[lus] (C);
+          \node at (.95,-.75) {graaf 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Bij elke graaf hoort een verbindingsmatrix, met de knopen in de volgorde $A$, $B$, $C$. Over welke graaf gaat het?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De verbindingsmatrix is $V = \km{0 & 0 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 0}$.
+      antwoord: |-
+        (B): de kolommen geven de bogen $A \to B$, $A \to C$, $B \to C$ en $C \to A$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              graaf 1
+            - |-
+              graaf 2
+            - |-
+              graaf 3
+            - |-
+              graaf 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je leest de rijen als vertrek. De eerste kolom hoort bij $A$: uit $A$ vertrekken bogen naar $B$ en $C$.
+    - opgave: |-
+        De verbindingsmatrix is $V\tr$, met $V$ de matrix uit vraag a.
+      antwoord: |-
+        (A): rijen en kolommen wisselen, dus elke boog keert om
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              graaf 1
+            - |-
+              graaf 2
+            - |-
+              graaf 3
+            - |-
+              graaf 4
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Die graaf hoort bij $V$ zelf. In $V\tr$ zijn van en naar verwisseld.
+    - opgave: |-
+        Eén kolom van de verbindingsmatrix bevat alleen nullen.
+      antwoord: |-
+        (C): uit $B$ vertrekt geen enkele boog
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              graaf 1
+            - |-
+              graaf 2
+            - |-
+              graaf 3
+            - |-
+              graaf 4
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            In graaf 4 komt er geen boog aan in $A$: dat geeft een rij met nullen. Een kolom met nullen hoort bij een knoop waar niets vertrekt.
+    - opgave: |-
+        Met $W$ de verbindingsmatrix is $(W^2)_{CC} = 2$.
+      antwoord: |-
+        (D): twee wegen van lengte $2$ van $C$ naar $C$, namelijk $C$, $B$, $C$ en twee keer de lus
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              graaf 1
+            - |-
+              graaf 2
+            - |-
+              graaf 3
+            - |-
+              graaf 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Uit $C$ vertrekken twee bogen, maar alleen via $A$ ben je na twee stappen terug in $C$.
+        - antwoord: 2
+          uitleg: |-
+            Uit $C$ vertrekken twee bogen, maar alleen via $A$ ben je na twee stappen terug in $C$.
+
 - id: b4-wegen
   soort: bundel
   niveau: 2
@@ -220,6 +426,193 @@
         Wat betekent een $0$ op de hoofddiagonaal van $V^2$? Waar staat er een?
       antwoord: |-
         vanuit die knoop kun je niet in twee stappen terugkeren. Op de plaats van $R$
+
+- id: b4-veerboten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wegen tellen
+  sectie: 1
+  tags: [graaf, verbindingsmatrix, macht, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \node[knoop] (A) at (0,1.5) {A};
+        \node[knoop] (B) at (2.3,3) {B};
+        \node[knoop] (C) at (4.6,1.5) {C};
+        \node[knoop] (D) at (2.3,0) {D};
+        \draw[boog] (A) to[bend left=14] node[kans] {3} (B);
+        \draw[boog] (B) to[bend left=14] node[kans] {2} (A);
+        \draw[boog] (B) -- node[kans] {2} (C);
+        \draw[boog] (A) -- node[kans] {2} (D);
+        \draw[boog] (D) -- node[kans] {4} (C);
+        \draw[boog] (C) -- node[kans] {2} (A);
+      \end{tikzpicture}
+  opgave: |-
+    Veerboten varen tussen vier eilanden $A$, $B$, $C$ en $D$. Het getal bij een boog is het aantal afvaarten per dag in die richting. De verbindingsmatrix $V$ telt die afvaarten, in de volgorde $A$, $B$, $C$, $D$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke getallen staan er in kolom $A$ van $V$? Online geef je ze van boven naar onder.
+      antwoord: |-
+        $0$, $3$, $0$, $2$: vanuit $A$ zijn er $3$ afvaarten naar $B$ en $2$ naar $D$
+      nakijken: {getallen: [0, 3, 0, 2]}
+      fouten:
+        - antwoord: [0, 2, 2, 0]
+          uitleg: |-
+            Dat is rij $A$: de afvaarten die in $A$ aankomen.
+    - opgave: |-
+        Je reist van $A$ naar $C$ met precies twee afvaarten. De uren spelen geen rol: desnoods overnacht je onderweg. Hoeveel combinaties van afvaarten zijn er?
+      antwoord: |-
+        $(V^2)_{CA} = 3 \cdot 2 + 2 \cdot 4 = 14$
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 11
+          uitleg: |-
+            Je telt de afvaarten op. Elke afvaart van $A$ naar $B$ combineer je met elke afvaart van $B$ naar $C$: dat zijn er $3 \cdot 2$, niet $3 + 2$.
+        - antwoord: 2
+          uitleg: |-
+            Er zijn twee routes, via $B$ en via $D$, maar op elke route kies je ook nog welke afvaarten je neemt.
+        - antwoord: 48
+          uitleg: |-
+            Je reist via $B$ of via $D$, niet via allebei. Tel de twee producten op.
+    - opgave: |-
+        De rederij kan op één traject één extra afvaart per dag inleggen. Op welk traject geeft dat de meeste extra combinaties uit vraag b?
+      antwoord: |-
+        (C): een extra afvaart van $A$ naar $D$ combineer je met $4$ afvaarten van $D$ naar $C$, dus $4$ extra; op de andere trajecten zijn dat er $2$, $3$ en $2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              van $A$ naar $B$
+            - |-
+              van $B$ naar $C$
+            - |-
+              van $A$ naar $D$
+            - |-
+              van $D$ naar $C$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Elke extra afvaart naar $B$ combineer je met de $2$ afvaarten van $B$ naar $C$: maar $2$ extra.
+        - antwoord: 1
+          uitleg: |-
+            Elke extra afvaart van $B$ naar $C$ combineer je met de $3$ afvaarten van $A$ naar $B$: $3$ extra. Er is een traject dat meer geeft.
+        - antwoord: 3
+          uitleg: |-
+            Dat is al het drukste traject, maar een extra afvaart daar combineer je met de $2$ afvaarten van $A$ naar $D$: maar $2$ extra.
+    - opgave: |-
+        Hoeveel combinaties van precies drie afvaarten brengen je van $A$ terug naar $A$?
+      antwoord: |-
+        $(V^3)_{AA} = 28$: na twee afvaarten ben je op $14$ manieren in $C$, en dan zijn er $2$ afvaarten naar $A$
+      nakijken: {getal: 28}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Zo kom je in $C$. Van $C$ naar $A$ zijn er ook nog $2$ afvaarten om uit te kiezen.
+        - antwoord: 16
+          uitleg: |-
+            Vermenigvuldig: elk van de $14$ combinaties naar $C$ gaat samen met elk van de $2$ afvaarten naar $A$.
+
+- id: b4-boogweg
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Wegen tellen
+  sectie: 1
+  tags: [graaf, verbindingsmatrix, macht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \node[knoop] (P) at (0,2.4) {P};
+        \node[knoop] (Q) at (2.8,2.4) {Q};
+        \node[knoop] (R) at (2.8,0) {R};
+        \node[knoop] (S) at (0,0) {S};
+        \draw[boog] (P) -- (Q);
+        \draw[boog] (P) -- (R);
+        \draw[boog] (Q) to[bend left=16] (R);
+        \draw[boog] (R) to[bend left=16] (Q);
+        \draw[boog] (R) -- (S);
+        \draw[boog] (S) -- (P);
+      \end{tikzpicture}
+  opgave: |-
+    In de figuur is één boog van een gerichte graaf vergeten. De graaf heeft geen lussen. Van de volledige graaf, met verbindingsmatrix $V$ in de volgorde $P$, $Q$, $R$, $S$, ken je wel $V^2 = \begin{bmatrix} 0 & 0 & 1 & 0 \\ 1 & 1 & 1 & 1 \\ 1 & 0 & 1 & 2 \\ 1 & 1 & 0 & 0 \end{bmatrix}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel wegen van lengte $2$ van $S$ naar $R$ zie je in de figuur?
+      antwoord: |-
+        $1$: de weg $S$, $P$, $R$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat zijn er in de volledige graaf: $(V^2)_{RS} = 2$. In de figuur ontbreekt een boog.
+        - antwoord: 0
+          uitleg: |-
+            Je zoekt van $R$ naar $S$. Vertrek in $S$.
+    - opgave: |-
+        In de volledige graaf is er dus een weg van lengte $2$ meer van $S$ naar $R$. Tussen welke knopen is er nog een weg van lengte $2$ meer dan in de figuur?
+      antwoord: |-
+        (A): $(V^2)_{QR} = 1$, en in de figuur is er geen weg van lengte $2$ van $R$ naar $Q$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              van $R$ naar $Q$
+            - |-
+              van $Q$ naar $R$
+            - |-
+              van $R$ naar $P$
+            - |-
+              van $S$ naar $Q$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het element in rij $Q$ en kolom $R$ telt de wegen van $R$ naar $Q$: de kolom is het vertrek.
+        - antwoord: 2
+          uitleg: |-
+            Die weg staat al in de figuur: $R$, $S$, $P$.
+        - antwoord: 3
+          uitleg: |-
+            Die weg staat al in de figuur: $S$, $P$, $Q$.
+    - opgave: |-
+        Welke boog ontbreekt?
+      antwoord: |-
+        (C) $S \to Q$: die geeft de wegen $S$, $Q$, $R$ en $R$, $S$, $Q$, en geen andere nieuwe wegen van lengte $2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $S \to R$
+            - |-
+              $Q \to S$
+            - |-
+              $S \to Q$
+            - |-
+              $R \to P$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan was er naast $R$, $Q$, $R$ ook een weg $R$, $S$, $R$, maar $(V^2)_{RR} = 1$.
+        - antwoord: 1
+          uitleg: |-
+            Let op de richting. Met $Q \to S$ was er een weg $Q$, $S$, $P$, maar $(V^2)_{PQ} = 0$.
+        - antwoord: 3
+          uitleg: |-
+            Dan was er ook een weg $P$, $R$, $P$, maar $(V^2)_{PP} = 0$.
+    - opgave: |-
+        Hoeveel wegen van lengte $3$ van $S$ naar $Q$ heeft de volledige graaf?
+      antwoord: |-
+        $(V^3)_{QS} = 2$: rij $Q$ van $V$ maal kolom $S$ van $V^2$. De wegen zijn $S$, $P$, $R$, $Q$ en $S$, $Q$, $R$, $Q$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Zo is het in de figuur, en ook $(V^2)_{QS}$ is $1$. Je hebt $V^3$ van de volledige graaf nodig.
 
 - id: b4-isovm
   soort: bundel
@@ -287,6 +680,95 @@
       antwoord: |-
         $3p = 1$, dus $p = \frac{1}{3}$ en $q = \frac{2}{3}$
 
+- id: b4-hamster
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Overgangsmatrix herkennen
+  sectie: 2
+  tags: [overgangsmatrix, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,x=.68cm,y=.68cm]
+        \draw[accent,fill=accent!30] (0,-0) rectangle +(1,1); \node at (0.5,0.5) {R};
+        \draw[accent,fill=white] (1,-0) rectangle +(1,1); \node at (1.5,0.5) {S};
+        \draw[accent,fill=white] (2,-0) rectangle +(1,1); \node at (2.5,0.5) {S};
+        \draw[accent,fill=white] (3,-0) rectangle +(1,1); \node at (3.5,0.5) {S};
+        \draw[accent,fill=white] (4,-0) rectangle +(1,1); \node at (4.5,0.5) {S};
+        \draw[accent,fill=accent!30] (5,-0) rectangle +(1,1); \node at (5.5,0.5) {R};
+        \draw[accent,fill=accent!30] (6,-0) rectangle +(1,1); \node at (6.5,0.5) {R};
+        \draw[accent,fill=accent!30] (7,-0) rectangle +(1,1); \node at (7.5,0.5) {R};
+        \draw[accent,fill=white] (0,-1.5) rectangle +(1,1); \node at (0.5,-1) {S};
+        \draw[accent,fill=white] (1,-1.5) rectangle +(1,1); \node at (1.5,-1) {S};
+        \draw[accent,fill=accent!30] (2,-1.5) rectangle +(1,1); \node at (2.5,-1) {R};
+        \draw[accent,fill=white] (3,-1.5) rectangle +(1,1); \node at (3.5,-1) {S};
+        \draw[accent,fill=white] (4,-1.5) rectangle +(1,1); \node at (4.5,-1) {S};
+        \draw[accent,fill=white] (5,-1.5) rectangle +(1,1); \node at (5.5,-1) {S};
+        \draw[accent,fill=white] (6,-1.5) rectangle +(1,1); \node at (6.5,-1) {S};
+        \draw[accent,fill=white] (7,-1.5) rectangle +(1,1); \node at (7.5,-1) {S};
+        \node[right,font=\scriptsize] at (0,1.35) {eerste waarneming: linksboven};
+      \end{tikzpicture}
+  opgave: |-
+    Een camera kijkt elk half uur of een hamster rent ($R$) of slaapt ($S$). De figuur toont $16$ waarnemingen na elkaar, eerst de bovenste rij van links naar rechts en dan de onderste. Uit die rij schat je de overgangskansen, met een half uur als stap.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe vaak volgt op een $R$ meteen een $S$?
+      antwoord: |-
+        $3$ keer
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Zo vaak volgt een $R$ op een $S$.
+    - opgave: |-
+        Kijk naar alle waarnemingen $S$ waarop nog een waarneming volgt. Na hoeveel procent daarvan slaapt de hamster een half uur later opnieuw?
+      antwoord: |-
+        $8$ van de $10$: $80\,\%$
+      nakijken: {getal: 80, eenheid: '%'}
+      fouten:
+        - antwoord: 53
+          uitleg: |-
+            Je deelt door alle $15$ overgangen. Voor een kans vanuit $S$ tellen alleen de overgangen die in $S$ vertrekken.
+        - antwoord: 73
+          uitleg: |-
+            Je deelt door $11$. Op de laatste $S$ volgt geen waarneming meer, dus die telt niet mee.
+    - opgave: |-
+        Welke overgangsmatrix hoort bij deze waarnemingen, in de volgorde $R$, $S$?
+      antwoord: |-
+        (C): vanuit $R$ zijn er $2$ van de $5$ naar $R$ en $3$ van de $5$ naar $S$; vanuit $S$ $2$ van de $10$ naar $R$ en $8$ van de $10$ naar $S$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\km{0{,}4 & 0{,}6 \\ 0{,}2 & 0{,}8}$
+            - |-
+              $\km{0{,}2 & 0{,}4 \\ 0{,}8 & 0{,}6}$
+            - |-
+              $\km{0{,}4 & 0{,}2 \\ 0{,}6 & 0{,}8}$
+            - |-
+              $\km{0{,}5 & 0{,}5 \\ 0{,}5 & 0{,}5}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hier staan de kansen vanuit $R$ in een rij. Ze horen in de eerste kolom: elke kolomsom is $1$.
+        - antwoord: 1
+          uitleg: |-
+            De kolommen staan in de verkeerde volgorde: de eerste kolom is van $R$.
+    - opgave: |-
+        De hamster slaapt nu. Met welke kans slaapt hij over een uur? Reken met de matrix uit vraag c.
+      antwoord: |-
+        een uur is twee stappen: $0{,}6 \cdot 0{,}2 + 0{,}8 \cdot 0{,}8 = 0{,}76$
+      nakijken: {getal: 0.76}
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            Dat is de kans na één stap. Een uur is twee stappen.
+        - antwoord: 0.64
+          uitleg: |-
+            Dat is de kans dat hij de hele tijd slaapt. Hij kan na een half uur ook rennen en daarna weer slapen.
+
 - id: b4-toe-2
   soort: bundel
   niveau: 1
@@ -341,6 +823,87 @@
       antwoord: |-
         $X_1 = \km{100 \\ 450 \\ 450}$, $X_2 = \km{190 \\ 405 \\ 405}$
 
+- id: b4-eekhoorn
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Toestanden berekenen
+  sectie: 2
+  tags: [overgangsmatrix, macht, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \node[knoop] (E) at (0,0) {E};
+        \node[knoop] (B) at (3.6,0) {B};
+        \node[knoop] (D) at (1.8,-2.7) {D};
+        \draw[boog] (E) to[bend left=18] node[kans,above] {0,7} (B);
+        \draw[boog] (B) to[bend left=18] node[kans,below] {0,4} (E);
+        \draw[boog] (B) to[bend left=18] node[kans,pos=.45,right=1pt] {0,5} (D);
+        \draw[boog] (D) to[bend left=18] node[kans,pos=.55,left=1pt] {0,5} (B);
+        \draw[boog] (D) to[bend left=18] node[kans,left=1pt] {0,2} (E);
+        \draw[boog] (E) to[lus=180] node[kans,left] {0,3} (E);
+        \draw[boog] (B) to[lus=0] node[kans,right] {0,1} (B);
+        \draw[boog] (D) to[lus=270] node[kans,below] {0,3} (D);
+      \end{tikzpicture}
+  opgave: |-
+    Een eekhoorn zoekt eten in een eik ($E$), een beuk ($B$) en een den ($D$). Het diagram toont de kansen per stap van tien minuten. $M$ is de overgangsmatrix, in de volgorde $E$, $B$, $D$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De eekhoorn zit nu in de eik. Hoe groot is de kans dat hij over twee stappen in de den zit?
+      antwoord: |-
+        alleen via de beuk: $0{,}7 \cdot 0{,}5 = 0{,}35$
+      nakijken: {getal: 0.35}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Rechtstreeks kan het niet, maar in twee stappen wel: eerst naar de beuk, dan naar de den.
+        - antwoord: 1.2
+          uitleg: |-
+            Twee stappen na elkaar: vermenigvuldig de kansen. Een kans is nooit groter dan $1$.
+    - opgave: |-
+        Welk element van $M^2$ is die kans? Online geef je eerst de rij en dan de kolom.
+      antwoord: |-
+        rij 3 (naar $D$), kolom 1 (van $E$)
+      nakijken: {getallen: [3, 1]}
+      fouten:
+        - antwoord: [1, 3]
+          uitleg: |-
+            Dat is de kans van den naar eik. De kolom is van, de rij is naar.
+    - opgave: |-
+        Nu zit de eekhoorn in de den. Hoe groot is de kans dat hij over twee stappen in de eik zit?
+      antwoord: |-
+        $0{,}2 \cdot 0{,}3 + 0{,}5 \cdot 0{,}4 + 0{,}3 \cdot 0{,}2 = 0{,}32$, via $E$, $B$ en $D$
+      nakijken: {getal: 0.32}
+      fouten:
+        - antwoord: 0.2
+          uitleg: |-
+            Dat is de kans via de beuk, of de kans na één stap. Hij kan ook een stap lang in de eik of in de den blijven.
+        - antwoord: 0.04
+          uitleg: |-
+            $M^2$ is niet elk element in het kwadraat. Tel de drie wegen op, via elke boom.
+    - opgave: |-
+        De eekhoorn zit in de eik. In welke boom zit hij over twee stappen met de grootste kans?
+      antwoord: |-
+        (A): de kansen zijn $0{,}37$ voor de eik, $0{,}28$ voor de beuk en $0{,}35$ voor de den
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              in de eik
+            - |-
+              in de beuk
+            - |-
+              in de den
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Na één stap is dat zo, met kans $0{,}7$. Maar uit de beuk vertrekt hij bijna altijd weer.
+        - antwoord: 2
+          uitleg: |-
+            Die kans is $0{,}35$. Bereken ook de kans om terug in de eik te zijn: via de beuk, of door te blijven.
+
 - id: b4-toe-L
   soort: bundel
   niveau: 1
@@ -365,6 +928,83 @@
         $L = \begin{bmatrix} 0{,}5 & 1{,}5 & 1 \\ 0{,}6 & 0 & 0 \\ 0 & 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 50 \\ 30 \\ 10 \end{bmatrix}$
       antwoord: |-
         $X_1 = \km{80 \\ 30 \\ 15}$, $X_2 = \km{100 \\ 48 \\ 15}$
+
+- id: b4-salamander
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lesliematrices
+  sectie: 3
+  tags: [lesliematrix, context]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|ccc} klasse & 1 & 2 & 3 \\ \hline in leven & 800 & 240 & 120 \\ jongen & 0 & 480 & 360 \end{tabular}}
+  opgave: |-
+    Biologen volgen $800$ vrouwtjes van een fictieve salamandersoort, allemaal in hetzelfde jaar geboren, tot de laatste dood is. De tabel toont hoeveel er in elke leeftijdsklasse van een jaar nog leven, en hoeveel vrouwelijke jongen ze in die klasse samen krijgen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel procent van de dieren in klasse 1 haalt klasse 2?
+      antwoord: |-
+        $\frac{240}{800} = 30\,\%$
+      nakijken: {getal: 30, eenheid: '%'}
+      fouten:
+        - antwoord: 70
+          uitleg: |-
+            Zoveel procent sterft. Gevraagd is wie overleeft.
+        - antwoord: 24
+          uitleg: |-
+            Je deelt door $1000$. Er waren $800$ dieren in klasse 1.
+    - opgave: |-
+        Wat zijn de drie vruchtbaarheidscijfers? Online geef je ze in de volgorde van de klassen.
+      antwoord: |-
+        $0$, $\frac{480}{240} = 2$ en $\frac{360}{120} = 3$
+      nakijken: {getallen: [0, 2, 3]}
+      fouten:
+        - antwoord: [0, 480, 360]
+          uitleg: |-
+            Dat zijn de jongen van alle dieren samen. Een vruchtbaarheidscijfer is een gemiddelde per dier in die klasse.
+        - antwoord: [0, 0.6, 0.45]
+          uitleg: |-
+            Je deelt door de $800$ dieren van het begin. Deel door het aantal dieren in de klasse zelf.
+    - opgave: |-
+        Welke lesliematrix hoort bij de tabel?
+      antwoord: |-
+        (A): vruchtbaarheidscijfers in de eerste rij, overlevingskansen $0{,}3$ en $\frac{120}{240} = 0{,}5$ eronder
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\km{0 & 2 & 3 \\ 0{,}3 & 0 & 0 \\ 0 & 0{,}5 & 0}$
+            - |-
+              $\km{0 & 0{,}3 & 0{,}5 \\ 2 & 0 & 0 \\ 0 & 3 & 0}$
+            - |-
+              $\km{0 & 2 & 3 \\ 0{,}3 & 0 & 0 \\ 0 & 0{,}15 & 0}$
+            - |-
+              $\km{0 & 2 & 3 \\ 0 & 0{,}3 & 0 \\ 0 & 0 & 0{,}5}$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De overlevingskansen en de vruchtbaarheidscijfers zijn verwisseld. Een kans kan niet $2$ of $3$ zijn.
+        - antwoord: 2
+          uitleg: |-
+            $0{,}15$ is de kans om van klasse 1 tot in klasse 3 te komen. In de matrix staat de kans van klasse 2 naar klasse 3.
+        - antwoord: 3
+          uitleg: |-
+            Een dier dat overleeft, schuift een klasse op: de overlevingskansen staan net onder de hoofddiagonaal.
+    - opgave: |-
+        Hoeveel vrouwelijke jongen krijgt een pasgeboren vrouwtje gemiddeld in haar hele leven?
+      antwoord: |-
+        $\frac{480 + 360}{800} = 1{,}05$, of ook $0{,}3 \cdot 2 + 0{,}15 \cdot 3$
+      nakijken: {getal: 1.05}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $2 + 3$ geldt alleen voor een dier dat klasse 3 haalt. De meeste dieren sterven vroeger.
+        - antwoord: 2.1
+          uitleg: |-
+            Je rekent met $0{,}5$ als kans om klasse 3 te halen. Vanaf de geboorte is dat $0{,}3 \cdot 0{,}5$.
 
 - id: b4-ev2
   soort: bundel
@@ -411,6 +1051,175 @@
         $\begin{bmatrix} 0{,}85 & 0{,}3 \\ 0{,}15 & 0{,}7 \end{bmatrix}$
       antwoord: |-
         $0{,}85x + 0{,}3(1 - x) = x$, dus $x = \frac{2}{3}$: $X = \km{\frac{2}{3} \\ \frac{1}{3}}$
+
+- id: b4-vijver
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Evenwicht met twee toestanden
+  sectie: 2
+  tags: [overgangsmatrix, evenwicht, context]
+  opgave: |-
+    Een vijver is op een winterdag bevroren ($B$) of open ($O$). Is hij bevroren, dan is hij de volgende dag met kans $0{,}18$ open. Is hij open, dan is hij de volgende dag met kans $0{,}06$ bevroren. We bekijken alleen winterdagen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op hoeveel procent van de winterdagen is de vijver op lange termijn bevroren?
+      antwoord: |-
+        $0{,}82x + 0{,}06(1 - x) = x$ geeft $0{,}24x = 0{,}06$, dus $x = 0{,}25$: $25\,\%$
+      nakijken: {getal: 25, eenheid: '%'}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            Een evenwicht is niet altijd half om half. Het is de toestand waarvoor $MX = X$.
+        - antwoord: 75
+          uitleg: |-
+            Dat is het deel van de dagen dat de vijver open is.
+        - antwoord: 82
+          uitleg: |-
+            Dat is de kans dat een bevroren vijver bevroren blijft, niet het deel van de dagen.
+    - opgave: |-
+        De winters worden zachter: de kans om te ontdooien stijgt van $0{,}18$ naar $0{,}24$, de andere kans blijft $0{,}06$. Op hoeveel procent van de winterdagen is de vijver dan op lange termijn bevroren?
+      antwoord: |-
+        $0{,}24x = 0{,}06(1 - x)$ geeft $x = \frac{0{,}06}{0{,}3} = 0{,}2$: $20\,\%$
+      nakijken: {getal: 20, eenheid: '%'}
+      fouten:
+        - antwoord: 19
+          uitleg: |-
+            De kans stijgt met $0{,}06$, maar het deel van de dagen daalt daarom niet met $6\,\%$. Zoek het nieuwe evenwicht.
+        - antwoord: 25
+          uitleg: |-
+            Dat is het oude evenwicht. Vervang ook $0{,}82$ door $0{,}76$.
+    - opgave: |-
+        Bij een andere vijver zijn de twee kansen om van toestand te wisselen dubbel zo groot als in het begin: $0{,}36$ en $0{,}12$. Hoeveel procent van de winterdagen is die op lange termijn bevroren?
+      antwoord: |-
+        (B): $0{,}36x = 0{,}12(1 - x)$ is dezelfde vergelijking als $0{,}18x = 0{,}06(1 - x)$. Alleen de verhouding van de twee kansen telt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $12{,}5\,\%$
+            - |-
+              $25\,\%$
+            - |-
+              $50\,\%$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De vijver ontdooit vlugger, maar hij bevriest ook vlugger. Stel de vergelijking op.
+        - antwoord: 2
+          uitleg: |-
+            De vijver bevriest vlugger, maar hij ontdooit ook vlugger. Stel de vergelijking op.
+    - opgave: |-
+        Waar of niet waar: in het evenwicht wisselt de vijver nooit meer van toestand.
+      antwoord: |-
+        niet waar: hij blijft wisselen, maar in beide richtingen even vaak. Elke dag gaat $0{,}25 \cdot 0{,}18 = 4{,}5\,\%$ van bevroren naar open, en $0{,}75 \cdot 0{,}06 = 4{,}5\,\%$ van open naar bevroren
+      nakijken: {waar: false}
+    - opgave: |-
+        De kans om te ontdooien is weer $0{,}18$. Hoe groot moet de kans om te bevriezen zijn, zodat de vijver op lange termijn de helft van de dagen bevroren is?
+      antwoord: |-
+        $0{,}5 \cdot 0{,}18 = 0{,}5p$ geeft $p = 0{,}18$
+      nakijken: {getal: 0.18}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Controleer: met $x = 0{,}5$ gaat er dan elke dag veel meer naar bevroren dan er ontdooit.
+        - antwoord: 0.82
+          uitleg: |-
+            Dat is de kans om bevroren te blijven. Je zoekt de kans om van open naar bevroren te gaan.
+
+- id: b4-krimp
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Evenwicht met twee toestanden
+  sectie: 2
+  tags: [overgangsmatrix, evenwicht, groei, context]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|ccc} week & 0 & 1 & 2 \\ \hline $C$ & 800 & 700 & 620 \\ $N$ & 200 & 300 & 380 \end{tabular}}
+  opgave: |-
+    In een fictieve buurt wonen $1000$ gezinnen. Elke week composteert een gezin zijn keukenafval ($C$) of niet ($N$). De overgangsmatrix is $M = \begin{bmatrix} 0{,}86 & 0{,}06 \\ 0{,}14 & 0{,}94 \end{bmatrix}$, in die volgorde. In week $0$ composteren er $800$ gezinnen. De tabel toont ook de volgende weken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel gezinnen composteren er in het evenwicht?
+      antwoord: |-
+        $0{,}86x + 0{,}06(1 - x) = x$ geeft $x = 0{,}3$: $300$ gezinnen
+      nakijken: {getal: 300}
+      fouten:
+        - antwoord: 0.3
+          uitleg: |-
+            Dat is het aandeel. Vermenigvuldig met het aantal gezinnen.
+        - antwoord: 700
+          uitleg: |-
+            Zoveel gezinnen composteren er in het evenwicht niet.
+        - antwoord: 500
+          uitleg: |-
+            Een evenwicht is niet altijd half om half.
+    - opgave: |-
+        Bereken voor week $0$, $1$ en $2$ hoeveel gezinnen er meer composteren dan in het evenwicht. Met welke factor wordt dat verschil elke week vermenigvuldigd?
+      antwoord: |-
+        de verschillen zijn $500$, $400$ en $320$: factor $0{,}8$
+      nakijken: {getal: 0.8}
+      fouten:
+        - antwoord: 0.875
+          uitleg: |-
+            Dat is $\frac{700}{800}$. Trek eerst van elk aantal het evenwicht af.
+        - antwoord: 0.86
+          uitleg: |-
+            Dat is het deel dat blijft composteren. Er komen ook gezinnen bij: kijk naar het verschil met het evenwicht.
+    - opgave: |-
+        Die factor blijft elke week dezelfde. Welke formule geeft het aantal gezinnen dat na $n$ weken composteert?
+      antwoord: |-
+        (D): het evenwicht plus het verschil, en dat verschil is na $n$ weken $500 \cdot 0{,}8^n$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $800 \cdot 0{,}8^n$
+            - |-
+              $300 + 800 \cdot 0{,}8^n$
+            - |-
+              $500 + 300 \cdot 0{,}8^n$
+            - |-
+              $300 + 500 \cdot 0{,}8^n$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan zou het aantal naar $0$ gaan, en niet naar het evenwicht.
+        - antwoord: 1
+          uitleg: |-
+            Vul $n = 0$ in: dat geeft $1100$ gezinnen.
+        - antwoord: 2
+          uitleg: |-
+            Dan zou het aantal naar $500$ gaan. Het evenwicht en het verschil zijn verwisseld.
+    - opgave: |-
+        Na hoeveel weken is het verschil met het evenwicht voor het eerst kleiner dan $50$ gezinnen?
+      antwoord: |-
+        $500 \cdot 0{,}8^{10} \approx 53{,}7$ en $500 \cdot 0{,}8^{11} \approx 42{,}9$: na $11$ weken
+      nakijken: {getal: 11}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Dan is het verschil nog $53{,}7$, net te veel.
+        - antwoord: 5
+          uitleg: |-
+            Het verschil daalt niet elke week met $100$: het wordt elke week maal $0{,}8$.
+    - opgave: |-
+        Een tweede buurt heeft dezelfde matrix en ook $1000$ gezinnen, maar in week $0$ composteren er maar $100$. Hoeveel zijn het er na twee weken?
+      antwoord: |-
+        nu is het verschil $-200$, en na twee weken $-200 \cdot 0{,}8^2 = -128$: $300 - 128 = 172$ gezinnen
+      nakijken: {getal: 172}
+      fouten:
+        - antwoord: 428
+          uitleg: |-
+            Er zijn er in het begin minder dan in het evenwicht, dus het verschil is negatief.
+        - antwoord: 64
+          uitleg: |-
+            Niet het aantal, maar het verschil met het evenwicht wordt elke week maal $0{,}8$.
 
 - id: b4-ev3
   soort: bundel
@@ -529,7 +1338,7 @@
     - opgave: |-
         Hoeveel leerlingen ontbijten morgen? En overmorgen?
       antwoord: |-
-        $X_1 = \km{368{,}5 \\ 181{,}5}$, $X_2 = \km{385{,}825 \\ 164{,}175}$: $368{,}5$ en ongeveer $383$
+        $X_1 = \km{368{,}5 \\ 181{,}5}$, $X_2 = \km{385{,}825 \\ 164{,}175}$: $368{,}5$ en ongeveer $386$
     - opgave: |-
         Hoeveel leerlingen ontbijten er op lange termijn?
       antwoord: |-
@@ -552,6 +1361,160 @@
         Een populatie heeft de lesliematrix $L = \begin{bmatrix} 0 & 2 & 5 \\ 0{,}5 & 0 & 0 \\ 0 & 0{,}4 & 0 \end{bmatrix}$. Na een jaar telt men $230$, $30$ en $16$ dieren in de drie klassen. Hoeveel waren er een jaar eerder?
       antwoord: |-
         $x_1 = \frac{30}{0{,}5} = 60$, $x_2 = \frac{16}{0{,}4} = 40$, en $2 \cdot 40 + 5x_3 = 230$ geeft $x_3 = 30$
+
+- id: b4-metingen
+  soort: bundel
+  pakketten: [1]
+  niveau: 2
+  thema: |-
+    Terugrekenen
+  sectie: 2
+  tags: [overgangsmatrix, evenwicht, context]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|ccc} avond & 0 & 1 & 2 \\ \hline $A$ & 400 & 300 & 240 \\ $B$ & 0 & 100 & 160 \end{tabular}}
+  opgave: |-
+    Elke avond kiezen $400$ duiven een van twee duiventillen, $A$ of $B$, telkens met dezelfde overgangskansen. De tabel toont hoeveel duiven er in elke til slapen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel procent van de duiven van til $A$ slaapt de volgende avond opnieuw in $A$?
+      antwoord: |-
+        op avond 0 zit alles in $A$, dus $\frac{300}{400} = 75\,\%$
+      nakijken: {getal: 75, eenheid: '%'}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Dat is het deel dat van $A$ naar $B$ gaat.
+    - opgave: |-
+        Hoeveel duiven gaan er tussen avond 1 en avond 2 van $B$ naar $A$?
+      antwoord: |-
+        van de $300$ in $A$ blijven er $0{,}75 \cdot 300 = 225$. Er zijn er $240$, dus $15$ komen uit $B$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het aantal in $A$ daalt, maar dat is het resultaat van vertrekken en aankomen samen. Bereken eerst hoeveel er in $A$ blijven.
+        - antwoord: 60
+          uitleg: |-
+            Dat is de daling in $A$. Bereken eerst hoeveel van de $300$ duiven in $A$ blijven.
+    - opgave: |-
+        Welke overgangsmatrix hoort hierbij, in de volgorde $A$, $B$?
+      antwoord: |-
+        (B): van de $100$ duiven in $B$ gaan er $15$ naar $A$, dus $15\,\%$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\km{0{,}75 & 0{,}25 \\ 0{,}15 & 0{,}85}$
+            - |-
+              $\km{0{,}75 & 0{,}15 \\ 0{,}25 & 0{,}85}$
+            - |-
+              $\km{0{,}75 & 0{,}6 \\ 0{,}25 & 0{,}4}$
+            - |-
+              $\km{0{,}75 & 0{,}85 \\ 0{,}25 & 0{,}15}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De kansen vanuit $A$ horen in de eerste kolom, niet in de eerste rij.
+        - antwoord: 2
+          uitleg: |-
+            $60\,\%$ is het deel van alle duiven dat op avond 2 in $A$ slaapt, niet de kans om van $B$ naar $A$ te gaan.
+        - antwoord: 3
+          uitleg: |-
+            In de tweede kolom staat eerst de kans van $B$ naar $A$, dan die van $B$ naar $B$.
+    - opgave: |-
+        Hoeveel duiven slapen er op lange termijn in til $A$?
+      antwoord: |-
+        $0{,}75x + 0{,}15(1 - x) = x$ geeft $0{,}4x = 0{,}15$ en $x = 0{,}375$: $0{,}375 \cdot 400 = 150$ duiven
+      nakijken: {getal: 150}
+      fouten:
+        - antwoord: 0.375
+          uitleg: |-
+            Dat is het aandeel. Vermenigvuldig met het totaal van $400$ duiven.
+        - antwoord: 250
+          uitleg: |-
+            Zoveel duiven slapen er dan in til $B$.
+        - antwoord: 200
+          uitleg: |-
+            Een evenwicht is niet altijd half om half.
+    - opgave: |-
+        In een ander paar tillen telt iemand op twee opeenvolgende avonden $150$ en $250$ duiven, telkens in die volgorde. Waar of niet waar: daaruit kan hij de overgangsmatrix berekenen.
+      antwoord: |-
+        niet waar: het is een evenwicht, en veel matrices hebben dat evenwicht. Met $\km{0{,}75 & 0{,}15 \\ 0{,}25 & 0{,}85}$ klopt het, maar ook als elke duif altijd in dezelfde til slaapt
+      nakijken: {waar: false}
+
+- id: b4-metingen
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 2
+  thema: |-
+    Terugrekenen
+  sectie: 2
+  tags: [overgangsmatrix, evenwicht, stelsel, context]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|ccc} avond & 0 & 1 & 2 \\ \hline $A$ & 200 & 180 & 168 \\ $B$ & 200 & 220 & 232 \end{tabular}}
+  opgave: |-
+    Elke avond kiezen $400$ duiven een van twee duiventillen, $A$ of $B$, telkens met dezelfde overgangskansen. De tabel toont hoeveel duiven er in elke til slapen. Noem $a$ de kans om van $A$ naar $A$ te gaan, en $b$ de kans om van $B$ naar $A$ te gaan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk stelsel geldt er voor $a$ en $b$?
+      antwoord: |-
+        (C): rij $A$ van $M$ maal de toestand van een avond geeft het aantal in $A$ op de volgende avond
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $200a + 180b = 180$ en $200a + 220b = 220$
+            - |-
+              $200a + 200b = 180$ en $200a + 200b = 220$
+            - |-
+              $200a + 200b = 180$ en $180a + 220b = 168$
+            - |-
+              $180a + 220b = 200$ en $168a + 232b = 180$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een vergelijking gebruikt de twee tillen op dezelfde avond, dus een kolom van de tabel.
+        - antwoord: 1
+          uitleg: |-
+            De duiven die in $B$ aankomen, hebben andere kansen: $1 - a$ en $1 - b$.
+        - antwoord: 3
+          uitleg: |-
+            Hier rekent het model terug in de tijd: links hoort de avond ervoor te staan.
+    - opgave: |-
+        Los het stelsel op. Online geef je eerst $a$, dan $b$.
+      antwoord: |-
+        $a = 0{,}75$ en $b = 0{,}15$
+      nakijken: {getallen: [0.75, 0.15]}
+      fouten:
+        - antwoord: [0.15, 0.75]
+          uitleg: |-
+            Eerst $a$, dan $b$. Controleer: $180 \cdot 0{,}15 + 220 \cdot 0{,}75$ is geen $168$.
+    - opgave: |-
+        Hoeveel duiven slapen er op lange termijn in til $A$?
+      antwoord: |-
+        $0{,}75x + 0{,}15(1 - x) = x$ geeft $0{,}4x = 0{,}15$ en $x = 0{,}375$: $0{,}375 \cdot 400 = 150$ duiven
+      nakijken: {getal: 150}
+      fouten:
+        - antwoord: 0.375
+          uitleg: |-
+            Dat is het aandeel. Vermenigvuldig met het totaal van $400$ duiven.
+        - antwoord: 250
+          uitleg: |-
+            Zoveel duiven slapen er dan in til $B$.
+        - antwoord: 200
+          uitleg: |-
+            Een evenwicht is niet altijd half om half.
+    - opgave: |-
+        In een ander paar tillen telt iemand op twee opeenvolgende avonden $150$ en $250$ duiven, telkens in die volgorde. Waar of niet waar: daaruit kan hij de overgangsmatrix berekenen.
+      antwoord: |-
+        niet waar: het is een evenwicht, en veel matrices hebben dat evenwicht. Met $\km{0{,}75 & 0{,}15 \\ 0{,}25 & 0{,}85}$ klopt het, maar ook als elke duif altijd in dezelfde til slaapt
+      nakijken: {waar: false}
 
 - id: b4-ctx-weer3
   soort: bundel
@@ -673,6 +1636,77 @@
       antwoord: |-
         de derde rij, eerste kolom van $M^{30}$ is ongeveer $0{,}732$: ongeveer $146$ studenten
 
+- id: b4-volleybal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toestand die je niet verlaat
+  sectie: 2
+  tags: [overgangsmatrix, absorberend, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \foreach \n in {1,...,5} \node[knoop] (k\n) at ({1.25*(\n-1)},0) {\n};
+        \foreach \a/\b in {2/3,3/4,4/5} \draw[boog] (k\a) to[bend left=32] node[kans,above=1pt] {0,6} (k\b);
+        \foreach \a/\b in {4/3,3/2,2/1} \draw[boog] (k\a) to[bend left=32] node[kans,below=1pt] {0,4} (k\b);
+        \draw[boog] (k1) to[lus] node[kans,above] {1} (k1);
+        \draw[boog] (k5) to[lus] node[kans,above] {1} (k5);
+        \node[below,align=left,font=\scriptsize] at (2.5,-.95) {1: ploeg $B$ wint de set\\2: $B$ staat één punt voor\\3: gelijke stand\\4: $A$ staat één punt voor\\5: ploeg $A$ wint de set};
+      \end{tikzpicture}
+  opgave: |-
+    In het volleybal staat het 24-24. De set gaat door tot een ploeg twee punten voorsprong heeft: die ploeg wint de set. Ploeg $A$ wint elk punt met kans $0{,}6$, ploeg $B$ met kans $0{,}4$. In het diagram is elke stap één punt. $M$ is de overgangsmatrix, in de volgorde $1$ tot $5$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke kolommen van $M$ hebben een $1$ op de hoofddiagonaal? Online geef je de nummers van klein naar groot.
+      antwoord: |-
+        kolom $1$ en $5$: na de set verandert er niets meer
+      nakijken: {getallen: [1, 5]}
+    - opgave: |-
+        Het staat gelijk. Hoe groot is de kans dat de set na precies twee punten beslist is?
+      antwoord: |-
+        $0{,}6^2 + 0{,}4^2 = 0{,}52$
+      nakijken: {getal: 0.52}
+      fouten:
+        - antwoord: 0.36
+          uitleg: |-
+            Dat is de kans dat ploeg $A$ dan wint. Ook ploeg $B$ kan twee punten na elkaar winnen.
+        - antwoord: 0.48
+          uitleg: |-
+            Dat is de kans dat het na twee punten weer gelijk staat.
+    - opgave: |-
+        Bereken $M^{50}$ met je rekentoestel. Hoe groot is, bij een gelijke stand, de kans dat ploeg $A$ de set wint? Rond af op drie decimalen.
+      antwoord: |-
+        rij $5$, kolom $3$ van $M^{50}$: ongeveer $0{,}692$
+      nakijken: {getal: 0.692, tol: 0.001}
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Dat is de kans om één punt te winnen. Ploeg $A$ heeft er twee voorsprong nodig.
+        - antwoord: 0.308
+          uitleg: |-
+            Dat is de kans dat ploeg $B$ wint: rij $1$, kolom $3$.
+        - antwoord: 0.36
+          uitleg: |-
+            Dat is de kans dat ploeg $A$ al na twee punten wint. Na een nieuwe gelijke stand kan het ook nog.
+    - opgave: |-
+        Ploeg $B$ staat één punt voor. Hoe groot is de kans dat ploeg $A$ toch nog de set wint? Rond af op drie decimalen.
+      antwoord: |-
+        rij $5$, kolom $2$: ongeveer $0{,}415$. Dat is ook $0{,}6 \cdot 0{,}692$: eerst gelijkmaken, dan winnen
+      nakijken: {getal: 0.415, tol: 0.001}
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Zo groot is de kans dat het weer gelijk wordt. Daarna moet ploeg $A$ de set nog winnen.
+        - antwoord: 0.877
+          uitleg: |-
+            Dat is de kans als ploeg $A$ één punt voor staat: kolom $4$.
+    - opgave: |-
+        Waar of niet waar: op lange termijn maakt het niet uit in welke toestand je begint.
+      antwoord: |-
+        niet waar: vanuit $3$ wint ploeg $A$ met kans $0{,}692$, vanuit $2$ met kans $0{,}415$. De kolommen van $M^{50}$ zijn niet gelijk, want er zijn twee toestanden die je niet verlaat
+      nakijken: {waar: false}
+
 - id: b4-leslie-vis
   soort: bundel
   niveau: 1
@@ -748,6 +1782,153 @@
         $L = \begin{bmatrix} 0{,}2 & 1{,}6 \\ 0{,}5 & 0 \end{bmatrix}$, $X_0 = \begin{bmatrix} 100 \\ 50 \end{bmatrix}$
       antwoord: |-
         de groeifactor is ongeveer $1{,}000$: de populatie blijft stabiel
+
+- id: b4-weidevogel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Groei op lange termijn
+  sectie: 3
+  tags: [lesliematrix, groei, context]
+  opgave: |-
+    De lesliematrix van een fictieve weidevogel is ${L = \begin{bmatrix} 0 & 1{,}4 & 1{,}6 \\ 0{,}3 & 0 & 0 \\ 0 & 0{,}6 & 0 \end{bmatrix}}$, met klassen van een jaar. Een natuurvereniging vergelijkt twee maatregelen. Als de nesten beschermd worden, stijgt de overlevingskans van klasse 1 van $0{,}3$ naar $0{,}45$. Met een jachtverbod stijgt die van klasse 2 van $0{,}6$ naar $0{,}9$. Gebruik je rekentoestel, met een begintoestand naar keuze.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke factor verandert de populatie nu per jaar op lange termijn, zonder maatregel? Rond af op twee decimalen.
+      antwoord: |-
+        ongeveer $0{,}87$: ze krimpt elk jaar met ongeveer $13\,\%$
+      nakijken: {getal: 0.87, tol: 0.005}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Dat is het percentage waarmee de populatie krimpt. De factor is wat er overblijft.
+        - antwoord: 0.13
+          uitleg: |-
+            Dat is het deel dat elk jaar verdwijnt. De factor is wat er overblijft.
+        - antwoord: 1.15
+          uitleg: |-
+            Je deelt het vorige jaar door het volgende. Deel het totaal na één stap meer door het totaal ervoor.
+    - opgave: |-
+        Beide maatregelen maken een overlevingskans anderhalve keer zo groot. Met welke groeit de populatie op lange termijn?
+      antwoord: |-
+        (A): de factoren zijn ongeveer $1{,}03$ en $0{,}94$. Alle jongen komen van vogels die klasse 2 gehaald hebben
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen met het beschermen van de nesten
+            - |-
+              alleen met het jachtverbod
+            - |-
+              met elk van de twee
+            - |-
+              met geen van de twee
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met het jachtverbod is de factor ongeveer $0{,}94$, nog altijd kleiner dan $1$.
+        - antwoord: 2
+          uitleg: |-
+            Met beide wordt de factor groter, maar bij het jachtverbod blijft hij onder $1$.
+        - antwoord: 3
+          uitleg: |-
+            Reken met $0{,}45$ in plaats van $0{,}3$, en laat $0{,}6$ staan.
+    - opgave: |-
+        Met hoeveel procent per jaar groeit de populatie dan? Rond af op één decimaal.
+      antwoord: |-
+        de factor is ongeveer $1{,}025$: $2{,}5\,\%$ per jaar
+      nakijken: {getal: 2.5, tol: 0.06, eenheid: '%'}
+      fouten:
+        - antwoord: 102.5
+          uitleg: |-
+            Dat is de factor in procent. De groei is wat er boven $100\,\%$ komt.
+        - antwoord: 1.025
+          uitleg: |-
+            Dat is de groeifactor. Gevraagd is het percentage dat erbij komt.
+    - opgave: |-
+        Waar of niet waar: als elke vogel van klasse 2 klasse 3 haalt, en al de rest blijft zoals nu, dan groeit de populatie.
+      antwoord: |-
+        niet waar: ook met $1$ in plaats van $0{,}6$ is de factor maar ongeveer $0{,}96$. Een jong krijgt dan gemiddeld $0{,}3 \cdot (1{,}4 + 1{,}6) = 0{,}9$ jongen in zijn leven, minder dan één
+      nakijken: {waar: false}
+
+- id: b4-hazen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Groei op lange termijn
+  sectie: 3
+  tags: [lesliematrix, groei, grafiek, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize,x=.46cm,y=.042cm]
+        \foreach \t in {0,10,...,100} \draw[black!14,very thin] (-.5,\t) -- (10.5,\t);
+        \foreach \t in {0,20,...,100} \node[left] at (-.5,\t) {\t\,\%};
+        \foreach \n/\a/\b in {0/33.8/55.9,1/82.9/94.8,2/36.6/94.5,3/70.1/84.7,4/55.6/94.6,5/60.6/87.5,6/60.8/91.1,7/59.0/89.8,8/60.7/89.9,9/59.6/90.2,10/60.2/89.8} {
+          \fill[accent!70] (\n-.36,0) rectangle (\n+.36,\a);
+          \fill[accent!40] (\n-.36,\a) rectangle (\n+.36,\b);
+          \fill[accent!15] (\n-.36,\b) rectangle (\n+.36,100);
+          \draw[accent] (\n-.36,0) rectangle (\n+.36,\a) (\n-.36,\a) rectangle (\n+.36,\b) (\n-.36,\b) rectangle (\n+.36,100);
+          \node[below] at (\n,0) {\n};}
+        \node at (5,-17) {jaar};
+        \foreach \x/\t/\c in {0/70/1,3.7/40/2,7.4/15/3} {\fill[accent!\t] (\x,-33) rectangle +(.5,5.5); \draw[accent] (\x,-33) rectangle +(.5,5.5); \node[right] at (\x+.5,-30.2) {klasse \c};}
+      \end{tikzpicture}
+  opgave: |-
+    In een fictief natuurgebied worden hazen uitgezet. De figuur toont hoe de vrouwtjes over drie leeftijdsklassen van een jaar verdeeld zijn. Vanaf jaar 10 ligt die verdeling vast. In jaar 10 zijn er $500$ vrouwtjes, in jaar 11 $600$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel vrouwtjes zitten er in jaar 10 in klasse 2?
+      antwoord: |-
+        het middelste deel van de staaf loopt van $60\,\%$ tot $90\,\%$, dus $30\,\%$ van $500$: $150$
+      nakijken: {getal: 150, tol: 10}
+      fouten:
+        - antwoord: 450
+          uitleg: |-
+            $90\,\%$ is de bovenkant van klasse 2. Trek het deel van klasse 1 eronder af.
+        - antwoord: 30
+          uitleg: |-
+            Dat is het percentage. Neem $30\,\%$ van $500$.
+    - opgave: |-
+        Met hoeveel procent per jaar groeit de populatie vanaf jaar 10?
+      antwoord: |-
+        $\frac{600}{500} = 1{,}2$: $20\,\%$
+      nakijken: {getal: 20, eenheid: '%'}
+      fouten:
+        - antwoord: 120
+          uitleg: |-
+            De factor is $1{,}2$, of $120\,\%$. Er komt dus $20\,\%$ bij.
+        - antwoord: 1.2
+          uitleg: |-
+            Dat is de groeifactor, niet het percentage.
+        - antwoord: 100
+          uitleg: |-
+            Dat is het aantal dat erbij komt, niet het percentage.
+    - opgave: |-
+        Hoeveel jaar na jaar 10 zijn er voor het eerst meer dan dubbel zoveel vrouwtjes als in jaar 10?
+      antwoord: |-
+        $1{,}2^3 \approx 1{,}73$ en $1{,}2^4 \approx 2{,}07$: na $4$ jaar
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Er komen niet elk jaar $100$ vrouwtjes bij, maar $20\,\%$ van steeds meer.
+        - antwoord: 14
+          uitleg: |-
+            Dat is het jaar zelf. Gevraagd is hoeveel jaar na jaar 10.
+    - opgave: |-
+        Hoe groot is de overlevingskans van klasse 1 naar klasse 2? Vergelijk klasse 1 in jaar 10 met klasse 2 in jaar 11.
+      antwoord: |-
+        in jaar 10 zitten er $0{,}6 \cdot 500 = 300$ in klasse 1, in jaar 11 $0{,}3 \cdot 600 = 180$ in klasse 2: $\frac{180}{300} = 0{,}6$
+      nakijken: {getal: 0.6, tol: 0.02}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Je vergelijkt de twee klassen in hetzelfde jaar. De dieren van klasse 1 zitten pas een jaar later in klasse 2, en dan is het totaal $600$.
+        - antwoord: 0.3
+          uitleg: |-
+            Dat is het aandeel van klasse 2 in de populatie, geen overlevingskans.
 
 - id: b4-vangst
   soort: bundel
@@ -905,6 +2086,103 @@
       antwoord: |-
         ja, als $v_1 + o = 1$ en $v_2 = 1$, bijvoorbeeld $\begin{bmatrix} 0{,}4 & 1 \\ 0{,}6 & 0 \end{bmatrix}$. Het totaal blijft dan gelijk: elk jaar komen er evenveel jongen bij als er dieren sterven
 
+- id: b4-altijd
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave]
+  opgave: |-
+    Is de bewering altijd, soms of nooit waar? Verklaar je keuze.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Elk element van een overgangsmatrix $M$ is groter dan $0$. Dan is ook elk element van $M^2$ groter dan $0$.
+      antwoord: |-
+        (A) altijd: elk element van $M^2$ is een som van producten van positieve getallen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Een graaf heeft een lus bij knoop $A$. Dan is $(V^2)_{AA} = 0$.
+      antwoord: |-
+        (C) nooit: twee keer de lus nemen is een weg van lengte $2$ van $A$ naar $A$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een lus mag je twee keer na elkaar nemen. Wat voor weg geeft dat?
+    - opgave: |-
+        Een Markovketen heeft twee toestanden, die je allebei kunt verlaten. De kans om te blijven is in toestand 1 groter dan in toestand 2. Dan is het aandeel van toestand 1 in het evenwicht groter dan $\frac{1}{2}$.
+      antwoord: |-
+        (A) altijd: in het evenwicht vertrekken er uit beide toestanden evenveel. Uit toestand 1 vertrekt een kleiner deel, dus moet toestand 1 groter zijn
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het lijkt af te hangen van de getallen, maar in het evenwicht vertrekken er uit beide toestanden evenveel. Wat volgt daaruit als uit toestand 1 een kleiner deel vertrekt?
+    - opgave: |-
+        Alle overlevingskansen in een lesliematrix zijn $1$. Dan groeit de populatie op lange termijn.
+      antwoord: |-
+        (B) soms: een dier krijgt in zijn leven gemiddeld $v_1 + v_2 + \cdots$ jongen, en ze groeit alleen als dat meer dan $1$ is. Met $\km{0 & 2 \\ 1 & 0}$ groeit ze, met $\km{0 & 0{,}5 \\ 1 & 0}$ sterft ze uit
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De dieren van de oudste klasse sterven nog altijd. Wat als er te weinig jongen zijn?
+    - opgave: |-
+        Een Markovketen heeft een toestand die je nooit meer verlaat. Dan komt op lange termijn alles in die toestand terecht.
+      antwoord: |-
+        (B) soms: het hangt ervan af of je er vanuit elke andere toestand kunt komen. Met $\km{1 & 0{,}5 \\ 0 & 0{,}5}$ wel, met $\km{1 & 0 & 0 \\ 0 & 0{,}5 & 0{,}5 \\ 0 & 0{,}5 & 0{,}5}$ niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat geldt alleen als je er vanuit elke andere toestand kunt komen. Zoek een voorbeeld waar dat niet zo is.
+
 - id: b4-bewijs
   soort: bundel
   pakketten: [2, 3, 4]
@@ -984,6 +2262,82 @@
         $V = \begin{bmatrix} 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{bmatrix}$; van $A$ naar $D$
       antwoord: |-
         $V^2 = \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 \\ 1 & 2 & 1 & 0 \\ 1 & 0 & 1 & 2 \end{bmatrix}$; $(V^2)_{DA} = 1$
+
+- id: b4-doolhof
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wegen tellen
+  sectie: 1
+  tags: [graaf, verbindingsmatrix, macht, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,x=1.3cm,y=1.3cm]
+        \foreach \k/\r/\l in {0/2/A,1/2/B,2/2/C,0/1/D,1/1/E,2/1/F,0/0/G,1/0/H,2/0/I} \node[text=accent,font=\small\bfseries] at (\k+.5,\r+.5) {\l};
+        \draw[black!75,line width=1.4pt] (0,0) rectangle (3,3);
+        % muren zonder deur: A-D, D-E, H-I
+        \draw[black!75,line width=1.4pt] (0,2) -- (1,2) (1,1) -- (1,2) (2,0) -- (2,1);
+        % muren met een deur in het midden: A-B, B-C, E-F, G-H, D-G, B-E, E-H, C-F, F-I
+        \foreach \x/\y in {1/2,2/2,2/1,1/0} \draw[black!75,line width=1.4pt] (\x,\y) -- (\x,\y+.3) (\x,\y+.7) -- (\x,\y+1);
+        \foreach \x/\y in {0/1,1/2,1/1,2/2,2/1} \draw[black!75,line width=1.4pt] (\x,\y) -- (\x+.3,\y) (\x+.7,\y) -- (\x+1,\y);
+        \node[below,align=center] at (1.5,-.25) {\renewcommand{\arraystretch}{1.2}\begin{tabular}{l|cccccc} $n$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline $(V^n)_{IA}$ & 0 & 0 & 0 & 2 & 0 & 13 \end{tabular}};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur is het plan van een doolhof met negen kamers. Een opening in een muur is een deur. Je begint in kamer $A$ en zoekt de schat in kamer $I$. In de graaf bij het doolhof is elke kamer een knoop en elke deur een lijn. De computer berekende het element in rij $I$ en kolom $A$ van de machten van de verbindingsmatrix $V$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Door hoeveel deuren moet je minstens om van $A$ in $I$ te komen? Lees het af in de tabel en controleer op het plan.
+      antwoord: |-
+        $4$: dat is de eerste macht waarvoor het element niet $0$ is
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is het aantal wegen van lengte $4$. Je zoekt de lengte zelf: de waarde van $n$.
+        - antwoord: 6
+          uitleg: |-
+            Bij $n = 6$ zijn er veel wegen, maar bij een kleinere $n$ zijn er ook al.
+    - opgave: |-
+        Hoeveel wegen van hoogstens $6$ deuren zijn er van $A$ naar $I$?
+      antwoord: |-
+        tel de machten $1$ tot $6$ op: $2 + 13 = 15$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Dat zijn de wegen van precies $6$ deuren. De kortere wegen tellen ook mee.
+    - opgave: |-
+        Je sluit één deur. Daarna is $(V^4)_{IA} = 1$. Welke deur kan dat zijn?
+      antwoord: |-
+        (B): van de twee kortste wegen, $A$, $B$, $C$, $F$, $I$ en $A$, $B$, $E$, $F$, $I$, valt er precies één weg
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de deur tussen $A$ en $B$
+            - |-
+              de deur tussen $B$ en $C$
+            - |-
+              de deur tussen $F$ en $I$
+            - |-
+              de deur tussen $G$ en $H$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Alle wegen beginnen met die deur. Zonder haar kom je nooit in $I$, dus dan staat er $0$.
+        - antwoord: 2
+          uitleg: |-
+            Alle wegen naar $I$ eindigen met die deur. Zonder haar staat er $0$.
+        - antwoord: 3
+          uitleg: |-
+            Die deur ligt niet op een kortste weg: er blijven twee wegen van lengte $4$.
+    - opgave: |-
+        Waar of niet waar: voor elke oneven $n$ is ${(V^n)_{IA} = 0}$.
+      antwoord: |-
+        waar: kleur de kamers zoals een schaakbord. Bij elke deur wissel je van kleur, en $A$ en $I$ hebben dezelfde kleur, dus je hebt altijd een even aantal deuren nodig
+      nakijken: {waar: true}
 
 - id: b4-ev-ctx
   soort: bundel
