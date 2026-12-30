@@ -68,10 +68,10 @@
       antwoord: |-
         $k_{23} = -6$, $k_{32} = 7$
     - opgave: |-
-        Op welke plaats staat het element $9$? Schrijf het met de notatie $k_{ij}$.
+        Op welke plaats staat het element $9$? Schrijf het met de notatie $k_{ij}$. Online geef je eerst de rij en dan de kolom.
       antwoord: |-
         $k_{33} = 9$
-      nakijken: {getal: 9}
+      nakijken: {getallen: [3, 3]}
     - opgave: |-
         Bestaat $k_{43}$? En $k_{34}$?
       antwoord: |-
@@ -85,6 +85,79 @@
       antwoord: |-
         $(-1) \cdot 5 - (-4) = -1$
       nakijken: {getal: -1}
+
+- id: b1-lijst
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Dimensie en elementen
+  tags: [matrix, dimensie, getransponeerde, context]
+  opgave: |-
+    Een programma bewaart een $4 \times 6$-matrix $A$ als één lange lijst van $24$ getallen, rij per rij: eerst rij 1 van links naar rechts, dan rij 2, enzovoort. De eerste plaats in de lijst heeft nummer 1.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op welke plaats in de lijst staat $a_{23}$?
+      antwoord: |-
+        na de $6$ getallen van rij 1 nog $3$ verder: plaats $9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Dat is de plaats van $a_{32}$. De eerste index is de rij, de tweede de kolom.
+        - antwoord: 10
+          uitleg: |-
+            Je telt kolom per kolom, met $4$ getallen per kolom. Het programma gaat rij per rij, en een rij heeft $6$ getallen.
+    - opgave: |-
+        Welk element staat op plaats $17$? Online geef je eerst de rij en dan de kolom.
+      antwoord: |-
+        $17 = 2 \cdot 6 + 5$: twee volle rijen en dan het vijfde getal, dus $a_{35}$
+      nakijken: {getallen: [3, 5]}
+      fouten:
+        - antwoord: [2, 5]
+          uitleg: |-
+            Er zijn twee volle rijen \textit{voorbij}: je zit in rij 3.
+        - antwoord: [5, 3]
+          uitleg: |-
+            Eerst de rij, dan de kolom. Een rij 5 bestaat hier niet.
+    - opgave: |-
+        Op welke plaats staat $a_{ij}$?
+      antwoord: |-
+        (B): er zijn $i - 1$ volle rijen van $6$ getallen voorbij
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $6i + j$
+            - |-
+              $6(i - 1) + j$
+            - |-
+              $4(i - 1) + j$
+            - |-
+              $6(j - 1) + i$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Probeer $a_{11}$: dat geeft plaats $7$, terwijl het op plaats $1$ staat.
+        - antwoord: 2
+          uitleg: |-
+            Een rij heeft evenveel getallen als er kolommen zijn: $6$, niet $4$.
+        - antwoord: 3
+          uitleg: |-
+            Hier zijn de rij en de kolom verwisseld.
+    - opgave: |-
+        Ook $A\tr$ wordt rij per rij bewaard. Op welke plaats in die nieuwe lijst staat het getal dat bij $A$ op plaats $9$ stond?
+      antwoord: |-
+        $a_{23}$ wordt het element in rij 3, kolom 2 van $A\tr$, en een rij van $A\tr$ heeft $4$ getallen: $2 \cdot 4 + 2 = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            $A\tr$ is een $6 \times 4$-matrix: een rij heeft nu $4$ getallen, geen $6$.
+        - antwoord: 9
+          uitleg: |-
+            In $A\tr$ staat dat getal in rij 3, kolom 2: het verhuist in de lijst.
 
 - id: b1-regel1
   soort: bundel
@@ -121,6 +194,49 @@
         de $3 \times 1$-matrix met $h_{ij} = 10 - 4i$
       antwoord: |-
         $\km{6 \\ 2 \\ -2}$
+
+- id: b1-groot
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Matrix uit een voorschrift
+  tags: [matrix, voorschrift, symmetrisch]
+  opgave: |-
+    $A$ is de $100 \times 100$-matrix met $a_{ij} = 2i - j$. Je hoeft ze niet op te schrijven.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal staat in rij $30$, kolom $20$?
+      antwoord: |-
+        $2 \cdot 30 - 20 = 40$
+      nakijken: {getal: 40}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Je berekende $2 \cdot 20 - 30$. In $a_{ij}$ is $i$ de rij en $j$ de kolom.
+    - opgave: |-
+        Wat is het grootste element van $A$? En het kleinste? Online geef je eerst het grootste.
+      antwoord: |-
+        grootste: $2 \cdot 100 - 1 = 199$ (linksonder); kleinste: $2 \cdot 1 - 100 = -98$ (rechtsboven)
+      nakijken: {getallen: [199, -98]}
+      fouten:
+        - antwoord: [100, 1]
+          uitleg: |-
+            Dat zijn de elementen rechtsonder en linksboven. Voor het grootste neem je $i$ zo groot en $j$ zo klein mogelijk.
+    - opgave: |-
+        Hoeveel elementen van $A$ zijn $0$?
+      antwoord: |-
+        $j = 2i$ met $j \leqslant 100$ geeft $i = 1, 2, \ldots$ tot en met $50$: er zijn er $50$
+      nakijken: {getal: 50}
+      fouten:
+        - antwoord: 100
+          uitleg: |-
+            Niet elke rij heeft een nul: in rij $60$ zou die in kolom $120$ staan, en die bestaat niet.
+    - opgave: |-
+        Waar of niet waar: $A$ is symmetrisch.
+      antwoord: |-
+        niet waar: $a_{12} = 0$, maar $a_{21} = 3$
+      nakijken: {waar: false}
 
 - id: b1-regel2
   soort: bundel
@@ -344,6 +460,70 @@
       antwoord: |-
         ja: $A\tr = A$, dus ook $(A\tr)\tr = A = A\tr$
 
+- id: b1-hutten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Getransponeerde en symmetrie
+  tags: [matrix, getransponeerde, symmetrisch, context]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|cccc} & $P$ & $Q$ & $R$ & $S$ \\ \hline $P$ & 0 & 7 & 12 & 9 \\ $Q$ & & 0 & 6 & 11 \\ $R$ & & & 0 & 8 \\ $S$ & & & & 0 \end{tabular}}
+  opgave: |-
+    De tabel geeft de kortste afstand in km tussen vier berghutten $P$, $Q$, $R$ en $S$, langs de wandelpaden. Heen en terug is de afstand dezelfde. De matrix $A$ is de volledige tabel, ook met de lege vakjes ingevuld.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel is $a_{42}$?
+      antwoord: |-
+        $A$ is symmetrisch: $a_{42} = a_{24} = 11$
+      nakijken: {getal: 11}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Leeg is niet nul: de afstand van $S$ naar $Q$ is dezelfde als die van $Q$ naar $S$.
+        - antwoord: 8
+          uitleg: |-
+            Dat is de afstand tussen $R$ en $S$. Rij 4 is $S$, kolom 2 is $Q$.
+    - opgave: |-
+        Bereken de som van alle elementen van $A$.
+      antwoord: |-
+        elke afstand staat er twee keer: $2 \cdot (7 + 12 + 9 + 6 + 11 + 8) = 106$
+      nakijken: {getal: 106}
+      fouten:
+        - antwoord: 53
+          uitleg: |-
+            Je telt alleen de getallen boven de hoofddiagonaal. In $A$ staat elk daarvan twee keer.
+    - opgave: |-
+        Een grotere kaart heeft tien hutten. Hoeveel afstanden moet je kennen om de hele matrix in te vullen? De nullen tellen niet mee.
+      antwoord: |-
+        $100 - 10 = 90$ plaatsen naast de hoofddiagonaal, en de helft volstaat: $45$
+      nakijken: {getal: 45}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            De matrix is symmetrisch: de helft van die plaatsen ken je dan al.
+        - antwoord: 50
+          uitleg: |-
+            Haal eerst de $10$ nullen op de hoofddiagonaal weg, en neem dan de helft.
+        - antwoord: 55
+          uitleg: |-
+            De $10$ nullen op de hoofddiagonaal tellen niet mee.
+    - opgave: |-
+        Hut $Q$ ligt hoger dan $P$. Van $P$ naar $Q$ stap je $2{,}5$ uur, van $Q$ naar $P$ maar $2$ uur. Waar of niet waar: de matrix $T$ met alle wandeltijden is symmetrisch.
+      antwoord: |-
+        niet waar: de twee tijden staan op gespiegelde plaatsen, en $2{,}5 \neq 2$
+      nakijken: {waar: false}
+    - opgave: |-
+        Welk getal staat in rij 1, kolom 2 van $T + T\tr$? Wat betekent het?
+      antwoord: |-
+        $2{,}5 + 2 = 4{,}5$: de tijd in uur om van $P$ naar $Q$ en terug te stappen
+      nakijken: {getal: 4.5}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $T\tr$ is niet gelijk aan $T$: op die plaats staat in $T\tr$ de tijd in de andere richting.
+
 - id: b1-ber-som
   soort: bundel
   niveau: 1
@@ -404,6 +584,85 @@
         $0{,}5\km{8 & 3 \\ -2 & 0} + \km{1 & 0{,}5 \\ 2 & 1}$
       antwoord: |-
         $\km{5 & 2 \\ 1 & 1}$
+
+- id: b1-foto
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Som en veelvoud
+  tags: [matrix, som, veelvoud, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.05cm,y=.85cm,font=\small]
+        \foreach \r/\k/\v in {1/1/90,1/2/70,1/3/45,1/4/60,2/1/85,2/2/30,2/3/10,2/4/55,3/1/95,3/2/40,3/3/25,3/4/80}{
+          \pgfmathtruncatemacro{\donker}{100-\v}
+          \fill[black!\donker] (\k,-\r) rectangle (\k+1,-\r-1);
+          \ifnum\v>50\relax\node[text=black] at (\k+.5,-\r-.5) {\v};\else\node[text=white] at (\k+.5,-\r-.5) {\v};\fi}
+        \draw[black!60] (1,-1) rectangle (5,-4);
+      \end{tikzpicture}
+  opgave: |-
+    Een foto in zwart-wit is een matrix: elk vakje heeft een helderheid, van $0$ (zwart) tot $100$ (wit). De figuur toont zo'n kleine foto, met haar $3 \times 4$-matrix $F$. Neem ook de $3 \times 4$-matrix $E$ met alleen enen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk element van $F$ hoort bij het donkerste vakje? Online geef je eerst de rij en dan de kolom.
+      antwoord: |-
+        $f_{23} = 10$
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [3, 2]
+          uitleg: |-
+            Eerst de rij, dan de kolom. $f_{32}$ is $40$.
+        - antwoord: [3, 1]
+          uitleg: |-
+            Daar staat het grootste getal, en dat is het lichtste vakje: $0$ is zwart.
+    - opgave: |-
+        Bij het negatief van de foto wordt zwart wit en wit zwart. De matrix is $N = 100E - F$. Bereken $n_{14}$.
+      antwoord: |-
+        $100 \cdot 1 - 60 = 40$
+      nakijken: {getal: 40}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Dat is $f_{14}$. Trek dat getal nog af van $100$.
+        - antwoord: 10
+          uitleg: |-
+            Je nam $f_{11} = 90$. Rij 1, kolom 4 is het laatste vakje van de bovenste rij.
+    - opgave: |-
+        De matrix $1{,}25F$ geeft een helderder foto. Een vakje met $100$ of meer wordt helemaal wit getoond. Hoeveel vakjes worden wit?
+      antwoord: |-
+        $1{,}25v \geqslant 100$ als $v \geqslant 80$: de vakjes met $80$, $85$, $90$ en $95$, dus $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Vergeet het vakje met $80$ niet: $1{,}25 \cdot 80 = 100$, precies wit.
+    - opgave: |-
+        Met welke matrix wordt elk getal van $F$ precies $15$ groter?
+      antwoord: |-
+        (C) $F + 15E$: in $15E$ staat op elke plaats $15$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $15F$
+            - |-
+              $1{,}15F$
+            - |-
+              $F + 15E$
+            - |-
+              $F + 15I_3$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan wordt elk getal $15$ keer zo groot.
+        - antwoord: 1
+          uitleg: |-
+            Dan wordt elk getal $15~\%$ groter: $80$ wordt $92$, maar $40$ wordt $46$.
+        - antwoord: 3
+          uitleg: |-
+            $I_3$ is een $3 \times 3$-matrix, dus die som bestaat niet. Ze heeft ook alleen op de hoofddiagonaal enen.
 
 - id: b1-ber-prod
   soort: bundel
@@ -759,6 +1018,98 @@
       antwoord: |-
         $4 \times 4$: $X$ moet vierkant zijn
 
+- id: b1-effect
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Product
+  tags: [matrix, product]
+  opgave: |-
+    Neem $A = \km{4 & 7 \\ 1 & 3}$, $P = \km{0 & 1 \\ 1 & 0}$ en $D = \km{2 & 0 \\ 0 & 1}$.\par\smallskip Een product met $P$ of $D$ verandert de rijen of de kolommen van $A$. Welk product geeft de matrix?
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $\km{7 & 4 \\ 3 & 1}$
+      antwoord: |-
+        (B) $AP$: de kolommen zijn verwisseld
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $PA$
+            - |-
+              $AP$
+            - |-
+              $DA$
+            - |-
+              $AD$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $PA = \km{1 & 3 \\ 4 & 7}$: met $P$ links verwissel je de rijen.
+    - opgave: |-
+        $\km{8 & 14 \\ 1 & 3}$
+      antwoord: |-
+        (C) $DA$: rij 1 is verdubbeld
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $PA$
+            - |-
+              $AP$
+            - |-
+              $DA$
+            - |-
+              $AD$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $AD = \km{8 & 7 \\ 2 & 3}$: met $D$ rechts verdubbel je kolom 1.
+    - opgave: |-
+        $\km{1 & 3 \\ 4 & 7}$
+      antwoord: |-
+        (A) $PA$: de rijen zijn verwisseld
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $PA$
+            - |-
+              $AP$
+            - |-
+              $DA$
+            - |-
+              $AD$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $AP = \km{7 & 4 \\ 3 & 1}$: met $P$ rechts verwissel je de kolommen.
+    - opgave: |-
+        $\km{8 & 7 \\ 2 & 3}$
+      antwoord: |-
+        (D) $AD$: kolom 1 is verdubbeld
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $PA$
+            - |-
+              $AP$
+            - |-
+              $DA$
+            - |-
+              $AD$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $DA = \km{8 & 14 \\ 1 & 3}$: met $D$ links verdubbel je rij 1.
+
 - id: b1-xvgl1
   soort: bundel
   niveau: 1
@@ -883,6 +1234,87 @@
         $p = 2$
       nakijken: {getal: 2}
 
+- id: b1-verandert
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Product
+  tags: [matrix, product]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \matrix[getallen] (c) {4 \& 1 \& 2 \& -1 \\ 8 \& 0 \& -8 \& 10 \\ -1 \& 6 \& 10 \& 1 \\};
+        \matrix[getallen,above=6mm of c] (b) {2 \& 1 \& -2 \& 5 \\ -1 \& 3 \& 4 \& 2 \\ 1 \& 0 \& 2 \& -3 \\};
+        \matrix[getallen,left=8mm of c] (a) {1 \& 0 \& 2 \\ 3 \& -1 \& 1 \\ 0 \& 2 \& 1 \\};
+        \node[above=1mm of a] {$A$};
+        \node[above=.5mm of b] {$B$};
+        \node[below=.5mm of c] {$AB$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont $A$, $B$ en hun product: elk element van $AB$ staat naast zijn rij van $A$ en onder zijn kolom van $B$. In elke vraag verander je één ding, telkens vanaf de matrices in de figuur.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je maakt alleen $a_{21}$ groter. Hoeveel elementen van $AB$ veranderen er?
+      antwoord: |-
+        $a_{21}$ zit alleen in rij 2 van $A$, dus rij 2 van $AB$ verandert: $4$ elementen
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je gebruikt rij 2 van $A$ bij elke kolom van $B$, niet maar één keer.
+        - antwoord: 3
+          uitleg: |-
+            Dat zou een hele kolom van $AB$ zijn. Een rij van $A$ hoort bij een rij van $AB$.
+    - opgave: |-
+        $a_{21}$ wordt $5$ in plaats van $3$. Wat wordt het element van $AB$ in rij 2, kolom 4?
+      antwoord: |-
+        er komt $2 \cdot b_{14} = 2 \cdot 5 = 10$ bij: $10 + 10 = 20$
+      nakijken: {getal: 20}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            $a_{21}$ wordt in het product nog vermenigvuldigd met $b_{14} = 5$: er komt $2 \cdot 5$ bij, niet $2$.
+    - opgave: |-
+        $b_{32}$ wordt $10$ in plaats van $0$. Wat wordt kolom 2 van $AB$, van boven naar onder?
+      antwoord: |-
+        er komt $10$ keer kolom 3 van $A$ bij: $1 + 20 = 21$, $0 + 10 = 10$ en $6 + 10 = 16$, dus $\km{21 \\ 10 \\ 16}$
+      nakijken: {getallen: [21, 10, 16]}
+      fouten:
+        - antwoord: [1, 0, 16]
+          uitleg: |-
+            Kolom 2 van $B$ komt in elk element van kolom 2 van $AB$ voor, niet alleen in rij 3.
+    - opgave: |-
+        Je vermenigvuldigt kolom 1 van $B$ met $3$. Wat gebeurt er met $AB$?
+      antwoord: |-
+        (A): kolom 1 van $AB$ is $A$ maal kolom 1 van $B$, de andere kolommen veranderen niet
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen kolom 1 wordt maal $3$
+            - |-
+              alleen rij 1 wordt maal $3$
+            - |-
+              alles wordt maal $3$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De kolommen van $AB$ horen bij de kolommen van $B$, de rijen van $AB$ bij de rijen van $A$.
+        - antwoord: 2
+          uitleg: |-
+            Dat gebeurt als je de hele matrix $B$ met $3$ vermenigvuldigt.
+    - opgave: |-
+        Je verwisselt rij 1 en rij 3 van $A$. Wat wordt rij 1 van $AB$?
+      antwoord: |-
+        ook in $AB$ verwisselen rij 1 en rij 3: $\km{-1 & 6 & 10 & 1}$
+      nakijken: {getallen: [-1, 6, 10, 1]}
+      fouten:
+        - antwoord: [4, 1, 2, -1]
+          uitleg: |-
+            Dat is de oude rij 1. Die staat nu in rij 3.
+
 - id: b1-ctx-bakker
   soort: bundel
   niveau: 2
@@ -979,6 +1411,176 @@
       antwoord: |-
         $52 + 92 = 144$ eieren: $15$ dozen
 
+- id: b1-rekenblad
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Product in een context
+  tags: [matrix, product, context, ict]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|c|l|r|r|r|} \hline & \multicolumn{1}{c|}{A} & \multicolumn{1}{c|}{B} & \multicolumn{1}{c|}{C} & \multicolumn{1}{c|}{D} \\ \hline 1 & & fles & pak & vinnen \\ \hline 2 & juli & 140 & 60 & 90 \\ \hline 3 & augustus & 180 & 75 & 110 \\ \hline 4 & & & & \\ \hline 5 & & huur & onderhoud & \\ \hline 6 & fles & 6 & 1 & \\ \hline 7 & pak & 10 & 2 & \\ \hline 8 & vinnen & 4 & 1 & \\ \hline \end{tabular}}
+  opgave: |-
+    Een duikcentrum verhuurt flessen, duikpakken en vinnen. Het rekenblad toont hoe vaak elk stuk verhuurd werd, en daaronder de huurprijs en de onderhoudskosten per verhuring, in euro. De functie \texttt{PRODUCTMAT} berekent het product van twee matrices. In een lege cel komt \texttt{=PRODUCTMAT(B2:D3;B6:C8)}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de dimensie van het resultaat?
+      antwoord: |-
+        een $2 \times 3$ maal een $3 \times 2$: $2 \times 2$
+      nakijken: {getallen: [2, 2]}
+      fouten:
+        - antwoord: [3, 3]
+          uitleg: |-
+            Dat zijn de binnenste getallen van $(2 \times 3) \cdot (3 \times 2)$. De buitenste geven de dimensie.
+    - opgave: |-
+        Met welke formule bereken je alleen het element in rij 2, kolom 1 van het resultaat?
+      antwoord: |-
+        (D): rij 2 van de eerste matrix (augustus) maal kolom 1 van de tweede (huur)
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              \texttt{=B3*B6}
+            - |-
+              \texttt{=B2*B6+B3*B7}
+            - |-
+              \texttt{=B2*C6+C2*C7+D2*C8}
+            - |-
+              \texttt{=B3*B6+C3*B7+D3*B8}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is alleen de huur van de flessen. Een element is een som van producten, één per soort materiaal.
+        - antwoord: 1
+          uitleg: |-
+            Hier staat een kolom maal een kolom. Neem een rij van de eerste matrix.
+        - antwoord: 2
+          uitleg: |-
+            Dat is rij 1 maal kolom 2: de onderhoudskosten van juli.
+    - opgave: |-
+        Welk getal is dat, en wat betekent het?
+      antwoord: |-
+        $180 \cdot 6 + 75 \cdot 10 + 110 \cdot 4 = 2270$: zoveel euro huur kwam er in augustus binnen
+      nakijken: {getal: 2270}
+      fouten:
+        - antwoord: 350
+          uitleg: |-
+            Dat is het element in rij 1, kolom 2. Rij 2 is augustus, kolom 1 is de huurprijs.
+        - antwoord: 1080
+          uitleg: |-
+            Dat zijn alleen de flessen. Tel ook de pakken en de vinnen mee.
+    - opgave: |-
+        Iemand wisselt de twee bereiken om: \texttt{=PRODUCTMAT(B6:C8;B2:D3)}. Hoeveel getallen heeft het resultaat dan?
+      antwoord: |-
+        een $3 \times 2$ maal een $2 \times 3$ is $3 \times 3$: $9$ getallen, maar ze betekenen niets
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De volgorde telt: nu is het een $3 \times 2$ maal een $2 \times 3$.
+        - antwoord: 0
+          uitleg: |-
+            Het product bestaat wel, want $3 \times 2$ en $2 \times 3$ passen. Je krijgt dus geen foutmelding.
+
+- id: b1-atelier
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Product in een context
+  tags: [matrix, product, getransponeerde, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.1}\begin{tabular}[t]{@{}l@{}}
+      $S$ (aantal stuks):\\[1mm]
+      \begin{tabular}{l|cc} & week 1 & week 2 \\ \hline draagtas & 12 & 15 \\ keukenschort & 20 & 10 \\ etui & 30 & 40 \end{tabular}\\[10mm]
+      $R$ (materiaal per stuk):\\[1mm]
+      \begin{tabular}{l|cc} & stof & band \\ \hline draagtas & 0,5 & 1,2 \\ keukenschort & 0,9 & 2,5 \\ etui & 0,1 & 0,3 \end{tabular}
+      \end{tabular}}
+  opgave: |-
+    Een naaiatelier maakt draagtassen, keukenschorten en etuis. De matrix $S$ geeft het aantal stuks per week, de matrix $R$ hoeveel stof (in m\textsuperscript{2}) en band (in m) er in één stuk gaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk product geeft een tabel met een rij per week en een kolom per materiaal?
+      antwoord: |-
+        (B) $S\tr R$: de kolommen van $S\tr$ en de rijen van $R$ zijn allebei de producten van het atelier
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $SR$
+            - |-
+              $S\tr R$
+            - |-
+              $R\tr S$
+            - |-
+              $SR\tr$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een $3 \times 2$ maal een $3 \times 2$ bestaat niet.
+        - antwoord: 2
+          uitleg: |-
+            Dat geeft dezelfde getallen, maar met een rij per materiaal en een kolom per week.
+        - antwoord: 3
+          uitleg: |-
+            Dat product bestaat, maar je vermenigvuldigt er weken met materialen.
+    - opgave: |-
+        Hoeveel m\textsuperscript{2} stof heeft het atelier in week 2 nodig?
+      antwoord: |-
+        $15 \cdot 0{,}5 + 10 \cdot 0{,}9 + 40 \cdot 0{,}1 = 20{,}5$
+      nakijken: {getal: 20.5}
+      fouten:
+        - antwoord: 27
+          uitleg: |-
+            Dat is de stof voor week 1.
+        - antwoord: 55
+          uitleg: |-
+            Dat is de band voor week 2, in m.
+    - opgave: |-
+        Wat betekent het element in rij 2, kolom 1 van $R\tr S$?
+      antwoord: |-
+        (A): rij 2 van $R\tr$ is de band, kolom 1 van $S$ is week 1; het is $73{,}4$ m
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de band voor week 1
+            - |-
+              de stof voor week 2
+            - |-
+              de band voor week 2
+            - |-
+              de stof voor één schort
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is het element in rij 1, kolom 2 van $R\tr S$, of in rij 2, kolom 1 van $S\tr R$.
+        - antwoord: 2
+          uitleg: |-
+            Band is rij 2, maar week 2 is kolom 2.
+        - antwoord: 3
+          uitleg: |-
+            Dat getal staat in $R$ zelf. In het product is over alle stuks opgeteld.
+    - opgave: |-
+        Ook $SR\tr$ bestaat. In rij 1, kolom 2 daarvan staat $12 \cdot 0{,}9 + 15 \cdot 2{,}5$. Waar of niet waar: dat getal heeft een betekenis voor het atelier.
+      antwoord: |-
+        niet waar: je vermenigvuldigt draagtassen van week 1 met de stof voor een schort, en telt daar m\textsuperscript{2} en m bij elkaar op
+      nakijken: {waar: false}
+    - opgave: |-
+        Band koop je per rol van $25$ m. Hoeveel rollen heeft het atelier nodig voor de twee weken samen?
+      antwoord: |-
+        $73{,}4 + 55 = 128{,}4$ m, en $128{,}4 : 25 = 5{,}136$, dus $6$ rollen
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Met $5$ rollen heb je $125$ m: $3{,}4$ m te weinig. Hier rond je naar boven af.
+
 - id: b1-regels1
   soort: bundel
   niveau: 2
@@ -1043,6 +1645,88 @@
         $(2A)^2 - 2A^2$
       antwoord: |-
         $(2A)^2 - 2A^2 = 2A^2$
+
+- id: b1-gegevens
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rekenregels
+  tags: [matrix, rekenregels, product]
+  opgave: |-
+    $A$ en $B$ zijn $2 \times 2$-matrices. Je kent ze niet, alleen deze vier producten: \[ A^2 = \begin{bmatrix} 4 & 1 \\ 0 & 1 \end{bmatrix}, \quad AB = \begin{bmatrix} 5 & 2 \\ -3 & -2 \end{bmatrix}, \quad BA = \begin{bmatrix} 2 & 1 \\ 6 & 1 \end{bmatrix} \quad\text{en}\quad B^2 = \begin{bmatrix} 1 & 0 \\ 9 & 4 \end{bmatrix} . \]\vspace{2mm}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal staat in rij 2, kolom 1 van $(A + B)^2$?
+      antwoord: |-
+        $(A + B)^2 = A^2 + AB + BA + B^2$, dus $0 - 3 + 6 + 9 = 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Je rekende met $A^2 + 2AB + B^2$. Hier is $AB \neq BA$, dus je hebt $AB + BA$ nodig.
+        - antwoord: 9
+          uitleg: |-
+            Dat is $A^2 + B^2$. De termen $AB$ en $BA$ ontbreken.
+    - opgave: |-
+        Welk getal staat in rij 1, kolom 1 van $(A - B)(A + B)$?
+      antwoord: |-
+        $A^2 + AB - BA - B^2$, dus $4 + 5 - 2 - 1 = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is $A^2 - B^2$. De termen $AB$ en $-BA$ vallen niet weg, want $AB \neq BA$.
+        - antwoord: 0
+          uitleg: |-
+            Dat is $(A + B)(A - B)$: let op het teken van $AB$ en $BA$.
+    - opgave: |-
+        Welk getal staat in rij 1, kolom 1 van $(2A)(3B)$?
+      antwoord: |-
+        $(2A)(3B) = 6AB$, dus $6 \cdot 5 = 30$
+      nakijken: {getal: 30}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Je telt $2$ en $3$ op. De twee getallen vermenigvuldig je: $6AB$.
+    - opgave: |-
+        Welk getal staat in rij 1, kolom 1 van $(AB)^2$?
+      antwoord: |-
+        rij 1 maal kolom 1 van $AB$ met zichzelf: $5 \cdot 5 + 2 \cdot (-3) = 19$
+      nakijken: {getal: 19}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Dat is het kwadraat van het element. Een macht van een matrix bereken je met rij maal kolom.
+        - antwoord: 13
+          uitleg: |-
+            Dat is $A^2B^2$. $(AB)^2$ is $ABAB$, en de middelste $B$ en $A$ mag je niet verwisselen.
+    - opgave: |-
+        Welke matrix ligt met deze gegevens \textit{niet} vast?
+      antwoord: |-
+        (C) $ABA$: $-A$ en $-B$ geven dezelfde vier producten, maar dan verandert $ABA$ van teken. Verder is $BA^2B = (BA)(AB)$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $A^2B^2$
+            - |-
+              $BA^2B$
+            - |-
+              $ABA$
+            - |-
+              $(A - B)^2$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is het product van twee matrices die gegeven zijn: $A^2$ en $B^2$.
+        - antwoord: 1
+          uitleg: |-
+            Zet de haakjes anders: $BA^2B = (BA)(AB)$, en die twee producten ken je.
+        - antwoord: 3
+          uitleg: |-
+            Uitwerken geeft $A^2 - AB - BA + B^2$: vier matrices die gegeven zijn.
 
 - id: b1-macht1
   soort: bundel
@@ -1152,6 +1836,79 @@
         $\km{2 & -1 \\ 1 & 0}^{10}$
       antwoord: |-
         $\km{11 & -10 \\ 10 & -9}$
+
+- id: b1-spots
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Machten
+  tags: [matrix, macht, product, context]
+  figuur:
+    code: |-
+      $M = \km{0 & 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0}$\qquad $X = \km{10 \\ 40 \\ 70 \\ 20 \\ 90}$
+  opgave: |-
+    Vijf spots boven een podium hebben elk een helderheid, in procent. Bij de start staan ze in de kolom $X$, van spot 1 tot spot 5. Elke seconde wisselen ze: na één seconde zijn de helderheden $MX$, na twee seconden $M^2X$, enzovoort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de vijf helderheden na één seconde, van spot 1 tot spot 5.
+      antwoord: |-
+        $MX = \km{70 \\ 10 \\ 40 \\ 90 \\ 20}$
+      nakijken: {getallen: [70, 10, 40, 90, 20]}
+      fouten:
+        - antwoord: [40, 70, 10, 90, 20]
+          uitleg: |-
+            Je gebruikte de kolommen van $M$. Neem een \textit{rij} van $M$ maal de kolom $X$: in rij 1 staat de 1 in kolom 3.
+    - opgave: |-
+        Na hoeveel seconden hebben alle vijf de spots voor het eerst opnieuw hun helderheid van bij de start?
+      antwoord: |-
+        spot 1 tot 3 wisselen in een kring, om de $3$ seconden terug; spot 4 en 5 om de $2$ seconden. Samen na $6$ seconden: $M^6 = I$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dan kloppen spot 1, 2 en 3, maar spot 4 en 5 zijn verwisseld.
+        - antwoord: 2
+          uitleg: |-
+            Dan kloppen spot 4 en 5, maar spot 1, 2 en 3 nog niet.
+        - antwoord: 5
+          uitleg: |-
+            Het aantal spots zegt niets. Kijk hoe lang elke groep nodig heeft: $3$ en $2$ seconden.
+    - opgave: |-
+        Voor welk getal $n$ van $0$ tot en met $5$ is \mbox{$M^{1000} = M^n$}?
+      antwoord: |-
+        $1000 = 6 \cdot 166 + 4$, dus $M^{1000} = (M^6)^{166} \cdot M^4 = M^4$: $n = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je deelde door $3$. Dat klopt voor spot 1 tot 3, maar spot 4 en 5 staan na een even aantal seconden terug, en $1$ is oneven.
+        - antwoord: 0
+          uitleg: |-
+            $1000$ is geen veelvoud van $6$, dus $M^{1000}$ is niet $I$.
+    - opgave: |-
+        Welke matrix is $M\tr M$?
+      antwoord: |-
+        (B) $I$: elke kolom van $M$ heeft één 1, en twee verschillende kolommen hebben die op een andere plaats
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $O$
+            - |-
+              $I$
+            - |-
+              $M$
+            - |-
+              $M^2$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Elke kolom van $M$ maal zichzelf geeft $1$: op de hoofddiagonaal staan enen.
+        - antwoord: 3
+          uitleg: |-
+            Dat zou kloppen als $M$ symmetrisch was, maar $m_{13} = 1$ en $m_{31} = 0$.
 
 - id: b1-macht4
   soort: bundel
@@ -1323,6 +2080,125 @@
         waar: bij $2 \times 2$ is $\km{a & b \\ 0 & c}\km{p & q \\ 0 & s} = \km{ap & aq + bs \\ 0 & cs}$; bij grotere matrices staan in rij $i$ van $A$ nullen tot kolom $i$, en in kolom $j$ van $B$ nullen vanaf rij $j + 1$
       nakijken: {waar: true}
 
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [matrix, waar of niet waar, rekenregels]
+  opgave: |-
+    Is het altijd, soms of nooit waar? Verklaar, of geef een voorbeeld van elk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $A$ is een $2 \times 3$-matrix, $B$ een $3 \times 2$-matrix, en $AB = BA$.
+      antwoord: |-
+        (C) nooit: $AB$ is $2 \times 2$ en $BA$ is $3 \times 3$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij vierkante matrices kan het soms. Kijk hier eerst naar de dimensie van $AB$ en van $BA$.
+    - opgave: |-
+        $A$ en $B$ zijn symmetrische $3 \times 3$-matrices, en $A - 2B$ is symmetrisch.
+      antwoord: |-
+        (A) altijd: op plaats $(i, j)$ staat $a_{ij} - 2b_{ij} = a_{ji} - 2b_{ji}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij een \textit{product} van symmetrische matrices is het soms. Hier reken je plaats per plaats.
+    - opgave: |-
+        $A$ is een $2 \times 2$-matrix, en op de hoofddiagonaal van $A^2$ staat een negatief getal.
+      antwoord: |-
+        (B) soms: wel bij $A = \km{0 & 1 \\ -1 & 0}$, want $A^2 = \km{-1 & 0 \\ 0 & -1}$, niet bij $A = I$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In $A^2$ staan niet de kwadraten van de elementen. Linksboven staat $a_{11}^2 + a_{12}a_{21}$, en dat kan negatief zijn.
+    - opgave: |-
+        $A$ is een rijmatrix met vier elementen, en het element van $AA\tr$ is negatief.
+      antwoord: |-
+        (C) nooit: $AA\tr$ is $1 \times 1$, met als element de som van de kwadraten van de vier elementen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Elk element van $A$ wordt met zichzelf vermenigvuldigd, ook een negatief. Kan een som van kwadraten negatief zijn?
+    - opgave: |-
+        $A$ en $B$ zijn $2 \times 2$-matrices, geen van beide $O$, en toch is $A + B = O$ én $AB = O$.
+      antwoord: |-
+        (B) soms: wel bij $A = \km{0 & 1 \\ 0 & 0}$ en $B = -A$, niet bij $A = B = I$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij getallen niet, maar een product van matrices kan $O$ zijn zonder dat een factor $O$ is. Neem $B = -A$ en zoek $A \neq O$ met $A^2 = O$.
+    - opgave: |-
+        $A$ is een vierkante matrix, en $A(A + I) = (A + I)A$.
+      antwoord: |-
+        (A) altijd: beide zijn $A^2 + A$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            In het algemeen telt de volgorde, maar werk hier de haakjes uit: links en rechts krijg je $A^2 + A$.
+
 - id: b1-fout1
   soort: bundel
   niveau: 2
@@ -1357,6 +2233,63 @@
         Ruben: $\km{1 & 1 \\ 1 & 1}\km{1 & 0 \\ 0 & 1} = \km{1 & 1 \\ 1 & 1}\km{0 & 1 \\ 1 & 0}$, dus $\km{1 & 0 \\ 0 & 1} = \km{0 & 1 \\ 1 & 0}$.
       antwoord: |-
         schrappen mag niet: beide producten zijn $\km{1 & 1 \\ 1 & 1}$, maar de twee matrices zijn verschillend
+
+- id: b1-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [matrix, fout zoeken, matrixvergelijking, macht]
+  opgave: |-
+    Elke uitwerking heeft precies één foute stap; de stappen erna rekenen met die fout correct verder. Welke stap is fout? Bereken ook het gevraagde element van het juiste resultaat. Online geef je eerst het nummer van de stap en dan dat element.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $A^2 - 4A + 3I$ voor $A = \km{2 & 1 \\ 1 & 3}$; gevraagd: rij 1, kolom 2.\par
+        \mbox{\textbf{Stap 1.} $A^2 = \km{5 & 5 \\ 5 & 10}$}\quad \mbox{\textbf{Stap 2.} $A^2 - 4A = \km{-3 & 1 \\ 1 & -2}$}\quad \mbox{\textbf{Stap 3.} $A^2 - 4A + 3I = \km{0 & 4 \\ 4 & 1}$}
+      antwoord: |-
+        stap 3: $3I$ telt alleen $3$ op bij de hoofddiagonaal. Juist is $\km{0 & 1 \\ 1 & 1}$, met element $1$
+      nakijken: {getallen: [3, 1]}
+      fouten:
+        - antwoord: [3, 4]
+          uitleg: |-
+            De stap klopt, maar $4$ is het foute element: $I$ heeft nullen naast de hoofddiagonaal.
+    - opgave: |-
+        Los $X - 2(A - X) = B$ op, met $A = \km{4 & -2 \\ 0 & 6}$ en $B = \km{1 & -2 \\ 3 & 3}$; gevraagd: $x_{11}$.\par
+        \mbox{\textbf{Stap 1.} $X - 2A - 2X = B$}\quad \mbox{\textbf{Stap 2.} $-X = B + 2A = \km{9 & -6 \\ 3 & 15}$}\quad \mbox{\textbf{Stap 3.} $X = \km{-9 & 6 \\ -3 & -15}$}
+      antwoord: |-
+        stap 1: $-2(A - X) = -2A + 2X$. Juist is $3X = B + 2A$, dus $X = \km{3 & -2 \\ 1 & 5}$, met element $3$
+      nakijken: {getallen: [1, 3]}
+      fouten:
+        - antwoord: [1, -9]
+          uitleg: |-
+            De stap klopt, maar $-9$ is het foute element. Reken verder met $+2X$: links staat dan $3X$.
+    - opgave: |-
+        $A^5$ voor $A = \km{1 & 2 \\ 0 & 3}$; gevraagd: rij 1, kolom 2.\par
+        \mbox{\textbf{Stap 1.} $A^2 = \km{1 & 8 \\ 0 & 9}$}\quad \mbox{\textbf{Stap 2.} $A^4 = (A^2)^2 = \km{1 & 64 \\ 0 & 81}$}\quad \mbox{\textbf{Stap 3.} $A^5 = A^4A = \km{1 & 194 \\ 0 & 243}$}
+      antwoord: |-
+        stap 2: daar zijn de elementen gekwadrateerd. Juist is $A^4 = \km{1 & 80 \\ 0 & 81}$, dus $A^5 = \km{1 & 242 \\ 0 & 243}$, met element $242$
+      nakijken: {getallen: [2, 242]}
+      fouten:
+        - antwoord: [2, 194]
+          uitleg: |-
+            De stap klopt, maar $194$ is het foute element. Bereken $A^4$ opnieuw met rij maal kolom.
+        - antwoord: [2, 80]
+          uitleg: |-
+            Dat is het juiste element van $A^4$. Gevraagd is $A^5$: vermenigvuldig nog een keer met $A$.
+    - opgave: |-
+        Hier geef je alleen de stap. Gegeven is $AB = AC$ met $A \neq O$, en het besluit is $B = C$.\par
+        \mbox{\textbf{Stap 1.} $AB - AC = O$}\quad \mbox{\textbf{Stap 2.} $A(B - C) = O$}\quad \mbox{\textbf{Stap 3.} $A \neq O$, dus $B - C = O$}\quad \mbox{\textbf{Stap 4.} $B = C$}
+      antwoord: |-
+        stap 3: een product kan $O$ zijn zonder dat een factor $O$ is, bijvoorbeeld $\km{1 & 0 \\ 0 & 0}\km{0 & 0 \\ 0 & 1} = O$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Die stap mag: $A$ staat in beide termen links.
+        - antwoord: 4
+          uitleg: |-
+            Die stap volgt correct uit de vorige.
 
 - id: b1-bewijs1
   soort: bundel
@@ -1407,6 +2340,53 @@
         Het \textit{spoor} van een vierkante matrix is de som van de elementen op de hoofddiagonaal. Toon aan dat $AB$ en $BA$ hetzelfde spoor hebben voor $2 \times 2$-matrices, ook als $AB \neq BA$.
       antwoord: |-
         het spoor van $AB$ is $ap + br + cq + ds$, dat van $BA$ is $pa + qc + rb + sd$: dezelfde vier termen
+
+- id: b1-spoor
+  soort: bundel
+  pakketten: [2, 3, 4]
+  niveau: 3
+  thema: |-
+    Bewijzen
+  tags: [matrix, bewijs, getransponeerde]
+  opgave: |-
+    Het \textit{spoor} van een vierkante matrix is de som van de elementen op de hoofddiagonaal. Je mag gebruiken dat $AB$ en $BA$ altijd hetzelfde spoor hebben, als $A$ en $B$ vierkant zijn met dezelfde dimensie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $AB = \km{5 & 1 \\ 2 & -3}$, en in $BA$ staat linksboven $6$. Welk getal staat in $BA$ rechtsonder?
+      antwoord: |-
+        het spoor is $5 - 3 = 2$, dus rechtsonder $2 - 6 = -4$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            De \textit{som} op de hoofddiagonaal is gelijk, niet elk element.
+    - opgave: |-
+        Bewijs dat er geen vierkante matrices $A$ en $B$ bestaan met $AB - BA = I$.
+      antwoord: |-
+        het spoor van $AB - BA$ is het spoor van $AB$ min dat van $BA$, dus $0$. Het spoor van $I_n$ is $n \neq 0$
+    - opgave: |-
+        Voor welk getal $p$ kan $AB - BA = \km{6 & 1 \\ 3 & p}$?
+      antwoord: |-
+        het spoor moet $0$ zijn: $p = -6$
+      nakijken: {getal: -6}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Het spoor van $AB - BA$ is $0$, dus $6 + p = 0$.
+    - opgave: |-
+        Bereken het spoor van $CC\tr$ voor $C = \km{1 & -2 & 3 \\ 0 & 4 & -1}$.
+      antwoord: |-
+        $(1 + 4 + 9) + (0 + 16 + 1) = 31$
+      nakijken: {getal: 31}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Je telde de elementen van $C$ zelf op. Op de hoofddiagonaal van $CC\tr$ staat elke rij van $C$ maal zichzelf: een som van kwadraten.
+    - opgave: |-
+        Bewijs: is $C$ een $2 \times 3$-matrix met reële elementen en is $CC\tr = O$, dan is $C = O$.
+      antwoord: |-
+        het spoor van $CC\tr$ is de som van de kwadraten van alle elementen van $C$. Is die som $0$, dan is elk kwadraat $0$, en dus elk element
 
 - id: b1-denk1
   soort: bundel
@@ -1468,6 +2448,118 @@
         Een matrix $A$ heeft $A^2 = I$. Bereken $A^{10}$, $A^{11}$ en $(A^3)^2$.
       antwoord: |-
         $A^{10} = (A^2)^5 = I$, $A^{11} = A$, $(A^3)^2 = A^6 = I$
+
+- id: b1-wortel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [matrix, macht, denkopgave]
+  opgave: |-
+    Neem de matrices van de vorm $X = \km{a & b \\ b & a}$, met reële getallen $a$ en $b$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel matrices van die vorm hebben $X^2 = \km{13 & 12 \\ 12 & 13}$?
+      antwoord: |-
+        $X^2 = \km{a^2 + b^2 & 2ab \\ 2ab & a^2 + b^2}$, dus $a^2 + b^2 = 13$ en $ab = 6$. Dan is $(a + b)^2 = 25$ en $(a - b)^2 = 1$: $(a, b)$ is $(3, 2)$, $(2, 3)$, $(-3, -2)$ of $(-2, -3)$. Dat zijn er $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Ook negatieve getallen mogen: met $X$ is ook $-X$ een oplossing.
+        - antwoord: 1
+          uitleg: |-
+            $a$ en $b$ mag je verwisselen, en met $X$ is ook $-X$ een oplossing.
+    - opgave: |-
+        Hoeveel hebben er $X^2 = \km{2 & 2 \\ 2 & 2}$?
+      antwoord: |-
+        $a^2 + b^2 = 2$ en $ab = 1$ geeft $(a - b)^2 = 0$, dus $a = b = 1$ of $a = b = -1$: $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Hier is $a = b$: verwisselen geeft geen nieuwe matrix.
+        - antwoord: 1
+          uitleg: |-
+            Met $X$ is ook $-X$ een oplossing.
+    - opgave: |-
+        Hoeveel hebben er $X^2 = \km{1 & 2 \\ 2 & 1}$?
+      antwoord: |-
+        $a^2 + b^2 = 1$ en $ab = 1$ geeft $(a - b)^2 = -1$, en dat kan niet: $0$
+      nakijken: {getal: 0}
+    - opgave: |-
+        Wat is het grootste getal $c$ waarvoor $X^2 = \km{10 & c \\ c & 10}$ een oplossing van die vorm heeft?
+      antwoord: |-
+        $10 - c = (a - b)^2 \geqslant 0$, dus $c \leqslant 10$; met $a = b = \sqrt{5}$ wordt $c = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat vind je met $a = 3$ en $b = 1$, maar $a$ en $b$ hoeven niet geheel te zijn.
+    - opgave: |-
+        Waar of niet waar? Voor elke twee matrices $X$ en $Y$ van die vorm is $XY = YX$.
+      antwoord: |-
+        waar: met $Y = \km{c & d \\ d & c}$ zijn beide $\km{ac + bd & ad + bc \\ ad + bc & ac + bd}$
+      nakijken: {waar: true}
+
+- id: b1-rijsom
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [matrix, product, macht, denkopgave]
+  opgave: |-
+    $A$ en $B$ zijn $3 \times 3$-matrices. In $A$ is de som van elke rij $4$, in $B$ is de som van elke rij $-2$. Meer weet je niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de som van elke rij van $AB$?
+      antwoord: |-
+        met de kolom $K = \km{1 \\ 1 \\ 1}$ is $AK = 4K$ en $BK = -2K$, dus $(AB)K = A(-2K) = -2 \cdot 4K = -8K$: de som is $-8$
+      nakijken: {getal: -8}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de som van elke rij van $A + B$.
+    - opgave: |-
+        Wat is de som van alle negen elementen van $AB$?
+      antwoord: |-
+        drie rijen met som $-8$: $-24$
+      nakijken: {getal: -24}
+      fouten:
+        - antwoord: -72
+          uitleg: |-
+            Je vermenigvuldigde de som van alle elementen van $A$ ($12$) met die van $B$ ($-6$). Reken met de rijen: elke rij van $AB$ heeft som $-8$.
+        - antwoord: -8
+          uitleg: |-
+            Dat is de som van één rij, en er zijn er drie.
+    - opgave: |-
+        Wat is de som van elke rij van $A^2B - 5A$?
+      antwoord: |-
+        $4 \cdot 4 \cdot (-2) - 5 \cdot 4 = -52$
+      nakijken: {getal: -52}
+      fouten:
+        - antwoord: -28
+          uitleg: |-
+            Je nam $A$ maar één keer in $A^2B$: dat is $A \cdot A \cdot B$, met som $4 \cdot 4 \cdot (-2) = -32$.
+        - antwoord: -12
+          uitleg: |-
+            Let op het teken: $-32$ min $20$.
+    - opgave: |-
+        In een $3 \times 3$-matrix $C$ hebben de drie rijen dezelfde som $s$, en elke rij van $C^2$ heeft som $9$. Welke waarden kan $s$ hebben?
+      antwoord: |-
+        $s^2 = 9$, dus $s = 3$ of $s = -3$
+      nakijken: {getallen: [3, -3], volgorde: vrij}
+      fouten:
+        - antwoord: [3]
+          uitleg: |-
+            Ook een negatieve som kan: $-C$ heeft hetzelfde kwadraat als $C$.
+    - opgave: |-
+        Waar of niet waar: in $A$ kan de som van elke \textit{kolom} $5$ zijn.
+      antwoord: |-
+        niet waar: met de rijen tel je alle elementen samen tot $3 \cdot 4 = 12$, met de kolommen zou dat $3 \cdot 5 = 15$ zijn
+      nakijken: {waar: false}
 
 - id: b1-denk4
   soort: bundel
