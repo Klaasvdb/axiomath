@@ -5,6 +5,7 @@ Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste boven
 ## 30 dec 2026
 
 - **168 pull requests van Ingmar samengevoegd** (#75 tot #242): 2550 extra oefeningen in de bank, Wiskunde in de praktijk (tweede versie), drie oefenbundels nagelezen en het onderzoek naar het tweedekansonderwijs (`Ontwerp/tko.md`). De extra oefeningen hebben `alleen_online: true`: ze staan in de bank, niet in de gedrukte bundel (`Opmaak/oefenbundel.py`).
+- **Nog 11 pull requests van Ingmar samengevoegd** (#244 tot #254): 173 extra oefeningen voor Rationale functies, Reeksen, Rijen en Ruimtemeetkunde (3de graad), allemaal `alleen_online: true`.
 - **Oefenbundels voor alle handboeken met een map `oefenbundel/`**: 88 nieuwe en 23 verbeterde gebouwd. Alleen Kernvaardigheden heeft er nog geen.
 - **Meldingen zonder mail** (#243): een pull request geeft een melding op de site, met hoogstens één keer per 24 uur een teller.
 
