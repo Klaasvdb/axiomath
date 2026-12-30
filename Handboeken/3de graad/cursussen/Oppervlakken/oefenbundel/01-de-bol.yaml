@@ -140,6 +140,78 @@
         gedeeld door 4: $(x - 1)^2 + (y + 2)^2 + z^2 = 6{,}25$: $M(1, -2, 0)$, $r = 2{,}5$
       nakijken: {getallen: [1, -2, 0, 2.5]}
 
+- id: b1-kubus
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Middelpunt en straal
+  sectie: 1
+  tags: [middelpunt en straal, kubus, balk, raken, afstand, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[zicht=.28,font=\scriptsize]
+        \draw[grijs,densely dashed] (0,0,0) -- (10,0,0) (0,0,0) -- (0,10,0) (0,0,0) -- (0,0,10);
+        \draw[accent,thick] (10,0,0) -- (10,10,0) -- (0,10,0) -- (0,10,10) -- (0,0,10) -- (10,0,10) -- cycle;
+        \draw[accent,thick] (10,10,0) -- (10,10,10) -- (10,0,10) (10,10,10) -- (0,10,10);
+        \draw[grijs] (5,5,5) -- (5,10,5) (5,5,5) -- (10,10,5) (5,5,5) -- (10,10,10);
+        \stipr{5}{5}{5}\stipr{5}{10}{5}\stipr{10}{10}{5}\stipr{10}{10}{10}
+        \node[left=1pt] at (5,5,5) {$M$};
+        \node[right=1pt] at (5,10,5) {$Z$};
+        \node[below right=0pt] at (10,10,5) {$R$};
+        \node[above=1pt] at (10,10,10) {$H$};
+      \end{tikzpicture}
+  opgave: |-
+    De kubus in de figuur heeft ribbe 10 en middelpunt $M$. $Z$ is het midden van een zijvlak, $R$ het midden van een ribbe en $H$ een hoekpunt. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke straal heeft de bol met middelpunt $M$ die de zes zijvlakken raakt?
+      antwoord: |-
+        $|MZ| = 5$
+      nakijken: {getal: 5, tol: 0.01}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            De ribbe is de middellijn van die bol: de straal is $|MZ|$, de helft.
+    - opgave: |-
+        Welke straal heeft de bol door de acht hoekpunten?
+      antwoord: |-
+        $|MH| = \sqrt{5^2 + 5^2 + 5^2} = 5\sqrt3 \approx 8{,}66$
+      nakijken: {getal: 8.6603, tol: 0.01}
+      fouten:
+        - antwoord: 17.3205
+          uitleg: |-
+            Dat is de lengte van een diagonaal van de kubus: ze is een middellijn, dus neem de helft.
+        - antwoord: 7.0711
+          uitleg: |-
+            Dat is $|MR|$, met maar twee kwadraten. Van $M$ naar $H$ ga je 5 ver in de drie richtingen.
+    - opgave: |-
+        Welke straal heeft de bol met middelpunt $M$ die de twaalf ribben raakt?
+      antwoord: |-
+        $|MR| = \sqrt{5^2 + 5^2} = 5\sqrt2 \approx 7{,}07$
+      nakijken: {getal: 7.0711, tol: 0.01}
+      fouten:
+        - antwoord: 14.1421
+          uitleg: |-
+            Dat is de diagonaal van een zijvlak, en dus de middellijn: neem de helft.
+        - antwoord: 5
+          uitleg: |-
+            Die bol raakt de zijvlakken, en komt niet tot bij de ribben.
+    - opgave: |-
+        Een balk heeft $O$, $(4, 0, 0)$, $(0, 6, 0)$ en $(0, 0, 12)$ als hoekpunten, met nog vier andere. Bepaal het middelpunt en de straal van de bol door de acht hoekpunten. Online geef je de coördinaten van het middelpunt en dan de straal.
+      antwoord: |-
+        het midden $(2, 3, 6)$ van een diagonaal, met straal $\sqrt{4 + 9 + 36} = 7$
+      nakijken: {getallen: [2, 3, 6, 7]}
+      fouten:
+        - antwoord: [2, 3, 6, 14]
+          uitleg: |-
+            Dat is de hele diagonaal, $\sqrt{16 + 36 + 144} = 14$: de straal is de helft.
+    - opgave: |-
+        Waar of niet waar: er is ook een bol die de zes zijvlakken van die balk raakt.
+      antwoord: |-
+        niet waar: twee evenwijdige zijvlakken die een bol met straal $r$ raken, liggen $2r$ uit elkaar, en 4, 6 en 12 zijn niet gelijk
+      nakijken: {waar: false}
+
 - id: b1-soort
   soort: bundel
   niveau: 1
@@ -248,6 +320,110 @@
               geen enkel punt
             - |-
               een ander oppervlak
+
+- id: b1-coefficienten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vergelijking van een bol
+  sectie: 1
+  tags: [algemene vergelijking, coëfficiënten, punt en bol, tabel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|c|c|c|}\hline
+      vergelijking & $D$ & $E$ & $F$ & $G$ \\ \hline
+      1 & $0$ & $0$ & $-6$ & $5$ \\ \hline
+      2 & $4$ & $-2$ & $0$ & $0$ \\ \hline
+      3 & $2$ & $-6$ & $0$ & $-15$ \\ \hline
+      4 & $0$ & $8$ & $0$ & $16$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    De tabel geeft de coëfficiënten van vier vergelijkingen $x^2 + y^2 + z^2 + Dx + Ey + Fz + G = 0$. Drie ervan stellen een bol voor. Over welke vergelijking gaat de zin?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De bol gaat door de oorsprong.
+      antwoord: |-
+        (B) 2: $(0, 0, 0)$ invullen geeft $G = 0$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              1
+            - |-
+              2
+            - |-
+              3
+            - |-
+              4
+    - opgave: |-
+        Het middelpunt van de bol ligt op de $z$-as.
+      antwoord: |-
+        (A) 1: $D = E = 0$, dus het middelpunt is $\bigl(0, 0, -\tfrac F2\bigr) = (0, 0, 3)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              1
+            - |-
+              2
+            - |-
+              3
+            - |-
+              4
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $F = 0$ betekent dat de derde coördinaat van het middelpunt 0 is: het ligt in het $xy$-vlak, niet op de $z$-as.
+        - antwoord: 2
+          uitleg: |-
+            $F = 0$ betekent dat de derde coördinaat van het middelpunt 0 is: het ligt in het $xy$-vlak, niet op de $z$-as.
+    - opgave: |-
+        De oorsprong ligt binnen de bol.
+      antwoord: |-
+        (C) 3: $(0, 0, 0)$ invullen geeft $G = -15 < 0$, dus $|OM|^2 < r^2$ (met $|OM|^2 = 10$ en $r^2 = 25$)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              1
+            - |-
+              2
+            - |-
+              3
+            - |-
+              4
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Daar is $G = 0$: de oorsprong ligt op de bol, niet erbinnen.
+        - antwoord: 0
+          uitleg: |-
+            Daar is $G = 5 > 0$: de oorsprong ligt buiten de bol, want $|OM| = 3$ en $r = 2$.
+    - opgave: |-
+        De vergelijking stelt geen bol voor, maar één punt.
+      antwoord: |-
+        (D) 4: $D^2 + E^2 + F^2 - 4G = 64 - 64 = 0$, alleen $(0, -4, 0)$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              1
+            - |-
+              2
+            - |-
+              3
+            - |-
+              4
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $G = 0$ zegt alleen dat de bol door de oorsprong gaat. Hier is $r^2 = 4 + 1 - 0 = 5 > 0$.
 
 - id: b1-punt
   soort: bundel
@@ -541,6 +717,188 @@
             - |-
               geen gemeenschappelijk punt
 
+- id: b1-coordinaatvlakken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Bol en vlak
+  sectie: 2
+  tags: [ligging vlak en bol, coördinaatvlak, raken, afstand]
+  opgave: |-
+    Een bol heeft middelpunt $M(3, -5, 4)$. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De bol heeft straal 4. Welk coördinaatvlak raakt hij?
+      antwoord: |-
+        (A) het $xy$-vlak: de afstand van $M$ tot het vlak $z = 0$ is 4
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              het $xy$-vlak
+            - |-
+              het $xz$-vlak
+            - |-
+              het $yz$-vlak
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het $xz$-vlak is $y = 0$: de afstand tot $M$ is $|{-5}| = 5 > 4$.
+        - antwoord: 2
+          uitleg: |-
+            Het $yz$-vlak is $x = 0$: de afstand tot $M$ is $3 < 4$, dus dat vlak snijdt de bol.
+    - opgave: |-
+        Een van de coördinaatvlakken snijdt die bol met straal 4 volgens een cirkel. Bereken de straal van die cirkel.
+      antwoord: |-
+        het $yz$-vlak, met $d = 3$: $\rho = \sqrt{16 - 9} = \sqrt7 \approx 2{,}65$
+      nakijken: {getal: 2.6458, tol: 0.01}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is $r - d$. Gebruik Pythagoras: $\rho^2 = r^2 - d^2$.
+        - antwoord: 7
+          uitleg: |-
+            Dat is $\rho^2$: neem nog de vierkantswortel.
+        - antwoord: 5
+          uitleg: |-
+            De straal van de bol is de schuine zijde: trek de kwadraten af in plaats van ze op te tellen.
+    - opgave: |-
+        Welke straal heeft de kleinste bol met middelpunt $M$ die met elk van de drie coördinaatvlakken minstens één punt gemeen heeft?
+      antwoord: |-
+        De afstanden zijn 3, 5 en 4: de straal is minstens de grootste, 5.
+      nakijken: {getal: 5, tol: 0.01}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Een bol met straal 3 raakt alleen het dichtste vlak, het $yz$-vlak. De twee andere bereikt hij niet.
+    - opgave: |-
+        Welke straal heeft de bol met middelpunt $M$ die de $z$-as raakt?
+      antwoord: |-
+        Het voetpunt op de $z$-as is $(0, 0, 4)$: $r = \sqrt{3^2 + 5^2} = \sqrt{34} \approx 5{,}83$
+      nakijken: {getal: 5.831, tol: 0.01}
+      fouten:
+        - antwoord: 7.0711
+          uitleg: |-
+            Dat is de afstand tot de oorsprong. Het dichtste punt van de $z$-as is $(0, 0, 4)$.
+        - antwoord: 4
+          uitleg: |-
+            Dat is de afstand tot het $xy$-vlak, niet tot de $z$-as.
+
+- id: b1-doorsnedefiguur
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Bol en vlak
+  sectie: 2
+  tags: [doorsnede, vlak opstellen, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.42,font=\scriptsize]
+        \draw[black!14,very thin] (-3,-4) grid (9,8);
+        \draw[->,grijs] (-3,0) -- (9.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-4) -- (0,8.5) node[above,text=black] {$z$};
+        \foreach \t in {2,4,6,8}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {2,4}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[accent,thick] (3,2) circle (5);
+        \draw[fel!80!black,thick] (-3,7.5) -- (9,1.5) node[above right=-1pt,pos=0] {$\alpha$};
+        \fill (3,2) circle (3pt) node[below right=-1pt] {$M$};
+        \fill (0,6) circle (3pt) (8,2) circle (3pt);
+        \node[anchor=north west,inner sep=1pt] at (.1,5.65) {$A$};
+        \node[above right=-1pt] at (8,2) {$B$};
+      \end{tikzpicture}
+  opgave: |-
+    Een bol heeft zijn middelpunt $M$ in het $xz$-vlak. Een vlak $\alpha$, evenwijdig met de $y$-as, snijdt de bol. De figuur toont de doorsnede met het $xz$-vlak: van de bol zie je een cirkel, van $\alpha$ een rechte. Lees af op de roosterpunten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef het middelpunt en de straal van de bol. Online geef je de drie coördinaten van het middelpunt en dan de straal.
+      antwoord: |-
+        $M(3, 0, 2)$ en $r = 5$
+      nakijken: {getallen: [3, 0, 2, 5]}
+      fouten:
+        - antwoord: [3, 2, 0, 5]
+          uitleg: |-
+            De verticale as is hier de $z$-as: 2 is de derde coördinaat, en in het $xz$-vlak is $y = 0$.
+    - opgave: |-
+        Bepaal het middelpunt van de cirkel waarin $\alpha$ de bol snijdt.
+      antwoord: |-
+        $[AB]$ is een middellijn van die cirkel, met $A(0, 0, 6)$ en $B(8, 0, 2)$: het midden is $(4, 0, 4)$.
+      nakijken: {getallen: [4, 0, 4]}
+      fouten:
+        - antwoord: [3, 0, 2]
+          uitleg: |-
+            Dat is het middelpunt van de bol. Het middelpunt van de snijcirkel ligt in $\alpha$, midden tussen $A$ en $B$.
+        - antwoord: [4, 4, 0]
+          uitleg: |-
+            De verticale as is hier de $z$-as, en $y = 0$.
+    - opgave: |-
+        Bereken de straal van die cirkel, op twee decimalen.
+      antwoord: |-
+        $\tfrac12|AB| = \tfrac12\sqrt{64 + 16} = 2\sqrt5 \approx 4{,}47$
+      nakijken: {getal: 4.4721, tol: 0.01}
+      fouten:
+        - antwoord: 8.9443
+          uitleg: |-
+            $|AB|$ is de middellijn: neem de helft.
+        - antwoord: 2.2361
+          uitleg: |-
+            Dat is de afstand van $M$ tot $\alpha$, niet de straal van de snijcirkel.
+    - opgave: |-
+        Schrijf een vergelijking van $\alpha$ als $x + by + cz = e$. Online geef je $b$, $c$ en $e$.
+      antwoord: |-
+        $x + 2z = 12$, dus $b = 0$, $c = 2$ en $e = 12$: er is geen term in $y$, en $A$ en $B$ voldoen
+      nakijken: {getallen: [0, 2, 12]}
+      fouten:
+        - antwoord: [2, 0, 12]
+          uitleg: |-
+            De verticale as is de $z$-as: de term $2z$ staat er, en die in $y$ ontbreekt.
+
+- id: b1-cirkelgegeven
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Bol en vlak
+  sectie: 2
+  tags: [doorsnede, bol opstellen, terugredeneren]
+  opgave: |-
+    Het $xy$-vlak snijdt een bol volgens de cirkel met middelpunt $(2, -3, 0)$ en straal 4.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het middelpunt van de bol is $(a, b, c)$. Twee van die getallen ken je al: geef $a$ en $b$.
+      antwoord: |-
+        Het middelpunt ligt op de loodlijn door $(2, -3, 0)$ op het $xy$-vlak: $a = 2$ en $b = -3$.
+      nakijken: {getallen: [2, -3]}
+    - opgave: |-
+        De bol gaat ook door $P(5, -3, 7)$. Bereken $c$ en de straal van de bol. Online geef je $c$ en dan de straal.
+      antwoord: |-
+        $c^2 + 16 = 3^2 + (7 - c)^2$, dus $14c = 42$: $c = 3$ en $r = \sqrt{9 + 16} = 5$
+      nakijken: {getallen: [3, 5]}
+      fouten:
+        - antwoord: [3, 4]
+          uitleg: |-
+            4 is de straal van de snijcirkel. Voor de bol geldt $r^2 = 4^2 + c^2$.
+    - opgave: |-
+        Hoeveel bollen met straal 6 snijden het $xy$-vlak volgens die cirkel?
+      antwoord: |-
+        $c^2 = 36 - 16 = 20$ geeft $c = \pm2\sqrt5$: 2 bollen, elkaars spiegelbeeld ten opzichte van het $xy$-vlak
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het middelpunt kan boven of onder het $xy$-vlak liggen: $c^2 = 20$ heeft twee oplossingen.
+    - opgave: |-
+        Welke straal heeft de kleinste bol die het $xy$-vlak volgens die cirkel snijdt?
+      antwoord: |-
+        $r^2 = 16 + c^2$ is het kleinst voor $c = 0$: dan is $r = 4$, en is de cirkel een grootcirkel.
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is de bol door $P$. Zonder $P$ mag je $c$ kiezen in $r^2 = 16 + c^2$.
+
 - id: b1-raakvlak
   soort: bundel
   niveau: 1
@@ -612,6 +970,69 @@
       antwoord: |-
         $r = d = 3$; de loodlijn geeft $t = -0{,}6$, raakpunt $(0{,}6;\ 0;\ -0{,}2)$
       nakijken: {getallen: [3, 0.6, 0, -0.2]}
+
+- id: b1-raakvlakterug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het raakvlak
+  sectie: 2
+  tags: [raakvlak, normaalvector, terugredeneren, twee oplossingen]
+  opgave: |-
+    Het vlak $\alpha\colon 2x - 2y + z = 11$ raakt een bol in het punt $P(5, 1, 3)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel bollen met straal 6 raken $\alpha$ in $P$?
+      antwoord: |-
+        2: het middelpunt ligt op de loodlijn door $P$, aan de ene of aan de andere kant van $\alpha$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Op de loodlijn door $P$ liggen twee punten op afstand 6 van $P$: aan elke kant van $\alpha$ één.
+    - opgave: |-
+        Bepaal het middelpunt van zo'n bol. Zijn er meer, geef dan dat met de kleinste \mbox{$x$-coördinaat}.
+      antwoord: |-
+        $\vec n = (2, -2, 1)$ heeft norm 3, dus neem $P - 2\vec n$: $(1, 5, 1)$
+      nakijken: {getallen: [1, 5, 1]}
+      fouten:
+        - antwoord: [-7, 13, -3]
+          uitleg: |-
+            Dat is $P - 6\vec n$. Maar $\vec n$ heeft norm 3: na 2 keer $\vec n$ ben je al 6 ver.
+        - antwoord: [9, -3, 5]
+          uitleg: |-
+            Dat is het middelpunt van de andere bol: daar is $x$ groter.
+    - opgave: |-
+        Hoe liggen alle bollen met straal 6 die $\alpha$ in $P$ raken ten opzichte van elkaar?
+      antwoord: |-
+        (B) ze raken elkaar uitwendig: $e = 12 = 6 + 6$, in $P$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ze snijden elkaar volgens een cirkel
+            - |-
+              ze raken elkaar uitwendig
+            - |-
+              ze raken elkaar inwendig
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Ze liggen aan verschillende kanten van $\alpha$, en hebben alleen $P$ met $\alpha$ gemeen.
+        - antwoord: 2
+          uitleg: |-
+            Inwendig raken kan niet met twee gelijke stralen: dan zou $e = 0$ zijn.
+    - opgave: |-
+        Een andere bol raakt $\alpha$ in $P$ en gaat door $K(7, -1, 1)$. Bepaal zijn middelpunt en zijn straal. Online geef je de coördinaten van het middelpunt en dan de straal.
+      antwoord: |-
+        $M = (5 + 2s,\ 1 - 2s,\ 3 + s)$ met $|MP|^2 = 9s^2$. $|MK|^2 = 9s^2 - 12s + 12$, dus $s = 1$: middelpunt $(7, -1, 4)$, straal $3$
+      nakijken: {getallen: [7, -1, 4, 3]}
+      fouten:
+        - antwoord: [7, -1, 4, 1]
+          uitleg: |-
+            Dat is de waarde van $s$: de straal is $|MP| = 3$.
 
 - id: b1-rechte
   soort: bundel
@@ -709,6 +1130,65 @@
             - |-
               twee
 
+- id: b1-raaklijnstuk
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Bol en rechte
+  sectie: 3
+  tags: [raaklijn, pythagoras, raaklijnstuk, punt en bol, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.42,font=\scriptsize]
+        \draw[accent,thick] (0,0) circle (4.4721);
+        \coordinate (P) at (3.3333,2.9814);
+        \draw[grijs] (0,0) -- (P) node[midway,above left=-2pt] {$r$};
+        \draw[grijs] (0,0) -- (6,0);
+        \draw[fel!80!black,thick] (6,0) -- (P);
+        \draw[grijs] ($(P)+(221.81:.35)$) -- ++(311.81:.35) -- ++(41.81:.35);
+        \fill (0,0) circle (2.6pt) node[below] {$M$};
+        \fill (6,0) circle (2.6pt) node[below] {$Q$};
+        \fill (P) circle (2.6pt) node[above right=-1pt] {$P$};
+      \end{tikzpicture}
+  opgave: |-
+    De bol \mbox{$x^2 + y^2 + z^2 - 4x + 2z - 15 = 0$} heeft middelpunt $M$. Uit $Q(6, 4, 1)$ vertrekt een raaklijn met raakpunt $P$. De figuur toont de doorsnede met het vlak door $M$, $P$ en $Q$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang is $[QP]$?
+      antwoord: |-
+        $M(2, 0, -1)$, $r^2 = 20$ en $|MQ|^2 = 36$; de hoek in $P$ is recht: $|QP| = \sqrt{36 - 20} = 4$
+      nakijken: {getal: 4, tol: 0.01}
+      fouten:
+        - antwoord: 7.4833
+          uitleg: |-
+            De hoek in $P$ is recht, dus $[MQ]$ is de schuine zijde: $|QP|^2 = |MQ|^2 - r^2$.
+        - antwoord: 1.5279
+          uitleg: |-
+            Dat is $|MQ| - r$, de afstand van $Q$ tot het dichtste punt van de bol. Dat is niet het raakpunt.
+        - antwoord: 16
+          uitleg: |-
+            Dat is $|QP|^2$: neem nog de vierkantswortel.
+    - opgave: |-
+        Vul de coördinaten van $Q$ in het linkerlid van de vergelijking van de bol in. Welk getal krijg je?
+      antwoord: |-
+        $36 + 16 + 1 - 24 + 2 - 15 = 16$. Dat is $|QP|^2$: het linkerlid is $|MQ|^2 - r^2$.
+      nakijken: {getal: 16}
+    - opgave: |-
+        Gebruik dat verband. Hoe lang is een raaklijnstuk uit de oorsprong aan de bol \mbox{$x^2 + y^2 + z^2 + 10x - 4y + 2z + 9 = 0$?}
+      antwoord: |-
+        $(0, 0, 0)$ invullen geeft 9: de lengte is $\sqrt9 = 3$
+      nakijken: {getal: 3, tol: 0.01}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Het linkerlid geeft het kwadraat van de lengte: neem de vierkantswortel.
+    - opgave: |-
+        Waar of niet waar: is het linkerlid negatief in een punt $S$, dan gaat door $S$ geen enkele raaklijn aan de bol.
+      antwoord: |-
+        waar: dan is $|MS| < r$, dus $S$ ligt binnen de bol, en elke rechte door $S$ snijdt de bol in twee punten
+      nakijken: {waar: true}
+
 - id: b1-horizon
   soort: bundel
   niveau: 2
@@ -748,6 +1228,202 @@
       antwoord: |-
         Even groot als de hoek in $O$: $\cos\alpha = \tfrac{6371}{6406}$, $\alpha \approx 5{,}99^\circ$
       nakijken: {getal: 5.9921, tol: 0.01, eenheid: °}
+
+- id: b1-gastanks
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, afstand, afstand punt-vlak, twee bollen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.135,font=\scriptsize]
+        \draw[->,grijs] (-11,0) -- (32,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-11) -- (0,28) node[above,text=black] {$y$};
+        \fill[accent!14] (0,0) circle (9) (18,14) circle (6);
+        \draw[accent,thick] (0,0) circle (9) (18,14) circle (6);
+        \draw[fel!80!black,very thick] (18,26) -- (31.5,8) node[pos=.1,right=2pt] {muur};
+        \fill (0,0) circle (12pt) node[below left=-1pt] {$M_1$};
+        \fill (18,14) circle (12pt) node[below=0pt] {$M_2$};
+        \fill (5,12) circle (12pt) node[above right=-1pt] {mast};
+      \end{tikzpicture}
+  opgave: |-
+    Op een vlak terrein, het $xy$-vlak, staan twee bolvormige gastanks op poten (eenheid 1~m). Tank 1 heeft middelpunt $M_1(0, 0, 11)$ en straal 9, tank 2 heeft middelpunt $M_2(18, 14, 8)$ en straal 6. De figuur is een bovenaanzicht. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel meter ruimte is er tussen de twee tanks, waar ze het dichtst bij elkaar komen?
+      antwoord: |-
+        $|M_1M_2| = \sqrt{324 + 196 + 9} = 23$, dus $23 - 9 - 6 = 8$~m
+      nakijken: {getal: 8, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 23
+          uitleg: |-
+            Dat is de afstand tussen de middelpunten. Trek de twee stralen er nog af.
+        - antwoord: 7.8035
+          uitleg: |-
+            Dat lees je af op het bovenaanzicht: de middelpunten liggen ook 3~m in hoogte uit elkaar.
+    - opgave: |-
+        Een hoge muur staat verticaal in het vlak \mbox{$4x + 3y = 150$}. Hoeveel meter ruimte is er tussen tank 2 en de muur?
+      antwoord: |-
+        $\tfrac{|72 + 42 - 150|}{\sqrt{16 + 9}} = \tfrac{36}{5} = 7{,}2$, dus $7{,}2 - 6 = 1{,}2$~m
+      nakijken: {getal: 1.2, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 7.2
+          uitleg: |-
+            Dat is de afstand van $M_2$ tot de muur: trek de straal nog af.
+        - antwoord: 30
+          uitleg: |-
+            Deel $|72 + 42 - 150|$ nog door de norm van de normaalvector, 5.
+    - opgave: |-
+        In $(5, 12, 0)$ staat een verticale mast van 20~m hoog. Hoeveel meter ruimte is er tussen de mast en tank 1?
+      antwoord: |-
+        Het dichtste punt van de mast ligt op de hoogte van $M_1$: $(5, 12, 11)$, op $\sqrt{25 + 144} = 13$~m. De ruimte is $13 - 9 = 4$~m.
+      nakijken: {getal: 4, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 8.0294
+          uitleg: |-
+            Je nam de voet van de mast. Een hoger punt van de mast ligt dichter bij de tank: dat op de hoogte van $M_1$.
+        - antwoord: 13
+          uitleg: |-
+            Dat is de afstand van $M_1$ tot de mast: trek de straal nog af.
+    - opgave: |-
+        Tank 2 wordt vervangen door een grotere bol met hetzelfde middelpunt. Hoe groot kan de straal hoogstens zijn, als de tank niet door de grond, de muur, de mast of tank 1 mag steken?
+      antwoord: |-
+        De afstand van $M_2$ tot de grond is 8, tot de muur $7{,}2$, tot de mast $\sqrt{169 + 4} \approx 13{,}15$, en tot tank 1 is ze $23 - 9 = 14$. De kleinste telt: $7{,}2$~m.
+      nakijken: {getal: 7.2, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dan raakt de tank de grond, maar steekt hij door de muur: die is dichterbij.
+        - antwoord: 14
+          uitleg: |-
+            Dan raakt hij tank 1, maar steekt hij door de grond en door de muur.
+
+- id: b1-houder
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [context, doorsnede, pythagoras, raaklijn, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.17,font=\scriptsize]
+        \fill[accent!12] (0,0) circle (10);
+        \draw[accent,thick] (0,0) circle (10);
+        \draw[grijs,densely dashed] (-6,-8) -- (6,-8);
+        \draw[grijs] (0,0) -- (0,-8);
+        \draw[grijs] (0,0) -- (6,-8) node[midway,above right=-2pt] {10};
+        \draw[fel!80!black,line width=1.6pt] (-10,-8) -- (-6,-8) (6,-8) -- (10,-8);
+        \node[above=0pt] at (2.1,-8) {6};
+        \fill (0,0) circle (9pt) node[above] {$M$};
+      \end{tikzpicture}
+  opgave: |-
+    Een marmeren bol met een straal van 10~cm rust in een ronde opening met een straal van 6~cm in een dunne horizontale plaat. De figuur toont een doorsnede door het middelpunt. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel cm ligt het middelpunt van de bol boven de plaat?
+      antwoord: |-
+        $\sqrt{10^2 - 6^2} = 8$~cm
+      nakijken: {getal: 8, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is het verschil van de stralen. Gebruik Pythagoras, met de straal van de bol als schuine zijde.
+        - antwoord: 11.6619
+          uitleg: |-
+            De straal van de bol is de schuine zijde: trek de kwadraten af in plaats van ze op te tellen.
+    - opgave: |-
+        Hoeveel cm steekt de bol onder de plaat uit?
+      antwoord: |-
+        $10 - 8 = 2$~cm
+      nakijken: {getal: 2, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Zo diep ligt de plaat onder het middelpunt. Het laagste punt van de bol ligt 10~cm onder het middelpunt.
+    - opgave: |-
+        In een andere plaat is de opening een vierkant met zijde 12~cm. Hoeveel cm ligt het middelpunt van de bol nu boven de plaat?
+      antwoord: |-
+        De bol raakt de zijden in hun midden, op 6~cm van het midden van het vierkant: weer $\sqrt{100 - 36} = 8$~cm.
+      nakijken: {getal: 8, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 5.2915
+          uitleg: |-
+            Je liet de bol op de hoekpunten rusten. Maar de middens van de zijden liggen dichter bij het midden van het vierkant: daar raakt de bol eerst.
+    - opgave: |-
+        De opening is een gelijkzijdige driehoek met zijde 12~cm. Hoeveel cm ligt het middelpunt nu boven de plaat?
+      antwoord: |-
+        Het zwaartepunt ligt op $\tfrac13 \cdot 6\sqrt3 = 2\sqrt3$~cm van elke zijde: $\sqrt{100 - 12} = 2\sqrt{22} \approx 9{,}38$~cm
+      nakijken: {getal: 9.3808, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 7.2111
+          uitleg: |-
+            Je nam de afstand van het zwaartepunt tot een hoekpunt, $4\sqrt3$. De bol raakt de zijden in hun midden.
+        - antwoord: 8
+          uitleg: |-
+            6 is de halve zijde. Je hebt de afstand van het zwaartepunt tot een zijde nodig: $2\sqrt3$.
+
+- id: b1-kaarsenhouder
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, evenwijdige doorsneden, pythagoras, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.17,font=\scriptsize]
+        \fill[accent!12] (-12,0) arc[start angle=202.62,end angle=112.62,radius=13] -- (5,17) arc[start angle=67.38,end angle=-22.62,radius=13] -- cycle;
+        \draw[accent,thick] (-12,0) arc[start angle=202.62,end angle=112.62,radius=13] -- (5,17) arc[start angle=67.38,end angle=-22.62,radius=13] -- cycle;
+        \draw[grijs,densely dashed] (0,0) -- (0,17) node[pos=.45,right] {17};
+        \fill (0,0) circle (7pt) (0,17) circle (7pt);
+        \node[above] at (2.5,17) {5};
+        \node[below] at (6,0) {12};
+      \end{tikzpicture}
+  opgave: |-
+    Een houten kaarsenhouder is een stuk van een volle bol tussen twee horizontale vlakken. Het bovenvlak is een cirkel met een straal van 5~cm, het grondvlak een cirkel met een straal van 12~cm. De houder is 17~cm hoog. De figuur toont een verticale doorsnede door het middelpunt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel cm boven het grondvlak ligt het middelpunt van de bol?
+      antwoord: |-
+        Op hoogte $h$ is $r^2 = h^2 + 12^2 = (17 - h)^2 + 5^2$, dus $34h = 170$: $h = 5$~cm.
+      nakijken: {getal: 5, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 8.5
+          uitleg: |-
+            Het middelpunt ligt niet halverwege: de twee cirkels zijn niet even groot. Het ligt dichter bij de grootste.
+        - antwoord: 12
+          uitleg: |-
+            Zo ver ligt het middelpunt van het bovenvlak, niet van het grondvlak.
+    - opgave: |-
+        Hoeveel cm is de houder breed op zijn breedste plaats?
+      antwoord: |-
+        $r = \sqrt{25 + 144} = 13$, en het middelpunt ligt in de houder: de breedte is $2r = 26$~cm.
+      nakijken: {getal: 26, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Dat is de breedte van het grondvlak. Hoger, op de hoogte van het middelpunt, is de houder breder.
+        - antwoord: 13
+          uitleg: |-
+            Dat is de straal van de bol: de breedte is het dubbele.
+    - opgave: |-
+        Een tweede houder is ook een stuk van een bol, met hetzelfde boven- en grondvlak, maar hij is maar 7~cm hoog. Waar of niet waar: hij is uit een bol met dezelfde straal gemaakt.
+      antwoord: |-
+        waar: $h^2 + 144 = (7 - h)^2 + 25$ geeft $h = -5$, en weer $r = \sqrt{25 + 144} = 13$. Het middelpunt ligt nu 5~cm onder het grondvlak.
+      nakijken: {waar: true}
+    - opgave: |-
+        Hoeveel cm is die tweede houder breed op zijn breedste plaats?
+      antwoord: |-
+        Het middelpunt ligt niet in de houder: naar boven toe wordt hij overal smaller. Het breedst is het grondvlak, $24$~cm.
+      nakijken: {getal: 24, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 26
+          uitleg: |-
+            Dat is de middellijn van de bol. Maar het middelpunt ligt onder het grondvlak, en dat stuk van de bol hoort niet bij de houder.
 
 - id: b1-machtvlak
   soort: bundel
@@ -844,6 +1520,73 @@
             - |-
               geen gemeenschappelijk punt
 
+- id: b1-tweecirkels
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Twee en drie bollen
+  sectie: 4
+  tags: [twee bollen, machtvlak, snijcirkel, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.36,font=\scriptsize]
+        \draw[black!14,very thin] (-5,-4) grid (9,8);
+        \draw[->,grijs] (-5,0) -- (9.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-4) -- (0,8.5) node[above,text=black] {$y$};
+        \foreach \t in {-2,2,4,6,8}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-2,2,4,6}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[accent,thick] (1,2) circle (5);
+        \draw[fel!80!black,thick] (4,2) circle (4);
+        \fill (1,2) circle (3pt) node[above=1pt] {$M_1$};
+        \fill (4,2) circle (3pt) node[above right=-1pt] {$M_2$};
+        \fill (4,6) circle (3pt) node[above right=-1pt] {$A$};
+        \fill (4,-2) circle (3pt) node[below right=-1pt] {$B$};
+      \end{tikzpicture}
+  opgave: |-
+    Twee bollen hebben hun middelpunten $M_1$ en $M_2$ in het $xy$-vlak. De figuur toont de doorsnede met het $xy$-vlak. De middelpunten, $A$ en $B$ liggen op roosterpunten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees de stralen van de bollen en de afstand tussen de middelpunten af. Online geef je $r_1$, $r_2$ en dan $e = |M_1M_2|$.
+      antwoord: |-
+        $r_1 = 5$, $r_2 = 4$ en $e = 3$
+      nakijken: {getallen: [5, 4, 3]}
+    - opgave: |-
+        Het machtvlak is $x = k$. Geef $k$.
+      antwoord: |-
+        Het machtvlak gaat door $A$ en $B$ en staat loodrecht op $M_1M_2$: $k = 4$.
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2.5
+          uitleg: |-
+            Het machtvlak ligt alleen midden tussen de middelpunten als de stralen gelijk zijn. Hier gaat het door $A$ en $B$.
+    - opgave: |-
+        Bepaal de straal van de cirkel waarin de bollen elkaar snijden.
+      antwoord: |-
+        $[AB]$ is een middellijn van de snijcirkel: $\tfrac12 \cdot 8 = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            $|AB| = 8$ is de middellijn: neem de helft.
+    - opgave: |-
+        Waar of niet waar: de snijcirkel is een grootcirkel van een van de bollen.
+      antwoord: |-
+        waar: het machtvlak gaat door $M_2$, dus het is een grootcirkel van de kleinste bol
+      nakijken: {waar: true}
+    - opgave: |-
+        De kleinste bol schuift evenwijdig met de $x$-as naar rechts, tot de bollen elkaar uitwendig raken. Welke $x$-coördinaat heeft zijn middelpunt dan?
+      antwoord: |-
+        $e = 5 + 4 = 9$, dus $x = 1 + 9 = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            9 is de afstand tussen de middelpunten. $M_1$ heeft $x$-coördinaat 1: tel die er nog bij.
+        - antwoord: 2
+          uitleg: |-
+            Dan is $e = 1 = 5 - 4$: de bollen raken elkaar inwendig.
+
 - id: b1-snijcirkel
   soort: bundel
   niveau: 2
@@ -871,6 +1614,65 @@
         machtvlak $z = 0$, $d = 2$ (vanuit $(1, -2, 2)$); middelpunt $(1, -2, 0)$, straal $\sqrt{5} \approx 2{,}24$
       nakijken: {getallen: [1, -2, 0, 2.2361], tol: 0.01}
 
+- id: b1-duikrobot
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Twee en drie bollen
+  sectie: 4
+  tags: [drie bollen, machtvlak, context, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|c|}\hline
+      boei & plaats & afstand \\ \hline
+      $A$ & $(0, 0, 0)$ & $74$ \\ \hline
+      $B$ & $(80, 0, 0)$ & $54$ \\ \hline
+      $C$ & $(20, 50, 0)$ & $44$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een duikrobot meet met geluid zijn afstand tot drie boeien. Het wateroppervlak is het $xy$-vlak, de $z$-as wijst naar boven en de eenheid is 1~m. De robot is onder water in $(x, y, z)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De bollen rond $A$ en $B$ hebben als machtvlak $x = k$. Bereken $k$.
+      antwoord: |-
+        $x^2 - (x - 80)^2 = 74^2 - 54^2$ geeft $160x = 8960$: $k = 56$
+      nakijken: {getal: 56, tol: 0.01}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            De robot is niet even ver van $A$ als van $B$: het machtvlak ligt niet in het midden.
+        - antwoord: 24
+          uitleg: |-
+            Je wisselde de afstanden: 74 hoort bij $A$. De robot is dichter bij $B$.
+    - opgave: |-
+        Bereken $y$ met de bollen rond $A$ en $C$.
+      antwoord: |-
+        Hun machtvlak is $40x + 100y = 74^2 - 44^2 + 2900 = 6440$. Met $x = 56$ is $y = 42$.
+      nakijken: {getal: 42, tol: 0.01}
+      fouten:
+        - antwoord: 64.4
+          uitleg: |-
+            $C$ ligt niet op de $y$-as: in het machtvlak staat ook de term $40x$. Vul daar $x = 56$ in.
+        - antwoord: 13
+          uitleg: |-
+            Je vergat de term $20^2 + 50^2 = 2900$, die uit de haakjes $(x - 20)^2 + (y - 50)^2$ komt.
+    - opgave: |-
+        Bereken $z$.
+      antwoord: |-
+        $z^2 = 74^2 - 56^2 - 42^2 = 576$, dus $z = \pm24$. De robot is onder water: $z = -24$.
+      nakijken: {getal: -24, tol: 0.01}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Dat punt ligt boven water. Van de twee gemeenschappelijke punten van de drie bollen heb je het onderste nodig.
+    - opgave: |-
+        Waar of niet waar: een meting naar een vierde boei op het wateroppervlak zou ook zeggen of de robot zich boven of onder het wateroppervlak bevindt.
+      antwoord: |-
+        niet waar: de punten $(56, 42, 24)$ en $(56, 42, -24)$ zijn elkaars spiegelbeeld ten opzichte van het wateroppervlak, en liggen even ver van elke boei erop
+      nakijken: {waar: false}
+
 - id: b1-drie
   soort: bundel
   niveau: 3
@@ -892,6 +1694,117 @@
       antwoord: |-
         machtvlakken $x = 1$ en $2x + 10y = 22$, dus $y = 2$; $z^2 = 5 - 1 - 4 = 0$: één punt, $(1, 2, 0)$
       nakijken: {getallen: [0]}
+
+- id: b1-ballonnen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Twee en drie bollen
+  sectie: 4
+  tags: [twee bollen, raken, beweging, vierkantsvergelijking, context]
+  opgave: |-
+    In een 3D-animatie zweven twee ballonnen, bollen met straal 8 en 5. Na $t$ seconden is het middelpunt van de grote $A(2 + t,\ 2t,\ 1 + t)$ en dat van de kleine $B(17 - 2t,\ 12 + 2t,\ 21 - 3t)$. De animatie houdt niet tegen dat ze door elkaar gaan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $|AB|^2$ als $at^2 + bt + c$. Online geef je $a$, $b$ en $c$.
+      antwoord: |-
+        $\overrightarrow{AB} = (15 - 3t,\ 12,\ 20 - 4t)$, dus $|AB|^2 = 25t^2 - 250t + 769$
+      nakijken: {getallen: [25, -250, 769]}
+    - opgave: |-
+        Na hoeveel seconden raken de ballonnen elkaar voor het eerst?
+      antwoord: |-
+        $25t^2 - 250t + 769 = 13^2$ geeft $t^2 - 10t + 24 = 0$: $t = 4$ of $t = 6$. De eerste keer is na $4$ seconden.
+      nakijken: {getal: 4, tol: 0.01, eenheid: s}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dan raken ze elkaar voor de laatste keer: tussen $t = 4$ en $t = 6$ gaan ze door elkaar.
+        - antwoord: 5
+          uitleg: |-
+            Dan liggen de middelpunten het dichtst bij elkaar. De ballonnen raken elkaar al zodra $|AB| = 13$.
+    - opgave: |-
+        Wat is de kleinste afstand tussen de middelpunten?
+      antwoord: |-
+        $|AB|^2 = 25(t - 5)^2 + 144$ is het kleinst voor $t = 5$: de afstand is $\sqrt{144} = 12$
+      nakijken: {getal: 12, tol: 0.01}
+      fouten:
+        - antwoord: 144
+          uitleg: |-
+            Dat is $|AB|^2$: neem de vierkantswortel.
+        - antwoord: 13
+          uitleg: |-
+            Dat is de afstand op het ogenblik dat ze elkaar raken. Daarna komen de middelpunten nog dichter bij elkaar.
+    - opgave: |-
+        Je maakt de twee stralen allebei evenveel kleiner, tot de ballonnen elkaar nog net raken en nooit door elkaar gaan. Hoeveel gaat er van elke straal af?
+      antwoord: |-
+        De som van de stralen moet $12$ zijn in plaats van $13$: van elke straal gaat er $0{,}5$ af.
+      nakijken: {getal: 0.5, tol: 0.001}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De som van de stralen moet 1 kleiner worden: verdeel dat over de twee ballonnen.
+
+- id: b1-afstandensom
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Punten met een voorwaarde
+  sectie: 1
+  tags: [verzameling van punten, afstand punt-vlak, afstand punt-rechte, kwadraat afsplitsen, bewijs]
+  opgave: |-
+    We zoeken telkens alle punten $P(x, y, z)$ waarvoor een som van kwadraten van afstanden een vaste waarde heeft. Al die verzamelingen zijn bollen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De som van de kwadraten van de afstanden van $P$ tot de drie coördinaatvlakken is 36. Welke straal heeft de bol?
+      antwoord: |-
+        De afstanden zijn $|x|$, $|y|$ en $|z|$: $x^2 + y^2 + z^2 = 36$, met straal $6$.
+      nakijken: {getal: 6, tol: 0.01}
+      fouten:
+        - antwoord: 36
+          uitleg: |-
+            Dat is $r^2$: neem de vierkantswortel.
+    - opgave: |-
+        De som van de kwadraten van de afstanden van $P$ tot de drie coördinaatassen is 50. Welke straal heeft de bol?
+      antwoord: |-
+        Tot de $x$-as is de afstand $\sqrt{y^2 + z^2}$, en zo ook voor de andere: $2x^2 + 2y^2 + 2z^2 = 50$, met straal $5$.
+      nakijken: {getal: 5, tol: 0.01}
+      fouten:
+        - antwoord: 7.0711
+          uitleg: |-
+            Het kwadraat van de afstand tot de $x$-as is $y^2 + z^2$. In de som komt elk kwadraat dus twee keer voor: deel door 2.
+        - antwoord: 25
+          uitleg: |-
+            Dat is $r^2$: neem de vierkantswortel.
+    - opgave: |-
+        De som van de kwadraten van de afstanden van $P$ tot de zes vlakken $x = 0$, $x = 4$, \mbox{$y = 0$}, $y = 4$, $z = 0$ en $z = 4$ is 74. Bepaal het middelpunt en de straal van de bol. Online geef je de coördinaten van het middelpunt en dan de straal.
+      antwoord: |-
+        $x^2 + (x - 4)^2 = 2(x - 2)^2 + 8$, en zo ook voor $y$ en $z$: $(x - 2)^2 + (y - 2)^2 + (z - 2)^2 = \tfrac{74 - 24}{2} = 25$. Het middelpunt is $(2, 2, 2)$ en de straal $5$.
+      nakijken: {getallen: [2, 2, 2, 5]}
+      fouten:
+        - antwoord: [4, 4, 4, 8.6023]
+          uitleg: |-
+            Deel eerst door 2: de kwadraten moeten coëfficiënt 1 hebben.
+        - antwoord: [2, 2, 2, 7.0711]
+          uitleg: |-
+            Je vergat te delen door 2: $2(x - 2)^2 + 2(y - 2)^2 + 2(z - 2)^2 = 50$.
+    - opgave: |-
+        Welke waarde moet de som uit c hebben, opdat de bol de zes vlakken raakt?
+      antwoord: |-
+        De som is $2\,|MP|^2 + 24$ met $M(2, 2, 2)$. De straal moet 2 zijn: $2 \cdot 4 + 24 = 32$.
+      nakijken: {getal: 32}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Dat is de kleinste waarde van de som: dan blijft alleen het punt $M(2, 2, 2)$ over.
+        - antwoord: 56
+          uitleg: |-
+            De afstand tussen twee evenwijdige vlakken is 4: dat is de middellijn, niet de straal.
+    - opgave: |-
+        Neem de vlakken $x + 2y + 2z = 0$, $2x + y - 2z = 0$ en $2x - 2y + z = 0$. Toon aan: is de som van de kwadraten van de afstanden van $P$ tot die drie vlakken 36, dan ligt $P$ op dezelfde bol als in a.
+      antwoord: |-
+        Elke normaalvector heeft norm 3, dus de som is $\tfrac19\bigl((x + 2y + 2z)^2 + (2x + y - 2z)^2 + (2x - 2y + z)^2\bigr)$. Uitgewerkt vallen de termen in $xy$, $xz$ en $yz$ weg, en blijft $\tfrac19(9x^2 + 9y^2 + 9z^2) = x^2 + y^2 + z^2$ over.
 
 - id: b1-fout
   soort: bundel
@@ -951,6 +1864,75 @@
               geen gemeenschappelijk punt
       sectie: 4
 
+- id: b1-nazicht
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 2
+  tags: [zoek de fout, doorsnede, afstand punt-vlak, voetpunt, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.4}%
+      \begin{tabular}{|c|l|}\hline
+      stap 1 & $(x + 2)^2 + (y - 1)^2 + z^2 = 25$ \\ \hline
+      stap 2 & $M(-2, 1, 0)$ en $r = 5$ \\ \hline
+      stap 3 & $d = |2 \cdot (-2) - 1 - 0 - 4| = 9$ \\ \hline
+      stap 4 & $9 > 5$: geen enkel punt \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Iemand zoekt de doorsnede van de bol \mbox{$x^2 + y^2 + z^2 + 4x - 2y - 20 = 0$} met het vlak \mbox{$2x - y - 2z = 4$}. De tabel toont de uitwerking.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap staat de eerste fout? Geef het nummer.
+      antwoord: |-
+        stap 3: de noemer $\sqrt{4 + 1 + 4}$ ontbreekt
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Stap 1 klopt: $20 + 4 + 1 = 25$.
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 klopt: $x + 2 = x - (-2)$, en $r = \sqrt{25}$.
+        - antwoord: 4
+          uitleg: |-
+            Stap 4 volgt juist uit stap 3. De fout staat vroeger.
+    - opgave: |-
+        Bereken de juiste afstand van $M$ tot het vlak.
+      antwoord: |-
+        $d = \tfrac93 = 3$
+      nakijken: {getal: 3, tol: 0.01}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Deel door de norm $\sqrt{4 + 1 + 4} = 3$, niet door $4 + 1 + 4 = 9$.
+    - opgave: |-
+        De doorsnede is een cirkel. Bereken zijn straal.
+      antwoord: |-
+        $\rho = \sqrt{25 - 9} = 4$
+      nakijken: {getal: 4, tol: 0.01}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is $r - d$. Gebruik Pythagoras: $\rho^2 = r^2 - d^2$.
+        - antwoord: 16
+          uitleg: |-
+            Dat is $\rho^2$: neem de vierkantswortel.
+    - opgave: |-
+        Bepaal het middelpunt van die cirkel.
+      antwoord: |-
+        De loodlijn $(-2 + 2t,\ 1 - t,\ {-2t})$ in het vlak: $-5 + 9t = 4$, dus $t = 1$ en het voetpunt is $(0, 0, -2)$.
+      nakijken: {getallen: [0, 0, -2]}
+      fouten:
+        - antwoord: [-4, 2, 2]
+          uitleg: |-
+            Dat punt ligt ook op afstand 3 van $M$, maar aan de verkeerde kant: het ligt niet in het vlak.
+        - antwoord: [-2, 1, 0]
+          uitleg: |-
+            Dat is het middelpunt van de bol. Het middelpunt van de snijcirkel is het voetpunt van de loodlijn uit $M$ op het vlak.
+
 - id: b1-waar
   soort: bundel
   niveau: 2
@@ -990,6 +1972,115 @@
       antwoord: |-
         niet waar: het middelpunt ligt op afstand $r$ van het raakvlak
       nakijken: {waar: false}
+      sectie: 2
+
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [altijd soms of nooit, ligging, meerkeuze]
+  opgave: |-
+    Geldt de uitspraak altijd, soms (voor sommige gevallen wel en voor andere niet) of nooit? Geef bij \textit{soms} een geval waarin ze geldt en een geval waarin ze niet geldt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een vlak door een punt binnen een bol snijdt die bol volgens een cirkel.
+      antwoord: |-
+        (A) altijd: de afstand van $M$ tot het vlak is hoogstens de afstand van $M$ tot dat punt, dus kleiner dan $r$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Vergelijk de afstand van $M$ tot het vlak met de afstand van $M$ tot het punt: de eerste is nooit groter, en de tweede is kleiner dan $r$.
+      sectie: 2
+    - opgave: |-
+        Een rechte door een punt buiten een bol snijdt die bol in twee punten.
+      antwoord: |-
+        (B) soms: wel als de rechte door het middelpunt gaat, niet als ze de bol raakt of mist
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat geldt voor een punt binnen de bol. Door een punt erbuiten gaan ook raaklijnen, en rechten die de bol missen.
+      sectie: 3
+    - opgave: |-
+        Twee bollen met verschillende middelpunten en dezelfde straal raken elkaar inwendig.
+      antwoord: |-
+        (C) nooit: dan zou $e = |r_1 - r_2| = 0$ zijn, maar de middelpunten verschillen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Uitwendig raken kan wel, met $e = 2r$. Inwendig raken vraagt $e = |r_1 - r_2|$, en dat is hier 0.
+      sectie: 4
+    - opgave: |-
+        Het machtvlak van twee bollen die elkaar uitwendig raken, is een raakvlak aan allebei.
+      antwoord: |-
+        (A) altijd: het gaat door het gemeenschappelijke punt $P$ en staat loodrecht op $M_1M_2$, en dus op $M_1P$ en op $M_2P$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het hangt niet van de stralen af: $M_1$, $P$ en $M_2$ liggen altijd op één rechte, en het machtvlak staat er in $P$ loodrecht op.
+      sectie: 4
+    - opgave: |-
+        Een bol met zijn middelpunt op de $x$-as raakt het $yz$-vlak.
+      antwoord: |-
+        (B) soms: alleen als $|a| = r$, met $(a, 0, 0)$ het middelpunt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Neem middelpunt $O$: dan snijdt het $yz$-vlak de bol volgens een grootcirkel.
+        - antwoord: 2
+          uitleg: |-
+            Neem middelpunt $(3, 0, 0)$ en straal 3: die bol raakt het $yz$-vlak in $O$.
       sectie: 2
 
 - id: b1-param
