@@ -19,20 +19,20 @@ De afstemming op de leerplannen en de verschillen per pakket staan in de README 
 
 ## Oefenbundel
 
-Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 149 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (16 dec 2026), nog na te lezen door een leerkracht. 205 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 1 en 3: daar verschilt de nummering van de secties per pakket); 136 van de 722 deelvragen hebben `nakijken` (een functiewaarde, een punt of meerdere oplossingen als `getallen`, een voorschrift als uitdrukking, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven het domein en het bereik (intervallen), de tekentabellen, het ontbinden van een samenstelling (meerdere antwoorden zijn goed), de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 1 en 3: daar verschilt de nummering van de secties per pakket); 366 van de 958 deelvragen hebben `nakijken` (een functiewaarde, een punt of meerdere oplossingen als `getallen`, een voorschrift als uitdrukking, meerkeuze, of waar of niet waar). Die van de eerste versie (136) zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven in de eerste versie het domein en het bereik (intervallen; de extra oefeningen vragen online de grenzen), de tekentabellen, het ontbinden van een samenstelling (meerdere antwoorden zijn goed), de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderden er toen niet door.
 
 | Bestand | Pakket 1 | Pakket 2 | Pakket 3 | Pakket 4 |
 |---|---|---|---|---|
-| `01-eigenschappen.yaml` | 188 | 247 | 274 | 237 |
-| `02-transformaties.yaml` | 167 | 169 | 177 | 175 |
-| `03-samenstellen-inverse.yaml` | 87 | 154 | 161 | 157 |
+| `01-eigenschappen.yaml` | 252 | 315 | 346 | 301 |
+| `02-transformaties.yaml` | 233 | 235 | 243 | 245 |
+| `03-samenstellen-inverse.yaml` | 149 | 219 | 230 | 226 |
 | `gemengd.yaml` | 79 | 93 | 96 | 96 |
-| **Totaal** | **521** | **663** | **708** | **665** |
-| Niveau 1/2/3 | 246/244/31 | 293/331/39 | 293/344/71 | 276/314/75 |
+| **Totaal** | **713** | **862** | **915** | **868** |
+| Niveau 1/2/3 | 309/333/71 | 359/424/79 | 359/441/115 | 338/407/123 |
 
-De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 13 tot 15 thema's, hoofdstuk 2 15 of 16, hoofdstuk 3 10 (pakket 1) tot 15, Gemengd 8 of 9.
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 14 tot 16 thema's, hoofdstuk 2 17 of 18, hoofdstuk 3 10 (pakket 1) tot 15, Gemengd 8 of 9.
 
 Keuzes:
 
@@ -40,6 +40,7 @@ Keuzes:
 - **Antwoorden** in een vaste vorm: domein en bereik als interval, nulwaarden, extrema met "in", stijgen en dalen per interval, de stappen van een transformatie in volgorde, en bij een inverse altijd het domein. Een samenstelling of inverse die niet bestaat, staat er als "bestaat niet" of "niet te berekenen" met de reden.
 - **Figuren** (gebroken lijnen, getransformeerde basisfuncties met asymptoten, de grafiek van een inverse met de rechte $y = x$, verticale en horizontale rechten) komen uit hetzelfde voorschrift als het antwoord; elk vol bolletje ligt op een roosterpunt binnen het venster.
 - **Naast de drill**: waar of niet waar, zoek de fout, voorschriften ontwerpen, parameters, contexten (een tank, een kogelstoot, een kangoeroe, een webshop, een fietsroute, een brug, een kop thee, een fietsenmaker, valuta, sms'en, korting en een ballon) en denkopgaven en bewijzen op niveau 3.
+- **Extra oefeningen (29 dec 2026):** 15 tot 17 per hoofdstuk en per pakket (56 in totaal), voor de oefeningendatabank; de cijfers hierboven tellen ze mee. Overal meerkeuze, omgekeerde vragen, altijd/soms/nooit, een foute stap die je zoekt en `fouten` met een uitleg (360). In hoofdstuk 1: een domein, tekentabel of eigenschap bij het juiste voorschrift of de juiste grafiek, twee functies op één figuur (nieuw thema), een ICT-venster kiezen, redeneren met onvolledige gegevens. In hoofdstuk 2: grafieken vergelijken en een tabel met functiewaarden (nieuwe thema's), twee transformaties met dezelfde grafiek, stappen in de verkeerde volgorde, een oppervlakte na herschalen. In hoofdstuk 3: $f^{-1}(a)$ tegenover $\frac{1}{f(a)}$, de inverse kiezen of aflezen op een grafiek, drie beperkingen van hetzelfde domein, werken met een inverse zonder voorschrift. Nieuwe contexten: CO₂ in een klaslokaal, zonnepanelen, een draaimolen, een zandloper, een parkeerautomaat, een drone, een waterraket, een rivier, een podcast, een skatehelling, een karaf, een oven, een open doos, regenwater, een rand rond een tekening. *Eigen werk* en *Nagerekend* hieronder gaan over de eerste versie; de extra oefeningen zijn apart nagerekend en vergeleken.
 
 **Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, de hoofdstukken en de bundels van alle cursussen. Vervangen: onder meer functies voor domein, tekentabel, bereik en symmetrie die al in het handboek of in een andere bundel stonden, samenstellingen en inversen die elders al voorkwamen (ook een homografische functie die haar eigen inverse is), de rechthoek met een gegeven omtrek en een paar foutzoekers. Wat blijft, zijn de basisfuncties ($x^2$, $x^3$, $\sqrt{x}$, $\frac1x$, $|x|$) en eenvoudige functies als $4 - x^2$ of $x^2 + 1$ die elders in een andere opdracht voorkomen.
 
@@ -49,5 +50,6 @@ Na te kijken door een leerkracht:
 
 - de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
 - de contexten: de gegevens zijn verzonnen;
-- de verdeling over de niveaus: in pakket 1 en 2 is 6 % niveau 3 (geen bewijzen), in pakket 3 en 4 10 en 11 %;
+- de verdeling over de niveaus: in pakket 1 en 2 is 10 en 9 % niveau 3 (geen bewijzen), in pakket 3 en 4 13 en 14 %;
+- de lengte: met de extra oefeningen heeft elk hoofdstuk veel meer deelvragen dan de richtlijn van 60 tot 100;
 - de bladspiegel: in pakket 1 breekt de opgave met zes grafieken in hoofdstuk 2 over twee pagina's (drie en drie). De logs van de vier bundels en hun antwoorden zijn schoon (geen `!`, `undefined` of `Overfull`, ook geen `\vbox`).
