@@ -750,7 +750,7 @@ def claim_tests(url, b, l, f1):
 
 
 def taken_tests(url, b, l):
-    """De taakjes van het Werkplan: nemen (op slot), vrijgeven, een PR indienen (melding en mail) en wat het team beslist."""
+    """De taakjes van het Werkplan: nemen (op slot), vrijgeven, een PR indienen (melding, geen mail) en wat het team beslist."""
     from concurrent.futures import ThreadPoolExecutor
     maak = lambda naam: Klant(url, b("POST", "beheer/sleutel", {"naam": naam})[1].get("sleutel"))
     k1, k2 = maak("Medewerker Een"), maak("Medewerker Twee")
@@ -788,7 +788,7 @@ def taken_tests(url, b, l):
     s, d = k2("POST", "taken/laat", {"id": c})
     meld("taken: vrijgeven", s == 200 and van(d, c)["status"] == "open", str(d)[:300])
 
-    # indienen: een melding op de site en een mail aan het team
+    # indienen: een melding op de site, geen mail
     for slecht in ("https://voorbeeld.be/pull/3", "https://github.com/iemand/anders/pull/3", "x", ""):
         s, d = k1("POST", "taken/indienen", {"id": a, "pr": slecht})
         meld(f"indienen: geen PR van Axiomath geweigerd ({slecht or 'leeg'})", s == 400, d)
@@ -796,11 +796,8 @@ def taken_tests(url, b, l):
     s, d = k1("POST", "taken/indienen", {"id": a, "pr": "63", "tekst": "Alles nagerekend."})
     t = van(d, a) if s == 200 else {}
     meld("indienen: het taakje blijft dicht, met de PR", t.get("status") == "ingediend" and t["pr"].endswith("/axiomath/pull/63"), t or d)
-    m = mails()[voor:]
-    meld("indienen: één mail aan het team, met de link", [x["aan"] for x in m] == ["team@voorbeeld.be"] and "/pull/63" in m[0]["tekst"]
-         and "Medewerker Een" in m[0]["onderwerp"], m)
     k1("POST", "taken/indienen", {"id": a, "pr": "https://github.com/Klaasvdb/axiomath/pull/63/"})
-    meld("indienen: twee keer dezelfde PR geeft geen tweede mail", len(mails()) == voor + 1)
+    meld("indienen: geen mail aan het team", len(mails()) == voor, mails()[voor:])
     s, d = k2("POST", "taken/neem", {"id": a})
     meld("indienen: niemand neemt een ingediend taakje", s == 409, d)
     s, d = k2("POST", "taken/indienen", {"pr": "64"})
@@ -832,6 +829,14 @@ def taken_tests(url, b, l):
     meld("feedback.py neem: weigert wat klaar is", r.returncode != 0 and "klaar" in r.stderr, r.stdout + r.stderr)
     r = fb("indienen", eigen["id"], "--pr", "65", "--tekst", "Klaar")
     meld("feedback.py indienen", r.returncode == 0 and b("GET", "beheer/meldingen")[1][0]["pr"].endswith("/65"), r.stdout + r.stderr)
+    # de teller komt hoogstens één keer per 24 uur terug
+    k2("POST", "taken/indienen", {"pr": "66"})
+    meld("meldingen: binnen 24 uur geen nieuwe teller", b("GET", "ik")[1]["meldingen"] == 0)
+    with contextlib.closing(sqlite3.connect(DBPAD[0], timeout=5)) as db, db:
+        db.execute("UPDATE gebruikers SET melding_tijd = melding_tijd - 86401 WHERE melding_tijd IS NOT NULL")
+    meld("meldingen: na 24 uur weer een teller, met alles samen", b("GET", "ik")[1]["meldingen"] == 1)
+    b("GET", "beheer/meldingen")
+    meld("meldingen: na het bekijken weer 24 uur rust", b("GET", "ik")[1]["meldingen"] == 0)
     r = fb("werkplan", "--start")
     meld("feedback.py werkplan --start: een medewerker krijgt taakjes, niet het werk van Klaas", "taak-doen" in r.stdout and "Voor Klaas" not in r.stdout, r.stdout + r.stderr)
     # een ingetrokken sleutel laat geen slot achter
