@@ -91,6 +91,74 @@
       antwoord: |-
         kleiner: dezelfde som, gedeeld door 6 in plaats van 5: $s \approx 2{,}357$
 
+- id: b3-s-4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Steekproefstandaardafwijking
+  sectie: 1
+  tags: [steekproefstandaardafwijking, context]
+  opgave: |-
+    Een boswachter meet de breedte van 8 jaarringen van een beuk, in mm. In zijn schrift staan de metingen zelf niet meer, alleen $n = 8$, $\sum x_i = 21{,}1$ en $\sum x_i^2 = 64{,}83$. Reken met onafgeronde tussenresultaten, en rond gemiddelde en standaardafwijking af op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $a = 0$ in de stelling over de kleinste kwadratensom. Waaraan is $\sum (x_i - \xbar)^2$ gelijk?
+      antwoord: |-
+        (B): $\sum x_i^2 = \sum (x_i - \xbar)^2 + n\,\xbar^2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\sum x_i^2 + n\,\xbar^2$
+            - |-
+              $\sum x_i^2 - n\,\xbar^2$
+            - |-
+              $\sum x_i^2 - \xbar^2$
+            - |-
+              $\sum x_i^2$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De stelling zegt $\sum x_i^2 = \sum (x_i - \xbar)^2 + n\,\xbar^2$. Breng $n\,\xbar^2$ naar het andere lid.
+        - antwoord: 2
+          uitleg: |-
+            In de stelling staat de factor $n$ voor $(\xbar - a)^2$: die blijft staan als $a = 0$.
+        - antwoord: 3
+          uitleg: |-
+            Dat is de som van de kwadraten van de afwijkingen tot 0, niet tot $\xbar$.
+    - opgave: |-
+        Bereken $\xbar$ en $s$, in die volgorde.
+      antwoord: |-
+        $\xbar \approx 2{,}638$, $s \approx 1{,}145$
+      nakijken: {getallen: [2.638, 1.145], tol: 0.002}
+      fouten:
+        - antwoord: [2.638, 1.071]
+          uitleg: |-
+            Je deelde door $n = 8$: dat is $\sigma x$. Voor $s$ deel je door $n - 1 = 7$.
+    - opgave: |-
+        De boswachter merkt dat hij één ring verkeerd optelde: hij nam $5{,}2$ in plaats van $2{,}5$. Verbeter $\sum x_i$ en $\sum x_i^2$. Geef ze in die volgorde.
+      antwoord: |-
+        $21{,}1 - 5{,}2 + 2{,}5 = 18{,}4$ en $64{,}83 - 5{,}2^2 + 2{,}5^2 = 44{,}04$
+      nakijken: {getallen: [18.4, 44.04], tol: 0.001}
+      fouten:
+        - antwoord: [18.4, 57.54]
+          uitleg: |-
+            Je trok $(5{,}2 - 2{,}5)^2$ af. Trek $5{,}2^2$ af en tel $2{,}5^2$ op.
+        - antwoord: [18.4, 62.13]
+          uitleg: |-
+            In de som van de kwadraten staan $5{,}2^2$ en $2{,}5^2$, niet $5{,}2$ en $2{,}5$.
+    - opgave: |-
+        Bereken de juiste $\xbar$ en $s$, in die volgorde.
+      antwoord: |-
+        $\xbar = 2{,}3$, $s \approx 0{,}496$: door één foute waarde was $s$ meer dan dubbel zo groot
+      nakijken: {getallen: [2.3, 0.496], tol: 0.002}
+      fouten:
+        - antwoord: [2.3, 0.464]
+          uitleg: |-
+            Je deelde door $n = 8$: dat is $\sigma x$. Voor $s$ deel je door $n - 1 = 7$.
+
 - id: b3-t-1
   soort: bundel
   niveau: 1
@@ -236,6 +304,91 @@
         $t^*$ bij 90~\% en $n = 5$
       antwoord: |-
         $\nu = 4$: $t^* \approx 2{,}132$
+
+- id: b3-invoer-1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kansen en kritieke waarden
+  sectie: 1
+  tags: [t-verdeling, kritieke waarde, ict]
+  opgave: |-
+    Een steekproef telt 9 waarnemingen uit een normaal verdeelde populatie, en $T = \frac{\overline{X} - \mu}{S/\sqrt9}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met welke invoer bereken je $P(T > 1{,}8)$?
+      antwoord: |-
+        (B): $\nu = 8$, en de staart loopt van 1,8 tot $10^{99}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\texttt{tcdf(1.8,1E99,9)}$
+            - |-
+              $\texttt{tcdf(1.8,1E99,8)}$
+            - |-
+              $\texttt{tcdf(-1E99,1.8,8)}$
+            - |-
+              $\texttt{invT(1.8,8)}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het laatste getal is het aantal vrijheidsgraden: $\nu = n - 1 = 8$.
+        - antwoord: 2
+          uitleg: |-
+            Zo bereken je de oppervlakte links van 1,8. Gevraagd is de staart rechts.
+        - antwoord: 3
+          uitleg: |-
+            Met $\texttt{invT}$ zoek je een grens bij een gegeven oppervlakte. Hier is de grens gegeven.
+    - opgave: |-
+        Met welke invoer vind je $t^*$ bij een betrouwbaarheid van 90~\%?
+      antwoord: |-
+        (C): links van $t^*$ ligt $0{,}90 + 0{,}05 = 0{,}95$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\texttt{invT(0.90,8)}$
+            - |-
+              $\texttt{invT(0.95,9)}$
+            - |-
+              $\texttt{invT(0.95,8)}$
+            - |-
+              $\texttt{tcdf(-0.9,0.9,8)}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Tussen $-t^*$ en $t^*$ ligt 0,90. Links van $t^*$ ligt ook nog de linkerstaart van 0,05.
+        - antwoord: 1
+          uitleg: |-
+            De oppervlakte klopt, maar het aantal vrijheidsgraden is $n - 1 = 8$.
+        - antwoord: 3
+          uitleg: |-
+            Dat is de kans dat $T$ tussen $-0{,}9$ en $0{,}9$ ligt, geen grens.
+    - opgave: |-
+        Het rekentoestel geeft $\texttt{invT(0.2,8)} \approx -0{,}889$. Bepaal zonder nieuwe berekening het getal $a$ met $P(T > a) = 0{,}2$.
+      antwoord: |-
+        $a \approx 0{,}889$, door de symmetrie rond 0
+      nakijken: {getal: 0.889, tol: 0.001}
+      fouten:
+        - antwoord: -0.889
+          uitleg: |-
+            Links van $-0{,}889$ ligt 0,2, dus rechts ervan ligt 0,8. Spiegel rond 0.
+    - opgave: |-
+        Hoe groot is $P(-0{,}889 < T < 0{,}889)$? Gebruik weer alleen het gegeven van c. Rond af op één decimaal.
+      antwoord: |-
+        $1 - 2 \cdot 0{,}2 \approx 0{,}6$
+      nakijken: {getal: 0.6, tol: 0.005}
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            Je trok maar één staart af. Er ligt 0,2 links en ook 0,2 rechts.
+        - antwoord: 0.4
+          uitleg: |-
+            Dat zijn de twee staarten samen. Gevraagd is het deel ertussen.
 
 - id: b3-t-3
   soort: bundel
@@ -394,6 +547,155 @@
         Formuleer het besluit in de context.
       antwoord: |-
         met 95~\% betrouwbaarheid ligt de gemiddelde wachttijd van alle patiënten tussen $14{,}1$ en $20{,}9$ minuten
+
+- id: b3-balk-1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Betrouwbaarheidsinterval
+  sectie: 2
+  tags: [betrouwbaarheidsinterval, aflezen, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.58cm,y=.62cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=.5,ystep=1] (25.5,0) grid (34,4.6);
+        \draw[->,grijs] (25.5,0) -- (34.4,0) node[right,text=black] {mm};
+        \foreach \t in {26,...,34}{\draw[grijs] (\t,.1) -- (\t,-.1) node[below,text=black] {\t};}
+        \foreach \a/\b/\h/\p in {26/30/4/1,27.5/30.5/3/2,27.5/32.5/2/3,30.5/33.5/1/4}{%
+          \draw[accent,very thick,|-|] (\a,\h) -- (\b,\h);
+          \fill[accent] ({(\a+\b)/2},\h) circle (1.7pt);
+          \node[left] at (25.5,\h) {ploeg \p};}
+      \end{tikzpicture}
+  opgave: |-
+    Vier ploegen meten op hetzelfde strand elk de lengte van 16 aselect gekozen kokkelschelpen. Elke ploeg maakt een 95~\%-betrouwbaarheidsinterval voor de gemiddelde lengte $\mu$ van alle kokkelschelpen op dat strand.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees voor ploeg 1 het steekproefgemiddelde en de foutenmarge af, in die volgorde (in mm).
+      antwoord: |-
+        $\xbar = 28$ en $E = 2$
+      nakijken: {getallen: [28, 2], tol: 0.1}
+      fouten:
+        - antwoord: [28, 4]
+          uitleg: |-
+            4 is de breedte van het hele interval. De foutenmarge is de helft: van het midden tot een grens.
+        - antwoord: [26, 30]
+          uitleg: |-
+            Dat zijn de grenzen $\xbar - E$ en $\xbar + E$. Het gemiddelde ligt in het midden.
+    - opgave: |-
+        Welke ploeg had de grootste standaardafwijking $s$?
+      antwoord: |-
+        ploeg 3: $n$ en $t^*$ zijn overal gelijk, dus het breedste interval hoort bij de grootste $s$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [ploeg 1, ploeg 2, ploeg 3, ploeg 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk de breedtes: er is een interval dat breder is dan 4~mm.
+        - antwoord: 1
+          uitleg: |-
+            Dit is een van de smalste intervallen. Bij gelijke $n$ hoort een smal interval bij een kleine $s$.
+        - antwoord: 3
+          uitleg: |-
+            Deze ploeg heeft het grootste gemiddelde. De standaardafwijking zie je aan de breedte, niet aan de plaats.
+    - opgave: |-
+        Bereken $s$ voor ploeg 1. Rond af op één decimaal.
+      antwoord: |-
+        $s = \frac{E\sqrt n}{t^*}$ met $t^* \approx 2{,}131$: $s \approx 3{,}8$~mm
+      nakijken: {getal: 3.8, tol: 0.06, eenheid: mm}
+      fouten:
+        - antwoord: 4.1
+          uitleg: |-
+            Je rekende met 1,96. Omdat $\sigma$ niet gekend is, hoort hier $t^*$ met 15 vrijheidsgraden.
+        - antwoord: 15.0
+          uitleg: |-
+            Je vermenigvuldigde met $n = 16$. In de foutenmarge staat $\sqrt n = 4$.
+        - antwoord: 0.9
+          uitleg: |-
+            Dat is $\frac{E}{t^*} = \frac{s}{\sqrt n}$. Vermenigvuldig nog met $\sqrt{16}$.
+    - opgave: |-
+        Stel dat $\mu = 29{,}4$~mm. Het interval van welke ploeg bevat $\mu$ dan niet?
+      antwoord: |-
+        ploeg 4: 29,4 ligt links van $30{,}5$. Die ploeg deed niets verkeerd: ze had een toevallig ongunstige steekproef
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [ploeg 1, ploeg 2, ploeg 3, ploeg 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dit interval loopt van 26 tot 30: 29,4 ligt erin.
+        - antwoord: 1
+          uitleg: |-
+            Dit interval loopt van 27,5 tot 30,5: 29,4 ligt erin.
+        - antwoord: 2
+          uitleg: |-
+            Dit interval loopt van 27,5 tot 32,5: 29,4 ligt erin.
+    - opgave: |-
+        Als 40 ploegen zo een 95~\%-interval maken, hoeveel intervallen bevatten $\mu$ dan naar verwachting niet?
+      antwoord: |-
+        5~\% van 40: $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 38
+          uitleg: |-
+            Zoveel intervallen bevatten $\mu$ naar verwachting wel.
+
+- id: b3-niveau-1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Betrouwbaarheidsinterval
+  sectie: 2
+  tags: [betrouwbaarheidsinterval, foutenmarge, context]
+  opgave: |-
+    In de folder van een drone staat: \textit{vliegtijd op een volle batterij $23{,}4 \pm 1{,}1$ minuten, op basis van 10 testvluchten met $s = 1{,}9$ minuten}. Er staat niet bij hoe betrouwbaar dat interval is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\frac{s}{\sqrt n}$. Rond af op twee decimalen.
+      antwoord: |-
+        $\approx 0{,}60$
+      nakijken: {getal: 0.6, tol: 0.005}
+      fouten:
+        - antwoord: 0.19
+          uitleg: |-
+            Je deelde door $n = 10$. Deel door $\sqrt{10}$.
+        - antwoord: 0.63
+          uitleg: |-
+            Je deelde door $\sqrt9$. De vrijheidsgraden gebruik je voor $t^*$; onder de wortel staat $n = 10$.
+    - opgave: |-
+        Welke kritieke waarde $t^*$ gebruikte de fabrikant? Rond af op twee decimalen.
+      antwoord: |-
+        $t^* = \frac{E}{s/\sqrt n} \approx 1{,}83$
+      nakijken: {getal: 1.83, tol: 0.01}
+      fouten:
+        - antwoord: 0.58
+          uitleg: |-
+            Dat is $\frac Es$. Deel de foutenmarge door $\frac{s}{\sqrt n}$.
+    - opgave: |-
+        Hoe groot is de betrouwbaarheid van het interval? Antwoord in procent, zonder decimalen.
+      antwoord: |-
+        $P(-1{,}83 < T < 1{,}83)$ met $\nu = 9$: $90~\%$
+      nakijken: {getal: 90, tol: 0.5}
+      fouten:
+        - antwoord: 95
+          uitleg: |-
+            95~\% van de oppervlakte ligt links van 1,83. De betrouwbaarheid is de oppervlakte tussen $-1{,}83$ en $1{,}83$.
+        - antwoord: 93
+          uitleg: |-
+            Je rekende met de normale verdeling. Met $s$ uit 10 vluchten hoort hier $t_9$.
+    - opgave: |-
+        Een klant wil een 95~\%-interval. Geef de grenzen op één decimaal, eerst de ondergrens.
+      antwoord: |-
+        $t^* \approx 2{,}262$, $E \approx 1{,}36$; \ $[22{,}0;\ 24{,}8]$
+      nakijken: {getallen: [22.0, 24.8], tol: 0.06}
+      fouten:
+        - antwoord: [22.2, 24.6]
+          uitleg: |-
+            Je rekende met 1,96. Bij $\nu = 9$ is $t^* \approx 2{,}262$.
 
 - id: b3-data-1
   soort: bundel
@@ -658,6 +960,172 @@
       antwoord: |-
         $H_0\colon \mu = 32$, \ $H_1\colon \mu < 32$: sneller is een \textit{kleinere} tijd; eenzijdig
 
+- id: b3-pgebied-1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De t-toets
+  sectie: 3
+  tags: [t-toets, p-waarde, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.4cm,y=4.6cm,font=\scriptsize]
+        \foreach \i/\px/\py in {1/0/0,2/10.4/0,3/0/-.62,4/10.4/-.62}{%
+          \begin{scope}[shift={(\px,\py)}]
+            \ifnum\i=1 \fill[fel!80!black] plot[domain=1.8:4,samples=30] (\x,{tdich(\x,10)}) -- (4,0) -- (1.8,0) -- cycle;\fi
+            \ifnum\i=2 \fill[fel!80!black] plot[domain=-4:-1.8,samples=30] (\x,{tdich(\x,10)}) -- (-1.8,0) -- (-4,0) -- cycle;\fi
+            \ifnum\i=3 \fill[fel!80!black] plot[domain=1.8:4,samples=30] (\x,{tdich(\x,10)}) -- (4,0) -- (1.8,0) -- cycle;
+              \fill[fel!80!black] plot[domain=-4:-1.8,samples=30] (\x,{tdich(\x,10)}) -- (-1.8,0) -- (-4,0) -- cycle;\fi
+            \ifnum\i=4 \fill[fel!80!black] plot[domain=-4:1.8,samples=60] (\x,{tdich(\x,10)}) -- (1.8,0) -- (-4,0) -- cycle;\fi
+            \draw[accent,thick] plot[domain=-4:4,samples=70,smooth] (\x,{tdich(\x,10)});
+            \draw[->,grijs] (-4.2,0) -- (4.4,0);
+            \foreach \t/\l in {-1.8/{$-1{,}8$},0/{$0$},1.8/{$1{,}8$}}{\draw[grijs] (\t,.01) -- (\t,-.01); \node[below] at (\t,0) {\l};}
+            \node[anchor=west] at (-4.4,.36) {figuur \i};
+          \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    De figuren tonen de dichtheid van $t_{10}$, met telkens een ander gebied gekleurd. Een t-toets voor $H_0\colon \mu = \mu_0$ heeft 11 waarnemingen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke figuur toont de p-waarde bij $H_1\colon \mu > \mu_0$ en $t = 1{,}8$?
+      antwoord: |-
+        figuur 1: voorbij 1,8, naar rechts
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Deze staart hoort bij $t = -1{,}8$ en $H_1\colon \mu < \mu_0$.
+        - antwoord: 2
+          uitleg: |-
+            Twee staarten horen bij een tweezijdige toets. Hier is $H_1$ eenzijdig.
+        - antwoord: 3
+          uitleg: |-
+            $H_1$ wijst naar rechts. Dan telt de oppervlakte rechts van 1,8.
+    - opgave: |-
+        Welke figuur toont de p-waarde bij $H_1\colon \mu \neq \mu_0$ en $t = -1{,}8$?
+      antwoord: |-
+        figuur 3: tweezijdig, dus beide staarten
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een tweezijdige toets telt beide staarten: ook $t \leqslant -1{,}8$ hoort erbij.
+        - antwoord: 1
+          uitleg: |-
+            Dat is maar de helft van de p-waarde: bij $\neq$ tel je ook de staart aan de andere kant.
+        - antwoord: 3
+          uitleg: |-
+            Bij een tweezijdige toets tellen de waarden die minstens zo ver van 0 liggen als $-1{,}8$.
+    - opgave: |-
+        Welke figuur toont de p-waarde bij $H_1\colon \mu < \mu_0$ en $t = 1{,}8$?
+      antwoord: |-
+        figuur 4: links van 1,8. De gegevens wijzen de andere kant op dan $H_1$, dus de p-waarde is groot
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $H_1$ wijst naar links: de p-waarde is de oppervlakte links van $t$.
+        - antwoord: 1
+          uitleg: |-
+            De richting klopt, maar $t$ is $1{,}8$ en niet $-1{,}8$.
+        - antwoord: 2
+          uitleg: |-
+            Twee staarten horen bij een tweezijdige toets. Hier is $H_1$ eenzijdig.
+    - opgave: |-
+        De gekleurde oppervlakte in figuur 1 is $0{,}051$. Hoe groot is ze in figuur 3 en in figuur 4? Gebruik geen \texttt{tcdf}, en antwoord in die volgorde.
+      antwoord: |-
+        $2 \cdot 0{,}051 = 0{,}102$ en $1 - 0{,}051 = 0{,}949$
+      nakijken: {getallen: [0.102, 0.949], tol: 0.0005}
+      fouten:
+        - antwoord: [0.102, 0.898]
+          uitleg: |-
+            In figuur 4 is alleen de rechterstaart niet gekleurd: trek 0,051 maar één keer af.
+        - antwoord: [0.949, 0.102]
+          uitleg: |-
+            Je getallen kloppen, maar geef eerst figuur 3.
+
+- id: b3-lees-1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De t-toets
+  sectie: 3
+  tags: [t-toets, p-waarde, ict, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}
+        \node[draw=accent,thick,rounded corners=2pt,fill=accent!6,inner sep=5pt,font=\small\ttfamily] {%
+          \begin{tabular}{@{}l@{\hspace{8mm}}}
+            T-Test\\ $\mu \neq$ 0\\ t=2.226958141\\ p=.0458610546\\ $\overline{\texttt{x}}$=4.2\\ Sx=6.8\\ n=13
+          \end{tabular}};
+      \end{tikzpicture}
+  opgave: |-
+    Een klokkenmaker regelt 13 oude wandklokken af. Een week later noteert hij hoeveel seconden elke klok voorloopt (een negatief getal als ze achterloopt). Lopen zijn klokken gemiddeld juist? De figuur toont het scherm van zijn rekentoestel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Met hoeveel vrijheidsgraden rekende het toestel?
+      antwoord: |-
+        $\nu = 13 - 1 = 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            13 is het aantal klokken. Het aantal vrijheidsgraden is $n - 1$.
+    - opgave: |-
+        Wat besluit hij bij $\alpha = 0{,}05$?
+      antwoord: |-
+        (C): $0{,}046 \leqslant 0{,}05$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $H_0$ niet verwerpen: de klokken lopen gemiddeld juist.
+            - |-
+              $H_0$ verwerpen: elke klok loopt 4,2 seconden per week voor.
+            - |-
+              $H_0$ verwerpen: de klokken lopen gemiddeld waarschijnlijk niet juist.
+            - |-
+              $H_0$ niet verwerpen: 4,2 seconden per week is een klein verschil.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk de p-waarde met $\alpha$: is $p \leqslant \alpha$, dan verwerp je $H_0$. En \textit{niet verwerpen} zou niet bewijzen dat de klokken juist lopen.
+        - antwoord: 1
+          uitleg: |-
+            De toets gaat over het gemiddelde van alle klokken, niet over elke klok apart: $s = 6{,}8$, dus sommige lopen zelfs achter.
+        - antwoord: 3
+          uitleg: |-
+            Je besluit met de p-waarde, niet met de grootte van het verschil. Of het verschil ertoe doet, is een andere vraag.
+    - opgave: |-
+        Waar of niet waar: bij $\alpha = 0{,}01$ verwerpt hij $H_0$ ook.
+      antwoord: |-
+        niet waar: $0{,}046 > 0{,}01$
+      nakijken: {waar: false}
+    - opgave: |-
+        Vooraf vermoedde een collega dat de klokken gemiddeld \textit{voor}lopen. Welke p-waarde hoort bij $H_1\colon \mu > 0$? Rond af op drie decimalen.
+      antwoord: |-
+        de helft: $\approx 0{,}023$
+      nakijken: {getal: 0.023, tol: 0.0005}
+      fouten:
+        - antwoord: 0.092
+          uitleg: |-
+            Op het scherm staat al de tweezijdige p-waarde. Voor een eenzijdige toets halveer je ze.
+        - antwoord: 0.046
+          uitleg: |-
+            Dat is de tweezijdige p-waarde: op het scherm staat $\mu \neq 0$.
+
 - id: b3-ctx-1
   soort: bundel
   niveau: 1
@@ -813,6 +1281,149 @@
         Formuleer het besluit in de context.
       antwoord: |-
         het suikergehalte wijkt gemiddeld waarschijnlijk af van 10,0~g (het ligt hoger): de fabriek moet bijsturen
+
+- id: b3-relevant-1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toetsen in context
+  sectie: 3
+  tags: [t-toets, p-waarde, context]
+  opgave: |-
+    In een regio verbruikt een douchebeurt gemiddeld 60 liter water. Twee onderzoeken testen elk een andere spaardouchekop, met $H_0\colon \mu = 60$ en $H_1\colon \mu < 60$. Kop A: 400 aselect gekozen gezinnen, $\xbar = 59{,}3$ en $s = 6{,}2$ liter. Kop B: 8 aselect gekozen gezinnen, $\xbar = 51$ en $s = 14{,}5$ liter, zonder uitschieters. Rond $t$ af op twee decimalen en de p-waarde op drie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $t$ en de p-waarde voor kop A, in die volgorde.
+      antwoord: |-
+        $t \approx -2{,}26$, p-waarde $\approx 0{,}012$
+      nakijken: {getallen: [-2.26, 0.012], tol: 0.005}
+      fouten:
+        - antwoord: [-2.26, 0.024]
+          uitleg: |-
+            $H_1$ is eenzijdig: verdubbel de p-waarde niet.
+        - antwoord: [-2.26, 0.988]
+          uitleg: |-
+            $H_1$ wijst naar links: neem de oppervlakte links van $t$.
+    - opgave: |-
+        Bereken $t$ en de p-waarde voor kop B, in die volgorde.
+      antwoord: |-
+        $t \approx -1{,}76$, p-waarde $\approx 0{,}061$
+      nakijken: {getallen: [-1.76, 0.061], tol: 0.006}
+      fouten:
+        - antwoord: [-1.76, 0.122]
+          uitleg: |-
+            $H_1$ is eenzijdig: verdubbel de p-waarde niet.
+        - antwoord: [-1.76, 0.039]
+          uitleg: |-
+            Je rekende met de normale verdeling. Bij 8 gezinnen hoort $t_7$.
+    - opgave: |-
+        Bij welke kop is het lagere verbruik significant bij $\alpha = 0{,}05$?
+      antwoord: |-
+        alleen bij kop A: $0{,}012 \leqslant 0{,}05$, maar $0{,}061 > 0{,}05$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [alleen kop A, alleen kop B, bij allebei, bij geen van beide]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het verschil is bij kop B groter, maar significant betekent $p \leqslant \alpha$.
+        - antwoord: 2
+          uitleg: |-
+            Kijk de p-waarde van kop B na: is die hoogstens 0,05?
+        - antwoord: 3
+          uitleg: |-
+            Kijk de p-waarde van kop A na: is die hoogstens 0,05?
+    - opgave: |-
+        Welk besluit past bij de twee onderzoeken?
+      antwoord: |-
+        (B): significant is niet hetzelfde als groot, en niet significant is niet hetzelfde als geen effect
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Kop A bespaart meer dan kop B, want haar p-waarde is kleiner.
+            - |-
+              Kop A bespaart waarschijnlijk iets, maar weinig. Bij kop B kan de besparing groot zijn, maar de steekproef is te klein om dat te besluiten.
+            - |-
+              Kop B bespaart geen water: haar verschil is niet significant.
+            - |-
+              Kop B bespaart gemiddeld 9 liter: dat verschil is te groot om toeval te zijn.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De p-waarde meet niet hoe groot het verschil is. Bij $n = 400$ is ook een klein verschil (hier 0,7 liter) al significant.
+        - antwoord: 2
+          uitleg: |-
+            $H_0$ niet verwerpen is iets anders dan $H_0$ bewijzen. Met 8 gezinnen mis je gemakkelijk een echt verschil.
+        - antwoord: 3
+          uitleg: |-
+            Bij 8 gezinnen met zo'n grote $s$ kan 9 liter verschil nog toeval zijn: de p-waarde is groter dan 0,05.
+
+- id: b3-kop-1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toetsen in context
+  tags: [t-toets, betrouwbaarheidsinterval, p-waarde, context]
+  opgave: |-
+    Het leidingwater in een gemeente had jarenlang een gemiddelde hardheid van 32 Franse graden. Sinds kort komt het uit een andere bron. Op 10 aselect gekozen dagen meet men gemiddeld 33,9 Franse graden, met $s = 3{,}1$. Een krant kopt: \textit{Onderzoek bewijst: ons water is even hard als vroeger}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toets of de gemiddelde hardheid \textit{veranderd} is. Geef $t$ (twee decimalen) en de p-waarde (drie decimalen), in die volgorde.
+      antwoord: |-
+        $H_1\colon \mu \neq 32$; \ $t \approx 1{,}94$, p-waarde $\approx 0{,}084$
+      nakijken: {getallen: [1.94, 0.084], tol: 0.005}
+      fouten:
+        - antwoord: [1.94, 0.042]
+          uitleg: |-
+            \textit{Veranderd} kan harder of zachter zijn. De toets is tweezijdig: verdubbel de staart.
+        - antwoord: [1.94, 0.052]
+          uitleg: |-
+            Je rekende met de normale verdeling. Omdat $\sigma$ niet gekend is, hoort hier $t_9$.
+    - opgave: |-
+        Bereken het 95~\%-betrouwbaarheidsinterval voor de gemiddelde hardheid nu. Rond af op één decimaal, en geef eerst de ondergrens.
+      antwoord: |-
+        $t^* \approx 2{,}262$, $E \approx 2{,}22$; \ $[31{,}7;\ 36{,}1]$
+      nakijken: {getallen: [31.7, 36.1], tol: 0.06}
+      fouten:
+        - antwoord: [32.0, 35.8]
+          uitleg: |-
+            Je rekende met 1,96. Bij $\nu = 9$ is $t^* \approx 2{,}262$.
+    - opgave: |-
+        Waar of niet waar: met dezelfde metingen en $\alpha = 0{,}05$ verwerpt een tweezijdige toets de hypothese $\mu = 36$ ook niet.
+      antwoord: |-
+        waar: ook 36 ligt in het interval. De metingen passen dus ook bij water dat duidelijk harder is
+      nakijken: {waar: true}
+    - opgave: |-
+        Welke kop is wel juist?
+      antwoord: |-
+        (C): de toets verwerpt $H_0$ niet, maar bewijst ze ook niet
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              Water is met 92 procent zekerheid harder geworden
+            - |-
+              Kans dat het water even hard bleef, is 8 procent
+            - |-
+              Metingen tonen niet aan dat de hardheid veranderd is
+            - |-
+              Metingen tonen aan dat het water harder is
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $1 - p$ is niet de kans dat $H_1$ waar is. De p-waarde vertrekt van de veronderstelling dat $H_0$ waar is.
+        - antwoord: 1
+          uitleg: |-
+            De p-waarde is niet de kans dat $H_0$ waar is, wel de kans op zo'n afwijking of een grotere \textit{als} $H_0$ waar is.
+        - antwoord: 3
+          uitleg: |-
+            Het steekproefgemiddelde ligt hoger, maar het verschil is niet significant: $0{,}084 > 0{,}05$.
 
 - id: b3-it-1
   soort: bundel
@@ -978,6 +1589,100 @@
       antwoord: |-
         de medewerkers typen met het nieuwe toetsenbord niet significant sneller: de aankoop is met deze gegevens niet te verantwoorden
 
+- id: b3-gepaard-4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Gepaarde waarnemingen
+  sectie: 3
+  tags: [t-toets, gepaard, betrouwbaarheidsinterval, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|}\hline
+      persoon & voorkeurshand & andere hand \\\hline
+      1 & 42 & 39 \\\hline
+      2 & 35 & 34 \\\hline
+      3 & 51 & 46 \\\hline
+      4 & 29 & 30 \\\hline
+      5 & 46 & 42 \\\hline
+      6 & 38 & 35 \\\hline
+      7 & 33 & 31 \\\hline
+      8 & 44 & 41 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Een kinesist wil weten of mensen met hun voorkeurshand gemiddeld harder knijpen dan met hun andere hand. De tabel geeft de knijpkracht van acht aselect gekozen personen, in kg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke andere opzet geeft ook gepaarde waarnemingen?
+      antwoord: |-
+        (B): elke persoon levert twee metingen die bij elkaar horen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              De knijpkracht van 8 klimmers en van 8 zwemmers meten.
+            - |-
+              De knijpkracht van 8 personen meten, 's morgens en 's avonds.
+            - |-
+              De knijpkracht van 16 personen één keer meten.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat zijn twee aparte groepen: geen enkele klimmer hoort bij een bepaalde zwemmer.
+        - antwoord: 2
+          uitleg: |-
+            Dat is één steekproef met één meting per persoon: er zijn geen paren.
+    - opgave: |-
+        Neem $d = $ voorkeurshand $-$ andere hand. Bereken $\overline{d}$ en $s_d$ op twee decimalen, in die volgorde.
+      antwoord: |-
+        $d\colon\ 3;\allowbreak\ 1;\allowbreak\ 5;\allowbreak\ {-1};\allowbreak\ 4;\allowbreak\ 3;\allowbreak\ 2;\allowbreak\ 3$; \ $\overline{d} = 2{,}5$ en $s_d \approx 1{,}85$
+      nakijken: {getallen: [2.5, 1.85], tol: 0.005}
+      fouten:
+        - antwoord: [2.5, 1.73]
+          uitleg: |-
+            Je deelde door 8: dat is $\sigma x$. Voor $s_d$ deel je door $8 - 1 = 7$.
+        - antwoord: [2.75, 1.39]
+          uitleg: |-
+            Persoon 4 knijpt harder met de andere hand: dat verschil is $-1$, niet $1$.
+    - opgave: |-
+        Bereken $t$ voor $H_0\colon \mu_d = 0$ (twee decimalen) en het aantal vrijheidsgraden, in die volgorde.
+      antwoord: |-
+        $t \approx 3{,}82$ en $\nu = 7$
+      nakijken: {getallen: [3.82, 7], tol: 0.01}
+      fouten:
+        - antwoord: [3.82, 14]
+          uitleg: |-
+            Je toetst één steekproef van 8 verschillen, geen 16 losse metingen: $\nu = 8 - 1$.
+        - antwoord: [3.82, 15]
+          uitleg: |-
+            Er zijn 16 metingen, maar 8 paren. Tel de verschillen: $\nu = 8 - 1$.
+        - antwoord: [3.82, 8]
+          uitleg: |-
+            8 is het aantal paren. Het aantal vrijheidsgraden is één minder.
+    - opgave: |-
+        Bereken de p-waarde bij $H_1\colon \mu_d > 0$, op drie decimalen. Wat besluit je bij $\alpha = 0{,}05$?
+      antwoord: |-
+        p-waarde $\approx 0{,}003$; $H_0$ verwerpen: mensen knijpen met hun voorkeurshand gemiddeld waarschijnlijk harder
+      nakijken: {getal: 0.003, tol: 0.0005}
+      fouten:
+        - antwoord: 0.007
+          uitleg: |-
+            $H_1$ is eenzijdig: verdubbel de staart niet.
+        - antwoord: 0.001
+          uitleg: |-
+            Je rekende met te veel vrijheidsgraden. Er zijn 8 verschillen, dus $\nu = 7$.
+    - opgave: |-
+        Bereken een 95~\%-betrouwbaarheidsinterval voor het gemiddelde verschil $\mu_d$. Rond af op één decimaal, en geef eerst de ondergrens.
+      antwoord: |-
+        $t^* \approx 2{,}365$, $E \approx 1{,}55$; \ $[1{,}0;\ 4{,}0]$ (in kg)
+      nakijken: {getallen: [1.0, 4.0], tol: 0.06}
+      fouten:
+        - antwoord: [1.2, 3.8]
+          uitleg: |-
+            Je rekende met 1,96. Bij $\nu = 7$ is $t^* \approx 2{,}365$.
+
 - id: b3-voorw-1
   soort: bundel
   niveau: 1
@@ -1013,6 +1718,83 @@
         Twintig gewichten van zakken aardappelen, licht scheef, zonder uitschieters.
       antwoord: |-
         ja: bij $15 \leqslant n < 40$ mag een lichte scheefheid
+
+- id: b3-voorw-3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Voorwaarden
+  sectie: 4
+  tags: [t-verdeling, voorwaarden, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.23cm,y=.23cm,font=\scriptsize]
+        \begin{scope}
+          \foreach \v/\k in {4/1,5/1,6/2,7/3,8/1,9/1}{\foreach \j in {1,...,\k}{\fill[accent] (\v,\j) circle (1.8pt);}}
+          \node[anchor=west] at (0,8.9) {plek 1: $n = 9$};
+        \end{scope}
+        \begin{scope}[shift={(17,0)}]
+          \foreach \v/\k in {3/4,4/2,6/1,9/1,13/1}{\foreach \j in {1,...,\k}{\fill[accent] (\v,\j) circle (1.8pt);}}
+          \node[anchor=west] at (0,8.9) {plek 2: $n = 9$};
+        \end{scope}
+        \begin{scope}[shift={(0,-13.5)}]
+          \foreach \v/\k in {3/3,4/5,5/6,6/4,7/3,8/2,9/1}{\foreach \j in {1,...,\k}{\fill[accent] (\v,\j) circle (1.8pt);}}
+          \node[anchor=west] at (0,8.9) {plek 3: $n = 24$};
+        \end{scope}
+        \begin{scope}[shift={(17,-13.5)}]
+          \foreach \v/\k in {3/2,4/6,5/7,6/6,7/2,14/1}{\foreach \j in {1,...,\k}{\fill[accent] (\v,\j) circle (1.8pt);}}
+          \node[anchor=west] at (0,8.9) {plek 4: $n = 24$};
+        \end{scope}
+        \foreach \px/\py in {0/0,17/0,0/-13.5,17/-13.5}{\begin{scope}[shift={(\px,\py)}]
+          \draw[->,grijs] (0,0) -- (15.3,0);
+          \foreach \t in {0,5,10}{\draw[grijs] (\t,.25) -- (\t,-.25) node[below,text=black] {\t};}
+          \node[below] at (14.2,-.2) {cm};
+        \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    Op vier plekken in een bos meet een bioloog de breedte van de hoed van aselect gekozen paddenstoelen, afgerond op een centimeter. Elke stip is één paddenstoel. Mag de bioloog voor de gemiddelde breedte op die plek zomaar een t-interval maken? Volg de vuistregels van het hoofdstuk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        plek 1
+      antwoord: |-
+        ja: klein, maar ongeveer symmetrisch en zonder uitschieters
+      nakijken:
+        keuze: {juist: 0, opties: ["ja", "nee"]}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een kleine steekproef is geen bezwaar als de waarden ongeveer symmetrisch liggen, zonder uitschieters.
+    - opgave: |-
+        plek 2
+      antwoord: |-
+        nee: bij $n < 15$ moeten de waarden ongeveer symmetrisch liggen, en deze liggen sterk scheef
+      nakijken:
+        keuze: {juist: 1, opties: ["ja", "nee"]}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De meeste stippen liggen links, met een lange staart naar rechts. Mag dat bij $n < 15$?
+    - opgave: |-
+        plek 3
+      antwoord: |-
+        ja: licht scheef, zonder uitschieters, en dat mag bij $15 \leqslant n < 40$
+      nakijken:
+        keuze: {juist: 0, opties: ["ja", "nee"]}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De verdeling is maar licht scheef. Vanaf $n = 15$ mag dat, zolang er geen uitschieters zijn.
+    - opgave: |-
+        plek 4
+      antwoord: |-
+        nee: de paddenstoel van 14~cm is een uitschieter. Onderzoek die eerst: is het een meetfout, een andere soort of een echte waarde?
+      nakijken:
+        keuze: {juist: 1, opties: ["ja", "nee"]}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Eén stip ligt ver van de andere. Bij $n < 40$ mag dat niet zomaar: de uitschieter maakt vooral $s$ te groot.
 
 - id: b3-voorw-2
   soort: bundel
@@ -1115,6 +1897,82 @@
         niet waar: alleen als $p \leqslant 0{,}01$; bij $p = 0{,}03$ niet. Omgekeerd klopt het wel
       nakijken: {waar: false}
 
+- id: b3-asn-1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [t-verdeling, betrouwbaarheidsinterval, t-toets]
+  opgave: |-
+    Altijd, soms of nooit waar? Verklaar. Neem $s > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je voegt één waarneming toe aan een steekproef en berekent alles opnieuw. De foutenmarge van het 95~\%-interval wordt kleiner.
+      antwoord: |-
+        soms: $t^*$ en $\frac{1}{\sqrt n}$ dalen, maar een nieuwe waarde ver van de andere maakt $s$ veel groter
+      nakijken:
+        keuze: {juist: 1, opties: [altijd, soms, nooit]}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat zou kloppen als $s$ gelijk bleef. Wat gebeurt er met $s$ als de nieuwe waarde een uitschieter is?
+        - antwoord: 2
+          uitleg: |-
+            Voeg eens een waarde toe die gelijk is aan $\xbar$: dan dalen $s$, $t^*$ en $\frac{1}{\sqrt n}$.
+    - opgave: |-
+        Het 99~\%-interval bevat het hele 95~\%-interval uit dezelfde steekproef.
+      antwoord: |-
+        altijd: ze hebben hetzelfde midden $\xbar$, en $t^*$ is bij 99~\% groter
+      nakijken:
+        keuze: {juist: 0, opties: [altijd, soms, nooit]}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Beide intervallen hebben $\xbar$ als midden. Welk van de twee heeft altijd de grootste foutenmarge?
+        - antwoord: 2
+          uitleg: |-
+            Meer betrouwbaarheid vraagt een grotere $t^*$, dus het 99~\%-interval is het breedste.
+    - opgave: |-
+        De kritieke waarde $t^*$ bij 95~\% is kleiner dan $1{,}96$.
+      antwoord: |-
+        nooit: de t-verdeling heeft dikkere staarten; $t^*$ daalt naar 1,96 als $\nu$ groeit, maar blijft erboven
+      nakijken:
+        keuze: {juist: 2, opties: [altijd, soms, nooit]}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Omgekeerd: bij weinig vrijheidsgraden is $t^*$ juist veel groter dan 1,96.
+        - antwoord: 1
+          uitleg: |-
+            Bij een heel grote $\nu$ komt $t^*$ dicht bij 1,96, maar van welke kant?
+    - opgave: |-
+        De tweezijdige p-waarde is groter dan de eenzijdige p-waarde bij dezelfde gegevens en dezelfde $\mu_0$.
+      antwoord: |-
+        soms: wijst $H_1$ in de richting van $\xbar$, dan is ze dubbel zo groot; wijst $H_1$ de andere kant op, dan is de eenzijdige p-waarde minstens 0,5 en kan ze de grootste zijn (bij $\nu = 10$ en $t = 1{,}8$: 0,949 tegen 0,102)
+      nakijken:
+        keuze: {juist: 1, opties: [altijd, soms, nooit]}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt als $H_1$ in de richting van $\xbar$ wijst. Wat als $\xbar > \mu_0$ en $H_1\colon \mu < \mu_0$?
+        - antwoord: 2
+          uitleg: |-
+            Wijst $H_1$ in de richting van $\xbar$, dan is de tweezijdige p-waarde precies het dubbel van de eenzijdige.
+    - opgave: |-
+        Twee steekproeven zijn even groot. Die met de grootste $s$ geeft het breedste 95~\%-interval.
+      antwoord: |-
+        altijd: $E = t^*\frac{s}{\sqrt n}$ met dezelfde $t^*$ en $n$; de gemiddelden spelen geen rol
+      nakijken:
+        keuze: {juist: 0, opties: [altijd, soms, nooit]}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            In $E = t^*\frac{s}{\sqrt n}$ zijn $t^*$ en $n$ voor beide gelijk. Wat blijft er over?
+        - antwoord: 2
+          uitleg: |-
+            Hoe groter $s$, hoe groter de foutenmarge $E = t^*\frac{s}{\sqrt n}$.
+
 - id: b3-fout-1
   soort: bundel
   niveau: 2
@@ -1165,6 +2023,102 @@
       antwoord: |-
         $H_0$ niet verwerpen is iets anders dan $H_0$ bewijzen: de gegevens tonen alleen geen afwijking aan
 
+- id: b3-fout-3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 3
+  tags: [t-toets, p-waarde, fout zoeken, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.45}\begin{tabular}{|c|l|}\hline
+      stap 1 & $H_0\colon \mu = 1060$ en $H_1\colon \mu \neq 1060$ \\\hline
+      stap 2 & $t = \frac{1052 - 1060}{9/\sqrt7} \approx -2{,}35$ \\\hline
+      stap 3 & $\nu = 7 - 1 = 6$ \\\hline
+      stap 4 & p-waarde $= \texttt{tcdf(-1E99,-2.35,6)} \approx 0{,}029$ \\\hline
+      stap 5 & $0{,}029 \leqslant 0{,}05$, dus $H_0$ verwerpen \\\hline
+      \end{tabular}}
+  opgave: |-
+    Een pottenbakker stelt haar oven in op 1060~$^\circ$C. Bij zeven bakbeurten meet ze de temperatuur: gemiddeld 1052~$^\circ$C, met $s = 9~^\circ$C. Wijkt de oven gemiddeld af? Ze toetst bij $\alpha = 0{,}05$. De tabel toont haar uitwerking. Precies één stap is fout; de volgende stappen rekenen daarmee verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap zit de fout?
+      antwoord: |-
+        stap 4: de toets is tweezijdig, dus de staart moet verdubbeld worden
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [stap 1, stap 2, stap 3, stap 4, stap 5]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            \textit{Afwijken} kan naar boven en naar beneden: $\neq$ is juist.
+        - antwoord: 1
+          uitleg: |-
+            Reken na: $\frac{9}{\sqrt7} \approx 3{,}40$ en $\frac{-8}{3{,}40} \approx -2{,}35$. Dat klopt.
+        - antwoord: 2
+          uitleg: |-
+            Er zijn 7 metingen, dus 6 vrijheidsgraden. Dat klopt.
+        - antwoord: 4
+          uitleg: |-
+            Met een p-waarde van 0,029 is dat besluit juist. De fout zit vroeger.
+    - opgave: |-
+        Wat is de juiste p-waarde? Rond af op drie decimalen.
+      antwoord: |-
+        $2 \cdot P(T \leqslant -2{,}35) \approx 0{,}057$
+      nakijken: {getal: 0.057, tol: 0.0015}
+      fouten:
+        - antwoord: 0.971
+          uitleg: |-
+            Dat is de oppervlakte rechts van $-2{,}35$. Bij een tweezijdige toets verdubbel je de staart.
+        - antwoord: 0.019
+          uitleg: |-
+            Je rekende met de normale verdeling. Hier hoort $t_6$.
+    - opgave: |-
+        Wat is het juiste besluit?
+      antwoord: |-
+        (B): $0{,}057 > 0{,}05$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $H_0$ verwerpen: de oven wijkt gemiddeld waarschijnlijk af.
+            - |-
+              $H_0$ niet verwerpen: de metingen tonen niet aan dat de oven gemiddeld afwijkt.
+            - |-
+              $H_0$ niet verwerpen: de oven is gemiddeld precies 1060~$^\circ$C warm.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk de verbeterde p-waarde met 0,05.
+        - antwoord: 2
+          uitleg: |-
+            Niet verwerpen bewijst $H_0$ niet: met zeven metingen kan een echte afwijking onopgemerkt blijven.
+    - opgave: |-
+        Bij welke $H_1$ zou stap 4 wel juist zijn?
+      antwoord: |-
+        $H_1\colon \mu < 1060$, als de pottenbakker vooraf vermoedde dat de oven te koud is
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\mu < 1060$
+            - |-
+              $\mu > 1060$
+            - |-
+              $\mu = 1060$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan is de p-waarde de oppervlakte rechts van $-2{,}35$, en die is veel groter.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de nulhypothese, geen alternatief.
+
 - id: b3-bewijs-1
   soort: bundel
   niveau: 3
@@ -1210,6 +2164,72 @@
         Bereken het 95~\%-interval voor $x_1 = 10$ en $x_2 = 14$. Wat leer je eruit?
       antwoord: |-
         $E \approx 25{,}41$: $[-13{,}4;\ 37{,}4]$; met twee waarnemingen weet je bijna niets
+
+- id: b3-bewijs-3
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  sectie: 3
+  tags: [betrouwbaarheidsinterval, t-toets, p-waarde, bewijs]
+  opgave: |-
+    Een steekproef van 15 waarnemingen heeft $\xbar = 52{,}1$ en $s = 4{,}2$. Je toetst $H_0\colon \mu = 50$ tweezijdig.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $t$ (twee decimalen) en de p-waarde (drie decimalen), in die volgorde.
+      antwoord: |-
+        $t \approx 1{,}94$, p-waarde $\approx 0{,}073$
+      nakijken: {getallen: [1.94, 0.073], tol: 0.005}
+      fouten:
+        - antwoord: [1.94, 0.036]
+          uitleg: |-
+            De toets is tweezijdig: verdubbel de staart.
+        - antwoord: [1.94, 0.052]
+          uitleg: |-
+            Je rekende met de normale verdeling. Hier hoort $t_{14}$.
+    - opgave: |-
+        Het interval $[50;\ 54{,}2]$ heeft $\xbar$ als midden en 50 als rand. Hoeveel procent betrouwbaar is dit t-interval? Rond af op één decimaal.
+      antwoord: |-
+        $E = 2{,}1$, dus $t^* = \frac{2{,}1}{4{,}2/\sqrt{15}} \approx 1{,}94$ en $P(-1{,}94 \leqslant T \leqslant 1{,}94) \approx 92{,}7~\%$
+      nakijken: {getal: 92.7, tol: 0.1}
+      fouten:
+        - antwoord: 96.4
+          uitleg: |-
+            Dat is de oppervlakte links van 1,94. De betrouwbaarheid is de oppervlakte tussen $-1{,}94$ en $1{,}94$.
+        - antwoord: 94.8
+          uitleg: |-
+            Je rekende met de normale verdeling. Hier hoort $t_{14}$.
+    - opgave: |-
+        Toon algemeen aan: als $\xbar \neq \mu_0$, dan heeft het t-interval met $\mu_0$ als rand een betrouwbaarheid van $1 - p$, met $p$ de tweezijdige p-waarde voor $H_0\colon \mu = \mu_0$.
+      antwoord: |-
+        $\mu_0$ is een rand als $|\xbar - \mu_0| = t^*\frac{s}{\sqrt n}$, dus als $t^* = |t|$; de betrouwbaarheid is dan $P(-|t| \leqslant T \leqslant |t|) = 1 - 2P(T \geqslant |t|) = 1 - p$
+    - opgave: |-
+        Bij een ander onderzoek is de tweezijdige p-waarde voor $H_0\colon \mu = \mu_0$ gelijk aan $0{,}034$. Welk interval uit die steekproef bevat $\mu_0$?
+      antwoord: |-
+        alleen het 99~\%-interval: $\mu_0$ is de rand van het 96,6~\%-interval, het 95~\%-interval is smaller en het 99~\%-interval breder
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen het 95~\%-interval
+            - |-
+              alleen het 99~\%-interval
+            - |-
+              allebei
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat kan niet: het 99~\%-interval bevat het hele 95~\%-interval.
+        - antwoord: 2
+          uitleg: |-
+            $0{,}034 \leqslant 0{,}05$: de toets verwerpt $\mu_0$ bij $\alpha = 0{,}05$. Ligt $\mu_0$ dan in het 95~\%-interval?
+        - antwoord: 3
+          uitleg: |-
+            $0{,}034 > 0{,}01$: de toets verwerpt $\mu_0$ niet bij $\alpha = 0{,}01$. Ligt $\mu_0$ dan in het 99~\%-interval?
 
 - id: b3-denk-1
   soort: bundel
@@ -1280,6 +2300,107 @@
         Pas toe met $n = 12$, $\xbar = 48{,}3$ en $s = 3{,}1$: bereken de grens op twee decimalen. Verwerpt de toets $\mu_0 = 50$? En $\mu_0 = 49$?
       antwoord: |-
         $t_1 \approx 1{,}796$, grens $\approx 49{,}91$; 50 ligt erboven: verwerpen ($p \approx 0{,}042$); 49 ligt eronder: niet verwerpen
+
+- id: b3-denk-5
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  tags: [t-toets, steekproefstandaardafwijking, bewijs, denkopgave]
+  opgave: |-
+    Een student meet hoeveel dagen zes fruitvliegen leven: $47$\ \ $38$\ \ $45$\ \ $50$\ \ $41$\ \ $43$. Hij toetst $H_0\colon \mu = 41$ tegen $H_1\colon \mu > 41$. Daarna voert hij per vergissing elke waarde twee keer in, zodat zijn rekentoestel met 12 waarden werkt. Rond $s$ en $t$ af op twee decimalen en de p-waarde op drie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $t$ en de p-waarde met de zes waarden, in die volgorde.
+      antwoord: |-
+        $\xbar = 44$, $s \approx 4{,}29$; \ $t \approx 1{,}71$, p-waarde $\approx 0{,}074$
+      nakijken: {getallen: [1.71, 0.074], tol: 0.005}
+      fouten:
+        - antwoord: [1.71, 0.148]
+          uitleg: |-
+            $H_1$ is eenzijdig: verdubbel de staart niet.
+    - opgave: |-
+        Welke $s'$, $t'$ en p-waarde geeft het toestel met de 12 waarden? Antwoord in die volgorde.
+      antwoord: |-
+        $s' \approx 4{,}09$, $t' \approx 2{,}54$, p-waarde $\approx 0{,}014$: plots significant bij $\alpha = 0{,}05$
+      nakijken: {getallen: [4.09, 2.54, 0.014], tol: 0.005}
+      fouten:
+        - antwoord: [4.29, 2.42, 0.017]
+          uitleg: |-
+            $s$ verandert ook: de som van de kwadraten verdubbelt, maar je deelt door 11 in plaats van door 5.
+    - opgave: |-
+        Je voert $n$ waarden elk twee keer in, en $\xbar \neq \mu_0$. Toon aan dat ${\dfrac{t'}{t} = \sqrt{\dfrac{2n - 1}{n - 1}}}$.
+      antwoord: |-
+        $\xbar$ blijft gelijk en de som van de kwadraten verdubbelt: $s'^2 = \frac{2(n - 1)s^2}{2n - 1}$; dan is $\frac{t'}{t} = \frac{\sqrt{2n}}{\sqrt n} \cdot \frac{s}{s'} = \sqrt2 \cdot \sqrt{\frac{2n - 1}{2(n - 1)}}$
+    - opgave: |-
+        Naar welk getal gaat $\frac{t'}{t}$ als $n$ heel groot wordt? Rond af op twee decimalen.
+      antwoord: |-
+        $\sqrt2 \approx 1{,}41$
+      nakijken: {getal: 1.41, tol: 0.005}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De breuk gaat naar 2, maar er staat nog een wortel.
+        - antwoord: 1
+          uitleg: |-
+            Deel teller en noemer door $n$: de breuk gaat naar $\frac21$, niet naar 1.
+    - opgave: |-
+        Waarom is de tweede p-waarde waardeloos?
+      antwoord: |-
+        de 12 waarden zijn geen aselecte steekproef van 12 vliegen: een kopie brengt geen nieuwe informatie, maar de formule rekent alsof er dubbel zoveel vliegen zijn
+
+- id: b3-denk-6
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  tags: [t-toets, gepaard, voorwaarden, limiet, denkopgave]
+  opgave: |-
+    Een duivenmelker test nieuw voer bij vijf duiven. Per duif berekent hij hoeveel minuten ze sneller thuis is dan met het oude voer: $1$, $2$, $2$, $3$ en $x$. Hij toetst $H_0\colon \mu_d = 0$ tegen $H_1\colon {\mu_d > 0}$. Rond $t$ af op twee decimalen en de p-waarde op drie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $t$ en de p-waarde voor $x = 2$, in die volgorde.
+      antwoord: |-
+        $\overline{d} = 2$, $s_d \approx 0{,}707$; \ $t \approx 6{,}32$, p-waarde $\approx 0{,}002$
+      nakijken: {getallen: [6.32, 0.002], tol: 0.01}
+      fouten:
+        - antwoord: [7.07, 0.001]
+          uitleg: |-
+            Je rekende met $\sigma x$. Voor $s_d$ deel je door $5 - 1 = 4$.
+    - opgave: |-
+        De vijfde duif is 40 minuten sneller. Bereken $t$ en de p-waarde voor $x = 40$, in die volgorde.
+      antwoord: |-
+        $\overline{d} = 9{,}6$, $s_d \approx 17{,}009$; \ $t \approx 1{,}26$, p-waarde $\approx 0{,}138$: niet meer significant
+      nakijken: {getallen: [1.26, 0.138], tol: 0.005}
+      fouten:
+        - antwoord: [1.26, 0.276]
+          uitleg: |-
+            $H_1$ is eenzijdig: verdubbel de staart niet.
+    - opgave: |-
+        Toon aan dat $t = \dfrac{x + 8}{\sqrt{x^2 - 4x + 6{,}5}}$.
+      antwoord: |-
+        $\overline{d} = \frac{x + 8}{5}$ en $4s_d^2 = \sum d_i^2 - 5\,\overline{d}^2 = x^2 + 18 - \frac{(x + 8)^2}{5} = \frac{4x^2 - 16x + 26}{5}$, dus $s_d^2 = \frac{x^2 - 4x + 6{,}5}{5}$ en $\frac{s_d}{\sqrt5} = \frac{\sqrt{x^2 - 4x + 6{,}5}}{5}$
+    - opgave: |-
+        Naar welke p-waarde gaat de toets als $x \to +\infty$? Rond af op drie decimalen.
+      antwoord: |-
+        $t \to 1$, dus de p-waarde gaat naar $P(T \geqslant 1)$ met $\nu = 4$: $\approx 0{,}187$
+      nakijken: {getal: 0.187, tol: 0.001}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het gemiddelde wordt oneindig groot, maar $s_d$ ook. Bereken de limiet van $t$.
+        - antwoord: 0.5
+          uitleg: |-
+            Dat hoort bij $t = 0$. Deel teller en noemer door $x$: $t$ gaat niet naar 0.
+        - antwoord: 0.374
+          uitleg: |-
+            $H_1$ is eenzijdig: verdubbel de staart niet.
+    - opgave: |-
+        De vijfde duif was veel sneller, en toch is er minder bewijs dat het voer werkt. Verklaar, en zeg wat de duivenmelker best doet.
+      antwoord: |-
+        de uitschieter maakt $\overline{d}$ groter, maar $s_d$ nog sterker, en de verschillen passen niet meer bij een normale verdeling; hij onderzoekt waarom die duif zo afwijkt (misschien verdwaalde ze bij de eerste vlucht) en meldt het resultaat met en zonder
 
 - id: b3-denk-4
   soort: bundel
