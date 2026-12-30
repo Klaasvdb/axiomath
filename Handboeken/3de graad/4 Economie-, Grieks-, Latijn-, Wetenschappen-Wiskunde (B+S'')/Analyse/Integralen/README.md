@@ -57,6 +57,21 @@ De oefeningen (190 in het handboek van dit pakket) staan in `oefeningen/*.yaml`,
 
 **Velden voor online** (22 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening in `oefeningen/*.yaml` heeft `tags`, en `sectie` als ze bij één sectie hoort (alleen in hoofdstuk 1 en 3: in hoofdstuk 2 en 4 verschilt de nummering van de secties per pakket). 361 van de 698 deelvragen met een antwoord (alle pakketten samen) hebben `nakijken`: een getal (exact, afgerond met een tolerantie of met een eenheid) of een uitdrukking (een afgeleide, een functie met een beginvoorwaarde). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven de primitieven en onbepaalde integralen (op een constante na), antwoorden met twee waarden (zoals $O_4$ en $B_4$, of verplaatsing en afgelegde weg), positief, negatief of nul en ja of nee (een `keuze` zou het boek veranderen), de antwoorden in woorden en de bewijzen. De oefenbundel (`oefenbundel/*.yaml`) heeft dezelfde velden en dezelfde tags. Het boek verandert er niet door.
 
+**Extra oefeningen in de oefenbundel (29 en 30 dec 2026):** 73 nieuwe oefeningen in `oefenbundel/*.yaml`, voor de databank: 15 bij de bepaalde integraal, 20 bij de hoofdstelling, 17 bij de integratiemethoden en 21 bij de toepassingen (niet elke oefening is voor elk pakket). Ze voegen toe wat ontbrak: figuren en tabellen om af te lezen, meerkeuze, *waar of niet waar*, een foute stap zoeken en uitleg bij een fout antwoord (`fouten`). De contexten zijn verzonnen. De bundel in deelvragen, met tussen haakjes hoeveel er vroeger waren:
+
+| Hoofdstuk | Pakket 2 | Pakket 3 | Pakket 4 |
+|---|---|---|---|
+| Bepaalde integraal | 166 (102) | 166 (102) | 166 (102) |
+| Hoofdstelling | 146 (85) | 172 (108) | 184 (116) |
+| Integratiemethoden | – | 151 (89) | 173 (102) |
+| Toepassingen | 125 (62) | 140 (76) | 161 (90) |
+| Gemengd | 51 | 51 | 54 |
+| Totaal | 488 (300) | 680 (426) | 738 (464) |
+| Niveau 1 / 2 / 3 | 204 / 220 / 64 | 285 / 309 / 86 | 304 / 342 / 92 |
+| Met `nakijken` | 359 (183) | 471 (231) | 511 (252) |
+
+Een hoofdstuk is daarmee langer dan de richtlijn van 60 tot 100 deelvragen: of alles in de PDF van de bundel komt of een deel alleen online, beslist het team nog.
+
 ## Afbakening
 
 - **Weggelaten:** splitsen in partieelbreuken en differentiaalvergelijkingen (in het leerplan alleen bij het complementair gedeelte), manteloppervlakte (niet in het leerplan).
