@@ -1,6 +1,6 @@
 # Oefenbundel van hoofdstuk 3, Exponentiële en machtsverbanden.
 # Oefenbundel: zie Opmaak/oefenbundel.py voor de velden, en Opmaak/oefeningenbank.py voor de velden voor online.
-# Alle gegevens zijn verzonnen. Alle logaritmen, regressierechten, groeifactoren, exponenten, halverings- en verdubbelingstijden, aflezingen op logaritmisch papier en nakijken zijn met een script nagerekend; de bewijzen met de hand.
+# Alle gegevens zijn verzonnen, behalve de formule voor de energie van een huisdier (b3-voer). Alle logaritmen, regressierechten, groeifactoren, exponenten, halverings- en verdubbelingstijden, aflezingen op logaritmisch papier en nakijken zijn met een script nagerekend; de bewijzen met de hand.
 
 - id: b3-lineair
   soort: bundel
@@ -57,6 +57,101 @@
         $\ln y = -2\ln x + 1{,}792$: helling $-2$, snijpunt $1{,}792$
       nakijken: {getallen: [-2, 1.792], tol: 0.005}
       sectie: 3
+
+- id: b3-rekenblad
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lineair maken
+  tags: [logaritme, lineair maken, tabel]
+  figuur:
+    code: |-
+      {\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|>{\columncolor{accent!12}}c|*{5}{>{$}c<{$}|}}\hline
+      $x$ & 1 & 2 & 3 & 4 & 5 \\ \hline
+      $\ln x$ & 0 & 0{,}693 & 1{,}099 & 1{,}386 & 1{,}609 \\ \hline
+      $y$ & 6 & 9 & 13{,}5 & 20{,}25 & 30{,}375 \\ \hline
+      $\ln y$ & 1{,}792 & 2{,}197 & 2{,}603 & \text{?} & 3{,}414 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een leerling zet de punten van een exponentieel verband $y = c \cdot g^x$ in een rekenblad en berekent de logaritmen. Eén getal ontbreekt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \texttt{ExpReg} rekent met een regressierechte. Welke twee rijen gebruikt het toestel?
+      antwoord: |-
+        (B) $x$ en $\ln y$, want $\ln y = x\ln g + \ln c$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $x$ en $y$
+            - |-
+              $x$ en $\ln y$
+            - |-
+              $\ln x$ en $\ln y$
+            - |-
+              $\ln x$ en $y$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij $y = c \cdot g^x$ staat $x$ in de exponent: $\ln y = x\ln g + \ln c$. Van $x$ zelf neem je dus geen logaritme.
+      sectie: 1
+    - opgave: |-
+        En welke twee rijen gebruikt \texttt{PwrReg}?
+      antwoord: |-
+        (C) $\ln x$ en $\ln y$, want $\ln y = p\ln x + \ln c$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $x$ en $y$
+            - |-
+              $x$ en $\ln y$
+            - |-
+              $\ln x$ en $\ln y$
+            - |-
+              $\ln x$ en $y$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat zijn de rijen voor een exponentieel verband. Bij $y = c \cdot x^p$ is $\ln y = p\ln x + \ln c$.
+      sectie: 3
+    - opgave: |-
+        De rij $\ln y$ stijgt bij elke stap van 1 in $x$ met ongeveer $0{,}405$. Bereken daaruit de groeifactor $g$, op twee decimalen.
+      antwoord: |-
+        $g = \e^{0{,}405} \approx 1{,}50$
+      nakijken: {getal: 1.5, tol: 0.01}
+      fouten:
+        - antwoord: 1.405
+          uitleg: |-
+            De stijging van $\ln y$ is $\ln g$: neem $\e$ tot die macht, en tel er niet $1$ bij op.
+        - antwoord: 0.405
+          uitleg: |-
+            $0{,}405$ is $\ln g$, niet $g$: neem nog $\e$ tot die macht.
+      sectie: 1
+    - opgave: |-
+        Welk getal ontbreekt? Rond af op drie decimalen.
+      antwoord: |-
+        $\ln 20{,}25 \approx 3{,}008$
+      nakijken: {getal: 3.008, tol: 0.005}
+      fouten:
+        - antwoord: 1.306
+          uitleg: |-
+            Dat is $\log 20{,}25$. De tabel gebruikt de natuurlijke logaritme $\ln$.
+      sectie: 1
+    - opgave: |-
+        Hoe groot is $c$?
+      antwoord: |-
+        $c = \frac{6}{1{,}5} = 4$, de waarde bij $x = 0$
+      nakijken: {getal: 4, tol: 0.01}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            $6$ is de waarde bij $x = 1$, dus $c \cdot g$. De beginwaarde $c$ hoort bij $x = 0$.
+      sectie: 1
 
 - id: b3-terug
   soort: bundel
@@ -236,6 +331,69 @@
         halveringstijd: $\frac{\ln 0{,}5}{\ln 0{,}5} = 1$
       nakijken: {getal: 1}
 
+- id: b3-ongelijk
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Groei en verval
+  sectie: 1
+  tags: [groeifactor, tabel, exponentieel verband]
+  figuur:
+    code: |-
+      \kleinetabel{4}{0 & 2 & 3 & 6}{2 & 50 & 250 & \text{?}}
+  opgave: |-
+    De punten in de tabel liggen precies op een kromme. Je hebt geen logaritmen nodig.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lena ziet dat $y$ eerst $25$ keer en dan maar $5$ keer zo groot wordt. Ze besluit dat het verband niet exponentieel is. Klopt haar redenering?
+      antwoord: |-
+        (B) nee: van $0$ naar $2$ is een stap van $2$, van $2$ naar $3$ een stap van $1$; $5^2 = 25$, dus $g = 5$ past
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ja, de factor moet telkens dezelfde zijn
+            - |-
+              nee, want de stappen in $x$ zijn niet even groot
+            - |-
+              dat weet je pas na een regressie
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De factor is alleen dezelfde bij even grote stappen in $x$. Kijk hoe groot de stappen zijn.
+    - opgave: |-
+        Het verband is $y = c \cdot g^x$. Geef $c$ en dan $g$.
+      antwoord: |-
+        $c = 2$ en $g = 5$
+      nakijken: {getallen: [2, 5]}
+      fouten:
+        - antwoord: [2, 12.5]
+          uitleg: |-
+            In twee stappen wordt $y$ $25$ keer zo groot: $g^2 = 25$. Deel dus niet door $2$, maar neem de vierkantswortel.
+        - antwoord: [2, 25]
+          uitleg: |-
+            $25$ is de factor voor twee stappen: $g^2 = 25$.
+    - opgave: |-
+        Hoe groot is $y$ bij $x = 1$?
+      antwoord: |-
+        $2 \cdot 5 = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 26
+          uitleg: |-
+            Dat is het gemiddelde van $2$ en $50$: zo reken je bij een rechte. Hier vermenigvuldig je bij elke stap met $g$.
+    - opgave: |-
+        Hoe groot is $y$ bij $x = 6$?
+      antwoord: |-
+        $250 \cdot 5^3 = 31\,250$
+      nakijken: {getal: 31250}
+      fouten:
+        - antwoord: 1250
+          uitleg: |-
+            Van $x = 3$ naar $x = 6$ zijn het drie stappen: vermenigvuldig drie keer met $g$.
+
 - id: b3-enkel
   soort: bundel
   niveau: 1
@@ -318,6 +476,69 @@
         $p = \frac{\log 192 - \log 3}{\log 8 - \log 2} = 3$, $c = \frac{3}{2^{3}} = 0{,}375$
       nakijken: {getallen: [0.375, 3]}
 
+- id: b3-schaal
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Logaritmisch papier
+  sectie: 2
+  tags: [enkellogaritmisch papier, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.7cm,y=2.1cm,font=\scriptsize]
+        \logy{0}{6}{2}{4}
+        \foreach \t in {1,...,6}{\draw[black!12,very thin] (\t,2) -- (\t,4);}
+        \foreach \h in {2,3,4}{\draw[black!55,thin] (0,\h) -- (6,\h);}
+        \draw[->,grijs] (0,2) -- (6.4,2) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,2) -- (0,4.12) node[above,text=black] {$y$};
+        \foreach \t in {0,...,6}{\node[below] at (\t,2) {$\t$};}
+        \node[left] at (0,{log10(300)}) {$300$};
+        \punten[inkt]{(1,2.84510) (3,3.30103) (5,3.69897)}
+        \node[anchor=north west,inner sep=2pt] at (1,2.84510) {$A$};
+        \node[anchor=north west,inner sep=2pt] at (3,3.30103) {$B$};
+        \node[anchor=north west,inner sep=2pt] at (5,3.69897) {$C$};
+      \end{tikzpicture}
+  opgave: |-
+    Op een vel enkellogaritmisch papier zijn de getallen naast de $y$-as uitgewist, op één na: $300$. De donkere lijnen horen bij machten van $10$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke waarde van $y$ hoort bij de onderste lijn?
+      antwoord: |-
+        $100$: de donkere lijn onder $300$ is de macht van $10$ net daaronder
+      nakijken: {getal: 100}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een logaritmische as heeft geen $0$: $\log 0$ bestaat niet. De donkere lijnen zijn machten van $10$.
+    - opgave: |-
+        Lees de $y$-waarden van $A$, $B$ en $C$ af, in die volgorde.
+      antwoord: |-
+        $700$, $2000$ en $5000$
+      nakijken: {getallen: [700, 2000, 5000]}
+      fouten:
+        - antwoord: [700, 1100, 1400]
+          uitleg: |-
+            Boven de donkere lijn van $1000$ is elke volgende lijn $1000$ meer, niet $100$.
+    - opgave: |-
+        Punt $D$ (niet getekend) ligt even ver van de onderste als van de bovenste lijn. Welke $y$-waarde heeft $D$?
+      antwoord: |-
+        $\log y = \frac{2 + 4}{2} = 3$, dus $y = 1000$
+      nakijken: {getal: 1000}
+      fouten:
+        - antwoord: 5050
+          uitleg: |-
+            Dat is het midden op een gewone as. Hier ligt het midden bij het gemiddelde van de logaritmen.
+    - opgave: |-
+        Punt $E$ (ook niet getekend) ligt op het papier precies halverwege de lijnen van $1000$ en $4000$. Welke $y$-waarde heeft $E$?
+      antwoord: |-
+        $y = \sqrt{1000 \cdot 4000} = 2000$: twee keer $1000$, en de helft van $4000$
+      nakijken: {getal: 2000}
+      fouten:
+        - antwoord: 2500
+          uitleg: |-
+            Op een logaritmische as betekent een gelijke afstand een gelijke factor, niet een gelijk verschil.
+
 - id: b3-rekentoestel
   soort: bundel
   niveau: 1
@@ -357,6 +578,58 @@
         - antwoord: 16.98
           uitleg: |-
             Bij \texttt{LnReg} is \texttt{a} de constante en \texttt{b} de coëfficiënt van $\ln x$.
+
+- id: b3-vier-modellen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Welk model?
+  sectie: 4
+  tags: [model kiezen, voorspellen]
+  opgave: |-
+    Van een verband ken je alleen de punten $(2, 12)$ en $(4, 36)$. Welke $y$ hoort bij $x = 8$ als het verband precies volgens het model verloopt? Je hebt geen rekentoestel nodig.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        lineair
+      antwoord: |-
+        bij $+2$ in $x$ hoort $+24$: $36 + 24 + 24 = 84$
+      nakijken: {getal: 84}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Van $x = 4$ naar $x = 8$ zijn het twee stappen van $2$: tel twee keer $24$ op.
+    - opgave: |-
+        exponentieel
+      antwoord: |-
+        bij $+2$ in $x$ hoort $\times 3$: $36 \cdot 3 \cdot 3 = 324$
+      nakijken: {getal: 324}
+      fouten:
+        - antwoord: 108
+          uitleg: |-
+            Van $x = 4$ naar $x = 8$ zijn het twee stappen van $2$: vermenigvuldig twee keer met $3$.
+    - opgave: |-
+        machtsverband
+      antwoord: |-
+        bij $\times 2$ in $x$ hoort $\times 3$: $36 \cdot 3 = 108$
+      nakijken: {getal: 108}
+      fouten:
+        - antwoord: 324
+          uitleg: |-
+            Dat is het exponentiële model. Bij een machtsverband telt de factor in $x$: van $4$ naar $8$ is één verdubbeling.
+        - antwoord: 72
+          uitleg: |-
+            Verdubbelt $x$, dan verdubbelt $y$ alleen als $p = 1$. Kijk wat er met $y$ gebeurt van $x = 2$ naar $x = 4$.
+    - opgave: |-
+        logaritmisch
+      antwoord: |-
+        bij $\times 2$ in $x$ hoort $+24$: $36 + 24 = 60$
+      nakijken: {getal: 60}
+      fouten:
+        - antwoord: 84
+          uitleg: |-
+            Dat is het lineaire model. Bij een logaritmisch model hoort dezelfde toename bij elke verdubbeling van $x$.
 
 - id: b3-verdubbel
   soort: bundel
@@ -403,6 +676,130 @@
       antwoord: |-
         $2^{1{,}5} \approx 2{,}828$
       nakijken: {getal: 2.828, tol: 0.005}
+
+- id: b3-welke-letter
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Machtsverbanden
+  sectie: 3
+  tags: [machtsverband, exponent, genoeg gegevens]
+  opgave: |-
+    Van een machtsverband $y = c \cdot x^p$ met $c > 0$ weet je telkens alleen wat er staat. Wat kun je daarmee berekenen?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij $x = 1$ is $y = 6$.
+      antwoord: |-
+        (A) alleen $c$: $1^p = 1$, dus $c = 6$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen $c$
+            - |-
+              alleen $p$
+            - |-
+              $c$ en $p$
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Vul $x = 1$ in: $1^p = 1$, wat $p$ ook is.
+    - opgave: |-
+        Wordt $x$ twee keer zo groot, dan wordt $y$ acht keer zo groot.
+      antwoord: |-
+        (B) alleen $p$: $2^p = 8$, dus $p = 3$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen $c$
+            - |-
+              alleen $p$
+            - |-
+              $c$ en $p$
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De factor $2^p$ zegt niets over $c$: die valt weg als je twee $y$-waarden deelt.
+    - opgave: |-
+        De punten $(2, 6)$ en $(4, 24)$ liggen op de kromme.
+      antwoord: |-
+        (C) $c$ en $p$: $2^p = 4$, dus $p = 2$ en $c = \frac{6}{2^2} = 1{,}5$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              alleen $c$
+            - |-
+              alleen $p$
+            - |-
+              $c$ en $p$
+            - |-
+              geen van beide
+    - opgave: |-
+        Het punt $(3, 7)$ ligt op de kromme.
+      antwoord: |-
+        (D) geen van beide: bij elke $p$ hoort een $c$ die past, namelijk $c = \frac{7}{3^p}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              alleen $c$
+            - |-
+              alleen $p$
+            - |-
+              $c$ en $p$
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $c$ is de waarde bij $x = 1$, niet bij $x = 3$.
+    - opgave: |-
+        Op dubbellogaritmisch papier stijgt de rechte drie decaden terwijl ze twee decaden naar rechts gaat.
+      antwoord: |-
+        (B) alleen $p$: $p = \frac32$, maar je weet niet hoe hoog de rechte ligt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen $c$
+            - |-
+              alleen $p$
+            - |-
+              $c$ en $p$
+            - |-
+              geen van beide
+    - opgave: |-
+        De rechte tussen $\ln x$ en $\ln y$ gaat door de oorsprong.
+      antwoord: |-
+        (A) alleen $c$: $\ln c = 0$, dus $c = 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen $c$
+            - |-
+              alleen $p$
+            - |-
+              $c$ en $p$
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Het snijpunt van de rechte is $\ln c$. Welke $c$ hoort bij $\ln c = 0$?
 
 - id: b3-viraal
   soort: bundel
@@ -539,6 +936,216 @@
         $c = \sqrt{\frac 2g}$, dus $g = \frac{2}{c^2} \approx 9{,}8$ m/s$^2$
       nakijken: {getal: 9.8, tol: 0.1, eenheid: "m/s^2"}
 
+- id: b3-voer
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [machtsverband, exponent, context]
+  opgave: |-
+    Een dierenarts schat hoeveel energie $E$ (in kcal per dag) een hond of een kat in rust nodig heeft met de formule $E = 70\,m^{0{,}75}$, met $m$ de massa in kg. De exponent komt van de bioloog Max Kleiber.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel energie heeft een kat van $4$~kg nodig? Rond af op een geheel getal.
+      antwoord: |-
+        $70 \cdot 4^{0{,}75} \approx 198$ kcal per dag
+      nakijken: {getal: 198, tol: 1, eenheid: "kcal"}
+      fouten:
+        - antwoord: 210
+          uitleg: |-
+            $4^{0{,}75}$ is een macht, niet $4 \cdot 0{,}75$.
+    - opgave: |-
+        Een hond weegt $48$~kg, een andere $3$~kg. Hoeveel keer zoveel energie heeft de zwaarste nodig?
+      antwoord: |-
+        $16^{0{,}75} = 8$ keer
+      nakijken: {getal: 8, tol: 0.01}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            De massa is $16$ keer zo groot. De energie wordt dan $16^p$ keer zo groot.
+        - antwoord: 12
+          uitleg: |-
+            $16^{0{,}75}$ is een macht, niet $16 \cdot 0{,}75$.
+    - opgave: |-
+        Schrijf de energie per kg lichaamsmassa als $\frac{E}{m} = c' \cdot m^{p'}$. Online geef je $c'$ en dan $p'$.
+      antwoord: |-
+        $\frac{70\,m^{0{,}75}}{m} = 70\,m^{-0{,}25}$: $c' = 70$ en $p' = -0{,}25$
+      nakijken: {getallen: [70, -0.25]}
+      fouten:
+        - antwoord: [70, 0.75]
+          uitleg: |-
+            Je deelt nog door $m = m^1$: trek de exponenten af.
+        - antwoord: [70, 1.75]
+          uitleg: |-
+            Bij delen trek je de exponenten af, je telt ze niet op.
+    - opgave: |-
+        De hond van de buren krijgt precies genoeg voer. Een andere hond is twee keer zo zwaar, en krijgt daarom twee keer zoveel. Hoeveel procent te veel is dat volgens de formule? Rond af op een geheel getal.
+      antwoord: |-
+        nodig is $2^{0{,}75} \approx 1{,}68$ keer zoveel; $\frac{2}{2^{0{,}75}} = 2^{0{,}25} \approx 1{,}19$: $19~\%$ te veel
+      nakijken: {getal: 19, tol: 0.5, eenheid: "%"}
+      fouten:
+        - antwoord: 32
+          uitleg: |-
+            $2 - 1{,}68 = 0{,}32$ vergelijkt met de hond van de buren. Vergelijk met wat de zware hond zelf nodig heeft: deel door $1{,}68$.
+    - opgave: |-
+        Een hond heeft volgens de formule $1000$~kcal per dag nodig. Hoeveel weegt hij? Rond af op $0{,}1$~kg.
+      antwoord: |-
+        $m^{0{,}75} = \frac{1000}{70}$, dus $m = \bigl(\frac{1000}{70}\bigr)^{1/0{,}75} \approx 34{,}7$ kg
+      nakijken: {getal: 34.7, tol: 0.1, eenheid: "kg"}
+      fouten:
+        - antwoord: 19
+          uitleg: |-
+            De inverse van \textit{tot de macht} $0{,}75$ is \textit{tot de macht} $\frac{1}{0{,}75}$, niet delen door $0{,}75$.
+
+- id: b3-testronde
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [exponentieel verband, groeifactor, extrapoleren, context]
+  figuur:
+    code: |-
+      \kleinetabel[ronde $x$][bugs $y$]{5}{1 & 2 & 3 & 4 & 5}{96 & 60 & 39 & 24 & 15}
+  opgave: |-
+    Een groep vrienden maakt een spel voor de computer. In elke testronde $x$ noteren ze hoeveel nieuwe bugs $y$ ze vinden, en ze lossen die op. Regressie geeft het model $y \approx 153 \cdot 0{,}629^x$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat betekent het getal $153$?
+      antwoord: |-
+        (C) de waarde van het model bij $x = 0$; een ronde $0$ was er niet
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              het totale aantal bugs in het spel
+            - |-
+              het aantal bugs in de eerste ronde
+            - |-
+              de waarde van het model bij $x = 0$, een ronde die er niet was
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De eerste ronde is $x = 1$: het model geeft dan $153 \cdot 0{,}629 \approx 96$.
+    - opgave: |-
+        In welke ronde voorspelt het model voor het eerst minder dan één nieuwe bug?
+      antwoord: |-
+        $153 \cdot 0{,}629^x < 1$ als $x > \frac{\ln 153}{-\ln 0{,}629} \approx 10{,}8$: in ronde $11$
+      nakijken: {getal: 11}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            In ronde $10$ geeft het model nog ongeveer $1{,}5$. De grens ligt bij $x \approx 10{,}8$: rond naar boven af.
+    - opgave: |-
+        In ronde $8$ vinden ze geen enkele bug. Kunnen ze het punt $(8, 0)$ mee gebruiken in \texttt{ExpReg}?
+      antwoord: |-
+        (A) nee, want $\ln 0$ bestaat niet; een exponentieel model wordt ook nooit precies $0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              nee, want $\ln 0$ bestaat niet
+            - |-
+              ja, met $\ln 0 = 0$
+            - |-
+              ja, met $\ln 0 = 1$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $\ln 1 = 0$, maar $\ln 0$ bestaat niet: geen enkele macht van $\e$ is $0$.
+        - antwoord: 2
+          uitleg: |-
+            $\e^0 = 1$, maar dat zegt iets over $\ln 1$. Bestaat er een macht van $\e$ die $0$ is?
+    - opgave: |-
+        Met dubbel zoveel testers doen ze in één ronde evenveel werk als nu in twee rondes. Wat wordt de groeifactor per ronde? Rond af op drie decimalen.
+      antwoord: |-
+        $0{,}629^2 \approx 0{,}396$
+      nakijken: {getal: 0.396, tol: 0.002}
+      fouten:
+        - antwoord: 0.315
+          uitleg: |-
+            Twee rondes na elkaar betekent twee keer vermenigvuldigen met $0{,}629$, niet delen door $2$.
+        - antwoord: 0.258
+          uitleg: |-
+            De tweede keer daalt het aantal met $37{,}1~\%$ van wat er dan nog is: tel de percentages niet op.
+
+- id: b3-woorden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [machtsverband, dubbellogaritmisch papier, aflezen, figuur, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=2.1cm,y=1.35cm,font=\scriptsize]
+        \logy{0}{2}{1}{4}
+        \logx{1}{4}{0}{2}
+        \draw[->,grijs] (0,1) -- (2.15,1) node[right,text=black] {$r$};
+        \draw[->,grijs] (0,1) -- (0,4.15) node[above,text=black] {$N$};
+        \foreach \v in {1,10,100}{\node[below] at ({log10(\v)},1) {$\v$};}
+        \foreach \v in {2,5,20,50}{\node[below,text=grijs] at ({log10(\v)},1) {\tiny $\v$};}
+        \foreach \v/\l in {1/10,2/100,3/1000,4/10\,000}{\node[left] at (0,\v) {$\l$};}
+        \draw[accent,thick] (0,{log10(2000)}) -- (2,{log10(20)});
+        \punten[inkt]{(0,3.29667) (0.30103,3.00860) (0.69897,2.59660) (1,2.30535) (1.30103,1.99564) (1.69897,1.60206) (2,1.30103)}
+      \end{tikzpicture}
+  opgave: |-
+    Iemand telt hoe vaak elk woord in een lang boek voorkomt. Het woord op rang $1$ komt het vaakst voor, dan dat op rang $2$, enzovoort. De figuur toont het aantal keer $N$ bij enkele rangen $r$, en een rechte die goed past. Dat patroon heet de wet van Zipf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees de rechte af bij $r = 1$ en $r = 100$, en bepaal $c$ en $p$ van $N = c \cdot r^p$. Online geef je $c$ en dan $p$.
+      antwoord: |-
+        $(1, 2000)$ en $(100, 20)$: $c = 2000$ en $p = \frac{\log 20 - \log 2000}{\log 100} = \frac{-2}{2} = -1$
+      nakijken: {getallen: [2000, -1]}
+      fouten:
+        - antwoord: [2000, 1]
+          uitleg: |-
+            De rechte daalt, dus de exponent is negatief.
+        - antwoord: [2000, -2]
+          uitleg: |-
+            De rechte daalt twee decaden, maar gaat ook twee decaden naar rechts: deel.
+        - antwoord: [1000, -1]
+          uitleg: |-
+            De rechte begint één lijn boven die van $1000$: dat is $2000$.
+    - opgave: |-
+        Hoeveel keer zo vaak komt het woord op rang $3$ voor als dat op rang $12$, volgens het model?
+      antwoord: |-
+        $\bigl(\frac{3}{12}\bigr)^{-1} = 4$ keer
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Een lagere rang betekent een woord dat \textit{vaker} voorkomt: $\bigl(\frac{3}{12}\bigr)^{-1}$.
+    - opgave: |-
+        Op welke rang verwacht je een woord dat $8$ keer voorkomt? Je rekent verder dan de figuur.
+      antwoord: |-
+        $\frac{2000}{r} = 8$: $r = 250$
+      nakijken: {getal: 250}
+    - opgave: |-
+        Een ander boek is drie keer zo lang, en elk woord komt er drie keer zo vaak in voor. Wat gebeurt er met de rechte?
+      antwoord: |-
+        (A) ze schuift evenwijdig omhoog: $c$ wordt $6000$, en $p$ blijft $-1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ze schuift evenwijdig omhoog
+            - |-
+              ze wordt drie keer zo steil
+            - |-
+              ze schuift omhoog en wordt vlakker
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $\log(3N) = \log N + \log 3$: elk punt gaat even veel omhoog.
+
 - id: b3-kies
   soort: bundel
   niveau: 2
@@ -631,6 +1238,202 @@
             - |-
               logaritmisch
 
+- id: b3-drie-papieren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Welk model?
+  sectie: 4
+  tags: [model kiezen, enkellogaritmisch papier, dubbellogaritmisch papier, figuur]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{}}
+      \begin{tikzpicture}[x=2.4cm,y=1.9cm,font=\scriptsize]
+        \draw[->,grijs] (-.08,-.08) -- (1.15,-.08);
+        \draw[->,grijs] (-.08,-.08) -- (-.08,1.15);
+        \punten[inkt]{(0.000,0.000) (0.200,0.387) (0.400,0.613) (0.600,0.774) (0.800,0.898) (1.000,1.000)}
+        \node[below] at (.5,-.1) {figuur 1};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[x=2.4cm,y=1.9cm,font=\scriptsize]
+        \draw[->,grijs] (-.08,-.08) -- (1.15,-.08);
+        \draw[->,grijs] (-.08,-.08) -- (-.08,1.15);
+        \punten[inkt]{(0.000,0.000) (0.387,0.387) (0.613,0.613) (0.774,0.774) (0.898,0.898) (1.000,1.000)}
+        \node[below] at (.5,-.1) {figuur 2};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[x=2.4cm,y=1.9cm,font=\scriptsize]
+        \draw[->,grijs] (-.08,-.08) -- (1.15,-.08);
+        \draw[->,grijs] (-.08,-.08) -- (-.08,1.15);
+        \punten[inkt]{(0.000,0.000) (0.200,0.033) (0.400,0.121) (0.600,0.293) (0.800,0.577) (1.000,1.000)}
+        \node[below] at (.5,-.1) {figuur 3};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    De punten van $y = 0{,}5x^3$ bij $x = 1, 2, 3, 4, 5, 6$ zijn getekend op drie soorten papier: gewoon, enkellogaritmisch ($y$-as) en dubbellogaritmisch. De roosters en de getallen zijn weggelaten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke figuur is op gewoon papier?
+      antwoord: |-
+        (C) figuur 3: de $x$-waarden liggen even ver van elkaar, en $y$ stijgt steeds sneller
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+    - opgave: |-
+        Welke figuur is op enkellogaritmisch papier?
+      antwoord: |-
+        (A) figuur 1: de $x$-waarden liggen even ver van elkaar, en de punten buigen af
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            In figuur 2 liggen de $x$-waarden steeds dichter bij elkaar: daar is ook de $x$-as logaritmisch.
+    - opgave: |-
+        Waarom buigen de punten in figuur 1 af?
+      antwoord: |-
+        (B) de factor per stap van $1$ daalt: $8$; $3{,}375$; $2{,}37$; \ldots
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $y$ neemt per stap met steeds minder toe
+            - |-
+              $y$ wordt per stap met een steeds kleinere factor vermenigvuldigd
+            - |-
+              $y$ heeft een grootste waarde
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De toename van $y$ wordt net groter: $3{,}5$; $9{,}5$; $18{,}5$; \ldots Op een logaritmische as zie je factoren, geen verschillen.
+    - opgave: |-
+        Hoe liggen de punten van het exponentiële verband $y = 3 \cdot 2^x$ op \textit{dubbellogaritmisch} papier?
+      antwoord: |-
+        (B) op een kromme die steeds steiler wordt: bij elke verdubbeling van $x$ wordt de factor in $y$ groter
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              op een rechte
+            - |-
+              op een kromme die steeds steiler wordt
+            - |-
+              op een kromme die steeds vlakker wordt
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een exponentieel verband is een rechte op \textit{enkellogaritmisch} papier.
+
+- id: b3-laadpalen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Welk model?
+  sectie: 4
+  tags: [model kiezen, residuplot, machtsverband, ict, context]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{}}
+      \begin{tikzpicture}[x=0.45cm,y=2.4cm,font=\scriptsize]
+        \draw[->,grijs] (0,0) -- (8.6,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-.5) -- (0,.42) node[above,text=black] {$e$};
+        \foreach \v/\l in {-.4/{-0{,}4},-.2/{-0{,}2},.2/{0{,}2}}{\draw[grijs] (-.06cm,\v) -- (.06cm,\v); \node[left] at (0,\v) {$\l$};}
+        \punten[inkt]{(1.000,-0.432) (2.000,0.044) (3.000,0.211) (4.000,0.263) (5.000,0.189) (6.000,0.088) (7.000,-0.088) (8.000,-0.274)}
+        \node[below] at (4.3,-.5) {residuplot 1};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[x=1.6125cm,y=2.4cm,font=\scriptsize]
+        \draw[->,grijs] (0,0) -- (2.4,0) node[right,text=black] {$\ln x$};
+        \draw[->,grijs] (0,-.5) -- (0,.42) node[above,text=black] {$e$};
+        \foreach \v/\l in {-.4/{-0{,}4},-.2/{-0{,}2},.2/{0{,}2}}{\draw[grijs] (-.06cm,\v) -- (.06cm,\v); \node[left] at (0,\v) {$\l$};}
+        \punten[inkt]{(0.000,0.044) (0.693,-0.038) (1.099,-0.042) (1.386,-0.004) (1.609,-0.006) (1.792,0.020) (1.946,0.010) (2.079,0.016)}
+        \node[below] at (1.2,-.5) {residuplot 2};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Een gemeente telt hoeveel laadpalen $y$ er staan, $x$ jaar na de start van een plan.
+
+    \smallskip
+    \kleinetabel{8}{1 & 2 & 3 & 4 & 5 & 6 & 7 & 8}{9 & 21 & 36 & 55 & 74 & 97 & 118 & 142}
+
+    \smallskip
+    Residuplot 1 hoort bij de regressie van $\ln y$ op $x$, residuplot 2 bij die van $\ln y$ op $\ln x$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat zegt residuplot 1 over de groei?
+      antwoord: |-
+        (C) de groeifactor per jaar daalt: de residuen zijn eerst negatief, dan positief, dan weer negatief
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              de groeifactor per jaar is constant
+            - |-
+              de groeifactor per jaar stijgt
+            - |-
+              de groeifactor per jaar daalt
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan zou er geen boog in de residuplot zitten.
+        - antwoord: 1
+          uitleg: |-
+            De punten $(x, \ln y)$ buigen naar beneden af. Reken na: $\frac{21}{9}$, $\frac{36}{21}$, $\frac{55}{36}$, \ldots
+    - opgave: |-
+        Je gebruikt toch het exponentiële model om jaar $9$ te voorspellen. Is de voorspelling waarschijnlijk te groot of te klein?
+      antwoord: |-
+        (A) te groot: de laatste residuen zijn negatief en dalen, dus de metingen vallen steeds verder onder het model
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              te groot
+            - |-
+              te klein
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een negatief residu betekent dat de meting \textit{onder} het model ligt.
+    - opgave: |-
+        Bepaal het machtsverband $y = c \cdot x^p$ met de regressierechte van $\ln y$ op $\ln x$, met $c$ en $p$ op drie decimalen. Online geef je $c$ en dan $p$.
+      antwoord: |-
+        $\ln y \approx 1{,}3403\ln x + 2{,}1531$: $y \approx 8{,}611\,x^{1{,}340}$
+      nakijken: {getallen: [8.611, 1.34], tol: 0.005}
+      fouten:
+        - antwoord: [2.153, 1.34]
+          uitleg: |-
+            $2{,}153$ is $\ln c$: neem nog $\e$ tot die macht.
+        - antwoord: [8.611, 3.82]
+          uitleg: |-
+            Bij een machtsverband is de helling zelf de exponent, zonder $\e$.
+    - opgave: |-
+        Hoeveel laadpalen voorspelt het machtsverband voor jaar $10$? Rond af op een geheel getal.
+      antwoord: |-
+        $8{,}611 \cdot 10^{1{,}340} \approx 188$
+      nakijken: {getal: 188, tol: 1}
+      fouten:
+        - antwoord: 115
+          uitleg: |-
+            $10^{1{,}34}$ is een macht, niet $10 \cdot 1{,}34$.
+
 - id: b3-enkel-figuur
   soort: bundel
   niveau: 2
@@ -708,6 +1511,87 @@
         $3\sqrt x = 12$: $x = 16$
       nakijken: {getal: 16}
 
+- id: b3-twee-stoffen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Logaritmisch papier
+  sectie: 2
+  tags: [enkellogaritmisch papier, halveringstijd, denkopgave, figuur, fysica]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.48cm,y=1.7cm,font=\scriptsize]
+        \logy{0}{12}{0}{3}
+        \foreach \t in {1,...,12}{\draw[black!12,very thin] (\t,0) -- (\t,3);}
+        \draw[->,grijs] (0,0) -- (12.6,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,0) -- (0,3.15) node[above,text=black] {$y$};
+        \foreach \t in {0,2,...,12}{\node[below] at (\t,0) {$\t$};}
+        \foreach \v in {1,10,100,1000}{\node[left] at (0,{log10(\v)}) {$\v$};}
+        \foreach \v in {2,5,20,50,200,500}{\node[left,text=grijs] at (0,{log10(\v)}) {\tiny $\v$};}
+        \draw[tweede] (0,{log10(40)}) -- (12,{log10(5)});
+        \draw[accent,thick] plot coordinates {(0,2.6021) (0.2,2.4934) (0.4,2.3875) (0.6,2.2850) (0.8,2.1863) (1,2.0921) (1.2,2.0030) (1.4,1.9195) (1.6,1.8419) (1.8,1.7706) (2,1.7057) (2.2,1.6471) (2.4,1.5945) (2.6,1.5476) (2.8,1.5058) (3,1.4685) (3.2,1.4352) (3.4,1.4052) (3.6,1.3781) (3.8,1.3534) (4,1.3305) (4.2,1.3093) (4.4,1.2893) (4.6,1.2704) (4.8,1.2522) (5,1.2348) (5.2,1.2178) (5.4,1.2012) (5.6,1.1850) (5.8,1.1690) (6,1.1532) (7,1.0761) (8,1.0002) (9,0.9248) (10,0.8495) (11,0.7742) (12,0.6990)};
+      \end{tikzpicture}
+  opgave: |-
+    In een staal zitten twee radioactieve stoffen, een trage $T$ en een snelle $S$. Elke stof vervalt exponentieel. De volle kromme toont het totale aantal tikken per minuut $y$ na $x$ uur. Na een tijd is $S$ bijna op, en dan volgt de kromme de streepjeslijn: die hoort bij $T$ alleen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees de streepjeslijn af bij $x = 0$ en $x = 8$. Bepaal de beginwaarde van $T$, en de halveringstijd in uur. Online geef je ze in die volgorde.
+      antwoord: |-
+        $(0, 40)$ en $(8, 10)$: beginwaarde $40$; in $8$ uur twee keer gehalveerd, dus halveringstijd $4$ uur
+      nakijken: {getallen: [40, 4]}
+      fouten:
+        - antwoord: [40, 8]
+          uitleg: |-
+            Van $40$ naar $10$ is \textit{twee} keer halveren.
+        - antwoord: [400, 4]
+          uitleg: |-
+            $400$ is het totaal van beide stoffen. Lees de streepjeslijn af bij $x = 0$.
+    - opgave: |-
+        Hoeveel tikken per minuut komen er bij $x = 0$ van $S$?
+      antwoord: |-
+        samen $400$: $400 - 40 = 360$
+      nakijken: {getal: 360}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            De afstand tussen beide lijnen is een factor $10$, maar de tikken van beide stoffen tel je op: trek ze af.
+    - opgave: |-
+        Na $1$ uur meet men in totaal $123{,}6$ tikken per minuut. Bereken de groeifactor van $S$ per uur, op twee decimalen.
+      antwoord: |-
+        $T$ geeft dan $40 \cdot 0{,}5^{1/4} \approx 33{,}6$, dus $S$ nog $90{,}0$: $g = \frac{90}{360} = 0{,}25$
+      nakijken: {getal: 0.25, tol: 0.005}
+      fouten:
+        - antwoord: 0.31
+          uitleg: |-
+            $\frac{123{,}6}{400}$ vergelijkt de totalen. Trek eerst het deel van $T$ af.
+        - antwoord: 0.23
+          uitleg: |-
+            Na $1$ uur geeft $T$ geen $40$ meer: $T$ is ook al wat vervallen.
+    - opgave: |-
+        Wanneer is de som van twee exponentiële verbanden $c_1 \cdot g_1^x + c_2 \cdot g_2^x$ (met $c_1, c_2 > 0$) zelf een exponentieel verband?
+      antwoord: |-
+        (C) alleen als $g_1 = g_2$: dan is de som $(c_1 + c_2)\,g_1^x$; anders verandert de factor per stap, en is de som geen rechte op dit papier
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              alleen als $c_1 = c_2$
+            - |-
+              alleen als $g_1 = g_2$
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan zou de volle kromme in de figuur een rechte zijn.
+        - antwoord: 3
+          uitleg: |-
+            Wat krijg je als je $c_1 \cdot 2^x$ en $c_2 \cdot 2^x$ optelt?
+
 - id: b3-relatief
   soort: bundel
   niveau: 2
@@ -743,6 +1627,52 @@
               bij het tweede punt
             - |-
               bij allebei even zwaar
+
+- id: b3-verhouding
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Wat minimaliseert de transformatie?
+  sectie: 4
+  tags: [relatieve fout, residu, bewijs, denkopgave]
+  opgave: |-
+    Met de regressierechte van $\ln y$ op $x$ maak je een exponentieel model. De residuen zijn $e_i = \ln y_i - \ln \yhat_i$. Je weet uit hoofdstuk 1 dat $\sum e_i = 0$ en $\sum x_ie_i = 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Twee metingen hebben residu $e = \ln 2$ en $e = -\ln 2$. Hoeveel keer zo groot als de voorspelling is elke meting? Online geef je de twee verhoudingen $\frac{y}{\yhat}$ in die volgorde.
+      antwoord: |-
+        $\frac{y}{\yhat} = \e^e$: $2$ en $0{,}5$
+      nakijken: {getallen: [2, 0.5], tol: 0.001}
+      fouten:
+        - antwoord: [1.693, 0.307]
+          uitleg: |-
+            $1 + e$ is alleen een benadering voor kleine residuen. Exact is $\frac{y}{\yhat} = \e^e$.
+    - opgave: |-
+        Toon aan dat het product van alle verhoudingen $\frac{y_i}{\yhat_i}$ precies $1$ is.
+      antwoord: |-
+        $\ln\bigl(\frac{y_1}{\yhat_1} \cdots \frac{y_n}{\yhat_n}\bigr) = e_1 + \cdots + e_n = 0$, dus het product is $\e^0 = 1$
+    - opgave: |-
+        Bij vier metingen zijn drie verhoudingen $\frac{y_i}{\yhat_i}$ gelijk aan $1{,}25$, $0{,}9$ en $0{,}8$. Bereken de vierde, op twee decimalen.
+      antwoord: |-
+        $\frac{1}{1{,}25 \cdot 0{,}9 \cdot 0{,}8} = \frac{1}{0{,}9} \approx 1{,}11$
+      nakijken: {getal: 1.11, tol: 0.01}
+      fouten:
+        - antwoord: 1.05
+          uitleg: |-
+            Je maakte de \textit{som} van de verhoudingen gelijk aan $4$. Het is het \textit{product} dat vastligt.
+    - opgave: |-
+        Een ander model steunt op drie metingen, bij $x = 1$, $x = 2$ en $x = 3$. De meting bij ${x = 1}$ ligt $10~\%$ boven het model. Hoeveel procent ligt die bij $x = 2$ eronder? Rond af op $0{,}1~\%$.
+      antwoord: |-
+        uit $e_1 + e_2 + e_3 = 0$ en $e_1 + 2e_2 + 3e_3 = 0$ volgt $e_3 = e_1$ en $e_2 = -2e_1$; dus $\frac{y_2}{\yhat_2} = 1{,}1^{-2} \approx 0{,}826$: $17{,}4~\%$ eronder
+      nakijken: {getal: 17.4, tol: 0.1, eenheid: "%"}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            $e_2 = -2e_1$ klopt voor de residuen van $\ln y$, niet voor de percentages: reken met $1{,}1^{-2}$.
+        - antwoord: 9.1
+          uitleg: |-
+            Dat is $\frac{1}{1{,}1}$, alsof er maar twee metingen zijn. Gebruik ook $\sum x_ie_i = 0$.
 
 - id: b3-lnreg
   soort: bundel
@@ -832,6 +1762,107 @@
       nakijken: {waar: false}
       sectie: 4
 
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [altijd, soms of nooit]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Twee evenwijdige rechten op enkellogaritmisch papier horen bij exponentiële verbanden met dezelfde groeifactor.
+      antwoord: |-
+        (A) altijd: de helling is $\log g$, dus gelijke hellingen geven gelijke $g$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 2
+    - opgave: |-
+        Een grootheid groeit exponentieel en verdubbelt in $5$ jaar. Na $10$ jaar is ze drie keer zo groot als in het begin.
+      antwoord: |-
+        (C) nooit: ze is dan $2 \cdot 2 = 4$ keer zo groot
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In de tweede periode van $5$ jaar verdubbelt ze opnieuw: er komt meer bij dan in de eerste.
+      sectie: 1
+    - opgave: |-
+        Het exponentiële model uit de regressie van $\ln y$ op $x$ geeft bij een $x$-waarde een positieve voorspelling.
+      antwoord: |-
+        (A) altijd: $\e^{Ax + B} > 0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $A$ en $B$ kunnen negatief zijn, maar $\e^{Ax + B}$ niet.
+      sectie: 1
+    - opgave: |-
+        Het exponentiële model uit de regressie van $\ln y$ op $x$ gaat door minstens één van de meetpunten.
+      antwoord: |-
+        (B) soms: een regressierechte gaat door het gemiddelde punt, maar dat is meestal geen meetpunt
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 1
+    - opgave: |-
+        Is $y = c \cdot x^p$ (met $c > 0$) en wordt $x$ twee keer zo groot, dan wordt ook $y$ twee keer zo groot.
+      antwoord: |-
+        (B) soms: alleen als $2^p = 2$, dus als $p = 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $y$ wordt $2^p$ keer zo groot. Probeer eens met $p = 2$.
+        - antwoord: 2
+          uitleg: |-
+            $y$ wordt $2^p$ keer zo groot. Is er een $p$ waarvoor dat $2$ is?
+      sectie: 3
+
 - id: b3-fout
   soort: bundel
   niveau: 2
@@ -882,6 +1913,159 @@
           uitleg: |-
             $8$ is $g^3$: neem de derdemachtswortel.
       sectie: 2
+
+- id: b3-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 3
+  tags: [zoek de fout, machtsverband, terugrekenen]
+  opgave: |-
+    Een leerling zoekt het machtsverband $y = c \cdot x^p$ door de punten $(4, 10)$ en $(16, 80)$:
+
+    \smallskip
+    \begin{tabular}{@{}l@{\quad}l@{}}
+    \textit{Stap 1.} & $\ln y = p\ln x + \ln c$ \\[1mm]
+    \textit{Stap 2.} & $p = \dfrac{\ln 80 - \ln 10}{\ln 16 - \ln 4} = 1{,}5$ \\[3mm]
+    \textit{Stap 3.} & $\ln c = \ln 10 - 1{,}5 \cdot 4 \approx -3{,}70$ \\[1mm]
+    \textit{Stap 4.} & $c = \e^{-3{,}70} \approx 0{,}025$
+    \end{tabular}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap zit de fout?
+      antwoord: |-
+        (C) stap 3: er moet $1{,}5 \cdot \ln 4$ staan, niet $1{,}5 \cdot 4$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Stap 2 klopt: $\frac{\ln 8}{\ln 4} = \frac{3\ln 2}{2\ln 2} = 1{,}5$.
+        - antwoord: 3
+          uitleg: |-
+            Stap 4 rekent juist verder met het getal uit stap 3. Kijk dus een stap vroeger.
+    - opgave: |-
+        Controleer het model van de leerling, $y = 0{,}025\,x^{1{,}5}$. Welke $y$ geeft het bij $x = 4$?
+      antwoord: |-
+        $0{,}025 \cdot 8 = 0{,}2$, en niet $10$: zo zie je meteen dat er iets fout is
+      nakijken: {getal: 0.2, tol: 0.001}
+      fouten:
+        - antwoord: 0.15
+          uitleg: |-
+            $4^{1{,}5}$ is een macht, niet $4 \cdot 1{,}5$.
+    - opgave: |-
+        Bereken de juiste $c$.
+      antwoord: |-
+        $c = \frac{10}{4^{1{,}5}} = \frac{10}{8} = 1{,}25$
+      nakijken: {getal: 1.25, tol: 0.005}
+      fouten:
+        - antwoord: 0.223
+          uitleg: |-
+            $\ln 10 - 1{,}5\ln 4 \approx 0{,}223$ is $\ln c$: neem nog $\e$ tot die macht.
+    - opgave: |-
+        Welke $y$ hoort bij $x = 64$ volgens het juiste model?
+      antwoord: |-
+        $x$ wordt weer $4$ keer zo groot, dus $y$ weer $8$ keer: $80 \cdot 8 = 640$
+      nakijken: {getal: 640, tol: 1}
+      fouten:
+        - antwoord: 320
+          uitleg: |-
+            $x$ wordt $4$ keer zo groot, maar $y$ wordt dan $4^{1{,}5} = 8$ keer zo groot.
+
+- id: b3-schakel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, machtsverband, exponentieel verband]
+  opgave: |-
+    Twee verbanden na elkaar geven een nieuw verband. Een verband kun je ook omkeren. Alle veranderlijken zijn positief.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $y = 2x^3$ en $z = 5y^2$. Schrijf $z$ als functie van $x$.
+      antwoord: |-
+        $z = 5 \cdot (2x^3)^2 = 20x^6$: weer een machtsverband
+      nakijken: {uitdr: "20*x^6"}
+      fouten:
+        - antwoord: "10*x^6"
+          uitleg: |-
+            Ook de $2$ staat tussen de haakjes: $(2x^3)^2 = 4x^6$.
+        - antwoord: "20*x^5"
+          uitleg: |-
+            Bij een macht van een macht vermenigvuldig je de exponenten.
+      sectie: 3
+    - opgave: |-
+        $y = 4 \cdot 1{,}1^x$ en $z = 3y^2$. Schrijf $z$ als functie van $x$.
+      antwoord: |-
+        $z = 3 \cdot 4^2 \cdot (1{,}1^x)^2 = 48 \cdot 1{,}21^x$: weer exponentieel
+      nakijken: {uitdr: "48*1.21^x"}
+      fouten:
+        - antwoord: "48*1.1^x"
+          uitleg: |-
+            $(1{,}1^x)^2 = (1{,}1^2)^x$: ook de groeifactor wordt gekwadrateerd.
+        - antwoord: "12*1.21^x"
+          uitleg: |-
+            Ook de $4$ wordt gekwadrateerd: $3 \cdot 4^2 = 48$.
+      sectie: 1
+    - opgave: |-
+        Keer $y = 2x^3$ om: schrijf $x = c' \cdot y^{p'}$. Online geef je $c'$ en dan $p'$, op drie decimalen.
+      antwoord: |-
+        $x = \bigl(\frac y2\bigr)^{1/3} = 2^{-1/3}\,y^{1/3} \approx 0{,}794\,y^{0{,}333}$
+      nakijken: {getallen: [0.794, 0.333], tol: 0.002}
+      fouten:
+        - antwoord: [0.5, 0.333]
+          uitleg: |-
+            Deel eerst door $2$ en neem dan de derdemachtswortel: ook de $\frac12$ staat onder de wortel.
+        - antwoord: [0.5, -3]
+          uitleg: |-
+            Omkeren is niet de exponent van teken veranderen: neem de derdemachtswortel van $\frac y2$.
+      sectie: 3
+    - opgave: |-
+        Keer $y = 4 \cdot 1{,}1^x$ om. Welk soort verband geeft $x$ als functie van $y$?
+      antwoord: |-
+        (D) logaritmisch: $x = \frac{\ln y - \ln 4}{\ln 1{,}1}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              lineair
+            - |-
+              exponentieel
+            - |-
+              machtsverband
+            - |-
+              logaritmisch
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Los op naar $x$: neem van beide leden de logaritme. Wat staat er dan rechts?
+      sectie: 4
+    - opgave: |-
+        $x = 5\ln t$ en $y = 3 \cdot 2^x$. Toon aan dat $y$ een machtsverband in $t$ is, $y = c \cdot t^p$. Online geef je $c$ en dan $p$, op drie decimalen.
+      antwoord: |-
+        $2^{5\ln t} = \e^{5\ln t \cdot \ln 2} = t^{5\ln 2}$, dus $y = 3\,t^{5\ln 2} \approx 3\,t^{3{,}466}$
+      nakijken: {getallen: [3, 3.466], tol: 0.005}
+      fouten:
+        - antwoord: [3, 32]
+          uitleg: |-
+            $2^{5\ln t}$ is $32^{\ln t}$, en dat is niet $t^{32}$. Schrijf $2$ als $\e^{\ln 2}$.
+        - antwoord: [3, 1.505]
+          uitleg: |-
+            Je gebruikte $\log 2$. Hier heb je $\ln 2$ nodig, want er staat $\ln t$.
 
 - id: b3-denk
   soort: bundel
