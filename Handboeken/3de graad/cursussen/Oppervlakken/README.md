@@ -46,7 +46,7 @@ Eerste versie (21 dec 2026), nog na te lezen door een leerkracht. In het schema 
   - *Hoofdstuk 1:* de lengte van een raaklijnstuk, een bol bij een gegeven snijcirkel, bewegende bollen, sommen van kwadraten van afstanden. Nieuwe thema's: Punten met een voorwaarde, Altijd, soms of nooit. Contexten: gastanks met een muur en een mast, een marmeren bol in een opening, een kaarsenhouder, een duikrobot met boeien, ballonnen in een 3D-animatie.
   - *Hoofdstuk 2:* kaarten met niveaukrommen, wentelen om de $y$-as, parameterlijnen, rechts- en linksdraaiende schroeflijnen, projecties van een ruimtekromme. Contexten: een drinkbak, een touwtje over een globe, een kapperspaal, drie libellen.
   - *Hoofdstuk 3:* een kwadriek herkennen aan een tabel met stralen, hoeveel rechten door een punt gaan, een schuine doorsnede, meetkundige plaatsen. Contexten: een bergpas, de dwergplaneet Haumea, een maquette met draden.
-  - De gegevens van de contexten zijn verzonnen, behalve die van Haumea (halve assen naar Ortiz e.a. 2017, *Nature*, en een rotatietijd van 3,9 uur, overgenomen uit zoekresultaten en nog na te kijken in het artikel zelf). De antwoorden zijn nagerekend met een script en daarna met de hand. Elk hoofdstuk is nu langer dan de richtlijn van 60 tot 100 deelvragen.
+  - De gegevens van de contexten zijn verzonnen, behalve die van Haumea (naar Ortiz e.a. 2017, *Nature* 550: de samenvatting geeft de assen van 1161 en 852 km, de 513 km komt uit zoekresultaten; rotatietijd 3,9 uur). De antwoorden zijn nagerekend met een script en daarna met de hand. Elk hoofdstuk is nu langer dan de richtlijn van 60 tot 100 deelvragen.
 
 ## Na te kijken
 
