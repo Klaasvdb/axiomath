@@ -149,6 +149,112 @@
           uitleg: |-
             Dat is $\dM^2$. Neem nog de wortel.
 
+- id: b3-niveaulijnen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afstand van Mahalanobis
+  sectie: 1
+  tags: [mahalanobis, ellips, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.4cm,y=.4cm,font=\scriptsize]
+        \roosterleeg[$d_1$][$d_2$]{-7}{1}{7}{-5}{1}{5}
+        \foreach \t in {3,6}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {3}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \ellips{0}{0}{2.2361}{1.1180}{-26.565}
+        \ellips{0}{0}{4.4721}{2.2361}{-26.565}
+        \ellips{0}{0}{6.7082}{3.3541}{-26.565}
+        \node[accent,fill=white,inner sep=.8pt] at (0.82,0.82) {1};
+        \node[accent,fill=white,inner sep=.8pt] at (1.64,1.64) {2};
+        \node[accent,fill=white,inner sep=.8pt] at (2.47,2.47) {3};
+        \fill[fel!80!black] (4,-2) circle (2.2pt) node[above right,inner sep=2pt,text=black] {$A$};
+        \fill[fel!80!black] (-1,-2) circle (2.2pt) node[below left,inner sep=2pt,text=black] {$B$};
+        \fill[fel!80!black] (-2,1) circle (2.2pt) node[above left,inner sep=1.5pt,text=black] {$C$};
+        \fill[fel!80!black] (1.5,3) circle (2.2pt) node[above right,inner sep=2pt,text=black] {$D$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont van een wolk de ellipsen $\dM = 1$, $\dM = 2$ en $\dM = 3$, en vier punten. Je hoeft niets te berekenen met $S$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk punt ligt met een lat het verst van het centrum?
+      antwoord: |-
+        (A) $A$: het ligt ver in de lengterichting van de wolk
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $A$
+            - |-
+              $B$
+            - |-
+              $C$
+            - |-
+              $D$
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $D$ ligt op de buitenste ellips, maar een lat meet gewone lengtes. Vergelijk $D$ met $A$.
+    - opgave: |-
+        Welk punt is het meest ongewoon?
+      antwoord: |-
+        (D) $D$: het ligt op de ellips $\dM = 3$, de andere op $\dM = 1$ of $\dM = 2$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $A$
+            - |-
+              $B$
+            - |-
+              $C$
+            - |-
+              $D$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $A$ ligt met een lat het verst, maar in de richting waarin de wolk sterk spreidt. Op welke ellips ligt $A$?
+    - opgave: |-
+        Welke twee punten zijn even ongewoon?
+      antwoord: |-
+        (A) $A$ en $B$: ze liggen allebei op de ellips $\dM = 2$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $A$ en $B$
+            - |-
+              $A$ en $D$
+            - |-
+              $B$ en $C$
+            - |-
+              $C$ en $D$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $B$ en $C$ liggen met een lat even ver van het centrum, maar op verschillende ellipsen.
+    - opgave: |-
+        $B$ en $C$ liggen met een lat even ver van het centrum. Hoeveel keer zo groot als $\dM(C)$ is $\dM(B)$?
+      antwoord: |-
+        $\dM(B) = 2$ en $\dM(C) = 1$: $2$ keer
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met een lat zijn de afstanden gelijk. Kijk nu op welke ellips elk punt ligt.
+        - antwoord: 0.5
+          uitleg: |-
+            Je deelde omgekeerd: $\dM(B)$ is de grootste van de twee.
+    - opgave: |-
+        Waar of niet waar: het punt met afwijking $(-1{,}5;\ -3)$ heeft dezelfde afstand van Mahalanobis als $D$.
+      antwoord: |-
+        waar: elke ellips is symmetrisch rond het centrum, dus $\vec d$ en $-\vec d$ liggen op dezelfde ellips
+      nakijken: {waar: true}
+
 - id: b3-eigenschappen
   soort: bundel
   niveau: 1
@@ -341,6 +447,91 @@
         $\frac{9 \cdot 13 + 16 \cdot 8 + 2 \cdot 12 \cdot 6}{25} = 15{,}56$
       nakijken: {getal: 15.56}
 
+- id: b3-spreidingsgrafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Spreiding in een richting
+  sectie: 2
+  tags: [variantie in een richting, eigenwaarde, hoofdassen, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.028cm,y=.34cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=30,ystep=1] (0,0) grid (180,11);
+        \draw[->,grijs] (0,0) -- (190,0) node[right,text=black] {$\theta$};
+        \draw[->,grijs] (0,0) -- (0,11.6) node[above,text=black] {$V$};
+        \foreach \t in {30,60,...,180}{\node[below] at (\t,0) {$\t^\circ$};}
+        \foreach \t in {2,4,...,10}{\node[left] at (0,\t) {$\t$};}
+        \draw[accent,thick] plot[domain=0:180,samples=91,smooth] (\x,{6+4*cos(2*\x-120)});
+      \end{tikzpicture}
+  opgave: |-
+    De grafiek toont voor een wolk de spreiding $V(\theta) = \vec a\tr S\,\vec a$ in de richting $\vec a = (\cos\theta, \sin\theta)$. De covariantiematrix $S$ is niet gegeven. Lees af.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de varianties $s_1^2$ en $s_2^2$, in die volgorde.
+      antwoord: |-
+        $s_1^2 = V(0^\circ) = 4$ en $s_2^2 = V(90^\circ) = 8$
+      nakijken: {getallen: [4, 8]}
+      fouten:
+        - antwoord: [10, 2]
+          uitleg: |-
+            Dat zijn de grootste en de kleinste spreiding. De $x_1$-as is de richting $\theta = 0^\circ$, de $x_2$-as de richting $\theta = 90^\circ$.
+        - antwoord: [8, 4]
+          uitleg: |-
+            De eerste variabele hoort bij $\theta = 0^\circ$, de tweede bij $\theta = 90^\circ$.
+    - opgave: |-
+        Bij welke hoek $\theta$ ligt de tweede hoofdas?
+      antwoord: |-
+        bij de kleinste spreiding: $\theta = 150^\circ$, loodrecht op de eerste hoofdas bij $60^\circ$
+      nakijken: {getal: 150, eenheid: '°'}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Daar is de spreiding het grootst: dat is de eerste hoofdas.
+    - opgave: |-
+        Bereken de standaardafwijking langs de eerste hoofdas, op twee decimalen.
+      antwoord: |-
+        $\lambda_1 = 10$, dus $\sqrt{10} \approx 3{,}16$
+      nakijken: {getal: 3.16, tol: 0.01}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Dat is de variantie langs de eerste hoofdas. Neem nog de wortel.
+        - antwoord: 2.83
+          uitleg: |-
+            Je nam de spreiding langs de $x_2$-as. Langs de eerste hoofdas is de spreiding het grootst.
+    - opgave: |-
+        Welk deel van de totale variantie ligt langs de eerste hoofdas? Geef het in procent, op $0{,}1~\%$.
+      antwoord: |-
+        $\frac{10}{10 + 2} \approx 83{,}3~\%$
+      nakijken: {getal: 83.3, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 69.1
+          uitleg: |-
+            Je rekende met standaardafwijkingen. Neem de eigenwaarden zelf: dat zijn varianties.
+        - antwoord: 66.7
+          uitleg: |-
+            Je nam $V(90^\circ)$. De eerste hoofdas ligt waar $V$ het grootst is.
+    - opgave: |-
+        Welk teken heeft de covariantie $s_{12}$?
+      antwoord: |-
+        (A) positief: de eerste hoofdas, bij $60^\circ$, is een stijgende rechte, dus de wolk stijgt
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              positief
+            - |-
+              negatief
+            - |-
+              ze is $0$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij covariantie $0$ liggen de hoofdassen langs de assen, dus bij $0^\circ$ en $90^\circ$.
+
 - id: b3-coordinaten
   soort: bundel
   niveau: 1
@@ -373,6 +564,250 @@
       antwoord: |-
         $u_1 = \frac{10}{5} = 2$, $u_2 = \frac{-55}{5} = -11$
       nakijken: {getallen: [2, -11]}
+
+- id: b3-pingpong
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Hoofdassen en hoofdcomponenten
+  sectie: 3
+  tags: [eenheden, hoofdassen, eigenwaarde, ongecorreleerd, context, meerkeuze]
+  opgave: |-
+    Een club test goedkope pingpongballen. Ze meet de diameter $x_1$ (in mm) en hoe hoog een bal opstuit, $x_2$ (in cm). Ze zijn ongecorreleerd, met $S = \km{0{,}25 & 0 \\ 0 & 0{,}16}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Langs welke variabele ligt de eerste hoofdas?
+      antwoord: |-
+        (A) langs de diameter: $S$ is een diagonaalmatrix, en $0{,}25$ is de grootste eigenwaarde
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de diameter
+            - |-
+              de stuithoogte
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij een diagonaalmatrix zijn de varianties de eigenwaarden. Welke is de grootste?
+    - opgave: |-
+        De club noteert de stuithoogte voortaan ook in mm. Geef de eigenwaarden van de nieuwe covariantiematrix, de grootste eerst.
+      antwoord: |-
+        $x_2$ wordt $10$ keer zo groot, haar variantie $100$ keer: $S = \diag(0{,}25;\ 16)$, dus $16$ en $0{,}25$
+      nakijken: {getallen: [16, 0.25]}
+      fouten:
+        - antwoord: [1.6, 0.25]
+          uitleg: |-
+            De getallen worden $10$ keer zo groot, maar een variantie wordt dan $10^2 = 100$ keer zo groot.
+        - antwoord: [0.25, 0.0016]
+          uitleg: |-
+            In mm zijn de getallen groter dan in cm, niet kleiner.
+    - opgave: |-
+        Langs welke variabele ligt de eerste hoofdas nu?
+      antwoord: |-
+        (B) langs de stuithoogte: de hoofdassen hangen af van de eenheden
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de diameter
+            - |-
+              de stuithoogte
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk de nieuwe varianties: $0{,}25$ en $16$.
+    - opgave: |-
+        De diameter van een bal is $0{,}5$~mm groter dan gemiddeld, en hij stuit $0{,}8$~cm minder hoog op dan gemiddeld. Bereken $\dM$ met beide variabelen in mm. Rond af op twee decimalen.
+      antwoord: |-
+        $\vec d = (0{,}5;\ -8)$: $\dM^2 = \frac{0{,}25}{0{,}25} + \frac{64}{16} = 5$, $\dM \approx 2{,}24$. In cm vind je hetzelfde: $\frac{0{,}25}{0{,}25} + \frac{0{,}64}{0{,}16} = 5$
+      nakijken: {getal: 2.24, tol: 0.01}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+        - antwoord: 1.02
+          uitleg: |-
+            Je mengde de eenheden: zet ook de afwijking van de stuithoogte om naar mm.
+      sectie: 1
+
+- id: b3-zeeschildpad
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Hoofdassen en hoofdcomponenten
+  sectie: 3
+  tags: [context, hoofdcomponenten, coördinaten, terugredeneren, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.165cm,y=.165cm,font=\scriptsize]
+        \diagram[$x_1$ (m)][$x_2$ (min)]{10}{5}{35}{15}{5}{45}
+        \xas{10,15,...,35}\yas{15,20,...,45}
+        \draw[inkt,thick] (15.833,15) -- (28.333,45);
+        \node[inkt,right,inner sep=2pt] at (28.1,43.6) {hoofdas};
+        \gempunt{20}{25}
+        \fill[fel!80!black] (27.4,36) circle (2.2pt) node[below right,inner sep=2pt,text=black] {$Z$};
+      \end{tikzpicture}
+  opgave: |-
+    Een zender op een zeeschildpad meet van elke duik de diepte $x_1$ (in m) en de duur $x_2$ (in min). Het centrum is $(20, 25)$. De eerste hoofdas is $\vec e_1 = \frac{1}{13}(5, 12)$, en de eigenwaarden zijn $169$ en $13$. Om de batterij te sparen, stuurt de zender per duik alleen $u_1$ door. De ontvanger rekent dan alsof $u_2 = 0$ is.
+    \par\smallskip
+    De figuur toont de duik $Z = (27{,}4;\ 36)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal stuurt de zender door voor $Z$?
+      antwoord: |-
+        $\vec d = (7{,}4;\ 11)$: $u_1 = \frac{5 \cdot 7{,}4 + 12 \cdot 11}{13} = 13$
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 169
+          uitleg: |-
+            Gebruik de genormeerde eigenvector: deel nog door $13$.
+        - antwoord: 43.77
+          uitleg: |-
+            Trek eerst het centrum af: $u_1$ hoort bij de afwijking $\vec d$.
+    - opgave: |-
+        Welk punt $(x_1, x_2)$ maakt de ontvanger daarvan?
+      antwoord: |-
+        $(20, 25) + 13\,\vec e_1 = (20, 25) + (5, 12) = (25, 37)$, een punt op de eerste hoofdas
+      nakijken: {getallen: [25, 37]}
+      fouten:
+        - antwoord: [5, 12]
+          uitleg: |-
+            Dat is de afwijking. Tel het centrum er weer bij op.
+        - antwoord: [85, 181]
+          uitleg: |-
+            Je vermenigvuldigde $13$ met $(5, 12)$. Gebruik de genormeerde vector $\vec e_1$.
+    - opgave: |-
+        Hoe groot is de Euclidische afstand van dat punt tot $Z$?
+      antwoord: |-
+        $\sqrt{2{,}4^2 + (-1)^2} = 2{,}6$: dat is $\abs{u_2}$
+      nakijken: {getal: 2.6}
+      fouten:
+        - antwoord: 6.76
+          uitleg: |-
+            Dat is het kwadraat van de afstand. Neem nog de wortel.
+        - antwoord: 3.4
+          uitleg: |-
+            Je telde de verschillen $2{,}4$ en $1$ op. Gebruik de stelling van Pythagoras.
+    - opgave: |-
+        Welk deel van de totale variantie gaat verloren als je alleen $u_1$ bewaart? Geef het in procent, op $0{,}1~\%$.
+      antwoord: |-
+        $\frac{13}{169 + 13} \approx 7{,}1~\%$
+      nakijken: {getal: 7.1, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 92.9
+          uitleg: |-
+            Dat deel blijft bewaard. Hoeveel gaat er verloren?
+        - antwoord: 7.7
+          uitleg: |-
+            Je deelde door $169$. Deel door de totale variantie.
+        - antwoord: 21.7
+          uitleg: |-
+            Je rekende met standaardafwijkingen. Neem de eigenwaarden zelf.
+    - opgave: |-
+        Waar of niet waar: twee verschillende duiken kunnen hetzelfde getal $u_1$ geven.
+      antwoord: |-
+        waar: alle punten op een rechte loodrecht op de eerste hoofdas hebben dezelfde $u_1$
+      nakijken: {waar: true}
+
+- id: b3-keien
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Hoofdassen en hoofdcomponenten
+  sectie: 3
+  tags: [context, hoofdcomponenten, mahalanobis, verklaarde variantie, tabel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.5}%
+      \begin{tabular}{|>{\columncolor{accent!12}}c|c|c|}\hline
+      \rowcolor{accent!12}as & richting & $\lambda_j$ \\ \hline
+      $\vec e_1$ & $\frac13(2, 2, 1)$ & $81$ \\ \hline
+      $\vec e_2$ & $\frac13(-2, 1, 2)$ & $18$ \\ \hline
+      $\vec e_3$ & $\frac13(1, -2, 2)$ & $9$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een geoloog meet van keien op een strand de lengte, de breedte en de dikte, in mm. De tabel toont de drie hoofdassen: telkens een genormeerde eigenvector, in de volgorde lengte, breedte, dikte, en de eigenwaarde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk deel van de totale variantie ligt langs de eerste hoofdas? Geef het in procent.
+      antwoord: |-
+        $\frac{81}{81 + 18 + 9} = 75~\%$
+      nakijken: {getal: 75, eenheid: '%'}
+      fouten:
+        - antwoord: 55.4
+          uitleg: |-
+            Je rekende met standaardafwijkingen. Neem de eigenwaarden zelf.
+        - antwoord: 81
+          uitleg: |-
+            Dat is $\lambda_1$. Deel nog door de som van de eigenwaarden.
+    - opgave: |-
+        Twee keien hebben dezelfde $u_2$ en dezelfde $u_3$, maar de eerste heeft een grotere $u_1$. Wat weet je dan zeker?
+      antwoord: |-
+        (A) de eerste is langer, breder en dikker: hun verschil is een positief veelvoud van $\vec e_1$, en alle componenten van $\vec e_1$ zijn positief
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de eerste is langer, breder en dikker
+            - |-
+              de eerste is langer en breder, maar dunner
+            - |-
+              de eerste is alleen langer
+            - |-
+              je weet niets zeker
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De derde component van $\vec e_1$ is $\frac13$: kleiner dan de andere, maar ook positief.
+    - opgave: |-
+        Welke keien hebben een sterk negatieve $u_2$?
+      antwoord: |-
+        (B) lange, smalle en dunne keien: $u_2 = \frac13(-2d_1 + d_2 + 2d_3)$ is negatief bij een grote lengte en een kleine breedte en dikte
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              korte, brede en dikke keien
+            - |-
+              lange, smalle en dunne keien
+            - |-
+              keien die in alles klein zijn
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij een korte kei is $d_1 < 0$, en dan is $-2d_1$ positief.
+        - antwoord: 2
+          uitleg: |-
+            Dan is vooral $u_1$ negatief: die telt lengte, breedte en dikte met hetzelfde teken op.
+    - opgave: |-
+        Een kei is $9$~mm langer en $9$~mm breder dan gemiddeld, met een gemiddelde dikte. Bereken $u_1$, $u_2$ en $u_3$.
+      antwoord: |-
+        $u_1 = \frac{18 + 18 + 0}{3} = 12$, $u_2 = \frac{-18 + 9 + 0}{3} = -3$, $u_3 = \frac{9 - 18 + 0}{3} = -3$
+      nakijken: {getallen: [12, -3, -3]}
+      fouten:
+        - antwoord: [36, -9, -9]
+          uitleg: |-
+            Vergeet de factor $\frac13$ niet: de eigenvectoren zijn genormeerd.
+    - opgave: |-
+        Bereken $\dM$ van die kei, met $\dM^2 = \frac{u_1^2}{\lambda_1} + \frac{u_2^2}{\lambda_2} + \frac{u_3^2}{\lambda_3}$. Rond af op twee decimalen.
+      antwoord: |-
+        $\dM^2 = \frac{144}{81} + \frac{9}{18} + \frac99 \approx 3{,}28$, $\dM \approx 1{,}81$
+      nakijken: {getal: 1.81, tol: 0.01}
+      fouten:
+        - antwoord: 3.28
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+        - antwoord: 12.73
+          uitleg: |-
+            Dat is de Euclidische afstand. Deel elk kwadraat door zijn eigenwaarde.
 
 - id: b3-deel
   soort: bundel
@@ -411,6 +846,64 @@
         $\frac{10}{10 + 6 + 4} = 50~\%$
       nakijken: {getal: 50, eenheid: '%'}
 
+- id: b3-olijfolie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Deel van de variantie
+  sectie: 3
+  tags: [hoofdcomponenten, verklaarde variantie, eigenwaarde, context, tabel]
+  figuur:
+    code: |-
+      \drietabel[$j$][$s_j^2$][$\lambda_j$]{5}{1 & 2 & 3 & 4 & 5}{14 & 9 & 8 & 6 & 3}{22 & 11 & 4 & 2 & \text{?}}
+  opgave: |-
+    Een panel proeft olijfolie en geeft elke olie een score voor vijf kenmerken. De tabel toont de varianties $s_j^2$ van de vijf scores en de eigenwaarden $\lambda_j$ van hun covariantiematrix. De laatste eigenwaarde ontbreekt. Ook bij vijf variabelen is de som van de eigenwaarden gelijk aan de som van de varianties.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\lambda_5$.
+      antwoord: |-
+        de varianties zijn samen $40$: $22 + 11 + 4 + 2 + \lambda_5 = 40$, dus $\lambda_5 = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is de variantie van het vijfde kenmerk. De eigenwaarden zijn niet dezelfde getallen als de varianties; alleen hun som is gelijk.
+    - opgave: |-
+        Welk deel van de totale variantie ligt langs de eerste hoofdas? Geef het in procent.
+      antwoord: |-
+        $\frac{22}{40} = 55~\%$
+      nakijken: {getal: 55, eenheid: '%'}
+      fouten:
+        - antwoord: 35
+          uitleg: |-
+            Je deelde $s_1^2$ door de totale variantie. Neem de grootste eigenwaarde.
+        - antwoord: 22
+          uitleg: |-
+            Dat is $\lambda_1$ zelf. Deel nog door de totale variantie.
+    - opgave: |-
+        Hoeveel hoofdcomponenten heb je minstens nodig om samen $90~\%$ van de totale variantie te houden?
+      antwoord: |-
+        twee geven $\frac{33}{40} = 82{,}5~\%$, drie geven $\frac{37}{40} = 92{,}5~\%$: $3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Met twee heb je $\frac{22 + 11}{40} = 82{,}5~\%$: dat is nog te weinig.
+        - antwoord: 4
+          uitleg: |-
+            Tel de eigenwaarden op van groot naar klein en stop zodra je aan $90~\%$ komt.
+    - opgave: |-
+        Iemand voegt als zesde variabele de som van de vijf scores toe. Hoe groot is de kleinste eigenwaarde van de nieuwe covariantiematrix?
+      antwoord: |-
+        $0$: de zesde variabele is een lineaire combinatie van de andere, dus $\det S = 0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De nieuwe variabele brengt geen nieuwe informatie: ze volgt volledig uit de andere vijf. Wat weet je dan over $\det S$?
+      sectie: 2
+
 - id: b3-halveassen
   soort: bundel
   niveau: 1
@@ -443,6 +936,112 @@
       antwoord: |-
         $3\sqrt{4} = 6$ en $3\sqrt{1} = 3$
       nakijken: {getallen: [6, 3]}
+
+- id: b3-vier-ellipsen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Ellipsen
+  sectie: 3
+  tags: [ellips, halve assen, covariantiematrix, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[x=.5cm,y=.5cm]
+          \draw[black!14,very thin] (-2,-2) grid (2,2);
+          \draw[->,grijs] (-2,0) -- (2.4,0); \draw[->,grijs] (0,-2) -- (0,2.4);
+          \ellips{0}{0}{2}{1}{0}
+          \node[below] at (0,-2.05) {wolk 1};
+        \end{scope}
+        \begin{scope}[shift={(2.7,0)},x=.5cm,y=.5cm]
+          \draw[black!14,very thin] (-2,-2) grid (2,2);
+          \draw[->,grijs] (-2,0) -- (2.4,0); \draw[->,grijs] (0,-2) -- (0,2.4);
+          \ellips{0}{0}{1.5}{1.5}{0}
+          \node[below] at (0,-2.05) {wolk 2};
+        \end{scope}
+        \begin{scope}[shift={(0,-3)},x=.5cm,y=.5cm]
+          \draw[black!14,very thin] (-2,-2) grid (2,2);
+          \draw[->,grijs] (-2,0) -- (2.4,0); \draw[->,grijs] (0,-2) -- (0,2.4);
+          \ellips{0}{0}{2}{1}{45}
+          \node[below] at (0,-2.05) {wolk 3};
+        \end{scope}
+        \begin{scope}[shift={(2.7,-3)},x=.5cm,y=.5cm]
+          \draw[black!14,very thin] (-2,-2) grid (2,2);
+          \draw[->,grijs] (-2,0) -- (2.4,0); \draw[->,grijs] (0,-2) -- (0,2.4);
+          \ellips{0}{0}{2}{1}{-45}
+          \node[below] at (0,-2.05) {wolk 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont van vier wolken de ellips $\dM = 1$. Bij wolk 1, 3 en 4 zijn de halve assen $2$ en $1$, en bij wolk 3 en 4 liggen ze onder $45^\circ$. Bij wolk 2 is de ellips een cirkel met straal $1{,}5$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij welke wolk hoort $S = \km{2{,}5 & -1{,}5 \\ -1{,}5 & 2{,}5}$?
+      antwoord: |-
+        (D) wolk 4: de covariantie is negatief, dus de wolk daalt
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              wolk 1
+            - |-
+              wolk 2
+            - |-
+              wolk 3
+            - |-
+              wolk 4
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Wolk 3 stijgt. Welk teken heeft de covariantie dan?
+        - antwoord: 0
+          uitleg: |-
+            Bij wolk 1 liggen de hoofdassen langs de assen: daar is de covariantie $0$.
+    - opgave: |-
+        Bij welke wolk is elke vector $\vec v \neq \vec 0$ een eigenvector van $S$?
+      antwoord: |-
+        (B) wolk 2: de twee eigenwaarden zijn gelijk, dus $S = \lambda I$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              wolk 1
+            - |-
+              wolk 2
+            - |-
+              wolk 3
+            - |-
+              wolk 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij wolk 1 zijn alleen de richtingen van de assen eigenvectoren. De spreiding is er niet in elke richting even groot.
+      sectie: 2
+    - opgave: |-
+        Geef de covariantiematrix van wolk 1. Online geef je $s_1^2$, $s_{12}$ en $s_2^2$.
+      antwoord: |-
+        de halve assen zijn $\sqrt{\lambda_1} = 2$ en $\sqrt{\lambda_2} = 1$, langs de assen: $S = \km{4 & 0 \\ 0 & 1}$
+      nakijken: {getallen: [4, 0, 1]}
+      fouten:
+        - antwoord: [2, 0, 1]
+          uitleg: |-
+            Een halve as van $\dM = 1$ is een standaardafwijking. In $S$ staan de varianties.
+        - antwoord: [1, 0, 4]
+          uitleg: |-
+            De ellips is horizontaal het langst: $x_1$ heeft de grootste variantie.
+    - opgave: |-
+        Bereken de totale variantie $s_1^2 + s_2^2$ van wolk 3.
+      antwoord: |-
+        ze is $\lambda_1 + \lambda_2 = 4 + 1 = 5$, net als bij wolk 1 en 4
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Je telde de halve assen op. De eigenwaarden zijn hun kwadraten.
+      sectie: 2
 
 - id: b3-pinguins
   soort: bundel
@@ -488,6 +1087,166 @@
               $B$
             - |-
               $C$
+
+- id: b3-parels
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, mahalanobis, gestandaardiseerde afstand, z-score, tabel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|>{\columncolor{accent!12}}c|c|c|}\hline
+      \rowcolor{accent!12}parel & $x_1$ & $x_2$ \\ \hline
+      $A$ & $89$ & $99$ \\ \hline
+      $B$ & $75$ & $60$ \\ \hline
+      $C$ & $85$ & $69$ \\ \hline
+      $D$ & $72$ & $51$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een juwelier controleert parels. Bij echte parels is de diameter $x_1$ gemiddeld $80$ tienden van een millimeter en de massa $x_2$ gemiddeld $72$ centigram, met covariantiematrix $S = \km{25 & 72 \\ 72 & 225}$. De tabel toont vier parels van een nieuwe leverancier.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De juwelier bekijkt eerst elke variabele apart. Bij hoeveel van de vier parels wijkt de diameter of de massa meer dan $2$ standaardafwijkingen af van het gemiddelde?
+      antwoord: |-
+        $s_1 = 5$ en $s_2 = 15$; de grootste z-score is $1{,}8$ (bij $A$): $0$ parels
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Je vergeleek de afwijkingen zelf met $2$. Deel elke afwijking eerst door de standaardafwijking: $5$ voor de diameter, $15$ voor de massa.
+    - opgave: |-
+        Bereken de gestandaardiseerde afstand van $A$ en van $C$, op twee decimalen.
+      antwoord: |-
+        $A$: $\sqrt{1{,}8^2 + 1{,}8^2} \approx 2{,}55$; \ $C$: $\sqrt{1^2 + (-0{,}2)^2} \approx 1{,}02$
+      nakijken: {getallen: [2.55, 1.02], tol: 0.01}
+      fouten:
+        - antwoord: [6.48, 1.04]
+          uitleg: |-
+            Neem nog de wortel van de som van de kwadraten.
+        - antwoord: [28.46, 5.83]
+          uitleg: |-
+            Dat zijn de Euclidische afstanden. Deel elke afwijking eerst door haar standaardafwijking.
+    - opgave: |-
+        Bereken de afstand van Mahalanobis van $A$ en van $C$, op twee decimalen.
+      antwoord: |-
+        $\det S = 441$. $A$: $\vec d = (9, 27)$, $\dM^2 = \frac{225 \cdot 81 - 144 \cdot 243 + 25 \cdot 729}{441} \approx 3{,}31$, $\dM \approx 1{,}82$. $C$: $\vec d = (5, -3)$, $\dM^2 = \frac{225 \cdot 25 + 144 \cdot 15 + 25 \cdot 9}{441} \approx 18{,}16$, $\dM \approx 4{,}26$
+      nakijken: {getallen: [1.82, 4.26], tol: 0.01}
+      fouten:
+        - antwoord: [3.31, 18.16]
+          uitleg: |-
+            Dat is telkens $\dM^2$. Neem nog de wortel.
+        - antwoord: [2.55, 1.02]
+          uitleg: |-
+            Dat zijn de gestandaardiseerde afstanden. Diameter en massa hangen hier samen: gebruik $S^{-1}$.
+    - opgave: |-
+        Wat is er verdacht aan parel $C$?
+      antwoord: |-
+        (C) ze is te licht voor haar diameter: ze is groter dan gemiddeld en toch lichter, terwijl een grotere parel normaal zwaarder is. Misschien is ze van kunststof
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              haar diameter is uitzonderlijk groot
+            - |-
+              haar massa is uitzonderlijk klein
+            - |-
+              ze is te licht voor haar diameter
+            - |-
+              ze is te zwaar voor haar diameter
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Haar diameter ligt maar $1$ standaardafwijking boven het gemiddelde. Kijk naar de combinatie.
+        - antwoord: 1
+          uitleg: |-
+            Haar massa ligt maar $0{,}2$ standaardafwijkingen onder het gemiddelde. Kijk naar de combinatie.
+        - antwoord: 3
+          uitleg: |-
+            Ze is groter dan gemiddeld, maar haar massa ligt onder het gemiddelde.
+
+- id: b3-sprinkhanen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, mahalanobis, euclidische afstand, ellips, groepen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.2cm,y=.3cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=2,ystep=1] (6,2) grid (28,9);
+        \draw[->,grijs] (6,2) -- (29,2) node[anchor=north east,yshift=-3.6mm,inner sep=1pt,text=black] {$x_1$ (kHz)};
+        \draw[->,grijs] (6,2) -- (6,9.5) node[anchor=south west,xshift=-1mm,inner sep=1pt,text=black] {$x_2$ (tienden van een seconde)};
+        \def\dxmin{6}\def\dymin{2}
+        \xas{6,10,...,26}\yas{2,4,...,8}
+        \draw[accent,thick] (10,5) ellipse (2 and 1);
+        \draw[accent,thick] (22,5) ellipse (4 and 2);
+        \gempunt{10}{5}\gempunt{22}{5}
+        \node[above,inner sep=2pt] at (10,6) {I};
+        \node[above,inner sep=2pt] at (22,7) {II};
+        \fill[fel!80!black] (15,7) circle (2.2pt) node[above right,inner sep=2pt,text=black] {$T$};
+      \end{tikzpicture}
+  opgave: |-
+    Een app herkent twee soorten sprinkhanen aan hun getsjirp: de toonhoogte $x_1$ (in kHz) en de duur $x_2$ (in tienden van een seconde). De figuur toont van soort I en soort II het centrum en de ellips $\dM = 1$. De app krijgt een nieuw geluid $T$ en kiest de soort waarvoor $\dM$ het kleinst is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees de varianties $s_1^2$ en $s_2^2$ van soort II af, in die volgorde.
+      antwoord: |-
+        de halve assen zijn $4$ en $2$, langs de assen: $s_1^2 = 16$ en $s_2^2 = 4$
+      nakijken: {getallen: [16, 4]}
+      fouten:
+        - antwoord: [4, 2]
+          uitleg: |-
+            Dat zijn de halve assen, dus de standaardafwijkingen. Neem de kwadraten.
+        - antwoord: [64, 16]
+          uitleg: |-
+            Je nam de volledige assen van de ellips. Neem de halve assen, van het centrum tot de rand.
+    - opgave: |-
+        Bij welke soort ligt $T$ met een lat het dichtst?
+      antwoord: |-
+        (A) bij soort I: $\sqrt{5^2 + 2^2} \approx 5{,}39$ tegen $\sqrt{7^2 + 2^2} \approx 7{,}28$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              soort I
+            - |-
+              soort II
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een lat houdt geen rekening met de spreiding. Vergelijk de gewone afstanden van $T$ tot de twee centra.
+    - opgave: |-
+        Bereken $\dM$ van $T$ voor soort I en voor soort II, op twee decimalen. Welke soort kiest de app? Online geef je alleen de twee getallen.
+      antwoord: |-
+        I: $\sqrt{\frac{25}{4} + \frac41} \approx 3{,}20$; \ II: $\sqrt{\frac{49}{16} + \frac44} \approx 2{,}02$. De app kiest soort II: die spreidt meer, dus $T$ is er minder ongewoon
+      nakijken: {getallen: [3.20, 2.02], tol: 0.01}
+      fouten:
+        - antwoord: [10.25, 4.06]
+          uitleg: |-
+            Dat is telkens $\dM^2$. Neem nog de wortel.
+        - antwoord: [5.39, 7.28]
+          uitleg: |-
+            Dat zijn de Euclidische afstanden. Deel elke afwijking door de standaardafwijking van die soort.
+    - opgave: |-
+        Een ander geluid duurt even lang als de twee centra en ligt tussen de twee centra. Bij welke toonhoogte is $\dM$ voor beide soorten even groot?
+      antwoord: |-
+        $\frac{x_1 - 10}{2} = \frac{22 - x_1}{4}$ geeft $x_1 = 14$~kHz
+      nakijken: {getal: 14, eenheid: 'kHz'}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Dat is het midden tussen de centra. De twee soorten spreiden niet even sterk: tel in standaardafwijkingen.
+        - antwoord: 12.4
+          uitleg: |-
+            Je deelde door de varianties. Een z-score deelt door de standaardafwijking.
 
 - id: b3-spoor
   soort: bundel
@@ -656,6 +1415,81 @@
         $r = \frac{4}{\sqrt{5 \cdot 5}} = 0{,}8$
       nakijken: {getal: 0.8}
 
+- id: b3-ellips-twee
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ellipsen
+  sectie: 3
+  tags: [ellips, halve assen, diagonaliseren, terugredeneren, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.4cm,y=.4cm,font=\scriptsize]
+        \roosterleeg[$d_1$][$d_2$]{-5}{1}{5}{-7}{1}{7}
+        \foreach \t in {-5,5}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-7,7}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[grijs,dashed] (-2,-6) -- (2,6) (-3,1) -- (3,-1);
+        \ellips{0}{0}{6.3246}{3.1623}{71.565}
+        \fill[fel!80!black] (2,6) circle (2.2pt) node[above right,inner sep=2pt,text=black] {$K$};
+        \fill[fel!80!black] (-3,1) circle (2.2pt) node[above left,inner sep=2pt,text=black] {$L$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de ellips $\dM = 2$ van een wolk met centrum $(0, 0)$. Let op: het is niet de ellips $\dM = 1$. De assen van de ellips eindigen in $K = (2, 6)$ en $L = (-3, 1)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de eigenwaarden van $S$. Online geef je de grootste eerst.
+      antwoord: |-
+        de halve assen zijn $2\sqrt{\lambda_1} = \sqrt{40}$ en $2\sqrt{\lambda_2} = \sqrt{10}$: $\lambda_1 = 10$ en $\lambda_2 = 2{,}5$
+      nakijken: {getallen: [10, 2.5]}
+      fouten:
+        - antwoord: [40, 10]
+          uitleg: |-
+            Dat klopt voor de ellips $\dM = 1$. Hier zijn de halve assen $2\sqrt{\lambda_j}$.
+        - antwoord: [20, 5]
+          uitleg: |-
+            Je deelde het kwadraat door $2$. Uit $2\sqrt{\lambda} = \sqrt{40}$ volgt $4\lambda = 40$.
+        - antwoord: [3.16, 1.58]
+          uitleg: |-
+            Dat zijn de standaardafwijkingen langs de hoofdassen. De eigenwaarden zijn hun kwadraten.
+    - opgave: |-
+        Bereken $S = PDP\tr$. Online geef je $s_{11}$, $s_{12}$ en $s_{22}$.
+      antwoord: |-
+        $\vec e_1 = \tfrac{1}{\sqrt{10}}(1, 3)$ en $\vec e_2 = \tfrac{1}{\sqrt{10}}(-3, 1)$: $S = \km{1 & 3 \\ 3 & 9} + 0{,}25\km{9 & -3 \\ -3 & 1} = \km{3{,}25 & 2{,}25 \\ 2{,}25 & 9{,}25}$
+      nakijken: {getallen: [3.25, 2.25, 9.25]}
+      fouten:
+        - antwoord: [13, 9, 37]
+          uitleg: |-
+            Dat is $4$ keer te groot: reken met de eigenwaarden bij $\dM = 2$, niet bij $\dM = 1$.
+        - antwoord: [9.25, -2.25, 3.25]
+          uitleg: |-
+            Je wisselde de eigenwaarden om: de grootste hoort bij de richting van $K$.
+      sectie: 2
+    - opgave: |-
+        In welk punt met positieve coördinaten eindigt de lange as van de ellips $\dM = 1$?
+      antwoord: |-
+        die ellips is $2$ keer zo klein: $(1, 3)$
+      nakijken: {getallen: [1, 3]}
+      fouten:
+        - antwoord: [4, 12]
+          uitleg: |-
+            Daar eindigt de as van $\dM = 4$. De ellips $\dM = 1$ ligt binnen $\dM = 2$.
+        - antwoord: [0.5, 1.5]
+          uitleg: |-
+            $\dM$ is evenredig met de lengte langs een rechte door het centrum: halveer, niet delen door $4$.
+    - opgave: |-
+        Hoe groot is $\dM$ in het punt $(-9, 3)$?
+      antwoord: |-
+        $(-9, 3) = 3\,(-3, 1)$ ligt $3$ keer zo ver als $L$ in dezelfde richting: $\dM = 3 \cdot 2 = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Het punt ligt $3$ keer zo ver als $L$. Maar $L$ ligt zelf al op $\dM = 2$.
+        - antwoord: 36
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+
 - id: b3-software
   soort: bundel
   niveau: 2
@@ -743,6 +1577,115 @@
       nakijken: {waar: true}
       sectie: 3
 
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [redeneren, mahalanobis, hoofdassen, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar kort. De covariantiematrix $S$ is telkens een inverteerbare $2 \times 2$-matrix.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Van twee punten heeft het punt dat met een lat het verst van het centrum ligt, ook de grootste $\dM$.
+      antwoord: |-
+        (B) soms: in dezelfde richting wel, maar een punt ver langs de eerste hoofdas kan een kleinere $\dM$ hebben dan een punt dichterbij langs de tweede
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk een punt op de lange as van een ellips $\dM = 2$ met een punt net buiten het einde van de korte as.
+      sectie: 1
+    - opgave: |-
+        Punten met afwijking $\vec d$ en $-\vec d$ hebben dezelfde $\dM$.
+      antwoord: |-
+        (A) altijd: $(-\vec d)\tr S^{-1}(-\vec d) = \vec d\tr S^{-1}\vec d$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Vul $-\vec d$ in de formule in. Wat gebeurt er met de twee mintekens?
+      sectie: 1
+    - opgave: |-
+        De grootste eigenwaarde van $S$ is kleiner dan $s_1^2$.
+      antwoord: |-
+        (C) nooit: $s_1^2$ is de spreiding in de richting $(1, 0)$, en in geen enkele richting is de spreiding groter dan $\lambda_1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $s_1^2$ is de spreiding in de richting $(1, 0)$. Wat weet je over de spreiding langs de eerste hoofdas?
+      sectie: 3
+    - opgave: |-
+        De afstand van Mahalanobis van een punt is groter dan zijn gestandaardiseerde afstand.
+      antwoord: |-
+        (B) soms: bij $S = \km{1 & 0{,}5 \\ 0{,}5 & 1}$ is de gestandaardiseerde afstand van $(1, 1)$ en $(1, -1)$ telkens $1{,}41$, maar $\dM$ is $1{,}15$ en $2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Neem een punt in de lengterichting van een schuine wolk.
+        - antwoord: 2
+          uitleg: |-
+            Neem een punt dat dwars op een schuine wolk ligt.
+      sectie: 1
+    - opgave: |-
+        Is $s_{12} = 0$ en $s_1^2 \neq s_2^2$, dan liggen de hoofdassen evenwijdig met de assen van het spreidingsdiagram.
+      antwoord: |-
+        (A) altijd: dan is $S$ een diagonaalmatrix met verschillende eigenwaarden, en de eigenvectoren liggen langs $(1, 0)$ en $(0, 1)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Schrijf $S$ op. Welke vectoren zijn eigenvectoren van een diagonaalmatrix?
+      sectie: 3
+
 - id: b3-fout
   soort: bundel
   niveau: 2
@@ -795,6 +1738,75 @@
           uitleg: |-
             Gebruik een genormeerde eigenvector: deel door $\sqrt2$.
       sectie: 3
+
+- id: b3-stappen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 2
+  tags: [zoek de fout, diagonaliseren, eigenvector, meerkeuze]
+  opgave: |-
+    Een leerling schrijft $S = \km{11 & 3 \\ 3 & 3}$ als $PDP\tr$. In precies één stap zit een fout.
+    \par\smallskip
+    \textbf{Stap 1.} $\lambda^2 - 14\lambda + 24 = 0$, dus de eigenwaarden zijn $12$ en $2$.\par
+    \textbf{Stap 2.} Bij $12$ hoort de eigenvector $(3, 1)$, bij $2$ hoort $(-1, 3)$.\par
+    \textbf{Stap 3.} $D = \km{12 & 0 \\ 0 & 2}$.\par
+    \textbf{Stap 4.} Beide vectoren hebben norm $\sqrt{10}$, dus $P = \tfrac{1}{\sqrt{10}}\km{-1 & 3 \\ 3 & 1}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap zit de fout?
+      antwoord: |-
+        (D) stap 4: de eerste kolom van $P$ moet bij de eerste eigenwaarde van $D$ horen, dus $P = \tfrac{1}{\sqrt{10}}\km{3 & -1 \\ 1 & 3}$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De som van de eigenwaarden is $11 + 3 = 14$ en het product is $\det S = 24$: dat klopt.
+        - antwoord: 1
+          uitleg: |-
+            Controleer: $S\km{3 \\ 1} = \km{36 \\ 12}$ en $S\km{-1 \\ 3} = \km{-2 \\ 6}$. Dat klopt.
+        - antwoord: 2
+          uitleg: |-
+            Je mag zelf kiezen welke eigenwaarde eerst staat, als $P$ daarna dezelfde volgorde heeft.
+    - opgave: |-
+        Welke matrix geeft $PDP\tr$ met de $P$ en de $D$ van de leerling? Online geef je $s_{11}$, $s_{12}$ en $s_{22}$.
+      antwoord: |-
+        $\tfrac{1}{10}\km{-1 & 3 \\ 3 & 1}\km{12 & 0 \\ 0 & 2}\km{-1 & 3 \\ 3 & 1} = \km{3 & -3 \\ -3 & 11}$, niet $S$
+      nakijken: {getallen: [3, -3, 11]}
+      fouten:
+        - antwoord: [11, 3, 3]
+          uitleg: |-
+            Dat is $S$. Reken echt na met de foute $P$.
+        - antwoord: [30, -30, 110]
+          uitleg: |-
+            $P$ en $P\tr$ hebben elk een factor $\frac{1}{\sqrt{10}}$: deel nog door $10$.
+    - opgave: |-
+        De leerling wil zijn $P$ houden en alleen $D$ aanpassen. Geef de diagonaal van de juiste $D$, van linksboven naar rechtsonder.
+      antwoord: |-
+        de eerste kolom $(-1, 3)$ hoort bij $2$: $D = \diag(2, 12)$
+      nakijken: {getallen: [2, 12]}
+      fouten:
+        - antwoord: [12, 2]
+          uitleg: |-
+            Dat is de $D$ die hij al had. Bij welke eigenwaarde hoort zijn eerste kolom?
+    - opgave: |-
+        Waar of niet waar: met $D = \diag(12, 2)$ is ook $P = \tfrac{1}{\sqrt{10}}\km{3 & 1 \\ 1 & -3}$ juist.
+      antwoord: |-
+        waar: $(1, -3)$ is het tegengestelde van $(-1, 3)$, dus ook een eigenvector bij $2$, en de volgorde klopt
+      nakijken: {waar: true}
 
 - id: b3-broden
   soort: bundel
@@ -870,6 +1882,111 @@
       antwoord: |-
         voor de punten op de tweede hoofdas ($u_1 = 0$)
 
+- id: b3-kleinste-afstand
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [mahalanobis, bewijs, minimum, z-score]
+  opgave: |-
+    Van een punt ken je alleen de eerste afwijking $d_1$. De tweede, $d_2$, is onbekend.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $\dM^2 = \frac{d_1^2}{s_1^2} + \frac{(s_1^2d_2 - s_{12}d_1)^2}{s_1^2\det S}$. Vertrek van $\dM^2 = \frac{s_2^2d_1^2 - 2s_{12}d_1d_2 + s_1^2d_2^2}{\det S}$.
+      antwoord: |-
+        zet het rechterlid op de noemer $s_1^2\det S$; de teller is $(s_1^2s_2^2 - s_{12}^2)d_1^2 + s_1^4d_2^2 - 2s_1^2s_{12}d_1d_2 + s_{12}^2d_1^2 = s_1^2(s_2^2d_1^2 - 2s_{12}d_1d_2 + s_1^2d_2^2)$; deel door $s_1^2$
+    - opgave: |-
+        Neem $S = \km{9 & 6 \\ 6 & 8}$ en $d_1 = 6$. Hoe klein kan $\dM$ zijn?
+      antwoord: |-
+        de tweede term is minstens $0$: $\dM^2 \geqslant \frac{36}{9} = 4$, dus minstens $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is de kleinste waarde van $\dM^2$. Neem nog de wortel.
+        - antwoord: 2.83
+          uitleg: |-
+            Dat is $\dM$ als $d_2 = 0$. Met een andere $d_2$ wordt ze kleiner.
+    - opgave: |-
+        Voor welke $d_2$ is dat zo?
+      antwoord: |-
+        $9d_2 - 6 \cdot 6 = 0$: $d_2 = 4$, op de regressierechte $d_2 = \frac{s_{12}}{s_1^2}\,d_1$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $d_2 = 0$ is de tweede term $\frac{36^2}{9 \cdot 36} = 4$, niet $0$. De variabelen hangen samen.
+        - antwoord: 9
+          uitleg: |-
+            Je loste $6d_2 = 9 \cdot 6$ op. Maak $s_1^2d_2 - s_{12}d_1$ gelijk aan $0$.
+    - opgave: |-
+        Waar of niet waar: een punt met z-score $z_1 = 3{,}5$ heeft altijd $\dM > 3$, wat $S$ en $d_2$ ook zijn.
+      antwoord: |-
+        waar: $\dM^2 \geqslant \frac{d_1^2}{s_1^2} = z_1^2$, dus $\dM \geqslant 3{,}5$
+      nakijken: {waar: true}
+
+- id: b3-uitschieter
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [mahalanobis, uitschieter, parameter, bewijs]
+  opgave: |-
+    Vier gewone metingen zijn $(1, 0)$, $(-1, 0)$, $(0, 1)$ en $(0, -1)$. De vijfde, $Q = (5t, 0)$ met $t > 0$, is misschien een uitschieter. Het centrum van de vijf punten is dan $(t, 0)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $t = 2$. Bereken de variantie $s_1^2$ van de vijf punten.
+      antwoord: |-
+        afwijkingen $-1$, $-3$, $-2$, $-2$ en $8$: $s_1^2 = \frac{1 + 9 + 4 + 4 + 64}{4} = 20{,}5$
+      nakijken: {getal: 20.5}
+      fouten:
+        - antwoord: 16.4
+          uitleg: |-
+            Je deelde door $n$. Deel door $n - 1 = 4$.
+        - antwoord: 25.5
+          uitleg: |-
+            Je nam de afwijkingen tot $0$. Het centrum is $(2, 0)$.
+    - opgave: |-
+        Bereken $\dM$ van $Q$ voor $t = 2$, op twee decimalen. Gebruik dat $s_{12} = 0$ is.
+      antwoord: |-
+        $\vec d = (8, 0)$: $\dM = \frac{8}{\sqrt{20{,}5}} \approx 1{,}77$
+      nakijken: {getal: 1.77, tol: 0.01}
+      fouten:
+        - antwoord: 2.21
+          uitleg: |-
+            Je nam de afstand tot $(0, 0)$. Het centrum van de vijf punten is $(2, 0)$.
+        - antwoord: 3.12
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+    - opgave: |-
+        Bereken het centrum en $S$ nu alleen met de vier gewone metingen. Hoe groot is $\dM$ van $Q = (10, 0)$ dan? Rond af op twee decimalen.
+      antwoord: |-
+        centrum $(0, 0)$ en $S = \frac23 I$: $\dM = \sqrt{\frac{100}{2/3}} = \sqrt{150} \approx 12{,}25$
+      nakijken: {getal: 12.25, tol: 0.01}
+      fouten:
+        - antwoord: 150
+          uitleg: |-
+            Dat is $\dM^2$. Neem nog de wortel.
+        - antwoord: 15
+          uitleg: |-
+            Je deelde door de variantie. Deel door de standaardafwijking $\sqrt{\frac23}$.
+        - antwoord: 14.14
+          uitleg: |-
+            Met vier metingen is $s_1^2 = \frac{2}{3}$, niet $\frac24$.
+    - opgave: |-
+        Toon aan dat in de berekening met vijf punten $\dM^2 < 3{,}2$ is voor elke $t > 0$.
+      antwoord: |-
+        $s_1^2 = \frac{(1 - t)^2 + (1 + t)^2 + 2t^2 + 16t^2}{4} = \frac{2 + 20t^2}{4} = 0{,}5 + 5t^2$ en $\vec d = (4t, 0)$: $\dM^2 = \frac{16t^2}{0{,}5 + 5t^2} < \frac{16t^2}{5t^2} = 3{,}2$
+    - opgave: |-
+        Waar of niet waar: met de regel \textit{een uitschieter heeft $\dM > 3$}, berekend met alle vijf de punten, vind je $Q$ als $t$ maar groot genoeg is.
+      antwoord: |-
+        niet waar: $\dM < \sqrt{3{,}2} \approx 1{,}79$, hoe ver $Q$ ook ligt; $Q$ trekt het centrum mee en maakt $s_1^2$ groter
+      nakijken: {waar: false}
+
 - id: b3-inverse
   soort: bundel
   niveau: 3
@@ -890,6 +2007,49 @@
       antwoord: |-
         $\frac12 = 0{,}5$ en $\frac18 = 0{,}125$: de richting met de kleinste spreiding weegt in $S^{-1}$ het zwaarst
       nakijken: {getallen: [0.5, 0.125]}
+
+- id: b3-meetruis
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [eigenwaarde, eigenvector, parameter, verklaarde variantie, bewijs]
+  opgave: |-
+    Een onnauwkeurig toestel voegt aan beide variabelen meetruis toe. Daardoor stijgen beide varianties met $t > 0$, en de covariantie verandert niet: $S$ wordt $S + tI$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan: is $\vec v$ een eigenvector van $S$ bij $\lambda$, dan is $\vec v$ een eigenvector van $S + tI$ bij $\lambda + t$. De ruis verandert de hoofdassen dus niet.
+      antwoord: |-
+        $(S + tI)\vec v = S\vec v + t\vec v = \lambda\vec v + t\vec v = (\lambda + t)\vec v$
+      sectie: 2
+    - opgave: |-
+        De eigenwaarden van $S$ zijn $20$ en $5$, en $t = 4$. Welk deel van de totale variantie ligt met de ruis langs de eerste hoofdas? Geef het in procent, op $0{,}1~\%$.
+      antwoord: |-
+        $\frac{20 + 4}{(20 + 4) + (5 + 4)} = \frac{24}{33} \approx 72{,}7~\%$
+      nakijken: {getal: 72.7, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 80
+          uitleg: |-
+            Dat is het deel zonder ruis.
+        - antwoord: 82.8
+          uitleg: |-
+            Beide eigenwaarden stijgen met $4$: de som wordt $33$, niet $29$.
+    - opgave: |-
+        De eigenwaarden van $S$ zijn $20$ en $5$. Voor welke $t$ ligt nog $70~\%$ van de variantie langs de eerste hoofdas?
+      antwoord: |-
+        $\frac{20 + t}{25 + 2t} = 0{,}7$: $20 + t = 17{,}5 + 1{,}4t$, dus $t = \frac{2{,}5}{0{,}4} = 6{,}25$
+      nakijken: {getal: 6.25}
+      fouten:
+        - antwoord: -8.33
+          uitleg: |-
+            In de noemer stijgen beide eigenwaarden: $25 + 2t$, niet $25 + t$. Een negatieve $t$ kan hier niet.
+    - opgave: |-
+        Waar of niet waar: door de ruis wordt $\dM$ groter voor elke afwijking $\vec d \neq \vec 0$.
+      antwoord: |-
+        niet waar: $\dM^2 = \frac{u_1^2}{\lambda_1 + t} + \frac{u_2^2}{\lambda_2 + t}$ heeft dezelfde tellers en grotere noemers, dus $\dM$ wordt kleiner
+      nakijken: {waar: false}
 
 - id: b3-oppervlakte
   soort: bundel
