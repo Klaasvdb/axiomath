@@ -88,6 +88,100 @@
         waar: $x = 6$
       nakijken: {waar: true}
 
+- id: b3-weg
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Bindend en speling
+  sectie: 2
+  tags: [bindend, schaduwprijs, figuur, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.47,font=\tiny]
+        \path[gebied] (0,0) -- (23/3,0) -- (5,4) -- (3,5) -- (0,5) -- cycle;
+        \rooster{0}{1}{11}{0}{1}{7}
+        \begin{scope}\venster{0}{11}{0}{7}\grenslijn{0}{1}{5}\grenslijn{1}{2}{13}\grenslijn{3}{2}{23}\grenslijn{1}{0}{9}\end{scope}
+        \optimum[above right]{5}{4}{$P$}
+        \node[right] at (11,5) {(1)};
+        \node[right] at (11,1) {(2)};
+        \node[above] at (3,7) {(3)};
+        \node[above] at (9,7) {(4)};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont het toegestane gebied van $x, y \geqslant 0$ en vier voorwaarden: (1) $y \leqslant 5$, (2) $x + 2y \leqslant 13$, (3) $3x + 2y \leqslant 23$ en (4) $x \leqslant 9$. $Z = 3x + 4y$ is maximaal in $P(5, 4)$, met $Z = 31$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke voorwaarde mag je schrappen zonder dat het gebied verandert?
+      antwoord: |-
+        (D) voorwaarde (4): het gebied ligt al links van $x = \tfrac{23}{3}$ door (3)
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              (1)
+            - |-
+              (2)
+            - |-
+              (3)
+            - |-
+              (4)
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Zonder (1) komt er een driehoek bij, tot in $(0;\ 6{,}5)$: het gebied verandert.
+    - opgave: |-
+        Welke voorwaarde heeft schaduwprijs 0, maar is wel nodig om het gebied te begrenzen zoals in de figuur?
+      antwoord: |-
+        (A) voorwaarde (1): $P$ ligt er niet op (speling 1), maar er ligt wel een zijde van het gebied op
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              (1)
+            - |-
+              (2)
+            - |-
+              (3)
+            - |-
+              (4)
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Haar schaduwprijs is 0, maar er ligt geen zijde van het gebied op: ze is overbodig.
+        - antwoord: 1
+          uitleg: |-
+            $P$ ligt op deze grensrechte: ze is bindend, en haar schaduwprijs is niet 0.
+        - antwoord: 2
+          uitleg: |-
+            $P$ ligt op deze grensrechte: ze is bindend, en haar schaduwprijs is niet 0.
+    - opgave: |-
+        Alleen voorwaarde (2) valt weg. Wat wordt het maximum van $Z$?
+      antwoord: |-
+        het optimum schuift langs (3) tot op (1): $\bigl(\tfrac{13}{3}, 5\bigr)$, met $Z = 13 + 20 = 33$
+      nakijken: {getal: 33}
+      fouten:
+        - antwoord: 46
+          uitleg: |-
+            Je schoof langs (3) tot op de $y$-as, maar voorwaarde (1) geldt nog: $y \leqslant 5$.
+        - antwoord: 31
+          uitleg: |-
+            (2) is bindend in $P$: zonder (2) wordt het gebied daar groter, en $Z$ kan stijgen.
+    - opgave: |-
+        Alleen voorwaarde (3) valt weg. Wat wordt het maximum van $Z$?
+      antwoord: |-
+        het optimum schuift langs (2) tot op (4), die nu wel nodig is: $(9, 2)$, met $Z = 27 + 8 = 35$
+      nakijken: {getal: 35}
+      fouten:
+        - antwoord: 39
+          uitleg: |-
+            Je schoof langs (2) tot op de $x$-as, maar voorwaarde (4) geldt nog: $x \leqslant 9$.
+        - antwoord: 31
+          uitleg: |-
+            (3) is bindend in $P$: zonder (3) wordt het gebied daar groter, en $Z$ kan stijgen.
+
 - id: b3-buur
   soort: bundel
   niveau: 1
@@ -129,6 +223,89 @@
         $Z = 4x + y$
       antwoord: |-
         waar: $Z(A) = 24$, $Z(P) = 24$, $Z(B) = 18$
+      nakijken: {waar: true}
+
+- id: b3-draai
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Buurhoekpunten
+  sectie: 1
+  tags: [buurhoekpunten, niveaulijn, figuur, richtingscoëfficiënt]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\tiny]
+        \path[gebied] (0,0) -- (6,0) -- (5,3) -- (1,5) -- (0,5) -- cycle;
+        \rooster{0}{1}{8}{0}{1}{7}
+        \draw[grens] (0,0) -- (6,0) -- (5,3) -- (1,5) -- (0,5) -- cycle;
+        \begin{scope}\venster{0}{7.6}{0}{6.6}\grenslijn[niveau]{1}{1}{8}\grenslijn[niveau]{1}{4}{17}\grenslijn[niveau]{4}{1}{23}\end{scope}
+        \optimum[above right]{5}{3}{$P$}
+        \hoekpunt[above right]{6}{0}{$A$}
+        \hoekpunt[above]{1}{5}{$B$}
+        \hoekpunt[above right]{0}{5}{$C$}
+        \node[above,font=\scriptsize] at (1.4,6.6) {1};
+        \node[right,font=\scriptsize] at (7.6,2.35) {2};
+        \node[above,font=\scriptsize] at (4.1,6.6) {3};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een toegestaan gebied met hoekpunten $O(0, 0)$, $A(6, 0)$, $P(5, 3)$, $B(1, 5)$ en $C(0, 5)$. De rechten 1, 2 en 3 door $P$ zijn niveaulijnen van drie doelfuncties $Z = cx + dy$, met $c, d > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke rechte hoort bij een doelfunctie die maximaal is in $P$?
+      antwoord: |-
+        (A) rechte 1: het hele gebied ligt aan één kant. Rechten 2 en 3 snijden het gebied, dus daar is $Z$ op een ander punt groter
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              rechte 1
+            - |-
+              rechte 2
+            - |-
+              rechte 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Rechts boven rechte 2 ligt nog een stuk van het gebied, bij $B$: daar is $Z$ groter dan in $P$.
+        - antwoord: 2
+          uitleg: |-
+            Rechts van rechte 3 ligt nog een stuk van het gebied, bij $A$: daar is $Z$ groter dan in $P$.
+    - opgave: |-
+        Rechte 2 hoort bij $Z = x + 4y$. In welk hoekpunt is die $Z$ maximaal? Online geef je de coördinaten.
+      antwoord: |-
+        $B(1, 5)$: $Z(P) = 17$, $Z(B) = 21$ en $Z(C) = 20$
+      nakijken: {getallen: [1, 5]}
+      fouten:
+        - antwoord: [5, 3]
+          uitleg: |-
+            Boven rechte 2 ligt nog een stuk van het gebied, dus $P$ is niet optimaal.
+        - antwoord: [0, 5]
+          uitleg: |-
+            $Z(C) = 20$, maar $Z(B) = 1 + 20 = 21$ is groter.
+    - opgave: |-
+        Tussen welke waarden ligt de richtingscoëfficiënt van de niveaulijnen als $Z$ maximaal is in $P$? Online geef je eerst de kleinste.
+      antwoord: |-
+        tussen de rico's van de zijden $[AP]$ en $[PB]$: van $-3$ tot $-\tfrac12$
+      nakijken: {getallen: [-3, -0.5]}
+      fouten:
+        - antwoord: [-0.5, -3]
+          uitleg: |-
+            De twee getallen kloppen, maar $-3$ is kleiner dan $-\tfrac12$.
+        - antwoord: [3, 0.5]
+          uitleg: |-
+            Let op het teken: beide zijden dalen.
+        - antwoord: [0.5, 3]
+          uitleg: |-
+            Let op het teken: beide zijden dalen.
+        - antwoord: [-2, -0.3333]
+          uitleg: |-
+            De rico is $\tfrac{\Delta y}{\Delta x}$, niet $\tfrac{\Delta x}{\Delta y}$.
+    - opgave: |-
+        Waar of niet waar: $Z = 5x + 2y$ is maximaal in $P$.
+      antwoord: |-
+        waar: de rico is $-2{,}5$, tussen $-3$ en $-\tfrac12$
       nakijken: {waar: true}
 
 - id: b3-bereik
@@ -266,6 +443,76 @@
             - |-
               het punt en de waarde
 
+- id: b3-knik
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Optimaliteitsbereik
+  sectie: 1
+  tags: [optimaliteitsbereik, grafiek, aflezen, context, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.045cm,y=.0031cm,font=\tiny]
+        \draw[black!14,very thin,xstep=20,ystep=100] (0,0) grid (120,1500);
+        \draw[->,grijs] (0,0) -- (127,0) node[right,text=black] {$c$};
+        \draw[->,grijs] (0,0) -- (0,1570) node[above,text=black] {$W$};
+        \foreach \t in {20,40,...,120}{\node[below] at (\t,0) {$\t$};}
+        \foreach \t in {200,400,...,1400}{\node[left] at (0,\t) {$\t$};}
+        \draw[accent,thick] (0,500) -- (20,500) -- (40,600) -- (100,1200) -- (120,1440);
+        \foreach \p in {(20,500),(40,600),(100,1200)} \fill \p circle (1.4pt);
+      \end{tikzpicture}
+  opgave: |-
+    Een steenhouwer maakt per week $x$ vensterbanken en $y$ werkbladen. Een werkblad brengt 50 euro winst op, een vensterbank $c$ euro. De figuur toont de grootste winst $W$ (in euro) als functie van $c$: een gebroken lijn met knikken bij $c = 20$, $c = 40$ en $c = 100$. Nu is $c = 60$, met $W = 800$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is het optimaliteitsbereik van $c$ bij het huidige plan? Online geef je de ondergrens en de bovengrens.
+      antwoord: |-
+        zolang het plan hetzelfde blijft, ligt $W = cx + 50y$ op één rechte: $40 \leqslant c \leqslant 100$
+      nakijken: {getallen: [40, 100]}
+      fouten:
+        - antwoord: [600, 1200]
+          uitleg: |-
+            Dat zijn waarden van $W$. Het optimaliteitsbereik is een interval van $c$: lees af op de horizontale as.
+        - antwoord: [20, 100]
+          uitleg: |-
+            Bij $c = 40$ zit ook een knik: daar verandert het plan.
+    - opgave: |-
+        Hoeveel vensterbanken maakt de steenhouwer nu per week?
+      antwoord: |-
+        de helling van $W = cx + 50y$ is $x$: $\tfrac{1200 - 600}{100 - 40} = 10$ vensterbanken
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is de helling voorbij $c = 100$. Nu is $c = 60$: neem het stuk van 40 tot 100.
+        - antwoord: 5
+          uitleg: |-
+            Dat is de helling tussen $c = 20$ en $c = 40$. Nu is $c = 60$.
+    - opgave: |-
+        Hoeveel werkbladen maakt hij nu per week?
+      antwoord: |-
+        $800 = 60 \cdot 10 + 50y$, dus $y = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Je deelde de hele winst door 50, maar 600 euro komt van de vensterbanken.
+    - opgave: |-
+        Tot welke winst per vensterbank maakt hij er best geen enkele?
+      antwoord: |-
+        tot $c = 20$: daar is de grafiek horizontaal, dus $x = 0$
+      nakijken: {getal: 20}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Tussen 20 en 40 stijgt de grafiek al: dan maakt hij vensterbanken.
+    - opgave: |-
+        Waar of niet waar: hoe groter $c$, hoe meer vensterbanken er in het beste plan zitten (of evenveel).
+      antwoord: |-
+        waar: de helling is het aantal vensterbanken, en die stijgt bij elke knik: 0, 5, 10, 12
+      nakijken: {waar: true}
+
 - id: b3-schaduw
   soort: bundel
   niveau: 2
@@ -329,6 +576,153 @@
       antwoord: |-
         met $x + y = 10$ en $3x + y = b$: $K = \tfrac{b + 70}{2}$, schaduwprijs $0{,}5$. Uit $x \geqslant 0$ en $x + 3y = 40 - b \geqslant 18$: $10 \leqslant b \leqslant 22$
       nakijken: {getallen: [0.5, 10, 22]}
+
+- id: b3-stof
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Schaduwprijs
+  sectie: 2
+  tags: [schaduwprijs, geldigheidsbereik, grafiek, aflezen, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.033cm,y=.006cm,font=\tiny]
+        \draw[black!14,very thin,xstep=20,ystep=100] (0,0) grid (160,700);
+        \draw[->,grijs] (0,0) -- (170,0) node[right,text=black] {$b$};
+        \draw[->,grijs] (0,0) -- (0,735) node[above,text=black] {$W$};
+        \foreach \t in {20,40,...,160}{\node[below] at (\t,0) {$\t$};}
+        \foreach \t in {100,200,...,700}{\node[left] at (0,\t) {$\t$};}
+        \draw[accent,thick] (0,0) -- (20,200) -- (120,600) -- (160,600);
+        \foreach \p in {(20,200),(120,600)} \fill \p circle (1.4pt);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grootste winst $W$ (in euro) van een naaiatelier als functie van de hoeveelheid stof $b$ (in m). Nu is $b = 60$ en $W = 360$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel euro is een extra meter stof nu waard?
+      antwoord: |-
+        de schaduwprijs is de helling: $\tfrac{600 - 200}{120 - 20} = 4$ euro per m
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Je deelde de winst door de hoeveelheid stof: dat is een gemiddelde. De schaduwprijs is de helling van de grafiek bij $b = 60$.
+        - antwoord: 10
+          uitleg: |-
+            Dat is de helling voor $b < 20$. Nu is $b = 60$.
+        - antwoord: 0.25
+          uitleg: |-
+            De helling is $\tfrac{\Delta W}{\Delta b}$, niet $\tfrac{\Delta b}{\Delta W}$.
+    - opgave: |-
+        Voor welke $b$ geldt die schaduwprijs? Online geef je eerst de ondergrens.
+      antwoord: |-
+        $20 \leqslant b \leqslant 120$: tussen de twee knikken
+      nakijken: {getallen: [20, 120]}
+      fouten:
+        - antwoord: [200, 600]
+          uitleg: |-
+            Dat zijn waarden van $W$. Het geldigheidsbereik is een interval van $b$: lees af op de horizontale as.
+        - antwoord: [0, 120]
+          uitleg: |-
+            Bij $b = 20$ zit een knik: links daarvan is de schaduwprijs 10.
+    - opgave: |-
+        Door een fout valt er 30 m stof weg. Hoeveel euro daalt de winst?
+      antwoord: |-
+        30 m ligt nog in het geldigheidsbereik: $30 \cdot 4 = 120$ euro
+      nakijken: {getal: 120}
+      fouten:
+        - antwoord: 240
+          uitleg: |-
+            Dat is de nieuwe winst. De vraag is hoeveel de winst daalt.
+        - antwoord: 300
+          uitleg: |-
+            Je rekende met 10 euro per m, maar tussen 30 en 60 m is de schaduwprijs 4 euro.
+    - opgave: |-
+        Er blijft maar 10 m stof over. Hoeveel euro is de winst dan lager dan nu?
+      antwoord: |-
+        van 60 naar 20 m: $40 \cdot 4 = 160$; van 20 naar 10 m: $10 \cdot 10 = 100$; samen $260$ euro
+      nakijken: {getal: 260}
+      fouten:
+        - antwoord: 200
+          uitleg: |-
+            Onder 20 m geldt de schaduwprijs 4 niet meer: daar kost elke meter minder 10 euro.
+        - antwoord: 100
+          uitleg: |-
+            Dat is de nieuwe winst. De vraag is hoeveel ze lager is dan 360.
+    - opgave: |-
+        Waar of niet waar: met 150 m stof is de voorwaarde op de stof niet bindend.
+      antwoord: |-
+        waar: vanaf 120 m stijgt de winst niet meer, en is er stof over
+      nakijken: {waar: true}
+
+- id: b3-inhuren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Schaduwprijs
+  sectie: 2
+  tags: [schaduwprijs, geldigheidsbereik, context]
+  opgave: |-
+    Een keramiekatelier maakt per week $x$ vazen en $y$ schalen, met 40 en 55 euro winst per stuk (het loon is nog niet afgetrokken). Aan de draaischijf vraagt een vaas 1 uur en een schaal 2 uur, en er zijn 40 uren. In de oven is er plaats voor 25 stuks, en er zijn hoogstens 22 schalen te verkopen. Het beste plan is 10 vazen en 15 schalen, voor 1225 euro winst.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel euro is een extra uur aan de draaischijf waard?
+      antwoord: |-
+        met $x + 2y = T$ en $x + y = 25$: $y = T - 25$, $x = 50 - T$ en $W = 15T + 625$: 15 euro
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 30.625
+          uitleg: |-
+            Je deelde de winst door de uren: dat is een gemiddelde. De schaduwprijs zegt wat één uur meer oplevert.
+        - antwoord: 27.5
+          uitleg: |-
+            De oven zit vol: voor elke schaal meer is er een vaas minder. Dat kost 40 euro winst en geeft 1 uur terug.
+    - opgave: |-
+        Tot hoeveel uur per week geldt die schaduwprijs?
+      antwoord: |-
+        $y = T - 25 \leqslant 22$, dus tot $T = 47$ uur
+      nakijken: {getal: 47}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Dat is hoeveel uur er bij mag. De vraag is het totaal per week.
+        - antwoord: 50
+          uitleg: |-
+            Bij 50 uur is $x = 0$, maar dan is $y = 25$: er zijn hoogstens 22 schalen te verkopen.
+    - opgave: |-
+        Een jobstudent wil tot 10 uur per week aan de draaischijf werken, voor 13 euro per uur. Hoeveel uur neem je hem best in dienst?
+      antwoord: |-
+        een uur brengt 15 euro op en kost er 13, maar alleen tot 47 uur: $47 - 40 = 7$ uur
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Na 7 uur zijn er 22 schalen, en meer raken niet verkocht: de laatste 3 uren brengen niets meer op.
+        - antwoord: 0
+          uitleg: |-
+            Een extra uur brengt 15 euro op, meer dan het loon van 13 euro.
+        - antwoord: 47
+          uitleg: |-
+            Dat is het totaal aantal uren. De student doet alleen wat er boven 40 uur bij komt.
+    - opgave: |-
+        Hoeveel euro houdt het atelier dan per week extra over, na het loon van de student?
+      antwoord: |-
+        $7 \cdot (15 - 13) = 14$ euro
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 105
+          uitleg: |-
+            Trek het loon nog af: $7 \cdot 13 = 91$ euro.
+        - antwoord: 20
+          uitleg: |-
+            De schaduwprijs geldt maar voor 7 extra uren, niet voor 10.
+    - opgave: |-
+        Waar of niet waar: een extra plaats in de oven huren voor 20 euro per week loont.
+      antwoord: |-
+        waar: met $x + 2y = 40$ en $x + y = n$ is $y = 40 - n$, $x = 2n - 40$ en $W = 25n + 600$, dus een plaats is 25 euro waard
+      nakijken: {waar: true}
 
 - id: b3-rapport
   soort: bundel
@@ -408,6 +802,260 @@
         $25 \cdot 0{,}30 + 2 \cdot 2 + 0 \cdot 0{,}05 = 11{,}5$ euro
       nakijken: {getal: 11.5, eenheid: euro}
 
+- id: b3-gaten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rapport lezen
+  sectie: 3
+  tags: [gevoeligheidsrapport, schaduwprijs, speling, drie onbekenden, context]
+  figuur:
+    code: |-
+      {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{grijs}\begin{tabular}{|l|c|c|c|}\hline
+         & \textbf{karton} & \textbf{drukken} & \textbf{inpakken} \\ \hline
+        eenheid & kg & min & min \\ \hline
+        gebruikt & 150 & 1380 & $r$ \\ \hline
+        voorraad & 150 & 2280 & 2520 \\ \hline
+        schaduwprijs & 5 & $p$ & 0,50 \\ \hline
+        geldig van & 84 & $q$ & 1750 \\ \hline
+        geldig tot & 216 & onbeperkt & 3620 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een uitgever maakt dobbelspellen, bordspellen en puzzels. Het beste plan is 180 bordspellen en 140 puzzels, en geen dobbelspellen, voor 2010 euro winst. In het gevoeligheidsrapport zijn drie getallen onleesbaar: $p$, $q$ en $r$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $p$ en $r$. Online geef je ze in die volgorde.
+      antwoord: |-
+        bij het drukken is er speling, dus $p = 0$; de schaduwprijs van het inpakken is niet 0, dus die voorwaarde is bindend: $r = 2520$
+      nakijken: {getallen: [0, 2520]}
+      fouten:
+        - antwoord: [900, 2520]
+          uitleg: |-
+            900 is de speling. Een voorwaarde met speling heeft schaduwprijs 0.
+    - opgave: |-
+        Bepaal $q$, de ondergrens van het geldigheidsbereik van het drukken.
+      antwoord: |-
+        de schaduwprijs blijft 0 zolang de speling niet negatief wordt: $q = 1380$
+      nakijken: {getal: 1380}
+      fouten:
+        - antwoord: 900
+          uitleg: |-
+            Dat is de speling: zoveel mag eraf. Het geldigheidsbereik begint bij $2280 - 900$.
+        - antwoord: 0
+          uitleg: |-
+            Onder 1380 minuten kan het plan niet meer gedrukt worden: dan verandert het optimum.
+    - opgave: |-
+        Er komt 40 kg karton bij. Wat wordt de grootste winst?
+      antwoord: |-
+        $190 \leqslant 216$, dus $2010 + 40 \cdot 5 = 2210$ euro
+      nakijken: {getal: 2210}
+      fouten:
+        - antwoord: 200
+          uitleg: |-
+            Dat is hoeveel de winst stijgt. De vraag is de nieuwe winst.
+        - antwoord: 2015
+          uitleg: |-
+            5 euro is de waarde van één kg extra. Er komen er 40 bij.
+    - opgave: |-
+        Een dobbelspel vraagt 0,4 kg karton, 1 minuut drukken en 3 minuten inpakken. Boven welke winst per dobbelspel komt het in het plan?
+      antwoord: |-
+        boven $0{,}4 \cdot 5 + 1 \cdot 0 + 3 \cdot 0{,}50 = 3{,}50$ euro
+      nakijken: {getal: 3.5}
+      fouten:
+        - antwoord: 5.5
+          uitleg: |-
+            Je telde de schaduwprijzen op. Vermenigvuldig elke schaduwprijs met wat een dobbelspel verbruikt.
+        - antwoord: 2
+          uitleg: |-
+            Dat is alleen het karton. Tel het inpakken erbij.
+
+- id: b3-potgrond
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rapport lezen
+  sectie: 3
+  tags: [gevoeligheidsrapport, schaduwprijs, minimum, drie onbekenden, context]
+  figuur:
+    code: |-
+      {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{grijs}\begin{tabular}{|l|c|c|c|}\hline
+         & \textbf{volume} & \textbf{voeding} & \textbf{water} \\ \hline
+        eenheid & liter & eenheid & liter \\ \hline
+        mengsel & 1000 & 1500 & 3000 \\ \hline
+        minstens & 1000 & 1500 & 2250 \\ \hline
+        schaduwprijs & 0,06 & 0,03 & 0 \\ \hline
+        geldig van & 750 & 1000 & 0 \\ \hline
+        geldig tot & 1500 & 3000 & 3000 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een tuincentrum mengt potgrond uit compost, kokosvezel en boomschors, zo goedkoop mogelijk. Er is minstens 1000 liter nodig, met minstens 1500 eenheden voeding en een wateropname van minstens 2250 liter. Het goedkoopste mengsel kost 105 euro. De tabel is het gevoeligheidsrapport, met de schaduwprijzen in euro per eenheid.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De planten hebben 2000 eenheden voeding nodig in plaats van 1500. Wat kost het goedkoopste mengsel dan?
+      antwoord: |-
+        2000 ligt in het geldigheidsbereik: $105 + 500 \cdot 0{,}03 = 120$ euro
+      nakijken: {getal: 120}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            Een strengere eis maakt het mengsel duurder, niet goedkoper.
+        - antwoord: 15
+          uitleg: |-
+            Dat is hoeveel de kost stijgt. De vraag is de nieuwe kost.
+    - opgave: |-
+        Je hebt maar 900 liter nodig, met dezelfde eisen voor voeding en water. Hoeveel euro bespaar je?
+      antwoord: |-
+        $100 \cdot 0{,}06 = 6$ euro
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 99
+          uitleg: |-
+            Dat is de nieuwe kost. De vraag is hoeveel je bespaart.
+        - antwoord: 10.5
+          uitleg: |-
+            Je rekende met de gemiddelde kost per liter, $\tfrac{105}{1000}$. De schaduwprijs zegt wat een liter minder bespaart.
+    - opgave: |-
+        Waar of niet waar: moet het mengsel minstens 2800 liter water opnemen, dan wordt het duurder.
+      antwoord: |-
+        niet waar: het mengsel neemt al 3000 liter op, dus de voorwaarde blijft voldaan en de schaduwprijs is 0
+      nakijken: {waar: false}
+    - opgave: |-
+        Een nieuwe grondstof, houtvezel, bevat 2 eenheden voeding per liter en neemt 5 liter water per liter op. Onder welke prijs per liter komt ze in het goedkoopste mengsel? Antwoord in euro.
+      antwoord: |-
+        een liter houtvezel is $1 \cdot 0{,}06 + 2 \cdot 0{,}03 + 5 \cdot 0 = 0{,}12$ euro waard: onder $0{,}12$ euro per liter
+      nakijken: {getal: 0.12}
+      fouten:
+        - antwoord: 0.06
+          uitleg: |-
+            Reken ook mee dat een liter houtvezel 1 liter volume en 2 eenheden voeding geeft: beide hebben een schaduwprijs.
+        - antwoord: 0.09
+          uitleg: |-
+            Een liter geeft 2 eenheden voeding: tel de schaduwprijs van de voeding twee keer.
+
+- id: b3-genoeg
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rapport lezen
+  tags: [gevoeligheidsrapport, geldigheidsbereik, optimaliteitsbereik, context, meerkeuze]
+  figuur:
+    code: |-
+      {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{grijs}\begin{tabular}{|l|c|c|c|}\hline
+         & \textbf{nu} & \textbf{schaduwprijs} & \textbf{bereik} \\ \hline
+        tijd (min) & 300 & 0,40 & 240 tot 450 \\ \hline
+        batterij (km) & 90 & 0,50 & 60 tot 102 \\ \hline
+        pakje (euro) & 5 &  & 3 tot 6 \\ \hline
+        maaltijd (euro) & 6 &  & 5 tot 10 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een fietskoerier verdient per avond het meest met 15 pakjes en 15 maaltijden: 165 euro. Bindend zijn zijn tijd en het aantal km dat zijn batterij aankan. Je krijgt alleen de tabel uit het gevoeligheidsrapport, niet de voorwaarden zelf. Kun je de vraag met zekerheid beantwoorden?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel verdient hij als hij 360 minuten werkt?
+      antwoord: |-
+        (A): 360 ligt tussen 240 en 450, dus $165 + 60 \cdot 0{,}40 = 189$ euro
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ja, uit het rapport
+            - |-
+              nee, je moet opnieuw oplossen
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            360 ligt in het geldigheidsbereik van de tijd: de schaduwprijs 0,40 geldt nog.
+      sectie: 2
+    - opgave: |-
+        Hoeveel pakjes en hoeveel maaltijden brengt hij het best rond als hij 360 minuten werkt?
+      antwoord: |-
+        (B): het optimale hoekpunt schuift mee met de tijd. De schaduwprijs geeft alleen de nieuwe opbrengst, niet het nieuwe plan
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ja, uit het rapport
+            - |-
+              nee, je moet opnieuw oplossen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het optimum blijft op dezelfde twee grensrechten, maar het punt schuift. Waarheen, hangt af van de voorwaarden, en die ken je niet.
+      sectie: 2
+    - opgave: |-
+        Hoeveel verdient hij met een batterij voor 120 km?
+      antwoord: |-
+        (B): 120 ligt boven 102, dus buiten het geldigheidsbereik. Hij verdient meer dan 165 euro, maar hoeveel meer weet je niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ja, uit het rapport
+            - |-
+              nee, je moet opnieuw oplossen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $165 + 30 \cdot 0{,}50$ mag niet: de schaduwprijs geldt maar tot 102 km.
+      sectie: 2
+    - opgave: |-
+        Wat is het beste plan als een pakje 5,50 euro opbrengt?
+      antwoord: |-
+        (A): 5,50 ligt tussen 3 en 6, dus het plan blijft 15 pakjes en 15 maaltijden
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ja, uit het rapport
+            - |-
+              nee, je moet opnieuw oplossen
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            5,50 ligt in het optimaliteitsbereik: het plan verandert niet.
+      sectie: 1
+    - opgave: |-
+        Hoeveel verdient hij als een pakje 7 euro opbrengt?
+      antwoord: |-
+        (B): 7 ligt boven 6, dus het optimum ligt in een ander hoekpunt, en dat staat niet in het rapport
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ja, uit het rapport
+            - |-
+              nee, je moet opnieuw oplossen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            7 ligt buiten het optimaliteitsbereik: 15 pakjes en 15 maaltijden is niet meer het beste plan.
+      sectie: 1
+    - opgave: |-
+        Hoeveel verdient hij als een pakje en een maaltijd allebei 20\,\% meer opbrengen?
+      antwoord: |-
+        (A): de niveaulijnen blijven dezelfde rechten, dus het plan blijft, en hij verdient $1{,}2 \cdot 165 = 198$ euro
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ja, uit het rapport
+            - |-
+              nee, je moet opnieuw oplossen
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Alle coëfficiënten worden met hetzelfde getal vermenigvuldigd: de niveaulijnen en het plan blijven dezelfde.
+      sectie: 1
+
 - id: b3-model
   soort: bundel
   niveau: 2
@@ -438,6 +1086,110 @@
       antwoord: |-
         waar: cacao 7200, suiker 4500 en werk 1750; de winst is wel lager, 830 euro
       nakijken: {waar: true}
+
+- id: b3-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Meer onbekenden
+  sectie: 3
+  tags: [drie onbekenden, model opstellen, meerkeuze, eenheden, context]
+  figuur:
+    code: |-
+      {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{grijs}\begin{tabular}{|l|c|c|c|c|}\hline
+         & \textbf{vlag} & \textbf{zonnezeil} & \textbf{tent} & \textbf{voorraad} \\ \hline
+        doek (m²) & 2 & 12 & 20 & 900 \\ \hline
+        touw (m) & 3 & 16 & 25 & 1000 \\ \hline
+        stikken (min) & 20 & 90 & 240 & 75 uur \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een zeilmakerij maakt $x$ vlaggen, $y$ zonnezeilen en $z$ tenten. De tabel geeft wat één stuk vraagt, en de voorraad.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke voorwaarde hoort bij het doek?
+      antwoord: |-
+        (B): per product het doek voor één stuk maal het aantal
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $2x + 3y + 20z \leqslant 900$
+            - |-
+              $2x + 12y + 20z \leqslant 900$
+            - |-
+              $2x + 12y + 20z \geqslant 900$
+            - |-
+              $x + y + z \leqslant 900$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de kolom van de vlag. Een voorwaarde komt uit een rij van de tabel.
+        - antwoord: 2
+          uitleg: |-
+            De voorraad is een bovengrens: je gebruikt hoogstens 900 m² doek.
+        - antwoord: 3
+          uitleg: |-
+            Dat telt stuks, geen m² doek.
+    - opgave: |-
+        Welke voorwaarde hoort bij de stiktijd?
+      antwoord: |-
+        (C): 75 uur is $75 \cdot 60 = 4500$ minuten
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $20x + 90y + 240z \leqslant 75$
+            - |-
+              $20x + 90y + 240z \leqslant 1{,}25$
+            - |-
+              $20x + 90y + 240z \leqslant 4500$
+            - |-
+              $20x + 90y + 240z \geqslant 4500$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Links staan minuten, rechts uren: zet alles in dezelfde eenheid.
+        - antwoord: 1
+          uitleg: |-
+            Van uren naar minuten vermenigvuldig je met 60, je deelt niet.
+        - antwoord: 3
+          uitleg: |-
+            De beschikbare tijd is een bovengrens.
+    - opgave: |-
+        Er moeten minstens dubbel zoveel vlaggen als tenten gemaakt worden. Welke voorwaarde is dat?
+      antwoord: |-
+        (A): bij 10 tenten horen minstens 20 vlaggen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $x \geqslant 2z$
+            - |-
+              $2x \geqslant z$
+            - |-
+              $x \leqslant 2z$
+            - |-
+              $x \geqslant z + 2$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Test met 10 tenten: $2x \geqslant 10$ laat 5 vlaggen toe, en dat is te weinig.
+        - antwoord: 3
+          uitleg: |-
+            Dat is \emph{2 meer dan}, niet \emph{dubbel zoveel als}.
+    - opgave: |-
+        Hoeveel meter touw blijft er over bij 60 vlaggen, 20 zonnezeilen en 5 tenten?
+      antwoord: |-
+        gebruikt: $180 + 320 + 125 = 625$ m; er blijft $1000 - 625 = 375$ m over
+      nakijken: {getal: 375}
+      fouten:
+        - antwoord: 625
+          uitleg: |-
+            Dat is het touw dat gebruikt wordt. De speling is de voorraad min het gebruik.
 
 - id: b3-rekenblad
   soort: bundel
@@ -515,6 +1267,189 @@
             - |-
               \texttt{B2:D2}
 
+- id: b3-kopie
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Met een rekenblad
+  sectie: 3
+  tags: [rekenblad, celverwijzing, fout zoeken, context]
+  figuur:
+    code: |-
+      {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\arrayrulecolor{grijs}\begin{tabular}{|c|l|c|c|c|c|c|}\hline
+         & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\ \hline
+        1 &  & tafel & staand & hang & gebruikt & voorraad \\ \hline
+        2 & aantal & \cellcolor{accent!15}10 & \cellcolor{accent!15}5 & \cellcolor{accent!15}8 &  &  \\ \hline
+        3 & winst & 18 & 40 & 25 &  &  \\ \hline
+        4 & werk & 30 & 60 & 40 &  & 900 \\ \hline
+        5 & snoer & 2 & 3 & 4 &  & 80 \\ \hline
+        6 & fitting & 1 & 1 & 3 &  & 40 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een lampenatelier zet zijn model in een rekenblad (zie de tabel). In E4 staat de formule \texttt{=SOMPRODUCT(B\$2:D\$2;B4:D4)}. Je kopieert ze naar E5 en E6.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke formule komt er in E6?
+      antwoord: |-
+        (B): de rij met de aantallen staat vast door de dollartekens, de andere rij schuift mee
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{=SOMPRODUCT(B\$2:D\$2;B4:D4)}
+            - |-
+              \texttt{=SOMPRODUCT(B\$2:D\$2;B6:D6)}
+            - |-
+              \texttt{=SOMPRODUCT(B\$4:D\$4;B6:D6)}
+            - |-
+              \texttt{=SOMPRODUCT(B\$2:D\$2;B5:D5)}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Zonder dollarteken schuift een verwijzing mee: twee rijen lager wordt B4:D4 de rij B6:D6.
+        - antwoord: 2
+          uitleg: |-
+            Het dollarteken houdt rij 2 vast: die verwijzing schuift niet mee.
+        - antwoord: 3
+          uitleg: |-
+            E6 staat twee rijen onder E4, niet één.
+    - opgave: |-
+        Welk getal toont E5?
+      antwoord: |-
+        $10 \cdot 2 + 5 \cdot 3 + 8 \cdot 4 = 67$ m snoer
+      nakijken: {getal: 67}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Je telde de rij van het snoer op. Vermenigvuldig elk getal eerst met het aantal lampen.
+    - opgave: |-
+        Een leerling vergeet de dollartekens in E4 en kopieert \texttt{=SOMPRODUCT(B2:D2;B4:D4)} naar E5. Welk fout getal toont E5 dan?
+      antwoord: |-
+        de formule wordt \texttt{=SOMPRODUCT(B3:D3;B5:D5)}, winst maal snoer: $18 \cdot 2 + 40 \cdot 3 + 25 \cdot 4 = 256$
+      nakijken: {getal: 256}
+      fouten:
+        - antwoord: 67
+          uitleg: |-
+            Dat is het juiste aantal meter snoer. Zonder dollartekens schuift ook rij 2 mee, naar rij 3.
+        - antwoord: 920
+          uitleg: |-
+            Dat is E4, het werk. In E5 schuiven beide rijen één naar onder.
+    - opgave: |-
+        Waar of niet waar: het plan in rij 2 voldoet aan de drie voorwaarden.
+      antwoord: |-
+        niet waar: het werk is $300 + 300 + 320 = 920 > 900$ minuten (snoer $67 \leqslant 80$ en fittingen $39 \leqslant 40$ kloppen wel)
+      nakijken: {waar: false}
+
+- id: b3-melding
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Met een rekenblad
+  sectie: 3
+  tags: [oplosser, leeg, onbegrensd, drie onbekenden, meerkeuze]
+  opgave: |-
+    Je laat een oplosser het maximum van $Z$ zoeken, met $x, y, z \geqslant 0$ en de gegeven voorwaarden. Wat is de uitkomst?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $Z = x + 2y + z$ onder $x + y \leqslant 10$ en $y \leqslant 4$
+      antwoord: |-
+        (D): $z$ staat in geen enkele voorwaarde, dus $z$ mag onbeperkt stijgen, en $Z$ stijgt mee. Kijk dan na of je een voorwaarde vergat
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              één optimaal punt
+            - |-
+              meer dan één optimaal punt
+            - |-
+              geen toegestane oplossing
+            - |-
+              $Z$ blijft stijgen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Kijk naar $z$: welke voorwaarde houdt $z$ tegen?
+    - opgave: |-
+        $Z = x + y + z$ onder $x + y + z \leqslant 6$, $x \geqslant 4$ en $y \geqslant 3$
+      antwoord: |-
+        (C): $x + y + z \geqslant 4 + 3 = 7 > 6$, het gebied is leeg
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              één optimaal punt
+            - |-
+              meer dan één optimaal punt
+            - |-
+              geen toegestane oplossing
+            - |-
+              $Z$ blijft stijgen
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Tel de twee ondergrenzen op: $x + y \geqslant 7$. Kan dat met $x + y + z \leqslant 6$?
+    - opgave: |-
+        $Z = 2x + 3y + z$ onder $x + y + z \leqslant 8$
+      antwoord: |-
+        (A): alles naar $y$, dus $(0, 8, 0)$ met $Z = 24$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              één optimaal punt
+            - |-
+              meer dan één optimaal punt
+            - |-
+              geen toegestane oplossing
+            - |-
+              $Z$ blijft stijgen
+    - opgave: |-
+        $Z = 5x + 5y + 2z$ onder $x + y + z \leqslant 8$
+      antwoord: |-
+        (B): $Z = 40$ in $(8, 0, 0)$, in $(0, 8, 0)$ en in elk punt van het lijnstuk ertussen. De oplosser toont er maar één
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              één optimaal punt
+            - |-
+              meer dan één optimaal punt
+            - |-
+              geen toegestane oplossing
+            - |-
+              $Z$ blijft stijgen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $x$ en $y$ hebben dezelfde coëfficiënt in $Z$ en in de voorwaarde: vergelijk $(8, 0, 0)$ en $(0, 8, 0)$.
+    - opgave: |-
+        $Z = 3x - y + z$ onder $x \leqslant 5$ en $z \leqslant 4$
+      antwoord: |-
+        (A): $y$ mag onbeperkt stijgen, maar dat maakt $Z$ kleiner. Het optimum is $(5, 0, 4)$ met $Z = 19$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              één optimaal punt
+            - |-
+              meer dan één optimaal punt
+            - |-
+              geen toegestane oplossing
+            - |-
+              $Z$ blijft stijgen
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Het gebied is onbegrensd in de richting van $y$, maar een grotere $y$ maakt $Z$ kleiner.
+
 - id: b3-ruimte
   soort: bundel
   niveau: 2
@@ -542,6 +1477,108 @@
       antwoord: |-
         maximum $26$ in $(6, 4, 0)$
       nakijken: {getal: 26}
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [altijd soms nooit, schaduwprijs, redeneren, meerkeuze]
+  opgave: |-
+    Neem een maximumprobleem met twee onbekenden $x, y \geqslant 0$ en voorwaarden van de vorm $ax + by \leqslant c$, met een begrensd gebied. $Z$ is maximaal in het hoekpunt $P$. Geldt de zin altijd, soms of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het rechterlid van een voorwaarde daalt een beetje. Het maximum van $Z$ stijgt.
+      antwoord: |-
+        (C): het nieuwe gebied is een deel van het oude, dus $Z$ kan er nergens groter zijn dan het oude maximum
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het nieuwe gebied is een deel van het oude: elk punt ervan was al toegestaan.
+      sectie: 2
+    - opgave: |-
+        Een coëfficiënt van $Z$ verandert binnen zijn optimaliteitsbereik. De maximale waarde van $Z$ verandert.
+      antwoord: |-
+        (B): wel in $P(4, 5)$, niet als de coëfficiënt hoort bij een onbekende die in $P$ gelijk is aan 0
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Denk aan een optimum zoals $(12, 0)$, waar de coëfficiënt van $y$ verandert.
+      sectie: 1
+    - opgave: |-
+        Een voorwaarde die in $P$ speling heeft, valt weg. $P$ blijft optimaal.
+      antwoord: |-
+        (A): de bindende voorwaarden in $P$ blijven, en in de hoek die ze vormen is $Z$ nergens groter dan in $P$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Kijk naar het bewijs van de buurhoekpunten: alleen de bindende voorwaarden in $P$ tellen.
+      sectie: 1
+    - opgave: |-
+        $Z$ is in een buurhoekpunt $A$ even groot als in $P$. Dan is elk punt van $[PA]$ optimaal.
+      antwoord: |-
+        (A): op een lijnstuk tussen twee punten met dezelfde $Z$ is $Z$ constant
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      sectie: 1
+    - opgave: |-
+        Twee middelen zijn op. Je koopt best het middel met de grootste schaduwprijs bij.
+      antwoord: |-
+        (B): dat hangt af van wat het middel kost. Schaduwprijs 8 en aankoop 7 levert 1 op, schaduwprijs 5 en aankoop 2 levert 3 op
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De schaduwprijs zegt wat een eenheid opbrengt, niet wat ze kost.
+      sectie: 2
 
 - id: b3-wnw
   soort: bundel
@@ -632,6 +1669,60 @@
               nee
       sectie: 3
 
+- id: b3-stap
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Zoek de fout
+  sectie: 2
+  tags: [fout zoeken, redeneren, geldigheidsbereik, schaduwprijs]
+  opgave: |-
+    Maximaliseer $Z = 2x + 5y$ onder $x, y \geqslant 0$, $x + y \leqslant 9$, $x + 4y \leqslant 21$ en $y \leqslant 6$. Twee leerlingen maken een redenering in vier stappen, met elk één foute stap (de besluiten erna kloppen dan ook niet).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Anna wil $x + 4y \leqslant 33$. \textit{(1) Het optimum is $(5, 4)$, met $Z = 30$. (2) Met $x + 4y = b$ en $x + y = 9$ is $Z = b + 9$, dus de schaduwprijs is 1. (3) Uit $y = \tfrac{b - 9}{3} \geqslant 0$ en $x = \tfrac{36 - b}{3} \geqslant 0$ volgt $9 \leqslant b \leqslant 36$. (4) Dus bij $b = 33$ is het maximum 42.} Wat is de eerste foute stap?
+      antwoord: |-
+        stap 3: ook $y \leqslant 6$ moet gelden, dus $b \leqslant 27$. Het geldigheidsbereik is $9 \leqslant b \leqslant 27$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Stap 4 volgt juist uit stap 3. Kijk of Anna in stap 3 alle voorwaarden gebruikte.
+        - antwoord: 2
+          uitleg: |-
+            $Z = 2 \cdot \tfrac{36 - b}{3} + 5 \cdot \tfrac{b - 9}{3} = b + 9$: stap 2 klopt.
+    - opgave: |-
+        Wat is het maximum van $Z$ dan wel, met $x + 4y \leqslant 33$?
+      antwoord: |-
+        nu zijn $x + y \leqslant 9$ en $y \leqslant 6$ bindend: $(3, 6)$, met $Z = 36$
+      nakijken: {getal: 36}
+      fouten:
+        - antwoord: 42
+          uitleg: |-
+            Bij $b = 33$ zou $y = 8$ zijn, maar $y \leqslant 6$.
+    - opgave: |-
+        Bilal wil $y \leqslant 3$ in plaats van $y \leqslant 6$, met $x + 4y \leqslant 21$. \textit{(1) In $(5, 4)$ heeft $y \leqslant 6$ speling 2. (2) Haar schaduwprijs is dus 0. (3) Daalt het rechterlid van 6 naar 4, dan blijft het maximum 30. (4) Daalt het naar 3, dan blijft het maximum ook 30, want de schaduwprijs is 0.} Wat is de foute stap?
+      antwoord: |-
+        stap 4: de speling is maar 2, dus de schaduwprijs 0 geldt alleen zolang het rechterlid minstens 4 is
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Bij $y \leqslant 4$ is $(5, 4)$ nog toegestaan: stap 3 klopt.
+    - opgave: |-
+        Wat is het maximum van $Z$ dan wel, met $y \leqslant 3$?
+      antwoord: |-
+        $x + y = 9$ en $y = 3$: $(6, 3)$, met $Z = 12 + 15 = 27$ (en $x + 4y = 18 \leqslant 21$)
+      nakijken: {getal: 27}
+      fouten:
+        - antwoord: 30
+          uitleg: |-
+            $(5, 4)$ is niet meer toegestaan, want $4 > 3$.
+        - antwoord: 33
+          uitleg: |-
+            In $(9, 3)$ is $x + y = 12 > 9$.
+
 - id: b3-brouwerij
   soort: bundel
   niveau: 2
@@ -693,6 +1784,109 @@
       antwoord: |-
         waar: de verhouding $\tfrac cd$ verandert niet
       nakijken: {waar: true}
+
+- id: b3-som
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  sectie: 2
+  tags: [schaduwprijs, bewijs, redeneren]
+  opgave: |-
+    Maximaliseer $Z = 4x + 7y$ onder $x, y \geqslant 0$, $2x + y \leqslant 14$ en $x + 3y \leqslant 17$. Het optimum is $(5, 4)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de schaduwprijzen $s_1$ van $2x + y \leqslant 14$ en $s_2$ van $x + 3y \leqslant 17$. Online geef je ze in die volgorde.
+      antwoord: |-
+        met $2x + y = b$ en $x + 3y = 17$ is $Z = b + 34$, dus $s_1 = 1$; met $2x + y = 14$ en $x + 3y = c$ is $Z = 2c + 14$, dus $s_2 = 2$
+      nakijken: {getallen: [1, 2]}
+      fouten:
+        - antwoord: [2, 1]
+          uitleg: |-
+            De twee getallen kloppen, maar in de verkeerde volgorde.
+    - opgave: |-
+        Bereken $14s_1 + 17s_2$ en $Z(5, 4)$. Wat merk je? Online geef je de eerste uitkomst.
+      antwoord: |-
+        $14 \cdot 1 + 17 \cdot 2 = 48$, en ook $Z(5, 4) = 20 + 28 = 48$
+      nakijken: {getal: 48}
+      fouten:
+        - antwoord: 45
+          uitleg: |-
+            Je verwisselde de schaduwprijzen: $s_1$ hoort bij 14, $s_2$ bij 17.
+    - opgave: |-
+        Bewijs dat dat geen toeval is: zijn $a_1x + b_1y \leqslant c_1$ en $a_2x + b_2y \leqslant c_2$ bindend in het optimum, met niet-evenwijdige grensrechten en schaduwprijzen $s_1$ en $s_2$, dan is het maximum van $Z = px + qy$ gelijk aan $s_1c_1 + s_2c_2$.
+      antwoord: |-
+        $(a_1, b_1)$ en $(a_2, b_2)$ zijn niet evenwijdig, dus er zijn getallen $t_1$ en $t_2$ met $(p, q) = t_1(a_1, b_1) + t_2(a_2, b_2)$. Dan is $Z = t_1(a_1x + b_1y) + t_2(a_2x + b_2y)$ voor alle $x$ en $y$. In het optimum zijn beide bindend: $Z = t_1c_1 + t_2c_2$. Stijgt $c_1$ met 1, dan stijgt dat met $t_1$, dus $t_1 = s_1$. Net zo is $t_2 = s_2$
+    - opgave: |-
+        De eigenschap geldt ook met meer onbekenden. Een rapport geeft een winst van 1500 euro en twee bindende voorwaarden: 200 uur werk, met schaduwprijs 6 euro per uur, en 60 kg grondstof. Alle andere schaduwprijzen zijn 0. Wat is de schaduwprijs van de grondstof, in euro per kg?
+      antwoord: |-
+        $1500 = 200 \cdot 6 + 60s$, dus $s = 5$ euro per kg
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Je deelde de hele winst door 60 kg, maar 1200 euro komt van het werk.
+
+- id: b3-terug
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Schaduwprijs
+  tags: [schaduwprijs, optimaliteitsbereik, parameter, terugredeneren]
+  opgave: |-
+    Van het maximum van $Z = px + qy$ onder $x, y \geqslant 0$, $2x + y \leqslant 16$ en $x + 3y \leqslant 18$ ken je alleen het optimum $(6, 4)$ en de schaduwprijzen: 3 voor $2x + y \leqslant 16$ en 1 voor $x + 3y \leqslant 18$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $p$ en $q$. Hint: hoe verschuift $(6, 4)$ als een van de rechterleden met 5 stijgt?
+      antwoord: |-
+        $2x + y = 21$ en $x + 3y = 18$ geven $(9, 3)$: $3p - q = 5 \cdot 3 = 15$. $2x + y = 16$ en $x + 3y = 23$ geven $(5, 6)$: $-p + 2q = 5 \cdot 1 = 5$. Dus $p = 7$ en $q = 6$
+      nakijken: {getallen: [7, 6]}
+      fouten:
+        - antwoord: [6, 7]
+          uitleg: |-
+            De twee getallen kloppen, maar in de verkeerde volgorde: $p$ hoort bij $x$.
+        - antwoord: [1.4, 1.2]
+          uitleg: |-
+            Het rechterlid stijgt met 5, dus $Z$ stijgt met 5 keer de schaduwprijs.
+      sectie: 2
+    - opgave: |-
+        Wat is het maximum van $Z$?
+      antwoord: |-
+        $7 \cdot 6 + 6 \cdot 4 = 66$
+      nakijken: {getal: 66}
+      fouten:
+        - antwoord: 64
+          uitleg: |-
+            Je verwisselde $p$ en $q$: $Z = 7x + 6y$.
+      sectie: 2
+    - opgave: |-
+        Neem nu $Z = px + 6y$. Voor welke $p$ is $(6, 4)$ optimaal, maar is de schaduwprijs van $2x + y \leqslant 16$ gelijk aan 0?
+      antwoord: |-
+        als $2x + y$ stijgt, schuift het optimum langs $x + 3y = 18$. $Z$ verandert dan niet als die zijde een niveaulijn is: $\tfrac p6 = \tfrac13$, dus $p = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dan is de niveaulijn evenwijdig met $2x + y = 16$, en is de andere schaduwprijs 0.
+        - antwoord: 18
+          uitleg: |-
+            Dan is de rico van de niveaulijn $-3$ in plaats van $-\tfrac13$.
+      sectie: 2
+    - opgave: |-
+        Wat is het optimaliteitsbereik van $p$ in $Z = px + 6y$? Leg uit wat er aan de grenzen gebeurt met de schaduwprijzen. Online geef je de ondergrens en de bovengrens.
+      antwoord: |-
+        $-2 \leqslant -\tfrac p6 \leqslant -\tfrac13$, dus $2 \leqslant p \leqslant 12$. Aan elke grens is een van de twee schaduwprijzen 0: bij $p = 2$ die van $2x + y \leqslant 16$, bij $p = 12$ die van $x + 3y \leqslant 18$
+      nakijken: {getallen: [2, 12]}
+      fouten:
+        - antwoord: [12, 2]
+          uitleg: |-
+            De twee getallen kloppen, maar geef eerst de ondergrens.
+        - antwoord: [3, 18]
+          uitleg: |-
+            De rico van $px + 6y = k$ is $-\tfrac p6$, niet $-\tfrac 6p$.
+      sectie: 1
 
 - id: b3-sprong
   soort: bundel
