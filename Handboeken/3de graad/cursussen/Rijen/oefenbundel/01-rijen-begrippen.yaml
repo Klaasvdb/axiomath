@@ -92,6 +92,69 @@
       antwoord: |-
         week $n + 1$; $u_{n+1}$
 
+- id: b1-huizen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Termen en volgnummers
+  sectie: 1
+  tags: [rij, term, volgnummer, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize]
+        \foreach \t [count=\i] in {12,14,16,20,22,28,30,34}{
+          \draw[accent,fill=accent!12] (\i-.92,0) rectangle (\i-.08,.72);
+          \draw[accent,fill=accent!35] (\i-1,.72) -- (\i-.5,1.15) -- (\i,.72) -- cycle;
+          \node at (\i-.5,.36) {\t};}
+        \draw[grijs] (-.1,0) -- (8.1,0);
+      \end{tikzpicture}
+  opgave: |-
+    Aan de even kant van een straat staan acht huizen. Sommige nummers ontbreken. $u_n$ is het huisnummer van het $n$-de huis, van links naar rechts.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $u_5 + 1$ en $u_{5+1}$, in die volgorde.
+      antwoord: |-
+        $23$ en $28$
+      nakijken: {getallen: [23, 28]}
+      fouten:
+        - antwoord: [23, 23]
+          uitleg: |-
+            Bij $u_{5+1}$ verandert het volgnummer: je zoekt het huisnummer van het zesde huis.
+    - opgave: |-
+        Een postbode staat voor huisnummer 30. Welk volgnummer hoort daarbij?
+      antwoord: |-
+        $n = 7$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Zo tel je ook de even nummers 18, 24 en 26 mee, maar die huizen zijn er niet.
+    - opgave: |-
+        Voor welk volgnummer is $u_{n+1} = u_n + 6$?
+      antwoord: |-
+        $n = 5$: na $u_5 = 22$ komt $u_6 = 28$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is het volgnummer $n + 1$ van de grootste van de twee termen.
+        - antwoord: 22
+          uitleg: |-
+            Dat is de term $u_n$. Gevraagd is het volgnummer $n$.
+    - opgave: |-
+        Hoeveel huizen staan er tussen huisnummer 14 en huisnummer 30, zonder die twee mee te tellen?
+      antwoord: |-
+        $4$: de huizen met volgnummer 3 tot en met 6
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $7 - 2 = 5$ telt een van de twee huizen zelf nog mee.
+        - antwoord: 7
+          uitleg: |-
+            Er zijn 7 even getallen tussen 14 en 30, maar niet elk nummer heeft een huis.
+
 - id: b1-vier-e1
   soort: bundel
   niveau: 1
@@ -327,6 +390,77 @@
         $u_{50} = -1500$
       nakijken: {getal: -1500}
 
+- id: b1-programma
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Termen uit een recursief voorschrift
+  sectie: 3
+  tags: [rij, recursief voorschrift, meerkeuze]
+  opgave: |-
+    Een computer volgt dit stappenplan. $u_n$ is het $n$-de getal op het scherm.\\[.5ex]
+    \textbf{Stap 1.}~Toon het getal 7.\\
+    \textbf{Stap 2.}~Verdubbel het laatste getal op het scherm, trek daarna 5 af, en toon de uitkomst.\\
+    \textbf{Stap 3.}~Herhaal stap 2 tot er zes getallen op het scherm staan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel keer voert de computer stap 2 uit?
+      antwoord: |-
+        $5$ keer: het eerste getal komt van stap 1
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Het eerste getal komt van stap 1. Voor de andere vijf is telkens één keer stap 2 nodig.
+    - opgave: |-
+        Welk getal komt als laatste op het scherm?
+      antwoord: |-
+        $69$: de getallen zijn $7,\ 9,\ 13,\ 21,\ 37,\ 69$
+      nakijken: {getal: 69}
+      fouten:
+        - antwoord: 133
+          uitleg: |-
+            Dat is één stap te veel: de 7 van stap 1 is al het eerste getal.
+        - antwoord: 37
+          uitleg: |-
+            Dat is het vijfde getal. Er moeten er zes op het scherm staan.
+    - opgave: |-
+        Welk voorschrift past bij het stappenplan, met $u_1 = 7$?
+      antwoord: |-
+        (C) $u_n = 2u_{n-1} - 5$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $u_n = 2n + 5$
+            - |-
+              $u_n = 2(u_{n-1} - 5)$
+            - |-
+              $u_n = 2u_{n-1} - 5$
+            - |-
+              $u_{n-1} = 2u_n - 5$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt voor 7 en 9, maar het derde getal zou dan 11 zijn in plaats van 13.
+        - antwoord: 1
+          uitleg: |-
+            Hier trek je eerst 5 af, en vermenigvuldig je pas daarna.
+        - antwoord: 3
+          uitleg: |-
+            Hier staat de vorige term $u_{n-1}$ alleen. De nieuwe term is $u_n$.
+    - opgave: |-
+        Iemand wisselt de bewerkingen in stap 2: eerst 5 aftrekken, dan verdubbelen. Welk getal komt dan als laatste op het scherm?
+      antwoord: |-
+        $-86$: de getallen zijn $7,\ 4,\ {-2},\ {-14},\ {-38},\ {-86}$
+      nakijken: {getal: -86}
+      fouten:
+        - antwoord: 69
+          uitleg: |-
+            De volgorde maakt wel een verschil: het tweede getal is nu $2 \cdot (7 - 5) = 4$.
+
 - id: b1-ver2
   soort: bundel
   niveau: 2
@@ -351,6 +485,53 @@
         Controleer dat $u_n = 3 \cdot 2^n - 5$ dezelfde eerste zes termen geeft. Bereken daarmee $u_{12}$.
       antwoord: |-
         $1,\ 7,\ 19,\ 43,\ 91,\ 187$; $u_{12} = 12\,283$
+
+- id: b1-somregel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Termen uit een recursief voorschrift
+  sectie: 3
+  tags: [rij, recursief voorschrift, terugrekenen]
+  opgave: |-
+    Voor elke rij hieronder geldt $u_n = u_{n-1} + u_{n-2}$ voor $n \geqslant 3$. De begintermen verschillen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $u_2 = 3$ en $u_4 = 13$. Bereken $u_1$ en $u_3$, in die volgorde.
+      antwoord: |-
+        $u_1 = 7$ en $u_3 = 10$
+      nakijken: {getallen: [7, 10]}
+      fouten:
+        - antwoord: [-2, 8]
+          uitleg: |-
+            Je neemt aan dat er telkens evenveel bijkomt. Gebruik het voorschrift: $u_4 = u_3 + u_2$.
+    - opgave: |-
+        $u_6 = 37$ en $u_7 = 60$. Bereken $u_1$.
+      antwoord: |-
+        $u_1 = 4$: terug vind je $23,\ 14,\ 9,\ 5,\ 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is $u_2$: ga nog één stap terug.
+        - antwoord: 1
+          uitleg: |-
+            Dat is één stap te ver terug: $u_1 = u_3 - u_2 = 9 - 5$.
+    - opgave: |-
+        $u_1 = 5$ en $u_5 = 31$. Bereken $u_2$.
+      antwoord: |-
+        $u_2 = 7$: met $u_2 = x$ is $u_5 = 3x + 10$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 11.5
+          uitleg: |-
+            Je verdeelt het verschil in vier gelijke sprongen, maar de sprongen zijn hier niet gelijk. Stel $u_2 = x$.
+    - opgave: |-
+        Waar of niet waar: er is zo'n rij met alleen gehele getallen, met $u_1 = 2$ en $u_5 = 20$.
+      antwoord: |-
+        niet waar: met $u_2 = x$ is $u_5 = 3x + 4$, en $3x + 4 = 20$ geeft $x = \tfrac{16}{3}$
+      nakijken: {waar: false}
 
 - id: b1-subst1
   soort: bundel
@@ -585,6 +766,70 @@
         $u_n = 100 - n^2$
       nakijken: {letter: n, uitdr: 100 - n^2}
 
+- id: b1-vlag
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Expliciet voorschrift opstellen
+  sectie: 2
+  tags: [rij, expliciet voorschrift, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.27cm,y=.27cm,font=\scriptsize]
+        \foreach \n/\s in {1/0,2/3.6,3/9.2}{
+          \pgfmathtruncatemacro{\b}{2*\n}
+          \foreach \r in {1,...,\n}{
+            \fill[grijs] (\s,\r-1) circle (2pt);
+            \foreach \k in {1,...,\b}{\fill[accent] (\s+\k-1,\n+\r-1) circle (2pt);}}
+          \node[below] at (\s+\n-.5,-.5) {figuur \n};}
+      \end{tikzpicture}
+  opgave: |-
+    Drones met een lampje vormen vlaggen in de lucht. Bij figuur~$n$ is het doek $n$ drones hoog en $2n$ drones breed. Daaronder hangt een stok van $n$ drones. $u_n$ is het aantal drones in figuur~$n$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel drones telt figuur 4?
+      antwoord: |-
+        $36$ drones
+      nakijken: {getal: 36}
+      fouten:
+        - antwoord: 32
+          uitleg: |-
+            Dat is alleen het doek. De stok telt nog 4 drones.
+    - opgave: |-
+        Geef een expliciet voorschrift.
+      antwoord: |-
+        $u_n = 2n^2 + n$
+      nakijken: {letter: n, uitdr: 2*n^2 + n}
+      fouten:
+        - antwoord: 2*n^2
+          uitleg: |-
+            Je vergeet de stok van $n$ drones.
+        - antwoord: 3*n
+          uitleg: |-
+            Het doek heeft $n$ rijen van $2n$ drones: dat zijn er $n \cdot 2n$, niet $2n$.
+    - opgave: |-
+        Hoeveel drones telt figuur 10 meer dan figuur 9?
+      antwoord: |-
+        $39$: $u_{10} - u_9 = 210 - 171 = 39$
+      nakijken: {getal: 39}
+      fouten:
+        - antwoord: 38
+          uitleg: |-
+            Dat is alleen het verschil van de doeken. Ook de stok wordt 1 drone langer.
+        - antwoord: 3
+          uitleg: |-
+            Dat is het verschil van de afmetingen. Bereken $u_{10}$ en $u_9$.
+    - opgave: |-
+        Er zijn 150 drones. Welk nummer heeft de grootste figuur die je kunt vormen, en hoeveel drones blijven er dan over?
+      antwoord: |-
+        figuur $8$, en dan blijven er $14$ over: $u_8 = 136$ en $u_9 = 171$
+      nakijken: {getallen: [8, 14]}
+      fouten:
+        - antwoord: [8, 22]
+          uitleg: |-
+            Je vergeet de 8 drones van de stok: $u_8 = 128 + 8$.
+
 - id: b1-rec1
   soort: bundel
   niveau: 1
@@ -697,6 +942,171 @@
         $1,\ \tfrac12,\ \tfrac14,\ \tfrac18,\ \ldots$
       antwoord: |-
         $u_n = \dfrac{1}{2^{n-1}}$; $u_n = \tfrac12 u_{n-1}$, $u_1 = 1$
+
+- id: b1-rekenblad
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Expliciet en recursief
+  sectie: 3
+  tags: [rij, expliciet voorschrift, recursief voorschrift, rekenblad, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.2}%
+      \begin{tabular}{|c|c|l|l|}
+      \hline
+       & \textbf{A} & \textbf{B} & \textbf{C} \\ \hline
+      \textbf{1} & $n$ & $u_n$ & $v_n$ \\ \hline
+      \textbf{2} & 1 & \texttt{9} & \texttt{=A2*A2+6} \\ \hline
+      \textbf{3} & 2 & \texttt{=B2+5} & \texttt{=A3*A3+6} \\ \hline
+      \textbf{4} & 3 & \texttt{=B3+5} & \texttt{=A4*A4+6} \\ \hline
+      \textbf{5} & 4 & $\cdots$ & $\cdots$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    In een rekenblad staan de volgnummers in kolom A en twee rijen in kolom B en C. De figuur toont de formules: \texttt{=B2+5} betekent \textit{neem het getal uit cel B2 en tel er 5 bij op}. Kopieer je een formule naar onder, dan schuiven de rijnummers mee. Zo gaat het blad verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal komt er in cel B6?
+      antwoord: |-
+        $29$: in rij 6 staat $n = 5$, en $u_5 = 9 + 4 \cdot 5 = 29$
+      nakijken: {getal: 29}
+      fouten:
+        - antwoord: 34
+          uitleg: |-
+            Dat is $u_6$. In rij 6 van het blad staat $n = 5$.
+    - opgave: |-
+        Welk getal komt er in cel C7?
+      antwoord: |-
+        $42$: in rij 7 staat $n = 6$, en $v_6 = 6^2 + 6 = 42$
+      nakijken: {getal: 42}
+      fouten:
+        - antwoord: 55
+          uitleg: |-
+            Je vult het rijnummer 7 in. In rij 7 van het blad staat $n = 6$.
+    - opgave: |-
+        Welke kolom is met een recursief voorschrift gemaakt?
+      antwoord: |-
+        (A) alleen kolom B: elke formule gebruikt de cel erboven
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen kolom B
+            - |-
+              alleen kolom C
+            - |-
+              allebei
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Kolom C gebruikt alleen het volgnummer uit kolom A, dus dat voorschrift is expliciet.
+        - antwoord: 2
+          uitleg: |-
+            Kolom C gebruikt alleen het volgnummer uit kolom A, niet de vorige term.
+    - opgave: |-
+        Je typt een formule in D2 en kopieert ze naar onder. Bij welke formule krijg je dezelfde getallen als in kolom B?
+      antwoord: |-
+        (B) \texttt{=5*A2+4}, want $u_n = 5n + 4$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{=5*A2+9}
+            - |-
+              \texttt{=5*A2+4}
+            - |-
+              \texttt{=9*A2+5}
+            - |-
+              \texttt{=A2+8}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan staat er 14 in D2. In A2 staat al $n = 1$, dus de eerste 5 zit al in \texttt{5*A2}.
+        - antwoord: 2
+          uitleg: |-
+            De 9 is de beginterm, en er komt telkens 5 bij: de 5 hoort dus bij $n$.
+        - antwoord: 3
+          uitleg: |-
+            Dat klopt alleen in D2: daarna komt er telkens maar 1 bij.
+
+- id: b1-vast
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Expliciet en recursief
+  sectie: 3
+  tags: [rij, recursief voorschrift, begintermen, meerkeuze]
+  opgave: |-
+    Ligt de rij $u_1,\ u_2,\ u_3,\ \ldots$ volledig vast door de gegevens, of zijn er nog meerdere rijen mogelijk?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $u_n = u_{n-1} + 2u_{n-2}$ voor $n \geqslant 3$, en $u_1 = 3$
+      antwoord: |-
+        (B): ook $u_2$ is nodig, want $u_3 = u_2 + 2u_1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ligt vast
+            - |-
+              meerdere rijen mogelijk
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het voorschrift gebruikt twee vorige termen. Probeer $u_3$ te berekenen: je mist $u_2$.
+    - opgave: |-
+        $u_n = u_{n-1} + 3n$ voor $n \geqslant 2$, en $u_5 = 50$
+      antwoord: |-
+        (A): terug vind je $u_4 = 35$, $u_3 = 23$, $u_2 = 14$ en $u_1 = 8$, en vooruit vind je elke volgende term
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ligt vast
+            - |-
+              meerdere rijen mogelijk
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De gegeven term hoeft niet $u_1$ te zijn: reken terug, $u_4 = u_5 - 3 \cdot 5$.
+    - opgave: |-
+        $u_1 = 1$, $u_2 = 2$, $u_3 = 3$, $u_4 = 4$ en $u_5 = 5$
+      antwoord: |-
+        (B): zonder voorschrift kan $u_6$ elk getal zijn
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ligt vast
+            - |-
+              meerdere rijen mogelijk
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je zet het patroon verder, maar dat staat nergens. Ook $1,\ 2,\ 3,\ 4,\ 5,\ 1,\ 2,\ \ldots$ begint zo.
+    - opgave: |-
+        $u_n = u_{n-1}^{\,2}$ voor $n \geqslant 2$, en $u_2 = 9$
+      antwoord: |-
+        (B): $u_1 = 3$ of $u_1 = -3$; vanaf $u_2$ zijn de rijen wel gelijk
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              ligt vast
+            - |-
+              meerdere rijen mogelijk
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Reken terug naar $u_1$: het kwadraat van welke getallen is 9?
 
 - id: b1-omzet
   soort: bundel
@@ -901,6 +1311,73 @@
         $n + 1$
       nakijken: {letter: n, uitdr: n + 1}
 
+- id: b1-verdieping
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Starten bij $u_0$
+  sectie: 2
+  tags: [rij, expliciet voorschrift, volgnummer, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1cm,y=.24cm,font=\scriptsize,>={Stealth[length=1.4mm]}]
+        \draw[accent,fill=accent!25] (0,0) rectangle (2.4,5);
+        \draw[accent,fill=accent!10] (0,5) rectangle (2.4,8.5);
+        \draw[accent,fill=accent!10] (0,8.5) rectangle (2.4,12);
+        \draw[accent] (0,12) -- (0,13.2) (2.4,12) -- (2.4,13.2);
+        \node at (1.2,2.5) {gelijkvloers};
+        \node at (1.2,6.75) {verdieping 1};
+        \node at (1.2,10.25) {verdieping 2};
+        \node at (1.2,13) {$\cdots$};
+        \draw[grijs] (-.3,0) -- (3.6,0);
+        \draw[<->,grijs] (2.65,0) -- (2.65,5) node[midway,right,text=black] {5 m};
+        \draw[<->,grijs] (2.65,5) -- (2.65,8.5) node[midway,right,text=black] {3,5 m};
+        \draw[<->,grijs] (2.65,8.5) -- (2.65,12) node[midway,right,text=black] {3,5 m};
+      \end{tikzpicture}
+  opgave: |-
+    Een gebouw heeft een gelijkvloers van 5 m hoog, met daarboven 14 verdiepingen van elk 3,5 m hoog. $h_n$ is de hoogte (in meter) van de vloer van verdieping $n$ boven de straat. Voor het gelijkvloers is $h_0 = 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $h_4$.
+      antwoord: |-
+        $h_4 = 15{,}5$
+      nakijken: {getal: 15.5, eenheid: m}
+      fouten:
+        - antwoord: 19
+          uitleg: |-
+            Dat is het plafond van verdieping 4. Onder haar vloer liggen het gelijkvloers en maar drie verdiepingen.
+        - antwoord: 14
+          uitleg: |-
+            Het gelijkvloers is 5 m hoog, geen 3,5 m.
+    - opgave: |-
+        Geef een expliciet voorschrift voor $n \geqslant 1$.
+      antwoord: |-
+        $h_n = 3{,}5n + 1{,}5$
+      nakijken: {letter: n, uitdr: 3.5*n + 1.5}
+      fouten:
+        - antwoord: 3.5*n + 5
+          uitleg: |-
+            Dan zou $h_1 = 8{,}5$ zijn, maar de vloer van verdieping 1 ligt op 5 m.
+    - opgave: |-
+        Wat krijg je als je $n = 0$ invult in het voorschrift van b? Is dat $h_0$?
+      antwoord: |-
+        $1{,}5$; nee, $h_0 = 0$: het voorschrift geldt pas vanaf $n = 1$, omdat het gelijkvloers een andere hoogte heeft
+      nakijken: {getal: 1.5}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de echte hoogte $h_0$. Het voorschrift geeft een ander getal: het geldt pas vanaf $n = 1$.
+    - opgave: |-
+        De vloer van welke verdieping ligt 43,5 m hoog?
+      antwoord: |-
+        verdieping $12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 11
+          uitleg: |-
+            Je lost $3{,}5n + 5 = 43{,}5$ op. Controleer met verdieping 1: haar vloer ligt op 5 m.
+
 - id: b1-graf1
   soort: bundel
   niveau: 1
@@ -930,6 +1407,60 @@
       antwoord: |-
         tussen twee volgnummers is er geen term: $u_{1{,}5}$ bestaat niet
 
+- id: b1-graflees
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De grafiek van een rij
+  sectie: 4
+  tags: [rij, grafiek, aflezen, volgnummer]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.55cm,y=.5cm,font=\scriptsize]
+        \draw[black!14,very thin] (0,0) grid (8.4,6.4);
+        \draw[->,grijs] (0,0) -- (8.8,0) node[right,text=black] {$n$};
+        \draw[->,grijs] (0,0) -- (0,6.9) node[above,text=black] {$u_n$};
+        \foreach \t in {1,...,8}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {1,...,6}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \foreach \x/\y in {1/3,2/5,3/4,4/4,5/1,6/2,7/6,8/3} \fill[accent] (\x,\y) circle (1.9pt);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een rij met acht termen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke volgnummers is $u_n = 3$?
+      antwoord: |-
+        $n = 1$ en $n = 8$
+      nakijken: {getallen: [1, 8], volgorde: vrij}
+    - opgave: |-
+        Geef de grootste term, en daarna het volgnummer van die term.
+      antwoord: |-
+        $6$, met volgnummer $7$
+      nakijken: {getallen: [6, 7]}
+      fouten:
+        - antwoord: [7, 6]
+          uitleg: |-
+            Je verwisselt ze: de term lees je verticaal af, het volgnummer horizontaal.
+    - opgave: |-
+        Voor welk volgnummer is $u_{n+1} = u_n + 4$?
+      antwoord: |-
+        $n = 6$: $u_6 = 2$ en $u_7 = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Dat is het volgnummer $n + 1$ van de hoogste van de twee punten.
+    - opgave: |-
+        Neem $k = u_2$. Bereken $u_k$.
+      antwoord: |-
+        $1$: $k = u_2 = 5$, en $u_5 = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is $k$ zelf. Gebruik dat getal nu als volgnummer.
+
 - id: b1-graf2
   soort: bundel
   niveau: 2
@@ -943,6 +1474,95 @@
     \figuren{\minigrafiek{A}{-0.5}{6}{2,4}{1/5,2/3,3/2.333,4/2,5/1.8,6/1.667}\qquad \minigrafiek{B}{-1}{19}{5,10,15}{1/0.5,2/2,3/4.5,4/8,5/12.5,6/18}\qquad \minigrafiek{C}{-6}{6}{-4,4}{1/-5,2/4,3/-3,4/2,5/-1,6/0}}
   antwoord: |-
     1 bij B, 2 bij C, 3 bij A
+
+- id: b1-grafdrie
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De grafiek van een rij
+  sectie: 4
+  tags: [rij, grafiek, recursief voorschrift, begintermen, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.85cm,y=.25cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=1,ystep=1] (0,-2) grid (4.4,14.4);
+        \draw[->,grijs] (0,0) -- (4.9,0) node[right,text=black] {$n$};
+        \draw[->,grijs] (0,-2.4) -- (0,15.4) node[above,text=black] {$u_n$};
+        \foreach \t in {1,...,4}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-2,2,4,6,8,10,12,14}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \foreach \x/\y in {1/7,2/8,3/10,4/14} \fill[accent] (\x,\y) circle (2pt);
+        \foreach \x/\y in {1/6,2/6,3/6,4/6} \draw[accent,thick,fill=white] (\x,\y) circle (2pt);
+        \foreach \x/\y in {1/5,2/4,3/2,4/-2} \fill[grijs] (\x,\y) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+        \node[right=3pt] at (4,14) {$A$};
+        \node[right=3pt] at (4,6) {$B$};
+        \node[right=3pt] at (4,-2) {$C$};
+      \end{tikzpicture}
+  opgave: |-
+    De grafieken van drie rijen $A$ (volle punten), $B$ (open punten) en $C$ (vierkantjes) staan in één figuur. De drie rijen hebben hetzelfde recursieve voorschrift, met een andere beginterm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk voorschrift past bij de drie grafieken?
+      antwoord: |-
+        (D) $u_n = 2u_{n-1} - 6$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $u_n = u_{n-1}$
+            - |-
+              $u_n = u_{n-1} + 2^{n-2}$
+            - |-
+              $u_n = \tfrac12 u_{n-1} + 3$
+            - |-
+              $u_n = 2u_{n-1} - 6$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat past alleen bij $B$, waar alle termen gelijk zijn.
+        - antwoord: 1
+          uitleg: |-
+            Dat past bij $A$, maar $B$ zou dan ook moeten stijgen.
+        - antwoord: 2
+          uitleg: |-
+            Dat past bij $B$. Bij $A$ zou de tweede term dan $3{,}5 + 3 = 6{,}5$ zijn, en geen 8.
+    - opgave: |-
+        Bereken $u_5$ van rij $C$.
+      antwoord: |-
+        $u_5 = 2 \cdot (-2) - 6 = -10$
+      nakijken: {getal: -10}
+      fouten:
+        - antwoord: -6
+          uitleg: |-
+            De stap is niet telkens $-4$: de sprongen worden groter. Gebruik het voorschrift.
+        - antwoord: -2
+          uitleg: |-
+            $2 \cdot (-2) = -4$, en daar gaat nog 6 af.
+    - opgave: |-
+        Een vierde rij met hetzelfde voorschrift heeft $u_1 = 6{,}5$. Bereken $u_5$.
+      antwoord: |-
+        $u_5 = 14$: de rij is $6{,}5;\ 7;\ 8;\ 10;\ 14$
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 22
+          uitleg: |-
+            Dat is $u_6$: van $u_1$ naar $u_5$ zijn het vier stappen.
+        - antwoord: 10
+          uitleg: |-
+            Dat is $u_4$: van $u_1$ naar $u_5$ zijn het vier stappen.
+    - opgave: |-
+        Een vijfde rij met hetzelfde voorschrift heeft $u_4 = 30$. Bereken $u_1$.
+      antwoord: |-
+        $u_1 = 9$: terug is $u_{n-1} = \dfrac{u_n + 6}{2}$, dus $30,\ 18,\ 12,\ 9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is $u_2$: ga nog één stap terug.
+        - antwoord: 14.25
+          uitleg: |-
+            Keer de bewerkingen ook in volgorde om: eerst 6 optellen, dan delen door 2.
 
 - id: b1-graf3
   soort: bundel
@@ -1015,6 +1635,52 @@
       antwoord: |-
         $6n + 3 = 75$ geeft $n = 12$ dagen
 
+- id: b1-spelen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  tags: [rij, expliciet voorschrift, term, context]
+  opgave: |-
+    De Olympische Zomerspelen zijn genummerd: de eerste horen bij 1896, de tweede bij 1900, en zo om de vier jaar. Ook Spelen die niet doorgingen, zoals die van 1916, hebben een nummer. $u_n$ is het jaartal dat bij nummer $n$ hoort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef een expliciet voorschrift.
+      antwoord: |-
+        $u_n = 4n + 1892$
+      nakijken: {letter: n, uitdr: 4*n + 1892}
+      fouten:
+        - antwoord: 4*n + 1896
+          uitleg: |-
+            Dan is $u_1 = 1900$, maar het eerste jaartal is 1896.
+    - opgave: |-
+        Welk nummer hadden de Spelen van 2024 in Parijs?
+      antwoord: |-
+        nummer $33$
+      nakijken: {getal: 33}
+      fouten:
+        - antwoord: 32
+          uitleg: |-
+            Dat is het aantal stappen van vier jaar sinds 1896. De eerste Spelen hebben al nummer 1.
+        - antwoord: 30
+          uitleg: |-
+            Tel ook de drie keer mee dat de Spelen niet doorgingen: die hebben een nummer.
+    - opgave: |-
+        Welk jaartal hoort bij nummer 40?
+      antwoord: |-
+        $u_{40} = 2052$
+      nakijken: {getal: 2052}
+      fouten:
+        - antwoord: 2056
+          uitleg: |-
+            Van nummer 1 naar nummer 40 zijn het 39 stappen van vier jaar, geen 40.
+    - opgave: |-
+        Waar of niet waar: 2050 is een term van deze rij.
+      antwoord: |-
+        niet waar: $4n + 1892 = 2050$ geeft $n = 39{,}5$, en dat is geen volgnummer
+      nakijken: {waar: false}
+
 - id: b1-ctx3
   soort: bundel
   niveau: 2
@@ -1066,6 +1732,78 @@
         Welk bedrag lijkt ze op de lange duur te hebben? Waarom blijft dat bedrag gelijk?
       antwoord: |-
         $80$ euro: de helft van 80 is 40, en dat krijgt ze er weer bij
+
+- id: b1-kralen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [rij, recursief voorschrift, periodieke rij, context, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.095cm,y=.095cm,font=\scriptsize]
+        \draw[grijs] (-3,0) -- (54,0);
+        \foreach \m/\d in {6/12,14/4,20/8,26/4,31/6,40/12,48/4}{\draw[accent,fill=accent!20] (\m,0) circle [radius={\d/2}];}
+        \node[right] at (54,0) {$\cdots$};
+        \foreach \m/\d in {6/12,14/4,20/8,26/4,31/6,40/12,48/4}{\node[below] at (\m,-6.5) {\d};}
+      \end{tikzpicture}
+  opgave: |-
+    Een ketting heeft een patroon van vijf kralen dat telkens herhaald wordt. $u_n$ is de diameter (in mm) van de $n$-de kraal: $12,\ 4,\ 8,\ 4,\ 6$, en dan weer $12,\ 4,\ \ldots$
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $u_{43}$.
+      antwoord: |-
+        $u_{43} = 8$: $43 = 8 \cdot 5 + 3$, dus $u_{43} = u_3$
+      nakijken: {getal: 8, eenheid: mm}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De rest 3 geeft de derde kraal van het patroon, niet de tweede of de vierde.
+    - opgave: |-
+        Bereken $u_{100}$.
+      antwoord: |-
+        $u_{100} = 6$: na 20 volledige patronen eindig je op de vijfde kraal
+      nakijken: {getal: 6, eenheid: mm}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Rest 0 betekent dat er net een patroon vol is: je bent bij de laatste kraal, niet bij de eerste.
+    - opgave: |-
+        Hoeveel van de eerste 48 kralen hebben een diameter van 12 mm?
+      antwoord: |-
+        $10$: één in elk van de 9 volledige patronen, en ook kraal 46
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Na 9 volledige patronen (45 kralen) komen er nog drie kralen, en de eerste daarvan is 12 mm.
+    - opgave: |-
+        Met welke gegevens ligt deze rij recursief vast?
+      antwoord: |-
+        (C): elke term is gelijk aan die van vijf plaatsen eerder, en daarvoor zijn vijf begintermen nodig
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $u_n = 5u_{n-1}$ en $u_1$
+            - |-
+              $u_n = u_{n-5}$ en $u_1$
+            - |-
+              $u_n = u_{n-5}$ en $u_1$ tot en met $u_5$
+            - |-
+              $u_n = u_{n-1} - 5$ en $u_1$ tot en met $u_5$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat zegt dat elke kraal vijf keer zo groot is als de vorige.
+        - antwoord: 1
+          uitleg: |-
+            Met alleen $u_1$ ken je wel $u_6$ en $u_{11}$, maar niet $u_2$ tot en met $u_5$.
+        - antwoord: 3
+          uitleg: |-
+            Dat trekt 5 af van de vorige term. Vijf plaatsen terug schrijf je in de index: $u_{n-5}$.
 
 - id: b1-ctx5
   soort: bundel
@@ -1162,6 +1900,89 @@
         waar: vier stappen terug, $20 - 4 \cdot 3 = 8$
       nakijken: {waar: true}
 
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [rij, recursief voorschrift, expliciet voorschrift, altijd soms nooit, meerkeuze]
+  opgave: |-
+    Klopt de uitspraak altijd, soms of nooit? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een rij met $u_n = 2u_{n-1}$ voor $n \geqslant 2$: elke term is groter dan de vorige.
+      antwoord: |-
+        (B) soms: wel met $u_1 = 1$, niet met $u_1 = -1$, want $-2 < -1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Probeer ook een negatieve beginterm.
+    - opgave: |-
+        Een rij met $u_n = u_{n-1} + 3$ voor $n \geqslant 2$: twee van haar termen zijn gelijk.
+      antwoord: |-
+        (C) nooit: elke term is groter dan alle vorige, ook bij een negatieve beginterm
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Welke beginterm je ook neemt, bij elke stap komt er 3 bij. Je keert dus nooit terug naar een vroeger getal.
+    - opgave: |-
+        Een rij met $u_n = u_{n-1} + u_{n-2}$ voor $n \geqslant 3$: $u_4 = u_1 + 2u_2$.
+      antwoord: |-
+        (A) altijd: $u_3 = u_2 + u_1$, dus $u_4 = u_3 + u_2 = u_1 + 2u_2$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Reken met letters: vervang $u_3$ in $u_4 = u_3 + u_2$ door $u_2 + u_1$.
+    - opgave: |-
+        Een rij $u_n = n^2 - k$ met $k$ een natuurlijk getal: 0 is een term van de rij.
+      antwoord: |-
+        (B) soms: bij $k = 9$ is $u_3 = 0$, maar bij $k = 10$ is $n = \sqrt{10}$ geen volgnummer
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $n^2 = k$ heeft wel een oplossing $n = \sqrt{k}$, maar dat is niet altijd een volgnummer.
+
 - id: b1-wn3
   soort: bundel
   pakketten: [4]
@@ -1209,6 +2030,68 @@
         Bij de rij $\tfrac12,\ \tfrac23,\ \tfrac34,\ \ldots$ met $u_n = \dfrac{n}{n+1}$ zegt iemand: de eerste term is $u_0 = 0$.
       antwoord: |-
         de rij begint bij $u_1 = \tfrac12$; $u_0 = 0$ is geen term van deze rij
+
+- id: b1-stapfout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [rij, fout zoeken, recursief voorschrift, expliciet voorschrift]
+  opgave: |-
+    In elke uitwerking zit precies één foute stap. De stappen erna rekenen met die fout verder.\\[.5ex]
+    \textbf{Mats:} hoeveel termen van $u_n = 5n - 8$ liggen tussen 0 en 100?\\
+    (1)~$5n - 8 > 0$ geeft $n > 1{,}6$, dus $n \geqslant 2$.\\
+    (2)~$5n - 8 < 100$ geeft $n < 21{,}6$, dus $n \leqslant 21$.\\
+    (3)~Van 2 tot en met 21 zijn dat $21 - 2 = 19$ termen.\\[.5ex]
+    \textbf{Lotte:} bereken $u_4$ als $u_1 = 4$ en $u_n = u_{n-1} + 2n$ voor $n \geqslant 2$.\\
+    (1)~$u_2 = 4 + 2 \cdot 1 = 6$. \ (2)~$u_3 = 6 + 2 \cdot 3 = 12$. \ (3)~$u_4 = 12 + 2 \cdot 4 = 20$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke stap van Mats is fout?
+      antwoord: |-
+        stap $3$: ook de term met $n = 2$ telt mee
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Stap 1 klopt: $u_1 = -3$ en $u_2 = 2$.
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 klopt: $u_{21} = 97$ en $u_{22} = 102$.
+    - opgave: |-
+        Hoeveel termen liggen er echt tussen 0 en 100?
+      antwoord: |-
+        $20$: $21 - 2 + 1$
+      nakijken: {getal: 20}
+      fouten:
+        - antwoord: 19
+          uitleg: |-
+            Dat is de uitkomst van Mats. Tel na met kleine getallen: van 2 tot en met 4 zijn er 3 volgnummers, geen 2.
+        - antwoord: 21
+          uitleg: |-
+            Dan tel je $u_1 = -3$ ook mee.
+    - opgave: |-
+        Welke stap van Lotte is fout?
+      antwoord: |-
+        stap $1$: voor $u_2$ is $n = 2$, dus er komt $2 \cdot 2$ bij
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 past het voorschrift juist toe met $n = 3$, maar rekent verder met een foute $u_2$.
+    - opgave: |-
+        Wat is de juiste waarde van $u_4$?
+      antwoord: |-
+        $u_4 = 22$: de rij is $4,\ 8,\ 14,\ 22$
+      nakijken: {getal: 22}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            Dat is de uitkomst van Lotte. Begin opnieuw bij $u_2 = 4 + 2 \cdot 2$.
+        - antwoord: 16
+          uitleg: |-
+            Je telt telkens $2(n - 1)$ op. Bij de stap naar $u_2$ is $n = 2$.
 
 - id: b1-d1
   soort: bundel
@@ -1295,6 +2178,100 @@
       antwoord: |-
         ja: $u_{n+1} - u_n = 2n - 12 > 0$ vanaf $n = 7$
 
+- id: b1-lus
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [rij, recursief voorschrift, periodieke rij, denkopgave]
+  opgave: |-
+    In een rij van getallen met twee cijfers vind je elke term uit de vorige: tel bij het cijfer van de tientallen vier keer het cijfer van de eenheden op. Zo komt na 14 het getal $1 + 4 \cdot 4 = 17$. Bij a, b en c is $u_1 = 14$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $u_3$, $u_4$ en $u_5$.
+      antwoord: |-
+        $29$, $38$ en $35$
+      nakijken: {getallen: [29, 38, 35]}
+      fouten:
+        - antwoord: [17, 29, 38]
+          uitleg: |-
+            Dat zijn $u_2$, $u_3$ en $u_4$: 14 is $u_1$.
+    - opgave: |-
+        Wat is het eerste volgnummer na 1 waarvoor $u_n = 14$?
+      antwoord: |-
+        $n = 7$: de rij is $14,\ 17,\ 29,\ 38,\ 35,\ 23,\ 14,\ \ldots$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Na 6 stappen ben je terug, maar 14 is zelf al $u_1$. Tel er dus 6 bij 1 op.
+    - opgave: |-
+        Bereken $u_{50}$.
+      antwoord: |-
+        $u_{50} = 17$: de rij herhaalt zich om de 6 termen en $50 = 8 \cdot 6 + 2$, dus $u_{50} = u_2$
+      nakijken: {getal: 17}
+      fouten:
+        - antwoord: 29
+          uitleg: |-
+            De rest is 2. Dat geeft $u_2$, niet de term na twee stappen: 14 is $u_1$.
+        - antwoord: 14
+          uitleg: |-
+            De rij herhaalt zich om de 6 termen, niet om de 7: $u_7 = u_1$.
+    - opgave: |-
+        Voor welke begintermen van twee cijfers zijn alle termen gelijk? Geef ze alle.
+      antwoord: |-
+        $13$, $26$ en $39$: met cijfers $t$ en $e$ moet $t + 4e = 10t + e$, dus $e = 3t$
+      nakijken: {getallen: [13, 26, 39], volgorde: vrij}
+
+- id: b1-parameter
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [rij, expliciet voorschrift, parameter, denkopgave]
+  opgave: |-
+    Gegeven: $u_n = n^2 - kn$, met $k$ een geheel getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $k = 10$. Hoeveel verschillende negatieve getallen komen in de rij voor?
+      antwoord: |-
+        $5$: $u_1$ tot en met $u_9$ zijn negatief, maar $u_1 = u_9$, $u_2 = u_8$, $u_3 = u_7$ en $u_4 = u_6$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Er zijn 9 volgnummers met een negatieve term, maar sommige termen zijn gelijk.
+    - opgave: |-
+        Voor welke $k$ is $u_5 = u_8$?
+      antwoord: |-
+        $k = 13$: $25 - 5k = 64 - 8k$
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 6.5
+          uitleg: |-
+            Dat is het midden tussen 5 en 8. Los $25 - 5k = 64 - 8k$ op naar $k$.
+    - opgave: |-
+        Voor welke $k$ is $u_4$ kleiner dan elke andere term?
+      antwoord: |-
+        $k = 8$: $u_4 < u_3$ geeft $k > 7$ en $u_4 < u_5$ geeft $k < 9$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dan is $u_4 = 0$ en $u_2 = -4$. Druk uit dat $u_4 < u_3$ en $u_4 < u_5$.
+        - antwoord: 7
+          uitleg: |-
+            Dan is $u_3 = u_4 = -12$: $u_4$ is niet kleiner dan $u_3$.
+    - opgave: |-
+        Voor welke $k$ is 7 een term van de rij? Geef alle mogelijkheden.
+      antwoord: |-
+        $k = 6$ of $k = -6$: $n(n - k) = 7$, dus $n$ is een deler van 7: $n = 7$ of $n = 1$
+      nakijken: {getallen: [6, -6], volgorde: vrij}
+
 - id: b1-d6
   soort: bundel
   niveau: 3
@@ -1348,6 +2325,53 @@
         Controleer je vermoeden voor $n = 10$ met het recursief voorschrift.
       antwoord: |-
         $u_{10} = 200 = 2 \cdot 10^2$
+
+- id: b1-tweerijen
+  soort: bundel
+  pakketten: [3, 4]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [rij, recursief voorschrift, expliciet voorschrift, parameter, bewijs]
+  opgave: |-
+    De rijen $u_n$ en $v_n$ hebben hetzelfde recursieve voorschrift: $u_n = 2u_{n-1} - n$ en $v_n = 2v_{n-1} - n$ voor $n \geqslant 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Er geldt $u_n = an + b$ voor elke $n$. Bepaal $a$ en $b$, in die volgorde.
+      antwoord: |-
+        $a = 1$ en $b = 2$: $an + b = 2\bigl(a(n - 1) + b\bigr) - n$ geeft $(a - 1)n + b - 2a = 0$ voor elke $n \geqslant 2$
+      nakijken: {getallen: [1, 2]}
+      fouten:
+        - antwoord: [1, 0]
+          uitleg: |-
+            De vorige term is $a(n - 1) + b$, niet $an + b$.
+    - opgave: |-
+        Neem $v_1 = 4$. Bereken $v_2$, $v_3$ en $v_4$.
+      antwoord: |-
+        $6$, $9$ en $14$
+      nakijken: {getallen: [6, 9, 14]}
+      fouten:
+        - antwoord: [7, 12, 21]
+          uitleg: |-
+            Je trekt $n - 1$ af. Bij de stap naar $v_2$ is $n = 2$.
+    - opgave: |-
+        Stel $d_n = v_n - u_n$. Toon aan dat $d_n = 2d_{n-1}$ voor $n \geqslant 2$.
+      antwoord: |-
+        $d_n = (2v_{n-1} - n) - (2u_{n-1} - n) = 2(v_{n-1} - u_{n-1}) = 2d_{n-1}$
+    - opgave: |-
+        Geef een expliciet voorschrift van $v_n$ als $v_1 = 4$.
+      antwoord: |-
+        $v_n = n + 2 + 2^{n-1}$, want $d_1 = 4 - 3 = 1$, dus $d_n = 2^{n-1}$
+      nakijken: {letter: n, uitdr: n + 2 + 2^(n - 1)}
+      fouten:
+        - antwoord: n + 2 + 2^n
+          uitleg: |-
+            Dan is $v_1 = 5$. Uit $d_1 = 1$ en telkens maal 2 volgt $d_n = 2^{n-1}$.
+        - antwoord: 2^(n - 1)
+          uitleg: |-
+            Dat is $d_n = v_n - u_n$. Tel $u_n$ er nog bij op.
 
 - id: b1-twee
   soort: bundel
