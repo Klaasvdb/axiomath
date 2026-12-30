@@ -111,6 +111,7 @@ Het formaat is dat van `oefeningen/*.yaml`, met `pakketten:` waar nodig, `soort:
 - `niveau` (1, 2 of 3) en `thema` zijn verplicht. Het thema is het label in de gesorteerde versie.
 - `meng: <sleutel>` (niet verplicht): in de versie door elkaar gaan de deelvragen van alle oefeningen van een hoofdstuk met dezelfde sleutel en hetzelfde niveau op één hoop, door elkaar, verdeeld over oefeningen van hoogstens 12 deelvragen. Zo staan bv. substitutie en partiële integratie echt door elkaar in één reeks "Bereken.". Die oefeningen hebben dezelfde `opgave`, `lijst` en `antwoord_voor`.
 - `hoofdstukken: [02-hoofdstelling, 03-integratiemethoden]` (alleen in `gemengd.yaml`): de hoofdstukken die de opgave nodig heeft. Een pakket dat een van die hoofdstukken niet heeft (zie `handboek.tex`), krijgt de opgave niet.
+- `alleen_online: true` (niet verplicht): de opgave staat in de bank voor de website, Puntmuts en de toetsen, maar niet in de gedrukte bundel. Extra oefeningen boven op een volledige bundel krijgen dit kenmerk (beslist op 30 dec 2026). Wil je er een toch in de bundel, wis dan die regel.
 
 `maak-pdf.py` bouwt de bundel als de bron een map `oefenbundel/` heeft, na de andere versies (die er niet door veranderen), voor de hoofdstukken die `handboek.tex` van het pakket kiest en met hun nummer:
 

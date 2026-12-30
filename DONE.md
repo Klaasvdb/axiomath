@@ -2,6 +2,12 @@
 
 Wat uit [TODO.md](TODO.md) af is, met de datum en waar het staat. Nieuwste bovenaan. Wat nog open is bij een afgewerkt punt (nalezen, na te kijken), blijft in `TODO.md`.
 
+## 30 dec 2026
+
+- **168 pull requests van Ingmar samengevoegd** (#75 tot #242): 2550 extra oefeningen in de bank, Wiskunde in de praktijk (tweede versie), drie oefenbundels nagelezen en het onderzoek naar het tweedekansonderwijs (`Ontwerp/tko.md`). De extra oefeningen hebben `alleen_online: true`: ze staan in de bank, niet in de gedrukte bundel (`Opmaak/oefenbundel.py`).
+- **Oefenbundels voor alle handboeken met een map `oefenbundel/`**: 88 nieuwe en 23 verbeterde gebouwd. Alleen Kernvaardigheden heeft er nog geen.
+- **Meldingen zonder mail** (#243): een pull request geeft een melding op de site, met hoogstens één keer per 24 uur een teller.
+
 ## 29 dec 2026
 
 - **Zes hoofdstukkleuren, nieuwe voorkanten en een studiewijzer per handboek in `main`** (werk van 17 tot 19 dec 2026). De zes kleuren staan per handboek in een willekeurige maar vaste volgorde (`Opmaak/kleuren.py`). Een richting ziet elk kunstwerk hoogstens één keer: `maak-voorkanten.py` stopt als dat niet klopt. `maak-studiewijzers.py --per-boek` maakt per handboek een studiewijzer, op de site alleen voor wie een account heeft. De wiskundeboeken op axiomath.be hebben de kleuren al sinds 18 dec; fysica en chemie krijgen ze bij hun volgende bouw.
