@@ -198,6 +198,51 @@
       antwoord: |-
         $60^\circ$, want $1$ rad $\approx 57{,}3^\circ$
 
+- id: b1-omzs
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Graden en radialen
+  sectie: 1
+  tags: [goniometrie, radialen, schatten]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.78,font=\scriptsize]
+        \foreach \n/\h/\x/\y in {I/114.6/0/0,II/257.8/2.8/0,III/57.3/0/-2.6,IV/171.9/2.8/-2.6}{%
+          \begin{scope}[shift={(\x,\y)}]
+            \fill[accent!15] (0,0) -- (0:1) arc (0:\h:1) -- cycle;
+            \draw[grijs,semithick] (0,0) circle (1);
+            \draw[accent,thick] (1,0) -- (0,0) -- (\h:1);
+            \draw[->,accent] (.35,0) arc (0:\h:.35);
+            \node at (-1.05,1.02) {\n};
+          \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    Op elke cirkel is een hoek getekend, gemeten in tegenwijzerzin vanaf de horizontale straal. Hoe groot is de hoek, in radialen? Schat op het zicht, zonder rekentoestel: hoeveel keer past de straal op de boog? Eén waarde blijft over.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        cirkel I
+      antwoord: |-
+        $2$: iets minder dan $120^\circ$
+      nakijken: {keuze: {opties: ['$1$', '$2$', '$3$', '$4{,}5$', '$6$'], juist: 1}}
+    - opgave: |-
+        cirkel II
+      antwoord: |-
+        $4{,}5$: net geen driekwart omwenteling, en $\frac{3\pi}{2} \approx 4{,}71$
+      nakijken: {keuze: {opties: ['$1$', '$2$', '$3$', '$4{,}5$', '$6$'], juist: 3}}
+    - opgave: |-
+        cirkel III
+      antwoord: |-
+        $1$: de boog is even lang als de straal
+      nakijken: {keuze: {opties: ['$1$', '$2$', '$3$', '$4{,}5$', '$6$'], juist: 0}}
+    - opgave: |-
+        cirkel IV
+      antwoord: |-
+        $3$: net geen halve omwenteling
+      nakijken: {keuze: {opties: ['$1$', '$2$', '$3$', '$4{,}5$', '$6$'], juist: 2}}
+
 - id: b1-omzk
   soort: bundel
   niveau: 2
@@ -466,6 +511,43 @@
       antwoord: |-
         $A = \frac12 \cdot 25 \cdot 1{,}2 = 15$ m$^2$
 
+- id: b1-sect6
+  soort: bundel
+  pakketten: [4]
+  niveau: 3
+  thema: |-
+    Sectoroppervlakte
+  sectie: 1
+  tags: [goniometrie, sector, booglengte, context]
+  opgave: |-
+    Een papieren puntzak is een kegel. Je maakt hem uit een cirkelsector met een straal van $24$ cm: je rolt de sector op tot de twee stralen elkaar raken, zonder overlapping. De boog wordt dan de rand van de opening.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De opening moet een omtrek van $36$ cm hebben. Bereken de hoek van de sector, in radialen.
+      antwoord: |-
+        $\theta = \frac{36}{24} = 1{,}5$ rad
+      nakijken: {getal: 1.5}
+    - opgave: |-
+        Hoeveel papier heb je nodig, in cm$^2$?
+      antwoord: |-
+        $A = \frac12 \cdot 24^2 \cdot 1{,}5 = 432$ cm$^2$
+      nakijken: {getal: 432, eenheid: cm²}
+      fouten:
+        - antwoord: 864
+          uitleg: |-
+            Vergeet de factor een half niet: de oppervlakte van een sector is een half maal het kwadraat van de straal maal de hoek.
+    - opgave: |-
+        Hoeveel zulke sectoren haal je hoogstens uit een ronde schijf papier met een straal van $24$ cm? Hoeveel procent van de schijf is afval, op één decimaal? Antwoord online in die volgorde.
+      antwoord: |-
+        $\frac{2\pi}{1{,}5} \approx 4{,}19$, dus $4$ sectoren; afval: $\frac{2\pi - 6}{2\pi} \approx 4{,}5\,\%$
+      nakijken: {getallen: [4, 4.5], tol: 0.06}
+    - opgave: |-
+        Hoe diep is de puntzak, in cm op één decimaal? Bereken eerst de straal van de opening.
+      antwoord: |-
+        de straal is $\frac{36}{2\pi} \approx 5{,}73$ cm en de schuine zijde $24$ cm, dus $\sqrt{24^2 - 5{,}73^2} \approx 23{,}3$ cm
+      nakijken: {getal: 23.3, tol: 0.06, eenheid: cm}
+
 - id: b1-sect4
   soort: bundel
   pakketten: [4]
@@ -695,6 +777,114 @@
       antwoord: |-
         $\frac{1{,}6}{0{,}9} \approx 1{,}8$ keer zo snel
 
+- id: b1-pr5e
+  soort: bundel
+  pakketten: [5]
+  niveau: 2
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, sinus, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.034,font=\scriptsize]
+        \draw[grijs,line width=2pt] (0,0) -- (-32,0);
+        \draw[lijngrijs,dashed] (0,0) -- (80,0);
+        \draw[accent,line width=2pt] (0,0) -- node[above left,text=black] {$80$ cm} (36:80);
+        \draw[->,accent] (24,0) arc (0:36:24);
+        \node[accent] at (17:32) {$\theta$};
+        \fill[grijs] (0,0) circle (2.4) node[below=2pt,text=black] {scharnier};
+        \fill[accent] (36:80) circle (2.4) node[above right,text=black] {$R$};
+        \draw[accent,dashed] (36:80) -- ({80*cos(36)},0);
+      \end{tikzpicture}
+  opgave: |-
+    Het rugdeel van een verstelbaar bed in een woonzorgcentrum is $80$ cm lang en draait rond een scharnier. In de vlakke stand is de hoek $\theta = 0$. Het punt $R$ is de bovenrand van het rugdeel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De zorgkundige zet het rugdeel op $\theta = 0{,}6$ rad. Hoe hoog staat $R$ dan boven het scharnier, in cm op één decimaal?
+      antwoord: |-
+        $80\sin 0{,}6 \approx 45{,}2$ cm
+      nakijken: {getal: 45.2, tol: 0.06, eenheid: cm}
+      sectie: 2
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            Je rekentoestel staat in graden. Zet het in radialen.
+        - antwoord: 48
+          uitleg: |-
+            Dat is de booglengte. De hoogte is de straal maal de sinus van de hoek.
+    - opgave: |-
+        Hoeveel cm schuift $R$ daarbij horizontaal dichter naar het scharnier, op één decimaal?
+      antwoord: |-
+        $80 - 80\cos 0{,}6 \approx 14{,}0$ cm
+      nakijken: {getal: 14.0, tol: 0.06, eenheid: cm}
+      sectie: 2
+    - opgave: |-
+        Bij welke hoek, in radialen op twee decimalen, staat $R$ precies $40$ cm hoger dan het scharnier?
+      antwoord: |-
+        $\sin\theta = \frac{40}{80} = \frac12$, dus $\theta = \frac{\pi}{6} \approx 0{,}52$
+      nakijken: {getal: 0.52, tol: 0.006}
+      sectie: 2
+    - opgave: |-
+        De motor brengt het rugdeel in $20$ s gelijkmatig van de vlakke stand naar $1{,}2$ rad. Hoe snel beweegt $R$, in cm/s?
+      antwoord: |-
+        $s = 80 \cdot 1{,}2 = 96$ cm in $20$ s: $4{,}8$ cm/s
+      nakijken: {getal: 4.8, eenheid: cm/s}
+      sectie: 1
+
+- id: b1-pr5f
+  soort: bundel
+  pakketten: [5]
+  niveau: 3
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, sinus, verwante hoeken, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.5,font=\scriptsize]
+        \fill[blauw-donker!18] (-150:1) arc (-150:-30:1) -- cycle;
+        \draw[grijs,semithick] (0,0) circle (1);
+        \draw[blauw-donker,thick] (-150:1) -- (-30:1);
+        \draw[lijngrijs,dashed] (0,0) -- (0,-1);
+        \draw[accent,thick] (0,0) -- node[above right,inner sep=1pt] {$1$ m} (-30:1);
+        \draw[->,accent] (0,-.28) arc (-90:-30:.28);
+        \node[accent] at (-60:.4) {$\alpha$};
+        \fill[grijs] (0,0) circle (.03);
+        \draw[<->] (-.12,-.5) -- node[left,inner sep=1.5pt] {$d$} (-.12,-.98);
+      \end{tikzpicture}
+  opgave: |-
+    Een landbouwbedrijf bewaart water in een liggende cilindervormige tank met een straal van $1$ m. De figuur toont de dwarsdoorsnede. De hoek $\alpha$ (in radialen) ligt tussen de verticale straal naar beneden en de straal naar de waterrand. De waterdiepte is $d = 1 - \cos\alpha$ (in m), en dat klopt ook als de tank meer dan halfvol is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe diep staat het water bij $\alpha = \frac{\pi}{3}$, in m?
+      antwoord: |-
+        $1 - \cos\frac{\pi}{3} = 1 - 0{,}5 = 0{,}5$ m
+      nakijken: {getal: 0.5, eenheid: m}
+      sectie: 2
+    - opgave: |-
+        Hoe breed is het wateroppervlak op de figuur dan, in m op twee decimalen?
+      antwoord: |-
+        twee keer $\sin\frac{\pi}{3}$: $2\sin\frac{\pi}{3} \approx 1{,}73$ m
+      nakijken: {getal: 1.73, tol: 0.006, eenheid: m}
+      sectie: 2
+      fouten:
+        - antwoord: 0.87
+          uitleg: |-
+            Dat is de halve breedte, van het midden tot de rand.
+    - opgave: |-
+        Langs hoeveel meter van de cirkel raakt het water dan de wand, op twee decimalen?
+      antwoord: |-
+        de boog heeft middelpuntshoek $2\alpha = \frac{2\pi}{3}$: $s = 1 \cdot \frac{2\pi}{3} \approx 2{,}09$ m
+      nakijken: {getal: 2.09, tol: 0.006, eenheid: m}
+      sectie: 1
+    - opgave: |-
+        Bij welke andere diepte is het wateroppervlak even breed, in m? Gebruik supplementaire hoeken.
+      antwoord: |-
+        $\sin\frac{2\pi}{3} = \sin\frac{\pi}{3}$, dus bij $\alpha = \frac{2\pi}{3}$: $d = 1 - \cos\frac{2\pi}{3} = 1{,}5$ m
+      nakijken: {getal: 1.5, eenheid: m}
+      sectie: 3
+
 - id: b1-pr6a
   soort: bundel
   pakketten: [6]
@@ -778,6 +968,108 @@
         Hij trekt de kabel met $0{,}8$ m/s. Hoe snel draait de trommel, in rad/s en in toeren per minuut?
       antwoord: |-
         $\omega = \frac{0{,}8}{0{,}25} = 3{,}2$ rad/s, of $n = \frac{60\omega}{2\pi} \approx 30{,}6$ tpm
+
+- id: b1-pr6e
+  soort: bundel
+  pakketten: [6]
+  niveau: 2
+  thema: |-
+    Uit de praktijk
+  sectie: 1
+  tags: [goniometrie, booglengte, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.1,font=\scriptsize]
+        \draw[grijs!45,line width=5pt] (0,0) -- (24,0) arc (-90:0:6) -- (30,22);
+        \draw[accent,thick] (0,0) -- (24,0) arc (-90:0:6) -- (30,22);
+        \draw[lijngrijs,dashed] (24,0) -- (24,6) -- (30,6);
+        \fill[grijs] (24,6) circle (.5);
+        \node[above left,inner sep=1pt] at (24,6) {$6$ cm};
+        \node[below=3pt] at (12,0) {$30$ cm};
+        \node[right=3pt] at (30,14) {$20$ cm};
+      \end{tikzpicture}
+  opgave: |-
+    Een installateur buigt metalen buizen in een cirkelboog. Hij rekent met de hartlijn, de lijn door het midden van de buis (gekleurd): in elke bocht heeft die een straal van $6$ cm. Bij een bocht van $90^\circ$ is de middelpuntshoek $90^\circ$. Rond af op één decimaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang is de hartlijn in een bocht van $90^\circ$, in cm?
+      antwoord: |-
+        $6 \cdot \frac{\pi}{2} \approx 9{,}4$ cm
+      nakijken: {getal: 9.4, tol: 0.06, eenheid: cm}
+    - opgave: |-
+        De buis op de figuur heeft een recht stuk van $30$ cm, een bocht van $90^\circ$ en een recht stuk van $20$ cm. Hoe lang moet de rechte buis zijn voor hij ze buigt, in cm?
+      antwoord: |-
+        $30 + 9{,}4 + 20 = 59{,}4$ cm
+      nakijken: {getal: 59.4, tol: 0.06, eenheid: cm}
+    - opgave: |-
+        Een andere buis loopt $25$ cm recht, maakt een bocht van $45^\circ$ naar links, loopt $10$ cm recht, maakt een bocht van $45^\circ$ naar rechts en loopt nog $25$ cm recht. Hoe lang is die buis, in cm?
+      antwoord: |-
+        $25 + 10 + 25 + 2 \cdot 6 \cdot \frac{\pi}{4} \approx 69{,}4$ cm
+      nakijken: {getal: 69.4, tol: 0.06, eenheid: cm}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Tel de twee bochten er ook bij. Links en rechts heffen elkaar op voor de richting, maar niet voor de lengte.
+    - opgave: |-
+        De buis is $2$ cm dik. Hoeveel cm langer is de buitenkant van een bocht van $90^\circ$ dan de binnenkant?
+      antwoord: |-
+        stralen $7$ cm en $5$ cm: $(7 - 5) \cdot \frac{\pi}{2} \approx 3{,}1$ cm
+      nakijken: {getal: 3.1, tol: 0.06, eenheid: cm}
+
+- id: b1-pr6f
+  soort: bundel
+  pakketten: [6]
+  niveau: 3
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, sinus, georiënteerde hoek, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.55,font=\scriptsize]
+        \draw[grijs,thick] (-.7,0) -- (1.35,0);
+        \draw[grijs,thick] (-.7,2.3) -- (1.35,2.3) node[above left,inner sep=2pt,text=black] {plafond};
+        \draw[<->,lijngrijs] (-.5,.02) -- node[fill=white,inner sep=1pt,text=black] {$2{,}30$ m} (-.5,2.28);
+        \draw[<->,lijngrijs] (0,.02) -- node[pos=.3,fill=white,inner sep=1pt,text=black] {$1{,}85$ m} (0,1.81);
+        \draw[lijngrijs,dashed] (0,1.85) -- (1.15,1.85);
+        \draw[accent,line width=1.5pt] (0,1.85) -- ({.9*cos(-74.5)},{1.85+.9*sin(-74.5)});
+        \draw[accent,thick,dashed] (0,1.85) -- ({.9*cos(12)},{1.85+.9*sin(12)});
+        \draw[->,accent] ([shift={(0,1.85)}]-74.5:.6) arc (-74.5:12:.6);
+        \fill[grijs] (0,1.85) circle (.035);
+        \node[right] at ({.9*cos(-74.5)},{1.85+.9*sin(-74.5)}) {dicht};
+      \end{tikzpicture}
+  opgave: |-
+    De achterklep van een bestelwagen draait rond een scharnier op $1{,}85$~m hoogte. De klep is $0{,}90$ m lang. De hoek $\theta$ van de klep meet je vanaf de horizontale naar achteren, naar boven positief. Dicht is $\theta = -1{,}3$ rad. De wagen staat in een garage met een plafond op $2{,}30$~m.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe hoog boven de vloer hangt de onderrand van de klep als ze dicht is, in m op twee decimalen?
+      antwoord: |-
+        $1{,}85 + 0{,}9\sin(-1{,}3) \approx 0{,}98$ m
+      nakijken: {getal: 0.98, tol: 0.006, eenheid: m}
+      sectie: 2
+      fouten:
+        - antwoord: 2.72
+          uitleg: |-
+            De hoek is negatief, dus de sinus ook: de rand hangt lager dan het scharnier.
+    - opgave: |-
+        Bij welke hoek raakt de klep tijdens het openen het plafond, in radialen op twee decimalen?
+      antwoord: |-
+        $1{,}85 + 0{,}9\sin\theta = 2{,}30$ geeft $\sin\theta = 0{,}5$, dus $\theta = \frac{\pi}{6} \approx 0{,}52$
+      nakijken: {getal: 0.52, tol: 0.006}
+      sectie: 2
+    - opgave: |-
+        Welke afstand heeft de rand van de klep dan langs haar boog afgelegd, in m op twee decimalen?
+      antwoord: |-
+        $0{,}9 \cdot \bigl(1{,}3 + \frac{\pi}{6}\bigr) \approx 1{,}64$ m
+      nakijken: {getal: 1.64, tol: 0.006, eenheid: m}
+      sectie: 1
+    - opgave: |-
+        Achter het scharnier is er $0{,}80$ m vrije ruimte tot de poort. Kan de klep open tot aan het plafond?
+      antwoord: |-
+        neen: bij $\theta = 0$ steekt ze $0{,}90$ m naar achteren
+      nakijken: {keuze: {opties: ['ja', 'neen'], juist: 1}}
+      sectie: 2
 
 - id: b1-pr7a
   soort: bundel
@@ -867,6 +1159,111 @@
       antwoord: |-
         $25 \cdot \frac{2\pi}{20} \approx 7{,}9$ mm/s
 
+- id: b1-pr7e
+  soort: bundel
+  pakketten: [7]
+  niveau: 2
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, radialen, eenheidscirkel, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.45,font=\scriptsize]
+        \fill[accent!8] (0,0) circle (1);
+        \draw[grijs,semithick] (0,0) circle (1);
+        \draw[lijngrijs] (-1.25,0) -- (1.25,0);
+        \draw[accent,thick] (40:1.12) -- (220:1.12);
+        \draw[->,accent] (.4,0) arc (0:40:.4);
+        \node[accent] at (20:.6) {$40^\circ$};
+        \fill[accent] (40:1) circle (.035); \node at (52:1.15) {$A$};
+        \fill[accent] (220:1) circle (.035); \node at (232:1.15) {$B$};
+        \node[right] at (1.25,0) {$0^\circ$};
+        \node[above] at (0,1) {$90^\circ$};
+        \node[left] at (-1.25,0) {$180^\circ$};
+      \end{tikzpicture}
+  opgave: |-
+    Een brillenglas voor astigmatisme heeft een \emph{as}: een rechte door het midden van het glas. De optieker noteert de hoek van de as met de horizontale, van $0^\circ$ tot $180^\circ$ in tegenwijzerzin, zoals hij de klant aankijkt. Hier is de as $40^\circ$. Het glas is rond, met een straal van $25$ mm en het midden in de oorsprong.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Zet $40^\circ$ om naar radialen, op twee decimalen.
+      antwoord: |-
+        $40 \cdot \frac{\pi}{180} = \frac{2\pi}{9} \approx 0{,}70$
+      nakijken: {getal: 0.7, tol: 0.006}
+      sectie: 1
+    - opgave: |-
+        De as snijdt de rand van het glas in $A$ en $B$. Geef de coördinaten van $A$, in mm op één decimaal.
+      antwoord: |-
+        $(25\cos 40^\circ;\ 25\sin 40^\circ) \approx (19{,}2;\ 16{,}1)$
+      nakijken: {getallen: [19.2, 16.1], tol: 0.06}
+      sectie: 2
+    - opgave: |-
+        Bij welke hoek hoort $B$, in graden? Waarom volstaan voor de as hoeken tot $180^\circ$?
+      antwoord: |-
+        $B$ hoort bij $40^\circ + 180^\circ = 220^\circ$, maar dat is dezelfde rechte: na een halve omwenteling krijg je elke as opnieuw
+      nakijken: {getal: 220, eenheid: °}
+      sectie: 2
+    - opgave: |-
+        Het glas verdraait in het montuur: de rand schuift $1{,}5$~mm op. Hoeveel graden staat de as dan verkeerd, op één decimaal?
+      antwoord: |-
+        $\frac{1{,}5}{25} = 0{,}06$ rad $\approx 3{,}4^\circ$
+      nakijken: {getal: 3.4, tol: 0.06, eenheid: °}
+      sectie: 1
+      fouten:
+        - antwoord: 0.06
+          uitleg: |-
+            Dat is de hoek in radialen. Zet hem nog om naar graden.
+
+- id: b1-pr7f
+  soort: bundel
+  pakketten: [7]
+  niveau: 3
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, eenheidscirkel, verwante hoeken, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.15,font=\scriptsize]
+        \draw[grijs,semithick] (-1.75,-1.45) rectangle (1.6,1.75);
+        \draw[->,thick] (-1.75,1.75) -- (-.75,1.75) node[above=2pt] {$x$};
+        \draw[->,thick] (-1.75,1.75) -- (-1.75,.75) node[left=2pt] {$y$};
+        \draw[lijngrijs,dashed] (0,0) circle (1);
+        \foreach \k in {0,...,5}{\filldraw[draw=accent,fill=accent!15,thick] (60*\k:1) circle (.2); \node at (60*\k:1) {$\k$};}
+        \fill[grijs] (0,0) circle (.04) node[below,text=black] {$(400, 300)$};
+      \end{tikzpicture}
+  opgave: |-
+    In een app verschijnt een rond menu: zes knoppen op een cirkel met straal $120$ pixels rond het punt $(400, 300)$. Knop $k$ (met $k = 0, 1, \ldots, 5$) hoort bij de hoek $\theta = k \cdot \frac{\pi}{3}$, in tegenwijzerzin vanaf knop $0$. Op een scherm wijst de $y$-as naar \emph{beneden}. Het midden van een knop staat daarom in $x = 400 + 120\cos\theta$ en $y = 300 - 120\sin\theta$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar staat het midden van knop $1$? Rond af op gehele pixels.
+      antwoord: |-
+        $\bigl(400 + 120\cos\frac{\pi}{3};\ 300 - 120\sin\frac{\pi}{3}\bigr) \approx (460, 196)$
+      nakijken: {getallen: [460, 196], tol: 0.5}
+      sectie: 2
+      fouten:
+        - antwoord: [460, 404]
+          uitleg: |-
+            Op een scherm wijst de y-as naar beneden: trek 120 maal de sinus af.
+    - opgave: |-
+        Welke knop staat even hoog als knop $1$? Verklaar met verwante hoeken.
+      antwoord: |-
+        knop $2$: $\frac{2\pi}{3} = \pi - \frac{\pi}{3}$, en supplementaire hoeken hebben dezelfde sinus
+      nakijken: {getal: 2}
+      sectie: 3
+    - opgave: |-
+        Een programmeur schrijft per vergissing \mbox{$y = 300 + 120\sin\theta$}. Welke knoppen staan dan nog op hun juiste plaats? Antwoord online van klein naar groot.
+      antwoord: |-
+        die met $\sin\theta = 0$: de knoppen $0$ en $3$
+      nakijken: {getallen: [0, 3]}
+      sectie: 2
+    - opgave: |-
+        Bij het openen draait het menu mee: elke knop schuift van de hoek $0$ over de cirkel naar haar plaats, in tegenwijzerzin. Hoeveel pixels legt knop $4$ af, op een geheel getal?
+      antwoord: |-
+        $120 \cdot \frac{4\pi}{3} = 160\pi \approx 503$ pixels
+      nakijken: {getal: 503, tol: 0.6}
+      sectie: 1
+
 - id: b1-pr8a
   soort: bundel
   pakketten: [8]
@@ -950,6 +1347,96 @@
         Een kolf van $20$ cm diameter moet dezelfde wandsnelheid krijgen. Welk toerental kies je?
       antwoord: |-
         de straal is dubbel zo groot, dus de helft: $60$ tpm
+
+- id: b1-pr8e
+  soort: bundel
+  pakketten: [8]
+  niveau: 2
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, georiënteerde hoek, booglengte, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.5,font=\scriptsize]
+        \draw[grijs,semithick] (0,0) circle (1.12);
+        \draw[grijs] (225:.95) arc (225:-45:.95);
+        \foreach \d in {0,...,10}{\draw[grijs] (225-27*\d:.85) -- (225-27*\d:.95);}
+        \foreach \d in {0,2,...,10}{\node at (225-27*\d:.68) {$\d$};}
+        \draw[accent,line width=1.2pt] (0,0) -- (225-27*3:.86);
+        \fill[accent] (0,0) circle (.05);
+        \node at (0,-.42) {bar};
+      \end{tikzpicture}
+  opgave: |-
+    De drukmeter op een reactorvat loopt van $0$ tot $10$ bar. De wijzer draait in wijzerzin over een schaal van $\frac{3\pi}{2}$ rad ($270^\circ$). Je meet de stand van de wijzer zoals op de eenheidscirkel: vanaf rechts, in tegenwijzerzin positief. Bij $0$ bar staat de wijzer op $\frac{5\pi}{4}$. De punt van de wijzer ligt $3$ cm van het midden, en dat is de oorsprong. Op de figuur is de druk $3$ bar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Over welke hoek draait de wijzer als de druk met $1$ bar stijgt? Geef de georiënteerde hoek in radialen, exact of op drie decimalen.
+      antwoord: |-
+        $-\frac{3\pi}{2} : 10 = -\frac{3\pi}{20} \approx -0{,}471$
+      nakijken: {getal: -0.4712, tol: 0.001}
+      fouten:
+        - antwoord: 0.471
+          uitleg: |-
+            De wijzer draait in wijzerzin: de georiënteerde hoek is negatief.
+      sectie: 2
+    - opgave: |-
+        Op welke hoek staat de wijzer bij $5$ bar, in radialen? Exact of op drie decimalen.
+      antwoord: |-
+        $\frac{5\pi}{4} - 5 \cdot \frac{3\pi}{20} = \frac{\pi}{2}$: recht naar boven
+      nakijken: {getal: 1.5708, tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        Waar staat de punt van de wijzer bij $10$ bar? Geef de coördinaten in cm, op één decimaal.
+      antwoord: |-
+        de hoek is $\frac{5\pi}{4} - \frac{3\pi}{2} = -\frac{\pi}{4}$, dus het punt is $(3\cos(-\frac{\pi}{4});\ 3\sin(-\frac{\pi}{4})) \approx (2{,}1;\ -2{,}1)$
+      nakijken: {getallen: [2.1, -2.1], tol: 0.06}
+      sectie: 2
+    - opgave: |-
+        De druk stijgt van $2$ naar $6$ bar. Welke afstand legt de punt van de wijzer af, in cm op één decimaal?
+      antwoord: |-
+        $3 \cdot 4 \cdot \frac{3\pi}{20} \approx 5{,}7$ cm
+      nakijken: {getal: 5.7, tol: 0.06, eenheid: cm}
+      sectie: 1
+
+- id: b1-pr8f
+  soort: bundel
+  pakketten: [8]
+  niveau: 3
+  thema: |-
+    Uit de praktijk
+  tags: [goniometrie, georiënteerde hoek, graden, context]
+  opgave: |-
+    In een polarimeter gaat licht door een buis met een oplossing. Sacharose (gewone suiker) draait de trillingsrichting van het licht over $66{,}5 \cdot \ell \cdot c$ graden, met $\ell$ de lengte van de buis in dm en $c$ de concentratie in g/mL. Chemici noemen die draaiing positief als ze in \emph{wijzerzin} gaat voor wie naar de lichtbron kijkt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Over hoeveel graden draait een suikeroplossing van $0{,}16$ g/mL het licht in een buis van $2$ dm, op één decimaal?
+      antwoord: |-
+        $66{,}5 \cdot 2 \cdot 0{,}16 \approx 21{,}3^\circ$ in wijzerzin
+      nakijken: {getal: 21.3, tol: 0.06, eenheid: °}
+      sectie: 1
+    - opgave: |-
+        Schrijf die draaiing als een georiënteerde hoek in radialen, met de afspraak van de eenheidscirkel. Rond af op twee decimalen.
+      antwoord: |-
+        in wijzerzin is negatief: $-21{,}28 \cdot \frac{\pi}{180} \approx -0{,}37$
+      nakijken: {getal: -0.37, tol: 0.006}
+      sectie: 2
+      fouten:
+        - antwoord: 0.37
+          uitleg: |-
+            Op de eenheidscirkel is een draaiing in wijzerzin negatief, anders dan bij de chemici.
+    - opgave: |-
+        Een andere suikeroplossing draait het licht over $10^\circ$ in dezelfde buis. Bereken haar concentratie in g/mL, op drie decimalen.
+      antwoord: |-
+        $c = \frac{10}{66{,}5 \cdot 2} \approx 0{,}075$ g/mL
+      nakijken: {getal: 0.075, tol: 0.0006, eenheid: g/mL}
+    - opgave: |-
+        De trillingsrichting is een rechte: na een halve omwenteling zie je dezelfde stand. Een onbekende stof geeft de aflezing $40^\circ$; de echte hoek is $40^\circ$ of $220^\circ$. Bij de helft van de concentratie halveert de echte hoek, en lees je $110^\circ$ af. Hoe groot was de echte hoek, in graden?
+      antwoord: |-
+        $220^\circ$: de helft is $110^\circ$; bij $40^\circ$ zou je $20^\circ$ aflezen
+      nakijken: {getal: 220, eenheid: °}
+      sectie: 2
 
 - id: b1-geo1
   soort: bundel
@@ -1157,6 +1644,94 @@
       antwoord: |-
         $45$ minuten in wijzerzin: $-\frac{3}{4} \cdot 2\pi = -\frac{3\pi}{2}$
 
+- id: b1-geo7
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Georiënteerde hoeken
+  sectie: 2
+  tags: [goniometrie, georiënteerde hoek, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.4,font=\scriptsize]
+        \draw[grijs,semithick] (0,0) circle (1);
+        \foreach \s in {0,...,39}{\draw[grijs] (90-9*\s:.92) -- (90-9*\s:1);}
+        \foreach \s in {0,5,...,35}{\draw[grijs,thick] (90-9*\s:.86) -- (90-9*\s:1); \node at (90-9*\s:.7) {$\s$};}
+        \fill[grijs] (0,0) circle (.16);
+        \fill[accent] (90:1.04) -- (83:1.24) -- (97:1.24) -- cycle;
+      \end{tikzpicture}
+  opgave: |-
+    De draaischijf van een cijferslot heeft $40$ streepjes op gelijke afstand, genummerd van $0$ tot $39$. Bovenaan zit een teken dat niet meedraait. In het begin wijst het teken naar $0$. Een draaiing van de schijf is een georiënteerde hoek: tegenwijzerzin is positief. Geef elke hoek in radialen, exact of op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je draait de schijf in tegenwijzerzin tot het teken voor het eerst naar $15$ wijst. Over welke hoek?
+      antwoord: |-
+        $15$ streepjes van $\frac{2\pi}{40}$: $15 \cdot \frac{\pi}{20} = \frac{3\pi}{4} \approx 2{,}36$
+      nakijken: {getal: 2.3562, tol: 0.006}
+    - opgave: |-
+        Vanaf $15$ draai je in wijzerzin, eerst twee volle toeren en dan verder in dezelfde zin tot het teken voor het eerst naar $35$ wijst. Over welke hoek?
+      antwoord: |-
+        van $15$ over $0$ terug naar $35$ zijn nog $20$ streepjes: $-(2 \cdot 2\pi + \pi) = -5\pi \approx -15{,}71$
+      nakijken: {getal: -15.708, tol: 0.006}
+      fouten:
+        - antwoord: 15.71
+          uitleg: |-
+            In wijzerzin is de georiënteerde hoek negatief.
+    - opgave: |-
+        De schijf staat weer op $0$. Je draait haar over $-\frac{7\pi}{10}$. Naar welk getal wijst het teken?
+      antwoord: |-
+        $\frac{7\pi}{10} = 14 \cdot \frac{\pi}{20}$: $14$ streepjes in wijzerzin, dus $40 - 14 = 26$
+      nakijken: {getal: 26}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Let op de draaizin: in wijzerzin komen de getallen 39, 38, 37, ... onder het teken.
+
+- id: b1-geo6
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Georiënteerde hoeken
+  sectie: 2
+  tags: [goniometrie, georiënteerde hoek, eenheidscirkel]
+  opgave: |-
+    Twee punten $P$ en $Q$ vertrekken samen in $(1, 0)$ en draaien over de eenheidscirkel. $P$ draait in tegenwijzerzin, over $1$ rad per seconde. $Q$ draait in wijzerzin, over $2$ rad per seconde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij welke georiënteerde hoek (in radialen) staat $Q$ na $1{,}5$ s? In welk kwadrant is dat? Geef online de hoek.
+      antwoord: |-
+        $-3$, in het derde kwadrant
+      nakijken: {getal: -3}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Q draait in wijzerzin: de georiënteerde hoek is negatief.
+    - opgave: |-
+        Na hoeveel seconden ontmoeten $P$ en $Q$ elkaar voor het eerst, op twee decimalen?
+      antwoord: |-
+        samen leggen ze dan $2\pi$ af: $t + 2t = 2\pi$, dus $t = \frac{2\pi}{3} \approx 2{,}09$ s
+      nakijken: {getal: 2.09, tol: 0.006, eenheid: s}
+      fouten:
+        - antwoord: 6.28
+          uitleg: |-
+            Dan is P al helemaal rond. De twee punten lopen naar elkaar toe: samen leggen ze de omtrek af.
+    - opgave: |-
+        Geef de coördinaten van dat ontmoetingspunt, op twee decimalen.
+      antwoord: |-
+        $\bigl(\cos\frac{2\pi}{3};\ \sin\frac{2\pi}{3}\bigr) \approx (-0{,}50;\ 0{,}87)$
+      nakijken: {getallen: [-0.5, 0.87], tol: 0.006}
+    - opgave: |-
+        Hoe vaak ontmoeten ze elkaar in de eerste minuut? Het vertrek telt niet mee.
+      antwoord: |-
+        één keer per $\frac{2\pi}{3}$ s, en $\frac{60 \cdot 3}{2\pi} \approx 28{,}6$: $28$ keer
+      nakijken: {getal: 28}
+      fouten:
+        - antwoord: 29
+          uitleg: |-
+            Rond hier naar beneden af: de 29ste ontmoeting valt net na de eerste minuut.
+
 - id: b1-pt1
   soort: bundel
   pakketten: [1, 2, 3, 4]
@@ -1283,6 +1858,195 @@
       antwoord: |-
         $(2{,}7;\ -4{,}2)$
 
+- id: b1-pt6
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Punten op de cirkel
+  tags: [goniometrie, eenheidscirkel, aflezen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=2.05,font=\scriptsize]
+        \draw[black!18,very thin,step=.2] (-1.2,-1.2) grid (1.2,1.2);
+        \draw[->,grijs] (-1.25,0) -- (1.35,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-1.25) -- (0,1.35) node[above,text=black] {$y$};
+        \draw[grijs,semithick] (0,0) circle (1);
+        \node[below right,inner sep=1.5pt,fill=white] at (1.02,-.02) {$1$};
+        \node[above left,inner sep=1.5pt,fill=white] at (-.02,1.02) {$1$};
+        \foreach \x/\y/\n/\p in {.6/.8/P/above right,-.8/.6/Q/above left,-.6/-.8/R/below left,.6/-.8/S/below right,.8/.6/T/above right,-.6/.8/U/above left}
+          \fill[accent] (\x,\y) circle (.035) node[\p,text=black,inner sep=2pt] {$\n$};
+      \end{tikzpicture}
+  opgave: |-
+    De punten liggen op de eenheidscirkel. Een hokje is $0{,}2$ breed. $P$ hoort bij de hoek $\alpha$ en $Q$ bij de hoek $\beta$. Lees af, zonder te rekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot is $\sin\alpha$?
+      antwoord: |-
+        $0{,}8$, de $y$-coördinaat van $P$
+      nakijken: {getal: 0.8, tol: 0.05}
+      sectie: 2
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Dat is de cosinus, de x-coördinaat. De sinus is de y-coördinaat.
+    - opgave: |-
+        Hoe groot is $\cos\beta$?
+      antwoord: |-
+        $-0{,}8$, de $x$-coördinaat van $Q$
+      nakijken: {getal: -0.8, tol: 0.05}
+      sectie: 2
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Dat is de sinus, de y-coördinaat. De cosinus is de x-coördinaat.
+    - opgave: |-
+        Welk punt hoort bij de hoek $-\alpha$?
+      antwoord: |-
+        $S$, het spiegelbeeld van $P$ om de $x$-as
+      nakijken: {keuze: {opties: ['$R$', '$S$', '$T$', '$U$'], juist: 1}}
+      sectie: 3
+    - opgave: |-
+        Welk punt hoort bij de hoek $\pi - \beta$?
+      antwoord: |-
+        $T$, het spiegelbeeld van $Q$ om de $y$-as
+      nakijken: {keuze: {opties: ['$R$', '$S$', '$T$', '$U$'], juist: 2}}
+      sectie: 3
+
+- id: b1-pt7
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Punten op de cirkel
+  sectie: 2
+  tags: [goniometrie, eenheidscirkel, inzicht]
+  opgave: |-
+    Bestaat er een hoek $\theta$ waarvoor dit klopt? Verklaar met de eenheidscirkel, zonder de hoek te berekenen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\cos\theta = \frac{\pi}{3}$
+      antwoord: |-
+        neen: $\frac{\pi}{3} \approx 1{,}05$, en geen punt van de cirkel heeft een $x$-coördinaat groter dan $1$
+      nakijken: {keuze: {opties: ['ja', 'neen'], juist: 1}}
+    - opgave: |-
+        $\sin\theta = \frac{\pi}{4}$
+      antwoord: |-
+        ja: $\frac{\pi}{4} \approx 0{,}79$ ligt tussen $-1$ en $1$
+      nakijken: {keuze: {opties: ['ja', 'neen'], juist: 0}}
+    - opgave: |-
+        $3\sin\theta = 2$
+      antwoord: |-
+        ja: $\sin\theta = \frac23$ ligt tussen $-1$ en $1$
+      nakijken: {keuze: {opties: ['ja', 'neen'], juist: 0}}
+    - opgave: |-
+        $\sin\theta = 1$ en $\cos\theta = 1$
+      antwoord: |-
+        neen: het punt $(1, 1)$ ligt niet op de cirkel
+      nakijken: {keuze: {opties: ['ja', 'neen'], juist: 1}}
+    - opgave: |-
+        $\sin\theta = -\cos\theta$
+      antwoord: |-
+        ja: de rechte $y = -x$ snijdt de cirkel, bijvoorbeeld bij $\frac{3\pi}{4}$
+      nakijken: {keuze: {opties: ['ja', 'neen'], juist: 0}}
+
+- id: b1-pt8
+  soort: bundel
+  pakketten: [1, 2, 3, 4]
+  niveau: 1
+  thema: |-
+    Punten op de cirkel
+  sectie: 2
+  tags: [goniometrie, eenheidscirkel, bijzondere hoeken]
+  opgave: |-
+    Een punt op de eenheidscirkel heeft de gegeven coördinaten. Welke hoek in het gegeven interval hoort erbij? Antwoord exact, in radialen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\bigl(-\frac{\sqrt3}{2}, \frac12\bigr)$, in $[0, 2\pi[$
+      antwoord: |-
+        $\frac{5\pi}{6}$
+      nakijken: {getal: 2.618, tol: 0.001}
+    - opgave: |-
+        $\bigl(\frac{\sqrt2}{2}, -\frac{\sqrt2}{2}\bigr)$, in $[0, 2\pi[$
+      antwoord: |-
+        $\frac{7\pi}{4}$
+      nakijken: {getal: 5.4978, tol: 0.001}
+      fouten:
+        - antwoord: -0.7854
+          uitleg: |-
+            Die hoek hoort bij het punt, maar ligt niet in het gevraagde interval. Tel een volledige omwenteling op.
+    - opgave: |-
+        $\bigl(-\frac12, -\frac{\sqrt3}{2}\bigr)$, in $]{-\pi}, \pi]$
+      antwoord: |-
+        $-\frac{2\pi}{3}$
+      nakijken: {getal: -2.0944, tol: 0.001}
+      fouten:
+        - antwoord: 4.1888
+          uitleg: |-
+            Die hoek hoort bij het punt, maar is groter dan pi. Trek een volledige omwenteling af.
+    - opgave: |-
+        $\bigl(\frac12, \frac{\sqrt3}{2}\bigr)$, in $[2\pi, 4\pi[$
+      antwoord: |-
+        $\frac{\pi}{3} + 2\pi = \frac{7\pi}{3}$
+      nakijken: {getal: 7.3304, tol: 0.001}
+
+- id: b1-pt9
+  soort: bundel
+  pakketten: [3, 4]
+  niveau: 2
+  thema: |-
+    Punten op de cirkel
+  tags: [goniometrie, eenheidscirkel, tangens]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.62,font=\scriptsize]
+        \roosterleeg{-3}{1}{3}{-3}{1}{3}
+        \draw[grijs,dashed] (-2,0) node[below=1pt,fill=white,inner sep=1pt,text=black] {$-2$} -- (-2,3) -- (0,3) node[right=1pt,fill=white,inner sep=1pt,text=black] {$3$};
+        \draw[grijs,semithick] (0,0) circle (1);
+        \draw[accent,thick] ({-6.6/3},3.3) -- ({6.6/3},-3.3);
+        \vol{(-2,3)}
+        \fill[accent] ({-2/sqrt(13)},{3/sqrt(13)}) circle (2.2pt);
+        \fill[accent] ({2/sqrt(13)},{-3/sqrt(13)}) circle (2.2pt);
+        \node[left=2pt,fill=white,inner sep=1pt] at (-2,3) {$R$};
+        \node[inner sep=1pt] at (-1.1,.85) {$P$};
+        \node[inner sep=1pt] at (1.1,-.85) {$Q$};
+      \end{tikzpicture}
+  opgave: |-
+    De rechte door de oorsprong $O$ en $R(-2, 3)$ snijdt de eenheidscirkel in $P$ (tweede kwadrant) en $Q$ (vierde kwadrant). $P$ hoort bij de hoek $\theta$. Antwoord exact.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $\tan\theta$ af als richtingscoëfficiënt.
+      antwoord: |-
+        $\tan\theta = \frac{3}{-2} = -\frac32$
+      nakijken: {getal: -1.5}
+      sectie: 2
+      fouten:
+        - antwoord: -0.6667
+          uitleg: |-
+            De tangens is y gedeeld door x, niet omgekeerd.
+    - opgave: |-
+        Bereken $\cos\theta$ en $\sin\theta$. Tip: $P$ ligt op afstand $1$ van $O$, $R$ op afstand $\sqrt{13}$.
+      antwoord: |-
+        deel de coördinaten van $R$ door $\sqrt{13}$: $\cos\theta = -\frac{2\sqrt{13}}{13}$ en $\sin\theta = \frac{3\sqrt{13}}{13}$
+      nakijken: {getallen: [-0.5547, 0.83205], tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        Geef de coördinaten van $Q$. Waarom is de tangens van de hoek bij $Q$ dezelfde als bij $P$?
+      antwoord: |-
+        $\bigl(\frac{2\sqrt{13}}{13}, -\frac{3\sqrt{13}}{13}\bigr)$; de hoek bij $Q$ is $\pi + \theta$, en beide punten liggen op dezelfde rechte door $O$
+      nakijken: {getallen: [0.5547, -0.83205], tol: 0.001}
+      sectie: 3
+    - opgave: |-
+        De rechte door $O$ loodrecht op $OR$ snijdt de cirkel in twee punten. Hoe groot is de tangens van de hoeken bij die punten?
+      antwoord: |-
+        het product van de richtingscoëfficiënten is $-1$: $\frac{-1}{-3/2} = \frac23$
+      nakijken: {getal: 0.66667, tol: 0.001}
+      sectie: 2
+
 - id: b1-pt4
   soort: bundel
   niveau: 1
@@ -1327,6 +2091,88 @@
         $\cos 5\pi$
       antwoord: |-
         negatief
+
+- id: b1-vgl1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Schatten en vergelijken
+  tags: [goniometrie, eenheidscirkel, schatten]
+  opgave: |-
+    Welk teken hoort op de plaats van het vierkantje? De hoeken staan in radialen. Denk aan de punten op de eenheidscirkel, zonder rekentoestel.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\sin 1{,}2 \ \square\ \sin 1{,}3$
+      antwoord: |-
+        $<$: tot $\frac{\pi}{2} \approx 1{,}57$ stijgt het punt
+      nakijken: {keuze: {opties: ['$<$', '$=$', '$>$'], juist: 0}}
+      sectie: 2
+    - opgave: |-
+        $\cos 0{,}3 \ \square\ \cos 0{,}4$
+      antwoord: |-
+        $>$: het punt schuift naar links
+      nakijken: {keuze: {opties: ['$<$', '$=$', '$>$'], juist: 2}}
+      sectie: 2
+    - opgave: |-
+        $\sin(-1) \ \square\ \sin 1$
+      antwoord: |-
+        $<$: tegengestelde getallen, en $\sin 1 > 0$
+      nakijken: {keuze: {opties: ['$<$', '$=$', '$>$'], juist: 0}}
+      sectie: 3
+    - opgave: |-
+        $\cos(-2) \ \square\ \cos 2$
+      antwoord: |-
+        $=$: tegengestelde hoeken hebben dezelfde cosinus
+      nakijken: {keuze: {opties: ['$<$', '$=$', '$>$'], juist: 1}}
+      sectie: 3
+    - opgave: |-
+        $\cos 3 \ \square\ \cos(\pi - 3)$
+      antwoord: |-
+        $<$: supplementaire hoeken hebben een tegengestelde cosinus, en $\cos 3 < 0$
+      nakijken: {keuze: {opties: ['$<$', '$=$', '$>$'], juist: 0}}
+      sectie: 3
+
+- id: b1-vgl2
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Schatten en vergelijken
+  sectie: 2
+  tags: [goniometrie, eenheidscirkel, schatten, aflezen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.5,font=\scriptsize]
+        \eenheidscirkel
+        \foreach \k in {1,...,6}{\fill[accent] ({\k*57.2958}:1) circle (.035); \node at ({\k*57.2958}:1.18) {$P_{\k}$};}
+        \fill[grijs] (1,0) circle (.035);
+        \draw[->,accent] (8:.72) arc (8:50:.72);
+      \end{tikzpicture}
+  opgave: |-
+    Een punt vertrekt in $(1, 0)$ en draait in tegenwijzerzin over de eenheidscirkel. Na elke radiaal zet je een stip: $P_1$ bij de hoek $1$, $P_2$ bij de hoek $2$, tot $P_6$. Antwoord met de figuur, zonder rekentoestel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel van de getallen $\sin 1, \sin 2, \ldots, \sin 6$ zijn negatief?
+      antwoord: |-
+        $3$: de laatste drie stippen liggen onder de $x$-as
+      nakijken: {getal: 3}
+    - opgave: |-
+        Voor welk geheel getal $n$ van $1$ tot en met $6$ is $\sin n$ het grootst? En voor welk is $\cos n$ het kleinst? Antwoord online in die volgorde.
+      antwoord: |-
+        $n = 2$ (de hoogste stip) en $n = 3$ (de stip het meest naar links)
+      nakijken: {getallen: [2, 3]}
+    - opgave: |-
+        Rangschik $\sin 1$, $\sin 2$ en $\sin 3$ van klein naar groot.
+      antwoord: |-
+        $\sin 3 < \sin 1 < \sin 2$
+      nakijken: {keuze: {opties: ['$\sin 1 < \sin 2 < \sin 3$', '$\sin 3 < \sin 2 < \sin 1$', '$\sin 3 < \sin 1 < \sin 2$'], juist: 2}}
+    - opgave: |-
+        Hoe lang is de boog van $P_6$ verder naar $(1, 0)$, op twee decimalen? Nu mag het rekentoestel.
+      antwoord: |-
+        $2\pi - 6 \approx 0{,}28$
+      nakijken: {getal: 0.28, tol: 0.006}
 
 - id: b1-pt5
   soort: bundel
@@ -1969,6 +2815,40 @@
         $-0{,}654$
       nakijken: {getal: -0.654, tol: 0.005}
 
+- id: b1-rt3
+  soort: bundel
+  pakketten: [1, 2, 5, 6, 7, 8]
+  niveau: 1
+  thema: |-
+    Rekentoestel
+  sectie: 2
+  tags: [goniometrie, rekentoestel, 'fout: graden of radialen']
+  opgave: |-
+    Iemand tikt de invoer in en krijgt deze uitkomst. Stond het rekentoestel in graden of in radialen? Beslis zonder rekentoestel.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\sin 30 \approx -0{,}988$
+      antwoord: |-
+        radialen: $\sin 30^\circ$ is $0{,}5$
+      nakijken: {keuze: {opties: ['graden', 'radialen'], juist: 1}}
+    - opgave: |-
+        $\cos 2 \approx 0{,}999$
+      antwoord: |-
+        graden: $2$ rad ligt in het tweede kwadrant, waar de cosinus negatief is
+      nakijken: {keuze: {opties: ['graden', 'radialen'], juist: 0}}
+    - opgave: |-
+        $\sin 1 \approx 0{,}017$
+      antwoord: |-
+        graden: $1$ rad is bijna $60^\circ$, met een sinus van meer dan $0{,}8$
+      nakijken: {keuze: {opties: ['graden', 'radialen'], juist: 0}}
+    - opgave: |-
+        $\cos 180 \approx -0{,}598$
+      antwoord: |-
+        radialen: $\cos 180^\circ$ is $-1$
+      nakijken: {keuze: {opties: ['graden', 'radialen'], juist: 1}}
+
 - id: b1-gf1
   soort: bundel
   pakketten: [3, 4]
@@ -2167,6 +3047,88 @@
         $\dfrac{\sin x}{1 + \cos x} + \dfrac{1 + \cos x}{\sin x} = \dfrac{2}{\sin x}$
       antwoord: |-
         Op één noemer: $\frac{\sin^2 x + 1 + 2\cos x + \cos^2 x}{(1 + \cos x)\sin x} = \frac{2 + 2\cos x}{(1 + \cos x)\sin x} = \frac{2}{\sin x}$.
+
+- id: b1-info1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Genoeg informatie?
+  tags: [goniometrie, inzicht]
+  opgave: |-
+    Kun je het gevraagde bepalen met deze gegevens? Bepaal het dan. Zo niet, zeg waarom niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een boog is $12$ cm lang en hoort bij een middelpuntshoek van $40^\circ$. Gevraagd: de straal.
+      antwoord: |-
+        genoeg: $40^\circ = \frac{2\pi}{9}$, dus $r = 12 : \frac{2\pi}{9} \approx 17{,}2$ cm
+      nakijken: {keuze: {opties: ['genoeg', 'niet genoeg'], juist: 0}}
+      sectie: 1
+    - opgave: |-
+        Een punt van de eenheidscirkel heeft $y$-coördinaat $0{,}6$. Gevraagd: zijn $x$-coördinaat.
+      antwoord: |-
+        niet genoeg: $x = 0{,}8$ of $x = -0{,}8$; je moet het kwadrant kennen
+      nakijken: {keuze: {opties: ['genoeg', 'niet genoeg'], juist: 1}}
+      sectie: 2
+    - opgave: |-
+        Op twee cirkels teken je dezelfde middelpuntshoek. De stralen verschillen $4$ cm, de bogen verschillen $6$ cm. Gevraagd: de hoek.
+      antwoord: |-
+        genoeg: $6 = 4\theta$, dus $\theta = 1{,}5$ rad
+      nakijken: {keuze: {opties: ['genoeg', 'niet genoeg'], juist: 0}}
+      sectie: 1
+    - opgave: |-
+        Een wiel draait over $10$ rad. Gevraagd: de afstand die een punt op de rand aflegt.
+      antwoord: |-
+        niet genoeg: die afstand is $10$ keer de straal, en de straal ken je niet
+      nakijken: {keuze: {opties: ['genoeg', 'niet genoeg'], juist: 1}}
+      sectie: 1
+    - opgave: |-
+        De hoek $\theta$ ligt tussen $\frac{\pi}{2}$ en $\pi$. Gevraagd: het teken van $\sin(-\theta)$.
+      antwoord: |-
+        genoeg: $\sin\theta > 0$, dus $\sin(-\theta) = -\sin\theta$ is negatief
+      nakijken: {keuze: {opties: ['genoeg', 'niet genoeg'], juist: 0}}
+      sectie: 3
+
+- id: b1-asn1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit?
+  tags: [goniometrie, inzicht]
+  opgave: |-
+    Klopt de uitspraak altijd, soms of nooit? Verklaar, of geef een voorbeeld en een tegenvoorbeeld.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De middelpuntshoek is groter dan $60^\circ$. De boog is langer dan de straal.
+      antwoord: |-
+        altijd: de boog is langer dan de straal vanaf $1$ rad $\approx 57{,}3^\circ$
+      nakijken: {keuze: {opties: ['altijd', 'soms', 'nooit'], juist: 0}}
+      sectie: 1
+    - opgave: |-
+        De hoek $\theta$ ligt tussen $3$ en $4$ rad. Dan is $\sin\theta$ negatief.
+      antwoord: |-
+        soms: wel bij $3{,}5$, niet bij $3{,}1$, want $3{,}1 < \pi$
+      nakijken: {keuze: {opties: ['altijd', 'soms', 'nooit'], juist: 1}}
+      sectie: 2
+    - opgave: |-
+        De hoek $\theta$ ligt tussen $5$ en $6$ rad. Dan is $\cos\theta$ positief.
+      antwoord: |-
+        altijd: die hoeken liggen tussen $\frac{3\pi}{2} \approx 4{,}71$ en $2\pi \approx 6{,}28$, in het vierde kwadrant
+      nakijken: {keuze: {opties: ['altijd', 'soms', 'nooit'], juist: 0}}
+      sectie: 2
+    - opgave: |-
+        $\sin(-\theta) = \sin\theta$
+      antwoord: |-
+        soms: alleen als $\sin\theta = 0$, zoals bij $\theta = \pi$; niet bij $\theta = 1$
+      nakijken: {keuze: {opties: ['altijd', 'soms', 'nooit'], juist: 1}}
+      sectie: 3
+    - opgave: |-
+        Een van de getallen $\sin\theta$ en $\sin(\pi - \theta)$ is positief en het andere negatief.
+      antwoord: |-
+        nooit: supplementaire hoeken hebben dezelfde sinus
+      nakijken: {keuze: {opties: ['altijd', 'soms', 'nooit'], juist: 2}}
+      sectie: 3
 
 - id: b1-wnw1
   soort: bundel
@@ -2414,6 +3376,44 @@
       antwoord: |-
         Andersom: $\omega = \frac{2\pi \cdot 3000}{60} = 100\pi \approx 314$ rad/s.
 
+- id: b1-fout5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [goniometrie, fout zoeken]
+  opgave: |-
+    In elke uitwerking zit één foute stap. Welke? Maak de uitwerking daarna juist.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Gevraagd: de boog bij een hoek van $150^\circ$ op een cirkel met een diameter van $8$ cm.\newline
+        Stap 1: de straal is $r = 4$ cm.\newline
+        Stap 2: $\theta = 150 \cdot \frac{\pi}{180} = \frac{5\pi}{6}$.\newline
+        Stap 3: $s = \theta : r = \frac{5\pi}{6} : 4 \approx 0{,}65$ cm.
+      antwoord: |-
+        stap 3: de boog is $s = r\theta = 4 \cdot \frac{5\pi}{6} \approx 10{,}47$ cm
+      nakijken: {keuze: {opties: ['stap 1', 'stap 2', 'stap 3'], juist: 2}}
+      sectie: 1
+    - opgave: |-
+        Gevraagd: het teken van $\cos(-4)$.\newline
+        Stap 1: $\cos(-4) = -\cos 4$.\newline
+        Stap 2: $4$ rad ligt in het derde kwadrant, dus $\cos 4 < 0$.\newline
+        Stap 3: $\cos(-4)$ is dus positief.
+      antwoord: |-
+        stap 1: $\cos(-4) = \cos 4$, dus $\cos(-4)$ is negatief
+      nakijken: {keuze: {opties: ['stap 1', 'stap 2', 'stap 3'], juist: 0}}
+      sectie: 3
+    - opgave: |-
+        Gevraagd: het aantal volle toeren van een rad met een straal van $0{,}3$ m dat $6$ m ver rolt.\newline
+        Stap 1: $\theta = 6 : 0{,}3 = 20$ rad.\newline
+        Stap 2: $20 : \pi \approx 6{,}37$ toeren.\newline
+        Stap 3: het rad maakt dus $6$ volle toeren.
+      antwoord: |-
+        stap 2: een toer is $2\pi$ rad, dus $20 : 2\pi \approx 3{,}18$ toeren, en $3$ volle toeren
+      nakijken: {keuze: {opties: ['stap 1', 'stap 2', 'stap 3'], juist: 1}}
+      sectie: 1
+
 - id: b1-ctx1
   soort: bundel
   niveau: 2
@@ -2475,6 +3475,53 @@
       antwoord: |-
         $26\,570 \cdot \frac{\pi}{6} \approx 13\,912$ km
 
+- id: b1-ctx5
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [goniometrie, booglengte, georiënteerde hoek, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.05,font=\scriptsize]
+        \draw[grijs!45,line width=4pt] (-.9,0) -- (0,0) arc (-90:60:1) arc (240:180:1);
+        \draw[accent,thick] (-.9,0) -- (0,0) arc (-90:60:1) arc (240:180:1);
+        \foreach \h in {-90,-60,...,60}{\draw[thick] ([shift={(0,1)}]\h:.88) -- ([shift={(0,1)}]\h:1.12);}
+        \foreach \h in {210,180}{\draw[thick] ([shift={(1,{1+sqrt(3)})}]\h:.88) -- ([shift={(1,{1+sqrt(3)})}]\h:1.12);}
+        \draw[->,thick] (-.75,-.25) -- (-.25,-.25);
+        \node[below] at (-.5,-.27) {rijrichting};
+      \end{tikzpicture}
+  opgave: |-
+    Een modelspoorbaan heeft gebogen stukken die allemaal gelijk zijn: een boog van $30^\circ$ met een straal van $40$ cm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang is één gebogen stuk, in cm op één decimaal?
+      antwoord: |-
+        $40 \cdot \frac{\pi}{6} \approx 20{,}9$ cm
+      nakijken: {getal: 20.9, tol: 0.06, eenheid: cm}
+      sectie: 1
+      fouten:
+        - antwoord: 1200
+          uitleg: |-
+            Zet de hoek eerst om naar radialen.
+    - opgave: |-
+        Op de figuur rijdt een trein over $5$ stukken die naar links buigen en dan over $2$ stukken die naar rechts buigen. Over welke georiënteerde hoek is zijn rijrichting gedraaid, in radialen (exact of op twee decimalen)?
+      antwoord: |-
+        $5 \cdot \frac{\pi}{6} - 2 \cdot \frac{\pi}{6} = \frac{\pi}{2} \approx 1{,}57$
+      nakijken: {getal: 1.5708, tol: 0.006}
+      sectie: 2
+      fouten:
+        - antwoord: 3.67
+          uitleg: |-
+            Naar rechts buigen is in wijzerzin: die hoeken zijn negatief.
+    - opgave: |-
+        Een gesloten baan zonder kruising heeft $18$ gebogen stukken en ook rechte stukken. Na één rondje in tegenwijzerzin is de rijrichting in totaal over $2\pi$ gedraaid. Hoeveel gebogen stukken buigen naar rechts?
+      antwoord: |-
+        $2\pi$ is $12$ stukken naar links meer dan naar rechts: $15$ naar links en $3$ naar rechts
+      nakijken: {getal: 3}
+      sectie: 2
+
 - id: b1-ctx4
   soort: bundel
   niveau: 1
@@ -2523,6 +3570,92 @@
     Een wiel rolt zonder te slippen $1$ m vooruit en draait daarbij precies $2$ toeren. Hoe groot is zijn straal?
   antwoord: |-
     $2 \cdot 2\pi r = 1$, dus $r = \frac{1}{4\pi} \approx 0{,}080$ m, ongeveer $8$ cm
+
+- id: b1-denk6
+  soort: bundel
+  pakketten: [1, 2, 3, 4]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [goniometrie, denkopgave, symmetrie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.35,font=\scriptsize]
+        \eenheidscirkel
+        \draw[accent,thick] (0:1) -- (72:1) -- (144:1) -- (216:1) -- (288:1) -- cycle;
+        \foreach \h in {0,72,...,288}{\fill[accent] (\h:1) circle (.035);}
+        \node[above right,inner sep=2pt] at (72:1) {$\frac{2\pi}{5}$};
+        \node[above left,inner sep=2pt] at (144:1) {$\frac{4\pi}{5}$};
+        \node[below left,inner sep=2pt] at (216:1) {$\frac{6\pi}{5}$};
+        \node[below right,inner sep=2pt] at (288:1) {$\frac{8\pi}{5}$};
+      \end{tikzpicture}
+  opgave: |-
+    De hoekpunten van een regelmatige vijfhoek liggen op de eenheidscirkel, bij de hoeken $0$, $\frac{2\pi}{5}$, $\frac{4\pi}{5}$, $\frac{6\pi}{5}$ en $\frac{8\pi}{5}$. Je hoeft geen enkele cosinus of sinus apart te berekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Verklaar met een spiegeling waarom de som van de vijf sinussen $0$ is.
+      antwoord: |-
+        spiegel om de $x$-as: de sinussen bij $\frac{2\pi}{5}$ en $\frac{8\pi}{5}$ zijn tegengesteld, die bij $\frac{4\pi}{5}$ en $\frac{6\pi}{5}$ ook, en $\sin 0 = 0$
+      sectie: 3
+    - opgave: |-
+        Door de symmetrie van de vijfhoek is ook de som van de vijf cosinussen $0$. Bereken daarmee exact $\cos\frac{2\pi}{5} + \cos\frac{4\pi}{5}$.
+      antwoord: |-
+        gespiegelde punten hebben dezelfde cosinus: $1 + 2\bigl(\cos\frac{2\pi}{5} + \cos\frac{4\pi}{5}\bigr) = 0$, dus de som is $-\frac12$
+      nakijken: {getal: -0.5, tol: 0.001}
+      sectie: 3
+    - opgave: |-
+        Ook bij een regelmatige negenhoek met een hoekpunt in $(1, 0)$ is de som van alle cosinussen $0$. Bereken daarmee exact $\cos\frac{2\pi}{9} + \cos\frac{4\pi}{9} + \cos\frac{8\pi}{9}$.
+      antwoord: |-
+        $1 + 2\bigl(\cos\frac{2\pi}{9} + \cos\frac{4\pi}{9} + \cos\frac{6\pi}{9} + \cos\frac{8\pi}{9}\bigr) = 0$ en $\cos\frac{6\pi}{9} = \cos\frac{2\pi}{3} = -\frac12$, dus de gevraagde som is $0$
+      nakijken: {getal: 0, tol: 0.001}
+      sectie: 3
+
+- id: b1-denk7
+  soort: bundel
+  pakketten: [1, 2, 3, 5, 6, 7, 8]
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [goniometrie, denkopgave, radialen, schatten]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=2.6,font=\scriptsize]
+        \draw[->,lijngrijs] (-.08,0) -- (1.2,0) node[right,text=black] {$x$};
+        \draw[grijs,semithick] (-12:1) arc (-12:48:1);
+        \draw[accent] (0,0) -- (28:1);
+        \draw[accent,line width=1.5pt] (0:1) arc (0:28:1);
+        \draw[accent,thick,dashed] (28:1) -- ({cos(28)},0);
+        \draw[->,accent] (.3,0) arc (0:28:.3);
+        \node[accent] at (14:.4) {$\theta$};
+        \fill[accent] (28:1) circle (.02) node[above right,text=black] {$P$};
+        \node[left,inner sep=2pt] at ({cos(28)},.24) {$\sin\theta$};
+        \node[right,inner sep=3pt] at (15:1) {boog};
+        \node[below left,inner sep=1pt] at (0,0) {$O$};
+      \end{tikzpicture}
+  opgave: |-
+    Het punt $P$ op de eenheidscirkel hoort bij een kleine positieve hoek $\theta$, in radialen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\sin 0{,}2$ en $\sin 0{,}05$ op vier decimalen, met het rekentoestel in radialen. Wat valt op?
+      antwoord: |-
+        $0{,}1987$ en $0{,}0500$: de sinus is bijna gelijk aan de hoek, en hoe kleiner de hoek, hoe beter dat klopt
+      nakijken: {getallen: [0.1987, 0.0500], tol: 0.00006}
+    - opgave: |-
+        Verklaar met de figuur waarom $\sin\theta$ kleiner is dan $\theta$.
+      antwoord: |-
+        $\theta$ is de lengte van de boog, $\sin\theta$ die van de loodlijn uit $P$ op de $x$-as; de loodlijn is de kortste weg van $P$ naar de $x$-as, en de boog is een langere weg
+    - opgave: |-
+        Schat $\sin 1{,}8^\circ$ op vier decimalen, zonder de toets $\sin$ te gebruiken.
+      antwoord: |-
+        $1{,}8^\circ = \frac{\pi}{100} \approx 0{,}0314$ rad, dus $\sin 1{,}8^\circ \approx 0{,}0314$
+      nakijken: {getal: 0.0314, tol: 0.0001}
+      fouten:
+        - antwoord: 1.8
+          uitleg: |-
+            Een sinus is nooit groter dan 1. De vuistregel werkt alleen met de hoek in radialen: zet eerst om.
 
 - id: b1-denk2
   soort: bundel
