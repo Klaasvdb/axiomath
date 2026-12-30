@@ -72,6 +72,100 @@
         $\ybar = 6$; residuen $-0{,}6$; $1{,}2$; $-1$; $0{,}8$; $-0{,}4$: $\Qt = 18$, $\Qv = 14{,}4$, $\Qf = 3{,}6$
       nakijken: {getallen: [18, 14.4, 3.6]}
 
+- id: b2-bekijk
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Drie kwadratensommen
+  sectie: 1
+  tags: [kwadratensommen, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.5cm,y=.5cm,font=\scriptsize]
+        \diagram{0}{1}{9}{0}{1}{7}
+        \xas{0,2,...,8}\yas{0,2,...,6}
+        \draw[inkt,thick,dashed] (0,4) -- (9,4) node[right,text=black] {$\ybar$};
+        \rechte{0}{9}{0.5}{2}
+        \punten[inkt]{(0,1) (2,4) (4,5) (6,4) (8,6)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont vijf punten met gehele coördinaten, hun regressierechte (vol) en de horizontale rechte op hoogte $\ybar$ (gestreept).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees voor het punt $(8, 6)$ de afwijking $y - \ybar$, het verklaarde stuk $\yhat - \ybar$ en het residu $y - \yhat$ af. Online geef je ze in die volgorde.
+      antwoord: |-
+        $\ybar = 4$ en $\yhat = 6$: $2$, $2$ en $0$; het punt ligt op de regressierechte
+      nakijken: {getallen: [2, 2, 0]}
+    - opgave: |-
+        Doe hetzelfde voor het punt $(0, 1)$.
+      antwoord: |-
+        $\ybar = 4$ en $\yhat = 2$: $-3$, $-2$ en $-1$
+      nakijken: {getallen: [-3, -2, -1]}
+      fouten:
+        - antwoord: [3, 2, 1]
+          uitleg: |-
+            Het punt ligt onder de regressierechte, en de regressierechte ligt daar onder $\ybar$: de drie verschillen zijn negatief.
+    - opgave: |-
+        Bereken $\Qt$, $\Qv$ en $\Qf$ met de figuur. Online geef je ze in die volgorde.
+      antwoord: |-
+        $\Qt = 9 + 0 + 1 + 0 + 4 = 14$, $\Qv = 4 + 1 + 0 + 1 + 4 = 10$, $\Qf = 1 + 1 + 1 + 1 + 0 = 4$
+      nakijken: {getallen: [14, 10, 4]}
+      fouten:
+        - antwoord: [14, 4, 10]
+          uitleg: |-
+            Je verwisselt het verklaarde en het onverklaarde deel: $\Qv$ meet van $\ybar$ tot de regressierechte, $\Qf$ van de regressierechte tot de punten.
+    - opgave: |-
+        Welk punt draagt niets bij tot $\Qv$, maar wel tot $\Qf$? Geef zijn $x$-coördinaat.
+      antwoord: |-
+        $x = 4$: daar snijden de twee rechten elkaar, dus $\yhat - \ybar = 0$, maar het residu is $1$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dat punt ligt op de regressierechte: het draagt niets bij tot $\Qf$. Zoek waar $\yhat = \ybar$.
+
+- id: b2-peren
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De determinatiecoëfficiënt
+  sectie: 2
+  tags: [determinatiecoëfficiënt, interpretatie, context, waar of niet waar]
+  opgave: |-
+    Een fruitteler telt bij 40 perenbomen het aantal peren $x$ en berekent hun gemiddelde massa $y$ (in g). Hij vindt $\yhat = -0{,}25x + 230$ met $R^2 = 0{,}64$. Waar of niet waar? Verklaar kort. Bij de laatste vraag bereken je een getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ongeveer $64~\%$ van de bomen ligt op de regressierechte.
+      antwoord: |-
+        niet waar: $R^2$ telt geen punten. Het zegt welk deel van de variatie in de massa het model verklaart
+      nakijken: {waar: false}
+    - opgave: |-
+        De correlatiecoëfficiënt is $-0{,}8$.
+      antwoord: |-
+        waar: $(-0{,}8)^2 = 0{,}64$, en de rechte daalt
+      nakijken: {waar: true}
+    - opgave: |-
+        Bij elke boom wijkt de voorspelde massa hoogstens $36~\%$ af van de gemeten massa.
+      antwoord: |-
+        niet waar: $36~\%$ is het deel van de variatie dat onverklaard blijft, geen grens voor de fout bij één boom
+      nakijken: {waar: false}
+    - opgave: |-
+        De bomen met veel peren hebben volgens het model gemiddeld lichtere peren, maar bij een aparte boom kan dat anders zijn.
+      antwoord: |-
+        waar: de helling is negatief, maar $R^2 < 1$: de punten liggen verspreid rond de rechte
+      nakijken: {waar: true}
+    - opgave: |-
+        De fruitteler vindt $\Qf = 18\,000$. Bereken $\Qt$.
+      antwoord: |-
+        $\Qf$ is $36~\%$ van $\Qt$: $\Qt = \frac{18\,000}{0{,}36} = 50\,000$
+      nakijken: {getal: 50000}
+      fouten:
+        - antwoord: 28125
+          uitleg: |-
+            Je deelt door $0{,}64$, maar $\Qf$ is het onverklaarde deel: $\Qf = (1 - R^2)\Qt$.
+
 - id: b2-welke-r
   soort: bundel
   niveau: 1
@@ -313,6 +407,87 @@
         $r = \sqrt{0{,}5} \approx 0{,}707$
       nakijken: {getal: 0.707, tol: 0.005}
 
+- id: b2-fijnstof
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De determinatiecoëfficiënt
+  sectie: 2
+  tags: [determinatiecoëfficiënt, kwadratensommen, context, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|l|}\hline
+      \rowcolor{accent!12}$x$ & regressie van $y$ op $x$ \\ \hline
+      aantal wagens & $\Qv = 1200$ \\ \hline
+      windsnelheid & $\Qf = 1600$ \\ \hline
+      neerslag & $r = -0{,}5$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een meetpost in een straat meet op 40 dagen de hoeveelheid fijnstof $y$ in de lucht (in microgram per m$^3$), met $\Qt = 4000$. Een leerling berekent drie regressierechten van $y$, telkens op een andere $x$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $R^2$ voor de drie regressies, in de volgorde van de tabel.
+      antwoord: |-
+        $\frac{1200}{4000} = 0{,}3$; $1 - \frac{1600}{4000} = 0{,}6$; $(-0{,}5)^2 = 0{,}25$
+      nakijken: {getallen: [0.3, 0.6, 0.25]}
+      fouten:
+        - antwoord: [0.3, 0.4, 0.25]
+          uitleg: |-
+            Bij de windsnelheid is $\Qf$ gegeven, het onverklaarde deel: $R^2 = 1 - \frac{\Qf}{\Qt}$.
+        - antwoord: [0.3, 0.6, -0.5]
+          uitleg: |-
+            Bij de neerslag is $r$ gegeven: $R^2 = r^2$, en dat is nooit negatief.
+    - opgave: |-
+        Met welke $x$ voorspelt een rechte de hoeveelheid fijnstof het best?
+      antwoord: |-
+        (B) de windsnelheid: de grootste $R^2$, en dus de kleinste $\Qf$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              aantal wagens
+            - |-
+              windsnelheid
+            - |-
+              neerslag
+    - opgave: |-
+        Bereken $\Qf$ voor de regressie op de neerslag.
+      antwoord: |-
+        $\Qf = (1 - 0{,}25) \cdot 4000 = 3000$
+      nakijken: {getal: 3000}
+      fouten:
+        - antwoord: 1000
+          uitleg: |-
+            Dat is het verklaarde deel $\Qv = R^2\Qt$.
+        - antwoord: 2000
+          uitleg: |-
+            Kwadrateer eerst $r$: $R^2 = (-0{,}5)^2 = 0{,}25$.
+    - opgave: |-
+        De regressierechte op de windsnelheid daalt. Bereken $r$, op drie decimalen.
+      antwoord: |-
+        $r = -\sqrt{0{,}6} \approx -0{,}775$: meer wind gaat samen met minder fijnstof
+      nakijken: {getal: -0.775, tol: 0.005}
+      fouten:
+        - antwoord: 0.775
+          uitleg: |-
+            De rechte daalt: $r$ is negatief.
+    - opgave: |-
+        De drie waarden van $R^2$ zijn samen $1{,}15$. Hoe kan dat?
+      antwoord: |-
+        (B) er is geen fout gemaakt: op een regendag kan het bijvoorbeeld ook harder waaien, en dan verklaren wind en neerslag voor een stuk dezelfde verschillen. $R^2$ van aparte regressies mag je niet optellen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              dat kan niet: er zit een rekenfout in
+            - |-
+              de drie $x$'en verklaren voor een stuk dezelfde variatie
+            - |-
+              een $R^2$ kan groter zijn dan 1
+
 - id: b2-residuplot
   soort: bundel
   niveau: 1
@@ -415,6 +590,214 @@
             - |-
               een uitschieter: één punt onderzoeken
 
+- id: b2-wolken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De residuplot
+  sectie: 3
+  tags: [residuplot, spreidingsdiagram, aflezen, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[shift={(0,-0)},x=.3cm,y=.22cm]
+          \diagram{0}{1}{9}{0}{1}{10}
+          \rechte{0}{9}{-0.8}{9}
+          \punten[inkt]{(1,6.8) (2,7.2) (3,7.2) (4,6.8) (5,6) (6,4.8) (7,3.2) (8,1.2)}
+          \node[below] at (4.5,-.4) {wolk P};
+        \end{scope}
+        \begin{scope}[shift={(0,-3.1)},x=.3cm,y=.22cm]
+          \diagram{0}{1}{9}{0}{1}{10}
+          \rechte{0}{9}{0.9}{1}
+          \punten[inkt]{(1,3.2) (2,1.5) (3,2.4) (4,5.5) (5,6.2) (6,6) (7,7.6) (8,8)}
+          \node[below] at (4.5,-.4) {wolk Q};
+        \end{scope}
+        \begin{scope}[shift={(0,-6.2)},x=.3cm,y=.22cm]
+          \diagram{0}{1}{9}{0}{1}{10}
+          \rechte{0}{9}{0.7}{2}
+          \punten[inkt]{(1,3.6) (2,2.5) (3,3) (4,6.1) (5,4.4) (6,7.4) (7,7.2) (8,7)}
+          \node[below] at (4.5,-.4) {wolk R};
+        \end{scope}
+        \begin{scope}[shift={(4.1,1.35)},x=.28cm,y=.45cm]
+          \draw[->,grijs] (0,0) -- (9,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,-1.7) -- (0,1.8) node[above,text=black] {$e$};
+          \punten[inkt]{(1,1.3) (2,-1.3) (3,-1.3) (4,0.9) (5,0.7) (6,-0.4) (7,0.3) (8,-0.2)}
+          \node[below] at (4.5,-1.6) {residuplot 1};
+        \end{scope}
+        \begin{scope}[shift={(4.1,-1)},x=.28cm,y=.45cm]
+          \draw[->,grijs] (0,0) -- (9,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,-1.7) -- (0,1.8) node[above,text=black] {$e$};
+          \punten[inkt]{(1,-1.4) (2,-0.2) (3,0.6) (4,1) (5,1) (6,0.6) (7,-0.2) (8,-1.4)}
+          \node[below] at (4.5,-1.6) {residuplot 2};
+        \end{scope}
+        \begin{scope}[shift={(4.1,-3.35)},x=.28cm,y=.45cm]
+          \draw[->,grijs] (0,0) -- (9,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,-1.7) -- (0,1.8) node[above,text=black] {$e$};
+          \punten[inkt]{(1,1.4) (2,0.2) (3,-0.6) (4,-1) (5,-1) (6,-0.6) (7,0.2) (8,1.4)}
+          \node[below] at (4.5,-1.6) {residuplot 3};
+        \end{scope}
+        \begin{scope}[shift={(4.1,-5.7)},x=.28cm,y=.45cm]
+          \draw[->,grijs] (0,0) -- (9,0) node[right,text=black] {$x$};
+          \draw[->,grijs] (0,-1.7) -- (0,1.8) node[above,text=black] {$e$};
+          \punten[inkt]{(1,0.9) (2,-0.9) (3,-1.1) (4,1.3) (5,-1.1) (6,1.2) (7,0.3) (8,-0.6)}
+          \node[below] at (4.5,-1.6) {residuplot 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont drie puntenwolken met hun regressierechte, en vier residuplots. De schaal van $e$ is groter dan die van $y$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke residuplot hoort bij wolk P?
+      antwoord: |-
+        (B) residuplot 2: de punten liggen eerst onder, dan boven en dan weer onder de rechte
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              residuplot 1
+            - |-
+              residuplot 2
+            - |-
+              residuplot 3
+            - |-
+              residuplot 4
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Kijk of de punten in het midden boven of onder de rechte liggen: boven de rechte is het residu positief.
+    - opgave: |-
+        Welke residuplot hoort bij wolk Q?
+      antwoord: |-
+        (A) residuplot 1: links liggen de punten ver van de rechte, rechts dichtbij
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              residuplot 1
+            - |-
+              residuplot 2
+            - |-
+              residuplot 3
+            - |-
+              residuplot 4
+    - opgave: |-
+        Welke residuplot hoort bij wolk R?
+      antwoord: |-
+        (D) residuplot 4: boven en onder de rechte zonder patroon
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              residuplot 1
+            - |-
+              residuplot 2
+            - |-
+              residuplot 3
+            - |-
+              residuplot 4
+    - opgave: |-
+        Wolk P daalt, maar haar residuplot daalt niet. Waarom?
+      antwoord: |-
+        (A) de rechte heeft de daling al verklaard; in de residuen blijft alleen over wat de rechte niet verklaart
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de daling zit al in de regressierechte
+            - |-
+              een residu is nooit negatief
+            - |-
+              het verband is niet lineair
+    - opgave: |-
+        Voor welke wolk is een rechte met een toets voor de helling het best verantwoord?
+      antwoord: |-
+        (C) wolk R: bij P is het verband niet lineair, bij Q hangt de spreiding af van $x$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              wolk P
+            - |-
+              wolk Q
+            - |-
+              wolk R
+
+- id: b2-puzzel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De residuplot
+  sectie: 3
+  tags: [residuplot, residu, aflezen, figuur, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.6cm,y=.09cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=1,ystep=5] (0,-20) grid (9,25);
+        \draw[->,grijs] (0,0) -- (9.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-20) -- (0,27) node[above,text=black] {$e$ (min)};
+        \foreach \t in {-20,-10,0,10,20}{\node[left] at (0,\t) {$\t$};}
+        \foreach \t in {1,...,8}{\node[below,inner sep=1.5pt] at (\t,-20) {$\t$};}
+        \punten[inkt]{(1,5) (2,-5) (3,5) (4,-10) (5,-10) (7,20) (8,-15)}
+      \end{tikzpicture}
+  opgave: |-
+    Iemand legt acht puzzels, van $x = 1, 2, \ldots, 8$ honderd stukjes, en noteert telkens de tijd $y$ (in min). De regressierechte is $\yhat = 20x + 5$. In de residuplot ontbreekt het punt bij $x = 6$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij welke puzzel duurde het langer dan voorspeld, met het grootste verschil? Geef $x$.
+      antwoord: |-
+        $x = 7$: het residu is $20$, dus het duurde 20 minuten langer dan voorspeld
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Bij $x = 8$ is het residu negatief: het ging sneller dan voorspeld.
+    - opgave: |-
+        Hoeveel van de zeven getekende puzzels waren sneller klaar dan voorspeld?
+      antwoord: |-
+        de punten onder de as, bij $x = 2, 4, 5$ en $8$: $4$ puzzels
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat zijn de punten boven de as: daar is $y > \yhat$, en duurde het langer dan voorspeld.
+    - opgave: |-
+        Hoeveel minuten duurde de puzzel van 400 stukjes?
+      antwoord: |-
+        $\yhat = 20 \cdot 4 + 5 = 85$ en $e = -10$: $y = 85 - 10 = 75$ minuten
+      nakijken: {getal: 75, eenheid: min}
+      fouten:
+        - antwoord: 95
+          uitleg: |-
+            Uit $e = y - \yhat$ volgt $y = \yhat + e$, en $e$ is hier negatief.
+        - antwoord: 85
+          uitleg: |-
+            Dat is de voorspelde tijd. Tel het residu er nog bij.
+    - opgave: |-
+        Welk residu hoort bij $x = 6$?
+      antwoord: |-
+        de som van alle residuen is 0, en de zeven andere zijn samen $-10$: $e = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: -10
+          uitleg: |-
+            Dat is de som van de zeven andere residuen. Met het achtste erbij moet de som 0 zijn.
+    - opgave: |-
+        Hoeveel minuten duurde de puzzel van 600 stukjes?
+      antwoord: |-
+        $y = 20 \cdot 6 + 5 + 10 = 135$ minuten
+      nakijken: {getal: 135, eenheid: min}
+      fouten:
+        - antwoord: 125
+          uitleg: |-
+            Dat is de voorspelde tijd. Tel het residu er nog bij.
+
 - id: b2-se
   soort: bundel
   niveau: 1
@@ -462,6 +845,53 @@
         - antwoord: [0.254, 0.16]
           uitleg: |-
             Deel door $n - 2$, niet door $n$: de residuen voldoen aan twee voorwaarden.
+
+- id: b2-plank
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Standaardfouten
+  sectie: 4
+  tags: [standaardfout, sxx en sxy, proefopzet, context]
+  opgave: |-
+    Een leerling legt $x = 2, 4, 6, 8$ en $10$ kg boeken op een plank en meet telkens de doorbuiging $y$ (in mm). Voor die vijf metingen is $\Sxx = 40$. Ze kan nog één meting doen, bij een massa die ze zelf kiest. Neem aan dat $s_e$ dezelfde blijft.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot wordt $\Sxx$ als ze nog eens bij 6 kg meet?
+      antwoord: |-
+        $\xbar$ blijft $6$, en de nieuwe afwijking is 0: $\Sxx = 40$. Met deze formule wordt $s_a$ niet kleiner
+      nakijken: {getal: 40}
+    - opgave: |-
+        Hoe groot wordt $\Sxx$ als ze bij 12 kg meet?
+      antwoord: |-
+        $\xbar = \frac{42}{6} = 7$: $\Sxx = 25 + 9 + 1 + 1 + 9 + 25 = 70$
+      nakijken: {getal: 70}
+      fouten:
+        - antwoord: 76
+          uitleg: |-
+            Je telt $(12 - 6)^2$ op bij 40, maar door de extra meting verschuift ook $\xbar$, van 6 naar 7.
+    - opgave: |-
+        Hoeveel procent kleiner wordt $s_a$ door die meting bij 12 kg? Rond af op $0{,}1~\%$.
+      antwoord: |-
+        $\sqrt{\frac{40}{70}} \approx 0{,}756$: ongeveer $24{,}4~\%$ kleiner
+      nakijken: {getal: 24.4, tol: 0.1, eenheid: "%"}
+      fouten:
+        - antwoord: 42.9
+          uitleg: |-
+            In $s_a = \frac{s_e}{\sqrt{\Sxx}}$ staat de vierkantswortel van $\Sxx$.
+        - antwoord: 75.6
+          uitleg: |-
+            $s_a$ wordt $75{,}6~\%$ van de vroegere waarde. Hoeveel procent is ze dan kleiner?
+    - opgave: |-
+        Schrijf $\Sxx$ als functie van de massa $x$ van de zesde meting.
+      antwoord: |-
+        met $\Sxx = \sum x_i^2 - 6\,\xbar^2$: $220 + x^2 - \frac{(30 + x)^2}{6} = \frac56x^2 - 10x + 70$, of $40 + \frac56(x - 6)^2$. Hoe verder van $6$ kg, hoe beter
+      nakijken: {uitdr: "5/6*x^2 - 10*x + 70"}
+      fouten:
+        - antwoord: "40 + (x-6)^2"
+          uitleg: |-
+            Door de zesde meting verandert ook $\xbar$: het wordt $\frac{30 + x}{6}$.
 
 - id: b2-t
   soort: bundel
@@ -551,6 +981,81 @@
           uitleg: |-
             Met $4$ vrijheidsgraden is $t^*$ groter dan $1{,}96$: gebruik \texttt{invT}.
 
+- id: b2-jongleren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Betrouwbaarheidsinterval
+  sectie: 4
+  tags: [betrouwbaarheidsinterval, t-toets, interpretatie, context, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|}\hline
+      \rowcolor{accent!12} & $n$ & $a$ & $s_a$ \\ \hline
+      programma A & $5002$ & $0{,}04$ & $0{,}01$ \\ \hline
+      programma B & $8$ & $1{,}5$ & $0{,}8$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Twee programma's leren je jongleren. Van elk programma onderzoekt men het verband tussen het aantal geoefende dagen $x$ en het aantal vangsten na elkaar $y$. De hellingen zijn in vangsten per dag.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $t$ voor $H_0\colon \alpha = 0$, eerst bij A en dan bij B.
+      antwoord: |-
+        A: $t = \frac{0{,}04}{0{,}01} = 4$; B: $t = \frac{1{,}5}{0{,}8} = 1{,}875$
+      nakijken: {getallen: [4, 1.875], tol: 0.005}
+    - opgave: |-
+        Bij welk programma is de helling significant verschillend van 0 (tweezijdig, significantieniveau $0{,}05$)?
+      antwoord: |-
+        (A) alleen bij A: $p \approx 0{,}0001$; bij B is $p \approx 0{,}110$ met 6 vrijheidsgraden
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen bij A
+            - |-
+              alleen bij B
+            - |-
+              bij allebei
+            - |-
+              bij geen van de twee
+    - opgave: |-
+        Bereken het 95~\%-betrouwbaarheidsinterval voor de helling bij B, op twee decimalen. Online geef je de linker- en dan de rechtergrens.
+      antwoord: |-
+        $t^* = \texttt{invT(0.975,6)} \approx 2{,}447$: $1{,}5 \pm 1{,}958$, dus $[-0{,}46;\ 3{,}46]$; 0 ligt erin
+      nakijken: {getallen: [-0.46, 3.46], tol: 0.01}
+      fouten:
+        - antwoord: [-0.07, 3.07]
+          uitleg: |-
+            Met 6 vrijheidsgraden is $t^*$ groter dan $1{,}96$: gebruik \texttt{invT}.
+        - antwoord: [-0.39, 3.39]
+          uitleg: |-
+            Dat is $t^*$ met 7 vrijheidsgraden. Bij de helling zijn het er $n - 2 = 6$.
+    - opgave: |-
+        Bij A is het interval $[0{,}02;\ 0{,}06]$. Hoeveel vangsten meer horen er volgens dat interval hoogstens bij 30 extra dagen oefenen?
+      antwoord: |-
+        $30 \cdot 0{,}06 = 1{,}8$: nog geen twee vangsten
+      nakijken: {getal: 1.8}
+      fouten:
+        - antwoord: 1.2
+          uitleg: |-
+            Dat is de schatting met $a = 0{,}04$. Voor \textit{hoogstens} neem je de rechtergrens van het interval.
+    - opgave: |-
+        Welk besluit past bij deze gegevens?
+      antwoord: |-
+        (C) \textit{significant} zegt dat de helling niet 0 is, niet dat ze groot is; en B is met 8 personen te onzeker om iets te besluiten
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              A werkt beter dan B, want de p-waarde is kleiner
+            - |-
+              bij B is er zeker geen verband
+            - |-
+              bij A is er een verband, maar het is klein; B is te onzeker
+
 - id: b2-p
   soort: bundel
   niveau: 2
@@ -594,6 +1099,143 @@
       antwoord: |-
         $t = -4{,}2$, $p = 2P(T \geqslant 4{,}2) \approx 0{,}001$ met $18$ vrijheidsgraden: $H_0$ verwerpen: significant
       nakijken: {getal: 0.001, tol: 0.0005}
+
+- id: b2-fietsband
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De t-toets voor de helling
+  sectie: 4
+  tags: [t-toets, p-waarde, eenzijdig, context]
+  opgave: |-
+    Lina verwacht dat een fiets verder uitbolt met hardere banden. Bij 12 ritten meet ze de bandenspanning $x$ (in bar) en de afstand $y$ (in m) die de fiets zonder trappen aflegt. Ze vindt $a = 2{,}1$ en $s_a = 1{,}05$. Het significantieniveau is $0{,}05$. Rond p-waarden af op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke hypothese $H_1$ past bij wat Lina verwacht?
+      antwoord: |-
+        (B) ze verwacht een stijgende populatierechte; $a$ is de helling van de steekproef en hoort niet in een hypothese
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\alpha \neq 0$
+            - |-
+              $\alpha > 0$
+            - |-
+              $\alpha < 0$
+            - |-
+              $a > 0$
+    - opgave: |-
+        Bereken de p-waarde van Lina's toets.
+      antwoord: |-
+        $t = \frac{2{,}1}{1{,}05} = 2$ met 10 vrijheidsgraden: $p = P(T \geqslant 2) \approx 0{,}037$: $H_0$ verwerpen
+      nakijken: {getal: 0.037, tol: 0.001}
+      fouten:
+        - antwoord: 0.073
+          uitleg: |-
+            Dat is de tweezijdige p-waarde. Bij $H_1\colon \alpha > 0$ neem je alleen de rechterstaart.
+        - antwoord: 0.035
+          uitleg: |-
+            Dat is de p-waarde met 11 vrijheidsgraden. Bij de helling zijn het er $n - 2 = 10$.
+    - opgave: |-
+        Tom had geen verwachting, en toetst met dezelfde metingen tweezijdig. Bereken zijn p-waarde.
+      antwoord: |-
+        $p = 2P(T \geqslant 2) \approx 0{,}073$: $H_0$ niet verwerpen
+      nakijken: {getal: 0.073, tol: 0.001}
+      fouten:
+        - antwoord: 0.037
+          uitleg: |-
+            Dat is de oppervlakte in één staart. Bij $H_1\colon \alpha \neq 0$ verdubbel je ze.
+    - opgave: |-
+        Noor verwachtte vooraf dat de fiets minder ver uitbolt met hardere banden. Bereken haar p-waarde met dezelfde metingen.
+      antwoord: |-
+        $H_1\colon \alpha < 0$: $p = P(T \leqslant 2) \approx 0{,}963$: de metingen steunen haar verwachting helemaal niet
+      nakijken: {getal: 0.963, tol: 0.001}
+      fouten:
+        - antwoord: 0.037
+          uitleg: |-
+            Bij $H_1\colon \alpha < 0$ neem je de oppervlakte links van $t = 2$.
+    - opgave: |-
+        Tom ziet dat $a$ positief is, en kiest nu toch $\alpha > 0$ om onder $0{,}05$ te komen. Mag dat?
+      antwoord: |-
+        (C) wie de richting pas na het zien van de metingen kiest, halveert zijn p-waarde onterecht
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              ja: $a$ is positief, dus $\alpha$ ook
+            - |-
+              ja: het zijn dezelfde metingen als bij Lina
+            - |-
+              nee: $H_1$ kies je voor je de metingen bekijkt
+
+- id: b2-computer
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het regressiemodel
+  sectie: 4
+  tags: [regressiemodel, populatierechte, residu, normale verdeling]
+  opgave: |-
+    Een computer maakt punten met het regressiemodel $Y = 2x + 5 + \varepsilon$, waarbij $\varepsilon$ normaal verdeeld is met gemiddelde 0 en standaardafwijking $\sigma = 1{,}5$. Een van de punten is $(4;\ 14{,}5)$. De regressierechte van alle gemaakte punten is $\yhat = 1{,}8x + 6$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken bij dat punt de fout $\varepsilon$ en het residu $e$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $\varepsilon = 14{,}5 - (2 \cdot 4 + 5) = 1{,}5$ (tot de populatierechte) en $e = 14{,}5 - (1{,}8 \cdot 4 + 6) = 1{,}3$ (tot de regressierechte)
+      nakijken: {getallen: [1.5, 1.3]}
+      fouten:
+        - antwoord: [1.3, 1.5]
+          uitleg: |-
+            De fout $\varepsilon$ meet je vanaf de populatierechte $y = 2x + 5$, het residu $e$ vanaf de regressierechte.
+    - opgave: |-
+        Tussen welke twee waarden ligt $Y$ bij $x = 4$ in ongeveer $95~\%$ van de gevallen? Gebruik de vuistregel met $2\sigma$, en geef eerst de kleinste waarde.
+      antwoord: |-
+        rond $2 \cdot 4 + 5 = 13$: tussen $13 - 3 = 10$ en $13 + 3 = 16$
+      nakijken: {getallen: [10, 16]}
+      fouten:
+        - antwoord: [10.2, 16.2]
+          uitleg: |-
+            Het model gebruikt de populatierechte, met gemiddelde $2 \cdot 4 + 5 = 13$, niet de regressierechte.
+        - antwoord: [11.5, 14.5]
+          uitleg: |-
+            Dat is $13 \pm \sigma$, met ongeveer $68~\%$. Neem $2\sigma$.
+    - opgave: |-
+        De computer maakt met hetzelfde model en dezelfde $x$-waarden een nieuwe reeks punten. Wat verandert er dan bijna zeker?
+      antwoord: |-
+        (B) $a$: de helling van de regressierechte hangt af van de steekproef. $\alpha = 2$ en $\sigma$ horen bij het model, $\Sxx$ bij de $x$-waarden
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\alpha$
+            - |-
+              $a$
+            - |-
+              $\sigma$
+            - |-
+              $\Sxx$
+    - opgave: |-
+        Bij echte metingen ken je $\sigma$ niet. Waarmee schat je $\sigma$?
+      antwoord: |-
+        (A) $s_e = \sqrt{\frac{\Qf}{n - 2}}$, uit de residuen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $s_e$
+            - |-
+              $s_a$
+            - |-
+              $s_y$
+            - |-
+              $R^2$
 
 - id: b2-uitvoer
   soort: bundel
@@ -654,6 +1296,81 @@
         $t^* \approx 2{,}306$: $[0{,}013;\ 1{,}307]$. Het interval bevat 0 net niet, zoals de toets zei. Maar het verband is niet sterk, en de leerling deed geen experiment: dat muziek het geheugen verbetert, volgt er niet uit
       nakijken: {getallen: [0.013, 1.307], tol: 0.002}
 
+- id: b2-luisterboek
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Uitvoer van het rekentoestel
+  sectie: 4
+  tags: [t-toets, ict, context, betrouwbaarheidsinterval, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|r|}\hline
+      aantal waarnemingen & ? \\ \hline
+      vrijheidsgraden & 12 \\ \hline
+      snijpunt & 30 \\ \hline
+      helling & ? \\ \hline
+      standaardfout van de helling & 0,25 \\ \hline
+      t-waarde van de helling & 6,00 \\ \hline
+      standaardfout van de residuen & 100 \\ \hline
+      totale kwadratensom & 480\,000 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Van enkele luisterboeken vergelijkt een bibliotheek het aantal bladzijden $x$ van het gedrukte boek met de luistertijd $y$ (in min). Een rekenblad geeft deze uitvoer, maar twee getallen zijn onleesbaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel luisterboeken zijn het?
+      antwoord: |-
+        $n - 2 = 12$, dus $n = 14$
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Bij een regressierechte zijn er $n - 2$ vrijheidsgraden, niet $n - 1$.
+        - antwoord: 10
+          uitleg: |-
+            Het aantal vrijheidsgraden is $n - 2$: tel 2 op bij 12.
+    - opgave: |-
+        Bereken de helling.
+      antwoord: |-
+        $a = t \cdot s_a = 6 \cdot 0{,}25 = 1{,}5$ minuten per bladzijde
+      nakijken: {getal: 1.5}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Uit $t = \frac{a}{s_a}$ volgt $a = t \cdot s_a$, niet $\frac{t}{s_a}$.
+    - opgave: |-
+        Bereken $\Qf$ uit de standaardfout van de residuen.
+      antwoord: |-
+        $\Qf = (n - 2)s_e^2 = 12 \cdot 100^2 = 120\,000$
+      nakijken: {getal: 120000}
+      fouten:
+        - antwoord: 1200
+          uitleg: |-
+            $s_e$ is een vierkantswortel: kwadrateer ze eerst.
+        - antwoord: 140000
+          uitleg: |-
+            In $s_e = \sqrt{\frac{\Qf}{n - 2}}$ staat $n - 2 = 12$, niet $n = 14$.
+    - opgave: |-
+        Bereken $R^2$.
+      antwoord: |-
+        $R^2 = 1 - \frac{120\,000}{480\,000} = 0{,}75$
+      nakijken: {getal: 0.75}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            $\frac{\Qf}{\Qt}$ is het onverklaarde deel.
+    - opgave: |-
+        Bereken het 95~\%-betrouwbaarheidsinterval voor de helling, op twee decimalen. Online geef je de linker- en dan de rechtergrens.
+      antwoord: |-
+        $t^* = \texttt{invT(0.975,12)} \approx 2{,}179$: $1{,}5 \pm 0{,}545$, dus $[0{,}96;\ 2{,}04]$
+      nakijken: {getallen: [0.96, 2.04], tol: 0.01}
+      fouten:
+        - antwoord: [1.01, 1.99]
+          uitleg: |-
+            Met 12 vrijheidsgraden is $t^*$ groter dan $1{,}96$: gebruik \texttt{invT}.
+
 - id: b2-wielrenners
   soort: bundel
   niveau: 2
@@ -698,6 +1415,73 @@
         $t^* \approx 2{,}365$: $[-0{,}362;\ -0{,}245]$ minuten per eenheid; per 10 eenheden tussen $2{,}45$ en $3{,}62$ minuten, dus ongeveer 2,5 tot 3,6 minuten sneller
       nakijken: {getallen: [-0.362, -0.245], tol: 0.005}
       sectie: 4
+
+- id: b2-bamboe
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, eenheden, helling, standaardfout, t-toets]
+  opgave: |-
+    In een tuin meet men van 13 bamboescheuten de leeftijd $x$ (in dagen) en de hoogte $y$ (in cm). De regressierechte heeft helling $a = 4{,}2$ (cm per dag), met $s_a = 0{,}3$ en $s_e = 6$. Een tuinman wil liever $x$ in weken en $y$ in meter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de helling in meter per week.
+      antwoord: |-
+        $4{,}2$~cm per dag is $7 \cdot 4{,}2 = 29{,}4$~cm per week: $a = 0{,}294$
+      nakijken: {getal: 0.294}
+      fouten:
+        - antwoord: 0.006
+          uitleg: |-
+            In een week groeit een scheut meer dan in een dag: vermenigvuldig met 7 in plaats van te delen.
+        - antwoord: 0.042
+          uitleg: |-
+            Dat is de helling in meter per dag. Een week telt 7 dagen.
+        - antwoord: 29.4
+          uitleg: |-
+            Dat is de helling in cm per week. Zet nog om naar meter.
+    - opgave: |-
+        Bereken $s_a$ in de nieuwe eenheden.
+      antwoord: |-
+        $s_a$ heeft dezelfde eenheid als de helling: $\frac{7 \cdot 0{,}3}{100} = 0{,}021$
+      nakijken: {getal: 0.021}
+      fouten:
+        - antwoord: 0.3
+          uitleg: |-
+            $s_a$ heeft een eenheid (cm per dag), en verandert dus mee met de helling.
+        - antwoord: 0.003
+          uitleg: |-
+            $s_a$ heeft de eenheid van de helling: zet ook de dagen om naar weken.
+    - opgave: |-
+        Bereken $s_e$ in de nieuwe eenheden.
+      antwoord: |-
+        $s_e$ heeft de eenheid van $y$: $6$~cm is $0{,}06$~m
+      nakijken: {getal: 0.06}
+      fouten:
+        - antwoord: 0.42
+          uitleg: |-
+            $s_e$ heeft de eenheid van $y$ alleen: de weken spelen geen rol.
+    - opgave: |-
+        Bereken $t$ voor $H_0\colon \alpha = 0$ in de nieuwe eenheden.
+      antwoord: |-
+        $t = \frac{0{,}294}{0{,}021} = 14$, net zoals $\frac{4{,}2}{0{,}3} = 14$: $t$ heeft geen eenheid
+      nakijken: {getal: 14}
+    - opgave: |-
+        Welke getallen zijn dezelfde in de oude en de nieuwe eenheden?
+      antwoord: |-
+        (B) getallen zonder eenheid: $R^2 = r^2$ en $t$ veranderen niet, en dus ook de p-waarde niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen $R^2$
+            - |-
+              $R^2$ en de p-waarde
+            - |-
+              $R^2$, de p-waarde en $\Qf$
 
 - id: b2-knikker
   soort: bundel
@@ -803,6 +1587,76 @@
       antwoord: |-
         met alle punten $R^2 \approx 0{,}642$, zonder die week $R^2 \approx 0{,}729$: de week met $x = 20$ maakt het verband zwakker
       nakijken: {getallen: [0.642, 0.729], tol: 0.005}
+
+- id: b2-verpunt
+  soort: bundel
+  niveau: 3
+  thema: |-
+    De residuplot
+  tags: [invloedrijk punt, determinatiecoëfficiënt, t-toets, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.36cm,y=.36cm,font=\scriptsize]
+        \diagram{0}{1}{13}{0}{1}{13}
+        \xas{0,3,...,12}\yas{0,3,...,12}
+        \rechte{0}{13}{0.95238}{0.19048}
+        \punten[inkt]{(1,1) (1,3) (3,1) (3,3) (12,12)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de punten $(1, 1),\ (1, 3),\ (3, 1),\ (3, 3)$ en $(12, 12)$ met hun regressierechte $\yhat = \frac{20}{21}x + \frac{4}{21}$. Rond af op drie decimalen als het niet opgaat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $R^2$ zonder het punt $(12, 12)$.
+      antwoord: |-
+        $\xbar = \ybar = 2$ en $\Sxy = 1 - 1 - 1 + 1 = 0$: $R^2 = 0$, er is geen enkel lineair verband
+      nakijken: {getal: 0}
+      sectie: 2
+    - opgave: |-
+        Bereken $R^2$ met alle punten.
+      antwoord: |-
+        $\xbar = \ybar = 4$, $\Sxx = \Syy = 84$, $\Sxy = 80$: $R^2 = \frac{80^2}{84^2} = \frac{400}{441} \approx 0{,}907$
+      nakijken: {getal: 0.907, tol: 0.005}
+      fouten:
+        - antwoord: 0.952
+          uitleg: |-
+            Dat is $r = \frac{80}{84}$. Kwadrateer nog.
+      sectie: 2
+    - opgave: |-
+        Bereken het residu van $(12, 12)$ en het residu van $(3, 1)$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $12 - \frac{244}{21} = \frac{8}{21} \approx 0{,}381$ en $1 - \frac{64}{21} = -\frac{43}{21} \approx -2{,}048$: het verre punt heeft een klein residu, want het trekt de rechte naar zich toe
+      nakijken: {getallen: [0.381, -2.048], tol: 0.005}
+      fouten:
+        - antwoord: [-0.381, 2.048]
+          uitleg: |-
+            Het residu is $y - \yhat$, niet omgekeerd.
+      sectie: 3
+    - opgave: |-
+        Bereken $t$ voor $H_0\colon \alpha = 0$ met alle punten, op twee decimalen.
+      antwoord: |-
+        $\Qf = 84 - \frac{80^2}{84} = \frac{164}{21}$, $s_e \approx 1{,}6134$, $s_a \approx 0{,}1760$: $t \approx 5{,}41$ met 3 vrijheidsgraden, $p \approx 0{,}012$: significant bij $0{,}05$
+      nakijken: {getal: 5.41, tol: 0.02}
+      fouten:
+        - antwoord: 6.98
+          uitleg: |-
+            Deel $\Qf$ door $n - 2 = 3$, niet door $n = 5$.
+      sectie: 4
+    - opgave: |-
+        Wat besluit je?
+      antwoord: |-
+        (C) zonder dat punt blijft er niets over van het verband. Een hoge $R^2$ en een kleine p-waarde tonen dat niet, een figuur wel
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              het verband is sterk, want $R^2$ is hoog en $p$ is klein
+            - |-
+              $(12, 12)$ is niet belangrijk, want zijn residu is klein
+            - |-
+              het hele verband steunt op één punt: meet meer punten tussen 3 en 12
+      sectie: 3
 
 - id: b2-voorwaarden
   soort: bundel
@@ -931,6 +1785,113 @@
             Gebruik $t^* = \texttt{invT(0.975,6)}$: bij 6 vrijheidsgraden is $t^*$ groter dan $1{,}96$.
       sectie: 4
 
+- id: b2-regels
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 4
+  tags: [zoek de fout, standaardfout, t-toets, interpretatie]
+  opgave: |-
+    Bij 102 metingen is $a = -1$, $\Sxx = 100$, $\Qf = 400$ en $\Qt = 500$. Een leerling schrijft:
+
+    \smallskip
+    \begin{tabular}{@{}l@{\quad}l@{}}
+    regel 1 & $s_e = \sqrt{\frac{400}{100}} = 2$ \\[.8ex]
+    regel 2 & $s_a = \frac{2}{100} = 0{,}02$ \\[.8ex]
+    regel 3 & $t = \frac{-1}{0{,}02} = -50$, met 100 vrijheidsgraden \\[.8ex]
+    regel 4 & De p-waarde is kleiner dan $0{,}001$: ik verwerp $H_0\colon \alpha = 0$. \\[.8ex]
+    regel 5 & De p-waarde is bijna 0, dus het verband is heel sterk.
+    \end{tabular}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke regel staat de eerste fout? Geef het nummer.
+      antwoord: |-
+        regel 2: $s_a = \frac{s_e}{\sqrt{\Sxx}}$, met de vierkantswortel
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Regel 1 klopt: $n - 2 = 100$.
+        - antwoord: 3
+          uitleg: |-
+            Regel 3 rekent juist verder met een foute $s_a$. De fout staat vroeger.
+    - opgave: |-
+        Bereken de juiste $s_a$ en $t$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $s_a = \frac{2}{\sqrt{100}} = 0{,}2$ en $t = \frac{-1}{0{,}2} = -5$
+      nakijken: {getallen: [0.2, -5]}
+      fouten:
+        - antwoord: [0.2, 5]
+          uitleg: |-
+            De helling is negatief, dus $t$ ook.
+    - opgave: |-
+        Wat gebeurt er met regel 4 na die verbetering?
+      antwoord: |-
+        (A) bij $t = -5$ en 100 vrijheidsgraden is $p \approx 0{,}000002$: regel 4 blijft juist
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ze blijft juist
+            - |-
+              de p-waarde wordt groter dan $0{,}05$
+            - |-
+              je mag $H_0$ niet meer verwerpen
+    - opgave: |-
+        Ook regel 5 is fout. Bereken $R^2$ om dat te tonen.
+      antwoord: |-
+        $R^2 = 1 - \frac{400}{500} = 0{,}2$: het model verklaart maar $20~\%$. Met veel metingen geeft ook een zwak verband een heel kleine p-waarde
+      nakijken: {getal: 0.2}
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            $\frac{\Qf}{\Qt}$ is het onverklaarde deel.
+      sectie: 2
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [redeneren, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar kort. Neem telkens een regressierechte met helling $a \neq 0$ en $\Qf > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Twee puntenwolken met dezelfde $R^2$ hebben een regressierechte met dezelfde helling.
+      antwoord: |-
+        (B) soms: vermenigvuldig je elke $y$ met 2, dan verdubbelt de helling, maar $R^2$ blijft
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 1}}
+      sectie: 2
+    - opgave: |-
+        In de residuplot liggen alle punten boven de horizontale as.
+      antwoord: |-
+        (C) nooit: de som van de residuen is 0
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 2}}
+      sectie: 3
+    - opgave: |-
+        De helling $\alpha$ van de populatierechte ligt in het 95~\%-betrouwbaarheidsinterval.
+      antwoord: |-
+        (B) soms: bij ongeveer $95~\%$ van de steekproeven wel, bij de andere niet
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 1}}
+      sectie: 4
+    - opgave: |-
+        Een toets verwerpt $H_0\colon \alpha = 0$ bij significantieniveau $0{,}01$, maar niet bij $0{,}05$ (met dezelfde gegevens en dezelfde $H_1$).
+      antwoord: |-
+        (C) nooit: is $p \leqslant 0{,}01$, dan is ook $p \leqslant 0{,}05$
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 2}}
+      sectie: 4
+    - opgave: |-
+        Typ je per ongeluk elk punt twee keer in, dan wordt $s_a$ kleiner.
+      antwoord: |-
+        (A) altijd: $\Qf$ en $\Sxx$ verdubbelen, dus $s_a^2 = \frac{\Qf}{(n - 2)\Sxx}$ wordt $\frac{\Qf}{(2n - 2)\Sxx}$. Je lijkt zekerder, maar je hebt niets extra gemeten: de waarnemingen zijn niet onafhankelijk
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 0}}
+      sectie: 4
+
 - id: b2-waar
   soort: bundel
   niveau: 2
@@ -977,6 +1938,50 @@
         niet waar: $r$ verandert van teken, maar $R^2 = r^2$ blijft gelijk
       nakijken: {waar: false}
       sectie: 2
+
+- id: b2-verband
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [bewijs, t-toets, determinatiecoëfficiënt, residu]
+  opgave: |-
+    Neem een regressierechte $\yhat = ax + b$ met residuen $e_i$, en $\Qf > 0$. Je mag $\som e_i = 0$ en $\som x_ie_i = 0$ gebruiken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $\som y_ie_i = \Qf$.
+      antwoord: |-
+        $y_i = \yhat_i + e_i$, dus $\som y_ie_i = \som \yhat_ie_i + \som e_i^2$. En $\som \yhat_ie_i = a\som x_ie_i + b\som e_i = 0$
+      sectie: 1
+    - opgave: |-
+        Toon aan dat $R^2 = \frac{t^2}{t^2 + n - 2}$, met $t = \frac{a}{s_a}$.
+      antwoord: |-
+        $t^2 = \frac{a^2\Sxx}{s_e^2} = \frac{(n - 2)\Qv}{\Qf}$, want $\Qv = a^2\Sxx$. Dan is $\frac{t^2}{t^2 + n - 2} = \frac{\Qv}{\Qv + \Qf} = \frac{\Qv}{\Qt} = R^2$
+      sectie: 4
+    - opgave: |-
+        Een krant meldt alleen $t = -3$ bij $n = 20$. Bereken $R^2$ en $r$, op drie decimalen. Online geef je ze in die volgorde.
+      antwoord: |-
+        $R^2 = \frac{9}{9 + 18} = \frac13 \approx 0{,}333$ en $r = -\frac{1}{\sqrt3} \approx -0{,}577$: $r$ heeft het teken van $t$
+      nakijken: {getallen: [0.333, -0.577], tol: 0.002}
+      fouten:
+        - antwoord: [0.333, 0.577]
+          uitleg: |-
+            $t$ is negatief, dus de helling en $r$ ook.
+        - antwoord: [0.31, -0.557]
+          uitleg: |-
+            Gebruik $n - 2 = 18$ in de noemer, niet $n = 20$.
+      sectie: 4
+    - opgave: |-
+        Bij $n = 1002$ is $t = 2$ net significant (tweezijdig, $0{,}05$). Hoeveel procent van de variatie verklaart het model dan? Rond af op $0{,}1~\%$.
+      antwoord: |-
+        $R^2 = \frac{4}{4 + 1000} \approx 0{,}004$: maar $0{,}4~\%$. Een significant verband kan bijna niets verklaren
+      nakijken: {getal: 0.4, tol: 0.05, eenheid: "%"}
+      fouten:
+        - antwoord: 6.3
+          uitleg: |-
+            Dat is $r$. Het verklaarde deel is $R^2 = r^2$.
+      sectie: 4
 
 - id: b2-denk
   soort: bundel
