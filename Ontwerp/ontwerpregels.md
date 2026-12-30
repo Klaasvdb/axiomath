@@ -145,6 +145,7 @@ Vastgelegd op 1 december 2026 (proef: Integralen). Naast het handboek een bundel
 - **Gevarieerd:** rekenen (drill), inzicht, contexten, fouten zoeken, en waar of niet waar. Vooral niveau 1 en 2 (ongeveer evenveel), en ongeveer een tiende niveau 3.
 - **Antwoorden** in een aparte PDF, voor beide versies. Op de website zijn de twee versies publiek, de antwoorden alleen met een account.
 - Een pakket krijgt alleen opgaven over leerstof die het ziet (`pakketten:`, en `hoofdstukken:` in Gemengd). De werking staat in `Opmaak/README.md`.
+- **Extra oefeningen boven op een volledige bundel** krijgen `alleen_online: true`: ze staan in de bank voor online, Puntmuts en de toetsen, maar niet in de gedrukte bundel (beslist op 30 dec 2026).
 
 ## Oefeningenbank voor online
 

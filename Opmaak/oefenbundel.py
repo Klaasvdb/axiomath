@@ -18,6 +18,8 @@ botsen met die van het handboek: begin ze met b1-, b2-, ... en bg- (gemengd). Da
     hoofdstukken   (alleen in gemengd.yaml) de hoofdstukken die de oefening nodig heeft, met hun bestandsnaam,
                 bv. [02-hoofdstelling, 03-integratiemethoden]. Een pakket zonder een van die hoofdstukken krijgt
                 de oefening niet.
+    alleen_online  (optioneel) true: de oefening staat in de bank voor de website, Puntmuts en de toetsen, maar niet in
+                de gedrukte bundel. Zo blijft een hoofdstuk bij 60 tot 100 deelvragen (beslist op 30 dec 2026).
 
 Twee versies uit dezelfde oefeningen:
 
@@ -75,6 +77,8 @@ def laad(bron, pakket, hoofdstukken, handboekbank):
             if code in gezien:
                 raise ValueError(f"{MAP}/{bestand.name}: oefening {code} staat twee keer in de bundel ({gezien[code]})")
             gezien[code] = bestand.name
+            if oef.get("alleen_online"):
+                continue
             if all(h in hoofdstukken for h in oef.get("hoofdstukken", [])):
                 lijst.append(oef)
         if bestand.stem == GEMENGD or bestand.stem in hoofdstukken:
