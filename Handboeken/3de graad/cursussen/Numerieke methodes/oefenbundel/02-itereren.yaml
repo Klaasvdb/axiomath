@@ -77,6 +77,72 @@
         $3{,}0986$; $3{,}1310$; $3{,}1413$ (naar $3{,}1462\ldots$)
       nakijken: {getallen: [3.0986, 3.131, 3.1413], tol: 0.0001}
 
+- id: b2-terugweb
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflezen op een grafiek
+  sectie: 1
+  tags: [dekpunt, webgrafiek, aflezen]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      \begin{tikzpicture}[x=.95cm,y=.95cm,font=\scriptsize]
+        \rooster{0}{1}{5}{0}{1}{4}
+        \draw[grijs,thick] (0,0) -- (4,4) node[above] {$y = x$};
+        \draw[fel!80!black,thick,dashed] (1,4) -- (5,2);
+        \kromme{0}{5}{.5*\x*(5-\x)}
+        \node[accent] at (.75,2.2) {$g$};
+        \fill (3,3) circle (1.5pt);
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van $g$ op $[0, 5]$ en de rechte $y = x$. De stippellijn is de raaklijn aan de grafiek van $g$ in het dekpunt 3. Bekijk de rij $x_{n+1} = g(x_n)$. Alles wat je moet aflezen, ligt op een roosterpunt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $x_0 = 1$. Geef $x_1$, $x_2$ en $x_3$.
+      antwoord: |-
+        $2$; $3$; $3$: vanaf $x_2$ zit de rij in het dekpunt
+      nakijken: {getallen: [2, 3, 3]}
+    - opgave: |-
+        Voor welke startwaarden $x_0$ in $[0, 5]$ is $x_1 = 2$?
+      antwoord: |-
+        $1$ en $4$: daar is de hoogte van de grafiek 2
+      nakijken: {getallen: [1, 4], volgorde: vrij}
+    - opgave: |-
+        Welke startwaarde $x_0 \neq 0$ brengt de rij in het dekpunt 0?
+      antwoord: |-
+        $5$: $g(5) = 0$, en $g(0) = 0$
+      nakijken: {getal: 5}
+    - opgave: |-
+        Lees $g'(3)$ af.
+      antwoord: |-
+        De raaklijn gaat door $(1, 4)$ en $(5, 2)$: $g'(3) = \frac{2 - 4}{5 - 1} = -0{,}5$
+      nakijken: {getal: -0.5}
+      fouten:
+        - antwoord: -2
+          uitleg: |-
+            Deel het verschil in $y$ door het verschil in $x$, niet omgekeerd.
+        - antwoord: 0.5
+          uitleg: |-
+            De raaklijn daalt: haar richtingscoëfficiënt is negatief.
+    - opgave: |-
+        Hoe gedraagt de rij zich dicht bij het dekpunt 3?
+      antwoord: |-
+        (B) $|g'(3)| = 0{,}5 < 1$, dus aantrekkend, en $g'(3) < 0$: een spiraal
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De afgeleide is negatief, dus de fout wisselt bij elke stap van teken.
+        - antwoord: 3
+          uitleg: |-
+            Een negatieve afgeleide maakt een dekpunt niet afstotend. Vergelijk de absolute waarde met 1.
+
 - id: b2-helling
   soort: bundel
   niveau: 2
@@ -208,6 +274,66 @@
           juist: 3
           opties: ['aantrekkend, trapsgewijs', 'aantrekkend, zigzaggend', 'afstotend, trapsgewijs', 'afstotend, zigzaggend']
 
+- id: b2-herschrijf
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Aantrekken en afstoten
+  sectie: 1
+  tags: [dekpunt, herschikken, aantrekkend, afgeleide]
+  opgave: |-
+    De vergelijking $x^3 + x - 10 = 0$ heeft één oplossing, $x = 2$. Je kunt ze op vier manieren herschrijven als $x = g(x)$:
+    \[ g_1(x) = 10 - x^3, \qquad g_2(x) = \sqrt[3]{10 - x}, \qquad g_3(x) = \frac{10}{x^2 + 1}, \qquad g_4(x) = \sqrt{\frac{10}{x} - 1} . \]
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $g_4'(2)$, op drie decimalen.
+      antwoord: |-
+        $g_4'(x) = \dfrac{-10/x^2}{2\sqrt{10/x - 1}}$, dus $g_4'(2) = \frac{-2{,}5}{4} = -0{,}625$
+      nakijken: {getal: -0.625, tol: 0.001}
+      fouten:
+        - antwoord: 0.625
+          uitleg: |-
+            De afgeleide van $\frac{10}{x}$ is $-\frac{10}{x^2}$: let op het minteken.
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is $\frac{1}{2\sqrt{4}}$. Vermenigvuldig nog met de afgeleide van $\frac{10}{x} - 1$.
+        - antwoord: -2.5
+          uitleg: |-
+            Dat is alleen de afgeleide van $\frac{10}{x} - 1$. Deel nog door $2\sqrt{\frac{10}{2} - 1}$.
+    - opgave: |-
+        Met welke herschrijvingen vindt de methode van de dekpunten de oplossing 2, vanaf een startwaarde dicht bij 2?
+      antwoord: |-
+        (B) $g_1'(2) = -12$, $g_2'(2) = -\frac{1}{12} \approx -0{,}083$, $g_3'(2) = -1{,}6$ en $g_4'(2) = -0{,}625$: alleen bij $g_2$ en $g_4$ is $|g'(2)| < 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['alleen $g_2$', '$g_2$ en $g_4$', '$g_2$, $g_3$ en $g_4$', 'alle vier']
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $g_3'(2) = -1{,}6$, en $|{-1{,}6}| > 1$: afstotend.
+        - antwoord: 3
+          uitleg: |-
+            Alle vier de afgeleiden zijn kleiner dan 1, maar je moet de absolute waarde vergelijken met 1.
+    - opgave: |-
+        Neem het gemiddelde $h(x) = \dfrac{x + g_3(x)}{2}$. Ook $h$ heeft het dekpunt 2. Bereken $h'(2)$.
+      antwoord: |-
+        $h'(2) = \frac{1 + g_3'(2)}{2} = \frac{1 - 1{,}6}{2} = -0{,}3$
+      nakijken: {getal: -0.3, tol: 0.001}
+      fouten:
+        - antwoord: -0.8
+          uitleg: |-
+            De afgeleide van de term $\frac{x}{2}$ is niet 0 maar $\frac12$.
+        - antwoord: -0.6
+          uitleg: |-
+            Deel de som $1 + g_3'(2)$ nog door 2.
+    - opgave: |-
+        Waar of niet waar: dicht bij 2 convergeert $x_{n+1} = h(x_n)$ sneller dan $x_{n+1} = g_4(x_n)$.
+      antwoord: |-
+        waar: $0{,}3 < 0{,}625$. Het gemiddelde maakt van het afstotende dekpunt van $g_3$ een aantrekkend dekpunt.
+      nakijken: {waar: true}
+
 - id: b2-lagrange
   soort: bundel
   niveau: 1
@@ -244,6 +370,49 @@
       antwoord: |-
         $\frac{1}{\e - 1} = \frac{1}{\xi}$: $\xi = \e - 1 \approx 1{,}718$
       nakijken: {getal: 1.718, tol: 0.001}
+
+- id: b2-lagrangegrens
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Middelwaardestelling
+  sectie: 1
+  tags: [lagrange, middelwaardestelling, waar of niet waar]
+  opgave: |-
+    De functies $f$, $g$ en $h$ zijn overal afleidbaar. Je kent hun voorschrift niet. Gebruik de middelwaardestelling van Lagrange.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar of niet waar: is $f(2) = 5$ en $f(6) = 13$, dan is er tussen 2 en 6 een punt waar de raaklijn aan de grafiek van $f$ richtingscoëfficiënt 2 heeft.
+      antwoord: |-
+        waar: $\frac{13 - 5}{6 - 2} = 2$, en volgens Lagrange is er een $\xi \in \left]2, 6\right[$ met $f'(\xi) = 2$
+      nakijken: {waar: true}
+    - opgave: |-
+        Waar of niet waar: is $f(2) = 5$ en $f(6) = 13$, dan is $f(4) = 9$.
+      antwoord: |-
+        niet waar: dat klopt voor een rechte, maar bijvoorbeeld niet voor $f(x) = 2x + 1 + (x - 2)(x - 6)$, met $f(4) = 5$
+      nakijken: {waar: false}
+    - opgave: |-
+        Er is gegeven dat $g(3) = 3$ en dat $|g'(x)| \leqslant 0{,}5$ voor elke $x$. Hoe groot kan $g(7)$ hoogstens zijn?
+      antwoord: |-
+        $g(7) - g(3) = g'(\xi) \cdot 4 \leqslant 0{,}5 \cdot 4 = 2$: hoogstens $5$. Zo ligt $g(7)$ minstens twee keer dichter bij het dekpunt 3 dan 7.
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3.5
+          uitleg: |-
+            De afgeleide geldt per eenheid. Van 3 tot 7 zijn er 4 eenheden.
+        - antwoord: 6.5
+          uitleg: |-
+            Vermenigvuldig $0{,}5$ met het verschil $7 - 3$, niet met 7.
+    - opgave: |-
+        Er is gegeven dat $h(1) = 4$ en dat $-1 \leqslant h'(x) \leqslant 3$ voor elke $x$. Wat zijn de kleinste en de grootste waarde die $h(3)$ kan hebben? Online geef je eerst de kleinste.
+      antwoord: |-
+        $2$ en $10$: $h(3) - 4 = 2\,h'(\xi)$ ligt tussen $-2$ en $6$
+      nakijken: {getallen: [2, 10]}
+      fouten:
+        - antwoord: [3, 7]
+          uitleg: |-
+            Van 1 tot 3 zijn er 2 eenheden: vermenigvuldig de afgeleide met 2.
 
 - id: b2-vooraf
   soort: bundel
@@ -345,6 +514,84 @@
         $x_1 \approx 1{,}9129$, $x_2 \approx 1{,}9050$; $\frac{0{,}11}{0{,}89} \cdot 0{,}0080 \approx 0{,}001$ (de echte fout is $0{,}0008$)
       nakijken: {getallen: [1.9129, 1.905, 0.001], tol: 0.0001}
 
+- id: b2-sprongen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Foutgrens vooraf en achteraf
+  sectie: 1
+  tags: [foutschatting achteraf, aantal stappen, tabel]
+  figuur:
+    opties: |-
+      3cm
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.2}%
+      \begin{tabular}{|c|c|}
+      \hline
+      $n$ & $x_n$ \\ \hline
+      6 & 2,95 \\ \hline
+      7 & 3 \\ \hline
+      8 & 3,04 \\ \hline
+      9 & 3,072 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een programma itereert $x_{n+1} = g(x_n)$. Je kent $g$ niet, alleen de termen in de tabel. Neem aan dat de sprongen $x_{n+1} - x_n$ ook verder een meetkundige rij blijven vormen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de sprongen. Met welke factor wordt een sprong telkens vermenigvuldigd?
+      antwoord: |-
+        sprongen $0{,}05$; $0{,}04$; $0{,}032$: factor $0{,}8$
+      nakijken: {getal: 0.8, tol: 0.001}
+      fouten:
+        - antwoord: 1.25
+          uitleg: |-
+            De sprongen worden kleiner. Deel een sprong door de vorige, niet omgekeerd.
+    - opgave: |-
+        Hoe ver ligt $x_9$ nog van de limiet $L$?
+      antwoord: |-
+        met $k = 0{,}8$: $\frac{0{,}8}{0{,}2} \cdot 0{,}032 = 0{,}128$, de som van alle sprongen die nog komen
+      nakijken: {getal: 0.128, tol: 0.0005}
+      fouten:
+        - antwoord: 0.032
+          uitleg: |-
+            Dat is de laatste sprong. Er komen nog oneindig veel sprongen.
+        - antwoord: 0.0256
+          uitleg: |-
+            Dat is alleen de volgende sprong. Daarna komen er nog.
+        - antwoord: 0.16
+          uitleg: |-
+            Dat is $\frac{0{,}032}{1 - 0{,}8}$, de afstand van $x_8$ tot $L$. De sprong $0{,}032$ is al gemaakt.
+    - opgave: |-
+        Welke waarde heeft $L$ dus?
+      antwoord: |-
+        de rij stijgt: $L = 3{,}072 + 0{,}128 = 3{,}2$
+      nakijken: {getal: 3.2, tol: 0.001}
+      fouten:
+        - antwoord: 2.944
+          uitleg: |-
+            De rij stijgt naar $L$, dus $L$ ligt boven $x_9$.
+        - antwoord: 3.104
+          uitleg: |-
+            Tel niet de laatste sprong bij $x_9$, maar de hele afstand die nog komt.
+    - opgave: |-
+        Waar of niet waar: stop je zodra twee opeenvolgende termen minder dan $0{,}01$ verschillen, dan is ook de fout kleiner dan $0{,}01$.
+      antwoord: |-
+        niet waar: de fout is hier vier keer de laatste sprong. De eerste sprong onder $0{,}01$ is ongeveer $0{,}0084$, en dan is de fout nog $0{,}034$.
+      nakijken: {waar: false}
+    - opgave: |-
+        Hoeveel stappen zijn er na $x_9$ minstens nog nodig voor een fout kleiner dan $0{,}001$?
+      antwoord: |-
+        $0{,}128 \cdot 0{,}8^m < 0{,}001$: $m > 21{,}7$, dus $22$
+      nakijken: {getal: 22}
+      fouten:
+        - antwoord: 21
+          uitleg: |-
+            Na 21 stappen is de fout nog $0{,}128 \cdot 0{,}8^{21} \approx 0{,}0012$.
+        - antwoord: 16
+          uitleg: |-
+            Dan is de sprong kleiner dan $0{,}001$, maar de fout niet.
+
 - id: b2-vissen
   soort: bundel
   niveau: 2
@@ -371,6 +618,69 @@
       antwoord: |-
         Ongeveer 429, 692 en 871
       nakijken: {getallen: [429, 692, 871], tol: 1}
+
+- id: b2-hond
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, dekpunt, aantrekkend, afstotend, parameter]
+  opgave: |-
+    Een hond is vermist. Zijn baasje stuurt een oproep naar enkele mensen in een grote gemeente. Wie de oproep ontvangt, stuurt hem één keer door naar gemiddeld $R$ willekeurige inwoners. In een eenvoudig model is het deel $p$ van de inwoners dat de oproep uiteindelijk krijgt, een dekpunt van \mbox{$g(p) = 1 - \e^{-Rp}$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $R = 1{,}5$. Bereken $p_1$ en $p_2$ van $p_{n+1} = g(p_n)$ vanaf $p_0 = 0{,}5$, op vier decimalen.
+      antwoord: |-
+        $0{,}5276$; $0{,}5468$
+      nakijken: {getallen: [0.5276, 0.5468], tol: 0.0001}
+      fouten:
+        - antwoord: [0.4724, 0.4924]
+          uitleg: |-
+            Dat zijn de termen van $\e^{-1{,}5p}$. Trek ze nog af van 1.
+    - opgave: |-
+        De rij gaat naar $L \approx 0{,}583$: ongeveer 58\,\% van de inwoners krijgt de oproep. Met welke factor wordt de fout dicht bij $L$ ongeveer vermenigvuldigd per stap? Rond af op twee decimalen.
+      antwoord: |-
+        $g'(p) = 1{,}5\,\e^{-1{,}5p}$, dus $g'(L) \approx 0{,}63$
+      nakijken: {getal: 0.63, tol: 0.01}
+      fouten:
+        - antwoord: 0.42
+          uitleg: |-
+            Dat is $\e^{-1{,}5L}$. Vermenigvuldig nog met de afgeleide van de exponent.
+    - opgave: |-
+        Ook 0 is een dekpunt. Wat doet de rij bij $R = 1{,}5$ vanaf $p_0 = 0{,}01$?
+      antwoord: |-
+        (C) $g'(0) = 1{,}5 > 1$: 0 stoot af, en de rij stijgt trapsgewijs naar $0{,}583$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: ['ze daalt naar 0', 'ze blijft vlak bij 0,01', 'ze stijgt naar 0,583', 'ze springt om 0 heen en weer']
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $0{,}01$ ligt dicht bij het dekpunt 0, maar $g'(0) = 1{,}5$: dat dekpunt stoot af.
+        - antwoord: 3
+          uitleg: |-
+            $g'(0) = 1{,}5$ is positief: de rij beweegt trapsgewijs.
+    - opgave: |-
+        Bij welke $R$ krijgt 80\,\% van de inwoners de oproep? Rond af op twee decimalen.
+      antwoord: |-
+        $0{,}8 = 1 - \e^{-0{,}8R}$ geeft $\e^{-0{,}8R} = 0{,}2$, dus $R = \frac{\ln 5}{0{,}8} \approx 2{,}01$
+      nakijken: {getal: 2.01, tol: 0.01}
+      fouten:
+        - antwoord: 0.28
+          uitleg: |-
+            Uit $0{,}8 = 1 - \e^{-0{,}8R}$ volgt $\e^{-0{,}8R} = 0{,}2$, niet $0{,}8$.
+    - opgave: |-
+        Wie de oproep krijgt, stuurt hem gemiddeld maar naar $0{,}8$ inwoners door: $R = 0{,}8$. Naar welk getal gaat de rij dan vanaf $p_0 = 0{,}5$?
+      antwoord: |-
+        naar $0$: nu is $0 < g'(p) \leqslant 0{,}8 < 1$ voor elke $p \geqslant 0$, dus trekt 0 aan. De oproep dooft uit.
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 0.583
+          uitleg: |-
+            Dat is het dekpunt bij $R = 1{,}5$. Bereken $g'(0)$ opnieuw.
 
 - id: b2-newtonvs
   soort: bundel
@@ -452,6 +762,211 @@
         $1 + \frac{7}{\e^2} \approx 1{,}9473$; $1{,}9459$
       nakijken: {getallen: [1.9473, 1.9459], tol: 0.0001}
 
+- id: b2-raaklijn
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Newton
+  sectie: 2
+  tags: [newton, raaklijn, aflezen]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[x=.9cm,y=.55cm,font=\scriptsize]
+        \draw[black!7,very thin,xstep=.5,ystep=1] (0,-5) grid (5,5);
+        \rooster{0}{1}{5}{-5}{1}{5}
+        \begin{scope}
+          \clip (0,-5) rectangle (5,5);
+          \kromme{0}{4.9}{.25*(\x)^2-1}
+          \draw[fel!80!black,thick] (0,-5) -- (5,5);
+        \end{scope}
+        \fill (4,3) circle (1.5pt);
+        \node[accent,left] at (3.1,1.5) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een functie $f$ en de raaklijn aan die grafiek in het punt met $x$-coördinaat 4. Je past de methode van Newton toe.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $f(4)$ en $f'(4)$ af, in die volgorde.
+      antwoord: |-
+        $f(4) = 3$ en $f'(4) = 2$
+      nakijken: {getallen: [3, 2]}
+      fouten:
+        - antwoord: [2, 3]
+          uitleg: |-
+            De functiewaarde is de hoogte van het punt, de afgeleide is de richtingscoëfficiënt van de raaklijn.
+    - opgave: |-
+        Neem $x_0 = 4$. Lees $x_1$ af.
+      antwoord: |-
+        de nulwaarde van de raaklijn: $x_1 = 2{,}5$
+      nakijken: {getal: 2.5}
+      fouten:
+        - antwoord: -5
+          uitleg: |-
+            Daar snijdt de raaklijn de $y$-as. Je zoekt haar snijpunt met de $x$-as.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de nulwaarde van $f$ zelf. $x_1$ is de nulwaarde van de raaklijn.
+    - opgave: |-
+        Het voorschrift is $f(x) = \frac14 x^2 - 1$. Bereken $x_2$.
+      antwoord: |-
+        $x_2 = 2{,}5 - \frac{0{,}5625}{1{,}25} = 2{,}05$
+      nakijken: {getal: 2.05, tol: 0.001}
+      fouten:
+        - antwoord: 2.95
+          uitleg: |-
+            In de formule van Newton staat een minteken: $x_n - \frac{f(x_n)}{f'(x_n)}$.
+        - antwoord: 0.278
+          uitleg: |-
+            Je deelde $f'(x_1)$ door $f(x_1)$. De functiewaarde staat in de teller.
+    - opgave: |-
+        Start nu in $x_0 = 1$. Welke $x_1$ vind je dan?
+      antwoord: |-
+        $x_1 = 1 - \frac{-0{,}75}{0{,}5} = 2{,}5$: dezelfde $x_1$ als vanaf 4, en dus vanaf dan dezelfde rij
+      nakijken: {getal: 2.5}
+      fouten:
+        - antwoord: -0.5
+          uitleg: |-
+            $f(1) = -0{,}75$ is negatief, dus $-\frac{f(1)}{f'(1)}$ is positief.
+
+- id: b2-newtonterug
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Newton
+  sectie: 2
+  tags: [newton, raaklijn, terugredeneren]
+  opgave: |-
+    Reken terug met de formule van Newton.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Er is gegeven dat $f(3) = 2$. Vanaf $x_0 = 3$ vind je $x_1 = 2{,}6$. Hoe groot is $f'(3)$?
+      antwoord: |-
+        $2{,}6 = 3 - \frac{2}{f'(3)}$, dus $f'(3) = \frac{2}{0{,}4} = 5$
+      nakijken: {getal: 5, tol: 0.001}
+      fouten:
+        - antwoord: 0.2
+          uitleg: |-
+            De sprong is $\frac{f(3)}{f'(3)} = 0{,}4$, dus $f'(3) = \frac{f(3)}{0{,}4}$.
+        - antwoord: -5
+          uitleg: |-
+            Er staat een minteken in de formule: $f(3) > 0$ en een sprong naar links horen bij een stijgende grafiek.
+    - opgave: |-
+        Er is gegeven dat $f'(2) = -4$. Vanaf $x_0 = 2$ vind je $x_1 = 2{,}5$. Hoe groot is $f(2)$?
+      antwoord: |-
+        $2{,}5 = 2 - \frac{f(2)}{-4}$, dus $f(2) = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: -2
+          uitleg: |-
+            Let op de twee mintekens: $-\frac{f(2)}{-4} = \frac{f(2)}{4}$.
+    - opgave: |-
+        De raaklijn aan de grafiek van $f$ in $(x_0, f(x_0))$ heeft vergelijking $y = 3x - 7{,}2$. Hoe groot is $x_1$?
+      antwoord: |-
+        $3x - 7{,}2 = 0$: $x_1 = 2{,}4$. Je hebt $x_0$ niet nodig.
+      nakijken: {getal: 2.4, tol: 0.001}
+      fouten:
+        - antwoord: -7.2
+          uitleg: |-
+            Dat is de hoogte waarop de raaklijn de $y$-as snijdt. Zoek waar ze de $x$-as snijdt.
+        - antwoord: -2.4
+          uitleg: |-
+            Uit $3x - 7{,}2 = 0$ volgt $3x = 7{,}2$.
+    - opgave: |-
+        Bij $f(x) = x^2 + c$ geeft $x_0 = 2$ de term $x_1 = 3$. Hoe groot is $c$?
+      antwoord: |-
+        $2 - \frac{4 + c}{4} = 3$, dus $4 + c = -4$ en $c = -8$
+      nakijken: {getal: -8}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je telde $\frac{f(2)}{f'(2)}$ op bij 2. In de formule staat een minteken.
+    - opgave: |-
+        Er is gegeven dat $x_5 = 1{,}7$, $f(1{,}7) = 0$ en $f'(1{,}7) = 6$. Hoe groot is $x_6$?
+      antwoord: |-
+        $x_6 = 1{,}7 - \frac06 = 1{,}7$: de nulwaarde is een dekpunt van de methode
+      nakijken: {getal: 1.7}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De sprong $\frac{f(x_5)}{f'(x_5)}$ is 0, niet de volgende term.
+
+- id: b2-midden
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Newton
+  sectie: 2
+  tags: [newton, startwaarde, bewijs]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.29cm,font=\scriptsize]
+        \roosterleeg{0}{1}{6}{-9}{3}{6}
+        \begin{scope}
+          \clip (-.2,-9) rectangle (6,6);
+          \kromme{-.2}{5.5}{\x*(\x-2)*(\x-5)}
+        \end{scope}
+        \draw[fel!80!black,thick] (0,5) -- (6,-1);
+        \draw[grijs,dashed] (1,0) -- (1,4);
+        \fill (1,4) circle (1.5pt);
+        \fill[accent] (0,0) circle (1.4pt) (2,0) circle (1.4pt) (5,0) circle (1.4pt);
+        \node[below,inner sep=2pt] at (1,0) {$1$};
+        \node[below left,inner sep=2pt] at (2,0) {$2$};
+        \node[below right,inner sep=2pt] at (5,0) {$5$};
+        \node[below left,inner sep=2pt] at (0,0) {$0$};
+      \end{tikzpicture}
+  opgave: |-
+    De functie $f(x) = x\,(x - 2)(x - 5) = x^3 - 7x^2 + 10x$ heeft de nulwaarden 0, 2 en 5. De figuur toont de raaklijn in het punt met $x$-coördinaat 1, midden tussen 0 en 2.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $x_1$ van de methode van Newton vanaf $x_0 = 1$.
+      antwoord: |-
+        $f(1) = 4$ en $f'(1) = -1$: $x_1 = 1 + 4 = 5$, in één stap precies de derde nulwaarde
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            $f'(1) = -1$, dus $-\frac{f(1)}{f'(1)} = 4$: de sprong gaat naar rechts.
+        - antwoord: 1.25
+          uitleg: |-
+            Deel de functiewaarde door de afgeleide, niet omgekeerd.
+    - opgave: |-
+        Bereken $x_1$ vanaf $x_0 = 2{,}5$, midden tussen 0 en 5.
+      antwoord: |-
+        $f(2{,}5) = -3{,}125$ en $f'(2{,}5) = -6{,}25$: $x_1 = 2{,}5 - 0{,}5 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $f(2{,}5)$ en $f'(2{,}5)$ zijn allebei negatief, dus hun quotiënt is positief.
+    - opgave: |-
+        Neem nu $f(x) = (x - p)(x - q)(x - r)$ met drie verschillende nulwaarden, en start in $m = \frac{p + q}{2}$. Toon aan dat altijd $x_1 = r$.
+      antwoord: |-
+        Met de productregel is $f'(x) = (x - p)(x - q) + (x - r)\bigl((x - p) + (x - q)\bigr)$. In $m$ is $(m - p) + (m - q) = 0$, dus $f'(m) = (m - p)(m - q) \neq 0$. Dan is $\frac{f(m)}{f'(m)} = m - r$, en $x_1 = m - (m - r) = r$.
+    - opgave: |-
+        Een derdegraadsfunctie heeft de nulwaarden $-4$, 1 en 7. Welke startwaarde $x_0 \neq -4$ brengt je met Newton in één stap in $-4$?
+      antwoord: |-
+        midden tussen de twee andere: $x_0 = \frac{1 + 7}{2} = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: -1.5
+          uitleg: |-
+            Dat is het midden van $-4$ en 1. Vandaar spring je naar de derde nulwaarde, 7.
+        - antwoord: 1.5
+          uitleg: |-
+            Dat is het midden van $-4$ en 7. Vandaar spring je naar de derde nulwaarde, 1.
+    - opgave: |-
+        Waar of niet waar: de methode van Newton vindt altijd de nulwaarde die het dichtst bij de startwaarde ligt.
+      antwoord: |-
+        niet waar: vanaf 1 vind je hier 5, terwijl 0 en 2 veel dichter liggen
+      nakijken: {waar: false}
+
 - id: b2-wortel
   soort: bundel
   niveau: 1
@@ -512,6 +1027,58 @@
       antwoord: |-
         $\frac{0{,}00036^2}{14{,}14} \approx 9 \cdot 10^{-9}$: na twee stappen al 7 juiste decimalen
       nakijken: {getal: 0.000000009, tol: 0.0000000005}
+
+- id: b2-wortelmachine
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Vierkantswortels
+  sectie: 2
+  tags: [newton, vierkantswortel, foutgrens, aantal stappen, bewijs]
+  opgave: |-
+    Een programma berekent $\sqrt b$ voor elke $b > 0$ met dezelfde startwaarde. Het schrijft eerst $b = 4^k \cdot a$, met $k$ geheel en $1 \leqslant a < 4$. Dan is $\sqrt b = 2^k\sqrt a$. Daarna berekent het $\sqrt a$ met $x_{n+1} = \frac12\bigl(x_n + \frac{a}{x_n}\bigr)$ vanaf $x_0 = 1{,}5$. Je weet dat $x_{n+1} - \sqrt a = \dfrac{(x_n - \sqrt a)^2}{2x_n}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $b = 200$ in die vorm. Geef $k$ en $a$, in die volgorde.
+      antwoord: |-
+        $200 = 4^3 \cdot 3{,}125$: $k = 3$ en $a = 3{,}125$
+      nakijken: {getallen: [3, 3.125]}
+      fouten:
+        - antwoord: [2, 12.5]
+          uitleg: |-
+            $a$ moet kleiner zijn dan 4: deel nog eens door 4.
+        - antwoord: [4, 0.78125]
+          uitleg: |-
+            $a$ moet minstens 1 zijn: je deelde één keer te veel door 4.
+    - opgave: |-
+        Hoe groot kan de fout van $x_1$ hoogstens zijn, voor $1 \leqslant a < 4$? Rond af op vier decimalen.
+      antwoord: |-
+        $1 \leqslant \sqrt a < 2$, dus $|1{,}5 - \sqrt a| \leqslant 0{,}5$ en de fout is hoogstens $\frac{0{,}5^2}{2 \cdot 1{,}5} = \frac{1}{12} \approx 0{,}0833$
+      nakijken: {getal: 0.0833, tol: 0.0001}
+      fouten:
+        - antwoord: 0.1667
+          uitleg: |-
+            In de noemer staat $2x_0 = 3$, niet $x_0$.
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is de grootste fout van $x_0$. Vul ze in de formule in.
+    - opgave: |-
+        Toon aan dat $0 \leqslant x_{n+1} - \sqrt a \leqslant \tfrac12\,(x_n - \sqrt a)^2$ voor elke $n \geqslant 1$.
+      antwoord: |-
+        Alle termen zijn positief, dus is $x_{n+1} - \sqrt a \geqslant 0$ volgens de formule. Voor $n \geqslant 1$ is daarom $x_n \geqslant \sqrt a \geqslant 1$, zodat $2x_n \geqslant 2$ en $\frac{(x_n - \sqrt a)^2}{2x_n} \leqslant \frac{(x_n - \sqrt a)^2}{2}$.
+    - opgave: |-
+        Hoeveel stappen zijn volgens b en c zeker genoeg voor een fout kleiner dan $10^{-10}$, voor elke $a$ met $1 \leqslant a < 4$?
+      antwoord: |-
+        foutgrenzen $0{,}0834$; $0{,}0035$; $6{,}1 \cdot 10^{-6}$; $1{,}9 \cdot 10^{-11}$: na 4 stappen
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Na 3 stappen is de foutgrens ongeveer $6 \cdot 10^{-6}$.
+        - antwoord: 5
+          uitleg: |-
+            Tel vanaf $x_1$: de foutgrens van $x_4$ is al kleiner dan $10^{-10}$.
 
 - id: b2-faal
   soort: bundel
@@ -636,6 +1203,231 @@
         $-\log 0{,}9 \approx 0{,}05$: ongeveer 22 stappen per decimaal
       nakijken: {getal: 0.05, tol: 0.005}
 
+- id: b2-decimaalgrafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Lineair en kwadratisch
+  sectie: 3
+  tags: [convergentiesnelheid, decimalen, aflezen]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      \begin{tikzpicture}[x=.62cm,y=.5cm,font=\scriptsize]
+        \draw[black!14,very thin,step=1] (0,0) grid (8,9);
+        \draw[->,grijs] (0,0) -- (8.5,0) node[right,text=black] {$n$};
+        \draw[->,grijs] (0,0) -- (0,9.5) node[above,text=black] {juiste decimalen};
+        \foreach \t in {1,...,8}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {1,...,9}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \draw[accent,thick,dashed] plot coordinates {(0,1) (1,1.5) (2,2) (3,2.5) (4,3) (5,3.5) (6,4) (7,4.5) (8,5)};
+        \draw[accent,thick] plot coordinates {(0,1) (1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9)};
+        \draw[fel!80!black,very thick] plot coordinates {(0,.5) (1,1) (2,2) (3,4) (4,8)};
+        \foreach \x/\y in {0/.5,1/1,2/2,3/4,4/8}{\fill[fel!80!black] (\x,\y) circle (1.8pt);}
+        \foreach \x in {0,...,8}{\fill[accent] (\x,{1+.5*\x}) circle (1.3pt) (\x,{1+\x}) circle (1.3pt);}
+        \node[right,text=accent] at (8,5) {P};
+        \node[right,text=accent] at (8,9) {Q};
+        \node[above,text=fel!80!black] at (4,8) {R};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont het aantal juiste decimalen, $-\log |e_n|$, na $n$ stappen van drie methodes P, Q en R.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Eén van de drie is de methode van Newton. Welke?
+      antwoord: |-
+        (C) bij R verdubbelt het aantal decimalen bij elke stap; bij P en Q komt er telkens evenveel bij
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [P, Q, R]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Q wint bij elke stap één decimaal: dat is lineaire convergentie.
+    - opgave: |-
+        Met welke factor $k$ wordt de fout van Q per stap vermenigvuldigd?
+      antwoord: |-
+        één decimaal per stap: $k = 10^{-1} = 0{,}1$
+      nakijken: {getal: 0.1}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Er komt één decimaal bij. De fout zelf wordt dan tien keer kleiner.
+        - antwoord: 10
+          uitleg: |-
+            De fout wordt door 10 gedeeld, dus vermenigvuldigd met $\frac{1}{10}$.
+    - opgave: |-
+        Met welke factor $k$ wordt de fout van P per stap vermenigvuldigd? Rond af op twee decimalen.
+      antwoord: |-
+        een halve decimaal per stap: $k = 10^{-0{,}5} \approx 0{,}32$
+      nakijken: {getal: 0.32, tol: 0.01}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Er komt $0{,}5$ decimaal bij per stap: $-\log k = 0{,}5$.
+    - opgave: |-
+        Na hoeveel stappen heeft R voor het eerst meer juiste decimalen dan Q?
+      antwoord: |-
+        na $4$ stappen; na 3 stappen hebben ze er allebei 4
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Na 3 stappen zijn ze gelijk. De vraag is wanneer R er meer heeft.
+    - opgave: |-
+        De methode P gaat zo verder. Na hoeveel stappen heeft ze 12 juiste decimalen?
+      antwoord: |-
+        $1 + 0{,}5n = 12$: $n = 22$
+      nakijken: {getal: 22}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Bij de start had P al één juiste decimaal.
+        - antwoord: 11
+          uitleg: |-
+            P wint maar een halve decimaal per stap.
+
+- id: b2-rekentijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Methodes vergelijken
+  sectie: 3
+  tags: [context, convergentiesnelheid, aantal stappen, methode kiezen]
+  figuur:
+    opties: |-
+      7cm
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{|c|c|c|}
+      \hline
+      methode & na elke stap & tijd per stap \\ \hline
+      Newton & $|e_{n+1}| = 3\,|e_n|^2$ & 20 min \\ \hline
+      dekpunten & $|e_{n+1}| = 0{,}2\,|e_n|$ & 10 min \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een computermodel van een windturbine rekent 10 minuten aan één waarde van $f$ of van $f'$. Je zoekt een nulwaarde van $f$. De tabel vergelijkt twee methodes. Allebei starten ze met $|e_0| = 0{,}1$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel minuten rekent Newton tot de fout kleiner is dan $10^{-10}$?
+      antwoord: |-
+        $0{,}03$; $0{,}0027$; $2{,}2 \cdot 10^{-5}$; $1{,}4 \cdot 10^{-9}$; $6{,}2 \cdot 10^{-18}$: 5 stappen, dus $100$ min
+      nakijken: {getal: 100, eenheid: min}
+      fouten:
+        - antwoord: 80
+          uitleg: |-
+            Na 4 stappen is de fout ongeveer $1{,}4 \cdot 10^{-9}$: nog niet klein genoeg.
+        - antwoord: 50
+          uitleg: |-
+            Een stap van Newton vraagt $f(x_n)$ en $f'(x_n)$: 20 minuten.
+        - antwoord: 5
+          uitleg: |-
+            Dat is het aantal stappen. Elke stap duurt 20 minuten.
+    - opgave: |-
+        Hoeveel minuten rekent de methode van de dekpunten tot de fout kleiner is dan $10^{-10}$?
+      antwoord: |-
+        $0{,}1 \cdot 0{,}2^n < 10^{-10}$: $n > 12{,}9$, dus 13 stappen, of $130$ min
+      nakijken: {getal: 130, eenheid: min}
+      fouten:
+        - antwoord: 120
+          uitleg: |-
+            $n > 12{,}9$ en $n$ is geheel: 12 stappen zijn te weinig.
+        - antwoord: 150
+          uitleg: |-
+            De fout begint bij $0{,}1$, niet bij 1.
+    - opgave: |-
+        Een fout kleiner dan $0{,}001$ is ook goed. Welke methode is dan het eerst klaar?
+      antwoord: |-
+        (B) Newton heeft 3 stappen nodig (60 min), de dekpunten ook 3 (30 min): $0{,}1 \cdot 0{,}2^3 = 0{,}0008$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [Newton, dekpunten, allebei even snel]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Kwadratische convergentie wint pas bij veel decimalen. Tel de stappen, en reken de tijd per stap mee.
+        - antwoord: 2
+          uitleg: |-
+            Ze hebben evenveel stappen nodig, maar een stap van Newton duurt twee keer zo lang.
+    - opgave: |-
+        Met een andere herschrijving wordt de factor $0{,}2$ vervangen door $k$. Onder welke waarde moet $k$ liggen, zodat de fout na 10 stappen kleiner is dan $10^{-10}$? Rond af op drie decimalen.
+      antwoord: |-
+        $0{,}1 \cdot k^{10} < 10^{-10}$: $k < 10^{-0{,}9} \approx 0{,}126$. Dan zijn de dekpunten even snel klaar als Newton.
+      nakijken: {getal: 0.126, tol: 0.001}
+      fouten:
+        - antwoord: 0.1
+          uitleg: |-
+            De fout begint bij $0{,}1$: ze moet met $10^{-9}$ vermenigvuldigd worden, niet met $10^{-10}$.
+
+- id: b2-programma
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Met de computer
+  sectie: 3
+  tags: [computer, newton, stopcriterium, foutschatting achteraf]
+  opgave: |-
+    Een programma berekent term na term. Zodra een nieuwe term minder dan $\varepsilon$ verschilt van de vorige, stopt het en toont het die nieuwe term. Na 50 stappen stopt het in elk geval, en toont het $x_{50}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het programma past Newton toe op $f(x) = x^2 - 45$ vanaf $x_0 = 7$, met $\varepsilon = 0{,}001$. Welke term $x_n$ toont het? Geef $n$.
+      antwoord: |-
+        $6{,}714\,29$; $6{,}708\,21$; $6{,}708\,20$: de sprongen zijn $0{,}29$; $0{,}006$ en $0{,}000\,003$, dus $x_3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $x_2$ is al nauwkeurig genoeg, maar het programma ziet alleen de sprong van $x_1$ naar $x_2$, en die is $0{,}006$.
+    - opgave: |-
+        Het past Newton toe op $f(x) = x^3 - x^2 - 6x + 12$ vanaf $x_0 = 0$, met dezelfde $\varepsilon$. Welk getal toont het?
+      antwoord: |-
+        $x_1 = 0 - \frac{12}{-6} = 2$ en $x_2 = 2 - \frac42 = 0$: een cyclus. Na 50 stappen, een even aantal, toont het $0$.
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In de cyclus hebben de termen met een oneven nummer de waarde 2. Het programma toont $x_{50}$.
+    - opgave: |-
+        Wat gebeurt er bij die functie als je de grens van 50 stappen weglaat?
+      antwoord: |-
+        (A) de sprong is telkens 2, nooit kleiner dan $\varepsilon$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [het programma stopt nooit, het deelt na een tijd door 0, het vindt later toch de nulwaarde]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $f'(0) = -6$ en $f'(2) = 2$, en andere termen komen er niet.
+        - antwoord: 2
+          uitleg: |-
+            Is $x_2 = x_0$, dan herhaalt de rij zich voor altijd.
+    - opgave: |-
+        Het itereert nu $x_{n+1} = g(x_n)$ met $|g'(x)| \leqslant 0{,}98$, en stopt met $\varepsilon = 0{,}001$ na 40 stappen. Welke foutgrens geeft de foutschatting achteraf?
+      antwoord: |-
+        $\frac{0{,}98}{1 - 0{,}98} \cdot 0{,}001 = 49 \cdot 0{,}001 = 0{,}049$
+      nakijken: {getal: 0.049, tol: 0.0001}
+      fouten:
+        - antwoord: 0.001
+          uitleg: |-
+            Een kleine sprong is nog geen kleine fout. Gebruik $\frac{k}{1 - k}$.
+        - antwoord: 0.00098
+          uitleg: |-
+            De factor is $\frac{k}{1 - k}$, niet $k$.
+    - opgave: |-
+        Welke $\varepsilon$ geeft bij die iteratie de foutgrens $0{,}001$? Schrijf ze als $c \cdot 10^{-5}$, en geef $c$ op één decimaal.
+      antwoord: |-
+        $49\,\varepsilon = 0{,}001$ geeft $\varepsilon \approx 2{,}0 \cdot 10^{-5}$: $c \approx 2{,}0$
+      nakijken: {getal: 2, tol: 0.05}
+      fouten:
+        - antwoord: 4900
+          uitleg: |-
+            Deel $0{,}001$ door 49, in plaats van te vermenigvuldigen.
+
 - id: b2-waar
   soort: bundel
   niveau: 1
@@ -681,6 +1473,78 @@
       antwoord: |-
         niet waar: $-\log 0{,}5 \approx 0{,}3$, dus één decimaal per drie à vier stappen
       nakijken: {waar: false}
+      sectie: 3
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [altijd soms nooit, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De functie $g$ heeft een dekpunt $L$, en $|g'(x)| \leqslant 0{,}99$ voor elke $x$. Dan convergeert $x_{n+1} = g(x_n)$ naar $L$, ook als $x_0$ heel ver van $L$ ligt.
+      antwoord: |-
+        (A) de convergentiestelling geldt met $k = 0{,}99$ op elk interval rond $L$; het gaat misschien traag
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De voorwaarde geldt hier voor elke $x$, dus je mag het interval zo groot nemen als je wilt.
+      sectie: 1
+    - opgave: |-
+        In de startwaarde is $|g'(x_0)| > 1$. Dan convergeert $x_{n+1} = g(x_n)$ naar een dekpunt.
+      antwoord: |-
+        (B) bij $g(x) = x^2$ gaat de rij vanaf $0{,}9$ naar 0, maar vanaf 2 naar $+\infty$; het gaat om de helling in het dekpunt
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De helling in de startwaarde beslist niet. Probeer $g(x) = x^2$ vanaf $0{,}9$.
+      sectie: 1
+    - opgave: |-
+        De afleidbare functie $g$ heeft precies twee dekpunten. Dan is in allebei $|g'(L)| < 1$.
+      antwoord: |-
+        (C) dan zakt de grafiek in elk dekpunt van boven naar onder de rechte $y = x$. Tussen de twee moet ze weer naar boven, en dat geeft een derde dekpunt.
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Schets de rechte $y = x$ en een grafiek die ze twee keer snijdt, telkens met een helling kleiner dan 1. Lukt dat zonder derde snijpunt?
+      sectie: 1
+    - opgave: |-
+        Je past Newton toe op $f(x) = x^2 - a$ met $a > 0$, vanaf $x_0 > \sqrt a$. Dan is $\sqrt a < x_1 < x_0$.
+      antwoord: |-
+        (A) $x_1 - \sqrt a = \frac{(x_0 - \sqrt a)^2}{2x_0} > 0$, en $x_1 = x_0 - \frac{x_0^2 - a}{2x_0} < x_0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      sectie: 2
+    - opgave: |-
+        Een rij convergeert kwadratisch, en de fout van $x_4$ is $10^{-4}$. Dan is de fout van $x_5$ kleiner dan $10^{-7}$.
+      antwoord: |-
+        (B) de fout van $x_5$ is ongeveer $C \cdot 10^{-8}$: bij $C = 1$ klopt het, bij $C = 50$ niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het aantal decimalen verdubbelt maar ongeveer: ook de factor $C$ telt mee.
       sectie: 3
 
 - id: b2-fouten
@@ -766,6 +1630,71 @@
         $x_3 \approx 3{,}684\,03$: een ribbe is ongeveer 368 mm
       nakijken: {getal: 368, tol: 0.5, eenheid: mm}
 
+- id: b2-popcorn
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, newton, financieel]
+  opgave: |-
+    Een sportclub koopt een popcornmachine van 1000 euro. Die brengt na 1, 2 en 3 jaar 400, 500 en 300 euro op. Het rendement $i$ is de rentevoet per jaar waarbij die opbrengsten vandaag samen 1000 euro waard zijn. Stel $q = \frac{1}{1 + i}$, dan is \mbox{$400q + 500q^2 + 300q^3 = 1000$}. Deel door 100: $q$ is de nulwaarde van \mbox{$f(q) = 3q^3 + 5q^2 + 4q - 10$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef het voorschrift van Newton. Online schrijf je $q$ voor $q_n$.
+      antwoord: |-
+        $q_{n+1} = q_n - \dfrac{3q_n^3 + 5q_n^2 + 4q_n - 10}{9q_n^2 + 10q_n + 4}$
+      nakijken: {letter: q, uitdr: q-(3*q^3+5*q^2+4*q-10)/(9*q^2+10*q+4)}
+      fouten:
+        - antwoord: q+(3*q^3+5*q^2+4*q-10)/(9*q^2+10*q+4)
+          uitleg: |-
+            In de formule van Newton staat een minteken.
+        - antwoord: q-(9*q^2+10*q+4)/(3*q^3+5*q^2+4*q-10)
+          uitleg: |-
+            De functie staat in de teller, de afgeleide in de noemer.
+    - opgave: |-
+        Een rendement van 0\,\% geeft $q_0 = 1$. Bereken $q_1$ en $q_2$, op vier decimalen.
+      antwoord: |-
+        $q_1 = 1 - \frac{2}{23} \approx 0{,}9130$; $q_2 \approx 0{,}9080$
+      nakijken: {getallen: [0.9130, 0.9080], tol: 0.0001}
+      fouten:
+        - antwoord: [1.0870, 1.2480]
+          uitleg: |-
+            Je telde $\frac{f(q_n)}{f'(q_n)}$ op. Trek het af.
+    - opgave: |-
+        Welk rendement hoort bij $q_2$? Geef het in procent, op één decimaal.
+      antwoord: |-
+        $i = \frac{1}{0{,}9080} - 1 \approx 0{,}101$: $10{,}1$\,\%
+      nakijken: {getal: 10.1, tol: 0.05}
+      fouten:
+        - antwoord: 9.2
+          uitleg: |-
+            Dat is $1 - q_2$. Uit $q = \frac{1}{1 + i}$ volgt $i = \frac1q - 1$.
+    - opgave: |-
+        Voor $q > 0$ is $f'(q) > 0$ en $f''(q) > 0$. Wat kun je zonder te rekenen besluiten over $q_2$ en het rendement dat eruit volgt?
+      antwoord: |-
+        (B) $f''(q) > 0$: de raaklijn ligt onder de grafiek en snijdt de as rechts van de nulwaarde. Een te grote $q$ geeft een te kleine $i$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $q_2$ is iets te groot, het rendement ook
+            - |-
+              $q_2$ is iets te groot, het rendement iets te klein
+            - |-
+              $q_2$ is iets te klein, het rendement ook
+            - |-
+              $q_2$ is iets te klein, het rendement iets te groot
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $i = \frac1q - 1$ daalt als $q$ stijgt.
+        - antwoord: 3
+          uitleg: |-
+            Schets een stijgende grafiek met $f'' > 0$ en een raaklijn: aan welke kant van de nulwaarde snijdt die de as?
+
 - id: b2-param
   soort: bundel
   niveau: 2
@@ -794,6 +1723,61 @@
         A: $0{,}01$; $0{,}001$; \ldots \ B: $0{,}01$; $0{,}0001$; \ldots: na stap 1 zijn ze gelijk, vanaf stap 2 is B beter
       nakijken: {getal: 2}
       sectie: 3
+
+- id: b2-gewicht
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Parameters
+  sectie: 1
+  tags: [parameter, dekpunt, aantrekkend, newton, bewijs]
+  opgave: |-
+    Neem $a > 0$. Het getal $L = \sqrt[3]{a}$ is een dekpunt van $g(x) = \frac{a}{x^2}$. Je neemt nu bij elke stap een gewogen gemiddelde van de oude term en $g(x_n)$, met een gewicht $w$ tussen 0 en 1. Zo itereer je $x_{n+1} = h(x_n)$ met \mbox{$h(x) = (1 - w)\,x + w \cdot \frac{a}{x^2}$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $g'(L)$. Waarom vindt $x_{n+1} = g(x_n)$ de derdemachtswortel niet?
+      antwoord: |-
+        $g'(x) = -\frac{2a}{x^3}$ en $L^3 = a$, dus $g'(L) = -2$: afstotend
+      nakijken: {getal: -2}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De afgeleide van $x^{-2}$ is $-2x^{-3}$.
+    - opgave: |-
+        Bereken $h'(L)$ in functie van $w$.
+      antwoord: |-
+        $h'(L) = (1 - w) + w \cdot (-2) = 1 - 3w$
+      nakijken: {letter: w, uitdr: 1-3*w}
+      fouten:
+        - antwoord: 1-2*w
+          uitleg: |-
+            De afgeleide van $(1 - w)\,x$ is $1 - w$, niet 1.
+        - antwoord: 1+w
+          uitleg: |-
+            Let op het teken: $g'(L) = -2$.
+    - opgave: |-
+        Voor welke $w$ is $L$ een aantrekkend dekpunt van $h$, met $|h'(L)| < 1$? Geef de grenzen van het interval.
+      antwoord: |-
+        $-1 < 1 - 3w < 1$: $0 < w < \frac23$
+      nakijken: {getallen: [0, 0.6667], tol: 0.0005}
+      fouten:
+        - antwoord: [0, 0.3333]
+          uitleg: |-
+            Ook een negatieve $h'(L)$ mag, zolang ze groter is dan $-1$.
+    - opgave: |-
+        Voor welke $w$ convergeert de rij het snelst? Welke methode krijg je dan?
+      antwoord: |-
+        $h'(L) = 0$ geeft $w = \frac13$. Dan is $x_{n+1} = \frac13\bigl(2x_n + \frac{a}{x_n^2}\bigr)$: Newton voor $x^3 - a$.
+      nakijken: {getal: 0.3333, tol: 0.0005}
+      fouten:
+        - antwoord: 0.6667
+          uitleg: |-
+            Dan is $h'(L) = -1$, de grens van convergentie. Zoek waar $h'(L) = 0$.
+    - opgave: |-
+        Neem nu een willekeurige afleidbare $g$. Toon aan: kies je bij elke stap het gewicht \mbox{$w_n = \frac{1}{1 - g'(x_n)}$} (met $g'(x_n) \neq 1$), dan is $x_{n+1} = (1 - w_n)\,x_n + w_n\,g(x_n)$ de methode van Newton voor $f(x) = g(x) - x$.
+      antwoord: |-
+        $x_{n+1} = x_n + w_n\,\bigl(g(x_n) - x_n\bigr) = x_n + \frac{f(x_n)}{1 - g'(x_n)}$, en $f'(x) = g'(x) - 1$, dus $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.
 
 - id: b2-denk
   soort: bundel
