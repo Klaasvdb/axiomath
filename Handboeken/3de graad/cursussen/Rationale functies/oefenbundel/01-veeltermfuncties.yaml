@@ -307,6 +307,141 @@
       antwoord: |-
         $Q(x) = x^3 - 2x^2 - x + 2$, $R = 0$
 
+- id: b1-horgat
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Schema van Horner
+  sectie: 1
+  tags: [veelterm, horner]
+  figuur:
+    opties: |-
+      4cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.3}%
+      $\begin{array}{c|rrrr}
+       & 2 & -5 & p & -4 \\
+      a & & 6 & 3 & -12 \\ \hline
+       & 2 & 1 & -4 & r
+      \end{array}$}
+  opgave: |-
+    In dit schema van Horner voor de deling van $P(x)$ door $x - a$ zijn drie getallen vervangen door een letter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $a$.
+      antwoord: |-
+        $a = 3$, want $2 \cdot a = 6$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Naar de volgende kolom ga je met een vermenigvuldiging, niet met een som: $2 \cdot a = 6$.
+        - antwoord: -3
+          uitleg: |-
+            In het schema staat $a$ zelf, niet de tegengestelde: $2 \cdot a = 6$.
+    - opgave: |-
+        Bepaal $p$.
+      antwoord: |-
+        $p = -7$, want $p + 3 = -4$
+      nakijken: {getal: -7}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            De onderste rij is de som van de twee getallen erboven: $p + 3 = -4$, dus trek $3$ af van $-4$.
+    - opgave: |-
+        Bepaal $r$.
+      antwoord: |-
+        $r = -4 + (-12) = -16$
+      nakijken: {getal: -16}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Je trekt af. In elke kolom tel je op: $-4 + (-12)$.
+        - antwoord: 48
+          uitleg: |-
+            Je vermenigvuldigt. In elke kolom tel je op: $-4 + (-12)$.
+    - opgave: |-
+        Welke gelijkheid lees je in het schema?
+      antwoord: |-
+        (B): de onderste rij geeft het quotiënt $2x^2 + x - 4$ en de rest $-16$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $P(x) = (x + 3)(2x^2 + x - 4) - 16$
+            - |-
+              $P(x) = (x - 3)(2x^2 + x - 4) - 16$
+            - |-
+              $P(x) = (x - 3)(2x^3 + x^2 - 4x - 16)$
+            - |-
+              $P(x) = -16(x - 3) + 2x^2 + x - 4$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Links staat $3$: dan is de deler $x - 3$.
+        - antwoord: 2
+          uitleg: |-
+            Het laatste getal van de onderste rij is de rest. Het quotiënt heeft graad $2$, een graad lager dan $P(x)$.
+        - antwoord: 3
+          uitleg: |-
+            Je wisselt quotiënt en rest: het laatste getal, $-16$, is de rest.
+
+- id: b1-machten
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Schema van Horner
+  sectie: 1
+  tags: [veelterm, horner, euclidische deling, denkopgave]
+  opgave: |-
+    Deel $P(x) = x^3 - 7x^2 + 14x - 3$ met Horner door $x - 2$. Deel het quotiënt opnieuw door $x - 2$, en herhaal dat tot het quotiënt een getal is. Zo schrijf je $P(x)$ met machten van $x - 2$: \[P(x) = a(x - 2)^3 + b(x - 2)^2 + c(x - 2) + d .\]
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $a$, $b$, $c$ en $d$, in die volgorde.
+      antwoord: |-
+        $1$, $-1$, $-2$, $5$: de resten zijn achtereenvolgens $5$, $-2$ en $-1$, en het laatste quotiënt is $1$
+      nakijken: {getallen: [1, -1, -2, 5]}
+      fouten:
+        - antwoord: [5, -2, -1, 1]
+          uitleg: |-
+            De getallen zijn juist, de volgorde niet: de eerste rest is $d$, en het laatste quotiënt is $a$.
+        - antwoord: [1, -5, 4, 5]
+          uitleg: |-
+            Dat is de onderste rij na één deling: $P(x) = (x - 2)(x^2 - 5x + 4) + 5$. Deel het quotiënt opnieuw door $x - 2$.
+    - opgave: |-
+        Bereken $P(2{,}1)$ met die nieuwe vorm, zonder rekentoestel.
+      antwoord: |-
+        $0{,}001 - 0{,}01 - 0{,}2 + 5 = 4{,}791$
+      nakijken: {getal: 4.791, tol: 0.0001}
+      fouten:
+        - antwoord: 4.811
+          uitleg: |-
+            Let op het teken van $b$: $-(0{,}1)^2 = -0{,}01$.
+    - opgave: |-
+        Wat is de rest bij deling van $P(x)$ door $(x - 2)^2$?
+      antwoord: |-
+        $-2(x - 2) + 5 = -2x + 9$: in de andere termen kun je $(x - 2)^2$ afzonderen
+      nakijken: {uitdr: "-2*x + 9"}
+      fouten:
+        - antwoord: "5"
+          uitleg: |-
+            Dat is de rest bij deling door $x - 2$. Bij een deler van graad $2$ kan de rest graad $1$ hebben.
+        - antwoord: "-2*x + 5"
+          uitleg: |-
+            Vergeet de haakjes niet: $-2(x - 2) + 5$.
+    - opgave: |-
+        Welke veelterm van graad $1$ tel je op bij $P(x)$, zodat $2$ een dubbele nulwaarde wordt?
+      antwoord: |-
+        $2x - 9$: dan blijft $(x - 2)^3 - (x - 2)^2 = (x - 2)^2(x - 3)$ over
+      nakijken: {uitdr: "2*x - 9"}
+      fouten:
+        - antwoord: "-2*x + 9"
+          uitleg: |-
+            De rest bij deling door $(x - 2)^2$ moet $0$ worden: tel het tegengestelde van die rest op.
+
 - id: b1-horner3
   soort: bundel
   niveau: 3
@@ -429,6 +564,53 @@
         Welke rest geeft $x^{2027} - 2x$ bij deling door $x + 1$?
       antwoord: |-
         $R = -1 + 2 = 1$
+
+- id: b1-geheel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Reststelling
+  sectie: 1
+  tags: [veelterm, reststelling, denkopgave]
+  opgave: |-
+    Neem $P(n) = n^3 - 4n^2 + 5n - 1$. Voor welke gehele getallen $n$ is het getal $P(n)$ deelbaar door het getal $n - 3$?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal eerst de rest bij deling van de veelterm $P(n)$ door $n - 3$.
+      antwoord: |-
+        $P(3) = 27 - 36 + 15 - 1 = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: -79
+          uitleg: |-
+            Je vulde $-3$ in. De deler $n - 3$ is nul voor $n = 3$.
+    - opgave: |-
+        Waar of niet waar: voor elk geheel getal $n \neq 3$ is $P(n) - 5$ deelbaar door $n - 3$.
+      antwoord: |-
+        waar: $P(n) - 5 = (n - 3)(n^2 - n + 2)$, en $n^2 - n + 2$ is een geheel getal
+      nakijken: {waar: true}
+    - opgave: |-
+        Geef alle gehele getallen $n \neq 3$ waarvoor $P(n)$ deelbaar is door $n - 3$.
+      antwoord: |-
+        $-2$, $2$, $4$ en $8$: $n - 3$ moet een deler zijn van $5$, dus $-5$, $-1$, $1$ of $5$
+      nakijken: {getallen: [-2, 2, 4, 8], volgorde: vrij}
+      fouten:
+        - antwoord: [4, 8]
+          uitleg: |-
+            Vergeet de negatieve delers van $5$ niet: ook $n - 3 = -1$ en $n - 3 = -5$ kunnen.
+        - antwoord: [-5, -1, 1, 5]
+          uitleg: |-
+            Dat zijn de waarden van $n - 3$. Tel er nog $3$ bij op.
+    - opgave: |-
+        Een veelterm $A(n)$ met gehele coëfficiënten geeft bij deling door $n + 2$ de rest $12$. Voor hoeveel gehele getallen $n \neq -2$ is $A(n)$ deelbaar door $n + 2$?
+      antwoord: |-
+        voor $12$ getallen: $n + 2$ moet een deler zijn van $12$, en dat zijn $\pm 1$, $\pm 2$, $\pm 3$, $\pm 4$, $\pm 6$ en $\pm 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Je telt alleen de positieve delers van $12$. Ook de negatieve tellen mee.
 
 - id: b1-factor1
   soort: bundel
@@ -635,6 +817,101 @@
       antwoord: |-
         $-2(x + 1)^2(x - 3)$; $-1$ (dubbel), $3$
 
+- id: b1-ontkies
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Ontbinden
+  sectie: 2
+  tags: [veelterm, ontbinden, graad]
+  opgave: |-
+    Een ontbinding controleer je snel met de hoogstegraadsterm en de constante term: werk niet alles uit.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke ontbinding kan die van $x^3 - 3x^2 - 13x + 15$ zijn?
+      antwoord: |-
+        (B): de constante term is $(-1) \cdot (-5) \cdot 3 = 15$; bij de andere is ze $-15$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $(x + 1)(x + 5)(x - 3)$
+            - |-
+              $(x - 1)(x - 5)(x + 3)$
+            - |-
+              $(x - 1)(x + 5)(x + 3)$
+            - |-
+              $(x - 1)(x - 5)(x - 3)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hier is elk teken omgekeerd: de constante term is $1 \cdot 5 \cdot (-3) = -15$.
+        - antwoord: 2
+          uitleg: |-
+            De constante term is $(-1) \cdot 5 \cdot 3 = -15$.
+        - antwoord: 3
+          uitleg: |-
+            Drie negatieve factoren geven een negatief product: $-15$.
+    - opgave: |-
+        Welke ontbinding kan die van $2x^3 + 6x^2 - 12x - 16$ zijn?
+      antwoord: |-
+        (C): hoogstegraadsterm $2x^3$ en constante term $2 \cdot 1 \cdot (-2) \cdot 4 = -16$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $(x + 1)(x - 2)(x + 4)$
+            - |-
+              $2(x - 1)(x + 2)(x - 4)$
+            - |-
+              $2(x + 1)(x - 2)(x + 4)$
+            - |-
+              $(2x + 1)(x - 2)(x + 4)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De nulwaarden kloppen, maar de factor $2$ vooraan ontbreekt: de hoogstegraadsterm is hier $x^3$.
+        - antwoord: 1
+          uitleg: |-
+            De constante term is hier $2 \cdot (-1) \cdot 2 \cdot (-4) = 16$.
+        - antwoord: 3
+          uitleg: |-
+            De hoogstegraadsterm klopt, maar de constante term is hier $1 \cdot (-2) \cdot 4 = -8$.
+    - opgave: |-
+        Welke veelterm krijg je als je $(1 - x)(x + 2)(5 - x)$ uitwerkt?
+      antwoord: |-
+        (A): hoogstegraadsterm $(-x) \cdot x \cdot (-x) = x^3$, constante term $1 \cdot 2 \cdot 5 = 10$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $x^3 - 4x^2 - 7x + 10$
+            - |-
+              $-x^3 + 4x^2 + 7x + 10$
+            - |-
+              $x^3 - 4x^2 - 7x - 10$
+            - |-
+              $-x^3 + 4x^2 + 7x - 10$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Twee factoren hebben de hoogste term $-x$, en $(-x) \cdot (-x) = x^2$.
+        - antwoord: 2
+          uitleg: |-
+            De constante term is het product van $1$, $2$ en $5$.
+        - antwoord: 3
+          uitleg: |-
+            Kijk naar beide termen: $(-x) \cdot x \cdot (-x)$ en $1 \cdot 2 \cdot 5$.
+    - opgave: |-
+        Waar of niet waar: kloppen de hoogstegraadsterm en de constante term, dan is de ontbinding zeker juist.
+      antwoord: |-
+        niet waar: ook $(x - 1)(x - 3)(x + 5)$ heeft hoogstegraadsterm $x^3$ en constante term $15$, maar $5$ is er geen nulwaarde van; de controle kan alleen een fout verraden
+      nakijken: {waar: false}
+
 - id: b1-ont3
   soort: bundel
   niveau: 3
@@ -732,6 +1009,71 @@
       antwoord: |-
         $(x + 1)^3(x - 1)$; $-1$ (drievoudig), $1$
 
+- id: b1-product
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Multipliciteit
+  sectie: 2
+  tags: [veeltermfunctie, nulwaarde, multipliciteit, grafiek]
+  figuur:
+    opties: |-
+      4.4cm
+    code: |-
+      \begin{tikzpicture}[x=0.46cm,y=0.46cm,font=\scriptsize]
+        \rooster{-4}{1}{4}{-4}{1}{4}
+        \draw[black!65,thick,densely dashed] plot[domain=-1.23:3.23,samples=90,smooth] (\x,{\x*(2-\x)});
+        \kromme{-3.612}{1.35}{0.5*(\x)^2*(\x+3)}
+        \vol{(-3,0)} \vol{(0,0)} \vol{(2,0)}
+        \node[text=accent] at (-2.6,2.5) {$f$};
+        \node at (3.45,-2.5) {$g$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafieken van $f(x) = \frac12x^2(x + 3)$ (volle lijn) en $g(x) = x(2 - x)$ (streepjeslijn).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke multipliciteit heeft de nulwaarde $0$ bij $f(x) \cdot g(x)$?
+      antwoord: |-
+        $3$, want $x^2 \cdot x = x^3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij een product tel je de multipliciteiten op: $x^2 \cdot x$.
+        - antwoord: 1
+          uitleg: |-
+            De factor $x$ komt in $f(x)$ al twee keer voor, en in $g(x)$ nog een keer.
+    - opgave: |-
+        Wat doet de grafiek van $f(x) \cdot g(x)$ in $0$?
+      antwoord: |-
+        (A): de multipliciteit $3$ is oneven
+      nakijken:
+        keuze:
+          juist: 0
+          opties: ["ze snijdt de $x$-as", "ze raakt de $x$-as", "ze komt niet op de $x$-as"]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De grafiek van $f$ raakt de $x$-as in $0$, maar $g$ wisselt daar van teken. Dan wisselt ook het product van teken.
+        - antwoord: 2
+          uitleg: |-
+            Is een van de factoren $0$, dan is het product $0$.
+    - opgave: |-
+        Waar of niet waar: de grafiek van $\bigl(f(x)\bigr)^2$ raakt de $x$-as in elke nulwaarde.
+      antwoord: |-
+        waar: $\bigl(f(x)\bigr)^2 = \frac14x^4(x + 3)^2$, en elke multipliciteit is even
+      nakijken: {waar: true}
+    - opgave: |-
+        Hoeveel verschillende nulwaarden heeft $f(x) + g(x)$?
+      antwoord: |-
+        $1$, namelijk $0$: $f(x) + g(x) = \frac12x(x^2 + x + 4)$, en $x^2 + x + 4$ heeft een negatieve discriminant
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is het aantal nulwaarden van het product. Bij een som moet je eerst optellen en dan ontbinden: in $-3$ is $f(x) = 0$, maar $g(x)$ niet.
+
 - id: b1-mult3
   soort: bundel
   niveau: 3
@@ -791,6 +1133,87 @@
       antwoord: |-
         $f(x) = x(x - 4)^2$
       nakijken: {uitdr: x*(x - 4)^2}
+
+- id: b1-genoeg
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Voorschrift opstellen
+  sectie: 2
+  tags: [veeltermfunctie, voorschrift opstellen, nulwaarde]
+  opgave: |-
+    Hoeveel veeltermfuncties $f$ voldoen aan de voorwaarden?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Graad $3$, met nulwaarden $-2$, $1$ en $5$.
+      antwoord: |-
+        (C): $f(x) = c(x + 2)(x - 1)(x - 5)$, met eender welke $c \neq 0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [geen enkele, precies één, oneindig veel]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De nulwaarden leggen de factoren vast, maar niet het getal vooraan.
+    - opgave: |-
+        Graad $3$, met nulwaarden $-2$, $1$ en $5$, en $f(0) = 20$.
+      antwoord: |-
+        (B): $f(0) = 10c = 20$, dus $f(x) = 2(x + 2)(x - 1)(x - 5)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [geen enkele, precies één, oneindig veel]
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Met $f(0) = 20$ ligt ook het getal vooraan vast.
+    - opgave: |-
+        Graad $4$, met onder meer de nulwaarden $-2$, $1$ en $5$, en $f(0) = 20$.
+      antwoord: |-
+        (C): er is nog een factor $x - r$, en bij elke $r \neq 0$ past een getal vooraan
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [geen enkele, precies één, oneindig veel]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij graad $4$ is er naast $(x + 2)(x - 1)(x - 5)$ nog een factor van graad $1$, en die ken je niet.
+        - antwoord: 0
+          uitleg: |-
+            Een veelterm van graad $4$ mag drie verschillende nulwaarden hebben. Tel de multipliciteiten.
+    - opgave: |-
+        Graad $3$, met nulwaarden $-2$, $1$ en $5$, en de grafiek raakt de $x$-as in $1$.
+      antwoord: |-
+        (A): de multipliciteiten zijn samen minstens $1 + 2 + 1 = 4$, meer dan de graad
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [geen enkele, precies één, oneindig veel]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Raken vraagt een even multipliciteit in $1$. Tel dan de multipliciteiten op en vergelijk met de graad.
+        - antwoord: 2
+          uitleg: |-
+            Raken vraagt een even multipliciteit in $1$. Tel dan de multipliciteiten op en vergelijk met de graad.
+    - opgave: |-
+        Graad $2$, met $f(0) = f(1) = f(2) = 3$.
+      antwoord: |-
+        (A): $f(x) - 3$ zou graad $2$ hebben en drie nulwaarden, en dat kan niet
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [geen enkele, precies één, oneindig veel]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De constante functie $f(x) = 3$ voldoet aan de drie waarden, maar ze heeft graad $0$.
+        - antwoord: 2
+          uitleg: |-
+            Bekijk $f(x) - 3$: hoeveel nulwaarden heeft die veelterm?
 
 - id: b1-voorschr2
   soort: bundel
@@ -889,6 +1312,71 @@
       antwoord: |-
         hoogstegraadsterm $x^5$: links onder, rechts boven
 
+- id: b1-zeker
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gedrag aan de uiteinden
+  sectie: 3
+  tags: [veeltermfunctie, grafiek, multipliciteit, graad]
+  figuur:
+    opties: |-
+      4.4cm
+    code: |-
+      \begin{tikzpicture}[x=0.5cm,y=0.42cm,font=\scriptsize]
+        \rooster{-4}{1}{3}{-4}{1}{4}
+        \kromme{-3.232}{2.655}{-0.125*(\x+3)*(\x+1)^2*(\x-2)^2}
+        \vol{(-3,0)} \vol{(-1,0)} \vol{(2,0)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een veeltermfunctie $f$. Alle nulwaarden staan erop, en buiten de figuur gaat de grafiek in dezelfde richting verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Is de graad van $f$ even of oneven?
+      antwoord: |-
+        (B): de uiteinden gaan in tegengestelde richting
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [even, oneven, dat kun je niet weten]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij een even graad gaan de twee uiteinden dezelfde kant op. Hier gaat de grafiek links naar boven en rechts naar onder.
+        - antwoord: 2
+          uitleg: |-
+            Kijk naar de uiteinden: gaan ze dezelfde kant op of niet?
+    - opgave: |-
+        Welk teken heeft de coëfficiënt van de hoogstegraadsterm?
+      antwoord: |-
+        (B): rechts gaat de grafiek naar onder
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [positief, negatief, dat kun je niet weten]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Kijk rechts, bij grote positieve $x$: daar heeft $f(x)$ het teken van die coëfficiënt.
+        - antwoord: 2
+          uitleg: |-
+            Kijk rechts, bij grote positieve $x$: daar heeft $f(x)$ het teken van die coëfficiënt.
+    - opgave: |-
+        Welke graad heeft $f$ minstens?
+      antwoord: |-
+        $5$: de grafiek snijdt de $x$-as in $-3$ en raakt ze in $-1$ en in $2$, dus $1 + 2 + 2$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Je telt elke nulwaarde één keer. Waar de grafiek de $x$-as raakt, is de multipliciteit minstens $2$.
+    - opgave: |-
+        Waar of niet waar: de graad van $f$ kan ook $7$ zijn.
+      antwoord: |-
+        waar: een nulwaarde kan een hogere multipliciteit hebben, of er is een factor zonder nulwaarden, zoals $x^2 + 1$
+      nakijken: {waar: true}
+
 - id: b1-teken1
   soort: bundel
   niveau: 1
@@ -970,6 +1458,71 @@
         $f(x) = -x^5 + 3x^4 - 2x^3 + 6x^2$
       antwoord: |-
         \tekentabel{ccccc}{x &  & 0 &  & 3 & }{f(x) & + & 0 & + & 0 & -}
+
+- id: b1-tekenterug
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Tekentabel
+  sectie: 3
+  tags: [veeltermfunctie, tekentabel, multipliciteit]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \tekentabel{ccccccc}{x & & -2 & & 1 & & 4 & }{f(x) & + & 0 & - & 0 & - & 0 & +}
+  opgave: |-
+    Van een veeltermfunctie $f$ ken je alleen de tekentabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke nulwaarde raakt de grafiek de $x$-as?
+      antwoord: |-
+        in $1$: links en rechts van $1$ is $f(x)$ negatief
+      nakijken: {getal: 1}
+    - opgave: |-
+        Welk voorschrift kan bij de tabel horen?
+      antwoord: |-
+        (D): $1$ is een dubbele nulwaarde, en rechts van $4$ is $f(x)$ positief
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $(x + 2)(x - 1)(x - 4)$
+            - |-
+              $-(x + 2)(x - 1)^2(x - 4)$
+            - |-
+              $(x - 2)(x + 1)^2(x + 4)$
+            - |-
+              $(x + 2)(x - 1)^2(x - 4)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan wisselt $f(x)$ ook in $1$ van teken. In de tabel staat links en rechts van $1$ een minteken.
+        - antwoord: 1
+          uitleg: |-
+            Dan is $f(x)$ negatief rechts van $4$. In de tabel staat daar een plusteken.
+        - antwoord: 2
+          uitleg: |-
+            Die functie heeft de nulwaarden $2$, $-1$ en $-4$. Bij de nulwaarde $4$ hoort de factor $x - 4$.
+    - opgave: |-
+        Voor hoeveel gehele getallen $x$ is $f(x) < 0$?
+      antwoord: |-
+        voor $4$ getallen: $-1$, $0$, $2$ en $3$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            In $1$ is $f(x) = 0$, en $0$ is niet negatief.
+        - antwoord: 7
+          uitleg: |-
+            Je telt de nulwaarden mee. Daar is $f(x) = 0$, en $0$ is niet negatief.
+    - opgave: |-
+        Waar of niet waar: $(x - 1) \cdot f(x)$ is positief voor $1 < x < 4$.
+      antwoord: |-
+        niet waar: daar is $x - 1$ positief en $f(x)$ negatief, dus het product is negatief
+      nakijken: {waar: false}
 
 - id: b1-teken3
   soort: bundel
@@ -1076,6 +1629,64 @@
       antwoord: |-
         $f(4) = 25$, $f(-3) = 25$
 
+- id: b1-verschuif
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Grafieken
+  sectie: 3
+  tags: [veeltermfunctie, grafiek, nulwaarde, parameter]
+  figuur:
+    opties: |-
+      4.4cm
+    code: |-
+      \begin{tikzpicture}[x=0.5cm,y=0.42cm,font=\scriptsize]
+        \rooster{-4}{1}{4}{-4}{1}{5}
+        \kromme{-3.108}{3.108}{2*(\x)^2-0.25*(\x)^4}
+        \vol{(-2,4)} \vol{(0,0)} \vol{(2,4)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van $g(x) = -\frac14x^4 + 2x^2$. De hoogste punten zijn $(-2, 4)$ en $(2, 4)$. Neem ${f(x) = g(x) + k}$, met $k$ een getal: de grafiek schuift dan verticaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel nulwaarden heeft $f$ voor $k = -3$?
+      antwoord: |-
+        $4$: $f(x) = 0$ betekent $g(x) = 3$, en de rechte $y = 3$ snijdt de grafiek van $g$ vier keer
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Je keek op de hoogte $-3$. Uit $g(x) - 3 = 0$ volgt $g(x) = 3$.
+    - opgave: |-
+        Voor welke $k$ heeft $f$ precies drie verschillende nulwaarden?
+      antwoord: |-
+        $k = 0$: alleen op hoogte $0$ heeft de grafiek van $g$ drie punten, met het dal $(0, 0)$ tussen de twee toppen
+      nakijken: {getal: 0}
+    - opgave: |-
+        Voor welke $k$ raakt de grafiek van $f$ de $x$-as in twee punten?
+      antwoord: |-
+        $k = -4$: dan is $f(x) = -\frac14(x^2 - 4)^2 = -\frac14(x - 2)^2(x + 2)^2$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De toppen liggen op hoogte $4$. Om ze op de $x$-as te krijgen, moet de grafiek zakken.
+    - opgave: |-
+        Waar of niet waar: er is een $k$ waarvoor $f$ precies één nulwaarde heeft.
+      antwoord: |-
+        niet waar: $f(-x) = f(x)$, dus met $a$ is ook $-a$ een nulwaarde; de enige nulwaarde zou dan $0$ zijn, maar dat geeft $k = 0$, met drie nulwaarden
+      nakijken: {waar: false}
+    - opgave: |-
+        Kies $k$ zo dat $1$ een nulwaarde is van $f$. Geef de drie andere nulwaarden, afgerond op twee decimalen.
+      antwoord: |-
+        $-1$, $-2{,}65$ en $2{,}65$: $k = -\frac74$ en $f(x) = -\frac14(x^4 - 8x^2 + 7) = -\frac14(x^2 - 1)(x^2 - 7)$
+      nakijken: {getallen: [-1, -2.6458, 2.6458], tol: 0.01, volgorde: vrij}
+      fouten:
+        - antwoord: [-1, -7, 7]
+          uitleg: |-
+            Uit $x^2 - 7 = 0$ volgt $x = \pm\sqrt7$, niet $\pm 7$.
+
 - id: b1-ict1
   soort: bundel
   pakketten: [2, 3]
@@ -1133,6 +1744,71 @@
         $f(x) = x^4 - 2x^3 - 2$
       antwoord: |-
         min. $f(1{,}5) \approx -3{,}69$; stijgend op $\left[1{,}5, +\infty\right[$; dalend op $\left]-\infty, 1{,}5\right]$; $\ber f = \left[-3{,}69, +\infty\right[$
+
+- id: b1-venster
+  soort: bundel
+  niveau: 2
+  pakketten: [2, 3]
+  thema: |-
+    Toppen en bereik met ICT
+  sectie: 3
+  tags: [veeltermfunctie, ict, grafiek]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[x=0.19cm,y=0.19cm,font=\scriptsize]
+        \rooster{-10}{5}{10}{-10}{5}{10}
+        \kromme{-3.45}{4.2}{-0.05*(\x)^3+(\x)^2-4}
+        \draw[grijs] (-10,-10) rectangle (10,10);
+      \end{tikzpicture}
+  opgave: |-
+    Het scherm toont de grafiek van $f(x) = -0{,}05x^3 + x^2 - 4$ in een venster met ${-10 \leqslant x \leqslant 10}$ en ${-10 \leqslant y \leqslant 10}$. Ze lijkt op een parabool. Denk eerst na, en kies dan met ICT een beter venster.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar gaat de grafiek naartoe, ver buiten dit venster?
+      antwoord: |-
+        (C): de hoogstegraadsterm is $-0{,}05x^3$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [links en rechts naar boven, "links naar onder, rechts naar boven", "links naar boven, rechts naar onder"]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat lijkt zo in dit venster. Voor grote $|x|$ beslist de hoogstegraadsterm, $-0{,}05x^3$.
+        - antwoord: 1
+          uitleg: |-
+            Let op het teken van de hoogstegraadsterm, $-0{,}05x^3$.
+    - opgave: |-
+        Hoeveel nulwaarden heeft $f$?
+      antwoord: |-
+        $3$: twee in het venster, en nog een veel verder naar rechts
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In dit venster zie je er twee. Rechts daalt de grafiek uiteindelijk weer, en dan kruist ze de $x$-as nog eens.
+    - opgave: |-
+        Bepaal de grootste nulwaarde, afgerond op twee decimalen.
+      antwoord: |-
+        $x \approx 19{,}80$
+      nakijken: {getal: 19.7959, tol: 0.01}
+    - opgave: |-
+        Bepaal het maximum van $f$. Geef eerst $x$ en dan de functiewaarde, afgerond op twee decimalen.
+      antwoord: |-
+        $x \approx 13{,}33$ en $f(x) \approx 55{,}26$
+      nakijken: {getallen: [13.3333, 55.2593], tol: 0.01}
+      fouten:
+        - antwoord: [0, -4]
+          uitleg: |-
+            Dat is het minimum. Het maximum ligt buiten het venster.
+    - opgave: |-
+        Waar of niet waar: $\ber f = \left[-4, +\infty\right[$.
+      antwoord: |-
+        niet waar: de graad is oneven, dus $\ber f = \R$; $-4$ is alleen een minimum, niet de kleinste functiewaarde
+      nakijken: {waar: false}
 
 - id: b1-ict3
   soort: bundel
@@ -1269,6 +1945,79 @@
       antwoord: |-
         $(x - 2)^3 = x^3 - 6x^2 + 12x - 8$; wel is $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$
 
+- id: b1-hornerhalf
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 1
+  tags: [veelterm, horner, fout zoeken]
+  figuur:
+    opties: |-
+      3.8cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.3}%
+      $\begin{array}{c|rrrr}
+       & 4 & 2 & -8 & 5 \\
+      \frac12 & & 2 & 2 & -3 \\ \hline
+       & 4 & 4 & -6 & 2
+      \end{array}$}
+  opgave: |-
+    Yara deelt $4x^3 + 2x^2 - 8x + 5$ door $2x - 1$. Ze werkt in drie stappen.\par\smallskip
+    Stap 1: $2x - 1$ is nul voor $x = \frac12$.\par
+    Stap 2: ze maakt het schema van Horner met $\frac12$.\par
+    Stap 3: ze besluit $Q(x) = 4x^2 + 4x - 6$ en $R = 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap zit de fout?
+      antwoord: |-
+        (C): Yara deelde door $x - \frac12$, en $2x - 1$ is twee keer zo groot
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [stap 1, stap 2, stap 3]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $2 \cdot \frac12 - 1 = 0$: die stap klopt.
+        - antwoord: 1
+          uitleg: |-
+            Reken het schema na: alle getallen kloppen. Maar door welke veelterm deelt het?
+    - opgave: |-
+        Geef de coëfficiënten van het juiste quotiënt, van de hoogste macht naar de laagste.
+      antwoord: |-
+        $2$, $2$, $-3$: $\bigl(x - \frac12\bigr)(4x^2 + 4x - 6) = (2x - 1)(2x^2 + 2x - 3)$
+      nakijken: {getallen: [2, 2, -3]}
+      fouten:
+        - antwoord: [8, 8, -12]
+          uitleg: |-
+            De deler wordt twee keer zo groot, dus het quotiënt wordt twee keer zo klein.
+        - antwoord: [4, 4, -6]
+          uitleg: |-
+            Dat is het quotiënt bij deling door $x - \frac12$. Controleer: $2x \cdot 4x^2$ is niet $4x^3$.
+    - opgave: |-
+        Wat is de juiste rest?
+      antwoord: |-
+        $2$: de rest verandert niet, want het is de functiewaarde in $\frac12$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Alleen het quotiënt halveer je. De rest is de functiewaarde in $\frac12$, en die blijft $2$.
+    - opgave: |-
+        Milan deelt een veelterm door $3x + 2$. Het schema van Horner met $-\frac23$ geeft de onderste rij $9$, $-6$, $12$, $-5$. Geef de coëfficiënten van het quotiënt bij deling door $3x + 2$, en daarna de rest.
+      antwoord: |-
+        $3$, $-2$, $4$, $-5$: deel het quotiënt door $3$, en laat de rest staan
+      nakijken: {getallen: [3, -2, 4, -5]}
+      fouten:
+        - antwoord: [9, -6, 12, -5]
+          uitleg: |-
+            Dat hoort bij de deler $x + \frac23$. Voor $3x + 2$ deel je het quotiënt nog door $3$.
+        - antwoord: [27, -18, 36, -5]
+          uitleg: |-
+            De deler wordt drie keer zo groot, dus het quotiënt wordt drie keer zo klein.
+
 - id: b1-ctx1
   soort: bundel
   niveau: 2
@@ -1318,6 +2067,181 @@
         Hoe groot is het verlies als het bedrijf niets maakt?
       antwoord: |-
         $W(0) = -30$: een verlies van $30\,000$ euro
+
+- id: b1-letters
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [veeltermfunctie, context, grafiek, voorschrift opstellen]
+  figuur:
+    opties: |-
+      4cm
+    code: |-
+      \begin{tikzpicture}[x=0.48cm,y=0.42cm,font=\scriptsize]
+        \rooster{-4}{1}{4}{0}{1}{7}
+        \kromme[very thick]{-3}{3}{0.25*((\x)^2-4)^2}
+        \vol{(-2,0)} \vol{(2,0)} \vol{(0,4)}
+      \end{tikzpicture}
+  opgave: |-
+    Een ontwerper tekent letters met grafieken van veeltermfuncties. De figuur toont zijn letter W, voor ${-3 \leqslant x \leqslant 3}$: een functie $w$ van graad $4$ die de $x$-as raakt in $-2$ en in $2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het voorschrift van $w$.
+      antwoord: |-
+        $w(x) = \frac14(x + 2)^2(x - 2)^2$
+      nakijken: {uitdr: "(x + 2)^2*(x - 2)^2/4"}
+      fouten:
+        - antwoord: "(x + 2)^2*(x - 2)^2"
+          uitleg: |-
+            Dan is $w(0) = 16$. De grafiek gaat door $(0, 4)$: vooraan hoort nog een factor.
+        - antwoord: "-(x + 2)*(x - 2)"
+          uitleg: |-
+            Dat is een parabool. In $-2$ en in $2$ raakt de grafiek de $x$-as, dus elke factor staat in het kwadraat.
+    - opgave: |-
+        Voor de letter M spiegelt hij de W om de $x$-as en schuift hij ze omhoog: $m(x) = c - w(x)$. Bepaal $c$ zodat de twee uiteinden, bij $x = -3$ en $x = 3$, op de $x$-as staan.
+      antwoord: |-
+        $c = w(3) = \frac14 \cdot 25 \cdot 1 = 6{,}25$
+      nakijken: {getal: 6.25}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dan komt het midden, $(0, 0)$, op de $x$-as. De uiteinden van de W liggen hoger dan $4$: bereken $w(3)$.
+        - antwoord: 25
+          uitleg: |-
+            Vergeet de factor $\frac14$ niet.
+    - opgave: |-
+        Op welke letter lijkt de grafiek van een veeltermfunctie van graad $3$ met drie verschillende nulwaarden en $a_3 > 0$, van net voor de eerste tot net na de laatste nulwaarde?
+      antwoord: |-
+        (B): de grafiek komt van onder, keert twee keer en gaat naar boven
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [V, N, M, W]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een V gaat links en rechts naar boven, en dat vraagt een even graad.
+        - antwoord: 2
+          uitleg: |-
+            Een M gaat links en rechts naar onder, en dat vraagt een even graad.
+        - antwoord: 3
+          uitleg: |-
+            Een W gaat links en rechts naar boven, en dat vraagt een even graad.
+    - opgave: |-
+        Zijn letter van graad $3$ heeft de nulwaarden $-2$, $0$ en $2$ en gaat door $(-1;\ 1{,}5)$. Bepaal het voorschrift.
+      antwoord: |-
+        $y = \frac12x(x + 2)(x - 2)$
+      nakijken: {uitdr: "x*(x + 2)*(x - 2)/2"}
+      fouten:
+        - antwoord: "x*(x + 2)*(x - 2)"
+          uitleg: |-
+            Dan is de functiewaarde in $-1$ gelijk aan $3$. Vooraan hoort nog een factor.
+        - antwoord: "-x*(x + 2)*(x - 2)/2"
+          uitleg: |-
+            Reken het teken na: $(-1) \cdot 1 \cdot (-3) = 3$ is positief.
+
+- id: b1-scherm
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [veeltermfunctie, context, voorschrift opstellen, multipliciteit]
+  opgave: |-
+    Een schermvlieger start op een bergflank. Zijn hoogte $h(t)$ boven de startplaats, in meter, is een veeltermfunctie van graad $4$, met $t$ de tijd na de start in tientallen minuten (${0 \leqslant t \leqslant 8}$). Hij stijgt eerst. Na $30$ minuten zakt hij tot precies de hoogte van de startplaats, en stijgt meteen weer. Na $70$ minuten zakt hij voorgoed onder die hoogte. Na $80$ minuten landt hij in het dal, $400$ m lager dan de startplaats.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het voorschrift van $h$.
+      antwoord: |-
+        $h(t) = -2t(t - 3)^2(t - 7)$: nulwaarden $0$, $3$ (dubbel) en $7$, en $h(8) = 200c = -400$
+      nakijken: {uitdr: "-2*t*(t - 3)^2*(t - 7)", letter: t}
+      fouten:
+        - antwoord: "2*t*(t - 3)^2*(t - 7)"
+          uitleg: |-
+            Dan is $h(8) = 400$. Het dal ligt lager dan de startplaats, dus $h(8) = -400$.
+        - antwoord: "-10*t*(t - 3)*(t - 7)"
+          uitleg: |-
+            Dat heeft graad $3$. In $3$ raakt de grafiek de $t$-as, dus die nulwaarde is dubbel.
+    - opgave: |-
+        Hoeveel minuten van de vlucht is hij hoger dan de startplaats? Het ene ogenblik na $30$ minuten hoef je niet af te trekken.
+      antwoord: |-
+        $70$ minuten: $h(t) > 0$ voor $0 < t < 7$, behalve in $3$
+      nakijken: {getal: 70, eenheid: minuten}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            $t$ staat in tientallen minuten.
+        - antwoord: 40
+          uitleg: |-
+            Je telt alleen de tijd tussen $30$ en $70$ minuten. Ook in de eerste $30$ minuten is hij hoger dan de startplaats.
+    - opgave: |-
+        Hoeveel meter boven de startplaats is hij na $50$ minuten?
+      antwoord: |-
+        $h(5) = -2 \cdot 5 \cdot 4 \cdot (-2) = 80$ m
+      nakijken: {getal: 80, eenheid: m}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Vergeet het kwadraat niet: $(5 - 3)^2 = 4$.
+    - opgave: |-
+        Waar of niet waar: na $60$ minuten is hij hoger dan na $50$ minuten.
+      antwoord: |-
+        waar: $h(6) = -2 \cdot 6 \cdot 9 \cdot (-1) = 108$ m
+      nakijken: {waar: true}
+
+- id: b1-meloen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  tags: [veelterm, context, horner, nulwaarde]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.3}%
+      $\begin{array}{c|ccccc}
+      n & 0 & 1 & 2 & 3 & 4 \\ \hline
+      S(n) & 1 & 2 & 4 & 8 & ?
+      \end{array}$}
+  opgave: |-
+    Je snijdt een watermeloen met $n$ rechte, vlakke sneden. De stukken blijven op hun plaats liggen. Je krijgt dan hoogstens $S(n) = \frac16(n^3 + 5n + 6)$ stukken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het aantal stukken lijkt telkens te verdubbelen. Bereken het getal op de plaats van het vraagteken.
+      antwoord: |-
+        $S(4) = \frac16(64 + 20 + 6) = 15$, en niet $16$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Het verdubbelen stopt hier. Vul $4$ in het voorschrift in.
+    - opgave: |-
+        Met hoeveel sneden krijg je hoogstens $42$ stukken? Zoek een gehele nulwaarde.
+      antwoord: |-
+        met $6$ sneden: $S(n) = 42$ geeft $n^3 + 5n - 246 = 0$, en $216 + 30 - 246 = 0$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Deel de veelterm $n^3 + 5n - 246$ door de factor die bij die nulwaarde hoort. Geef de coëfficiënten van het quotiënt, van de hoogste macht naar de laagste.
+      antwoord: |-
+        $1$, $6$, $41$: Horner met $6$ op $1$, $0$, $5$, $-246$ geeft rest $0$
+      nakijken: {getallen: [1, 6, 41]}
+      fouten:
+        - antwoord: [1, -6, 41]
+          uitleg: |-
+            Dat is Horner met $-6$. De nulwaarde is $6$, en de factor is $n - 6$.
+        - antwoord: [1, 11]
+          uitleg: |-
+            Er is geen term in $n^2$: zet een $0$ in het schema, dus $1$, $0$, $5$, $-246$.
+    - opgave: |-
+        Waar of niet waar: $n^3 + 5n - 246$ heeft nog een andere nulwaarde.
+      antwoord: |-
+        niet waar: $n^2 + 6n + 41$ heeft discriminant $36 - 164 = -128$
+      nakijken: {waar: false}
 
 - id: b1-ctx3
   soort: bundel
@@ -1378,6 +2302,123 @@
         Een veelterm $P(x)$ met gehele coëfficiënten heeft de nulwaarde $\sqrt2$. Toon aan dat $x^2 - 2$ een deler is van $P(x)$, zodat ook $-\sqrt2$ een nulwaarde is.
       antwoord: |-
         deel door $x^2 - 2$: $P(x) = (x^2 - 2)Q(x) + ax + b$ met gehele $a$ en $b$. In $\sqrt2$ geeft dat $a\sqrt2 + b = 0$; omdat $\sqrt2$ irrationaal is, is $a = b = 0$. Dus $P(x) = (x^2 - 2)Q(x)$, en $P(-\sqrt2) = 0$
+
+- id: b1-altijd
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven en bewijzen
+  tags: [veeltermfunctie, nulwaarde, multipliciteit, denkopgave]
+  opgave: |-
+    Geldt de uitspraak altijd, soms of nooit? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een veelterm van graad $4$ met precies drie verschillende nulwaarden heeft een dubbele nulwaarde.
+      antwoord: |-
+        (A) altijd: na deling door de drie factoren blijft een quotiënt van graad $1$ over; dat heeft ook een nulwaarde, en die moet een van de drie zijn
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Deel door de drie factoren. Welke graad heeft het quotiënt, en wat weet je dan over zijn nulwaarde?
+        - antwoord: 2
+          uitleg: |-
+            Denk aan $x^2(x - 1)(x + 1)$: graad $4$, drie verschillende nulwaarden, en $0$ is dubbel.
+    - opgave: |-
+        Twee veeltermen met dezelfde nulwaarden, dezelfde multipliciteiten en dezelfde hoogstegraadsterm zijn gelijk.
+      antwoord: |-
+        (B) soms: $(x - 1)(x^2 + 1)$ en $(x - 1)(x^2 + 2)$ voldoen maar zijn verschillend; zijn de multipliciteiten samen gelijk aan de graad, dan klopt het wel
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt alleen als de multipliciteiten samen de graad zijn. Er kan ook een factor zonder nulwaarden zijn, zoals $x^2 + 1$.
+        - antwoord: 2
+          uitleg: |-
+            Zijn de multipliciteiten samen gelijk aan de graad, dan ligt de veelterm wel vast.
+    - opgave: |-
+        De grafiek van een veeltermfunctie van graad $3$ raakt de $x$-as, maar snijdt ze nergens.
+      antwoord: |-
+        (C) nooit: bij een oneven graad heeft $f(x)$ links en rechts een ander teken, dus ergens wisselt het teken en snijdt de grafiek de $x$-as
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Kijk naar de uiteinden: bij graad $3$ gaan ze in tegengestelde richting. Kan de grafiek dan aan één kant van de $x$-as blijven?
+    - opgave: |-
+        Een veelterm van graad $5$ met een nulwaarde $a$ van multipliciteit $2$ heeft nog een andere nulwaarde dan $a$.
+      antwoord: |-
+        (A) altijd: $f(x) = (x - a)^2 \cdot Q(x)$ met $Q(a) \neq 0$; $Q$ heeft graad $3$, dus een nulwaarde, en die is niet $a$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Schrijf $f(x) = (x - a)^2 \cdot Q(x)$. Welke graad heeft $Q$, en heeft $Q$ dan een nulwaarde?
+
+- id: b1-gelijk
+  soort: bundel
+  niveau: 3
+  pakketten: [4]
+  thema: |-
+    Denkopgaven en bewijzen
+  sectie: 2
+  tags: [veelterm, nulwaarde, parameter, denkopgave]
+  opgave: |-
+    De nulwaarden van $P(x) = x^3 - 6x^2 + kx + 4$ liggen even ver van elkaar: ze zijn $r - v$, $r$ en $r + v$, met $v > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $P(x)$ als een product en vergelijk de coëfficiënten van $x^2$. Bepaal $r$.
+      antwoord: |-
+        $r = 2$: de coëfficiënt van $x^2$ is $-\bigl((r - v) + r + (r + v)\bigr) = -3r = -6$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: -2
+          uitleg: |-
+            In het product krijgt de som van de nulwaarden een minteken: $-3r = -6$.
+        - antwoord: 6
+          uitleg: |-
+            $6$ is de som van de drie nulwaarden. Die som is $3r$.
+    - opgave: |-
+        Bepaal $k$.
+      antwoord: |-
+        $k = 6$, want $P(2) = 8 - 24 + 2k + 4 = 0$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: -14
+          uitleg: |-
+            Je vulde $-2$ in. De middelste nulwaarde is $2$.
+    - opgave: |-
+        Bepaal de grootste nulwaarde, afgerond op twee decimalen.
+      antwoord: |-
+        $2 + \sqrt6 \approx 4{,}45$: $P(x) = (x - 2)(x^2 - 4x - 2)$
+      nakijken: {getal: 4.4495, tol: 0.01}
+      fouten:
+        - antwoord: 2.4495
+          uitleg: |-
+            Dat is de afstand $v = \sqrt6$. De grootste nulwaarde is $r + v$.
+    - opgave: |-
+        Ook de nulwaarden van $x^3 + 3x^2 - 4x + m$ liggen even ver van elkaar. Bepaal $m$.
+      antwoord: |-
+        $m = -6$: nu is $-3r = 3$, dus $r = -1$, en $-1 + 3 + 4 + m = 0$
+      nakijken: {getal: -6}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je vulde $1$ in. Uit $-3r = 3$ volgt $r = -1$.
 
 - id: b1-denk2
   soort: bundel
