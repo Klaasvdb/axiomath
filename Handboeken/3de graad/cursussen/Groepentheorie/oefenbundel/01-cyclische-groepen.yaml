@@ -65,6 +65,72 @@
         $10$
       nakijken: {getal: 10}
 
+- id: b1-draai
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Machten
+  sectie: 1
+  tags: [macht, symmetrie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \draw[accent,thick,fill=accent!8,line join=round] (90:1.2) \foreach \k in {1,...,8}{ -- ({90+40*\k}:1.2)} -- cycle;
+        \draw[grijs,dashed,thin] (0,0) -- (90:1.2) (0,0) -- (130:1.2);
+        \fill[accent] (0,0) circle (1.3pt);
+        \draw[-{Stealth[length=1.8mm]},fel!85!black,thick] (90:1.4) arc[start angle=90,end angle=130,radius=1.4];
+        \node at (110:1.62) {$r$};
+        \node at (110:.9) {$40^\circ$};
+      \end{tikzpicture}
+  opgave: |-
+    In de symmetriegroep van de regelmatige negenhoek is $r$ de draaiing over $40^\circ$ tegen de wijzers van de klok in, en $s$ een spiegeling. Geef elke hoek van $0^\circ$ tot $360^\circ$, tegen de wijzers van de klok in.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Over welke hoek draait $r^{-2}$?
+      antwoord: |-
+        $r^{-2} = r^{7}$: over $280^\circ$
+      nakijken: {getal: 280, eenheid: °}
+      fouten:
+        - antwoord: 80
+          uitleg: |-
+            $80^\circ$ tegen de wijzers van de klok in is $r^2$. Bij $r^{-2}$ draai je de andere kant op.
+    - opgave: |-
+        Over welke hoek draait $r^7 \circ r^{-13}$?
+      antwoord: |-
+        $r^{7 - 13} = r^{-6} = r^3$: over $120^\circ$
+      nakijken: {getal: 120, eenheid: °}
+      fouten:
+        - antwoord: 240
+          uitleg: |-
+            Dat is $r^6$. De som van de exponenten is $7 - 13 = -6$.
+        - antwoord: 80
+          uitleg: |-
+            Dat is $r^{7 + 13} = r^{20} = r^2$. Let op het minteken in $r^{-13}$.
+    - opgave: |-
+        Wat is de kleinste $k \geqslant 1$ waarvoor $r^{-k}$ de draaiing over $200^\circ$ is?
+      antwoord: |-
+        $r^{-k} = r^5$, dus $9 \mid k + 5$: $k = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $r^5$ draait over $200^\circ$, maar hier staat $r^{-k}$.
+    - opgave: |-
+        De samenstelling $s \circ r$ is een spiegeling. Wat is $(s \circ r)^{-7}$?
+      antwoord: |-
+        (C): een spiegeling heeft orde $2$ en $-7$ is oneven, dus $(s \circ r)^{-7} = s \circ r$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              de identieke transformatie $e$
+            - |-
+              een draaiing, verschillend van $e$
+            - |-
+              een spiegeling
+
 - id: b1-orde
   soort: bundel
   niveau: 2
@@ -148,6 +214,143 @@
         $2$
       nakijken: {getal: 2}
 
+- id: b1-ordemacht
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De orde van een element
+  sectie: 1
+  tags: [orde, macht]
+  opgave: |-
+    Hier zijn $a$, $b$ en $c$ elementen van een groep, met $\ord(a) = 28$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $\ord(a^{12})$.
+      antwoord: |-
+        $28 \mid 12k \iff 7 \mid 3k \iff 7 \mid k$: orde $7$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            $4$ is $\ggd(12, 28)$. De orde is $28 : 4$.
+    - opgave: |-
+        Bepaal $\ord(a^{-6})$.
+      antwoord: |-
+        $28 \mid 6k \iff 14 \mid 3k \iff 14 \mid k$: orde $14$
+      nakijken: {getal: 14}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $2$ is $\ggd(6, 28)$. De orde is $28 : 2$.
+    - opgave: |-
+        Voor welke $k$ van $0$ tot en met $27$ heeft $a^k$ orde $4$?
+      antwoord: |-
+        $\ggd(k, 28) = 7$: $k = 7$ en $k = 21$
+      nakijken: {getallen: [7, 21], volgorde: vrij}
+      fouten:
+        - antwoord: [7, 14, 21]
+          uitleg: |-
+            $a^{14}$ heeft orde $2$, want $(a^{14})^2 = a^{28} = e$.
+        - antwoord: [7]
+          uitleg: |-
+            Ook $a^{21} = (a^7)^{-1}$ heeft orde $4$.
+    - opgave: |-
+        $b^2$ heeft orde $7$. Welke ordes kan $b$ hebben?
+      antwoord: |-
+        $b^{14} = e$, dus $\ord(b) \mid 14$; orde $1$ en $2$ geven $b^2 = e$. Blijft $7$ of $14$, en beide kunnen.
+      nakijken: {getallen: [7, 14], volgorde: vrij}
+      fouten:
+        - antwoord: [14]
+          uitleg: |-
+            Ook orde $7$ kan: $7$ is oneven, dus dan heeft $b^2$ ook orde $7$.
+    - opgave: |-
+        $c^6$ heeft orde $5$. Welke ordes kan $c$ hebben?
+      antwoord: |-
+        $\ord(c) = n$ deelt $30$, en $n : \ggd(6, n) = 5$: $n = 5$, $10$, $15$ of $30$
+      nakijken: {getallen: [5, 10, 15, 30], volgorde: vrij}
+      fouten:
+        - antwoord: [30]
+          uitleg: |-
+            Uit $c^{30} = e$ volgt alleen dat de orde een deler van $30$ is.
+
+- id: b1-ordetabel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De orde van een element
+  sectie: 2
+  tags: [orde, cyclisch, tabel]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4.5pt}\small\begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{accent!14} orde & 1 & 2 & 3 & 4 & 6 & 12 \\ \hline
+        $A$ & 1 & 7 & 2 & 0 & 2 & 0 \\ \hline
+        $B$ & 1 & 1 & 2 & 2 & 2 & 4 \\ \hline
+        $C$ & 1 & 3 & 8 & 0 & 0 & 0 \\ \hline
+        $D$ & 1 & 1 & 2 & 6 & 2 & 0 \\ \hline
+      \end{tabular}
+  opgave: |-
+    $A$, $B$, $C$ en $D$ zijn groepen met $12$ elementen. De tabel geeft voor elke groep het aantal elementen van elke orde. Zo heeft $A$ zeven elementen van orde $2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke groep is cyclisch?
+      antwoord: |-
+        (B): alleen $B$ heeft elementen van orde $12$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $A$
+            - |-
+              $B$
+            - |-
+              $C$
+            - |-
+              $D$
+    - opgave: |-
+        Welke groep is de symmetriegroep van de regelmatige zeshoek?
+      antwoord: |-
+        (A): zes spiegelingen en de halve draai hebben orde $2$, samen zeven elementen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $A$
+            - |-
+              $B$
+            - |-
+              $C$
+            - |-
+              $D$
+    - opgave: |-
+        Hoeveel elementen $x$ van $D$ voldoen aan $x^6 = e$?
+      antwoord: |-
+        de orde deelt $6$, dus is $1$, $2$, $3$ of $6$: $1 + 1 + 2 + 2 = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat zijn alleen de elementen van orde $6$. Ook met orde $1$, $2$ of $3$ is $x^6 = e$.
+    - opgave: |-
+        Hoeveel elementen van $A$ zijn niet hun eigen inverse?
+      antwoord: |-
+        $x = x^{-1} \iff x^2 = e$, dus alle elementen met een orde groter dan $2$: $2 + 2 = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Ook $e$ is zijn eigen inverse.
+    - opgave: |-
+        Waar of niet waar: er bestaat een groep met precies vijf elementen van orde $3$.
+      antwoord: |-
+        niet waar: heeft $x$ orde $3$, dan ook $x^{-1}$, en $x^{-1} = x^2 \neq x$. Ze komen dus in paren, en hun aantal is even.
+      nakijken: {waar: false}
+
 - id: b1-oneindig
   soort: bundel
   niveau: 1
@@ -189,6 +392,49 @@
       antwoord: |-
         waar: zes keer $60^\circ$ draaien
       nakijken: {waar: true}
+
+- id: b1-oneindigvb
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Eindige en oneindige orde
+  sectie: 2
+  tags: [orde, voortbrenger, cyclisch, bewijs]
+  opgave: |-
+    $G = \vb{a}$ is een cyclische groep, en $a$ heeft een oneindige orde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke $a^k$ met $1 \leqslant k \leqslant 30$ liggen zowel in $\vb{a^4}$ als in $\vb{a^6}$? Geef de waarden van $k$.
+      antwoord: |-
+        alle machten van $a$ zijn verschillend, dus $4 \mid k$ en $6 \mid k$: $k = 12$ en $k = 24$
+      nakijken: {getallen: [12, 24], volgorde: vrij}
+      fouten:
+        - antwoord: [24]
+          uitleg: |-
+            $\kgv(4, 6) = 12$, niet $4 \cdot 6$.
+    - opgave: |-
+        Hoeveel elementen van $G$ hebben een eindige orde? Verklaar.
+      antwoord: |-
+        $1$, alleen $e$: is $(a^k)^m = a^{km} = e$ met $m \geqslant 1$, dan is $km = 0$, dus $k = 0$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het neutraal element heeft altijd orde $1$.
+    - opgave: |-
+        Voor welke gehele $k$ is $a^k$ een voortbrenger van $G$? Toon aan dat er geen andere zijn.
+      antwoord: |-
+        $k = 1$ en $k = -1$. Is $a^k$ een voortbrenger, dan is $a = (a^k)^m = a^{km}$ met $m \in \Z$, dus $km = 1$ en $k = \pm 1$. Omgekeerd is $a^m = (a^{-1})^{-m}$, dus ook $a^{-1}$ brengt $G$ voort.
+      nakijken: {getallen: [1, -1], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            Ook de inverse van een voortbrenger is een voortbrenger.
+    - opgave: |-
+        Is $b$ een element van een \emph{eindige} groep $H$ en heeft $\vb{b}$ evenveel elementen als $H$, dan is $\vb{b} = H$. Toon met $G$ aan dat \emph{allebei oneindig} daarvoor niet volstaat.
+      antwoord: |-
+        $\vb{a^2}$ is oneindig, want de machten $a^{2m}$ zijn allemaal verschillend. Maar $a \notin \vb{a^2}$, want $2m = 1$ kan niet met $m \in \Z$. Dus $\vb{a^2} \neq G$.
 
 - id: b1-exp
   soort: bundel
@@ -232,6 +478,53 @@
       antwoord: |-
         $0$
       nakijken: {getal: 0}
+
+- id: b1-gelijk
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Exponenten modulo de orde
+  sectie: 1
+  tags: [orde, macht]
+  opgave: |-
+    Een element $a$ van een groep $(G, \ast)$ heeft orde $8$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $k$ van $30$ tot en met $45$ is $a^k = e$?
+      antwoord: |-
+        de veelvouden van $8$: $32$ en $40$
+      nakijken: {getallen: [32, 40], volgorde: vrij}
+    - opgave: |-
+        Schrijf $a^7 \ast a^{-12} \ast a^3$ als $a^r$ met $0 \leqslant r < 8$. Geef $r$.
+      antwoord: |-
+        $7 - 12 + 3 = -2$, en $-2 + 8 = 6$: $r = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De som van de exponenten is $-2$, niet $2$. Tel er de orde $8$ bij op.
+    - opgave: |-
+        Welke van de machten $a^{-13}$, $a^{-3}$, $a^{3}$, $a^{13}$, $a^{20}$, $a^{37}$ zijn gelijk aan $a^5$? Geef de exponenten.
+      antwoord: |-
+        $8 \mid k - 5$: $-3$, $13$ en $37$
+      nakijken: {getallen: [-3, 13, 37], volgorde: vrij}
+      fouten:
+        - antwoord: [13, 37]
+          uitleg: |-
+            Vergeet de negatieve exponenten niet: $-3 + 8 = 5$.
+        - antwoord: [-13, 13, 37]
+          uitleg: |-
+            $-13 + 16 = 3$, dus $a^{-13} = a^3$.
+    - opgave: |-
+        Wat is de kleinste $k \geqslant 1$ met $a^k = a^{-30}$?
+      antwoord: |-
+        $-30 + 32 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            $6$ is de rest van $30$. Bij $-30$ tel je er veelvouden van $8$ bij op tot je boven $0$ komt.
 
 - id: b1-voortbr
   soort: bundel
@@ -319,6 +612,64 @@
         niet waar: $\ggd(13, 26) = 13$
       nakijken: {waar: false}
 
+- id: b1-fiets
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Voortbrengers van Zn
+  sectie: 2
+  tags: [orde, voortbrenger, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \kring[1.3]{18}
+        \foreach \van/\naar in {0/12,12/6,6/0}{%
+          \draw[-{Stealth[length=1.8mm]},fel!85!black,thick,shorten <=3pt,shorten >=3pt] \kpt{18}{\van}{1.3} -- \kpt{18}{\naar}{1.3};}
+        \foreach \k in {0,6,12}{\fill[fel!85!black] \kpt{18}{\k}{1.3} circle (2.2pt);}
+      \end{tikzpicture}
+  opgave: |-
+    Op een fiets zonder vrijloop draaien de pedalen altijd mee met het achterwiel. Vooraan zit een kettingblad met $K$ tanden, achteraan een tandwiel met $n$ tanden. We verdelen de achterband in $n$ gelijke stukken, genummerd zoals in $\Zn{n}$. Na één toer van de pedalen raakt het stuk $K$ plaatsen verder de grond. De fietser remt door de pedalen te blokkeren, altijd in dezelfde stand. De band slijt dan alleen op de stukken die zo de grond kunnen raken: de slijtplekken, te beginnen met stuk $0$. De figuur hoort bij $K = 48$ en $n = 18$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel slijtplekken krijgt de band met $K = 46$ en $n = 16$?
+      antwoord: |-
+        $46 = 14$ in $\Zn{16}$, en $\ord(14) = \tfrac{16}{\ggd(14, 16)} = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $2$ is $\ggd(46, 16)$. Deel $16$ door dat getal.
+        - antwoord: 16
+          uitleg: |-
+            $46$ en $16$ zijn allebei even, dus de oneven stukken raken de grond nooit.
+    - opgave: |-
+        Achteraan zitten $17$ tanden. Bij welk kettingblad van $44$ tot en met $52$ tanden is er maar één slijtplek?
+      antwoord: |-
+        $K = 0$ in $\Zn{17}$: $51$ tanden
+      nakijken: {getal: 51}
+    - opgave: |-
+        Achteraan zitten $18$ tanden. Bij welke kettingbladen van $44$ tot en met $52$ tanden slijt de band op alle $18$ stukken?
+      antwoord: |-
+        $K$ is een voortbrenger van $\Zn{18}$, dus niet deelbaar door $2$ of $3$: $47$ en $49$ tanden
+      nakijken: {getallen: [47, 49], volgorde: vrij}
+      fouten:
+        - antwoord: [47]
+          uitleg: |-
+            $K$ hoeft niet priem te zijn: ook $\ggd(49, 18) = 1$.
+        - antwoord: [45, 47, 49, 51]
+          uitleg: |-
+            $45$ en $51$ zijn deelbaar door $3$, net als $18$.
+    - opgave: |-
+        Vooraan zitten $48$ tanden. Bij welk tandwiel van $13$ tot en met $18$ tanden slijt de band op het grootste aantal stukken? Geef het aantal tanden.
+      antwoord: |-
+        $13, 7, 5, 1, 17, 3$ slijtplekken voor $n = 13, 14, 15, 16, 17, 18$: $17$ tanden
+      nakijken: {getal: 17}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Meer tanden geeft niet altijd meer slijtplekken: bij $18$ zijn het er maar $3$, zoals in de figuur.
+
 - id: b1-cyclisch
   soort: bundel
   niveau: 2
@@ -398,6 +749,249 @@
       antwoord: |-
         $2$
       nakijken: {getal: 2}
+
+- id: b1-kring
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cyclische groepen
+  sectie: 2
+  tags: [cyclisch, voortbrenger, orde]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \foreach \k/\t in {0/e,1/q,2/v,3/s,4/p,5/u,6/r,7/t}{%
+          \fill[accent] ({90-45*\k}:1.2) circle (1.7pt);
+          \node[inner sep=1pt] at ({90-45*\k}:1.5) {$\t$};
+          \draw[-{Stealth[length=1.8mm]},fel!85!black,thick,shorten <=3pt,shorten >=3pt] ({90-45*\k}:1.2) arc[start angle={90-45*\k},end angle={45-45*\k},radius=1.2];}
+      \end{tikzpicture}
+  opgave: |-
+    $G = \{e, p, q, r, s, t, u, v\}$ is een groep met neutraal element $e$ en bewerking $\ast$. In de figuur gaat elke pijl van $x$ naar $x \ast q$. Zo is \mbox{$q \ast q = v$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk element is $q^5$?
+      antwoord: |-
+        (C): vijf pijlen vanaf $e$ geeft $u$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $p$
+            - |-
+              $r$
+            - |-
+              $u$
+            - |-
+              $v$
+    - opgave: |-
+        Wat is de inverse van $v$?
+      antwoord: |-
+        (B): $v = q^2$, en $q^{-2} = q^6 = r$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p$
+            - |-
+              $r$
+            - |-
+              $t$
+            - |-
+              $v$
+    - opgave: |-
+        Bepaal $\ord(r)$.
+      antwoord: |-
+        $r = q^6$, $r^2 = q^{12} = q^4 = p$, $r^3 = q^2 = v$, $r^4 = e$: orde $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Je hebt $6$ pijlen nodig om bij $r$ te komen, maar de orde telt hoe vaak je $r$ neemt tot je bij $e$ bent.
+        - antwoord: 8
+          uitleg: |-
+            $8$ is de orde van $q$. Bij $r = q^6$ ga je telkens zes pijlen verder.
+    - opgave: |-
+        Hoeveel elementen $x$ van $G$ voldoen aan $x \ast x = p$?
+      antwoord: |-
+        $q^{2k} = q^4 \iff 8 \mid 2k - 4 \iff 4 \mid k - 2$: $k = 2$ en $k = 6$, dus $v$ en $r$, twee elementen
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Ga ook meer dan één keer rond: $q^{12} = q^4$.
+    - opgave: |-
+        Welke elementen zijn, naast $q$, ook voortbrengers van $G$?
+      antwoord: |-
+        (D): $q^3 = s$, $q^5 = u$ en $q^7 = t$ hebben orde $8$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              alleen $t$
+            - |-
+              $p$, $r$ en $v$
+            - |-
+              alle andere behalve $e$
+            - |-
+              $s$, $t$ en $u$
+
+- id: b1-logtabel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Cyclische groepen
+  sectie: 2
+  tags: [voortbrenger, macht, orde]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3.6pt}\small\begin{tabular}{@{}l|ccccccccc@{}}
+        $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+        $3^k$ & 3 & 9 & 8 & 5 & 15 & 7 & 2 & 6 & 18 \\ \hline
+        $k$ & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\
+        $3^k$ & 16 & 10 & 11 & 14 & 4 & 12 & 17 & 13 & 1
+      \end{tabular}
+  opgave: |-
+    De tabel geeft de machten van $3$ in $\bigl(\Zn{19} \setminus \{0\}, \maaln\bigr)$. Elk element staat er één keer in, dus $3$ is een voortbrenger. Gebruik de tabel: vermenigvuldigen wordt dan optellen van exponenten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $14 \maaln 16 \maaln 17$ met de exponenten.
+      antwoord: |-
+        $3^{13 + 10 + 16} = 3^{39}$, en $39 = 2 \cdot 18 + 3$: $3^3 = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $3$ is de exponent. Zoek nog $3^3$ op in de tabel.
+    - opgave: |-
+        Bepaal $\ord(17)$.
+      antwoord: |-
+        $17 = 3^{16}$, en $18 \mid 16k \iff 9 \mid 8k \iff 9 \mid k$: orde $9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            $16$ is de exponent van $17$ in de tabel, niet zijn orde.
+    - opgave: |-
+        Voor welke $x$ is $x \maaln x = 6$?
+      antwoord: |-
+        $x = 3^m$ met $18 \mid 2m - 8$, dus $m = 4$ of $m = 13$: $x = 5$ of $x = 14$
+      nakijken: {getallen: [5, 14], volgorde: vrij}
+      fouten:
+        - antwoord: [5]
+          uitleg: |-
+            Ook $2m = 8 + 18 = 26$ kan: $m = 13$.
+        - antwoord: [4, 13]
+          uitleg: |-
+            Dat zijn de exponenten. Zoek $3^4$ en $3^{13}$ op.
+    - opgave: |-
+        Los op: $x^5 = 2$.
+      antwoord: |-
+        $x = 3^m$ met $18 \mid 5m - 7$: $m = 5$, want $25 - 7 = 18$. Dus $x = 3^5 = 15$.
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $5$ is de exponent $m$. Gevraagd is $x = 3^5$.
+    - opgave: |-
+        Geef alle voortbrengers van de groep.
+      antwoord: |-
+        $3^m$ met $\ggd(m, 18) = 1$, dus $m = 1, 5, 7, 11, 13, 17$: $3$, $15$, $2$, $10$, $14$ en $13$
+      nakijken: {getallen: [2, 3, 10, 13, 14, 15], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 5, 7, 11, 13, 17]
+          uitleg: |-
+            Dat zijn de exponenten. Zoek de machten op in de tabel.
+
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Cyclische groepen
+  tags: [cyclisch, orde, inzicht]
+  opgave: |-
+    Neem een groep $G$ met minstens twee elementen, en een element $a \neq e$ van $G$. Is de uitspraak altijd, soms of nooit waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - sectie: 1
+      opgave: |-
+        $a$ en $a^2$ hebben dezelfde orde.
+      antwoord: |-
+        (B) soms: wel bij orde $3$, want $a^2 = a^{-1}$; niet bij orde $2$, want dan is $a^2 = e$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 1
+      opgave: |-
+        Heeft $a$ orde $6$, dan heeft $G$ ook een element van orde $3$.
+      antwoord: |-
+        (A) altijd: $a^2$ heeft orde $3$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        Is $G$ cyclisch, dan is $a$ een voortbrenger van $G$.
+      antwoord: |-
+        (B) soms: altijd in $\Zn{5}$, maar in $\Zn{4}$ is $2$ geen voortbrenger
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        Is $G$ niet commutatief, dan is $\vb{a} = G$.
+      antwoord: |-
+        (C) nooit: $\vb{a}$ is commutatief
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - sectie: 2
+      opgave: |-
+        Een cyclische groep $G$ heeft precies één voortbrenger.
+      antwoord: |-
+        (B) soms: alleen als $|G| = 2$. Met een voortbrenger $g$ is ook $g^{-1}$ een voortbrenger, dus er is er maar één als $g = g^{-1}$, dus als $\ord(g) = 2$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
 
 - id: b1-cykel
   soort: bundel
@@ -484,6 +1078,325 @@
       antwoord: |-
         $6$
       nakijken: {getal: 6}
+
+- id: b1-pijlen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De orde van een permutatie
+  sectie: 3
+  tags: [permutatie, cykel, orde]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[y=1.5cm]
+        \pijlen{3,6,5,7,1,2,4}
+      \end{tikzpicture}
+  opgave: |-
+    Het pijlendiagram toont een permutatie $\sigma$. De pijlen gaan van boven naar onder: zo is $\sigma(1) = 3$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf de cykel op waar $1$ in zit. Begin met $1$.
+      antwoord: |-
+        $1 \to 3 \to 5 \to 1$: $\cyc{1 & 3 & 5}$
+      nakijken: {getallen: [1, 3, 5]}
+    - opgave: |-
+        Bepaal de orde van $\sigma$.
+      antwoord: |-
+        $\sigma = \cyc{1 & 3 & 5} \circ \cyc{2 & 6} \circ \cyc{4 & 7}$: orde $\kgv(3, 2, 2) = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Neem het kgv van de lengtes $3$, $2$ en $2$, niet het product.
+        - antwoord: 3
+          uitleg: |-
+            Na $3$ keer zijn $2$, $4$, $6$ en $7$ niet terug op hun plaats.
+    - opgave: |-
+        Bepaal $\sigma^{-1}(3)$.
+      antwoord: |-
+        $1$, want $\sigma(1) = 3$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            $5$ is $\sigma(3)$. Voor $\sigma^{-1}$ volg je de pijl terug, van onder naar boven.
+    - opgave: |-
+        Bepaal $\sigma^{100}(1)$ en $\sigma^{100}(4)$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $100 = 33 \cdot 3 + 1$, dus $\sigma^{100}(1) = \sigma(1) = 3$; $100$ is even, dus $\sigma^{100}(4) = 4$
+      nakijken: {getallen: [3, 4]}
+      fouten:
+        - antwoord: [3, 7]
+          uitleg: |-
+            De cykel van $4$ heeft lengte $2$, en $100$ is even.
+    - opgave: |-
+        Welke getallen laat $\sigma^3$ op hun plaats?
+      antwoord: |-
+        de getallen van de cykel met lengte $3$: $1$, $3$ en $5$
+      nakijken: {getallen: [1, 3, 5], volgorde: vrij}
+
+- id: b1-banden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De orde van een permutatie
+  sectie: 3
+  tags: [permutatie, cykel, orde, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \draw[grijs,thick,fill=accent!8,rounded corners=9pt] (-.95,-1.75) rectangle (.95,1.75);
+        \foreach \x/\y/\t in {-1.05/1.1/1,1.05/1.1/2,-1.05/-1.1/3,1.05/-1.1/4}{%
+          \draw[accent,thick,fill=white,rounded corners=2pt] (\x-.19,\y-.38) rectangle (\x+.19,\y+.38);
+          \node at (\x,\y) {$\t$};}
+        \begin{scope}[-{Stealth[length=1.8mm]},fel!85!black,thick]
+          \draw (-1.05,.66) -- (-1.05,-.66);
+          \draw (1.05,.66) -- (1.05,-.66);
+          \draw (-.8,-.85) -- (.8,.85);
+          \draw (.8,-.85) -- (-.8,.85);
+        \end{scope}
+        \node[font=\scriptsize,text=grijs] at (0,1.42) {voor};
+      \end{tikzpicture}
+  opgave: |-
+    De banden van een auto slijten vooraan en achteraan niet even snel. Daarom wisselt een garage om de $10\,000$ km de vier banden van plaats, telkens volgens patroon $A$ in de figuur: de band op plaats $1$ gaat naar plaats $3$, enzovoort. Bij de start zijn alle banden nieuw.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $A$ als cykel. Begin met $1$.
+      antwoord: |-
+        $1 \to 3 \to 2 \to 4 \to 1$: $A = \cyc{1 & 3 & 2 & 4}$
+      nakijken: {getallen: [1, 3, 2, 4]}
+      fouten:
+        - antwoord: [1, 2, 3, 4]
+          uitleg: |-
+            Volg de pijlen: van $1$ ga je naar $3$, en van $3$ schuin naar $2$.
+    - opgave: |-
+        Na hoeveel wisselbeurten staat elke band voor het eerst terug op zijn plaats?
+      antwoord: |-
+        $\ord(A) = 4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        De auto heeft $75\,000$ km gereden. Op welke plaats staat de band die op plaats $1$ begon?
+      antwoord: |-
+        $7$ wisselbeurten, en $7 = 4 + 3$: na $3$ stappen in de cykel op plaats $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Na $75\,000$ km is er $7$ keer gewisseld, niet $8$ keer.
+    - opgave: |-
+        Bij patroon $X$ wisselen plaats $1$ en $4$ van band, en ook plaats $2$ en $3$. Bepaal de orde van $X$.
+      antwoord: |-
+        $X = \cyc{1 & 4} \circ \cyc{2 & 3}$: orde $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Neem het kgv van de lengtes $2$ en $2$, niet het product.
+    - opgave: |-
+        De garage gebruikt eerst patroon $A$ en de volgende keer patroon $X$. Wat is het resultaat van die twee beurten samen?
+      antwoord: |-
+        (A): $X \circ A$ geeft $1 \to 3 \to 2$, $2 \to 4 \to 1$, $3 \to 2 \to 3$ en $4 \to 1 \to 4$, dus $X \circ A = \cyc{1 & 2}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Alleen de voorste banden zijn gewisseld.
+            - |-
+              Alleen de achterste banden zijn gewisseld.
+            - |-
+              Elke band staat op een andere plaats.
+            - |-
+              Elke band staat terug op zijn plaats.
+
+- id: b1-nietdisjunct
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De orde van een permutatie
+  sectie: 3
+  tags: [permutatie, cykel, orde]
+  opgave: |-
+    Bereken de samenstelling (eerst de rechtse cykel), schrijf ze met disjuncte cykels en bepaal de orde. Online geef je de orde.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $\cyc{1 & 2 & 3 & 4} \circ \cyc{1 & 3}$
+      antwoord: |-
+        $\cyc{1 & 4} \circ \cyc{2 & 3}$: orde $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De cykels hebben $1$ en $3$ gemeen. Reken eerst de samenstelling uit.
+    - opgave: |-
+        $\cyc{1 & 2 & 3} \circ \cyc{1 & 2 & 4}$
+      antwoord: |-
+        $\cyc{1 & 3} \circ \cyc{2 & 4}$: orde $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De cykels hebben $1$ en $2$ gemeen, dus het kgv van de lengtes geldt niet.
+    - opgave: |-
+        $\cyc{1 & 4 & 2} \circ \cyc{2 & 5 & 3}$
+      antwoord: |-
+        $\cyc{1 & 4 & 2 & 5 & 3}$: orde $5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De cykels hebben $2$ gemeen, dus het kgv van de lengtes geldt niet.
+    - opgave: |-
+        $\cyc{1 & 5} \circ \cyc{1 & 2 & 3 & 4 & 5 & 6}$
+      antwoord: |-
+        $\cyc{1 & 2 & 3 & 4} \circ \cyc{5 & 6}$: orde $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De cykels hebben $1$ en $5$ gemeen. Reken eerst de samenstelling uit.
+
+- id: b1-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken, inzicht]
+  opgave: |-
+    In elke redenering is precies één stap fout. Geef het nummer van die stap, en leg uit wat er mis is.
+  lijst: enumerate
+  delen:
+    - sectie: 3
+      opgave: |-
+        Neem $\gamma = \cyc{1 & 2 & 3 & 4 & 5 & 6}$. \ (1) $\gamma$ heeft orde $6$. \ (2) $\gamma^3$ is opnieuw een cykel van lengte $6$. \ (3) Een cykel van lengte $6$ heeft orde $6$, dus $\ord(\gamma^3) = 6$.
+      antwoord: |-
+        stap $2$: $\gamma^3 = \cyc{1 & 4} \circ \cyc{2 & 5} \circ \cyc{3 & 6}$, met orde $2$
+      nakijken: {getal: 2}
+    - sectie: 1
+      opgave: |-
+        In een groep is $a^4 = b^4$. \ (1) Vermenigvuldig links met $a^{-4}$: $e = a^{-4} \ast b^4$. \ (2) Nu is \mbox{$a^{-4} \ast b^4 = (a^{-1} \ast b)^4$}. \ (3) Dus $(a^{-1} \ast b)^4 = e$, en $\ord(a^{-1} \ast b)$ deelt $4$.
+      antwoord: |-
+        stap $2$: dat mag alleen als $a$ en $b$ van plaats mogen wisselen, bijvoorbeeld in een commutatieve groep
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Stap 3 volgt juist uit stap 2: is $x^4 = e$, dan deelt $\ord(x)$ het getal $4$.
+    - sectie: 2
+      opgave: |-
+        We rekenen in $(\Zn{40}, \plusn)$. \ (1) $\ord(5) = 8$ en $\ord(15) = 8$, want $\ggd(5, 40) = 5$ en $\ggd(15, 40) = 5$. \ (2) Dus $\vb{5}$ en $\vb{15}$ hebben allebei $8$ elementen. \ (3) Omdat $5 \neq 15$, zijn $\vb{5}$ en $\vb{15}$ verschillende verzamelingen.
+      antwoord: |-
+        stap $3$: het zijn allebei de acht veelvouden van $5$, dus $\vb{5} = \vb{15}$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Stap 1 klopt: $40 : 5 = 8$ voor beide elementen.
+    - sectie: 2
+      opgave: |-
+        (1) Een cyclische groep is commutatief. \ (2) De symmetriegroep van een rechthoek is commutatief. \ (3) Dus de symmetriegroep van een rechthoek is cyclisch.
+      antwoord: |-
+        stap $3$ keert stap 1 om, en dat mag niet: de groep heeft $4$ elementen, maar geen element van orde $4$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Stap 1 klopt: $a^m \ast a^n = a^{m + n} = a^n \ast a^m$.
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 klopt: twee spiegelingen na elkaar geven in elke volgorde de halve draai.
+
+- id: b1-product
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [cyclisch, macht, bewijs, inzicht]
+  opgave: |-
+    $G$ is een cyclische groep met $n$ elementen en voortbrenger $a$. Je stelt alle elementen van $G$ samen, elk één keer, en noemt het resultaat $P$. De volgorde maakt niet uit, want $G$ is commutatief.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $n = 7$. Schrijf $P$ als $a^r$ met $0 \leqslant r < 7$. Geef $r$.
+      antwoord: |-
+        $0 + 1 + \cdots + 6 = 21 = 3 \cdot 7$: $r = 0$, dus $P = e$
+      nakijken: {getal: 0}
+    - opgave: |-
+        Neem $n = 10$. Schrijf $P$ als $a^r$ met $0 \leqslant r < 10$. Geef $r$.
+      antwoord: |-
+        $0 + 1 + \cdots + 9 = 45 = 4 \cdot 10 + 5$: $r = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De som van de exponenten is $45$, en dat is geen veelvoud van $10$.
+    - opgave: |-
+        Toon aan: is $n$ oneven, dan is $P = e$; is $n$ even, dan heeft $P$ orde $2$.
+      antwoord: |-
+        $P = a^{0 + 1 + \cdots + (n - 1)} = a^{n(n - 1)/2}$. Is $n$ oneven, dan is $\tfrac{n - 1}{2}$ een geheel getal, dus $P = (a^n)^{(n - 1)/2} = e$. Is $n$ even, dan is $P^2 = (a^n)^{n - 1} = e$, maar $P \neq e$: $n \mid \tfrac{n(n - 1)}{2}$ kan niet, want $\tfrac{n - 1}{2}$ is niet geheel.
+    - opgave: |-
+        In $\bigl(\Zn{13} \setminus \{0\}, \maaln\bigr)$ is $2$ een voortbrenger. Bereken zo $1 \maaln 2 \maaln 3 \maaln \cdots \maaln 12$.
+      antwoord: |-
+        $n = 12$, dus $P = 2^{66} = 2^6 = 64$, met rest $12$ bij deling door $13$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $n = 12$ is het aantal elementen, en dat is even: $P$ is niet het neutraal element.
+        - antwoord: 6
+          uitleg: |-
+            $6$ is de exponent: bereken nog $2^6$ modulo $13$.
+
+- id: b1-wortel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [permutatie, cykel, orde, bewijs]
+  opgave: |-
+    Soms ken je $\sigma^2$, en zoek je de permutatie $\sigma$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Uit hoeveel disjuncte cykels bestaat $\gamma^2$ als $\gamma$ een cykel van lengte $8$ is? En als $\gamma$ een cykel van lengte $9$ is? Online geef je de aantallen in die volgorde.
+      antwoord: |-
+        $2$ (van lengte $4$) en $1$ (van lengte $9$): je slaat telkens één getal over, en bij een even lengte kom je alleen langs de helft van de getallen
+      nakijken: {getallen: [2, 1]}
+      fouten:
+        - antwoord: [2, 2]
+          uitleg: |-
+            Bij lengte $9$ kom je na één ronde bij de overgeslagen getallen: $\gamma^2$ heeft ook orde $9$.
+    - opgave: |-
+        $\sigma$ is een permutatie van $\{1, 2, 3, 4, 5\}$ met $\sigma^2 = \cyc{1 & 2 & 3 & 4 & 5}$. Bepaal $\sigma$. Online geef je $\sigma(1)$, $\sigma(2)$, $\sigma(3)$, $\sigma(4)$, $\sigma(5)$.
+      antwoord: |-
+        $\sigma^{10} = e$ en $\sigma^2 \neq e$, dus $\sigma$ heeft orde $5$ of $10$. Orde $10$ kan niet met vijf getallen, dus $\sigma^5 = e$ en $\sigma = \sigma^6 = (\sigma^2)^3 = \cyc{1 & 4 & 2 & 5 & 3}$. De beelden zijn $4$, $5$, $1$, $2$, $3$.
+      nakijken: {getallen: [4, 5, 1, 2, 3]}
+      fouten:
+        - antwoord: [3, 4, 5, 1, 2]
+          uitleg: |-
+            Dat is het kwadraat van $\cyc{1 & 2 & 3 & 4 & 5}$. Hier is $\sigma^2$ gegeven, en zoek je $\sigma$.
+        - antwoord: [1, 4, 2, 5, 3]
+          uitleg: |-
+            Dat zijn de getallen van de cykel. Gevraagd zijn de beelden van $1$, $2$, $3$, $4$ en $5$.
+    - opgave: |-
+        Hoeveel permutaties $\sigma$ van $\{1, 2, 3, 4\}$ hebben $\sigma^2 = \cyc{1 & 2} \circ \cyc{3 & 4}$?
+      antwoord: |-
+        $\sigma^2$ heeft orde $2$, dus $\sigma$ heeft orde $4$ en is een cykel van lengte $4$, met $1$ en $2$ twee stappen uit elkaar: $\cyc{1 & 3 & 2 & 4}$ en $\cyc{1 & 4 & 2 & 3}$, dus $2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Na $1$ kan zowel $3$ als $4$ komen.
+    - opgave: |-
+        Toon aan dat er geen permutatie $\sigma$ van $\{1, 2, 3, 4\}$ is met $\sigma^2 = \cyc{1 & 2 & 3 & 4}$.
+      antwoord: |-
+        Dan is $\sigma^8 = (\sigma^2)^4 = e$ en $\sigma^4 = (\sigma^2)^2 = \cyc{1 & 3} \circ \cyc{2 & 4} \neq e$. De orde van $\sigma$ deelt dus $8$ maar niet $4$: ze is $8$. Met vier getallen zijn de lengtes van de cykels hoogstens $4$, en hun kgv is dan $1$, $2$, $3$ of $4$, nooit $8$.
 
 - id: b1-denk
   soort: bundel
