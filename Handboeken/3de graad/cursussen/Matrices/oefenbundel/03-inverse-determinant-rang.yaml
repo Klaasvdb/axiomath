@@ -163,6 +163,74 @@
       antwoord: |-
         $\km{\frac{2}{9} & -\frac{4}{9} & \frac{8}{9} \\ \frac{8}{9} & \frac{2}{9} & -\frac{4}{9} \\ -\frac{4}{9} & \frac{8}{9} & \frac{2}{9}}$
 
+- id: b3-ontbreekt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Inverse berekenen
+  sectie: 1
+  tags: [inverse, terugrekenen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,leeg/.style={fill=accent!18,rounded corners=2pt}]
+        \matrix[getallen] (a) {1 \& 2 \& 1 \\ 2 \& 5 \& |[leeg]| p \\ 1 \& 3 \& 4 \\};
+        \matrix[getallen,below=5mm of a] (b) {8 \& |[leeg]| q \& 3 \\ -4 \& 3 \& -2 \\ 1 \& -1 \& |[leeg]| r \\};
+        \node[left=4mm of a] {$A =$};
+        \node[left=4mm of b] {$A^{-1} =$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een matrix $A$ en haar inverse, met een letter op de drie plaatsen waar een getal ontbreekt. Zoek die getallen met $AA^{-1} = I$. Je hoeft geen inverse te berekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $p$. Kies een rij van $A$ en een kolom van $A^{-1}$ met samen maar één letter.
+      antwoord: |-
+        rij 2 maal kolom 1: $2 \cdot 8 + 5 \cdot (-4) + p \cdot 1 = 0$, dus $p = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Rij 2 maal kolom 1 geeft een element naast de hoofddiagonaal van $I$. Dat is $0$, niet $1$.
+        - antwoord: -4
+          uitleg: |-
+            Er staat $16 - 20 + p = 0$. Let op het teken.
+    - opgave: |-
+        Bereken $q$.
+      antwoord: |-
+        rij 1 maal kolom 2: $q + 2 \cdot 3 + 1 \cdot (-1) = 0$, dus $q = -5$
+      nakijken: {getal: -5}
+      fouten:
+        - antwoord: -4
+          uitleg: |-
+            Rij 1 maal kolom 2 geeft een element naast de hoofddiagonaal van $I$. Dat is $0$, niet $1$.
+        - antwoord: 0.5
+          uitleg: |-
+            Je keerde het element van $A$ op die plaats om. Een inverse bereken je niet element per element.
+    - opgave: |-
+        Bereken $r$.
+      antwoord: |-
+        rij 1 maal kolom 3: $3 - 4 + r = 0$, dus $r = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Rij 1 maal kolom 3 is $0$. Alleen rij 3 maal kolom 3 is $1$.
+        - antwoord: 0.25
+          uitleg: |-
+            Je keerde het element van $A$ op die plaats om. Een inverse bereken je niet element per element.
+    - opgave: |-
+        Ook in $C = \km{6 & s \\ 4 & 3}$ en $C^{-1} = \km{1{,}5 & t \\ -2 & 3}$ ontbreken twee getallen. Bereken $s$ en $t$. Online geef je eerst $s$.
+      antwoord: |-
+        rij 1 maal kolom 1: $9 - 2s = 1$, dus $s = 4$; rij 2 maal kolom 2: $4t + 9 = 1$, dus $t = -2$
+      nakijken: {getallen: [4, -2]}
+      fouten:
+        - antwoord: [4, -4]
+          uitleg: |-
+            $t$ is niet zomaar $-s$: controleer met rij 2 maal kolom 2, $4t + 9 = 1$.
+        - antwoord: [4.5, -2]
+          uitleg: |-
+            Rij 1 maal kolom 1 geeft een element op de hoofddiagonaal van $I$. Dat is $1$, niet $0$.
+
 - id: b3-det2
   soort: bundel
   niveau: 1
@@ -398,6 +466,95 @@
         $3^3 \cdot \frac{1}{3} \cdot (-2) = -18$
       nakijken: {getal: -18}
 
+- id: b3-dettabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rekenregels
+  sectie: 2
+  tags: [determinant, rekenregels, terugrekenen, tabel]
+  figuur:
+    code: |-
+      {\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}\begin{tabular}[t]{c|c|ccc} $M$ & dimensie & $\det M$ & $\det(2M)$ & $\det(M^{-1})$ \\ \hline $A$ & $3 \times 3$ & $-2$ & $p$ & $-0{,}5$ \\ $B$ & $2 \times 2$ & $q$ & $r$ & $0{,}1$ \\ $C$ & $n \times n$ & $3$ & $48$ & $\frac{1}{3}$ \\ $D$ & $3 \times 3$ & $s$ & $-24$ & $t$ \end{tabular}}
+  opgave: |-
+    Van vier matrices $A$, $B$, $C$ en $D$ ken je alleen wat in de tabel staat.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $p$.
+      antwoord: |-
+        $p = 2^3 \cdot (-2) = -16$
+      nakijken: {getal: -16}
+      fouten:
+        - antwoord: -4
+          uitleg: |-
+            In $2A$ zijn alle drie de rijen verdubbeld, niet één. Elke rij geeft een factor $2$.
+        - antwoord: -12
+          uitleg: |-
+            De drie factoren $2$ vermenigvuldig je: $2 \cdot 2 \cdot 2 = 8$, niet $2 \cdot 3 = 6$.
+    - opgave: |-
+        Bereken $q$ en $r$. Online geef je eerst $q$.
+      antwoord: |-
+        $q = \frac{1}{0{,}1} = 10$ en $r = 2^2 \cdot 10 = 40$
+      nakijken: {getallen: [10, 40]}
+      fouten:
+        - antwoord: [10, 20]
+          uitleg: |-
+            In $2B$ zijn de twee rijen verdubbeld: dat geeft twee keer een factor $2$.
+        - antwoord: [10, 80]
+          uitleg: |-
+            $B$ is een $2 \times 2$-matrix: er zijn maar twee rijen, dus de factor is $2^2$.
+    - opgave: |-
+        Hoeveel rijen heeft $C$?
+      antwoord: |-
+        $48 = 2^n \cdot 3$, dus $2^n = 16$ en $n = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            $16$ is de factor waarmee de determinant groter wordt, en die is $2^n$.
+        - antwoord: 8
+          uitleg: |-
+            De factor $16$ is $2^n$, niet $2n$.
+    - opgave: |-
+        Bereken $s$ en $t$. Online geef je eerst $s$.
+      antwoord: |-
+        $s = \frac{-24}{2^3} = -3$ en $t = \frac{1}{s} = -\frac{1}{3}$
+      nakijken: {getallen: [-3, -0.3333], tol: 0.001}
+      fouten:
+        - antwoord: [-12, -0.08333]
+          uitleg: |-
+            Deel $-24$ door $2^3$: elk van de drie rijen gaf een factor $2$.
+        - antwoord: [-3, 3]
+          uitleg: |-
+            $\det(D^{-1})$ is het omgekeerde van $\det D$, niet het tegengestelde.
+    - opgave: |-
+        Voor welke dimensies $n \times n$ is $\det(-M) = \det M$ bij \textit{elke} matrix $M$?
+      antwoord: |-
+        (B): $\det(-M) = (-1)^n \det M$, en $(-1)^n = 1$ als $n$ even is
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              voor elke $n$
+            - |-
+              alleen als $n$ even is
+            - |-
+              alleen als $n$ oneven is
+            - |-
+              voor geen enkele $n$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Probeer het met de $3 \times 3$-matrix $A$: elk van de drie rijen verandert van teken.
+        - antwoord: 2
+          uitleg: |-
+            Bij een oneven aantal rijen blijft er één minteken over.
+        - antwoord: 3
+          uitleg: |-
+            Dat zou zo zijn als er altijd precies één minteken bij komt. Er komt er een bij per rij.
+
 - id: b3-detzonder
   soort: bundel
   niveau: 2
@@ -433,6 +590,78 @@
         $\begin{vmatrix} 2 & 4 & 6 \\ 1 & 0 & 5 \\ 3 & 1 & 2 \end{vmatrix}$, als je weet dat $\begin{vmatrix} 1 & 2 & 3 \\ 1 & 0 & 5 \\ 3 & 1 & 2 \end{vmatrix} = 24$
       antwoord: |-
         $48$: de eerste rij is $2$ keer zo groot, dus de determinant ook
+
+- id: b3-xelement
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Determinant handig berekenen
+  sectie: 2
+  tags: [determinant, inverse, parameter, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.62cm,y=.31cm,font=\scriptsize]
+        \rooster{-1}{1}{5}{-4}{2}{8}
+        \draw[accent,very thick] (-1,8) -- (5,-4);
+        \node[text=accent,anchor=south west,font=\small] at (1.6,3) {$y = D(x)$};
+      \end{tikzpicture}
+  opgave: |-
+    In een $3 \times 3$-matrix $A$ staat in rij 1, kolom 2 de letter $x$. De andere elementen zijn getallen die je niet kent. De figuur toont de determinant $D(x) = \det A$ voor elke waarde van $x$: een rechte.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $x$ is $A$ niet inverteerbaar?
+      antwoord: |-
+        waar de rechte de $x$-as snijdt: $x = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is $D(0)$, de determinant als $x = 0$. Je zoekt waar de determinant zelf $0$ is.
+        - antwoord: 0
+          uitleg: |-
+            Voor $x = 0$ is de determinant $6$, en dan is $A$ wel inverteerbaar.
+    - opgave: |-
+        Hoeveel is de minor $M_{12}$? Ontwikkel in gedachten naar rij 1.
+      antwoord: |-
+        $D(x) = a_{11}M_{11} - x \cdot M_{12} + a_{13}M_{13}$: de richtingscoëfficiënt is $-M_{12} = -2$, dus $M_{12} = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: -2
+          uitleg: |-
+            Dat is de richtingscoëfficiënt. In rij 1, kolom 2 staat op het schaakbord een minteken.
+        - antwoord: 6
+          uitleg: |-
+            Dat is $D(0)$. De minor $M_{12}$ staat bij $x$ en bepaalt dus de helling.
+    - opgave: |-
+        Bereken $D(10)$.
+      antwoord: |-
+        $D(x) = 6 - 2x$, dus $D(10) = -14$
+      nakijken: {getal: -14}
+      fouten:
+        - antwoord: -20
+          uitleg: |-
+            Dat is alleen de term met $x$. De andere twee termen van de ontwikkeling zijn samen $6$.
+        - antwoord: 26
+          uitleg: |-
+            De rechte daalt: $D(x) = 6 - 2x$.
+    - opgave: |-
+        Je vermenigvuldigt rij 3 van $A$ met $5$. Voor welke $x$ is de nieuwe determinant $0$?
+      antwoord: |-
+        de determinant wordt $5(6 - 2x)$, en die is $0$ voor dezelfde $x$: $x = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            De determinant wordt $5$ keer zo groot, niet $x$. En $5 \cdot 0 = 0$.
+        - antwoord: 0.6
+          uitleg: |-
+            De determinant wordt $5$ keer zo groot. Waar hij $0$ was, blijft hij $0$.
+    - opgave: |-
+        Waar of niet waar: zet je $x$ ook nog in rij 2, kolom 1, dan is de grafiek van de determinant altijd een rechte.
+      antwoord: |-
+        niet waar: er komt een term $-x \cdot x \cdot a_{33}$ bij, en is $a_{33} \neq 0$, dan is de grafiek een parabool
+      nakijken: {waar: false}
 
 - id: b3-invpar1
   soort: bundel
@@ -553,6 +782,54 @@
       antwoord: |-
         $X = A^{-1}\km{3 \\ 7 \\ 1} = \km{3 \\ 1 \\ -2}$, dus $(x, y, z) = (3, 1, -2)$
 
+- id: b3-driekolom
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Matrixvergelijkingen en stelsels
+  sectie: 1
+  tags: [inverse, matrixvergelijking, inzicht]
+  opgave: |-
+    Van een $3 \times 3$-matrix $A$ ken je alleen drie producten:
+    \[ A\km{2 \\ 0 \\ 1} = \km{1 \\ 0 \\ 0} , \qquad A\km{-1 \\ 1 \\ 0} = \km{0 \\ 1 \\ 0} , \qquad A\km{1 \\ 2 \\ 2} = \km{0 \\ 0 \\ 1} . \]
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef $A^{-1}$. Online geef je rij 1, van links naar rechts.
+      antwoord: |-
+        de drie kolommen zijn de kolommen van de inverse: $A^{-1} = \km{2 & -1 & 1 \\ 0 & 1 & 2 \\ 1 & 0 & 2}$, met rij 1 gelijk aan $2$, $-1$, $1$
+      nakijken: {getallen: [2, -1, 1]}
+      fouten:
+        - antwoord: [2, 0, 1]
+          uitleg: |-
+            Dat is kolom 1 van $A^{-1}$. De oplossing van $AX = $ kolom 1 van $I$ is een kolom, geen rij.
+    - opgave: |-
+        Los op: $AX = \km{3 \\ 1 \\ -1}$. Online geef je de elementen van boven naar onder.
+      antwoord: |-
+        $X = A^{-1}\km{3 \\ 1 \\ -1} = \km{4 \\ -1 \\ 1}$
+      nakijken: {getallen: [4, -1, 1]}
+      fouten:
+        - antwoord: [5, -2, 3]
+          uitleg: |-
+            Je zette de gegeven kolommen als rijen in $A^{-1}$. Het zijn de kolommen.
+    - opgave: |-
+        Stel dat je het derde product niet kent. Los toch $AX = \km{4 \\ -7 \\ 0}$ op. Online geef je de elementen van boven naar onder.
+      antwoord: |-
+        $\km{4 \\ -7 \\ 0}$ is $4$ keer de eerste min $7$ keer de tweede kolom van $I$, dus $X = 4\km{2 \\ 0 \\ 1} - 7\km{-1 \\ 1 \\ 0} = \km{15 \\ -7 \\ 4}$
+      nakijken: {getallen: [15, -7, 4]}
+      fouten:
+        - antwoord: [1, -7, 4]
+          uitleg: |-
+            Let op het teken bovenaan: $4 \cdot 2 - 7 \cdot (-1) = 8 + 7$.
+        - antwoord: [1, 7, 4]
+          uitleg: |-
+            Je telde $7$ keer de tweede kolom op, maar rechts staat $-7$.
+    - opgave: |-
+        Waar of niet waar: met de drie producten ligt $A$ volledig vast.
+      antwoord: |-
+        waar: je kent $A^{-1}$, en $A = (A^{-1})^{-1}$
+      nakijken: {waar: true}
+
 - id: b3-cramer2
   soort: bundel
   niveau: 1
@@ -609,6 +886,66 @@
         Waarom kun je $\begin{cases} x + 2y - z = 1 \\ 2x + 4y - 2z = 5 \\ x - y = 0 \end{cases}$ niet oplossen met de regel van Cramer? Wat is er met het stelsel?
       antwoord: |-
         $D = 0$, want de tweede rij links is het dubbel van de eerste; het stelsel is strijdig, want rechts staat $5 \neq 2 \cdot 1$
+
+- id: b3-cramerweet
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Regel van Cramer
+  sectie: 2
+  tags: [determinant, cramer, stelsel, inzicht]
+  opgave: |-
+    Een stelsel van drie vergelijkingen met de onbekenden $x$, $y$ en $z$ is niet gegeven. Je weet alleen dat $D = -4$, $D_x = 8$, $D_y = 0$ en $z = 3$. Hierin is $D$ de determinant van de coëfficiëntenmatrix, en in $D_x$, $D_y$ en $D_z$ is de kolom van die onbekende vervangen door de rechterleden. In b, c en d vertrek je telkens van het oorspronkelijke stelsel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $x$ en $D_z$. Online geef je eerst $x$.
+      antwoord: |-
+        $x = \frac{8}{-4} = -2$ en $D_z = z \cdot D = -12$
+      nakijken: {getallen: [-2, -12]}
+      fouten:
+        - antwoord: [-0.5, -12]
+          uitleg: |-
+            De determinant $D$ staat in de noemer: $x = \frac{D_x}{D}$.
+        - antwoord: [-2, -0.75]
+          uitleg: |-
+            Uit $z = \frac{D_z}{D}$ volgt $D_z = z \cdot D$. Je deelde $z$ door $D$.
+    - opgave: |-
+        Je vermenigvuldigt beide leden van de eerste vergelijking met $5$. Wat zijn de nieuwe $D$ en de nieuwe $x$? Online geef je eerst $D$.
+      antwoord: |-
+        in $D$ en in $D_x$ wordt één rij $5$ keer zo groot: $D = -20$ en $D_x = 40$, dus $x$ blijft $-2$
+      nakijken: {getallen: [-20, -2]}
+      fouten:
+        - antwoord: [-20, -0.4]
+          uitleg: |-
+            Ook $D_x$ wordt $5$ keer zo groot. De bewerking verandert de oplossing van het stelsel niet.
+        - antwoord: [-500, -2]
+          uitleg: |-
+            Je vermenigvuldigt maar één rij met $5$, niet alle drie.
+    - opgave: |-
+        Je verdubbelt alleen de drie rechterleden. Wat is de nieuwe oplossing $(x, y, z)$?
+      antwoord: |-
+        $D$ verandert niet, en in $D_x$, $D_y$ en $D_z$ wordt één kolom verdubbeld: $(-4, 0, 6)$
+      nakijken: {getallen: [-4, 0, 6]}
+      fouten:
+        - antwoord: [-16, 0, 24]
+          uitleg: |-
+            In $D_x$ staan de rechterleden in één kolom. Eén kolom verdubbelen geeft een factor $2$, niet $2^3$.
+        - antwoord: [-2, 0, 3]
+          uitleg: |-
+            De oplossing blijft alleen dezelfde als je ook de linkerleden verdubbelt.
+    - opgave: |-
+        Je verdubbelt in elke vergelijking alleen de coëfficiënt van $z$. Wat is de nieuwe $z$?
+      antwoord: |-
+        $D$ wordt $-8$, maar in $D_z$ is die kolom vervangen, dus $D_z$ blijft $-12$: $z = \frac{-12}{-8} = 1{,}5$
+      nakijken: {getal: 1.5}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De verdubbelde kolom staat in $D$, in de noemer. In $D_z$ staat ze niet.
+        - antwoord: 3
+          uitleg: |-
+            $D$ verandert wel: één kolom is verdubbeld. In $D_z$ staat die kolom niet.
 
 - id: b3-rang
   soort: bundel
@@ -720,6 +1057,216 @@
       antwoord: |-
         kan niet: $A$ heeft maar $2$ kolommen, dus hoogstens $2$ spillen
 
+- id: b3-rangtabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Rang
+  sectie: 3
+  tags: [rang, stelsel, terugrekenen, tabel]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|cccc} stelsel & (1) & (2) & (3) & (4) \\ \hline vergelijkingen & 3 & 4 & 4 & 6 \\ onbekenden & 5 & 4 & 3 & $s$ \\ $\operatorname{rang} A$ & 3 & $q$ & 2 & 4 \\ $\operatorname{rang}\,[A \,|\, B]$ & 3 & $q$ & $r$ & 4 \\ parameters & $p$ & 1 & -- & 0 \end{tabular}}
+  opgave: |-
+    De tabel beschrijft vier stelsels $AX = B$. Stelsel (3) is strijdig, de andere niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel parameters $p$ heeft de oplossing van stelsel (1)?
+      antwoord: |-
+        $p = 5 - 3 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je trok de rang af van het aantal vergelijkingen. Elke \textit{onbekende} zonder spil geeft een parameter.
+    - opgave: |-
+        Bereken $q$.
+      antwoord: |-
+        $4 - q = 1$, dus $q = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dan zou elke onbekende een spil hebben, en is het stelsel bepaald.
+        - antwoord: 1
+          uitleg: |-
+            Dat is het aantal onbekenden zonder spil. De rang telt de onbekenden met een spil.
+    - opgave: |-
+        Bereken $r$.
+      antwoord: |-
+        strijdig, dus $r > 2$, en $[A \,|\, B]$ heeft hoogstens één spil meer dan $A$: $r = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Zijn de twee rangen gelijk, dan is het stelsel niet strijdig.
+        - antwoord: 4
+          uitleg: |-
+            $[A \,|\, B]$ heeft maar één kolom meer dan $A$, dus hoogstens één spil meer.
+    - opgave: |-
+        Bereken $s$.
+      antwoord: |-
+        $s - 4 = 0$, dus $s = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is het aantal vergelijkingen. Een bepaald stelsel kan meer vergelijkingen dan onbekenden hebben.
+        - antwoord: 2
+          uitleg: |-
+            Dat is het aantal vergelijkingen min de rang. Hier tel je de onbekenden: elke onbekende heeft een spil.
+    - opgave: |-
+        Je verandert in stelsel (2) alleen de rechterleden. Welke rang kan $[A \,|\, B]$ dan hebben?
+      antwoord: |-
+        (B): $\operatorname{rang} A$ blijft $3$, en de laatste kolom geeft geen spil (rang $3$) of één spil (rang $4$, en dan is het stelsel strijdig)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen $3$
+            - |-
+              $3$ of $4$
+            - |-
+              alleen $4$
+            - |-
+              $2$, $3$ of $4$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Met andere rechterleden kan het stelsel strijdig worden. Dan staat er een spil in de laatste kolom.
+        - antwoord: 2
+          uitleg: |-
+            Dan zou elk ander rechterlid een strijdig stelsel geven. Neem eens $B = O$.
+        - antwoord: 3
+          uitleg: |-
+            De $3$ spillen van $A$ blijven staan, dus de rang kan niet dalen.
+
+- id: b3-rangverandert
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Rang
+  sectie: 3
+  tags: [rang, inzicht]
+  opgave: |-
+    $A$ is een $4 \times 6$-matrix met rang $3$. Meer weet je niet. Je verandert $A$ telkens zoals beschreven. Welke rang kan de nieuwe matrix hebben?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je vermenigvuldigt elk element van $A$ met $-2$.
+      antwoord: |-
+        (A): dat zijn vier rijbewerkingen, en die veranderen de rijgereduceerde vorm niet
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen $3$
+            - |-
+              $2$ of $3$
+            - |-
+              $3$ of $4$
+            - |-
+              $2$, $3$ of $4$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een rij wordt alleen een nulrij als je met $0$ vermenigvuldigt.
+    - opgave: |-
+        Je zet onder $A$ een vijfde rij, met getallen die je zelf kiest.
+      antwoord: |-
+        (C): na rijherleiden wordt de nieuwe rij een nulrij, of ze geeft één spil meer
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              alleen $3$
+            - |-
+              $2$ of $3$
+            - |-
+              $3$ of $4$
+            - |-
+              $2$, $3$ of $4$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De nieuwe rij kan iets nieuws brengen. Er zijn $6$ kolommen, dus er is nog plaats voor een spil.
+        - antwoord: 3
+          uitleg: |-
+            Een rij erbij kan geen spil doen verdwijnen: de andere rijen kun je nog altijd op dezelfde manier herleiden.
+    - opgave: |-
+        Je schrapt een rij van $A$.
+      antwoord: |-
+        (B): was de rij een gevolg van de andere, dan blijft de rang $3$; anders is er één spil minder
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen $3$
+            - |-
+              $2$ of $3$
+            - |-
+              $3$ of $4$
+            - |-
+              $2$, $3$ of $4$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat kan, als je een rij schrapt die een gevolg is van de andere. Je weet niet welke rij geschrapt wordt.
+        - antwoord: 3
+          uitleg: |-
+            Er blijven maar $3$ rijen over, dus rang $4$ kan niet.
+    - opgave: |-
+        Je zet onder $A$ een vijfde rij: de som van rij 1 en rij 2.
+      antwoord: |-
+        (A): $R_5 - R_1 - R_2$ geeft een nulrij, dus er komt geen spil bij
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              alleen $3$
+            - |-
+              $2$ of $3$
+            - |-
+              $3$ of $4$
+            - |-
+              $2$, $3$ of $4$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij een vrij gekozen rij klopt dat. Deze rij is een gevolg van rij 1 en rij 2 en brengt niets nieuws.
+    - opgave: |-
+        Je verandert één element van $A$.
+      antwoord: |-
+        (D): er verandert maar één rij. Zonder die rij is de rang $2$ of $3$, en de nieuwe rij geeft hoogstens één spil meer
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              alleen $3$
+            - |-
+              $2$ of $3$
+            - |-
+              $3$ of $4$
+            - |-
+              $2$, $3$ of $4$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Eén element kan genoeg zijn. Verander in $\km{1 & 0 \\ 0 & 0}$ de laatste $0$ in een $1$: de rang gaat van $1$ naar $2$.
+        - antwoord: 1
+          uitleg: |-
+            De rang kan ook stijgen: verander in $\km{1 & 0 \\ 0 & 0}$ de laatste $0$ in een $1$.
+        - antwoord: 2
+          uitleg: |-
+            De rang kan ook dalen: verander in $\km{1 & 0 \\ 0 & 1}$ de laatste $1$ in een $0$.
+
 - id: b3-invreg
   soort: bundel
   niveau: 2
@@ -764,6 +1311,211 @@
         $B(A^{-1}B)^{-1}A^{-1}$
       antwoord: |-
         $I$
+
+- id: b3-drierechten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Meetkundige betekenis
+  sectie: 3
+  tags: [rang, stelsel, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+        \foreach \px/\py/\t in {0/0/I,2.7/0/II,0/-2.6/III,2.7/-2.6/IV}{
+          \draw[black!25] (\px,\py) rectangle ++(2.3,-1.8);
+          \node at (\px+1.15,\py-2.05) {\t};}
+        \begin{scope}[accent,thick]
+          \draw (.2,-.4) -- (2.1,-1.35); \draw (.2,-1.35) -- (2.1,-.4); \draw (1.15,-.1) -- (1.15,-1.7);
+          \draw (2.85,-1.4) -- (4.85,-1.4); \draw (3,-1.7) -- (4.2,-.1); \draw (4.75,-1.7) -- (3.55,-.1);
+          \draw (.2,-3.4) -- (2.1,-2.8); \draw (.2,-3.8) -- (2.1,-3.2); \draw (.2,-4.2) -- (2.1,-3.6);
+          \draw (2.9,-3.4) -- (4.8,-2.8); \draw (2.9,-4.1) -- (4.8,-3.5); \draw (3.5,-2.7) -- (4.2,-4.3);
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Een stelsel $AX = B$ van drie vergelijkingen met twee onbekenden $x$ en $y$ hoort bij drie rechten in het vlak. De figuur toont de rechten van vier stelsels. Bij III zijn de drie rechten evenwijdig, bij IV zijn er twee evenwijdig. Bepaal $\operatorname{rang} A$ en $\operatorname{rang}\,[A \,|\, B]$. Online geef je de twee rangen in die volgorde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        stelsel I
+      antwoord: |-
+        precies één oplossing, dus niet strijdig en geen parameters: $2$ en $2$
+      nakijken: {getallen: [2, 2]}
+      fouten:
+        - antwoord: [2, 3]
+          uitleg: |-
+            Dan zou het stelsel strijdig zijn, maar de drie rechten hebben een gemeenschappelijk punt. De derde vergelijking brengt niets nieuws.
+        - antwoord: [1, 1]
+          uitleg: |-
+            De rang is niet het aantal oplossingen. Bij rang $1$ en twee onbekenden blijft er een parameter over.
+    - opgave: |-
+        stelsel II
+      antwoord: |-
+        geen punt ligt op de drie rechten, dus strijdig, en $A$ heeft rang $2$ want de rechten zijn niet alle evenwijdig: $2$ en $3$
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [2, 2]
+          uitleg: |-
+            Er zijn wel drie snijpunten, maar geen enkel ligt op de drie rechten: het stelsel is strijdig.
+        - antwoord: [3, 3]
+          uitleg: |-
+            $A$ heeft maar twee kolommen, dus hoogstens rang $2$.
+    - opgave: |-
+        stelsel III
+      antwoord: |-
+        de linkerleden zijn veelvouden van elkaar, en er is geen oplossing: $1$ en $2$
+      nakijken: {getallen: [1, 2]}
+      fouten:
+        - antwoord: [1, 3]
+          uitleg: |-
+            $[A \,|\, B]$ heeft maar één kolom meer dan $A$, dus hoogstens één spil meer.
+        - antwoord: [1, 1]
+          uitleg: |-
+            Dan zou het stelsel onbepaald zijn, en vielen de drie rechten samen.
+        - antwoord: [2, 3]
+          uitleg: |-
+            Strijdig klopt, maar bij evenwijdige rechten zijn de rijen van $A$ veelvouden van elkaar.
+    - opgave: |-
+        stelsel IV
+      antwoord: |-
+        strijdig door de twee evenwijdige rechten, en de derde rechte heeft een andere richting: $2$ en $3$, zoals bij II
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            Er zijn twee verschillende richtingen, dus $A$ heeft twee spillen.
+        - antwoord: [2, 2]
+          uitleg: |-
+            Er zijn twee snijpunten, maar geen enkel ligt op de drie rechten: het stelsel is strijdig.
+    - opgave: |-
+        Bij een vijfde stelsel met drie rechten zijn de twee rangen allebei $1$. Hoe liggen de rechten?
+      antwoord: |-
+        (C): niet strijdig met $2 - 1 = 1$ parameter, dus de oplossingen vormen een rechte
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              evenwijdig en verschillend
+            - |-
+              door één punt
+            - |-
+              ze vallen alle drie samen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan is er geen oplossing, en is $\operatorname{rang}\,[A \,|\, B] = 2$.
+        - antwoord: 1
+          uitleg: |-
+            Verschillende rechten door één punt hebben een verschillende richting, dus dan is $\operatorname{rang} A = 2$.
+
+- id: b3-draaizin
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Meetkundige betekenis
+  sectie: 2
+  tags: [determinant, oppervlakte, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.58cm,y=.58cm,font=\scriptsize]
+        \rooster{-3}{1}{5}{-2}{1}{4}
+        \draw[-{Stealth[length=2.4mm]},accent,very thick] (0,0) -- (4,2);
+        \node[above right=0pt,font=\small] at (4,2) {$P$};
+        \foreach \x/\y/\n/\w in {1/3/Q/above right,-2/2/R/above right,3/-1/S/below right,-2/-1/T/below left}{\fill[fel!80!black] (\x,\y) circle (2pt); \node[\w=0pt,font=\small] at (\x,\y) {$\n$};}
+      \end{tikzpicture}
+  opgave: |-
+    Neem het punt $P(4, 2)$ en een punt $X(x, y)$, en teken vanuit de oorsprong $O$ de pijlen naar $P$ en naar $X$. De determinant $D(X) = \begin{vmatrix} 4 & x \\ 2 & y \end{vmatrix}$ is op het teken na de oppervlakte van het parallellogram met die twee pijlen als zijden. Het teken is $+$ als je van de pijl naar $P$ tegen de wijzers van de klok in draait naar de pijl naar $X$ (over minder dan $180^\circ$), en $-$ als je met de klok mee draait.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $D(Q)$.
+      antwoord: |-
+        $Q(1, 3)$: $4 \cdot 3 - 1 \cdot 2 = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            De determinant is een verschil: $ad - bc$, niet $ad + bc$.
+        - antwoord: -10
+          uitleg: |-
+            Eerst het product van de hoofddiagonaal, en daar trek je het andere product van af.
+    - opgave: |-
+        Voor welk punt van de figuur is $D(X)$ negatief? Zoek het zonder te rekenen.
+      antwoord: |-
+        (C) $S$: alleen daar draai je met de klok mee ($D(S) = -10$)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $Q$
+            - |-
+              $R$
+            - |-
+              $S$
+            - |-
+              $T$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Van $P$ naar $Q$ draai je tegen de klok in, dus $D(Q)$ is positief.
+        - antwoord: 1
+          uitleg: |-
+            Een negatieve coördinaat zegt niets over het teken: van $P$ naar $R$ draai je tegen de klok in, en $D(R) = 12$.
+        - antwoord: 3
+          uitleg: |-
+            $T$ ligt op de rechte $OP$. Er is geen parallellogram, en $D(T) = 0$.
+    - opgave: |-
+        Het punt $(10, k)$ heeft $D(X) = 0$. Bereken $k$.
+      antwoord: |-
+        $4k - 20 = 0$, dus $k = 5$: het punt ligt op de rechte $OP$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            Controleer: $D(X) = 4 \cdot k - 10 \cdot 2$. Met $k = 20$ is dat $60$.
+        - antwoord: -5
+          uitleg: |-
+            Dat krijg je met $4k + 20 = 0$. De determinant is een verschil.
+    - opgave: |-
+        Alle punten $X$ met $D(X) = 10$ liggen op één rechte. Welke?
+      antwoord: |-
+        (B): $4y - 2x = 10$. Dat is de rechte door $Q$ evenwijdig met $OP$: dezelfde basis en dezelfde hoogte
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $y = 2x + 1$
+            - |-
+              $y = \frac{1}{2}x + \frac{5}{2}$
+            - |-
+              $y = \frac{1}{2}x - \frac{5}{2}$
+            - |-
+              $y = -\frac{1}{2}x + \frac{5}{2}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Die rechte gaat door $Q$, maar niet evenwijdig met $OP$. In $(0, 1)$ is de determinant $4$.
+        - antwoord: 2
+          uitleg: |-
+            Op die rechte, door $S$, is $D(X) = -10$: dezelfde oppervlakte, maar aan de andere kant van $OP$.
+        - antwoord: 3
+          uitleg: |-
+            Let op het teken bij het omvormen: uit $4y - 2x = 10$ volgt $4y = 2x + 10$.
+    - opgave: |-
+        Bereken de oppervlakte van driehoek $OPS$.
+      antwoord: |-
+        de helft van het parallellogram: $\frac{|-10|}{2} = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Dat is de oppervlakte van het parallellogram. De driehoek is daar de helft van.
+        - antwoord: -5
+          uitleg: |-
+            Een oppervlakte is nooit negatief: neem de determinant zonder zijn teken.
 
 - id: b3-wn
   soort: bundel
@@ -826,6 +1578,122 @@
         niet waar: het teken verandert, net zoals bij twee rijen; bijvoorbeeld $\begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1$ en $\begin{vmatrix} 0 & 1 \\ 1 & 0 \end{vmatrix} = -1$
       nakijken: {waar: false}
 
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [waar of niet waar, inverse, determinant, rang]
+  opgave: |-
+    Is het altijd, soms of nooit waar? Verklaar, of geef een voorbeeld van elk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $A$ en $B$ zijn $3 \times 3$-matrices, $A$ is inverteerbaar en $B$ niet. Dan is $AB$ inverteerbaar.
+      antwoord: |-
+        (C) nooit: $\det(AB) = \det A \cdot 0 = 0$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Alleen als $A$ en $B$ \textit{allebei} inverteerbaar zijn, is $AB$ het ook. Denk aan de productregel.
+        - antwoord: 1
+          uitleg: |-
+            Gebruik de productregel: wat is $\det A \cdot \det B$ als $\det B = 0$?
+    - opgave: |-
+        $A$ is een $2 \times 2$-matrix met $A^2 = 9I$. Dan is $A$ inverteerbaar.
+      antwoord: |-
+        (A) altijd: $A \cdot \frac{1}{9}A = I$, dus $A^{-1} = \frac{1}{9}A$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Deel beide leden door $9$: met welke matrix moet je $A$ vermenigvuldigen om $I$ te krijgen?
+        - antwoord: 2
+          uitleg: |-
+            Probeer met $A = 3I$.
+    - opgave: |-
+        $A$ is een $2 \times 2$-matrix met $A^2 = 9I$. Dan is $\det A = 9$.
+      antwoord: |-
+        (B) soms: wel bij $A = 3I$, niet bij $A = \km{3 & 0 \\ 0 & -3}$, met determinant $-9$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Uit $(\det A)^2 = \det(9I) = 81$ volgt $\det A = 9$ \textit{of} $\det A = -9$.
+        - antwoord: 2
+          uitleg: |-
+            Probeer met $A = 3I$. Let op: $\det(9I) = 81$, niet $9$.
+    - opgave: |-
+        $A$ is een $2 \times 3$-matrix. Dan is het stelsel $AX = B$ bepaald.
+      antwoord: |-
+        (C) nooit: $\operatorname{rang} A \leqslant 2$ en er zijn $3$ onbekenden, dus er is een parameter of het stelsel is strijdig
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Er zijn meer onbekenden dan vergelijkingen: niet elke onbekende kan een spil hebben.
+        - antwoord: 1
+          uitleg: |-
+            Voor een bepaald stelsel moet elke onbekende een spil hebben. Hoeveel spillen kunnen er hoogstens zijn?
+    - opgave: |-
+        $A$ is een $3 \times 3$-matrix met rang $2$. Dan heeft $AX = B$ oneindig veel oplossingen.
+      antwoord: |-
+        (B) soms: wel bij $B = O$, maar het stelsel kan ook strijdig zijn, zoals bij $A = \km{1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0}$ en $B = \km{0 \\ 0 \\ 1}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk ook met $\operatorname{rang}\,[A \,|\, B]$: is die $3$, dan is het stelsel strijdig.
+        - antwoord: 2
+          uitleg: |-
+            Probeer met $B = O$: dan is $X = O$ een oplossing, en er is een parameter.
+
 - id: b3-fout
   soort: bundel
   niveau: 2
@@ -857,6 +1725,68 @@
       antwoord: |-
         ze deelt omgekeerd: $x = \frac{D_x}{D} = \frac{8}{4} = 2$ en $y = \frac{-2}{4} = -\frac{1}{2}$
 
+- id: b3-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  tags: [fout zoeken, inverse, determinant, rang]
+  opgave: |-
+    Elke uitwerking heeft precies één foute stap; de stappen erna rekenen met die fout correct verder. Welke stap is fout? Bereken ook het juiste resultaat. Online geef je eerst het nummer van de stap en dan het gevraagde getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De inverse van $A = \km{1 & 3 \\ 2 & 7}$; gevraagd: het element in rij 1, kolom 1.\par\nobreak
+        \mbox{\textbf{Stap 1.} $\um{cc|cc}{1 & 3 & 1 & 0 \\ 2 & 7 & 0 & 1}$}\quad \mbox{\textbf{Stap 2.} $\um{cc|cc}{1 & 3 & 1 & 0 \\ 0 & 1 & -2 & 1}$}\quad \mbox{\textbf{Stap 3.} $\um{cc|cc}{1 & 0 & -5 & -3 \\ 0 & 1 & -2 & 1}$}
+      antwoord: |-
+        stap 3: $R_1 - 3R_2$ geeft $1 - 3 \cdot (-2) = 7$. Juist is $A^{-1} = \km{7 & -3 \\ -2 & 1}$, met element $7$
+      nakijken: {getallen: [3, 7]}
+      fouten:
+        - antwoord: [3, -5]
+          uitleg: |-
+            De stap klopt, maar $-5$ is het foute element. Reken $1 - 3 \cdot (-2)$ opnieuw uit.
+    - opgave: |-
+        De determinant van $A = \km{2 & 1 & 3 \\ 4 & 5 & 1 \\ 3 & 2 & 2}$; gevraagd: $\det A$.\par\nobreak
+        \mbox{\textbf{Stap 1.} $R_2 - 2R_1$: \ $\det A = \begin{vmatrix} 2 & 1 & 3 \\ 0 & 3 & -5 \\ 3 & 2 & 2 \end{vmatrix}$}\quad \mbox{\textbf{Stap 2.} $2R_3 - 3R_1$: \ $\det A = \begin{vmatrix} 2 & 1 & 3 \\ 0 & 3 & -5 \\ 0 & 1 & -5 \end{vmatrix}$}\par\nobreak
+        \mbox{\textbf{Stap 3.} $\det A = 2 \cdot \begin{vmatrix} 3 & -5 \\ 1 & -5 \end{vmatrix} = -20$}
+      antwoord: |-
+        stap 2: rij 3 is ook met $2$ vermenigvuldigd, en dat verdubbelt de determinant. Juist is $\det A = \frac{-20}{2} = -10$
+      nakijken: {getallen: [2, -10]}
+      fouten:
+        - antwoord: [2, -20]
+          uitleg: |-
+            De stap klopt, maar $-20$ is de foute uitkomst. Welk effect heeft de factor $2$ bij $R_3$?
+        - antwoord: [2, -40]
+          uitleg: |-
+            Door de factor $2$ bij $R_3$ is $-20$ het \textit{dubbel} van $\det A$. Deel dus door $2$.
+    - opgave: |-
+        Los $AXB = C$ op, met $A^{-1} = \km{1 & -1 \\ 0 & 1}$, $B^{-1} = \km{1 & -1 \\ -1 & 2}$ en $C = \km{5 & 2 \\ 2 & 1}$; gevraagd: $x_{12}$.\par\nobreak
+        \mbox{\textbf{Stap 1.} $XB = A^{-1}C = \km{3 & 1 \\ 2 & 1}$}\quad \mbox{\textbf{Stap 2.} $X = B^{-1}\km{3 & 1 \\ 2 & 1}$}\quad \mbox{\textbf{Stap 3.} $X = \km{1 & 0 \\ 1 & 1}$}
+      antwoord: |-
+        stap 2: $B$ staat rechts van $X$, dus $B^{-1}$ komt ook rechts: $X = \km{3 & 1 \\ 2 & 1}B^{-1} = \km{2 & -1 \\ 1 & 0}$, met element $-1$
+      nakijken: {getallen: [2, -1]}
+      fouten:
+        - antwoord: [2, 0]
+          uitleg: |-
+            De stap klopt, maar $0$ is het foute element. Vermenigvuldig rechts met $B^{-1}$.
+        - antwoord: [1, -1]
+          uitleg: |-
+            $A$ staat links van $X$, dus links vermenigvuldigen met $A^{-1}$ is juist.
+    - opgave: |-
+        Een stelsel $AX = B$ met vier onbekenden; gevraagd: het aantal parameters.\par\nobreak
+        \mbox{\textbf{Stap 1.} $[A \,|\, B]$ rijherleidt tot $\um{cccc|c}{1 & 2 & 0 & -1 & 3 \\ 0 & 0 & 1 & 2 & 5 \\ 0 & 0 & 0 & 0 & 0}$ (dit klopt).}\par\nobreak
+        \mbox{\textbf{Stap 2.} $\operatorname{rang} A = \operatorname{rang}\,[A \,|\, B] = 2$, dus niet strijdig.}\quad \mbox{\textbf{Stap 3.} Er is $3 - 2 = 1$ parameter.}
+      antwoord: |-
+        stap 3: trek de rang af van het aantal onbekenden, niet van het aantal vergelijkingen: $4 - 2 = 2$ parameters
+      nakijken: {getallen: [3, 2]}
+      fouten:
+        - antwoord: [3, 1]
+          uitleg: |-
+            De stap klopt, maar $1$ is het foute aantal. Hoeveel onbekenden hebben geen spil?
+        - antwoord: [3, 3]
+          uitleg: |-
+            De laatste kolom hoort bij de rechterleden: er zijn $4$ onbekenden, niet $5$.
+
 - id: b3-ctx-kleur
   soort: bundel
   niveau: 2
@@ -883,6 +1813,71 @@
         Toon met $M^{-1}$ aan: is $U = V = 0$, dan is de kleur grijs ($R = G = B$).
       antwoord: |-
         dan is $\km{R \\ G \\ B} = M^{-1}\km{Y \\ 0 \\ 0} = Y\km{1 \\ 1 \\ 1}$, de eerste kolom van $M^{-1}$ maal $Y$
+
+- id: b3-ctx-kleurstof
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Toepassingen
+  tags: [inverse, determinant, context, tabel]
+  figuur:
+    code: |-
+      {\renewcommand{\arraystretch}{1.25}\begin{tabular}[t]{l|cc} per mg/l & geel & rood \\ \hline bij blauw licht & 0,08 & 0,03 \\ bij groen licht & 0,04 & 0,04 \end{tabular}}
+  opgave: |-
+    In een limonade zitten twee kleurstoffen: $g$ mg/l gele en $r$ mg/l rode. Een toestel meet hoe sterk de limonade blauw en groen licht tegenhoudt. Elke mg/l kleurstof draagt bij wat in de tabel staat, en de bijdragen tel je op. Zo zijn de twee metingen $\km{m_1 \\ m_2} = A\km{g \\ r}$, met $m_1$ de meting bij blauw en $m_2$ die bij groen licht. $A$ is de matrix van de tabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat meet het toestel bij $5$ mg/l geel en $2$ mg/l rood? Online geef je eerst $m_1$.
+      antwoord: |-
+        $m_1 = 0{,}4 + 0{,}06 = 0{,}46$ en $m_2 = 0{,}2 + 0{,}08 = 0{,}28$
+      nakijken: {getallen: [0.46, 0.28]}
+      fouten:
+        - antwoord: [0.48, 0.23]
+          uitleg: |-
+            Je rekende met de kolommen van de tabel. Elke meting hoort bij een rij.
+    - opgave: |-
+        Een laborant wil $r$ rechtstreeks uit de metingen berekenen: $r = a \cdot m_1 + b \cdot m_2$. Bereken $a$ en $b$. Online geef je eerst $a$.
+      antwoord: |-
+        $\det A = 0{,}002$ en $A^{-1} = \km{20 & -15 \\ -20 & 40}$. Uit rij 2 volgt $a = -20$ en $b = 40$
+      nakijken: {getallen: [-20, 40]}
+      fouten:
+        - antwoord: [-0.04, 0.08]
+          uitleg: |-
+            Deel nog door de determinant, $0{,}002$.
+        - antwoord: [20, -15]
+          uitleg: |-
+            Dat is rij 1 van $A^{-1}$: daarmee bereken je $g$.
+        - antwoord: [-15, 40]
+          uitleg: |-
+            Dat is kolom 2 van $A^{-1}$. Voor $r$ heb je rij 2 nodig.
+    - opgave: |-
+        De metingen zijn $m_1 = 0{,}64$ en $m_2 = 0{,}52$. Hoeveel mg/l van elke kleurstof zit erin? Online geef je eerst geel.
+      antwoord: |-
+        $g = 20 \cdot 0{,}64 - 15 \cdot 0{,}52 = 5$ en $r = -20 \cdot 0{,}64 + 40 \cdot 0{,}52 = 8$: $5$ mg/l geel en $8$ mg/l rood
+      nakijken: {getallen: [5, 8]}
+      fouten:
+        - antwoord: [0.01, 0.016]
+          uitleg: |-
+            Deel nog door de determinant, $0{,}002$.
+        - antwoord: [2.4, 11.2]
+          uitleg: |-
+            Je vermenigvuldigde met de kolommen van $A^{-1}$. Neem rij maal kolom.
+    - opgave: |-
+        Voor een andere rode kleurstof staat onderaan rechts in de tabel $k$ in plaats van $0{,}04$. Voor welke $k$ kun je $g$ en $r$ niet uit de metingen berekenen?
+      antwoord: |-
+        $0{,}08k - 0{,}03 \cdot 0{,}04 = 0$, dus $k = 0{,}015$: bij groen licht is elke bijdrage dan de helft van die bij blauw, en de tweede meting zegt niets nieuws
+      nakijken: {getal: 0.015}
+      fouten:
+        - antwoord: 0.06
+          uitleg: |-
+            De rijen moeten evenredig zijn: $0{,}04$ is de helft van $0{,}08$, dus $k$ is de helft van $0{,}03$, niet het dubbel.
+        - antwoord: -0.015
+          uitleg: |-
+            De determinant is een verschil: $0{,}08k - 0{,}0012 = 0$.
+        - antwoord: 0.03
+          uitleg: |-
+            Dan is alleen de tweede kolom twee keer hetzelfde getal. De determinant is dan $0{,}0012$, niet $0$.
 
 - id: b3-bewijs
   soort: bundel
@@ -911,6 +1906,73 @@
       antwoord: |-
         $\det(A\tr A) = \det A\tr \cdot \det A = (\det A)^2 = \det I = 1$
 
+- id: b3-scheef
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  tags: [bewijs, determinant, rang, rekenregels]
+  opgave: |-
+    We noemen een vierkante matrix $A$ \textit{scheef} als $A\tr = -A$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $a$, $b$ en $c$ zodat $\km{0 & a & 5 \\ -2 & 0 & b \\ c & 1 & 0}$ scheef is.
+      antwoord: |-
+        gespiegelde elementen zijn tegengesteld: $a = 2$, $b = -1$, $c = -5$
+      nakijken: {getallen: [2, -1, -5]}
+      fouten:
+        - antwoord: [-2, 1, 5]
+          uitleg: |-
+            Zo is de matrix symmetrisch: $A\tr = A$. Hier is $A\tr = -A$.
+    - opgave: |-
+        Bewijs met de rekenregels dat elke scheve $3 \times 3$-matrix determinant $0$ heeft.
+      antwoord: |-
+        $\det A = \det A\tr = \det(-A) = (-1)^3 \det A = -\det A$, dus $2\det A = 0$ en $\det A = 0$
+    - opgave: |-
+        Voor welke $n$ heeft \textit{elke} scheve $n \times n$-matrix determinant $0$?
+      antwoord: |-
+        (C): is $n$ oneven, dan is $(-1)^n = -1$ en werkt hetzelfde bewijs. Is $n$ even, dan niet: $\begin{vmatrix} 0 & 1 \\ -1 & 0 \end{vmatrix} = 1$, en met zulke blokken op de diagonaal vind je er een voor elke even $n$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              voor elke $n$
+            - |-
+              alleen voor $n = 3$
+            - |-
+              voor elke oneven $n$
+            - |-
+              voor elke even $n$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Probeer $n = 2$: $\begin{vmatrix} 0 & 1 \\ -1 & 0 \end{vmatrix} = 1$.
+        - antwoord: 1
+          uitleg: |-
+            Waar gebruikt het bewijs dat $n = 3$? Alleen in $(-1)^3 = -1$.
+        - antwoord: 3
+          uitleg: |-
+            Bij een even $n$ is $(-1)^n = 1$, en dan zegt $\det A = \det A$ niets.
+    - opgave: |-
+        $A$ is een scheve $3 \times 3$-matrix en $A \neq O$. Wat is $\operatorname{rang} A$?
+      antwoord: |-
+        geen $3$, want $\det A = 0$. Is bijvoorbeeld $a_{12} = a \neq 0$, dan zijn de rijen $[0 \ \ a \ \ b]$ en $[-a \ \ 0 \ \ c]$ geen veelvouden van elkaar, dus de rang is $2$ (en zo ook als $a_{13}$ of $a_{23}$ niet $0$ is)
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De determinant is $0$, dus $A$ is niet inverteerbaar.
+        - antwoord: 1
+          uitleg: |-
+            Bij rang $1$ zijn alle rijen veelvouden van één rij. Kijk naar de nullen op de hoofddiagonaal.
+    - opgave: |-
+        Waar of niet waar: voor elke scheve $3 \times 3$-matrix $A$ met reële elementen is $I + A$ inverteerbaar. Bewijs of geef een tegenvoorbeeld.
+      antwoord: |-
+        waar: met de regel van Sarrus is $\begin{vmatrix} 1 & a & b \\ -a & 1 & c \\ -b & -c & 1 \end{vmatrix} = 1 + a^2 + b^2 + c^2 \geqslant 1$, dus nooit $0$
+      nakijken: {waar: true}
+
 - id: b3-denk
   soort: bundel
   niveau: 3
@@ -935,6 +1997,125 @@
         Voor welke $a$ en $b$ is $\km{a & b \\ b & a}$ inverteerbaar? Geef dan de inverse.
       antwoord: |-
         als $a^2 - b^2 \neq 0$, dus $a \neq b$ en $a \neq -b$: de inverse is $\frac{1}{a^2 - b^2}\km{a & -b \\ -b & a}$
+
+- id: b3-kleinste
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkopgave, determinant, patroon]
+  figuur:
+    code: |-
+      $M_4 = \begin{bmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 2 & 2 \\ 1 & 2 & 3 & 3 \\ 1 & 2 & 3 & 4 \end{bmatrix}$
+  opgave: |-
+    In de $n \times n$-matrix $M_n$ staat in rij $i$, kolom $j$ het kleinste van de getallen $i$ en $j$. De figuur toont $M_4$. Tip: trek van elke rij de vorige rij af, en begin onderaan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $\det M_{100}$.
+      antwoord: |-
+        na $R_i - R_{i-1}$ staan er enen op en boven de hoofddiagonaal en nullen eronder, en de determinant verandert niet: $\det M_{100} = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Geen twee rijen zijn gelijk of evenredig. Voer de rijbewerkingen eens uit op $M_4$.
+        - antwoord: 100
+          uitleg: |-
+            Dat is het element rechtsonder. Na de rijbewerkingen staat daar $100 - 99 = 1$.
+    - opgave: |-
+        Bereken $\det(2M_5)$.
+      antwoord: |-
+        $2^5 \cdot 1 = 32$
+      nakijken: {getal: 32}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Alle vijf de rijen worden verdubbeld, niet één.
+        - antwoord: 10
+          uitleg: |-
+            De vijf factoren $2$ vermenigvuldig je: $2^5$, niet $2 \cdot 5$.
+    - opgave: |-
+        In $M_5$ vervang je de $5$ rechtsonder door $12$. Bereken de nieuwe determinant.
+      antwoord: |-
+        na de rijbewerkingen staat rechtsonder $12 - 4 = 8$, en op de rest van de hoofddiagonaal enen: $8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Van de laatste rij trek je nog de vorige af. Rechtsonder komt $12 - 4$.
+        - antwoord: 7
+          uitleg: |-
+            Het element wordt $7$ groter, en de determinant ook. Maar die was al $1$.
+    - opgave: |-
+        In $M_n$ (met $n \geqslant 2$) vervang je het getal rechtsonder door $t$. Voor welke $t$ is de matrix niet inverteerbaar? Geef $t$ als uitdrukking in $n$.
+      antwoord: |-
+        de determinant is $t - (n - 1)$, en die is $0$ als $t = n - 1$; de laatste twee rijen zijn dan gelijk
+      nakijken: {uitdr: n - 1, letter: n}
+      fouten:
+        - antwoord: n
+          uitleg: |-
+            Dan staat er gewoon $M_n$, en die heeft determinant $1$.
+        - antwoord: n + 1
+          uitleg: |-
+            Rechtsonder komt $t - (n - 1)$. Dat moet $0$ zijn.
+
+- id: b3-kolomrij
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  tags: [denkopgave, rang, inverse]
+  opgave: |-
+    Neem $K = \km{1 \\ 2 \\ -1}$, $R = \km{3 & 1 & 1}$ en de $3 \times 3$-matrix $A = KR$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is $\operatorname{rang} A$? Leg uit zonder te rijherleiden.
+      antwoord: |-
+        elke rij van $A$ is een veelvoud van $R$ (namelijk $1$, $2$ en $-1$ keer $R$), en $A \neq O$: de rang is $1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $A$ heeft drie rijen, maar vergelijk ze met $R$.
+        - antwoord: 2
+          uitleg: |-
+            Vergelijk ook de derde rij met $R$.
+    - opgave: |-
+        Toon aan dat $A^2 = cA$ voor een getal $c$. Welk getal is $c$?
+      antwoord: |-
+        $A^2 = (KR)(KR) = K(RK)R$, en $RK$ is de $1 \times 1$-matrix met als element $3 + 2 - 1 = 4$. Dus $A^2 = 4KR = 4A$ en $c = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Let op het minteken in $K$: $3 \cdot 1 + 1 \cdot 2 + 1 \cdot (-1)$.
+    - opgave: |-
+        De inverse van $I + A$ heeft de vorm $I + tA$. Bereken $t$.
+      antwoord: |-
+        $(I + A)(I + tA) = I + (1 + t + 4t)A$, en dat is $I$ als $1 + 5t = 0$: $t = -\frac{1}{5}$
+      nakijken: {getal: -0.2}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            $(I + A)(I - A) = I - A^2$, en $A^2 = 4A$ is niet $O$.
+        - antwoord: 0.2
+          uitleg: |-
+            De term met $A$ moet wegvallen: $1 + 5t = 0$.
+    - opgave: |-
+        Voor welk getal $s$ is $I + sA$ niet inverteerbaar? Bereken eerst $(I + sA)K$.
+      antwoord: |-
+        $AK = K(RK) = 4K$, dus $(I + sA)K = (1 + 4s)K$. Voor $s = -\frac{1}{4}$ is dat $O$ terwijl $K \neq O$, dus dan is er geen inverse. Voor elke andere $s$ is $I - \frac{s}{1 + 4s}A$ de inverse
+      nakijken: {getal: -0.25}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Los op: $1 + 4s = 0$.
+        - antwoord: -4
+          uitleg: |-
+            Los op: $1 + 4s = 0$. Je keerde de breuk om.
 
 - id: b3-denk2
   soort: bundel
