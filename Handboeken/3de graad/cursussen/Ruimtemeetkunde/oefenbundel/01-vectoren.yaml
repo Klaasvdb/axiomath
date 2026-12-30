@@ -75,6 +75,68 @@
         $\sqrt{22} \approx 4{,}69$
       nakijken: {getal: 4.6904, tol: 0.01}
 
+- id: b1-balkafstand
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Afstand tussen twee punten
+  sectie: 1
+  tags: [afstand, balk, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.6,font=\scriptsize]
+        \draw[accent] (2,0,0) -- (2,6,0) -- (0,6,0) (2,0,0) -- (2,0,3) -- (0,0,3) -- (0,6,3) -- (2,6,3) -- (2,0,3) (2,6,0) -- (2,6,3) (0,6,0) -- (0,6,3);
+        \draw[accent,dashed] (0,0,0) -- (2,0,0) (0,0,0) -- (0,6,0) (0,0,0) -- (0,0,3);
+        \node[above left] at (0,0,0) {$A$}; \node[below left] at (2,0,0) {$B$}; \node[below] at (2,6,0) {$C$}; \node[right] at (0,6,0) {$D$};
+        \node[above] at (0,0,3) {$E$}; \node[left] at (2,0,3) {$F$}; \node[below right] at (2,6,3) {$G$}; \node[above] at (0,6,3) {$H$};
+      \end{tikzpicture}
+  opgave: |-
+    De balk $ABCD.EFGH$ heeft ribben $|AB| = 2$, $|AD| = 6$ en $|AE| = 3$. Een assenstelsel mag, maar hoeft niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk hoekpunt ligt op afstand $7$ van $A$?
+      antwoord: |-
+        (D) $G$: $\sqrt{2^2 + 6^2 + 3^2} = 7$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [$C$, $F$, $H$, $G$]
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Van $A$ naar $H$ verander je maar in twee richtingen: $\sqrt{6^2 + 3^2} = \sqrt{45}$.
+    - opgave: |-
+        Welk hoekpunt ligt op afstand $\sqrt{13}$ van $H$?
+      antwoord: |-
+        (B) $C$: $13 = 2^2 + 3^2$, dus je gaat over een ribbe van $2$ en een ribbe van $3$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [$B$, $C$, $E$, $F$]
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Van $H$ naar $F$ ga je over ribben van $2$ en $6$: de afstand is $\sqrt{40}$.
+    - opgave: |-
+        Hoeveel lijnstukken met twee hoekpunten van de balk als eindpunten hebben lengte $\sqrt{45}$?
+      antwoord: |-
+        $4$: $45 = 6^2 + 3^2$, dus het zijn de twee diagonalen van $ADHE$ en de twee van $BCGF$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Elke rechthoek heeft twee diagonalen, en er zijn twee zijvlakken van $6$ bij $3$.
+    - opgave: |-
+        Het punt $P$ ligt op de ribbe $[CG]$, en $|AP| = 6{,}5$. Hoe ver ligt $P$ van $C$?
+      antwoord: |-
+        $|CP|^2 = 6{,}5^2 - 2^2 - 6^2 = 2{,}25$, dus $|CP| = 1{,}5$
+      nakijken: {getal: 1.5, tol: 0.01}
+      fouten:
+        - antwoord: 2.25
+          uitleg: |-
+            Dat is $|CP|^2$: neem nog de vierkantswortel.
+
 - id: b1-vlakken
   soort: bundel
   niveau: 1
@@ -126,6 +188,130 @@
       antwoord: |-
         niet waar: het is $(-1, -2, -3)$
       nakijken: {waar: false}
+
+- id: b1-betontrap
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Coördinaatvlakken en assen
+  sectie: 1
+  tags: [coördinaten, projectie, afstand, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.46,font=\scriptsize]
+        \draw[lijngrijs,dashed] (0,0,0) -- (5,0,0) (0,0,0) -- (0,9,0) (0,0,0) -- (0,0,6);
+        \draw[->,lijngrijs] (5,0,0) -- (7,0,0) node[below left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,9,0) -- (0,10.6,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,6) -- (0,0,7.4) node[above,text=black] {$z$};
+        \draw[accent] (5,0,0) -- (5,9,0) -- (5,9,2) -- (5,6,2) -- (5,6,4) -- (5,3,4) -- (5,3,6) -- (5,0,6) -- cycle;
+        \draw[accent] (0,9,0) -- (0,9,2) -- (0,6,2) -- (0,6,4) -- (0,3,4) -- (0,3,6) -- (0,0,6);
+        \draw[accent] (5,9,0) -- (0,9,0) (5,9,2) -- (0,9,2) (5,6,2) -- (0,6,2) (5,6,4) -- (0,6,4) (5,3,4) -- (0,3,4) (5,3,6) -- (0,3,6) (5,0,6) -- (0,0,6);
+        \fill[accent] (5,3,6) circle (1.4pt) node[below right,text=black] {$P$};
+        \fill[accent] (0,6,4) circle (1.4pt) node[above right,text=black] {$Q$};
+        \fill[accent] (5,9,0) circle (1.4pt) node[below,text=black] {$R$};
+        \fill[accent] (5,6,2) circle (1.4pt) node[below left,text=black] {$S$};
+        \node[above left] at (0,0,0) {$O$};
+      \end{tikzpicture}
+  opgave: |-
+    Een massieve betonnen trap heeft drie gelijke treden. Hij is $5$~dm breed (langs de $x$-as), en elke trede is $3$~dm diep (langs de $y$-as) en $2$~dm hoog. De eenheid is $1$~dm. $P$, $Q$, $R$ en $S$ zijn hoekpunten van de trap.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de coördinaten van $P$.
+      antwoord: |-
+        $P(5, 3, 6)$
+      nakijken: {getallen: [5, 3, 6]}
+      fouten:
+        - antwoord: [3, 5, 6]
+          uitleg: |-
+            Eerst de $x$-coördinaat: de breedte van de trap ligt langs de $x$-as.
+    - opgave: |-
+        Geef de coördinaten van $Q$.
+      antwoord: |-
+        $Q(0, 6, 4)$
+      nakijken: {getallen: [0, 6, 4]}
+      fouten:
+        - antwoord: [5, 6, 4]
+          uitleg: |-
+            $Q$ ligt aan de achterkant van de trap, in het $yz$-vlak: daar is $x = 0$.
+    - opgave: |-
+        Welk punt ligt even ver van het $xz$-vlak als $Q$?
+      antwoord: |-
+        (C) $S(5, 6, 2)$: de afstand tot het $xz$-vlak is $|y|$, en $y = 6$ voor $Q$ en $S$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [$P$, $R$, $S$]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $P$ heeft $y = 3$ en $Q$ heeft $y = 6$. De afstand tot het $xz$-vlak lees je af aan $y$.
+    - opgave: |-
+        Bepaal de loodrechte projectie van $P$ op het $yz$-vlak.
+      antwoord: |-
+        $(0, 3, 6)$: alleen de $x$-coördinaat wordt $0$
+      nakijken: {getallen: [0, 3, 6]}
+      fouten:
+        - antwoord: [5, 0, 0]
+          uitleg: |-
+            Dat is de projectie op de $x$-as. In het $yz$-vlak is $x = 0$, en $y$ en $z$ blijven.
+    - opgave: |-
+        Bereken $|PQ|$ in dm, op $0{,}01$ nauwkeurig.
+      antwoord: |-
+        $\sqrt{25 + 9 + 4} = \sqrt{38} \approx 6{,}16$~dm
+      nakijken: {eenheid: dm, getal: 6.1644, tol: 0.01}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Je telde de verschillen $5$, $3$ en $2$ op. Kwadrateer ze eerst, en neem de wortel van de som.
+
+- id: b1-welkespiegel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Coördinaatvlakken en assen
+  sectie: 1
+  tags: [coördinaten, spiegelbeeld, meerkeuze]
+  opgave: |-
+    Spiegel je een punt ten opzichte van een vlak of een as, dan ligt de loodrechte projectie van het punt op dat vlak of die as precies midden tussen het punt en zijn spiegelbeeld. Ten opzichte waarvan is $P(4, -1, 6)$ gespiegeld?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het spiegelbeeld is $(4, 1, 6)$.
+      antwoord: |-
+        (A) het $xz$-vlak: alleen $y$ verandert van teken
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [het $xz$-vlak, de $x$-as, de $z$-as, de oorsprong]
+    - opgave: |-
+        Het spiegelbeeld is $(-4, 1, 6)$.
+      antwoord: |-
+        (C) de $z$-as: de projectie is $(0, 0, 6)$, dus $z$ blijft en $x$ en $y$ veranderen van teken
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [het $xz$-vlak, de $x$-as, de $z$-as, de oorsprong]
+    - opgave: |-
+        Het spiegelbeeld is $(-4, 1, -6)$.
+      antwoord: |-
+        (D) de oorsprong: alle coördinaten veranderen van teken
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [het $xz$-vlak, de $x$-as, de $z$-as, de oorsprong]
+    - opgave: |-
+        Je spiegelt $P$ eerst ten opzichte van het $xy$-vlak, en het resultaat ten opzichte van het $xz$-vlak. Met welke ene spiegeling kom je in hetzelfde punt?
+      antwoord: |-
+        (B) de $x$-as: $(4, -1, 6) \to (4, -1, -6) \to (4, 1, -6)$, en alleen $x$ is gebleven
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [het $xz$-vlak, de $x$-as, de $z$-as, de oorsprong]
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dan zou ook $x$ van teken veranderen. Geen van de twee spiegelingen verandert $x$.
 
 - id: b1-vector
   soort: bundel
@@ -212,6 +398,67 @@
           uitleg: |-
             Dat is de vector van B naar A: eindpunt min beginpunt.
 
+- id: b1-naald
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De vector van A naar B
+  sectie: 2
+  tags: [vector, norm, tabel, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.25}%
+      \begin{tabular}{|c|c|}\hline
+      tijd (s) & punt van de naald \\ \hline
+      $0$ & $(10, 20, 50)$ \\ \hline
+      $1$ & $(12, 23, 44)$ \\ \hline
+      $2$ & $(16, 27, 37)$ \\ \hline
+      $3$ & $(17, 29, 35)$ \\ \hline
+      $4$ & $(14, 29, 31)$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een operatierobot beweegt een naald. De tabel geeft elke seconde de plaats van de punt van de naald, in mm. Tussen twee metingen beweegt die punt in rechte lijn. De eerste seconde loopt van tijd $0$ tot tijd $1$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de vector van de verplaatsing in de tweede seconde.
+      antwoord: |-
+        $\vcr{16 - 12}{27 - 23}{37 - 44} = \vcr{4}{4}{-7}$
+      nakijken: {getallen: [4, 4, -7]}
+      fouten:
+        - antwoord: [-4, -4, 7]
+          uitleg: |-
+            Dat is de vector terug: neem eindpunt min beginpunt.
+        - antwoord: [1, 2, -2]
+          uitleg: |-
+            Dat is de derde seconde. De tweede seconde loopt van tijd $1$ tot tijd $2$.
+    - opgave: |-
+        In welke seconde legt de punt de grootste afstand af?
+      antwoord: |-
+        (B) in de tweede: de normen zijn $7$, $9$, $3$ en $5$~mm
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [de eerste, de tweede, de derde, de vierde]
+    - opgave: |-
+        Met welke ene verplaatsing komt de punt rechtstreeks van zijn beginpunt in zijn eindpunt?
+      antwoord: |-
+        $\vcr{4}{9}{-19}$, ook de som van de vier verplaatsingen
+      nakijken: {getallen: [4, 9, -19]}
+      fouten:
+        - antwoord: [-4, -9, 19]
+          uitleg: |-
+            Dat is de vector van het eindpunt naar het beginpunt.
+    - opgave: |-
+        Hoeveel mm legt de punt in de vier seconden samen af?
+      antwoord: |-
+        $7 + 9 + 3 + 5 = 24$~mm, meer dan de rechte afstand $\sqrt{458} \approx 21{,}40$~mm
+      nakijken: {eenheid: mm, getal: 24}
+      fouten:
+        - antwoord: 21.4
+          uitleg: |-
+            Dat is de rechte afstand tussen beginpunt en eindpunt. Tel de lengtes van de vier stukken op.
+
 - id: b1-rekenen
   soort: bundel
   niveau: 1
@@ -263,6 +510,59 @@
       antwoord: |-
         $\vcr{6}{12}{-4}$
       nakijken: {getallen: [6, 12, -4]}
+
+- id: b1-scheefblok
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Optellen en vermenigvuldigen
+  sectie: 2
+  tags: [vector, parallellogram, midden, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.44,font=\scriptsize]
+        \draw[accent] (5,0,2) -- (4,5,3) -- (0,4,3) (5,0,2) -- (6,2,9) (4,5,3) -- (5,7,10) (0,4,3) -- (1,6,10);
+        \draw[accent] (2,1,9) -- (6,2,9) -- (5,7,10) -- (1,6,10) -- cycle;
+        \draw[accent,dashed] (1,-1,2) -- (5,0,2) (1,-1,2) -- (0,4,3) (1,-1,2) -- (2,1,9);
+        \node[below right] at (1,-1,2) {$A$}; \node[below] at (5,0,2) {$B$}; \node[below] at (4,5,3) {$C$}; \node[right] at (0,4,3) {$D$};
+        \node[above] at (2,1,9) {$E$}; \node[left] at (6,2,9) {$F$}; \node[below left] at (5,7,10) {$G$}; \node[above] at (1,6,10) {$H$};
+      \end{tikzpicture}
+  opgave: |-
+    Alle zes zijvlakken van het blok $ABCD.EFGH$ zijn parallellogrammen, zoals bij een scheefgezakte balk. Gegeven zijn $A(1, -1, 2)$, $B(5, 0, 2)$, $D(0, 4, 3)$ en $E(2, 1, 9)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $C$.
+      antwoord: |-
+        $C = B + \overrightarrow{AD} = (5, 0, 2) + \vcr{-1}{5}{1} = (4, 5, 3)$
+      nakijken: {getallen: [4, 5, 3]}
+      fouten:
+        - antwoord: [5, 4, 5]
+          uitleg: |-
+            Je telde de coördinaten van $B$ en $D$ op. Tel bij $B$ de vector $\overrightarrow{AD}$ op, dus trek $A$ nog af.
+    - opgave: |-
+        Bereken $G$.
+      antwoord: |-
+        $G = C + \overrightarrow{AE} = (4, 5, 3) + \vcr{1}{2}{7} = (5, 7, 10)$
+      nakijken: {getallen: [5, 7, 10]}
+      fouten:
+        - antwoord: [7, 5, 14]
+          uitleg: |-
+            Dat is $B + D + E$. Vertrek uit $A$ en tel de drie vectoren $\overrightarrow{AB}$, $\overrightarrow{AD}$ en $\overrightarrow{AE}$ op.
+    - opgave: |-
+        Bereken $|AG|$.
+      antwoord: |-
+        $\overrightarrow{AG} = \vcr{4}{8}{8}$, dus $|AG| = \sqrt{16 + 64 + 64} = 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 20
+          uitleg: |-
+            Je telde de coördinaten van $\overrightarrow{AG}$ op. Neem de wortel uit de som van de kwadraten.
+    - opgave: |-
+        Waar of niet waar: $[AG]$, $[BH]$, $[CE]$ en $[DF]$ hebben hetzelfde midden.
+      antwoord: |-
+        waar: met $H(1, 6, 10)$ en $F(6, 2, 9)$ is het vier keer $(3, 3, 6)$
+      nakijken: {waar: true}
 
 - id: b1-norm
   soort: bundel
@@ -316,6 +616,53 @@
       antwoord: |-
         $\sqrt{14} \approx 3{,}74$
       nakijken: {getal: 3.7417, tol: 0.01}
+
+- id: b1-kleinstenorm
+  soort: bundel
+  niveau: 3
+  thema: |-
+    De norm
+  sectie: 2
+  tags: [norm, parameter, tweedegraadsfunctie]
+  opgave: |-
+    Voor elk reëel getal $k$ is $\vec v = \vcr{k}{3}{k - 4}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $\norm{\vec v}^2$ als $ak^2 + bk + c$. Geef $a$, $b$ en $c$, in die volgorde.
+      antwoord: |-
+        $k^2 + 9 + (k - 4)^2 = 2k^2 - 8k + 25$, dus $a = 2$, $b = -8$, $c = 25$
+      nakijken: {getallen: [2, -8, 25]}
+      fouten:
+        - antwoord: [2, 0, 25]
+          uitleg: |-
+            Vergeet het dubbel product niet: $(k - 4)^2 = k^2 - 8k + 16$.
+    - opgave: |-
+        Voor welke waarden van $k$ is $\norm{\vec v} = 7$?
+      antwoord: |-
+        $2k^2 - 8k + 25 = 49$, of $k^2 - 4k - 12 = 0$: $k = 6$ of $k = -2$
+      nakijken: {getallen: [6, -2], volgorde: vrij}
+    - opgave: |-
+        Voor welke $k$ is $\vec v$ het kortst?
+      antwoord: |-
+        $2k^2 - 8k + 25 = 2(k - 2)^2 + 17$ is het kleinst voor $k = 2$, en dan is de wortel ook het kleinst
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Voor $k = 0$ is de norm $5$. Zoek de top van de parabool $y = 2k^2 - 8k + 25$.
+        - antwoord: 4
+          uitleg: |-
+            Voor $k = 4$ is de norm $5$. De eerste en de derde coördinaat spelen allebei mee.
+    - opgave: |-
+        Hoe lang is die kortste vector? Rond af op $0{,}01$.
+      antwoord: |-
+        $\norm{\vcr{2}{3}{-2}} = \sqrt{17} \approx 4{,}12$
+      nakijken: {getal: 4.1231, tol: 0.01}
+      fouten:
+        - antwoord: 17
+          uitleg: |-
+            Dat is het kwadraat van de norm: neem nog de vierkantswortel.
 
 - id: b1-midden
   soort: bundel
@@ -389,6 +736,68 @@
         - antwoord: '[1.5, 4, 1]'
           uitleg: |-
             Dat is het midden van A en M. Hier is M het midden: B = 2M - A.
+
+- id: b1-zandloper
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Het midden
+  sectie: 2
+  tags: [midden, spiegelbeeld, figuur, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.4,font=\scriptsize]
+        \draw[accent] (5,1,0) -- (5,7,0) -- (1,7,0) (5,1,0) -- (3,4,6) (5,7,0) -- (3,4,6) (1,7,0) -- (3,4,6);
+        \draw[accent,dashed] (5,1,0) -- (1,1,0) -- (1,7,0) (1,1,0) -- (3,4,6);
+        \draw[accent] (5,7,12) -- (1,7,12) -- (1,1,12) -- (5,1,12) -- cycle (3,4,6) -- (5,7,12) (3,4,6) -- (1,7,12) (3,4,6) -- (5,1,12);
+        \draw[accent,dashed] (3,4,6) -- (1,1,12);
+        \fill[accent] (3,4,6) circle (1.4pt) node[right=1mm,text=black] {$T$};
+        \node[below right] at (1,1,0) {$A$}; \node[below left] at (5,1,0) {$B$}; \node[below] at (5,7,0) {$C$}; \node[right] at (1,7,0) {$D$};
+        \node[above left] at (5,7,12) {$A'$}; \node[right] at (1,7,12) {$B'$}; \node[above] at (1,1,12) {$C'$}; \node[left] at (5,1,12) {$D'$};
+      \end{tikzpicture}
+  opgave: |-
+    Een kunstwerk heeft de vorm van een zandloper: twee gelijke piramides met dezelfde top $T(3, 4, 6)$. $T$ is het midden van $[AA']$, $[BB']$, $[CC']$ en $[DD']$. Onderaan liggen $A(1, 1, 0)$, $B(5, 1, 0)$, $C(5, 7, 0)$ en $D(1, 7, 0)$. De eenheid is $1$~dm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $A'$.
+      antwoord: |-
+        $A' = T + \overrightarrow{AT} = (3, 4, 6) + \vcr{2}{3}{6} = (5, 7, 12)$
+      nakijken: {getallen: [5, 7, 12]}
+      fouten:
+        - antwoord: [2, 2.5, 3]
+          uitleg: |-
+            Dat is het midden van $[AT]$. Hier is $T$ zelf het midden, van $[AA']$.
+    - opgave: |-
+        Welk hoekpunt van het bovenvlak ligt recht boven $A$?
+      antwoord: |-
+        (C) $C'$: $C' = 2T - C = (1, 1, 12)$, met dezelfde $x$ en $y$ als $A$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [$A'$, $B'$, $C'$, $D'$]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $A'$ ligt aan de andere kant van $T$: $x$ en $y$ zijn er niet dezelfde als bij $A$.
+    - opgave: |-
+        Een rechte buis loopt van $A$ door $T$ naar $A'$. Hoe lang is ze, in dm?
+      antwoord: |-
+        $|AA'| = 2\,|AT| = 2\sqrt{4 + 9 + 36} = 14$~dm
+      nakijken: {eenheid: dm, getal: 14}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Dat is $|AT|$, de helft van de buis.
+    - opgave: |-
+        In het midden van $[TB']$ hangt een lampje. Geef de coördinaten.
+      antwoord: |-
+        $B' = 2T - B = (1, 7, 12)$, dus het lampje hangt in $(2;\ 5{,}5;\ 9)$
+      nakijken: {getallen: [2, 5.5, 9]}
+      fouten:
+        - antwoord: [4, 2.5, 3]
+          uitleg: |-
+            Dat is het midden van $[TB]$, in de onderste piramide.
 
 - id: b1-collin1
   soort: bundel
@@ -470,6 +879,70 @@
         $a = -3$
       nakijken: {getal: -3}
 
+- id: b1-plaatsopab
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Collineaire vectoren
+  sectie: 3
+  tags: [collineair, chasles, inzicht, meerkeuze]
+  opgave: |-
+    $A$ en $B$ zijn twee verschillende punten, en $P$ ligt op de rechte $AB$. Waar ligt $P$? \textit{Voorbij $B$} betekent dat $B$ tussen $A$ en $P$ ligt. Tip: schrijf telkens $\overrightarrow{AP} = k\,\overrightarrow{AB}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\overrightarrow{AP} = \tfrac34\,\overrightarrow{AB}$
+      antwoord: |-
+        (A) tussen $A$ en $B$: $k = \tfrac34$ ligt tussen $0$ en $1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [tussen $A$ en $B$, voorbij $B$, voorbij $A$]
+    - opgave: |-
+        $\overrightarrow{PA} = 2\,\overrightarrow{PB}$
+      antwoord: |-
+        (B) voorbij $B$: $-\overrightarrow{AP} = 2(\overrightarrow{AB} - \overrightarrow{AP})$ geeft $\overrightarrow{AP} = 2\,\overrightarrow{AB}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [tussen $A$ en $B$, voorbij $B$, voorbij $A$]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Tussen $A$ en $B$ hebben $\overrightarrow{PA}$ en $\overrightarrow{PB}$ een tegengestelde zin. Hier is de factor $2$ positief, dus dezelfde zin.
+    - opgave: |-
+        $\overrightarrow{BP} = \tfrac43\,\overrightarrow{BA}$
+      antwoord: |-
+        (C) voorbij $A$: je gaat vanuit $B$ verder dan $A$, en $\overrightarrow{AP} = -\tfrac13\,\overrightarrow{AB}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [tussen $A$ en $B$, voorbij $B$, voorbij $A$]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Let op de letters: je vertrekt in $B$ en gaat in de zin van $A$.
+    - opgave: |-
+        $\overrightarrow{PA} = -3\,\overrightarrow{PB}$
+      antwoord: |-
+        (A) tussen $A$ en $B$: $-\overrightarrow{AP} = -3(\overrightarrow{AB} - \overrightarrow{AP})$ geeft $\overrightarrow{AP} = \tfrac34\,\overrightarrow{AB}$, hetzelfde punt als in a
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [tussen $A$ en $B$, voorbij $B$, voorbij $A$]
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Het minteken zegt dat $\overrightarrow{PA}$ en $\overrightarrow{PB}$ een tegengestelde zin hebben: $A$ en $B$ liggen aan verschillende kanten van $P$.
+    - opgave: |-
+        $\overrightarrow{AB} = -2\,\overrightarrow{AP}$
+      antwoord: |-
+        (C) voorbij $A$: $\overrightarrow{AP} = -\tfrac12\,\overrightarrow{AB}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [tussen $A$ en $B$, voorbij $B$, voorbij $A$]
+
 - id: b1-copl1
   soort: bundel
   niveau: 2
@@ -533,6 +1006,51 @@
       antwoord: |-
         $a = 5$
       nakijken: {getal: 5}
+
+- id: b1-kubuscoplanair
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Coplanaire vectoren
+  sectie: 3
+  tags: [coplanair, kubus, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=1.15,font=\scriptsize]
+        \draw[accent] (2,0,0) -- (2,2,0) -- (0,2,0) (2,0,0) -- (2,0,2) -- (0,0,2) -- (0,2,2) -- (2,2,2) -- (2,0,2) (2,2,0) -- (2,2,2) (0,2,0) -- (0,2,2);
+        \draw[accent,dashed] (0,0,0) -- (2,0,0) (0,0,0) -- (0,2,0) (0,0,0) -- (0,0,2);
+        \node[above left] at (0,0,0) {$A$}; \node[below] at (2,0,0) {$B$}; \node[below] at (2,2,0) {$C$}; \node[right] at (0,2,0) {$D$};
+        \node[above] at (0,0,2) {$E$}; \node[left] at (2,0,2) {$F$}; \node[below right] at (2,2,2) {$G$}; \node[above] at (0,2,2) {$H$};
+      \end{tikzpicture}
+  opgave: |-
+    $ABCD.EFGH$ is een kubus. Waar of niet waar: de drie vectoren zijn coplanair. Zoek een verband tussen de vectoren, zonder coördinaten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\overrightarrow{AB}$, $\overrightarrow{AD}$ en $\overrightarrow{AC}$
+      antwoord: |-
+        waar: $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}$
+      nakijken: {waar: true}
+    - opgave: |-
+        $\overrightarrow{AB}$, $\overrightarrow{AD}$ en $\overrightarrow{AG}$
+      antwoord: |-
+        niet waar: de pijlen van $\overrightarrow{AB}$ en $\overrightarrow{AD}$ liggen in het grondvlak, en $G$ ligt erboven
+      nakijken: {waar: false}
+    - opgave: |-
+        $\overrightarrow{AB}$, $\overrightarrow{HG}$ en $\overrightarrow{EC}$
+      antwoord: |-
+        waar: $\overrightarrow{AB} = \overrightarrow{HG}$, dus vanuit één punt teken je maar twee verschillende pijlen, en die liggen altijd in één vlak
+      nakijken: {waar: true}
+    - opgave: |-
+        $\overrightarrow{AF}$, $\overrightarrow{AH}$ en $\overrightarrow{BD}$
+      antwoord: |-
+        waar: $\overrightarrow{BD} = \overrightarrow{FH} = \overrightarrow{AH} - \overrightarrow{AF}$, ook al liggen de lijnstukken $[AF]$, $[AH]$ en $[BD]$ zelf niet in één vlak
+      nakijken: {waar: true}
+    - opgave: |-
+        $\overrightarrow{AC}$, $\overrightarrow{AF}$ en $\overrightarrow{AH}$
+      antwoord: |-
+        niet waar: $r\,\overrightarrow{AF} + s\,\overrightarrow{AH} = r\,\overrightarrow{AB} + s\,\overrightarrow{AD} + (r + s)\,\overrightarrow{AE}$. Voor $\overrightarrow{AC}$ moet $r = s = 1$, maar dan blijft er $2\,\overrightarrow{AE}$ over
+      nakijken: {waar: false}
 
 - id: b1-keuze
   soort: bundel
@@ -626,6 +1144,74 @@
             - |-
               een vlak
 
+- id: b1-altijdsoms
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Inzicht
+  sectie: 3
+  tags: [inzicht, altijd soms of nooit, collineair, coplanair, norm]
+  opgave: |-
+    $\vec u$, $\vec v$ en $\vec w$ zijn vectoren in de ruimte, en geen van de drie is de nulvector. Geldt de uitspraak altijd, soms (in sommige gevallen wel en in andere niet) of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Als $\vec u$ en $\vec v$ collineair zijn en dezelfde norm hebben, dan is $\vec u = \vec v$.
+      antwoord: |-
+        (B) soms: het kan ook $\vec u = -\vec v$ zijn
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dezelfde richting en dezelfde lengte volstaan niet: de zin kan tegengesteld zijn.
+    - opgave: |-
+        $\norm{-3\vec u} = -3\,\norm{\vec u}$
+      antwoord: |-
+        (C) nooit: een norm is niet negatief, en $\norm{\vec u} > 0$, dus het rechterlid is negatief
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De factor komt met zijn absolute waarde buiten: $\norm{-3\vec u} = 3\,\norm{\vec u}$.
+    - opgave: |-
+        Als $\vec u$ en $\vec v$ collineair zijn, dan zijn $\vec u$, $\vec v$ en $\vec w$ coplanair.
+      antwoord: |-
+        (A) altijd: vanuit één punt liggen de pijlen van $\vec u$ en $\vec v$ op één rechte, en door die rechte en de pijl van $\vec w$ gaat een vlak
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Teken de drie pijlen vanuit één punt: twee ervan liggen op dezelfde rechte. Door een rechte en één extra pijl past altijd een vlak.
+    - opgave: |-
+        Als $\vec u$, $\vec v$ en $\vec w$ coplanair zijn, dan zijn er twee van de drie collineair.
+      antwoord: |-
+        (B) soms: wel bij $\vec u$, $2\vec u$ en $\vec w$, niet bij $\vcr{1}{0}{0}$, $\vcr{0}{1}{0}$ en $\vcr{1}{1}{0}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In één vlak passen drie pijlen met drie verschillende richtingen.
+    - opgave: |-
+        Als $\vec u$ en $\vec v$ collineair zijn, en $\vec v$ en $\vec w$ ook, dan zijn $\vec u$ en $\vec w$ collineair.
+      antwoord: |-
+        (A) altijd: uit $\vec u = k\,\vec v$ en $\vec v = m\,\vec w$ volgt $\vec u = km\,\vec w$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+
 - id: b1-fout
   soort: bundel
   niveau: 2
@@ -658,6 +1244,67 @@
         Ook de derde coördinaat moet kloppen, en $5 \neq 2 \cdot 3$: niet collineair.
       nakijken: {waar: false}
 
+- id: b1-foutevlak
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 3
+  tags: [fout zoeken, coplanair, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.35}%
+      \begin{tabular}{|c|l|}\hline
+      stap 1 & $\overrightarrow{AB} = \vcr{1}{-1}{2}$, \ $\overrightarrow{AC} = \vcr{2}{1}{0}$ \\ \hline
+      stap 2 & $\overrightarrow{AD} = \vcr{1}{-4}{5}$ \\ \hline
+      stap 3 & $r + 2s = 1$ en $-r + s = -4$ \\ \hline
+      stap 4 & dus $r = 3$ en $s = -1$ \\ \hline
+      stap 5 & er zijn $r$ en $s$, dus $A$, $B$, \\
+             & $C$ en $D$ liggen in één vlak \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Liggen $A(2, 1, -1)$, $B(3, 0, 1)$, $C(4, 2, -1)$ en $D(3, -3, 4)$ in één vlak? Iemand zoekt $r$ en $s$ met $\overrightarrow{AD} = r\,\overrightarrow{AB} + s\,\overrightarrow{AC}$. De tabel toont de uitwerking.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap staat de eerste fout? Geef het nummer.
+      antwoord: |-
+        stap 5: de vergelijking van de derde coördinaat is niet gecontroleerd
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 klopt: $D - A = \vcr{3 - 2}{-3 - 1}{4 + 1}$.
+        - antwoord: 3
+          uitleg: |-
+            Die twee vergelijkingen kloppen: ze horen bij de eerste en de tweede coördinaat.
+        - antwoord: 4
+          uitleg: |-
+            Stap 4 klopt: $3 + 2 \cdot (-1) = 1$ en $-3 - 1 = -4$.
+    - opgave: |-
+        Bereken $3\,\overrightarrow{AB} - \overrightarrow{AC}$.
+      antwoord: |-
+        $\vcr{3}{-3}{6} - \vcr{2}{1}{0} = \vcr{1}{-4}{6}$, en dat is niet $\overrightarrow{AD}$
+      nakijken: {getallen: [1, -4, 6]}
+      fouten:
+        - antwoord: [1, -4, 5]
+          uitleg: |-
+            Dat is $\overrightarrow{AD}$. Reken de derde coördinaat na: $3 \cdot 2 - 0$.
+    - opgave: |-
+        Waar of niet waar: $A$, $B$, $C$ en $D$ liggen in één vlak.
+      antwoord: |-
+        niet waar: alleen $r = 3$ en $s = -1$ passen bij de eerste twee coördinaten, en dan is de derde $6$ en niet $5$
+      nakijken: {waar: false}
+    - opgave: |-
+        Je verandert alleen de $z$-coördinaat van $D$, zodat de vier punten wel in één vlak liggen. Welke $z$-coördinaat krijgt $D$?
+      antwoord: |-
+        $D = A + \vcr{1}{-4}{6} = (3, -3, 5)$, dus $z = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is de derde coördinaat van $\overrightarrow{AD}$. Tel er de $z$-coördinaat $-1$ van $A$ bij op.
+
 - id: b1-context
   soort: bundel
   niveau: 2
@@ -689,6 +1336,257 @@
       antwoord: |-
         $\sqrt{41} + 3 - \sqrt{50} \approx 2{,}33$~m
       nakijken: {eenheid: m, getal: 2.3321, tol: 0.01}
+
+- id: b1-sonar
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, afstand, vector]
+  opgave: |-
+    Een schip ligt stil in $O(0, 0, 0)$. Het wateroppervlak is het $xy$-vlak, de $z$-as wijst omhoog en de eenheid is $1$~m. Een onderzeeër is in $A(1000, -1000, -500)$. Hij vaart in rechte lijn, elke minuut over de vector $\vcr{-20}{60}{40}$. De sonar van het schip stuurt geluid uit, dat tegen de onderzeeër weerkaatst. Geluid gaat in zeewater ongeveer $1500$~m per seconde: reken daarmee.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel meter is het van het schip naar $A$?
+      antwoord: |-
+        $\sqrt{1000^2 + 1000^2 + 500^2} = 1500$~m
+      nakijken: {eenheid: m, getal: 1500}
+      fouten:
+        - antwoord: 2500
+          uitleg: |-
+            Je telde de drie coördinaten op, zonder minteken. Neem de wortel uit de som van de kwadraten.
+    - opgave: |-
+        Het schip stuurt een geluid uit als de onderzeeër in $A$ is. Hoeveel seconden later hoort het schip de echo? Verwaarloos hoever de onderzeeër in die tijd vaart.
+      antwoord: |-
+        heen en terug: $\frac{2 \cdot 1500}{1500} = 2$~s
+      nakijken: {eenheid: s, getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het geluid moet ook nog terug naar het schip.
+    - opgave: |-
+        Waar is de onderzeeër $10$ minuten na $A$?
+      antwoord: |-
+        $A + 10\,\vcr{-20}{60}{40} = (800, -400, -100)$
+      nakijken: {getallen: [800, -400, -100]}
+      fouten:
+        - antwoord: [980, -940, -460]
+          uitleg: |-
+            Dat is de plaats na één minuut. Vermenigvuldig de vector eerst met $10$.
+        - antwoord: [-200, 600, 400]
+          uitleg: |-
+            Dat is de verplaatsing in $10$ minuten. Tel ze op bij $A$.
+    - opgave: |-
+        Hoeveel minuten na $A$ bereikt de onderzeeër het wateroppervlak?
+      antwoord: |-
+        $-500 + 40t = 0$, dus $t = 12{,}5$ minuten
+      nakijken: {eenheid: minuten, getal: 12.5}
+    - opgave: |-
+        Hoe ver van het schip is dat? Rond af op $1$~m.
+      antwoord: |-
+        in $(750, -250, 0)$, op $\sqrt{750^2 + 250^2} \approx 791$~m
+      nakijken: {eenheid: m, getal: 790.57, tol: 1}
+      fouten:
+        - antwoord: 1000
+          uitleg: |-
+            Je telde $750$ en $250$ op. Gebruik de afstandsformule.
+
+- id: b1-ijzer
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, afstand, midden, kubus, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=1.15,font=\scriptsize]
+        \draw[lijngrijs,dashed] (0,0,0) -- (2,0,0) (0,0,0) -- (0,2,0) (0,0,0) -- (0,0,2);
+        \draw[->,lijngrijs] (2,0,0) -- (3,0,0) node[below left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,2,0) -- (0,2.7,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,2) -- (0,0,2.6) node[above,text=black] {$z$};
+        \draw[accent] (2,0,0) -- (2,2,0) -- (0,2,0) (2,0,0) -- (2,0,2) -- (0,0,2) -- (0,2,2) -- (2,2,2) -- (2,0,2) (2,2,0) -- (2,2,2) (0,2,0) -- (0,2,2);
+        \draw[grijs,dashed] (0,0,0) -- (2,2,2);
+        \foreach \p in {{0,0,0},{2,0,0},{0,2,0},{0,0,2},{2,2,0},{2,0,2},{0,2,2},{2,2,2}}{\fill[grijs] (\p) circle (2pt);}
+        \fill[accent] (1,1,1) circle (2.8pt) node[below right,text=black] {$M$};
+        \node[above left] at (0,0,0) {$O$};
+        \node[below] at (2,1,0) {$287$ pm};
+      \end{tikzpicture}
+  opgave: |-
+    In zuiver ijzer (bij kamertemperatuur) zitten de atomen in een rooster van kubussen: een atoom in elk hoekpunt, en een atoom in het middelpunt $M$ van elke kubus. Een ribbe is $287$~picometer (pm) lang. De eenheid is $1$~pm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de coördinaten van $M$.
+      antwoord: |-
+        $(143{,}5;\ 143{,}5;\ 143{,}5)$
+      nakijken: {getallen: [143.5, 143.5, 143.5]}
+    - opgave: |-
+        Hoe ver ligt $M$ van een hoekpunt van de kubus? Rond af op $1$~pm.
+      antwoord: |-
+        $\sqrt{3 \cdot 143{,}5^2} \approx 249$~pm
+      nakijken: {eenheid: pm, getal: 248.55, tol: 0.6}
+      fouten:
+        - antwoord: 497
+          uitleg: |-
+            Dat is de hele lichaamsdiagonaal. $M$ ligt in het midden ervan.
+        - antwoord: 203
+          uitleg: |-
+            Dat is de halve diagonaal van een zijvlak. $M$ ligt niet in een zijvlak: gebruik drie coördinaten.
+    - opgave: |-
+        Stel de atomen voor als even grote bollen. De bol in $M$ raakt de bollen in de hoekpunten. Hoe groot is de straal? Rond af op $1$~pm.
+      antwoord: |-
+        twee stralen vormen samen de afstand van $M$ tot een hoekpunt: $\frac{248{,}55}{2} \approx 124$~pm
+      nakijken: {eenheid: pm, getal: 124.27, tol: 0.6}
+      fouten:
+        - antwoord: 249
+          uitleg: |-
+            Dat is de afstand tussen de middelpunten van twee bollen die elkaar raken: twee keer de straal.
+        - antwoord: 143.5
+          uitleg: |-
+            Dat is een halve ribbe. De bollen raken elkaar langs de lichaamsdiagonaal, niet langs een ribbe.
+    - opgave: |-
+        Het rooster loopt in alle richtingen door. Hoeveel atomen liggen op precies $287$~pm van het atoom in $M$?
+      antwoord: |-
+        $6$: de atomen in de middelpunten van de zes kubussen die aan een zijvlak grenzen
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            De acht atomen in de hoekpunten liggen dichterbij, op ongeveer $249$~pm. Kijk naar de middelpunten van de kubussen ernaast.
+
+- id: b1-gewogen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [chasles, collineair, midden, bewijs in stappen]
+  opgave: |-
+    Gegeven zijn $A(6, 0, 3)$, $B(0, 3, 0)$ en $C(4, 0, 5)$. We zoeken het punt $P$ met \[\overrightarrow{PA} + 2\,\overrightarrow{PB} + 3\,\overrightarrow{PC} = \vec 0.\] Begin met het punt $D$ waarvoor $\overrightarrow{DA} + 2\,\overrightarrow{DB} = \vec 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het getal $k$ met $\overrightarrow{AD} = k\,\overrightarrow{AB}$. Geef een breuk of rond af op $0{,}01$.
+      antwoord: |-
+        $-\overrightarrow{AD} + 2(\overrightarrow{AB} - \overrightarrow{AD}) = \vec 0$, dus $3\,\overrightarrow{AD} = 2\,\overrightarrow{AB}$ en $k = \tfrac23$
+      nakijken: {getal: 0.66667, tol: 0.01}
+      fouten:
+        - antwoord: 0.33333
+          uitleg: |-
+            Uit $\overrightarrow{DA} = -2\,\overrightarrow{DB}$ volgt dat $D$ twee keer zo ver van $A$ ligt als van $B$, dus dichter bij $B$.
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is het midden: daar is $\overrightarrow{DA} + \overrightarrow{DB} = \vec 0$, zonder de factor $2$.
+        - antwoord: 2
+          uitleg: |-
+            Dan is $\overrightarrow{DA} = 2\,\overrightarrow{DB}$. Hier hebben $\overrightarrow{DA}$ en $\overrightarrow{DB}$ een tegengestelde zin.
+    - opgave: |-
+        Bereken $D$.
+      antwoord: |-
+        $D = A + \tfrac23\,\vcr{-6}{3}{-3} = (2, 2, 1)$
+      nakijken: {getallen: [2, 2, 1]}
+      fouten:
+        - antwoord: [4, 1, 2]
+          uitleg: |-
+            Dat is het punt met $k = \tfrac13$.
+    - opgave: |-
+        Voor elk punt $P$ is $\overrightarrow{PA} + 2\,\overrightarrow{PB} = m\,\overrightarrow{PD}$, met telkens hetzelfde getal $m$. Bepaal $m$ met de regel van Chasles, via $D$.
+      antwoord: |-
+        $\overrightarrow{PD} + \overrightarrow{DA} + 2(\overrightarrow{PD} + \overrightarrow{DB}) = 3\,\overrightarrow{PD} + (\overrightarrow{DA} + 2\,\overrightarrow{DB}) = 3\,\overrightarrow{PD}$, dus $m = 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Waar ligt $P$ op het lijnstuk $[CD]$?
+      antwoord: |-
+        (A) in het midden: $3\,\overrightarrow{PD} + 3\,\overrightarrow{PC} = \vec 0$, dus $\overrightarrow{PD} = -\overrightarrow{PC}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [in het midden, op een derde vanaf $C$, op een derde vanaf $D$, op een vierde vanaf $C$]
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat zou zo zijn bij $\overrightarrow{PD} + 3\,\overrightarrow{PC} = \vec 0$. Maar ook $\overrightarrow{PD}$ krijgt een factor $3$.
+    - opgave: |-
+        Bereken $P$.
+      antwoord: |-
+        $P = \bigl(\tfrac{4 + 2}{2}, \tfrac{0 + 2}{2}, \tfrac{5 + 1}{2}\bigr) = (3, 1, 3)$
+      nakijken: {getallen: [3, 1, 3]}
+
+- id: b1-viervlak
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [chasles, midden, viervlak, bewijs in stappen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.85,font=\scriptsize]
+        \draw[accent] (4,1,0) -- (3,6,0) -- (2,3,4.5) -- cycle;
+        \draw[accent,dashed] (0,3,0) -- (4,1,0) (0,3,0) -- (3,6,0) (0,3,0) -- (2,3,4.5);
+        \draw[grijs,thick] (3.5,3.5,0) -- (1,3,2.25);
+        \fill[accent] (3.5,3.5,0) circle (1.4pt) node[below,text=black] {$P$};
+        \fill[accent] (1,3,2.25) circle (1.4pt) node[right,text=black] {$Q$};
+        \fill[accent] (2.25,3.25,1.125) circle (1.4pt) node[left,text=black] {$M$};
+        \node[below left] at (4,1,0) {$A$}; \node[below right] at (3,6,0) {$B$}; \node[above right] at (0,3,0) {$C$}; \node[above] at (2,3,4.5) {$D$};
+      \end{tikzpicture}
+  opgave: |-
+    $ABCD$ is een viervlak. Noem $\vec u = \overrightarrow{AB}$, $\vec v = \overrightarrow{AC}$ en $\vec w = \overrightarrow{AD}$. $P$ is het midden van $[AB]$, $Q$ het midden van $[CD]$ en $M$ het midden van $[PQ]$. Schrijf in a, b en c de vector als $r\,\vec u + s\,\vec v + t\,\vec w$, en geef $r$, $s$ en $t$, in die volgorde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\overrightarrow{AQ}$
+      antwoord: |-
+        $\overrightarrow{AC} + \tfrac12\,\overrightarrow{CD} = \vec v + \tfrac12(\vec w - \vec v)$, dus $r = 0$, $s = \tfrac12$, $t = \tfrac12$
+      nakijken: {getallen: [0, 0.5, 0.5]}
+      fouten:
+        - antwoord: [0, -0.5, 0.5]
+          uitleg: |-
+            Dat is $\overrightarrow{CQ} = \tfrac12\,\overrightarrow{CD}$. Vertrek in $A$: tel er $\overrightarrow{AC}$ bij op.
+        - antwoord: [0, 1, 1]
+          uitleg: |-
+            $\vec v + \vec w$ is de hele diagonaal van het parallellogram met zijden $[AC]$ en $[AD]$. $Q$ ligt halverwege.
+    - opgave: |-
+        $\overrightarrow{PQ}$
+      antwoord: |-
+        $\overrightarrow{AQ} - \overrightarrow{AP}$, dus $r = -\tfrac12$, $s = \tfrac12$, $t = \tfrac12$
+      nakijken: {getallen: [-0.5, 0.5, 0.5]}
+      fouten:
+        - antwoord: [0.5, 0.5, 0.5]
+          uitleg: |-
+            Dat is $\overrightarrow{AP} + \overrightarrow{AQ}$. Van $P$ naar $Q$ ga je eerst terug naar $A$: $-\overrightarrow{AP} + \overrightarrow{AQ}$.
+    - opgave: |-
+        $\overrightarrow{AM}$
+      antwoord: |-
+        $\overrightarrow{AP} + \tfrac12\,\overrightarrow{PQ} = \tfrac12\vec u - \tfrac14\vec u + \tfrac14\vec v + \tfrac14\vec w$, dus $r = s = t = \tfrac14$
+      nakijken: {getallen: [0.25, 0.25, 0.25]}
+      fouten:
+        - antwoord: [-0.25, 0.25, 0.25]
+          uitleg: |-
+            Dat is $\overrightarrow{PM} = \tfrac12\,\overrightarrow{PQ}$. Tel er $\overrightarrow{AP}$ bij op.
+    - opgave: |-
+        $R$ is het midden van $[AC]$, $S$ het midden van $[BD]$ en $N$ het midden van $[RS]$. Wat weet je over $N$?
+      antwoord: |-
+        (B) $N$ valt altijd samen met $M$: $\overrightarrow{AN} = \tfrac12\bigl(\tfrac12\vec v + \tfrac12(\vec u + \vec w)\bigr) = \tfrac14(\vec u + \vec v + \vec w) = \overrightarrow{AM}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - $N$ valt alleen samen met $M$ als alle ribben even lang zijn
+            - $N$ valt altijd samen met $M$
+            - $N$ valt nooit samen met $M$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Schrijf $\overrightarrow{AN}$ met $\vec u$, $\vec v$ en $\vec w$: in die berekening heb je de lengtes van de ribben niet nodig.
+    - opgave: |-
+        Waar of niet waar: ook als $A$, $B$, $C$ en $D$ de hoekpunten van een vierhoek in één vlak zijn, is het midden van $[PQ]$ het midden van $[RS]$.
+      antwoord: |-
+        waar: de berekening gebruikt nergens dat $\vec u$, $\vec v$ en $\vec w$ niet coplanair zijn
+      nakijken: {waar: true}
 
 - id: b1-denk
   soort: bundel
