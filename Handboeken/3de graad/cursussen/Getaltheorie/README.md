@@ -29,20 +29,22 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 275 van de 286 deelvragen hebben `nakijken` (een getal, een paar of rij getallen, waar of niet waar, meerkeuze). Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 517 van de 551 deelvragen hebben `nakijken` (een getal, een paar of rij getallen, waar of niet waar, meerkeuze). Open blijven de bewijzen en enkele vragen om uitleg. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
-| `01-deelbaarheid.yaml` | 72 | 34/34/4 | 11 |
-| `02-priemgetallen.yaml` | 60 | 31/25/4 | 9 |
-| `03-modulorekenen.yaml` | 63 | 32/27/4 | 10 |
-| `04-fermat-wilson-rsa.yaml` | 61 | 28/29/4 | 9 |
+| `01-deelbaarheid.yaml` | 138 | 56/65/17 | 13 |
+| `02-priemgetallen.yaml` | 125 | 54/55/16 | 12 |
+| `03-modulorekenen.yaml` | 132 | 55/59/18 | 10 |
+| `04-fermat-wilson-rsa.yaml` | 126 | 50/59/17 | 13 |
 | `gemengd.yaml` | 30 | 12/15/3 | 5 |
-| **Totaal** | **286** | **137/130/19** | |
+| **Totaal** | **551** | **227/253/71** | |
 
 - **Soorten:** delers en eigenschappen (waar of niet waar), deling met rest (ook negatief, met de negatieve rest als klassieke fout in `fouten`), ggd met Euclides, Bachet-Bézout (de oplossing met de kleinste $x > 0$, zodat ze online na te kijken is), oplosbaarheid, natuurlijke oplossingen tellen, diophantische vergelijkingen in context, priemtest, ontbinden, aantal delers, ggd en kgv, rekenen met congruenties, kenmerken van deelbaarheid, omgekeerde, lineaire congruenties, de Chinese reststelling (ook in context), laatste cijfers, Fermat, Wilson, snel machtsverheffen, Euler voor $n = pq$, RSA (sleutels, versleutelen, ontcijferen), de Fermattest (met $341$ en $561$), welk middel je kiest, klassieke fouten en denkopgaven.
+- **Extra oefeningen (29 dec 2026):** 15 per hoofdstuk (60 in totaal, 265 deelvragen), voor de oefeningendatabank; de cijfers hierboven tellen ze mee. Ze brengen figuren en tabellen (de zeef, een ontbindingsboom, een rooster van delers, een klok modulo $n$, tafels, een grafiek van $(x - 1)!$ modulo $x$), vragen in de andere richting (een getal uit zijn delers, een onbekende modulus, $p$ en $q$ uit $n$ en $m$), altijd/soms/nooit, genoeg informatie of niet, een foute regel in een uitwerking of bewijs, meer bewijzen en 106 `fouten` met een uitleg. Nieuwe contexten: hoofdstuk 1 een balans met gewichten en ledbalken; hoofdstuk 2 beelden per seconde op een scherm; hoofdstuk 3 een pion op een klok, de negenproef, een museumbewaker, het controlecijfer van een luchtvracht, toevalsgetallen in een computerspel, een geheimschrift met een lineaire formule, twee bellen; hoofdstuk 4 letters versleuteld met RSA en ondertekende software-updates. Ze zijn apart nagerekend.
+- **Lengte:** met de extra oefeningen heeft elk hoofdstuk meer deelvragen (125 tot 138) dan de richtlijn van 60 tot 100, en 13 % is niveau 3.
 - **Nagerekend met een script** (scratchpad, niet in de repo, met SymPy voor priemen en ontbindingen): elk getal in de opgaven en de antwoorden; de contexten hebben gecontroleerd precies één oplossing.
-- **Overlap met het boek:** gecontroleerd; geen enkele opgave of stelsel komt uit het boek of de oefeningen.
+- **Overlap met het boek:** de eerste versie heeft toch enkele opgaven die ook in het boek staan (gevonden op 29 dec 2026, nog te vervangen): `b1-dioph` a, `b1-denk` b en c, `b2-denk` a, enkele getallen in `b2-ontbind`, `b2-delers` en `b2-ggdkgv`, `b3-laatste` a, `b3-denk` b, `b3-inv` e en g, `b4-sleutel` a en b, `b4-rsa` a en b, `b4-denk` c. De extra oefeningen zijn met het boek vergeleken.
 
 ## Na te kijken
 
