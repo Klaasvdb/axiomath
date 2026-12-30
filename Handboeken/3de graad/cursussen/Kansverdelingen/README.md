@@ -29,18 +29,18 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 202 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`, alleen voor pakket 4 (de enige gebruiker; de bron heeft geen `\alleenvoor` of `pakketten:`). Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 263 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`, alleen voor pakket 4 (de enige gebruiker; de bron heeft geen `\alleenvoor` of `pakketten:`). Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 312 van de 853 deelvragen hebben `nakijken` (een getal of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Een afgerond antwoord (`\approx 0{,}237`) krijgt een tolerantie: goed tot op één decimaal minder dan in het boek. Zonder `nakijken` blijven de besluiten van een toets, de intervallen, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort; 573 van de 1124 deelvragen hebben `nakijken` (een getal of waar of niet waar, en bij de extra oefeningen ook meerkeuze, een rij getallen of een formule). 312 daarvan zijn van de eerste versie: met een script uit het antwoord van het boek gehaald en nagelezen. Een afgerond antwoord (`\approx 0{,}237`) krijgt een tolerantie: goed tot op één decimaal minder dan in het boek. Zonder `nakijken` blijven, in de eerste versie, de besluiten van een toets en de intervallen, en overal de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
-| `01-wachten-en-trekken.yaml` | 223 | 99/102/22 | 15 |
-| `02-poissonverdeling.yaml` | 182 | 81/82/19 | 15 |
-| `03-t-verdeling.yaml` | 181 | 82/81/18 | 14 |
-| `04-chi-kwadraatverdeling.yaml` | 181 | 82/81/18 | 12 |
+| `01-wachten-en-trekken.yaml` | 287 | 120/133/34 | 17 |
+| `02-poissonverdeling.yaml` | 248 | 104/113/31 | 15 |
+| `03-t-verdeling.yaml` | 246 | 103/111/32 | 14 |
+| `04-chi-kwadraatverdeling.yaml` | 257 | 111/115/31 | 14 |
 | `gemengd.yaml` | 86 | 40/37/9 | 9 |
-| **Totaal** | **853** | 384/383/86 (45/45/10 %) | |
+| **Totaal** | **1124** | 478/509/137 (43/45/12 %) | |
 
 De getallen zijn deelvragen (een drill met `meng:` telt per deelvraag).
 
@@ -51,6 +51,7 @@ Keuzes:
 - **Drill met `meng:`** (kansen, verwachting, t, interval, toets, $X^2$, kritieke waarden, p-waarden), zodat de versie *door elkaar* verdelingen naast elkaar zet; Gemengd begint met "Door elkaar" en "Welke verdeling?" / "Welke toets?".
 - **Naast de drill**: welke verdeling past (ook: geen), het probleem van de punten, de Poissonbenadering, capaciteit plannen, past het model?, foutenmarge en steekproefgrootte, gepaarde waarnemingen, interval en toets, samennemen en geschatte parameters, kruistabellen, waar of niet waar, zoek de fout, en bewijzen en denkopgaven op niveau 3 (onder meer $P(X \text{ even})$ bij Geo en Poisson, $\E(X) = \sum P(X > k)$, de afgeleide van $P(X \leqslant 1)$ naar $\lambda$, het uitdunnen van een Poissonproces, $t$ bij een andere eenheid, de eenzijdige toets en een eenzijdige grens, $X^2 = \sum \frac{O_i^2}{E_i} - n$ en de grootste $X^2$ bij een dobbelsteen).
 - **Contexten met realistische gegevens**, onder meer avocado's, een spits die strafschoppen neemt, Keno, spam, dode pixels, een visser, een pizzeria, een webserver, oortjes, CO₂ in een klas, een weegschaal, oor- en voorhoofdthermometers, snoepjes, een verkiezing, verjaardagen per seizoen, klaprozen, een bakker, fietshelmen, een lift en lampjes in dozen. In Gemengd komen de vier hoofdstukken samen: het wachten op een nacht zonder oproep of een uur met een gebeurtenis in een Poissonproces als geometrische verdeling, en een Poisson-, geometrisch en hypergeometrisch model getoetst met $\chi^2$.
+- **Extra oefeningen (29 en 30 dec 2026):** 15 of 16 per hoofdstuk, samen 61 oefeningen met 271 deelvragen, waarvan 261 met `nakijken`, voor de databank. Ze voegen toe wat ontbrak: meerkeuze, figuren en tabellen om af te lezen, het scherm van het rekentoestel, de juiste invoer kiezen, een model naast gegevens leggen, terugrekenen, een toets of een besluit kiezen, significant tegenover een verschil dat ertoe doet, een verborgen variabele, *altijd, soms of nooit*, bewijzen op niveau 3, en uitleg bij een fout antwoord (449 `fouten`). Contexten, met verzonnen gegevens, onder meer: pannenkoeken keren, kattenluiken, figuurtjes in hars en een weerballon (hoofdstuk 1), haaientanden, een draaibrug, een museumcafé en pannes bij buslijnen (Poisson), kokkelschelpen, wandklokken, knijpkracht en een pottenbakkersoven (t-verdeling), en hommels, treinrijtuigen, kubb, zwerfvuil en minigolf (chi-kwadraat). Ze zijn apart nagerekend; de aantallen onder *Nagerekend* gaan over de eerste versie. Elk hoofdstuk is nu veel langer dan de richtlijn van 60 tot 100 deelvragen (246 tot 287): of alles in de PDF van de bundel komt of een deel alleen online, beslist het team nog.
 
 **Eigen werk.** Geen opgave is dezelfde als een opgave of voorbeeld uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de oefenbundels van de andere cursussen: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, de hoofdstukken en de bundels van alle cursussen (ook de nog niet gecommitte). Vervangen: onder meer een doos eieren (`h1-t7`), een kraslot dat al 12 weken niets geeft (`h1-geheugen`) en het bordspel uit de tekst van hoofdstuk 1, opgaven bij *Welke verdeling?* uit `h1-kies`, `h1-o2` en Kansrekenen, $\bigl(1 - \frac{2}{3n}\bigr)^n$ (`h2-limiet`), het bewijs van `h2-o14`, uitspraken uit `h2-o7`, `h3-o5`, Statistiek en Kernvaardigheden, $P(T > 2)$ uit een voorbeeld, `h3-interval-toets` en de stellingen van hoofdstuk 3 over $\sum(x_i - a)^2$ en interval en toets, de weekdagen van `h4-o9`, `h4-o16`, de formule voor een 2×2-tabel (`h4-o20`) en $X^2 = z^2$ uit de tekst van hoofdstuk 4. Wat blijft, zijn algemene zinnen en formules als "Formuleer $H_0$ en $H_1$", $X \sim \Poi(\lambda)$ of $\frac{(O - E)^2}{E}$.
 
