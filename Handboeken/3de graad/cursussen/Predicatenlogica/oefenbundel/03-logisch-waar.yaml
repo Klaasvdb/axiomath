@@ -98,6 +98,138 @@
         ja: $(p \dan q) \of (q \dan p)$
       nakijken: {waar: true}
 
+- id: b3-figuren
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Logisch waar of niet
+  sectie: 1
+  tags: [tegenvoorbeeld, pijlenfiguur, logisch waar]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=1.0]
+        \node[font=\bfseries,text=accent] at (-.75,.55) {1};
+        \node[elt] (a) at (.55,0) {$a$};
+        \begin{scope}[xshift=2.9cm]
+          \node[font=\bfseries,text=accent] at (-.75,.55) {2};
+          \node[elt] (a) at (0,0) {$a$}; \node[elt] (b) at (1.2,0) {$b$};
+          \draw[pijl] (a) to[bend left=25] (b); \draw[pijl] (b) to[bend left=25] (a);
+        \end{scope}
+        \begin{scope}[yshift=-2.4cm]
+          \node[font=\bfseries,text=accent] at (-.75,.95) {3};
+          \node[elt] (a) at (0,0) {$a$}; \node[elt] (b) at (1.2,0) {$b$}; \node[elt] (c) at (.6,1.0) {$c$};
+          \draw[pijl] (a) -- (b); \draw[pijl] (b) -- (c); \draw[pijl] (c) -- (a);
+        \end{scope}
+        \begin{scope}[xshift=2.9cm,yshift=-2.4cm]
+          \node[font=\bfseries,text=accent] at (-.75,.95) {4};
+          \node[elt] (a) at (0,0) {$a$}; \node[elt] (b) at (1.2,0) {$b$};
+          \draw[pijl] (a) to[lus] (a); \draw[pijl] (b) to[lus] (b);
+        \end{scope}
+        \begin{scope}[yshift=-4.3cm]
+          \node[font=\bfseries,text=accent] at (-.75,.95) {5};
+          \node[elt] (a) at (0,0) {$a$}; \node[elt] (b) at (1.2,0) {$b$};
+          \draw[pijl] (a) -- (b); \draw[pijl] (b) to[lus] (b);
+        \end{scope}
+        \begin{scope}[xshift=2.9cm,yshift=-4.3cm]
+          \node[font=\bfseries,text=accent] at (-.75,.95) {6};
+          \node[elt] (a) at (0,0) {$a$}; \node[elt] (b) at (1.2,0) {$b$};
+          \draw[pijl] (a) to[lus] (a); \draw[pijl] (a) -- (b);
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De figuren tonen zes interpretaties van $R$. In figuur~1 heeft het universum één element, en er is geen pijl. Een figuur waarin de formule vals is, is een tegenvoorbeeld: dan is de formule niet logisch waar. In welke figuren is de formule vals? Geef alle nummers.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, R(x, x) \dan \forall x\, R(x, x)$
+      antwoord: |-
+        $5$ en $6$: daar heeft één element een lus en het andere niet
+      nakijken: {getallen: [5, 6], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 2, 3, 5, 6]
+          uitleg: |-
+            In 1, 2 en 3 is er geen enkele lus. Dan is het eerste deel vals, en is de implicatie waar.
+    - opgave: |-
+        $\forall y\, \exists x\, R(x, y) \dan \forall x\, \exists y\, R(x, y)$
+      antwoord: |-
+        $6$: in $a$ en in $b$ komt een pijl aan, maar uit $b$ vertrekt er geen
+      nakijken: {getallen: [6], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 6]
+          uitleg: |-
+            In figuur 1 komt in $a$ geen pijl aan. Dan is het eerste deel vals, en is de implicatie waar.
+    - opgave: |-
+        $\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr) \dan \exists x\, R(x, x)$
+      antwoord: |-
+        $1$ en $2$: elke pijl gaat terug, maar er is geen lus. In figuur 1 is er geen pijl, en dan is het eerste deel zeker waar
+      nakijken: {getallen: [1, 2], volgorde: vrij}
+      fouten:
+        - antwoord: [2]
+          uitleg: |-
+            In figuur 1 is er geen pijl die niet terug gaat. Is het eerste deel daar waar of vals?
+        - antwoord: [1, 2, 3]
+          uitleg: |-
+            In figuur 3 is er ook geen lus, maar daar gaan de pijlen niet terug: het eerste deel is vals, dus de implicatie is waar.
+    - opgave: |-
+        De formule \ $\exists x\, \exists y\, R(x, y) \dan \exists x\, R(x, x) \of \forall x\, \exists y\, R(x, y)$ \ is in geen enkele figuur vals. Waar of niet waar: ze is logisch waar.
+      antwoord: |-
+        niet waar: in $U = \{a, b\}$ met alleen $a \to b$ is er een pijl, maar geen lus, en uit $b$ vertrekt niets. Zes interpretaties waarin een formule waar is, bewijzen niets
+      nakijken: {waar: false}
+
+- id: b3-universum
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Logisch waar of niet
+  sectie: 1
+  tags: [logisch waar, gelijkheid, inzicht]
+  opgave: |-
+    Geen van deze formules is logisch waar, maar het aantal elementen van het universum speelt een rol. Voor welke $n$ uit $\{1, 2, 3, 4\}$ is de formule waar in \textit{elke} interpretatie waarvan het universum precies $n$ elementen heeft? Geef ze allemaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\forall x\, (x = c \of x = d)$
+      antwoord: |-
+        $1$: met twee elementen of meer kunnen $c$ en $d$ hetzelfde element voorstellen, en dan is er nog een ander
+      nakijken: {getallen: [1], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            Twee constanten mogen hetzelfde element voorstellen. Dan blijft er bij twee elementen één over.
+        - antwoord: [2]
+          uitleg: |-
+            Ook met één element is de formule waar. En twee constanten mogen hetzelfde element voorstellen.
+    - opgave: |-
+        $P(c) \en \niet P(d) \dan \forall x\, (x = c \of x = d)$
+      antwoord: |-
+        $1$ en $2$: is het eerste deel waar, dan zijn $c$ en $d$ verschillend, en met twee elementen zijn dat ze allemaal. Met één element is $c$ gelijk aan $d$, en is het eerste deel altijd vals
+      nakijken: {getallen: [1, 2], volgorde: vrij}
+      fouten:
+        - antwoord: [2]
+          uitleg: |-
+            Met één element is $P(c) \en \niet P(d)$ altijd vals. Is een implicatie met een vals eerste deel waar of vals?
+        - antwoord: [1]
+          uitleg: |-
+            Is $P(c) \en \niet P(d)$ waar, dan kunnen $c$ en $d$ niet hetzelfde element zijn. Bekijk $n = 2$ opnieuw.
+    - opgave: |-
+        $\exists x\, \exists y\, \Bigl(x \neq y \en \bigl(P(x) \asa P(y)\bigr)\Bigr)$
+      antwoord: |-
+        $3$ en $4$: van drie elementen zijn er altijd twee die allebei $P$ hebben, of allebei niet. Met twee elementen kan het ene $P$ hebben en het andere niet
+      nakijken: {getallen: [3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [2, 3, 4]
+          uitleg: |-
+            Met twee elementen kan het ene $P$ hebben en het andere niet. Dan is de formule vals.
+    - opgave: |-
+        $\forall x\, \bigl(f(f(x)) = x\bigr) \dan \exists x\, \bigl(f(x) = x\bigr)$, met $f$ een functie
+      antwoord: |-
+        $1$ en $3$: is het eerste deel waar en is $f(x)$ nooit $x$, dan vormen $x$ en $f(x)$ telkens een paar, en dat gaat alleen op bij een even aantal elementen
+      nakijken: {getallen: [1, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            Bekijk $n = 3$: verwissel met $f$ twee elementen. Waar gaat het derde naartoe, als $f(f(x)) = x$ moet zijn?
+
 - id: b3-gelijkwaardig
   soort: bundel
   niveau: 1
@@ -129,6 +261,72 @@
       antwoord: |-
         ja: negatiestelling, De Morgan en $\niet(p \en \niet q) \asa (p \dan q)$
       nakijken: {waar: true}
+
+- id: b3-waterstalen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Logisch gelijkwaardig
+  sectie: 1
+  tags: [logisch gelijkwaardig, context, tabel]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{|c|c|c|c|c|}\hline
+      \rowcolor{accent!14} & \multicolumn{2}{c|}{met} & \multicolumn{2}{c|}{zonder} \\ \hline
+      \rowcolor{accent!14} test & pos. & neg. & pos. & neg. \\ \hline
+      1 & 20 & 0 & 5 & 75 \\ \hline
+      2 & 17 & 3 & 0 & 80 \\ \hline
+      3 & 20 & 0 & 0 & 80 \\ \hline
+      4 & 12 & 8 & 6 & 74 \\ \hline
+      5 & 0 & 0 & 4 & 96 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een labo probeert vijf snelle tests uit om een bacterie in water te vinden, elke test op 100 stalen. De tabel toont hoeveel stalen met en zonder de bacterie positief of negatief testen. Elke test is een interpretatie: het universum zijn de 100 stalen, met $B(x)$: \textit{staal $x$ bevat de bacterie} en $T(x)$: \textit{de test is positief voor staal $x$}. Bekijk twee zinnen. Zin I: \textit{elk staal met de bacterie test positief.} Zin II: \textit{elk staal dat positief test, bevat de bacterie.}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij welke tests is zin I waar? Geef alle nummers.
+      antwoord: |-
+        $1$, $3$ en $5$: $\forall x\, \bigl(B(x) \dan T(x)\bigr)$ is vals zodra één staal met de bacterie negatief test. Bij test 5 bevat geen enkel staal de bacterie, dus is de zin waar
+      nakijken: {getallen: [1, 3, 5], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 3]
+          uitleg: |-
+            Bij test 5 is er geen staal met de bacterie. Kan er dan een tegenvoorbeeld voor zin I zijn?
+        - antwoord: [2, 3]
+          uitleg: |-
+            Dat zijn de tests waarbij zin II waar is.
+    - opgave: |-
+        Bij welke tests hebben zin I en zin II dezelfde waarheidswaarde? Geef alle nummers.
+      antwoord: |-
+        $3$ en $4$: bij test 3 zijn beide waar, bij test 4 beide vals. Zin II is alleen waar bij 2 en 3
+      nakijken: {getallen: [3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [3]
+          uitleg: |-
+            Bij test 3 zijn ze allebei waar. Twee zinnen die allebei vals zijn, hebben ook dezelfde waarheidswaarde.
+    - opgave: |-
+        Waar of niet waar: zin I en zin II zijn logisch gelijkwaardig.
+      antwoord: |-
+        niet waar: bij test 1 is zin I waar en zin II vals. Dat ze bij test 3 allebei waar zijn, is niet genoeg
+      nakijken: {waar: false}
+    - opgave: |-
+        Welke zin is logisch gelijkwaardig met zin I?
+      antwoord: |-
+        (C) Elk staal dat negatief test, is zonder de bacterie: dat is de contrapositie. A en D zeggen hetzelfde als zin II, en B is bij test 5 vals terwijl zin I er waar is
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              Elk staal zonder de bacterie test negatief.
+            - |-
+              Er is een staal met de bacterie dat positief test.
+            - |-
+              Elk staal dat negatief test, is zonder de bacterie.
+            - |-
+              Geen enkel staal zonder de bacterie test positief.
 
 - id: b3-gelijkwaardig-2
   soort: bundel
@@ -212,6 +410,123 @@
         Niet elke deelnemer haalde de finish. Dus er is een deelnemer die de finish niet haalde.
       antwoord: |-
         geldig: de negatiestelling en $\niet(p \dan q) \asa p \en \niet q$
+      nakijken: {waar: true}
+
+- id: b3-premisse
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Geldige redeneringen
+  sectie: 1
+  tags: [logisch gevolg, redenering, context, meerkeuze]
+  opgave: |-
+    Een veilinghuis biedt stukken aan. Het universum zijn die stukken. Aan elke redenering ontbreekt één premisse. Met welke premisse erbij is ze geldig?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Elk antiek stuk heeft een certificaat. \ldots{} Dus geen enkel antiek stuk werd verkocht.
+      antwoord: |-
+        (B) Geen enkel stuk met een certificaat werd verkocht: is $x$ antiek, dan heeft $x$ een certificaat, en dan werd $x$ niet verkocht. Bij A, C en D kan een antiek stuk met een certificaat wel verkocht zijn
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Elk verkocht stuk heeft een certificaat.
+            - |-
+              Geen enkel stuk met een certificaat werd verkocht.
+            - |-
+              Niet elk stuk met een certificaat werd verkocht.
+            - |-
+              Elk stuk zonder certificaat werd verkocht.
+    - opgave: |-
+        Minstens één antiek stuk werd verkocht. \ldots{} Dus minstens één verkocht stuk heeft een certificaat.
+      antwoord: |-
+        (D) Elk antiek stuk heeft een certificaat: het antieke stuk dat verkocht werd, heeft er dan een. Bij A en B kan net dat stuk er geen hebben, en C zegt alleen wat geldt voor stukken met een certificaat
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              Minstens één antiek stuk heeft een certificaat.
+            - |-
+              Elk verkocht stuk is antiek.
+            - |-
+              Elk stuk met een certificaat is antiek.
+            - |-
+              Elk antiek stuk heeft een certificaat.
+    - opgave: |-
+        Elk verkocht stuk heeft een certificaat. \ldots{} Dus niet elk stuk werd verkocht.
+      antwoord: |-
+        (A) Minstens één stuk heeft geen certificaat: met de contrapositie werd dat stuk niet verkocht. Bij B, C en D kan elk stuk verkocht zijn en een certificaat hebben
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Minstens één stuk heeft geen certificaat.
+            - |-
+              Elk stuk met een certificaat werd verkocht.
+            - |-
+              Elk antiek stuk heeft een certificaat.
+            - |-
+              Minstens één stuk met een certificaat is antiek.
+    - opgave: |-
+        Elk antiek stuk werd verkocht. \ldots{} Dus minstens één verkocht stuk heeft een certificaat.
+      antwoord: |-
+        (C) Minstens één antiek stuk heeft een certificaat: dat stuk werd verkocht. Bij A is er misschien geen enkel antiek stuk, en dan zijn beide premissen waar zonder dat er iets met een certificaat verkocht werd
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              Elk antiek stuk heeft een certificaat.
+            - |-
+              Minstens één stuk heeft een certificaat.
+            - |-
+              Minstens één antiek stuk heeft een certificaat.
+            - |-
+              Minstens één stuk is antiek.
+
+- id: b3-partituur
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Geldige redeneringen
+  sectie: 1
+  tags: [logisch gevolg, redenering, context, inzicht]
+  opgave: |-
+    In een verhaal verdwijnt 's nachts een partituur uit het archief van een theater. Het universum zijn de mensen die toen in het gebouw waren. De inspecteur weet vier dingen zeker. (1)~Iedereen die in het archief kwam, had een sleutel. (2)~Niet iedereen met een sleutel kwam in het archief. (3)~Minstens één persoon die in het archief kwam, droeg handschoenen. (4)~Niemand die handschoenen droeg, had een zaklamp.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar of niet waar: uit (1) tot (4) volgt dat minstens één persoon met een sleutel geen zaklamp had.
+      antwoord: |-
+        waar: de persoon uit (3) kwam in het archief, had dus een sleutel, en had door (4) geen zaklamp
+      nakijken: {waar: true}
+    - opgave: |-
+        Waar of niet waar: uit (1) tot (4) volgt dat niemand die in het archief kwam, een zaklamp had.
+      antwoord: |-
+        niet waar: naast de persoon uit (3) kan er nog iemand in het archief geweest zijn, met een sleutel en een zaklamp maar zonder handschoenen
+      nakijken: {waar: false}
+    - opgave: |-
+        Waar of niet waar: uit (1) tot (4) volgt dat minstens één persoon met een sleutel geen handschoenen droeg.
+      antwoord: |-
+        niet waar: de persoon uit (2), met een sleutel maar niet in het archief, kan ook handschoenen gedragen hebben
+      nakijken: {waar: false}
+    - opgave: |-
+        Hoeveel mensen waren er volgens (1) tot (4) minstens in het gebouw?
+      antwoord: |-
+        $2$: de persoon uit (3) kwam in het archief, de persoon met een sleutel uit (2) niet, dus zij zijn verschillend. Met die twee kunnen alle vier de zinnen waar zijn
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Zin (2) gaat over iemand die niet in het archief kwam, zin (3) over iemand die er wel kwam. Kan dat dezelfde persoon zijn?
+    - opgave: |-
+        De inspecteur ontdekt een vijfde feit: er waren precies twee mensen in het gebouw. Waar of niet waar: uit de vijf feiten samen volgt dat niemand die in het archief kwam, een zaklamp had.
+      antwoord: |-
+        waar: van de twee kwam er één niet in het archief (2). De andere is dus de persoon uit (3), en die had geen zaklamp. Het besluit uit b volgt nu wel
       nakijken: {waar: true}
 
 - id: b3-negatie
@@ -393,6 +708,220 @@
               Iemand van de ploeg miste geen strafschop.
             - |-
               Niemand van de ploeg scoorde een strafschop.
+
+- id: b3-regels
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren ontkennen
+  sectie: 2
+  tags: [ontkennen, negatiestellingen, tautologie]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.35}%
+      \begin{tabular}{|c|l|}\hline
+      \rowcolor{accent!14} nr. & regel \\ \hline
+      1 & $\niet\forall x\, \varphi \ \asa \ \exists x\, \niet\varphi$ \\ \hline
+      2 & $\niet\exists x\, \varphi \ \asa \ \forall x\, \niet\varphi$ \\ \hline
+      3 & $\niet(p \en q) \ \asa \ \niet p \of \niet q$ \\ \hline
+      4 & $\niet(p \of q) \ \asa \ \niet p \en \niet q$ \\ \hline
+      5 & $\niet(p \dan q) \ \asa \ p \en \niet q$ \\ \hline
+      6 & $\niet p \of q \ \asa \ (p \dan q)$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Elke stap van een herleiding gebruikt één regel uit de tabel. Regel 1 en 2 gelden ook voor de andere variabelen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke regel gebruikt elke stap? Geef de vier nummers in volgorde.
+        \[\begin{aligned}
+        & \niet\exists x\, \bigl(P(x) \en \forall y\, R(x, y)\bigr) \\
+        \text{stap 1:} \quad & \forall x\, \niet\bigl(P(x) \en \forall y\, R(x, y)\bigr) \\
+        \text{stap 2:} \quad & \forall x\, \bigl(\niet P(x) \of \niet\forall y\, R(x, y)\bigr) \\
+        \text{stap 3:} \quad & \forall x\, \bigl(\niet P(x) \of \exists y\, \niet R(x, y)\bigr) \\
+        \text{stap 4:} \quad & \forall x\, \bigl(P(x) \dan \exists y\, \niet R(x, y)\bigr)
+        \end{aligned}\]
+      antwoord: |-
+        $2$, $3$, $1$, $6$: van buiten naar binnen, eerst $\exists x$, dan De Morgan, dan $\forall y$, en op het einde een implicatie
+      nakijken: {getallen: [2, 3, 1, 6]}
+      fouten:
+        - antwoord: [1, 3, 2, 6]
+          uitleg: |-
+            Kijk naar de kwantor die achter $\niet$ staat vóór de stap. In stap 1 is dat $\exists x$, in stap 3 $\forall y$.
+        - antwoord: [2, 4, 1, 6]
+          uitleg: |-
+            In stap 2 staat $\niet$ voor een $\en$. Welke van de regels 3 en 4 gaat daarover?
+    - opgave: |-
+        Welke regel gebruikt elke stap? Geef de twee nummers in volgorde.
+        \[\begin{aligned}
+        & \niet\forall x\, \bigl(\exists y\, R(x, y) \dan P(x)\bigr) \\
+        \text{stap 1:} \quad & \exists x\, \niet\bigl(\exists y\, R(x, y) \dan P(x)\bigr) \\
+        \text{stap 2:} \quad & \exists x\, \bigl(\exists y\, R(x, y) \en \niet P(x)\bigr)
+        \end{aligned}\]
+      antwoord: |-
+        $1$, $5$: het eerste deel van de implicatie blijft staan, alleen het tweede deel krijgt een $\niet$
+      nakijken: {getallen: [1, 5]}
+      fouten:
+        - antwoord: [2, 5]
+          uitleg: |-
+            In stap 1 staat $\niet$ voor $\forall x$, niet voor $\exists x$.
+    - opgave: |-
+        Pas op $\forall x\, \niet\exists y\, \bigl(P(y) \dan R(x, y)\bigr)$ eerst regel 2 toe, en daarna regel 5. Wat krijg je?
+      antwoord: |-
+        (D) $\forall x\, \forall y\, \bigl(P(y) \en \niet R(x, y)\bigr)$: $\forall x$ blijft, want er staat geen $\niet$ voor. Bij A is $\exists y$ niet gewisseld, bij B staat er nog $\dan$, bij C is het verkeerde deel ontkend
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $\forall x\, \exists y\, \bigl(P(y) \en \niet R(x, y)\bigr)$
+            - |-
+              $\forall x\, \forall y\, \bigl(P(y) \dan \niet R(x, y)\bigr)$
+            - |-
+              $\forall x\, \forall y\, \bigl(\niet P(y) \en R(x, y)\bigr)$
+            - |-
+              $\forall x\, \forall y\, \bigl(P(y) \en \niet R(x, y)\bigr)$
+    - opgave: |-
+        Je schuift in $\niet\forall x\, \exists y\, \forall z\, S(x, y, z)$ het teken $\niet$ helemaal naar binnen. Hoe vaak gebruik je regel 1, en hoe vaak regel 2? Geef eerst het aantal voor regel 1.
+      antwoord: |-
+        $2$ keer regel 1 (voor $\forall x$ en $\forall z$) en $1$ keer regel 2 (voor $\exists y$): zo krijg je $\exists x\, \forall y\, \exists z\, \niet S(x, y, z)$
+      nakijken: {getallen: [2, 1]}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            Dat zijn de aantallen omgewisseld. Er staan twee kwantoren $\forall$ en één $\exists$ achter $\niet$.
+
+- id: b3-rijen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwantoren ontkennen
+  sectie: 2
+  tags: [ontkennen, negatiestellingen, rij]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.45}%
+      \begin{tabular}{|c|c|l|}\hline
+      \rowcolor{accent!14} nr. & $u_n$ & begin van de rij \\ \hline
+      1 & $3 - n$ & $3;\ 2;\ 1;\ 0;\ {-1};\ \ldots$ \\ \hline
+      2 & $(-1)^n$ & $1;\ {-1};\ 1;\ {-1};\ 1;\ \ldots$ \\ \hline
+      3 & $\tfrac{n}{n + 1}$ & $0;\ \tfrac12;\ \tfrac23;\ \tfrac34;\ \tfrac45;\ \ldots$ \\ \hline
+      4 & $|n - 2|$ & $2;\ 1;\ 0;\ 1;\ 2;\ \ldots$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    De tabel toont vier rijen $u_0$, $u_1$, $u_2$, \ldots{} Het universum voor $m$ en $n$ is $\N$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        \textit{De rij heeft een grootste term} is $\exists m\, \forall n\, (u_n \leqslant u_m)$. Welke formule is de ontkenning?
+      antwoord: |-
+        (B) $\forall m\, \exists n\, (u_n > u_m)$: bij elke term die je kiest, vind je een grotere. Bij A en D wisselt maar één kwantor, bij C geen enkele
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $\forall m\, \forall n\, (u_n > u_m)$
+            - |-
+              $\forall m\, \exists n\, (u_n > u_m)$
+            - |-
+              $\exists m\, \forall n\, (u_n > u_m)$
+            - |-
+              $\exists m\, \exists n\, (u_n > u_m)$
+    - opgave: |-
+        Voor welke rijen is die ontkenning waar? Geef alle nummers.
+      antwoord: |-
+        $3$ en $4$: rij 3 stijgt altijd verder, en rij 4 stijgt vanaf de term $0$. In rij 1 is $3$ de grootste term, in rij 2 is dat $1$
+      nakijken: {getallen: [3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [4]
+          uitleg: |-
+            Rij 3 blijft onder $1$, maar $1$ is geen term van de rij. Welke term zou dan de grootste zijn?
+        - antwoord: [1, 2]
+          uitleg: |-
+            Dat zijn de rijen die wel een grootste term hebben.
+    - opgave: |-
+        \textit{De rij is dalend} is $\forall n\, (u_{n + 1} < u_n)$. Voor welke rijen is de ontkenning daarvan waar? Geef alle nummers.
+      antwoord: |-
+        $2$, $3$ en $4$: de ontkenning is $\exists n\, (u_{n + 1} \geqslant u_n)$, en één plaats waar de rij niet daalt, is genoeg
+      nakijken: {getallen: [2, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [3]
+          uitleg: |-
+            \textit{Niet dalend} is niet hetzelfde als \textit{stijgend}. De ontkenning vraagt maar één $n$ met $u_{n + 1} \geqslant u_n$.
+    - opgave: |-
+        \textit{Elke term komt later nog eens terug} is \mbox{$\forall m\, \exists n\, (n > m \en u_n = u_m)$}. Voor welke rijen is de ontkenning daarvan waar? Geef alle nummers.
+      antwoord: |-
+        $1$, $3$ en $4$: de ontkenning is $\exists m\, \forall n\, (n > m \dan u_n \neq u_m)$. In rij 4 komen de eerste twee termen terug, maar de term $u_2 = 0$ niet
+      nakijken: {getallen: [1, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [1, 3]
+          uitleg: |-
+            In rij 4 komen sommige termen terug, maar niet allemaal. De ontkenning vraagt maar één term die niet terugkomt.
+
+- id: b3-bewijsfout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken, bewijs, logisch gevolg]
+  opgave: |-
+    Elke redenering hieronder is ongeldig, dus in het \textit{bewijs} eronder zit een fout. Geef het nummer van de enige stap die niet volgt uit de premisse en de vorige stappen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, P(x) \en \exists x\, Q(x)$, \ dus $\exists x\, \bigl(P(x) \en Q(x)\bigr)$.\newline
+        (1)~Omdat $\exists x\, P(x)$ waar is, is er een element $a$ met $P(a)$. (2)~Omdat $\exists x\, Q(x)$ waar is, geldt ook $Q(a)$. (3)~Dan is $P(a) \en Q(a)$ waar. (4)~Dus is $\exists x\, \bigl(P(x) \en Q(x)\bigr)$ waar.
+      antwoord: |-
+        stap $2$: er is een element met $Q$, maar dat hoeft niet $a$ te zijn. Geef het een nieuwe naam, $b$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Stap 3 volgt wel uit stap 1 en 2. Zoek de stap waar iets over $a$ gezegd wordt dat je niet weet.
+      sectie: 3
+    - opgave: |-
+        $\forall x\, \exists y\, R(x, y)$, \ dus $\exists y\, \forall x\, R(x, y)$.\newline
+        (1)~Neem een willekeurig element $a$. (2)~Omdat $\forall x\, \exists y\, R(x, y)$ waar is, is er een $b$ met $R(a, b)$. (3)~Omdat $a$ willekeurig is, geldt $R(x, b)$ voor elke $x$. (4)~Dus is $\exists y\, \forall x\, R(x, y)$ waar, met $y = b$.
+      antwoord: |-
+        stap $3$: $b$ is gekozen bij $a$. Bij een ander element hoort misschien een andere $b$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 is juist: de premisse zegt dat er bij elk element, dus ook bij $a$, een $y$ is die werkt.
+        - antwoord: 4
+          uitleg: |-
+            Stap 4 volgt wel uit stap 3: als $R(x, b)$ geldt voor elke $x$, dan werkt $y = b$.
+      sectie: 2
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$, \ dus $\exists x\, \bigl(P(x) \en Q(x)\bigr)$.\newline
+        (1)~Het universum is niet leeg: neem een element $a$. (2)~De premisse geldt voor elk element, dus $P(a) \dan Q(a)$ is waar. (3)~Omdat die implicatie waar is, geldt \mbox{$P(a) \en Q(a)$}. (4)~Dus is $\exists x\, \bigl(P(x) \en Q(x)\bigr)$ waar.
+      antwoord: |-
+        stap $3$: een implicatie is ook waar als haar eerste deel vals is. Misschien heeft geen enkel element $P$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Stap 1 is juist: een universum is nooit leeg, dus je mag een element nemen.
+        - antwoord: 2
+          uitleg: |-
+            Stap 2 is juist: wat voor elke $x$ geldt, geldt ook voor $a$.
+      sectie: 1
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \of Q(x)\bigr)$, \ dus $\forall x\, P(x) \of \forall x\, Q(x)$.\newline
+        (1)~Neem een willekeurig element $a$. (2)~Dan is $P(a) \of Q(a)$ waar. (3)~Er zijn dus twee gevallen: $P(a)$ is waar, of $Q(a)$ is waar. (4)~In het eerste geval is $\forall x\, P(x)$ waar, want $a$ is willekeurig, en in het tweede geval net zo $\forall x\, Q(x)$. (5)~In elk geval is het besluit dus waar.
+      antwoord: |-
+        stap $4$: welk geval het is, hangt van $a$ af. Voor een ander element kan het andere geval gelden
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Stap 3 is juist: een ware $\of$ heeft minstens één waar deel.
+        - antwoord: 5
+          uitleg: |-
+            Stap 5 volgt wel uit stap 4. Zoek de stap waar één element plots voor alle elementen spreekt.
+      sectie: 3
 
 - id: b3-ontken-fout
   soort: bundel
@@ -673,6 +1202,146 @@
         ja: het universum is niet leeg: neem een $a$ en de $y$ die bij $a$ hoort
       nakijken: {waar: true}
 
+- id: b3-schema
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kwantoren verwisselen
+  sectie: 2
+  tags: [verwisselstellingen, logisch gevolg, schema]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{}}
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|l|c|l|}\hline
+      \rowcolor{accent!14} nr. & formule & nr. & formule \\ \hline
+      1 & $\forall x\, \exists y\, R(x, y)$ & 4 & $\forall x\, \forall y\, R(x, y)$ \\ \hline
+      2 & $\exists x\, \exists y\, R(x, y)$ & 5 & $\forall y\, \exists x\, R(x, y)$ \\ \hline
+      3 & $\exists x\, \forall y\, R(x, y)$ & 6 & $\exists y\, \forall x\, R(x, y)$ \\ \hline
+      \end{tabular}} \\[14mm]
+      \begin{tikzpicture}[vak/.style={draw=accent,thick,rounded corners=2pt,fill=accent!8,minimum width=8mm,minimum height=7mm,inner sep=1pt,font=\small}]
+        \node[vak] (A) at (0,0) {A};
+        \node[vak,fill=white] (T) at (1.7,.75) {3};
+        \node[vak] (B) at (3.4,.75) {B};
+        \node[vak] (C) at (1.7,-.75) {C};
+        \node[vak] (D) at (3.4,-.75) {D};
+        \node[vak] (E) at (5.1,0) {E};
+        \draw[pijl] (A) -- (T); \draw[pijl] (T) -- (B); \draw[pijl] (B) -- (E);
+        \draw[pijl] (A) -- (C); \draw[pijl] (C) -- (D); \draw[pijl] (D) -- (E);
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Elke formule uit de tabel hoort in precies één vak van het schema. Een pijl van $\varphi$ naar $\psi$ betekent dat $\varphi \dan \psi$ logisch waar is. Formule 3 staat er al.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke formules staan in de vakken A, B, C, D en E? Geef de vijf nummers in die volgorde.
+      antwoord: |-
+        $4$, $5$, $6$, $1$, $2$: uit $\exists x\, \forall y\, R(x, y)$ volgt $\forall y\, \exists x\, R(x, y)$, en uit $\exists y\, \forall x\, R(x, y)$ volgt $\forall x\, \exists y\, R(x, y)$
+      nakijken: {getallen: [4, 5, 6, 1, 2]}
+      fouten:
+        - antwoord: [4, 1, 6, 5, 2]
+          uitleg: |-
+            Bij het verwisselen blijft elke kwantor bij zijn variabele: $\exists x\, \forall y$ wordt $\forall y\, \exists x$, en niet $\forall x\, \exists y$.
+        - antwoord: [2, 5, 6, 1, 4]
+          uitleg: |-
+            A en E zijn omgewisseld: uit \textit{er is een pijl} volgt niet dat alle pijlen er zijn.
+    - opgave: |-
+        In een interpretatie is formule 6 waar. Welke andere formules uit de tabel zijn daar dan zeker waar? Geef alle nummers.
+      antwoord: |-
+        $1$ en $2$: volg de pijlen. Met alleen de pijlen $a \to b$ en $b \to b$ op $U = \{a, b\}$ is formule 6 waar, en zijn 3, 4 en 5 vals
+      nakijken: {getallen: [1, 2], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            Uit formule 1 volgt nog een formule: volg de pijl verder.
+        - antwoord: [1, 2, 4]
+          uitleg: |-
+            Tussen 4 en 6 loopt de pijl van 4 naar 6. Uit 6 volgt 4 dus niet.
+    - opgave: |-
+        Waar of niet waar: er mag ook een pijl staan van formule 3 naar formule 1.
+      antwoord: |-
+        niet waar: met $U = \{a, b\}$ en de pijlen $a \to a$ en $a \to b$ is formule 3 waar, maar uit $b$ vertrekt geen pijl
+      nakijken: {waar: false}
+    - opgave: |-
+        We bekijken nu alleen interpretaties waarin elke pijl ook terug gaat: \mbox{$\forall x\, \forall y\, \bigl(R(x, y) \dan R(y, x)\bigr)$} is waar. Welke andere formule heeft dan altijd dezelfde waarheidswaarde als formule 3? Geef haar nummer.
+      antwoord: |-
+        formule $6$: $R(x, y)$ en $R(y, x)$ zeggen dan hetzelfde. Een element met een pijl naar elk element krijgt er dan ook een van elk element, en omgekeerd
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Formule 5 volgt uit 3, maar niet omgekeerd: neem $U = \{a, b\}$ met twee lussen. Daar gaat elke pijl ook terug.
+
+- id: b3-spel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwantoren verwisselen
+  sectie: 2
+  tags: [verwisselstellingen, context, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.85]
+        \foreach \r/\k in {1/1,1/3,2/2,3/2,3/3,4/3,4/4}{
+          \fill[accent!30] (\k-1,-\r) rectangle (\k,-\r+1);
+          \fill[accent] (\k-.5,-\r+.5) circle (.13);}
+        \draw[accent,thick] (0,-4) grid (4,0);
+        \foreach \i in {1,...,4}{
+          \node[font=\small] at (\i-.5,.3) {$\i$};
+          \node[font=\small] at (-.3,-\i+.5) {$\i$};}
+        \node[font=\small] at (2,.8) {kolom $y$};
+        \node[font=\small,rotate=90] at (-.8,-2) {rij $x$};
+      \end{tikzpicture}
+  opgave: |-
+    Mira en Tuur spelen een spel op een bord. Mira kiest een rij $x$ en Tuur een kolom $y$. Tuur wint als het vak op rij $x$ en kolom $y$ gekleurd is (met een stip), anders wint Mira. Wie als tweede kiest, kent de keuze van de eerste. $K(x, y)$ betekent: \textit{het vak op rij $x$ en kolom $y$ is gekleurd}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Mira kiest eerst. Welke formule zegt dat Tuur dan altijd kan winnen, wat Mira ook kiest?
+      antwoord: |-
+        (C) $\forall x\, \exists y\, K(x, y)$: bij elke rij van Mira is er een kolom die werkt. Op dit bord klopt dat. A gaat over Tuur die eerst kiest, bij B moet Mira meewerken, en bij D is het hele bord gekleurd
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\exists y\, \forall x\, K(x, y)$
+            - |-
+              $\exists x\, \exists y\, K(x, y)$
+            - |-
+              $\forall x\, \exists y\, K(x, y)$
+            - |-
+              $\forall x\, \forall y\, K(x, y)$
+    - opgave: |-
+        Waar of niet waar: kiest Tuur op dit bord eerst, dan kan hij ook altijd winnen.
+      antwoord: |-
+        niet waar: dan moet $\exists y\, \forall x\, K(x, y)$ waar zijn, dus een kolom die helemaal gekleurd is, en die is er niet
+      nakijken: {waar: false}
+    - opgave: |-
+        Je mag één vak bijkleuren, zodat Tuur ook altijd kan winnen als hij eerst kiest. Welk vak? Geef eerst de rij, dan de kolom.
+      antwoord: |-
+        rij $2$, kolom $3$: dan is kolom $3$ volledig gekleurd. In de andere kolommen ontbreken er minstens twee vakken
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [3, 2]
+          uitleg: |-
+            Geef eerst de rij en dan de kolom. Het vak op rij $3$ en kolom $2$ is al gekleurd.
+    - opgave: |-
+        Waar of niet waar: er bestaat een bord waarop Tuur altijd kan winnen als hij eerst kiest, maar niet als Mira eerst kiest.
+      antwoord: |-
+        niet waar: $\exists y\, \forall x\, K(x, y) \dan \forall x\, \exists y\, K(x, y)$ is logisch waar. De kolom waarmee hij als eerste wint, werkt ook als hij als tweede kiest
+      nakijken: {waar: false}
+    - opgave: |-
+        Op een ander bord van $4$ rijen en $4$ kolommen kan Tuur altijd winnen als Mira eerst kiest, maar niet als hij zelf eerst kiest. Hoeveel vakken van dat bord zijn er hoogstens gekleurd?
+      antwoord: |-
+        $12$: in elk van de vier kolommen moet minstens één vak wit zijn, dus er zijn minstens vier witte vakken. Met die vier op een diagonaal heeft elke rij nog gekleurde vakken
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Met één wit vak zijn er nog drie kolommen volledig gekleurd. Dan wint Tuur ook als hij eerst kiest.
+
 - id: b3-verdelen
   soort: bundel
   niveau: 1
@@ -746,6 +1415,126 @@
       antwoord: |-
         nee: $U = \{a, b\}$, $P$ en $Q$ alleen voor $a$: rechts waar ($a$ en $b$), links vals
       nakijken: {waar: false}
+
+- id: b3-zes
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwantoren verdelen
+  sectie: 3
+  tags: [verdelen, logisch gevolg, inzicht]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.35}%
+      \begin{tabular}{|c|l|}\hline
+      \rowcolor{accent!14} nr. & formule \\ \hline
+      1 & $\exists x\, \bigl(P(x) \en Q(x)\bigr)$ \\ \hline
+      2 & $\forall x\, \bigl(P(x) \of Q(x)\bigr)$ \\ \hline
+      3 & $\exists x\, P(x) \en \exists x\, Q(x)$ \\ \hline
+      4 & $\forall x\, \bigl(P(x) \en Q(x)\bigr)$ \\ \hline
+      5 & $\exists x\, P(x) \of \exists x\, Q(x)$ \\ \hline
+      6 & $\forall x\, P(x) \of \forall x\, Q(x)$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Van een interpretatie weet je alleen wat er in de deelvraag staat. De deelvragen staan los van elkaar. Welke andere formules uit de tabel zijn dan zeker waar, of zeker vals? Geef telkens alle nummers.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Formule 2 is waar. Welke andere zijn zeker waar?
+      antwoord: |-
+        $5$: neem een element, het heeft $P$ of $Q$. Met een element dat alleen $P$ heeft en een ander dat alleen $Q$ heeft, zijn 1, 4 en 6 vals; heeft elk element alleen $P$, dan is 3 vals
+      nakijken: {getallen: [5], volgorde: vrij}
+      fouten:
+        - antwoord: [5, 6]
+          uitleg: |-
+            Je verdeelt $\forall$ over $\of$. Neem een element met alleen $P$ en een ander met alleen $Q$: dan is formule 2 waar en formule 6 vals.
+        - antwoord: [6]
+          uitleg: |-
+            Je verdeelt $\forall$ over $\of$, en dat mag niet. Neem een element met alleen $P$ en een ander met alleen $Q$.
+    - opgave: |-
+        Formule 3 is vals. Welke andere zijn zeker vals?
+      antwoord: |-
+        $1$ en $4$: uit elk van die twee volgt formule 3. Zijn er alleen elementen met $P$ en zonder $Q$, dan is 3 vals, en zijn 2, 5 en 6 waar
+      nakijken: {getallen: [1, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [1]
+          uitleg: |-
+            Er is er nog een: heeft elk element $P$ en $Q$, dan is formule 3 waar, want het universum is niet leeg.
+        - antwoord: [1, 4, 5]
+          uitleg: |-
+            Is formule 3 vals, dan kunnen er nog altijd elementen met $P$ zijn, zolang er geen met $Q$ zijn. Dan is formule 5 waar.
+    - opgave: |-
+        Formule 3 en formule 6 zijn allebei waar. Welke andere zijn zeker waar?
+      antwoord: |-
+        $1$, $2$ en $5$: heeft elk element $P$, dan heeft het element met $Q$ ze allebei; heeft elk element $Q$, dan het element met $P$. Formule 4 hoeft niet: neem een element met beide en een met alleen $P$
+      nakijken: {getallen: [1, 2, 5], volgorde: vrij}
+      fouten:
+        - antwoord: [2, 5]
+          uitleg: |-
+            Dat volgt uit elke formule apart. Gebruik ze samen: stel dat elk element $P$ heeft, en neem het element met $Q$.
+    - opgave: |-
+        Formule 2 is waar en formule 6 is vals. Welke andere zijn zeker waar?
+      antwoord: |-
+        $3$ en $5$: er is een element zonder $P$, en dat heeft dus $Q$; er is ook een element zonder $Q$, en dat heeft dus $P$. Zijn dat de enige twee elementen, dan zijn 1 en 4 vals
+      nakijken: {getallen: [3, 5], volgorde: vrij}
+      fouten:
+        - antwoord: [5]
+          uitleg: |-
+            Dat volgt al uit formule 2 alleen. Wat weet je over een element zonder $P$, en over een element zonder $Q$?
+
+- id: b3-thuiswerk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Kwantoren verdelen
+  sectie: 3
+  tags: [verdelen, tellen, context]
+  opgave: |-
+    Het universum is $\{1, 2, 3, 4, 5\}$, de vijf werkdagen van volgende week, met $P(x)$: \textit{Ilse werkt thuis op dag $x$} en $Q(x)$: \textit{Joris werkt thuis op dag $x$}. Ilse werkt thuis op dag 1 en dag 2, en op geen andere dag. Joris mag zijn dagen vrij kiezen, van geen enkele tot alle vijf: dat zijn 32 mogelijke keuzes. Bij hoeveel van die keuzes klopt het?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, P(x) \en \exists x\, Q(x)$ is waar, en $\exists x\, \bigl(P(x) \en Q(x)\bigr)$ is vals.
+      antwoord: |-
+        $7$: Joris werkt minstens één dag thuis, maar niet op dag 1 of 2. Dat zijn de deelverzamelingen van $\{3, 4, 5\}$ zonder de lege: $2^3 - 1$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Je telt ook de keuze waarbij Joris nooit thuis werkt. Dan is $\exists x\, Q(x)$ vals.
+    - opgave: |-
+        $\forall x\, \bigl(P(x) \of Q(x)\bigr)$ is waar, en $\forall x\, P(x) \of \forall x\, Q(x)$ is vals.
+      antwoord: |-
+        $3$: Joris werkt zeker thuis op dag 3, 4 en 5, en niet op alle vijf de dagen. Voor dag 1 en 2 blijven er $2^2 - 1$ keuzes
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Je telt ook de keuze waarbij Joris alle vijf de dagen thuis werkt. Dan is $\forall x\, Q(x)$ waar.
+        - antwoord: 1
+          uitleg: |-
+            Joris mag ook op dag 1 of dag 2 thuis werken, zolang het niet op alle vijf de dagen is.
+    - opgave: |-
+        $\forall x\, P(x) \dan \forall x\, Q(x)$ is waar, en $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$ is vals.
+      antwoord: |-
+        $24$: $\forall x\, P(x)$ is vals, dus de eerste formule is altijd waar. De tweede is waar als Joris op dag 1 en dag 2 thuis werkt, bij $2^3 = 8$ keuzes, dus vals bij $32 - 8$
+      nakijken: {getal: 24}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dat is het aantal keuzes waarbij $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$ waar is. Er staat: vals.
+        - antwoord: 0
+          uitleg: |-
+            Ilse werkt niet elke dag thuis, dus $\forall x\, P(x)$ is vals. Wat is dan de waarheidswaarde van de eerste implicatie?
+    - opgave: |-
+        $\exists x\, \bigl(P(x) \dan Q(x)\bigr)$ is vals.
+      antwoord: |-
+        $0$: op dag 3 is $P(3)$ vals, dus $P(3) \dan Q(3)$ is waar, wat Joris ook kiest
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dat is het aantal keuzes waarbij $\exists x\, \bigl(P(x) \en Q(x)\bigr)$ vals is. Bij een implicatie telt ook een dag waarop Ilse niet thuis werkt.
 
 - id: b3-tegenvoorbeeld
   soort: bundel
@@ -822,6 +1611,73 @@
               $U = \{a, b, c\}$, $a \to b \to c \to a$
             - |-
               $U = \{a, b\}$, alleen $a \to b$
+
+- id: b3-raket
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een deel zonder de variabele
+  sectie: 3
+  tags: [kwantor buiten, context, logisch gelijkwaardig]
+  opgave: |-
+    Vijf controleurs zeggen elk of ze groen licht geven voor de lancering van een raket. Het universum zijn die vijf, met $G(x)$: \textit{controleur $x$ geeft groen licht} en de uitspraak $d$: \textit{de lancering gaat door}. Vandaag gaat de lancering niet door: $d$ is vals. Hoeveel controleurs groen licht gaven, weet je niet: $0$, $1$, $2$, $3$, $4$ of $5$. Voor welke van die aantallen is de formule waar? Geef ze allemaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\exists x\, G(x) \dan d$
+      antwoord: |-
+        $0$: het tweede deel is vals, dus het eerste deel moet ook vals zijn: niemand gaf groen licht
+      nakijken: {getallen: [0], volgorde: vrij}
+      fouten:
+        - antwoord: [0, 1, 2, 3, 4]
+          uitleg: |-
+            Dat hoort bij $\forall x\, G(x) \dan d$. Hier is het eerste deel al waar zodra één controleur groen licht geeft.
+    - opgave: |-
+        $\forall x\, G(x) \dan d$
+      antwoord: |-
+        $0$, $1$, $2$, $3$ en $4$: alleen als ze alle vijf groen licht gaven, is het eerste deel waar
+      nakijken: {getallen: [0, 1, 2, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [0]
+          uitleg: |-
+            Dat hoort bij $\exists x\, G(x) \dan d$. Wanneer is $\forall x\, G(x)$ vals?
+        - antwoord: [5]
+          uitleg: |-
+            Bij $5$ is het eerste deel waar en $d$ vals. Dan is de implicatie vals.
+    - opgave: |-
+        $\forall x\, \bigl(G(x) \dan d\bigr)$
+      antwoord: |-
+        $0$: voor een controleur die groen licht gaf, is $G(x) \dan d$ vals. Er mag er dus geen zijn
+      nakijken: {getallen: [0], volgorde: vrij}
+      fouten:
+        - antwoord: [0, 1, 2, 3, 4]
+          uitleg: |-
+            Je leest $\forall x\, G(x) \dan d$. Hier moet de implicatie kloppen voor elke controleur apart.
+    - opgave: |-
+        $\exists x\, \bigl(G(x) \dan d\bigr)$
+      antwoord: |-
+        $0$, $1$, $2$, $3$ en $4$: één controleur die geen groen licht gaf, maakt $G(x) \dan d$ al waar
+      nakijken: {getallen: [0, 1, 2, 3, 4], volgorde: vrij}
+      fouten:
+        - antwoord: [0]
+          uitleg: |-
+            Eén controleur is genoeg. Voor wie geen groen licht gaf, is $G(x)$ vals en $G(x) \dan d$ dus waar.
+    - opgave: |-
+        Welke van de vier formules zijn logisch gelijkwaardig?
+      antwoord: |-
+        (B) die van a en c, en die van b en d: gaat de lancering wel door, dan zijn ze alle vier waar, en anders hebben ze telkens dezelfde aantallen. Voor de kwantor buiten de haakjes wisselt $\exists$ met $\forall$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              die van a en b, en die van c en d
+            - |-
+              die van a en c, en die van b en d
+            - |-
+              die van a en d, en die van b en c
+            - |-
+              geen enkele
 
 - id: b3-buiten
   soort: bundel
@@ -979,6 +1835,159 @@
               $\forall x\, \exists y\, \bigl(P(x) \en Q(y)\bigr)$
             - |-
               $\exists x\, \forall y\, \bigl(P(x) \en Q(y)\bigr)$
+
+- id: b3-kiezen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [logisch gevolg, bewijs, tellen, inzicht]
+  figuur:
+    code: |-
+      {\small\arrayrulecolor{accent}\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{4pt}%
+      \begin{tabular}{|c|l|}\hline
+      \rowcolor{accent!14} zin & formule \\ \hline
+      (1) & $\forall x\, R(x, x)$ \\ \hline
+      (2) & $\forall x\, \forall y\, \forall z\, \bigl(R(x, y) \en R(x, z) \dan R(y, z)\bigr)$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Neem een interpretatie waarin zin~(1) en zin~(2) uit de tabel allebei waar zijn. In zin~(2) mag je voor $x$, $y$ en $z$ elk element invullen, ook twee keer hetzelfde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je weet dat $R(a, b)$ waar is, en je wilt $R(b, a)$ bewijzen. Wat vul je in zin~(2) in?
+      antwoord: |-
+        (C) $x = a$, $y = b$, $z = a$: dat geeft $R(a, b) \en R(a, a) \dan R(b, a)$, en $R(a, a)$ is waar door zin~(1). Bij A en D heb je $R(b, a)$ al nodig in het eerste deel, en B besluit $R(a, b)$. Elke pijl gaat dus ook terug
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $x = b$, $y = a$, $z = b$
+            - |-
+              $x = a$, $y = a$, $z = b$
+            - |-
+              $x = a$, $y = b$, $z = a$
+            - |-
+              $x = b$, $y = b$, $z = a$
+    - opgave: |-
+        Je weet dat $R(a, b)$ en $R(b, c)$ waar zijn, en je wilt $R(a, c)$ bewijzen. Je mag vraag~a gebruiken. Wat vul je in zin~(2) in?
+      antwoord: |-
+        (A) $x = b$, $y = a$, $z = c$: dat geeft $R(b, a) \en R(b, c) \dan R(a, c)$, en $R(b, a)$ volgt uit $R(a, b)$ door vraag a. Bij B, C en D staat $R(a, c)$ niet als besluit
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $x = b$, $y = a$, $z = c$
+            - |-
+              $x = a$, $y = b$, $z = c$
+            - |-
+              $x = a$, $y = c$, $z = b$
+            - |-
+              $x = c$, $y = a$, $z = b$
+    - opgave: |-
+        Laat zin~(1) nu weg. Zin (2) is waar, maar niet elke pijl gaat terug. Hoeveel pijlen heeft $R$ dan minstens? Een lus telt ook als pijl.
+      antwoord: |-
+        $2$: \ $a \to b$ en $b \to b$. Met alleen $a \to b$ geeft zin~(2) met $x = a$, $y = b$, $z = b$ dat $R(b, b)$ waar moet zijn. Zonder zin~(1) klopt vraag~a dus niet meer
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met alleen $a \to b$ is zin~(2) vals: vul $x = a$, $y = b$ en $z = b$ in.
+        - antwoord: 3
+          uitleg: |-
+            Het kan met minder: niet elk element hoeft een lus te hebben, want zin~(1) valt weg.
+    - opgave: |-
+        Hoeveel relaties $R$ op $U = \{a, b, c\}$ maken zin~(1) en zin~(2) allebei waar?
+      antwoord: |-
+        $5$: elk element heeft een lus, elke pijl gaat terug (a), en de pijlen verbinden groepjes waarin alles met alles verbonden is (b). Er zijn $5$ verdelingen in groepjes: alles apart, één paar en een element alleen ($3$ keer), alles samen
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Je kiest voor elk van de drie paren vrij of ze verbonden zijn. Maar door vraag b geldt: zijn $a$ en $b$ verbonden, en $b$ en $c$, dan ook $a$ en $c$.
+
+- id: b3-soorten
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [logisch waar, tellen, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=.92]
+        \draw[accent,thick] (-2.3,-1.45) rectangle (2.3,1.45);
+        \draw[verz] (-.6,0) circle (1.05);
+        \draw[verz] (.6,0) circle (1.05);
+        \node at (-1.1,0) {1}; \node at (0,0) {2}; \node at (1.1,0) {3}; \node at (2.0,-1.15) {4};
+        \node[text=accent] at (-1.6,1.05) {$P$};
+        \node[text=accent] at (1.6,1.05) {$Q$};
+        \node[text=accent,anchor=south west] at (-2.3,1.45) {$U$};
+      \end{tikzpicture}
+  opgave: |-
+    Met twee predicaten $P$ en $Q$ zijn er vier soorten elementen, genummerd in de figuur: soort 1 heeft alleen $P$, soort 2 heeft $P$ en $Q$, soort 3 heeft alleen $Q$, soort 4 heeft geen van beide. We bekijken alleen formules die je met connectieven maakt uit stukken $\forall x\, (\ldots)$ en $\exists x\, (\ldots)$, met tussen de haakjes alleen $P(x)$, $Q(x)$ en connectieven. Of zo'n formule waar is, hangt alleen af van welke soorten er in $U$ voorkomen, niet van hoeveel elementen van elke soort er zijn. Noem dat het \textit{geval} van de interpretatie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel verschillende gevallen zijn er?
+      antwoord: |-
+        $15$: elke soort komt voor of niet, dat geeft $2^4 = 16$, maar er moet minstens één soort voorkomen, want $U$ is niet leeg
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Je telt ook het geval waarin geen enkele soort voorkomt. Dan is het universum leeg.
+        - antwoord: 4
+          uitleg: |-
+            Er zijn vier soorten, maar in één universum kunnen er meer soorten tegelijk voorkomen.
+    - opgave: |-
+        In hoeveel gevallen is $\forall x\, \bigl(P(x) \dan Q(x)\bigr)$ waar?
+      antwoord: |-
+        $7$: soort 1 komt niet voor, en van de drie andere soorten minstens één: $2^3 - 1$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Je telt ook het geval waarin geen enkele soort voorkomt. Dan is het universum leeg.
+        - antwoord: 1
+          uitleg: |-
+            Naast soort 2 mogen ook soort 3 en soort 4 voorkomen: als $P(x)$ vals is, is de implicatie waar.
+    - opgave: |-
+        In hoeveel gevallen is \mbox{$\exists x\, P(x) \en \exists x\, Q(x) \dan \exists x\, \bigl(P(x) \en Q(x)\bigr)$} vals?
+      antwoord: |-
+        $2$: soort 2 komt niet voor, soort 1 en soort 3 wel, en soort 4 mag voorkomen of niet
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Soort 1 en 3 komen voor, en soort 2 niet. Wat weet je over soort 4?
+    - opgave: |-
+        Je wilt nagaan of zo'n formule logisch waar is, en je bekijkt alle interpretaties met hoogstens $m$ elementen. Wat is de kleinste $m$ waarvoor dat altijd volstaat?
+      antwoord: |-
+        $4$: elk geval komt voor in een universum met hoogstens vier elementen, één per soort. Met hoogstens drie elementen mis je het geval waarin alle vier de soorten voorkomen: de formule die zegt dat minstens één soort ontbreekt, is daar altijd waar, maar ze is niet logisch waar
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Er zijn 15 gevallen, maar hoeveel elementen heb je nodig om één geval te maken?
+        - antwoord: 3
+          uitleg: |-
+            Met drie elementen kun je geen universum maken waarin alle vier de soorten voorkomen.
+    - opgave: |-
+        Zo'n formule is in elk geval waar of vals. Hoeveel van die formules kun je hoogstens opschrijven, zodat er geen twee logisch gelijkwaardig zijn?
+      antwoord: |-
+        $32\,768$: twee formules zijn gelijkwaardig als ze in dezelfde gevallen waar zijn. Voor elk van de $15$ gevallen kies je waar of vals, dus $2^{15}$. Elke keuze lukt: voor elk geval is er een formule die precies dat geval beschrijft, en die verbind je met $\of$
+      nakijken: {getal: 32768}
+      fouten:
+        - antwoord: 30
+          uitleg: |-
+            Voor elk van de 15 gevallen heb je twee keuzes. Tel je die op, of vermenigvuldig je ze?
+        - antwoord: 65536
+          uitleg: |-
+            Dat is $2^{16}$. Hoeveel gevallen zijn er als het universum niet leeg is?
 
 - id: b3-denk
   soort: bundel
