@@ -257,6 +257,206 @@
         $x^2 + y^2 = 4$: $r = 2$
       nakijken: {getal: 2}
 
+- id: b2-kaart
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Doorsneden
+  sectie: 1
+  tags: [niveaukromme, oppervlak herkennen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{3mm}}c@{}}
+      \begin{tikzpicture}[scale=.29,font=\scriptsize]
+        \draw[->,lijngrijs] (-4.6,0) -- (4.8,0) node[right,text=black] {$x$};
+        \draw[->,lijngrijs] (0,-4.6) -- (0,4.8) node[above,text=black] {$y$};
+        \foreach \r in {1,2,3,4}{\draw[accent,thick] (0,0) circle[radius=\r];}
+        \node at (0,-5.6) {figuur 1};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.29,font=\scriptsize]
+        \draw[->,lijngrijs] (-4.6,0) -- (4.8,0) node[right,text=black] {$x$};
+        \draw[->,lijngrijs] (0,-4.6) -- (0,4.8) node[above,text=black] {$y$};
+        \foreach \c in {1,2,3,4}{\draw[accent,thick] (0,0) circle[radius={2*sqrt(\c)}];}
+        \node at (0,-5.6) {figuur 2};
+      \end{tikzpicture}\\[1mm]
+      \begin{tikzpicture}[scale=.29,font=\scriptsize]
+        \draw[->,lijngrijs] (-4.6,0) -- (4.8,0) node[right,text=black] {$x$};
+        \draw[->,lijngrijs] (0,-4.6) -- (0,4.8) node[above,text=black] {$y$};
+        \foreach \c in {1,2,3,4}{\draw[accent,thick] (0,0) ellipse[x radius={2*sqrt(\c)},y radius={2*sqrt(\c/3)}];}
+        \node at (0,-5.6) {figuur 3};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.29,font=\scriptsize]
+        \draw[->,lijngrijs] (-4.6,0) -- (4.8,0) node[right,text=black] {$x$};
+        \draw[->,lijngrijs] (0,-4.6) -- (0,4.8) node[above,text=black] {$y$};
+        \foreach \c in {1,2,3,4}{\draw[accent,thick] ({2*sqrt(\c)},-4.3) -- ({2*sqrt(\c)},4.3) ({-2*sqrt(\c)},-4.3) -- ({-2*sqrt(\c)},4.3);}
+        \node at (0,-5.6) {figuur 4};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Elke figuur is een kaart in het $xy$-vlak met de niveaukrommen van een oppervlak op de hoogtes $1$, $2$, $3$ en $4$. De hoogtes staan er niet bij. Welke figuur hoort bij het oppervlak?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $z = \sqrt{x^2 + y^2}$
+      antwoord: |-
+        (A) figuur 1: de stralen zijn 1, 2, 3 en 4, dus even ver uit elkaar
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &kaart
+            - |-
+              figuur 1
+            - |-
+              figuur 2
+            - |-
+              figuur 3
+            - |-
+              figuur 4
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Op hoogte $c$ is de straal hier $c$ zelf: de cirkels liggen even ver uit elkaar.
+    - opgave: |-
+        $z = \tfrac14(x^2 + y^2)$
+      antwoord: |-
+        (B) figuur 2: de stralen zijn $2\sqrt c$, dus de cirkels liggen steeds dichter bij elkaar
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *kaart
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Op hoogte $c$ is $x^2 + y^2 = 4c$, met straal $2\sqrt c$. Die stralen groeien niet gelijkmatig.
+    - opgave: |-
+        $z = \tfrac14x^2$
+      antwoord: |-
+        (D) figuur 4: $x = \pm2\sqrt c$, en $y$ is vrij: telkens twee evenwijdige rechten
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *kaart
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Er staat geen $y$ in de vergelijking: $x^2 = 4c$ geeft twee rechten, geen cirkel.
+    - opgave: |-
+        $z = \tfrac14(x^2 + 3y^2)$
+      antwoord: |-
+        (C) figuur 3: ellipsen, smaller in de $y$-richting
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *kaart
+    - opgave: |-
+        $z = 5 - \sqrt{x^2 + y^2}$
+      antwoord: |-
+        (A) figuur 1: op de hoogtes 1, 2, 3 en 4 zijn de stralen 4, 3, 2 en 1. Zonder hoogtes zie je op een kaart niet of het een top of een put is.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *kaart
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Op hoogte $c$ is de straal $5 - c$: ook hier verandert hij telkens met 1.
+
+- id: b2-profielen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Doorsneden
+  sectie: 1
+  tags: [doorsnede, oppervlak herkennen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{3mm}}c@{}}
+      \begin{tikzpicture}[scale=.46,font=\scriptsize]
+        \draw[black!14,very thin] (-2,-2) grid (2,4);
+        \draw[->,grijs] (-2.2,0) -- (2.5,0) node[right,text=black] {$y$};
+        \draw[->,grijs] (0,-2.2) -- (0,4.5) node[above,text=black] {$z$};
+        \draw[accent,thick] plot[domain=-2:2,samples=60,smooth] (\x,{(\x)^2});
+        \node[below,inner sep=1.5pt] at (1,0) {$1$};
+        \node[left,inner sep=1.5pt] at (0,1) {$1$};
+        \node at (0,-3) {vlak $x = 0$};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.46,font=\scriptsize]
+        \draw[black!14,very thin] (-2,-2) grid (2,4);
+        \draw[->,grijs] (-2.2,0) -- (2.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-2.2) -- (0,4.5) node[above,text=black] {$z$};
+        \draw[accent,thick] (-1,-2) -- (2,4);
+        \node[below right,inner sep=1.5pt] at (1,0) {$1$};
+        \node[left,inner sep=1.5pt] at (0,1) {$1$};
+        \node at (0,-3) {vlak $y = 0$};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    De figuur toont twee doorsneden van een oppervlak: met het vlak $x = 0$ en met het vlak $y = 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke vergelijking past bij beide doorsneden?
+      antwoord: |-
+        (B) $x = 0$ geeft $z = y^2$, en $y = 0$ geeft $z = 2x$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $z = x^2 + 2y$
+            - |-
+              $z = y^2 + 2x$
+            - |-
+              $z = y^2 - 2x$
+            - |-
+              $z = 2xy^2$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je hebt $x$ en $y$ verwisseld: hier geeft $x = 0$ de rechte $z = 2y$.
+        - antwoord: 2
+          uitleg: |-
+            Kijk naar het teken: de rechte in het vlak $y = 0$ stijgt.
+        - antwoord: 3
+          uitleg: |-
+            Met $x = 0$ geeft die vergelijking $z = 0$, en geen parabool.
+    - opgave: |-
+        Waar of niet waar: ook het oppervlak ${z = y^2 + 2x + xy}$ past bij beide doorsneden.
+      antwoord: |-
+        waar: als $x = 0$ of $y = 0$, dan is $xy = 0$. Twee doorsneden leggen een oppervlak dus niet altijd vast.
+      nakijken: {waar: true}
+    - opgave: |-
+        Met het vlak $x = 1$ is de doorsnede de parabool $z = y^2 + y + 2$. Welk van deze twee oppervlakken is het?
+      antwoord: |-
+        (B) $x = 1$ geeft $z = y^2 + 2 + y$; het andere geeft $z = y^2 + 2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $z = y^2 + 2x$
+            - |-
+              $z = y^2 + 2x + xy$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Met $x = 1$ geeft dat oppervlak $z = y^2 + 2$: er is geen term met $y$.
+    - opgave: |-
+        De niveaukromme van $z = y^2 + 2x$ op hoogte 4 is een parabool. Bepaal haar top. Online geef je $x$ en dan $y$.
+      antwoord: |-
+        $x = 2 - \tfrac12y^2$: een liggende parabool met top $(2, 0)$
+      nakijken: {getallen: [2, 0]}
+      fouten:
+        - antwoord: [0, 2]
+          uitleg: |-
+            Dat punt ligt op de kromme, maar het is niet de top. Schrijf $x$ als functie van $y$.
+        - antwoord: [4, 0]
+          uitleg: |-
+            Met $y = 0$ is $2x = 4$: deel nog door 2.
+
 - id: b2-cilinder
   soort: bundel
   niveau: 1
@@ -339,6 +539,100 @@
               de $y$-as
             - |-
               de $z$-as
+
+- id: b2-drinkbak
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Cilinders
+  sectie: 1
+  tags: [cilinder, doorsnede, figuur, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \draw[black!14,very thin] (-4,0) grid (4,4);
+        \fill[accent!15] plot[domain=-2:2,samples=40,smooth] (\x,{(\x)^2/4}) -- cycle;
+        \draw[->,grijs] (-4.3,0) -- (4.6,0) node[right,text=black] {$y$};
+        \draw[->,grijs] (0,0) -- (0,4.5) node[above,text=black] {$z$};
+        \draw[accent,thick] plot[domain=-4:4,samples=60,smooth] (\x,{(\x)^2/4});
+        \draw[accent!60] (-2,1) -- (2,1);
+        \foreach \t in {-4,-2,2,4}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {2,4}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+      \end{tikzpicture}
+  opgave: |-
+    Een drinkbak in een weide is 15~dm lang en ligt langs de $x$-as, van $x = 0$ tot $x = 15$. Elke doorsnede loodrecht op de $x$-as is de parabool van de figuur (eenheid 1~dm).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De wand van de bak is een stuk van een cilinder. Welke vergelijking heeft die cilinder?
+      antwoord: |-
+        (A) dezelfde vergelijking als de parabool in het $yz$-vlak: $x$ is vrij
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $z = \tfrac14y^2$
+            - |-
+              $z = \tfrac14x^2$
+            - |-
+              $z = \tfrac14(x^2 + y^2)$
+            - |-
+              $z = x + \tfrac14y^2$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Die parabool ligt in het $xz$-vlak: de bak zou dan langs de $y$-as liggen.
+        - antwoord: 2
+          uitleg: |-
+            Dat is een ronde kom: een parabool die om de $z$-as gewenteld is, niet een lange bak.
+        - antwoord: 3
+          uitleg: |-
+            Dan zou de bodem van de bak stijgen met $x$.
+    - opgave: |-
+        Het water staat 1~dm hoog. Hoe breed is het wateroppervlak, in dm?
+      antwoord: |-
+        $\tfrac14y^2 = 1$ geeft $y = \pm2$: $4$~dm breed
+      nakijken: {getal: 4, eenheid: dm}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de afstand tot het midden. Het water ligt aan beide kanten: van $y = -2$ tot $y = 2$.
+    - opgave: |-
+        Een slak zit op de wand, in het punt $(12, 3, z)$. Hoe groot is $z$?
+      antwoord: |-
+        $z = \tfrac94 = 2{,}25$: $x$ telt niet mee
+      nakijken: {getal: 2.25}
+      fouten:
+        - antwoord: 38.25
+          uitleg: |-
+            Dat is $\tfrac14(12^2 + 3^2)$. De hoogte van de wand hangt alleen van $y$ af.
+        - antwoord: 36
+          uitleg: |-
+            Dat is $\tfrac14 \cdot 12^2$: je hebt $x$ gebruikt in plaats van $y$.
+    - opgave: |-
+        Wat is de doorsnede van de hele cilinder met het vlak $z = 1$?
+      antwoord: |-
+        (B) de beschrijvenden $y = 2$ en $y = -2$ op hoogte 1
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              één rechte
+            - |-
+              twee evenwijdige rechten
+            - |-
+              een parabool
+            - |-
+              een cirkel
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $\tfrac14y^2 = 1$ heeft twee oplossingen.
+        - antwoord: 2
+          uitleg: |-
+            Een parabool vind je als je $x$ vasthoudt. Hier is $z$ vast.
 
 - id: b2-omw
   soort: bundel
@@ -423,6 +717,69 @@
         - antwoord: "exp(-(x^2 + y^2))"
           uitleg: |-
             Vervang $y$ door $\sqrt{x^2 + y^2}$, niet door $x^2 + y^2$.
+
+- id: b2-wentelas
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Omwentelingsoppervlakken
+  sectie: 1
+  tags: [omwentelingsoppervlak, vergelijking opstellen]
+  opgave: |-
+    Wentel de kromme in het $yz$-vlak om de gegeven as. Let op: de afstand van een punt tot de $y$-as is $\sqrt{x^2 + z^2}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $z = y^2$ met $y \geqslant 0$, om de $y$-as. Schrijf het oppervlak als $x^2 + z^2 = f(y)$; online geef je $f(y)$.
+      antwoord: |-
+        Vervang $z$ door $\sqrt{x^2 + z^2}$ en kwadrateer: $x^2 + z^2 = y^4$
+      nakijken: {uitdr: "y^4", letter: "y"}
+      fouten:
+        - antwoord: "y^2"
+          uitleg: |-
+            Er staat eerst $\sqrt{x^2 + z^2} = y^2$. Kwadrateer beide leden.
+    - opgave: |-
+        $z = 3y$ met $y \geqslant 0$, om de $y$-as. Schrijf het oppervlak als $x^2 + z^2 = f(y)$; online geef je $f(y)$.
+      antwoord: |-
+        $\sqrt{x^2 + z^2} = 3y$, dus $x^2 + z^2 = 9y^2$: een halve kegel rond de $y$-as
+      nakijken: {uitdr: "9*y^2", letter: "y"}
+      fouten:
+        - antwoord: "3*y^2"
+          uitleg: |-
+            $(3y)^2 = 9y^2$: kwadrateer ook de 3.
+        - antwoord: "3*y"
+          uitleg: |-
+            Dat is $\sqrt{x^2 + z^2}$, nog niet het kwadraat.
+    - opgave: |-
+        Dezelfde halve rechte $z = 3y$, nu om de $z$-as. Schrijf het als $x^2 + y^2 = f(z)$; online geef je $f(z)$.
+      antwoord: |-
+        $\sqrt{x^2 + y^2} = \tfrac z3$, dus $x^2 + y^2 = \tfrac{z^2}{9}$ (met $z \geqslant 0$): een halve kegel rond de $z$-as, smaller dan de vorige
+      nakijken: {uitdr: "z^2/9", letter: "z"}
+      fouten:
+        - antwoord: "9*z^2"
+          uitleg: |-
+            Los $z = 3y$ eerst op naar $y$: $y = \tfrac z3$.
+        - antwoord: "z^2/3"
+          uitleg: |-
+            $\bigl(\tfrac z3\bigr)^2 = \tfrac{z^2}{9}$: kwadrateer ook de noemer.
+    - opgave: |-
+        De hele rechte $y = 4$, om de $y$-as. Welk oppervlak krijg je?
+      antwoord: |-
+        (A) de rechte staat loodrecht op de $y$-as en snijdt haar: ze beschrijft het vlak $y = 4$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              een vlak
+            - |-
+              een cilinder
+            - |-
+              een kegel
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een cilinder krijg je als je deze rechte om de $z$-as wentelt: daar is ze evenwijdig mee.
 
 - id: b2-parpunt
   soort: bundel
@@ -519,6 +876,133 @@
         $\varphi = 0^\circ$; $\cos\lambda = -\tfrac12$ en $\sin\lambda > 0$: $\lambda = 120^\circ$
       nakijken: {getallen: [0, 120]}
 
+- id: b2-tegenover
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De bol met lengte en breedte
+  sectie: 2
+  tags: [lengte en breedte, symmetrie]
+  opgave: |-
+    Een punt $P$ van een bol met middelpunt $O$ heeft breedte $\varphi = 40^\circ$ en lengte $\lambda = 25^\circ$. Bepaal zonder rekenmachine de breedte en de lengte van $Q$, met $-180^\circ < \lambda \leqslant 180^\circ$. Online geef je $\varphi$ en dan $\lambda$, in graden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $Q$ is het spiegelbeeld van $P$ om het $xy$-vlak.
+      antwoord: |-
+        $z$ wordt $-z$: $\varphi = -40^\circ$, $\lambda = 25^\circ$
+      nakijken: {getallen: [-40, 25]}
+      fouten:
+        - antwoord: [40, -25]
+          uitleg: |-
+            Het $xy$-vlak is het vlak van de evenaar: de breedte verandert van teken, de lengte niet.
+        - antwoord: [25, -40]
+          uitleg: |-
+            Eerst de breedte $\varphi$, dan de lengte $\lambda$.
+    - opgave: |-
+        $Q$ is het spiegelbeeld van $P$ om het $xz$-vlak.
+      antwoord: |-
+        $y$ wordt $-y$: $\varphi = 40^\circ$, $\lambda = -25^\circ$
+      nakijken: {getallen: [40, -25]}
+      fouten:
+        - antwoord: [-40, 25]
+          uitleg: |-
+            Het $xz$-vlak bevat de $z$-as: de hoogte blijft gelijk, en dus ook de breedte.
+    - opgave: |-
+        $Q$ krijg je door $P$ over $180^\circ$ om de $z$-as te draaien.
+      antwoord: |-
+        $25^\circ + 180^\circ = 205^\circ$, en $205^\circ - 360^\circ = -155^\circ$: $\varphi = 40^\circ$, $\lambda = -155^\circ$
+      nakijken: {getallen: [40, -155]}
+      fouten:
+        - antwoord: [40, 205]
+          uitleg: |-
+            De plaats klopt, maar $\lambda$ is hoogstens $180^\circ$: trek $360^\circ$ af.
+        - antwoord: [40, -25]
+          uitleg: |-
+            Dat is een spiegeling om het $xz$-vlak, geen halve draai.
+    - opgave: |-
+        $Q$ ligt recht tegenover $P$: $[PQ]$ is een middellijn van de bol.
+      antwoord: |-
+        $(x, y, z)$ wordt $(-x, -y, -z)$: de breedte wordt tegengesteld, en de lengte verschilt $180^\circ$: $\varphi = -40^\circ$, $\lambda = -155^\circ$
+      nakijken: {getallen: [-40, -155]}
+      fouten:
+        - antwoord: [-40, -25]
+          uitleg: |-
+            Dan veranderen alleen $y$ en $z$ van teken. De lengte van het punt recht tegenover $P$ verschilt $180^\circ$.
+        - antwoord: [-40, 205]
+          uitleg: |-
+            De plaats klopt, maar $\lambda$ is hoogstens $180^\circ$: trek $360^\circ$ af.
+        - antwoord: [40, -155]
+          uitleg: |-
+            Dat punt ligt even hoog als $P$. Recht tegenover $P$ is ook $z$ tegengesteld.
+
+- id: b2-globe
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De bol met lengte en breedte
+  sectie: 2
+  tags: [lengte en breedte, kortste weg, hoek, figuur, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[zicht=1,font=\scriptsize]
+        \bolzicht[accent!45]{1}{0}{0}{0}{1.5}
+        \cirkelzicht[accent!45]{1}{0}{0}{1.06066}{1.06066}
+        \draw[accent,very thick,densely dotted] plot[domain=0:90,samples=40,smooth,variable=\t] ({1.06066*cos(\t)},{1.06066*sin(\t)},1.06066);
+        \draw[accent,very thick] plot[domain=0:60,samples=40,smooth,variable=\s] ({1.06066*sin(60-\s)/sin(60)},{1.06066*sin(\s)/sin(60)},{1.06066*(sin(60-\s)+sin(\s))/sin(60)});
+        \fill (1.06066,0,1.06066) circle (1.6pt) node[below left=-1pt] {$A$};
+        \fill (0,1.06066,1.06066) circle (1.6pt) node[above=1pt] {$B$};
+        \fill (0,0,0) circle (1.2pt) node[below] {$O$};
+      \end{tikzpicture}
+  opgave: |-
+    Een globe heeft een straal van 15~cm en middelpunt $O$. $A$ en $B$ liggen allebei op breedte $45^\circ$; $A$ heeft lengte $0^\circ$ en $B$ lengte $90^\circ$. Je spant een touwtje van $A$ naar $B$ over de globe. Rond af op twee decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de coördinaten van $B$, in cm. Online geef je $x$, $y$ en $z$.
+      antwoord: |-
+        $\bigl(0, \tfrac{15\sqrt2}2, \tfrac{15\sqrt2}2\bigr) \approx (0;\ 10{,}61;\ 10{,}61)$
+      nakijken: {getallen: [0, 10.6066, 10.6066], tol: 0.01}
+      fouten:
+        - antwoord: [10.6066, 0, 10.6066]
+          uitleg: |-
+            Dat is $A$. Bij lengte $90^\circ$ is $\cos\lambda = 0$ en $\sin\lambda = 1$.
+    - opgave: |-
+        Eerst leg je het touwtje langs de breedtecirkel (de stippellijn). Hoe lang is het stuk van $A$ naar $B$, in cm?
+      antwoord: |-
+        een kwart van een cirkel met straal $15\cos45^\circ$: $\tfrac\pi2 \cdot 10{,}607 \approx 16{,}66$~cm
+      nakijken: {getal: 16.6608, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 23.5619
+          uitleg: |-
+            Dat is een kwart van de evenaar. De straal van de breedtecirkel is $15\cos45^\circ$.
+    - opgave: |-
+        Bereken $\widehat{AOB}$ met het scalair product, in graden.
+      antwoord: |-
+        $\cos\widehat{AOB} = \tfrac{\overrightarrow{OA} \cdot \overrightarrow{OB}}{15^2} = \tfrac{112{,}5}{225} = \tfrac12$: $60^\circ$
+      nakijken: {getal: 60, tol: 0.01, eenheid: °}
+      fouten:
+        - antwoord: 90
+          uitleg: |-
+            $90^\circ$ is het lengteverschil: de hoek in het middelpunt van de breedtecirkel, niet in $O$.
+    - opgave: |-
+        Trek je het touwtje strak, dan volgt het de grootcirkel door $A$ en $B$, de kortste weg over de bol. Hoe lang is dat stuk, in cm?
+      antwoord: |-
+        $60^\circ = \tfrac\pi3$: $15 \cdot \tfrac\pi3 = 5\pi \approx 15{,}71$~cm
+      nakijken: {getal: 15.708, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Dat is $|AB|$, de rechte afstand dwars door de globe. Het touwtje volgt een boog.
+        - antwoord: 23.5619
+          uitleg: |-
+            Dat hoort bij een hoek van $90^\circ$. Gebruik $\widehat{AOB}$.
+    - opgave: |-
+        Waar of niet waar: het strakke touwtje komt in punten met een breedte groter dan $45^\circ$.
+      antwoord: |-
+        waar: halfweg ligt het touwtje in de richting van $\overrightarrow{OA} + \overrightarrow{OB} \approx (10{,}61;\ 10{,}61;\ 21{,}21)$, met $\tan\varphi = \tfrac{21{,}21}{15} \approx 1{,}41$: $\varphi \approx 54{,}74^\circ$
+      nakijken: {waar: true}
+
 - id: b2-elim
   soort: bundel
   niveau: 2
@@ -562,6 +1046,158 @@
         - antwoord: "5 - (x^2 + y^2)"
           uitleg: |-
             $v$ is de afstand tot de as: $v = \sqrt{x^2 + y^2}$.
+
+- id: b2-parlijn
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Parametervoorstellingen
+  sectie: 2
+  tags: [parameterlijn, parametervoorstelling, meerkeuze]
+  opgave: |-
+    Je houdt op het oppervlak één parameter vast; de andere doorloopt $\R$. Welke parameterlijn krijg je?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x = u$, $y = v$, $z = uv$, met $u = 2$
+      antwoord: |-
+        (A) $(2, v, 2v)$: een rechte, ook al is het oppervlak gebogen
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &lijn
+            - |-
+              een rechte
+            - |-
+              een parabool
+            - |-
+              een cirkel
+            - |-
+              een schroeflijn
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met $u = 2$ is $z = 2v$: van de eerste graad in $v$.
+    - opgave: |-
+        $x = u$, $y = v$, $z = u^2 + v^2$, met $v = 1$
+      antwoord: |-
+        (B) $(u, 1, u^2 + 1)$: een parabool in het vlak $y = 1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *lijn
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Een cirkel krijg je als je de hoogte $z$ vasthoudt. Hier is $v$ vast, dus $y$.
+    - opgave: |-
+        $x = u\cos v$, $y = u\sin v$, $z = 3v$, met $u = 2$
+      antwoord: |-
+        (D) $(2\cos v, 2\sin v, 3v)$: een schroeflijn
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *lijn
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Van bovenaf zie je een cirkel, maar $z = 3v$ stijgt mee.
+        - antwoord: 0
+          uitleg: |-
+            Een rechte krijg je als je $v$ vasthoudt. Hier is $u$ vast.
+    - opgave: |-
+        $x = (4 + \cos v)\cos u$, $y = (4 + \cos v)\sin u$, $z = \sin v$, met $v = 0$
+      antwoord: |-
+        (C) $(5\cos u, 5\sin u, 0)$: een cirkel met straal 5, de buitenste cirkel van de torus
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *lijn
+    - opgave: |-
+        $x = v\cos u$, $y = v\sin u$, $z = 5 - 2v$, met $u = 0$
+      antwoord: |-
+        (A) $(v, 0, 5 - 2v)$: een rechte door de top van een kegel
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *lijn
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Een cirkel krijg je als je $v$ vasthoudt. Hier is $u$ vast.
+
+- id: b2-stuk
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Parametervoorstellingen
+  sectie: 2
+  tags: [parametervoorstelling, bereik, torus, parametervoorstelling bol]
+  opgave: |-
+    Een parametervoorstelling geeft soms maar een stuk van een oppervlak. Welk stuk hangt af van de waarden die de parameters aannemen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x = 6\cos\varphi\cos\lambda$, $y = 6\cos\varphi\sin\lambda$, $z = 6\sin\varphi$, met $-30^\circ \leqslant \varphi \leqslant 90^\circ$ en elke $\lambda$. Op welke hoogte $z$ ligt de rand van dit stuk van de bol?
+      antwoord: |-
+        $z = 6\sin(-30^\circ) = -3$: het stuk van de bol boven het vlak $z = -3$
+      nakijken: {getal: -3}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Let op het teken: een negatieve breedte ligt onder het $xy$-vlak.
+        - antwoord: 5.1962
+          uitleg: |-
+            Dat is $6\cos(-30^\circ)$, de straal van de rand. De hoogte is $6\sin\varphi$.
+    - opgave: |-
+        $x = (7 + 3\cos v)\cos u$, $y = (7 + 3\cos v)\sin u$, $z = 3\sin v$, met $0 \leqslant u \leqslant 2\pi$ en $0 \leqslant v \leqslant \pi$. Welke helft van de torus is dit?
+      antwoord: |-
+        (A) voor die $v$ is $\sin v \geqslant 0$, dus $z \geqslant 0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &helft
+            - |-
+              de bovenste helft
+            - |-
+              de onderste helft
+            - |-
+              de buitenste helft, het verst van de $z$-as
+            - |-
+              de binnenste helft, het dichtst bij de $z$-as
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De afstand tot de as hangt van $\cos v$ af, en die is hier zowel positief als negatief.
+    - opgave: |-
+        Dezelfde torus, met $0 \leqslant u \leqslant 2\pi$ en $\tfrac\pi2 \leqslant v \leqslant \tfrac{3\pi}2$. Welke helft is dit?
+      antwoord: |-
+        (D) voor die $v$ is $\cos v \leqslant 0$, dus de afstand tot de as is hoogstens 7
+      nakijken:
+        keuze:
+          juist: 3
+          opties: *helft
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Voor deze $v$ is $\cos v$ negatief of nul: $7 + 3\cos v$ is dan hoogstens 7.
+        - antwoord: 1
+          uitleg: |-
+            $\sin v$ gaat hier van $1$ naar $-1$: het stuk ligt zowel boven als onder.
+    - opgave: |-
+        $x = \cos u$, $y = v$, $z = \cos^2 u$, met $u, v \in \R$, is een stuk van de paraboolcilinder $z = x^2$. Bepaal de kleinste en de grootste $x$ van dat stuk.
+      antwoord: |-
+        $-1 \leqslant \cos u \leqslant 1$: van $-1$ tot $1$
+      nakijken: {getallen: [-1, 1]}
+      fouten:
+        - antwoord: [0, 1]
+          uitleg: |-
+            Dat zijn de grenzen van $z = \cos^2 u$. Kijk naar $x = \cos u$.
+    - opgave: |-
+        Waar of niet waar: $x = \e^u$, $y = v$, $z = \e^{2u}$, met $u, v \in \R$, geeft de hele paraboolcilinder $z = x^2$.
+      antwoord: |-
+        niet waar: $\e^u > 0$, dus alleen de punten met $x > 0$
+      nakijken: {waar: false}
 
 - id: b2-torus
   soort: bundel
@@ -830,6 +1466,99 @@
         $R = 2$, $h = 2\pi \cdot 0{,}5 \approx 3{,}14$, $L = \sqrt{(2\pi \cdot 2)^2 + h^2} \approx 12{,}95$, $\tan\alpha = \tfrac{h}{2\pi R}$: $\alpha \approx 14{,}04^\circ$
       nakijken: {getallen: [3.1416, 12.9531, 14.0362], tol: 0.01}
 
+- id: b2-links
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De schroeflijn
+  sectie: 3
+  tags: [schroeflijn, zin van doorlopen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{6mm}}c@{}}
+      \begin{tikzpicture}[zicht=.8,font=\scriptsize]
+        \cirkelzicht[accent!35]{.8}{0}{0}{0}{1}
+        \cirkelzicht[accent!35]{.8}{0}{0}{3}{1}
+        \draw[accent!35] ([xshift=-.8cm]0,0,0) -- ([xshift=-.8cm]0,0,3) ([xshift=.8cm]0,0,0) -- ([xshift=.8cm]0,0,3);
+        \foreach \a/\b in {120/300,480/660}{\draw[accent,densely dashed] plot[domain=\a:\b,samples=40,smooth,variable=\t] ({cos(\t)},{sin(\t)},{1.5*\t/360});}
+        \foreach \a/\b in {0/120,300/480,660/720}{\draw[accent,very thick] plot[domain=\a:\b,samples=40,smooth,variable=\t] ({cos(\t)},{sin(\t)},{1.5*\t/360});}
+        \node at (0,0,-.75) {figuur 1};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[zicht=.8,font=\scriptsize]
+        \cirkelzicht[accent!35]{.8}{0}{0}{0}{1}
+        \cirkelzicht[accent!35]{.8}{0}{0}{3}{1}
+        \draw[accent!35] ([xshift=-.8cm]0,0,0) -- ([xshift=-.8cm]0,0,3) ([xshift=.8cm]0,0,0) -- ([xshift=.8cm]0,0,3);
+        \foreach \a/\b in {60/240,420/600}{\draw[accent,densely dashed] plot[domain=\a:\b,samples=40,smooth,variable=\t] ({cos(\t)},{-sin(\t)},{1.5*\t/360});}
+        \foreach \a/\b in {0/60,240/420,600/720}{\draw[accent,very thick] plot[domain=\a:\b,samples=40,smooth,variable=\t] ({cos(\t)},{-sin(\t)},{1.5*\t/360});}
+        \node at (0,0,-.75) {figuur 2};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Volg een schroeflijn omhoog en kijk van bovenaf. In figuur 1 draai je dan tegen de klok in: de schroeflijn is rechtsdraaiend. In figuur 2 draai je met de klok mee: ze is linksdraaiend. De achterkant is gestreept. Is de schroeflijn rechtsdraaiend of linksdraaiend?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $(\cos t, \sin t, \tfrac t4)$
+      antwoord: |-
+        (A) $(\cos t, \sin t)$ draait tegen de klok in, en $z$ stijgt
+      nakijken:
+        keuze:
+          juist: 0
+          opties: &zin
+            - |-
+              rechtsdraaiend
+            - |-
+              linksdraaiend
+    - opgave: |-
+        $(\cos t, -\sin t, \tfrac t4)$
+      antwoord: |-
+        (B) $(\cos t, -\sin t)$ draait met de klok mee, en $z$ stijgt
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *zin
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Reken twee punten uit: van $(1, 0)$ bij $t = 0$ ga je naar $(0, -1)$ bij $t = \tfrac\pi2$.
+    - opgave: |-
+        $(\cos t, \sin t, -\tfrac t4)$
+      antwoord: |-
+        (B) als $t$ stijgt, daal je. Volg je de kromme omhoog, dan daalt $t$ en draai je met de klok mee.
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *zin
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Als $t$ stijgt, draai je tegen de klok in, maar dan daal je. Volg de kromme omhoog.
+    - opgave: |-
+        $(\sin t, \cos t, \tfrac t4)$
+      antwoord: |-
+        (B) van $(0, 1)$ naar $(1, 0)$: met de klok mee, en $z$ stijgt
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *zin
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Sinus en cosinus zijn verwisseld: van $(0, 1)$ bij $t = 0$ ga je naar $(1, 0)$ bij $t = \tfrac\pi2$.
+    - opgave: |-
+        $(-\cos t, -\sin t, \tfrac t4)$
+      antwoord: |-
+        (A) de kromme van a, een halve draai gedraaid om de $z$-as: de zin verandert niet
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *zin
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Beide coördinaten veranderen van teken: van $(-1, 0)$ ga je naar $(0, -1)$, nog altijd tegen de klok in.
+
 - id: b2-schroefcontext
   soort: bundel
   niveau: 2
@@ -870,6 +1599,86 @@
         $h = 2\pi \cdot 0{,}4 \cdot \tan30^\circ \approx 1{,}45$~cm
       nakijken: {getal: 1.451, tol: 0.01, eenheid: cm}
 
+- id: b2-kapperspaal
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [schroeflijn, uitrollen, spoed, figuur, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.095,font=\scriptsize]
+        \begin{scope}
+          \clip (0,0) rectangle (48,36);
+          \foreach \b in {-36,0}{\fill[rood-fel!75] (0,\b) -- (48,{\b+36}) -- (48,{\b+48}) -- (0,{\b+12}) -- cycle;}
+          \foreach \b in {-24,12}{\fill[blauw-fel!75] (0,\b) -- (48,{\b+36}) -- (48,{\b+48}) -- (0,{\b+12}) -- cycle;}
+          \foreach \b in {-24,-12,...,24}{\draw[grijs] (0,\b) -- (48,{\b+36});}
+        \end{scope}
+        \draw[grijs,thick] (0,0) rectangle (48,36);
+        \draw[<->] (28,9) -- (22.24,16.68) node[midway,below left=-1.5pt] {$b$};
+        \draw[<->] (38,16.5) -- (38,28.5) node[midway,right=-1pt] {$a$};
+        \draw[<->] (0,-2.5) -- (48,-2.5) node[midway,below] {$48$ cm};
+        \draw[<->] (50.5,0) -- (50.5,36) node[midway,right] {$36$ cm};
+      \end{tikzpicture}
+  opgave: |-
+    Een kapperspaal is een cilinder met een omtrek van 48~cm. Er lopen drie even brede stroken rond: rood, wit en blauw. De randen zijn schroeflijnen met een spoed van 36~cm. De figuur toont een stuk van de uitgerolde paal, zo hoog als één spoed.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang is de rand van een strook per winding, in cm?
+      antwoord: |-
+        $\sqrt{48^2 + 36^2} = 60$~cm
+      nakijken: {getal: 60, eenheid: cm}
+      fouten:
+        - antwoord: 84
+          uitleg: |-
+            Tel de zijden niet op: de rand is de schuine zijde.
+        - antwoord: 303.7339
+          uitleg: |-
+            48~cm is al de omtrek: vermenigvuldig niet nog eens met $2\pi$.
+    - opgave: |-
+        Hoe hoog is een strook, gemeten langs een beschrijvende (de lengte $a$ in de figuur), in cm?
+      antwoord: |-
+        drie stroken samen zijn één spoed hoog: $a = \tfrac{36}3 = 12$~cm
+      nakijken: {getal: 12, eenheid: cm}
+    - opgave: |-
+        Hoe breed is een strook, loodrecht op haar randen gemeten (de lengte $b$ in de figuur), in cm?
+      antwoord: |-
+        $b = a\cos\alpha$ met $\cos\alpha = \tfrac{48}{60}$: $b = 12 \cdot 0{,}8 = 9{,}6$~cm
+      nakijken: {getal: 9.6, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 7.2
+          uitleg: |-
+            Dat is $12\sin\alpha$. De hoek tussen $a$ en $b$ is de hellingshoek $\alpha$, en $b$ is de aanliggende zijde.
+        - antwoord: 15
+          uitleg: |-
+            $b$ is korter dan $a$: vermenigvuldig met $\cos\alpha$, deel er niet door.
+    - opgave: |-
+        De paal draait in 4~s één keer rond zijn as. Voor wie ernaar kijkt, lijken de stroken recht omhoog te schuiven. Hoe snel, in cm/s?
+      antwoord: |-
+        per toer schuift het patroon één spoed op: $\tfrac{36}4 = 9$~cm/s
+      nakijken: {getal: 9, eenheid: cm/s}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is $\tfrac{48}4$, de snelheid van de wand. Per toer schuift het patroon 36~cm omhoog.
+        - antwoord: 15
+          uitleg: |-
+            Dat is $\tfrac{60}4$, langs de rand van een strook. Omhoog is het maar 36~cm per toer.
+    - opgave: |-
+        Bij welke spoed $h$ zouden drie even brede stroken op deze paal elk $b = 8$~cm breed zijn? Geef $h$ in cm, op twee decimalen.
+      antwoord: |-
+        $\tfrac h3 \cdot \tfrac{48}{\sqrt{48^2 + h^2}} = 8$ geeft $2h = \sqrt{48^2 + h^2}$, dus $3h^2 = 48^2$: $h = 16\sqrt3 \approx 27{,}71$~cm
+      nakijken: {getal: 27.7128, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Dan is de hoogte $a$ gelijk aan 8~cm, en is $b$ kleiner.
+        - antwoord: 30
+          uitleg: |-
+            De hoek verandert mee met de spoed: $\cos\alpha$ is dan niet meer $0{,}8$.
+
 - id: b2-snijkromme
   soort: bundel
   niveau: 2
@@ -900,6 +1709,160 @@
         - antwoord: "cos(t) + sin(t)"
           uitleg: |-
             $y = 1 + \sin t$: vergeet de 1 niet.
+
+- id: b2-libellen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ruimtekrommen
+  sectie: 3
+  tags: [ruimtekromme, parameter als tijd, snijpunten, context]
+  opgave: |-
+    Drie libellen vliegen rond een vijver. Na $t$ seconden, met $0 \leqslant t \leqslant 4$, zijn ze in deze punten (eenheid 1~m):\par\smallskip
+    $P(t, t^2, 3t)$, \quad $Q(4 - t, 8 - 2t, 2t + 2)$ \quad en \quad $R(4 - t, t - 2, t)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Na hoeveel seconden botsen $P$ en $Q$?
+      antwoord: |-
+        $t = 4 - t$ geeft $t = 2$, en dan zijn ze allebei in $(2, 4, 6)$: na $2$~s
+      nakijken: {getal: 2, eenheid: s}
+    - opgave: |-
+        De banen van $P$ en $R$ snijden elkaar in één punt. Welk? Online geef je $x$, $y$ en $z$.
+      antwoord: |-
+        $P$ op tijdstip $t$ en $R$ op tijdstip $s$: $t = 4 - s$ en $3t = s$ geven $t = 1$ en $s = 3$; ook $t^2 = s - 2$ klopt: $(1, 1, 3)$
+      nakijken: {getallen: [1, 1, 3]}
+      fouten:
+        - antwoord: [2, 4, 6]
+          uitleg: |-
+            Met dezelfde $t$ zijn alleen de $x$-coördinaten van $P$ en $R$ gelijk. Gebruik voor elke baan een eigen parameter.
+        - antwoord: [3, 9, 9]
+          uitleg: |-
+            $R$ is daar op tijdstip 3, maar $P$ op tijdstip 1: vul in elke baan haar eigen tijdstip in.
+    - opgave: |-
+        Hoeveel seconden na de eerste libel komt de tweede in dat snijpunt?
+      antwoord: |-
+        $P$ is er na 1~s, $R$ na 3~s: $2$~s later, dus ze botsen niet
+      nakijken: {getal: 2, eenheid: s}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat de banen elkaar snijden, wil niet zeggen dat ze er op hetzelfde ogenblik zijn.
+        - antwoord: 3
+          uitleg: |-
+            Dat is het tijdstip van $R$. Trek er het tijdstip van $P$ van af.
+    - opgave: |-
+        Hoe ver zijn $P$ en $R$ van elkaar op het ogenblik dat $P$ in dat snijpunt is? In m, op twee decimalen.
+      antwoord: |-
+        $t = 1$: $P(1, 1, 3)$ en $R(3, -1, 1)$, dus $\sqrt{4 + 4 + 4} \approx 3{,}46$~m
+      nakijken: {getal: 3.4641, tol: 0.01, eenheid: m}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dat is het kwadraat van de afstand: neem nog de vierkantswortel.
+
+- id: b2-projecties
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Ruimtekrommen
+  sectie: 3
+  tags: [ruimtekromme, projectie, parametervoorstelling, figuur]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{3mm}}c@{}}
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \draw[black!14,very thin] (-2,-2) grid (2,2);
+        \draw[->,grijs] (-2.3,0) -- (2.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-2.3) -- (0,2.5) node[above,text=black] {$y$};
+        \draw[accent,thick] (0,0) circle[radius=2];
+        \node[below,inner sep=1.5pt] at (1,0) {$1$};
+        \node[left,inner sep=1.5pt] at (0,1) {$1$};
+        \node at (0,-3) {op het $xy$-vlak};
+      \end{tikzpicture}
+      &
+      \begin{tikzpicture}[scale=.5,font=\scriptsize]
+        \draw[black!14,very thin] (-2,-2) grid (2,2);
+        \draw[->,grijs] (-2.3,0) -- (2.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-2.3) -- (0,2.5) node[above,text=black] {$z$};
+        \draw[accent,thick] (-2,0) -- (2,2);
+        \node[below,inner sep=1.5pt] at (1,0) {$1$};
+        \node[above left,inner sep=1.5pt] at (0,1) {$1$};
+        \node at (0,-3) {op het $xz$-vlak};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    De figuur toont twee projecties van dezelfde ruimtekromme: een cirkel in het $xy$-vlak en een lijnstuk in het $xz$-vlak.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het hoogste punt van de kromme. Online geef je $x$, $y$ en $z$.
+      antwoord: |-
+        $z = 2$ hoort bij $x = 2$, en op de cirkel is dan $y = 0$: $(2, 0, 2)$
+      nakijken: {getallen: [2, 0, 2]}
+      fouten:
+        - antwoord: [2, 2, 2]
+          uitleg: |-
+            Het punt $(2, 2)$ ligt niet op de cirkel. Bij $x = 2$ hoort $y = 0$.
+    - opgave: |-
+        Neem $x = 2\cos t$ en $y = 2\sin t$. Schrijf $z$ als functie van $t$. Online geef je die uitdrukking.
+      antwoord: |-
+        Het lijnstuk ligt op $z = 1 + \tfrac x2$: $z = 1 + \cos t$
+      nakijken: {uitdr: "1 + cos(t)", letter: "t"}
+      fouten:
+        - antwoord: "1 + 2*cos(t)"
+          uitleg: |-
+            Dat is $1 + x$. De richtingscoëfficiënt van het lijnstuk is $\tfrac12$.
+        - antwoord: "2*cos(t)"
+          uitleg: |-
+            Dat is $z = x$. Lees op het lijnstuk af: $x = 0$ geeft $z = 1$.
+    - opgave: |-
+        Welke figuur is de projectie op het $yz$-vlak?
+      antwoord: |-
+        (C) $y = 2\sin t$ en $z = 1 + \cos t$: een ellips met middelpunt $(0, 1)$ en halve assen 2 en 1
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              een lijnstuk
+            - |-
+              een cirkel
+            - |-
+              een ellips
+            - |-
+              een stuk van een parabool
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $z = 1$ horen twee punten, met $y = 2$ en $y = -2$: dat kan niet op een schuin lijnstuk.
+        - antwoord: 1
+          uitleg: |-
+            $y$ gaat van $-2$ tot $2$, maar $z$ maar van $0$ tot $2$.
+    - opgave: |-
+        De kromme ligt in één vlak. Schrijf het in de vorm ${z = ax + by + c}$; online geef je $a$, $b$ en $c$.
+      antwoord: |-
+        $z = \tfrac12x + 1$: $a = 0{,}5$, $b = 0$, $c = 1$
+      nakijken: {getallen: [0.5, 0, 1]}
+      fouten:
+        - antwoord: [2, 0, 1]
+          uitleg: |-
+            Van $x = -2$ tot $x = 2$ stijgt $z$ maar 2: $a = \tfrac24$.
+        - antwoord: [1, 0, 1]
+          uitleg: |-
+            Dat is $z = 1 + \cos t$ gelezen als $1 + x$, maar $\cos t = \tfrac x2$.
+    - opgave: |-
+        Hoe ver liggen het hoogste en het laagste punt van de kromme van elkaar? Rond af op twee decimalen.
+      antwoord: |-
+        $(2, 0, 2)$ en $(-2, 0, 0)$: $\sqrt{4^2 + 2^2} \approx 4{,}47$
+      nakijken: {getal: 4.4721, tol: 0.01}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is alleen het hoogteverschil. De punten liggen ook horizontaal 4 uit elkaar.
+        - antwoord: 4
+          uitleg: |-
+            Dat is alleen de horizontale afstand. Er is ook een hoogteverschil van 2.
 
 - id: b2-waar
   soort: bundel
@@ -941,6 +1904,88 @@
         niet waar: met $\varphi = 90^\circ$ geeft elke $\lambda$ de pool
       nakijken: {waar: false}
       sectie: 2
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [altijd soms nooit, meerkeuze]
+  opgave: |-
+    Geldt de uitspraak altijd, soms (in sommige gevallen wel en in andere niet) of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een horizontaal vlak dat een omwentelingsoppervlak om de $z$-as snijdt, snijdt het volgens precies één cirkel.
+      antwoord: |-
+        (B) soms: bij een bol kan het, maar bij de torus zijn het meestal twee cirkels
+      nakijken:
+        keuze:
+          juist: 1
+          opties: &asn
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Denk aan een torus: het vlak $z = 0$ snijdt hem in een binnenste en een buitenste cirkel.
+      sectie: 1
+    - opgave: |-
+        Een vlak door de $z$-as snijdt de helicoïde $(u\cos v, u\sin v, 2v)$ in minstens één horizontale rechte.
+      antwoord: |-
+        (A) altijd: het vlak maakt een hoek $v$ met het $xz$-vlak, en de rechte met die $v$ ligt erin
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *asn
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De horizontale rechten door de $z$-as wijzen in alle richtingen, dus ook in die van het vlak.
+      sectie: 2
+    - opgave: |-
+        De schroeflijnen $(\cos t, \sin t, t)$ en $(\cos t, \sin t, t + k)$, met $0 < k < 2\pi$, hebben een gemeenschappelijk punt.
+      antwoord: |-
+        (C) nooit: ze liggen op dezelfde cilinder, en boven elk punt van de cirkel liggen hun hoogtes een veelvoud van $2\pi$ plus $k$ uit elkaar
+      nakijken:
+        keuze:
+          juist: 2
+          opties: *asn
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Rol de cilinder uit: je krijgt evenwijdige rechten. Alleen als $k$ een veelvoud van $2\pi$ is, vallen ze samen.
+      sectie: 3
+    - opgave: |-
+        Een ruimtekromme die op een bol ligt, ligt ook in een vlak.
+      antwoord: |-
+        (B) soms: een breedtecirkel wel, de kromme van Viviani niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties: *asn
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Denk aan de kromme van Viviani: een acht die over de bol gebogen is.
+      sectie: 3
+    - opgave: |-
+        Een vlak $ax + by + z = d$ heeft minstens één punt gemeen met de kubische schroeflijn $(t, t^2, t^3)$.
+      antwoord: |-
+        (A) altijd: $t^3 + bt^2 + at - d = 0$ heeft graad 3, en zo'n vergelijking heeft minstens één reële oplossing
+      nakijken:
+        keuze:
+          juist: 0
+          opties: *asn
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Hier staat er altijd een term $t^3$. Een veelterm van graad 3 gaat van $-\infty$ naar $+\infty$ en heeft dus een nulwaarde.
+      sectie: 3
 
 - id: b2-fout
   soort: bundel
@@ -986,6 +2031,210 @@
         Een vergelijking van graad 3 heeft hoogstens drie oplossingen. Hier is $t(t^2 + t + 1) = 0$, en $t^2 + t + 1$ heeft geen nulwaarden: één snijpunt, de oorsprong.
       nakijken: {getal: 1}
       sectie: 3
+
+- id: b2-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 3
+  tags: [zoek de fout, schroeflijn, spoed, lengte]
+  opgave: |-
+    Een leerling berekent hoe lang vijf windingen van de schroeflijn $(4\cos t, 4\sin t, 3t)$ zijn.\par\smallskip
+    Stap 1: de straal is $R = 4$.\par\smallskip
+    Stap 2: de spoed is $h = 3$.\par\smallskip
+    Stap 3: één winding is $L = \sqrt{(2\pi \cdot 4)^2 + 3^2} \approx 25{,}31$ lang.\par\smallskip
+    Stap 4: vijf windingen zijn $5L \approx 126{,}56$ lang.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap staat de fout? Online geef je het nummer van de stap.
+      antwoord: |-
+        stap $2$: 3 is $c$, de stijging per radiaal, en niet de stijging per draai
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Stap 3 past Pythagoras goed toe op de $R$ en de $h$ uit de vorige stappen. De fout staat vroeger.
+        - antwoord: 4
+          uitleg: |-
+            Alle windingen zijn even lang, dus maal 5 klopt. De fout staat vroeger.
+    - opgave: |-
+        Bereken de juiste spoed, op twee decimalen.
+      antwoord: |-
+        $h = 2\pi \cdot 3 = 6\pi \approx 18{,}85$
+      nakijken: {getal: 18.8496, tol: 0.01}
+      fouten:
+        - antwoord: 9.4248
+          uitleg: |-
+            Een volle draai is $2\pi$, niet $\pi$.
+    - opgave: |-
+        Hoe lang zijn de vijf windingen echt? Rond af op twee decimalen.
+      antwoord: |-
+        $5\sqrt{(8\pi)^2 + (6\pi)^2} = 5 \cdot 10\pi = 50\pi \approx 157{,}08$
+      nakijken: {getal: 157.0796, tol: 0.01}
+      fouten:
+        - antwoord: 31.4159
+          uitleg: |-
+            Dat is één winding. Er zijn er vijf.
+        - antwoord: 219.9115
+          uitleg: |-
+            Dat is $5(8\pi + 6\pi)$. Een winding is de schuine zijde: gebruik Pythagoras.
+    - opgave: |-
+        Het antwoord van de leerling past wel bij een andere schroeflijn, $(4\cos t, 4\sin t, ct)$. Bepaal $c$, op drie decimalen.
+      antwoord: |-
+        $2\pi c = 3$: $c = \tfrac3{2\pi} \approx 0{,}477$
+      nakijken: {getal: 0.4775, tol: 0.001}
+      fouten:
+        - antwoord: 18.8496
+          uitleg: |-
+            Dat is de spoed als $c = 3$. Hier moet de spoed 3 zijn: deel door $2\pi$.
+
+- id: b2-kegelkromme
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [ruimtekromme, kromme op oppervlak, helicoïde, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[zicht=.08,font=\scriptsize]
+        \draw[->,lijngrijs] (0,0,0) -- (0,0,46) node[above,text=black] {$z$};
+        \draw[->,lijngrijs] (0,0,0) -- (17,0,0) node[below left=-1pt,text=black] {$x$};
+        \draw[->,lijngrijs] (0,0,0) -- (0,17,0) node[right,text=black] {$y$};
+        \draw[grijs] (0,0,0) -- (20.5,0,41);
+        \draw[accent,thick] plot[domain=0:1125,samples=220,smooth,variable=\t] ({\t*pi/180*cos(\t)},{\t*pi/180*sin(\t)},{2*\t*pi/180});
+        \foreach \k in {1,2,3}{\fill ({2*pi*\k},0,{4*pi*\k}) circle (1.5pt);}
+      \end{tikzpicture}
+  opgave: |-
+    Neem de kromme $(t\cos t,\ t\sin t,\ 2t)$ met $t \geqslant 0$. De figuur toont het begin van de kromme, en de beschrijvende van de kegel uit a door het punt $(1, 0, 2)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat de kromme op een kegel $x^2 + y^2 = kz^2$ ligt. Online geef je $k$.
+      antwoord: |-
+        $x^2 + y^2 = t^2(\cos^2 t + \sin^2 t) = t^2 = \tfrac{z^2}4$: $k = \tfrac14 = 0{,}25$
+      nakijken: {getal: 0.25}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            $z = 2t$ geeft $t^2 = \tfrac{z^2}4$: de factor staat bij $z^2$.
+        - antwoord: 0.5
+          uitleg: |-
+            Uit $t = \tfrac z2$ volgt $t^2 = \tfrac{z^2}4$: kwadrateer ook de noemer.
+    - opgave: |-
+        De kromme ligt ook op een helicoïde. Op welke?
+      antwoord: |-
+        (B) neem $u = t$ en $v = t$: de kromme is een snijkromme van die helicoïde met de kegel
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $(u\cos v, u\sin v, v)$
+            - |-
+              $(u\cos v, u\sin v, 2v)$
+            - |-
+              $(u\cos v, u\sin v, \tfrac v2)$
+            - |-
+              $(u\cos v, u\sin v, 2u)$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Met $u = v = t$ is $z = t$ op die helicoïde, maar op de kromme is $z = 2t$.
+        - antwoord: 3
+          uitleg: |-
+            De kromme ligt er wel op, maar dat is de kegel: $z$ hangt daar niet van de draaihoek $v$ af.
+    - opgave: |-
+        De kromme snijdt de beschrijvende door $(1, 0, 2)$ in de top en daarna in elke draai één keer. Toon aan dat die snijpunten telkens even ver uit elkaar liggen. Online geef je die afstand, op twee decimalen.
+      antwoord: |-
+        $t = 2n\pi$ geeft $(2n\pi, 0, 4n\pi)$. Twee opeenvolgende punten verschillen $(2\pi, 0, 4\pi)$: de afstand is $2\pi\sqrt5 \approx 14{,}05$
+      nakijken: {getal: 14.0496, tol: 0.01}
+      fouten:
+        - antwoord: 12.5664
+          uitleg: |-
+            Dat is alleen het hoogteverschil $4\pi$. Ook $x$ verandert.
+        - antwoord: 6.2832
+          uitleg: |-
+            Dat is alleen het verschil in $x$. Ook de hoogte verandert.
+    - opgave: |-
+        Hoeveel punten heeft het stuk van de kromme met $0 \leqslant t \leqslant 20$ gemeen met het $yz$-vlak?
+      antwoord: |-
+        $t\cos t = 0$: $t = 0$, of $t = \tfrac\pi2 + n\pi \leqslant 20$ met $n = 0, 1, \ldots, 5$. Samen $7$ punten.
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Vergeet $t = 0$ niet: $t\cos t = 0$ geldt ook als $t = 0$.
+
+- id: b2-familie
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [parameter bepalen, niveaukromme, omwentelingsoppervlak, cilinder]
+  opgave: |-
+    Voor elk reëel getal $k$ is $z = x^2 + ky^2$ een ander oppervlak.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $k$ is het een omwentelingsoppervlak om de $z$-as?
+      antwoord: |-
+        $k = 1$: alleen dan komen $x$ en $y$ enkel voor als $x^2 + y^2$
+      nakijken: {getal: 1}
+    - opgave: |-
+        Voor welke $k$ is het een cilinder?
+      antwoord: |-
+        $k = 0$: dan is $y$ vrij, een paraboolcilinder $z = x^2$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan is het een ronde kom. In de vergelijking van een cilinder ontbreekt een veranderlijke.
+    - opgave: |-
+        Voor welke $k$ ligt de rechte $y = 2x$ van het $xy$-vlak op het oppervlak?
+      antwoord: |-
+        $z = 0$ en $y = 2x$: $x^2 + 4kx^2 = 0$ voor elke $x$, dus $k = -\tfrac14 = -0{,}25$
+      nakijken: {getal: -0.25}
+      fouten:
+        - antwoord: -0.5
+          uitleg: |-
+            $(2x)^2 = 4x^2$: kwadrateer ook de 2.
+        - antwoord: -4
+          uitleg: |-
+            Dat hoort bij de rechte $x = 2y$. Vul $y = 2x$ in.
+    - opgave: |-
+        Voor welke $k$ zijn de niveaukrommen op hoogte $c > 0$ ellipsen die in de $y$-richting drie keer zo lang zijn als in de $x$-richting? Rond af op drie decimalen.
+      antwoord: |-
+        De halve assen zijn $\sqrt c$ langs $x$ en $\sqrt{\tfrac ck}$ langs $y$: $\tfrac1{\sqrt k} = 3$, dus $k = \tfrac19 \approx 0{,}111$
+      nakijken: {getal: 0.1111, tol: 0.001}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Dan is de ellips in de $y$-richting drie keer zo kort: een grotere $k$ maakt ze smaller.
+        - antwoord: 0.3333
+          uitleg: |-
+            De halve as langs $y$ is $\sqrt{\tfrac ck}$: vergeet de wortel niet.
+    - opgave: |-
+        Toon aan dat er één parabool is die op al deze oppervlakken ligt. In welk vlak ligt ze?
+      antwoord: |-
+        (B) met $y = 0$ valt $k$ weg: $z = x^2$, voor elke $k$. Twee van die oppervlakken hebben alleen punten met $y = 0$ gemeen, want $(k - k')y^2 = 0$.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              het vlak $x = 0$
+            - |-
+              het vlak $y = 0$
+            - |-
+              het vlak $z = 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            In het vlak $x = 0$ krijg je $z = ky^2$, en die parabool verandert met $k$.
 
 - id: b2-denk
   soort: bundel
