@@ -113,6 +113,208 @@
             - |-
               nul
 
+- id: b1-kwadranten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantie berekenen
+  sectie: 1
+  tags: [covariantie, afwijkingen, teken, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.55cm,y=.55cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=1,ystep=1] (-5,-4) grid (4,4);
+        \gemlijnen{0}{0}{-5}{4}{-4}{4}
+        \punten[inkt]{(-4,-2) (-2,1) (0,3) (1,-3) (2,-1) (3,2)}
+        \gempunt{0}{0}
+        \node[above left,inner sep=2pt] at (0,0) {$G$};
+        \node[above left,inner sep=2pt] at (-4,-2) {$A$};
+        \node[above left,inner sep=2pt] at (-2,1) {$B$};
+        \node[above right,inner sep=2pt] at (0,3) {$C$};
+        \node[above right,inner sep=2pt] at (1,-3) {$D$};
+        \node[above right,inner sep=2pt] at (2,-1) {$E$};
+        \node[above right,inner sep=2pt] at (3,2) {$F$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont zes punten en de twee lijnen door hun gemiddelde punt $G$. De assen zijn weggelaten; elk hokje is 1 bij 1.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk punt geeft het grootste product $(x_i - \xbar)(y_i - \ybar)$?
+      antwoord: |-
+        (A) $A$: het product is $(-4) \cdot (-2) = 8$, bij $F$ is het $3 \cdot 2 = 6$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $A$
+            - |-
+              $B$
+            - |-
+              $C$
+            - |-
+              $D$
+            - |-
+              $E$
+            - |-
+              $F$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $C$ ligt het hoogst, maar op de verticale lijn door $G$: daar is $x_i - \xbar = 0$.
+        - antwoord: 5
+          uitleg: |-
+            Bij $F$ is het product $3 \cdot 2 = 6$. Links onder $G$ zijn beide afwijkingen negatief, en hun product is positief.
+    - opgave: |-
+        Bereken $s_{xy}$.
+      antwoord: |-
+        producten $8$, $-2$, $0$, $-3$, $-2$, $6$: $s_{xy} = \frac{7}{5} = 1{,}4$
+      nakijken: {getal: 1.4}
+      fouten:
+        - antwoord: 1.17
+          uitleg: |-
+            Je deelde door $n = 6$. De covariantie deelt door $n - 1$.
+        - antwoord: 4.2
+          uitleg: |-
+            Punten linksboven en rechtsonder $G$ geven een negatief product.
+    - opgave: |-
+        Je spiegelt de zes punten om de verticale lijn door $G$. Hoe groot is $s_{xy}$ dan?
+      antwoord: |-
+        elke $x_i - \xbar$ wisselt van teken: $s_{xy} = -1{,}4$
+      nakijken: {getal: -1.4}
+      fouten:
+        - antwoord: 1.4
+          uitleg: |-
+            Links en rechts wisselen van plaats, boven en onder niet. Wat gebeurt er met het teken van elk product?
+    - opgave: |-
+        Waar of niet waar: verschuif je de zes punten samen 3 hokjes naar rechts, dan wordt $s_{xy}$ groter.
+      antwoord: |-
+        niet waar: $G$ schuift mee, dus alle afwijkingen blijven dezelfde
+      nakijken: {waar: false}
+
+- id: b1-zwemplas
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantie berekenen
+  sectie: 1
+  tags: [covariantie, afwijkingen, terugredeneren, context, tabel, meerkeuze]
+  figuur:
+    code: |-
+      \kleinetabel[$x_i - \xbar$][$y_i - \ybar$]{5}{-8 & -5 & -1 & p & 10}{6 & 5 & 2 & -5 & q}
+  opgave: |-
+    Op vijf diepten $x$ (in m) in een zwemplas meet men de temperatuur $y$ van het water (in °C). Het gemiddelde punt is $(10, 14)$. De tabel toont de afwijkingen tot het gemiddelde, maar twee ervan zijn niet ingevuld: $p$ en $q$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $p$.
+      antwoord: |-
+        de som van de afwijkingen is $0$: $-8 - 5 - 1 + p + 10 = 0$, dus $p = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: -4
+          uitleg: |-
+            Dat is de som van de andere vier afwijkingen. Samen met $p$ moet de som $0$ zijn.
+    - opgave: |-
+        Hoeveel graden was het water op de grootste diepte?
+      antwoord: |-
+        $6 + 5 + 2 - 5 + q = 0$, dus $q = -8$: de temperatuur was $14 - 8 = 6$~°C
+      nakijken: {getal: 6, eenheid: '°C'}
+      fouten:
+        - antwoord: -8
+          uitleg: |-
+            Dat is $q$, de afwijking tot het gemiddelde. Tel daar nog $\ybar = 14$ bij op.
+        - antwoord: 22
+          uitleg: |-
+            $q$ is negatief: de som van alle afwijkingen moet $0$ zijn.
+    - opgave: |-
+        Bereken de covariantie, op twee decimalen.
+      antwoord: |-
+        producten $-48$, $-25$, $-2$, $-20$, $-80$: $s_{xy} = \frac{-175}{4} = -43{,}75$
+      nakijken: {getal: -43.75, tol: 0.01}
+      fouten:
+        - antwoord: -35
+          uitleg: |-
+            Je deelde door $n$. De covariantie deelt door $n - 1 = 4$.
+        - antwoord: 43.75
+          uitleg: |-
+            Kijk naar de tekens: bij elk punt hebben de twee afwijkingen een verschillend teken.
+    - opgave: |-
+        Wat is de eenheid van deze covariantie?
+      antwoord: |-
+        (C) meter maal °C: elk product is een afwijking in m maal een afwijking in °C
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              geen eenheid
+            - |-
+              °C per meter
+            - |-
+              meter maal °C
+            - |-
+              °C
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat geldt voor $r$, niet voor de covariantie.
+        - antwoord: 1
+          uitleg: |-
+            Dat is de eenheid van een helling. Bij de covariantie vermenigvuldig je afwijkingen.
+
+- id: b1-koppelen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Covariantie berekenen
+  sectie: 1
+  tags: [covariantie, redeneren, waar of niet waar]
+  opgave: |-
+    Je hebt vier $x$-waarden, $1$, $2$, $3$ en $6$, en vier $y$-waarden, $1$, $4$, $5$ en $14$. Je kiest zelf welke $y$ bij welke $x$ hoort. Elke waarde gebruik je één keer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot is $s_{xy}$ hoogstens?
+      antwoord: |-
+        koppel van klein naar groot. Met $\xbar = 3$ en $\ybar = 6$ zijn de producten $10$, $2$, $0$ en $24$: $s_{xy} = \frac{36}{3} = 12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Je deelde door $n$. De covariantie deelt door $n - 1 = 3$.
+    - opgave: |-
+        Hoe klein kan $s_{xy}$ worden?
+      antwoord: |-
+        koppel omgekeerd: $(1, 14)$, $(2, 5)$, $(3, 4)$, $(6, 1)$. Producten $-16$, $1$, $0$, $-15$: $s_{xy} = \frac{-30}{3} = -10$
+      nakijken: {getal: -10}
+      fouten:
+        - antwoord: -12
+          uitleg: |-
+            De kleinste waarde is niet zomaar het tegengestelde van de grootste. Koppel de grootste $y$ aan de kleinste $x$ en reken opnieuw.
+        - antwoord: -7.5
+          uitleg: |-
+            Je deelde door $n$. De covariantie deelt door $n - 1 = 3$.
+        - antwoord: 0
+          uitleg: |-
+            Een covariantie kan ook negatief zijn.
+    - opgave: |-
+        Vertrek van de koppeling met de grootste covariantie. Je wisselt alleen de $y$-waarden bij $x = 1$ en $x = 2$ om. Met hoeveel daalt $s_{xy}$?
+      antwoord: |-
+        de producten $10$ en $2$ worden $(-2) \cdot (-2) = 4$ en $(-1) \cdot (-5) = 5$, samen $3$ minder: $s_{xy}$ daalt met $\frac33 = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Zoveel daalt de som van de producten. Deel nog door $n - 1$.
+    - opgave: |-
+        Waar of niet waar: de koppeling met de grootste $s_{xy}$ heeft ook de grootste $r$.
+      antwoord: |-
+        waar: $s_x$ en $s_y$ hangen niet af van de koppeling, dus $r$ is telkens $s_{xy}$ gedeeld door hetzelfde positieve getal
+      nakijken: {waar: true}
+      sectie: 2
+
 - id: b1-rekenformule
   soort: bundel
   niveau: 1
@@ -148,6 +350,60 @@
       antwoord: |-
         $\xbar = 2$, $\ybar = 5$: $s_{xy} = \frac{62 - 70}{6} \approx -1{,}33$
       nakijken: {getal: -1.33, tol: 0.01}
+
+- id: b1-telefoon
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Covariantie en variantie
+  sectie: 1
+  tags: [covariantie, variantie, lineaire transformatie, context]
+  opgave: |-
+    Een leerling noteert elke dag hoeveel uur $x$ haar telefoon aan de lader hangt. De standaardafwijking is $s_x = 3$ uur. Bereken de covariantie van $x$ met
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x$ zelf;
+      antwoord: |-
+        $s_{xx} = s_x^2 = 3^2 = 9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De covariantie van $x$ met zichzelf is de variantie $s_x^2$, niet de standaardafwijking.
+    - opgave: |-
+        het aantal uren dat de telefoon die dag niet aan de lader hangt;
+      antwoord: |-
+        dat is $24 - x$, met $c = -1$: $s = -s_x^2 = -9$
+      nakijken: {getal: -9}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Hangt de telefoon langer aan de lader, dan blijft er minder tijd over: de covariantie is negatief.
+        - antwoord: 15
+          uitleg: |-
+            De $24$ is een verschuiving en telt niet mee.
+    - opgave: |-
+        het aantal minuten dat de telefoon aan de lader hangt;
+      antwoord: |-
+        dat is $60x$, met $c = 60$: $s = 60 \cdot 9 = 540$
+      nakijken: {getal: 540}
+      fouten:
+        - antwoord: 32400
+          uitleg: |-
+            Alleen één van de twee variabelen staat in minuten: de factor $60$ telt één keer, niet in het kwadraat.
+        - antwoord: 180
+          uitleg: |-
+            Begin bij de variantie $s_x^2 = 9$, niet bij de standaardafwijking.
+    - opgave: |-
+        het aantal uren in een dag, dus elke dag 24.
+      antwoord: |-
+        alle afwijkingen van een constante zijn $0$: $s = 0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 216
+          uitleg: |-
+            Een constante heeft geen afwijkingen tot haar gemiddelde. Wat is dan elk product?
 
 - id: b1-eenheden
   soort: bundel
@@ -275,6 +531,80 @@
         $s_y = \frac{s_{xy}}{r\,s_x} = \frac{-3}{-0{,}5} = 6$
       nakijken: {getal: 6}
 
+- id: b1-blog
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Correlatiecoëfficiënt
+  sectie: 2
+  tags: [correlatiecoëfficiënt, covariantie, ict, eenheden, context, tabel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|l|r|}\hline
+      \rowcolor{accent!12}functie & waarde \\ \hline
+      \texttt{COVARIANTIE.S} & $-15$ \\ \hline
+      \texttt{COVARIANTIE.P} & $-13{,}5$ \\ \hline
+      \texttt{STDEV.S} van $x$ & $2$ \\ \hline
+      \texttt{STDEV.S} van $y$ & $15$ \\ \hline
+      \texttt{CORRELATIE} & \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een blog over bordspellen vergelijkt van zijn artikels de lengte $x$ (in honderd woorden) en het aantal reacties $y$ van lezers. De tabel toont de uitvoer van een rekenblad. \texttt{COVARIANTIE.P} deelt door $n$, \texttt{COVARIANTIE.S} en \texttt{STDEV.S} rekenen met $n - 1$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal is $s_{xy}$, zoals in dit boek?
+      antwoord: |-
+        (A) $-15$: dit boek deelt door $n - 1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $-15$
+            - |-
+              $-13{,}5$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Die functie deelt door $n$.
+      sectie: 1
+    - opgave: |-
+        Over hoeveel artikels gaat het?
+      antwoord: |-
+        $-15(n - 1) = -13{,}5\,n$ (allebei $\Sxy$), dus $1{,}5n = 15$ en $n = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Dat is $n - 1$.
+      sectie: 1
+    - opgave: |-
+        De cel naast \texttt{CORRELATIE} is leeg gebleven. Welk getal hoort erin?
+      antwoord: |-
+        $r = \frac{-15}{2 \cdot 15} = -0{,}5$
+      nakijken: {getal: -0.5}
+      fouten:
+        - antwoord: -0.45
+          uitleg: |-
+            Je nam de covariantie met $n$, maar de standaardafwijkingen met $n - 1$. Gebruik overal dezelfde noemer.
+        - antwoord: 0.5
+          uitleg: |-
+            Het teken van $r$ is dat van de covariantie.
+    - opgave: |-
+        Iemand vervangt de lengte in honderd woorden door het aantal woorden zelf. Welke getallen geven \texttt{COVARIANTIE.S} en \texttt{CORRELATIE} dan? Online in die volgorde.
+      antwoord: |-
+        $a = 100$: $s_{xy} = -1500$, en $r = -0{,}5$ blijft
+      nakijken: {getallen: [-1500, -0.5]}
+      fouten:
+        - antwoord: [-1500, -50]
+          uitleg: |-
+            De covariantie wordt $100$ keer zo groot, maar $r$ hangt niet af van de eenheden.
+        - antwoord: [-0.15, -0.5]
+          uitleg: |-
+            $300$ woorden is $3$ honderdtallen: het aantal woorden is een groter getal. Vermenigvuldig met $100$.
+
 - id: b1-transfo
   soort: bundel
   niveau: 1
@@ -307,6 +637,81 @@
       antwoord: |-
         $ac = -1$: $s_{uv} = -8$, $r_{uv} = -0{,}64$
       nakijken: {getallen: [-8, -0.64]}
+
+- id: b1-schelpen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Andere eenheden
+  sectie: 2
+  tags: [eenheden, covariantie, correlatiecoëfficiënt, zoek de fout, context, tabel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|l|c|c|c|c|c|}\hline
+      \rowcolor{accent!12} & $x$ in & $y$ in & $s_x$ & $s_y$ & $s_{xy}$ \\ \hline
+      Ada & cm & g & $1{,}5$ & $4$ & $4{,}8$ \\ \hline
+      Bas & mm & g & $15$ & $4$ & $48$ \\ \hline
+      Cem & cm & mg & $1{,}5$ & $4000$ & $4800$ \\ \hline
+      Dina & mm & mg & $15$ & $4000$ & $4800$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Vier vrienden meten van dezelfde schelpen de lengte $x$ en de massa $y$. Ze gebruiken elk hun eigen eenheden. De tabel toont wat ze berekenen. Alle standaardafwijkingen zijn juist, maar één covariantie is fout.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $r$ met de getallen van Ada.
+      antwoord: |-
+        $r = \frac{4{,}8}{1{,}5 \cdot 4} = 0{,}8$
+      nakijken: {getal: 0.8}
+      fouten:
+        - antwoord: 0.13
+          uitleg: |-
+            Deel door $s_x\,s_y$, niet door het product van de varianties.
+    - opgave: |-
+        Wie heeft een foute covariantie?
+      antwoord: |-
+        (D) Dina: haar getallen geven $r = \frac{4800}{15 \cdot 4000} = 0{,}08$, die van de anderen $0{,}8$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              Ada
+            - |-
+              Bas
+            - |-
+              Cem
+            - |-
+              Dina
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Cem meet de massa in mg: $y$ en dus ook $s_{xy}$ worden $1000$ keer zo groot. Dat klopt.
+        - antwoord: 1
+          uitleg: |-
+            Bas meet de lengte in mm: $x$ en dus ook $s_{xy}$ worden $10$ keer zo groot. Dat klopt.
+    - opgave: |-
+        Wat is de juiste covariantie bij de eenheden van die persoon?
+      antwoord: |-
+        $a = 10$ en $c = 1000$ tegenover Ada: $s_{xy} = 10 \cdot 1000 \cdot 4{,}8 = 48\,000$
+      nakijken: {getal: 48000}
+      fouten:
+        - antwoord: 4800
+          uitleg: |-
+            Dina meet niet alleen de massa in mg, maar ook de lengte in mm. Beide factoren tellen.
+    - opgave: |-
+        Eli meet dezelfde schelpen in inch en gram. Welke covariantie vindt hij? Reken met 1 inch = 2,5~cm.
+      antwoord: |-
+        $a = \frac{1}{2{,}5}$ tegenover Ada: $s_{xy} = \frac{4{,}8}{2{,}5} = 1{,}92$
+      nakijken: {getal: 1.92}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Een inch is langer dan een centimeter, dus de lengten in inch zijn kleinere getallen: deel door $2{,}5$.
+        - antwoord: 4.8
+          uitleg: |-
+            Een andere eenheid voor de lengte verandert $s_{xy}$ wel. Alleen $r$ blijft.
 
 - id: b1-aflezen
   soort: bundel
@@ -357,6 +762,100 @@
               $0{,}4$
             - |-
               $0{,}9$
+
+- id: b1-drie-wolken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Aflezen uit een figuur
+  sectie: 2
+  tags: [covariantie, correlatiecoëfficiënt, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[x=.26cm,y=.26cm]
+          \diagram{0}{1}{10}{0}{1}{10}
+          \punten[inkt]{(3,4) (4,4.6) (5,5) (6,5.7) (7,6)}
+          \node[below] at (5,-1.1) {wolk 1};
+        \end{scope}
+        \begin{scope}[shift={(3.5,0)},x=.26cm,y=.26cm]
+          \diagram{0}{1}{10}{0}{1}{10}
+          \punten[inkt]{(1,3) (2,1) (3,6) (5,3) (6,9) (8,5) (9,9)}
+          \node[below] at (5,-1.1) {wolk 2};
+        \end{scope}
+        \begin{scope}[shift={(1.75,-4.2)},x=.26cm,y=.26cm]
+          \diagram{0}{1}{10}{0}{1}{10}
+          \punten[inkt]{(3,7) (4,6) (5,5) (6,4) (7,3)}
+          \node[below] at (5,-1.1) {wolk 3};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont drie puntenwolken op dezelfde schaal. De punten van wolk 3 liggen precies op één rechte.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke wolk heeft de grootste covariantie?
+      antwoord: |-
+        (B) wolk 2: haar punten liggen ver van het gemiddelde punt, met grote rechthoeken linksonder en rechtsboven
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              wolk 1
+            - |-
+              wolk 2
+            - |-
+              wolk 3
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Wolk 1 ligt het dichtst bij een stijgende rechte: dat gaat over $r$. De covariantie telt oppervlakten van rechthoeken.
+        - antwoord: 2
+          uitleg: |-
+            Wolk 3 daalt: haar covariantie is negatief.
+    - opgave: |-
+        Welke wolk heeft de grootste correlatiecoëfficiënt?
+      antwoord: |-
+        (A) wolk 1: ze ligt bijna op een stijgende rechte, dus $r$ is bijna $1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              wolk 1
+            - |-
+              wolk 2
+            - |-
+              wolk 3
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Een brede wolk geeft een grote covariantie. Bij $r$ telt hoe dicht de punten bij een rechte liggen.
+        - antwoord: 2
+          uitleg: |-
+            De samenhang is er het sterkst, maar dalend: $r$ is negatief.
+    - opgave: |-
+        Hoe groot is $r$ bij wolk 3?
+      antwoord: |-
+        alle punten liggen op een dalende rechte: $r = -1$
+      nakijken: {getal: -1}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De rechte daalt: het teken van $r$ is dat van de richtingscoëfficiënt.
+    - opgave: |-
+        Op beide assen staan centimeters. Met hoeveel vermenigvuldig je de covariantie van wolk 2 als je beide variabelen in millimeter noteert?
+      antwoord: |-
+        $a = c = 10$: met $10 \cdot 10 = 100$
+      nakijken: {getal: 100}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Beide variabelen worden $10$ keer zo groot, dus de factor telt twee keer.
+        - antwoord: 1
+          uitleg: |-
+            Dat geldt voor $r$. De covariantie hangt wel af van de eenheden.
 
 - id: b1-cs
   soort: bundel
@@ -566,6 +1065,93 @@
         $\vec u = (-2, 0, 2)$, $\vec v = (-2, 1, 1)$, $r = \frac{\sqrt3}{2}$: $\theta = 30^\circ$
       nakijken: {getal: 30}
 
+- id: b1-waaier
+  soort: bundel
+  niveau: 2
+  thema: |-
+    r als cosinus
+  sectie: 3
+  tags: [hoek, vectoren van afwijkingen, standaardafwijking, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\footnotesize]
+        \foreach \r in {1,2,3}{\draw[black!22,very thin] (0,0) circle (\r);}
+        \foreach \h in {0,30,...,330}{\draw[black!22,very thin] (0,0) -- (\h:3);}
+        \draw[inkt,very thick,->] (0,0) -- (0:2) node[below right,inner sep=2pt] {$x$};
+        \draw[accent,very thick,->] (0,0) -- (60:3) node[above right,inner sep=1pt] {$y$};
+        \draw[accent,very thick,->] (0,0) -- (150:3) node[above left,inner sep=1pt] {$z$};
+        \draw[inkt,very thick,->] (0,0) -- (180:1) node[below left,inner sep=2pt] {$w$};
+      \end{tikzpicture}
+  opgave: |-
+    Bij drie metingen liggen alle vectoren van afwijkingen in één vlak. De figuur toont dat vlak, met de vectoren van vier variabelen $x$, $y$, $z$ en $w$. Tussen twee stralen zit telkens $30^\circ$, tussen twee cirkels telkens 1 eenheid.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $r_{xy}$.
+      antwoord: |-
+        de hoek is $60^\circ$: $r_{xy} = \cos 60^\circ = 0{,}5$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Dat is de hoek in graden. De correlatie is de cosinus van die hoek.
+    - opgave: |-
+        Welke twee variabelen zijn ongecorreleerd?
+      antwoord: |-
+        (D) $y$ en $z$: hun vectoren staan loodrecht op elkaar, want $150^\circ - 60^\circ = 90^\circ$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $x$ en $y$
+            - |-
+              $x$ en $z$
+            - |-
+              $x$ en $w$
+            - |-
+              $y$ en $z$
+            - |-
+              $z$ en $w$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Tegengestelde vectoren geven $r = \cos 180^\circ = -1$, de sterkste dalende samenhang.
+    - opgave: |-
+        Bij welke twee variabelen liggen de drie punten van het spreidingsdiagram op een dalende rechte?
+      antwoord: |-
+        (C) $x$ en $w$: de hoek is $180^\circ$, dus $r = -1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $x$ en $y$
+            - |-
+              $x$ en $z$
+            - |-
+              $x$ en $w$
+            - |-
+              $y$ en $z$
+            - |-
+              $z$ en $w$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Daar is de hoek $150^\circ$: $r$ is negatief, maar niet $-1$.
+    - opgave: |-
+        Hoeveel keer zo groot als $s_x$ is $s_y$?
+      antwoord: |-
+        $s_x = \frac{\abs{\vec u}}{\sqrt{n - 1}}$, en net zo voor $y$: de verhouding is die van de lengten, $\frac32 = 1{,}5$
+      nakijken: {getal: 1.5}
+      fouten:
+        - antwoord: 2.25
+          uitleg: |-
+            Dat is de verhouding van de varianties. De standaardafwijking hoort bij de lengte zelf, niet bij haar kwadraat.
+        - antwoord: 0.67
+          uitleg: |-
+            Dat is $s_x$ gedeeld door $s_y$.
+
 - id: b1-wnw
   soort: bundel
   niveau: 2
@@ -618,6 +1204,115 @@
         niet waar: een verborgen variabele kan beide sturen
       nakijken: {waar: false}
       sectie: 4
+
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [redeneren, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Verklaar kort. Neem telkens $s_x > 0$ en $s_y > 0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Alle $x_i$ en alle $y_i$ zijn positief. Dan is ook $s_{xy}$ positief.
+      antwoord: |-
+        (B) soms: de afwijkingen tellen, niet de getallen zelf. $(1, 2)$, $(2, 1)$ geeft $s_{xy} = -0{,}5$, en $(1, 1)$, $(2, 2)$ geeft $s_{xy} = 0{,}5$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Neem de punten $(1, 2)$ en $(2, 1)$. Hoe groot is $s_{xy}$ daar?
+      sectie: 1
+    - opgave: |-
+        Je laat elk meetpunt twee keer meetellen. Dan verandert $r$.
+      antwoord: |-
+        (C) nooit: $\Sxy$, $\Sxx$ en $\Syy$ verdubbelen allemaal, dus $\frac{\Sxy}{\sqrt{\Sxx\,\Syy}}$ blijft gelijk
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De som $\Sxy$ verdubbelt wel. Wat gebeurt er met $\sqrt{\Sxx\,\Syy}$?
+      sectie: 2
+    - opgave: |-
+        Is $s_{xy} = 5$, dan is $s_x\,s_y$ minstens $5$.
+      antwoord: |-
+        (A) altijd: $\abs{r} \leqslant 1$, dus $\abs{s_{xy}} \leqslant s_x\,s_y$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Zoek een voorbeeld met $s_x\,s_y < 5$. Hoe groot zou $r$ dan zijn?
+      sectie: 3
+    - opgave: |-
+        Je neemt minstens drie verschillende punten van de parabool $y = x^2$. Dan is $r = 1$.
+      antwoord: |-
+        (C) nooit: dan moeten alle punten op één rechte liggen, en een rechte snijdt een parabool in hoogstens twee punten
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $r$ kan wel dicht bij $1$ liggen. Voor $r = 1$ moeten alle punten precies op één rechte liggen.
+        - antwoord: 0
+          uitleg: |-
+            $y$ hangt volledig af van $x$, maar $r$ meet alleen lineaire samenhang.
+      sectie: 3
+    - opgave: |-
+        Elk punt ligt rechtsboven of linksonder het gemiddelde punt. Dan is $r = 1$.
+      antwoord: |-
+        (B) soms: $r$ is zeker positief, maar alleen $1$ als de punten ook op één rechte liggen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Elk product is positief, dus $s_{xy} > 0$. Liggen de punten daarom op een rechte?
+      sectie: 3
 
 - id: b1-fout
   soort: bundel
@@ -724,6 +1419,73 @@
       nakijken: {getal: 90, eenheid: '%'}
       sectie: 3
 
+- id: b1-liedjes
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, correlatiecoëfficiënt, covariantie, terugredeneren, tabel]
+  figuur:
+    code: |-
+      {\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|>{\columncolor{accent!12}}l|c|c|c|c|c|}\hline
+      liedje & A & B & C & D & E \\ \hline
+      Emma ($x$) & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
+      Finn ($y$) & $2$ & $1$ & $3$ & $5$ & $4$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Emma en Finn rangschikken dezelfde vijf liedjes, van 1 (het beste) tot 5. Emma geeft liedje $i$ plaats $x_i$, Finn geeft het plaats $y_i$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $s_{xy}$.
+      antwoord: |-
+        $\xbar = \ybar = 3$, producten $2$, $2$, $0$, $2$, $2$: $s_{xy} = \frac84 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1.6
+          uitleg: |-
+            Je deelde door $n$. De covariantie deelt door $n - 1$.
+        - antwoord: 13.25
+          uitleg: |-
+            Je telde de producten $x_iy_i$ op. Neem eerst de afwijkingen tot het gemiddelde.
+      sectie: 1
+    - opgave: |-
+        Bereken $r_{xy}$.
+      antwoord: |-
+        $s_x^2 = s_y^2 = \frac{10}{4} = 2{,}5$: $r_{xy} = \frac{2}{2{,}5} = 0{,}8$
+      nakijken: {getal: 0.8}
+      fouten:
+        - antwoord: 0.32
+          uitleg: |-
+            Deel door $s_x\,s_y$, niet door $s_x^2\,s_y^2$.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de covariantie. Deel nog door $s_x\,s_y$.
+    - opgave: |-
+        Ook Gust rangschikt de vijf liedjes van 1 tot 5: $z_i$. De correlatie van Emma en Gust is $-1$. Welke plaats geeft Gust aan liedje D?
+      antwoord: |-
+        alle punten $(x_i, z_i)$ liggen op een dalende rechte, dus $z_i = 6 - x_i$: plaats $6 - 4 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is de plaats bij Emma. Bij $r = -1$ is de volgorde van Gust precies omgekeerd.
+      sectie: 3
+    - opgave: |-
+        Hoe groot is de correlatie van Finn en Gust?
+      antwoord: |-
+        $z = 6 - x$ keert het teken om: $r_{yz} = -r_{xy} = -0{,}8$
+      nakijken: {getal: -0.8}
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            Gust keert de volgorde van Emma om. Wat doet dat met het teken?
+        - antwoord: -1
+          uitleg: |-
+            $-1$ is de correlatie van Emma en Gust. Finn heeft niet dezelfde volgorde als Emma.
+
 - id: b1-fietsen
   soort: bundel
   niveau: 2
@@ -789,6 +1551,72 @@
         niet waar: $y = \abs{x - 3}$ ligt helemaal vast; er is alleen geen \textit{lineaire} samenhang
       nakijken: {waar: false}
 
+- id: b1-straatmuziek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Wat r niet zegt
+  sectie: 4
+  tags: [verborgen variabele, verklaarde variantie, context, meerkeuze]
+  opgave: |-
+    Een stad telt elke dag het aantal straatmuzikanten $x$ in de winkelstraat en het aantal volle vuilnisbakken $y$. Voor alle dagen van een jaar is $r = 0{,}5$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat verklaart de samenhang waarschijnlijk het best?
+      antwoord: |-
+        (B) het aantal bezoekers: op drukke dagen zijn er meer muzikanten én meer volle vuilnisbakken. De drukte is een verborgen variabele
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              het afval van de muzikanten
+            - |-
+              het aantal bezoekers
+            - |-
+              het toeval
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat kan een klein beetje meespelen, maar $r$ bewijst het niet. Wat doet beide aantallen tegelijk stijgen?
+    - opgave: |-
+        Voor welke dagen bereken je $r$ opnieuw om die uitleg na te gaan?
+      antwoord: |-
+        (B) bij ongeveer evenveel bezoekers speelt de drukte niet meer mee: is $r$ daar bijna $0$, dan verklaart de drukte de samenhang
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              dagen zonder muzikanten
+            - |-
+              dagen met evenveel bezoekers
+            - |-
+              alle dagen van twee jaar
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan is $x$ altijd $0$, dus $s_x = 0$ en bestaat $r$ niet.
+        - antwoord: 2
+          uitleg: |-
+            Met meer dagen ken je $r$ beter, maar je weet nog altijd niets over de bezoekers.
+    - opgave: |-
+        Hoeveel procent van de variantie van $y$ verklaart de regressierechte?
+      antwoord: |-
+        $r^2 = 0{,}25$: $25~\%$
+      nakijken: {getal: 25, eenheid: '%'}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            Dat is $r$. Het verklaarde deel is $r^2$.
+      sectie: 3
+    - opgave: |-
+        Waar of niet waar: uit $r = 0{,}5$ volgt dat een verbod op straatmuziek de stad netter maakt.
+      antwoord: |-
+        niet waar: samenhang is geen oorzaak; de bezoekers blijven komen, en hun afval ook
+      nakijken: {waar: false}
+
 - id: b1-bereik
   soort: bundel
   niveau: 2
@@ -815,6 +1643,81 @@
       antwoord: |-
         een beperkt bereik: binnen een smalle strook van $x$ zie je vooral de toevallige schommelingen, niet de stijgende tendens van de hele groep
 
+- id: b1-limonade
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wat r niet zegt
+  sectie: 4
+  tags: [lineaire samenhang, beperkt bereik, ict, context, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.27cm,y=.36cm,font=\scriptsize]
+        \diagram[$x$ (cl)][$y$]{6}{2}{22}{0}{1}{10}
+        \xas{6,10,...,22}\yas{0,2,...,10}
+        \punten[inkt]{(8,2) (10,5) (12,7) (14,8) (16,7) (18,5) (20,2)}
+      \end{tikzpicture}
+  opgave: |-
+    Voor een schoolfeest test een groepje limonade met verschillende hoeveelheden siroop: $x$~cl per liter. Proevers geven elke limonade een score $y$ op 10. De figuur toont de zeven resultaten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot is $r$ voor de zeven punten?
+      antwoord: |-
+        $r = 0$: de punten liggen symmetrisch rond $x = 14$, dus de producten links en rechts heffen elkaar op
+      nakijken: {getal: 0}
+    - opgave: |-
+        Bereken $r$ voor de vier punten met $x \leqslant 14$. Gebruik ICT en rond af op drie decimalen.
+      antwoord: |-
+        $(8, 2)$, $(10, 5)$, $(12, 7)$, $(14, 8)$: $r \approx 0{,}976$
+      nakijken: {getal: 0.976, tol: 0.001}
+      fouten:
+        - antwoord: 0.952
+          uitleg: |-
+            Dat is $r^2$.
+    - opgave: |-
+        Wat besluit het groepje het best uit alle zeven punten?
+      antwoord: |-
+        (C) er is een duidelijk verband, maar geen lineair; $r$ ziet dat niet
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              de hoeveelheid siroop heeft geen invloed op de score
+            - |-
+              meer siroop geeft een hogere score
+            - |-
+              de score stijgt tot ongeveer 14~cl per liter en daalt daarna
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $r = 0$ zegt alleen dat er geen lineaire samenhang is. Kijk naar de figuur.
+        - antwoord: 1
+          uitleg: |-
+            Dat klopt alleen links van $14$.
+    - opgave: |-
+        Een ander groepje proefde alleen limonade met 8 tot 14~cl siroop per liter en besluit: \textit{hoe meer siroop, hoe lekkerder}. Wat is er mis?
+      antwoord: |-
+        (A) een beperkt bereik: wat voor $8 \leqslant x \leqslant 14$ geldt, geldt daarbuiten niet vanzelf
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              ze besluiten iets over waarden van $x$ die ze niet testten
+            - |-
+              hun $r$ is te klein
+            - |-
+              ze moesten de siroop in ml meten
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Hun $r$ is bijna $1$. Kijk naar de waarden van $x$ die ze testten.
+        - antwoord: 2
+          uitleg: |-
+            $r$ hangt niet af van de eenheid.
+
 - id: b1-ongelijkheid
   soort: bundel
   niveau: 3
@@ -834,6 +1737,62 @@
         Wanneer geldt de gelijkheid?
       antwoord: |-
         als elke term 0 is: $y_i - \ybar = x_i - \xbar$ voor alle $i$, dus $y_i = x_i + c$
+
+- id: b1-extra-punt
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [covariantie, parameter, bewijs, waar of niet waar]
+  opgave: |-
+    Van vier punten is $(\xbar, \ybar) = (3, 5)$ en $s_{xy} = 4$. Er komt een punt $(p, q)$ bij. Dan wordt $\Sxy$ gelijk aan
+    \[ \Sxy + \frac{n}{n + 1}\,(p - \xbar)(q - \ybar) , \]
+    met $n$, $\xbar$, $\ybar$ en $\Sxy$ van vóór de toevoeging.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken de nieuwe covariantie als $(3, 5)$ erbij komt.
+      antwoord: |-
+        $\Sxy = 3 \cdot 4 = 12$ verandert niet, maar $n - 1$ wordt $4$: $s_{xy} = \frac{12}{4} = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            De som $\Sxy$ blijft gelijk, maar je deelt nu door $5 - 1$.
+        - antwoord: 2.4
+          uitleg: |-
+            Met vijf punten deel je door $n - 1 = 4$.
+    - opgave: |-
+        Bereken de nieuwe covariantie als $(8, 10)$ erbij komt.
+      antwoord: |-
+        $\Sxy = 12 + \frac45 \cdot 5 \cdot 5 = 32$: $s_{xy} = \frac{32}{4} = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 9.25
+          uitleg: |-
+            Je vergat de factor $\frac{n}{n + 1}$: het gemiddelde punt schuift mee.
+        - antwoord: 9
+          uitleg: |-
+            $\Sxy$ is hier $(n - 1)\,s_{xy} = 12$, niet $n\,s_{xy}$.
+    - opgave: |-
+        Er komt een punt $(8, q)$ bij, en de covariantie wordt $0$. Bereken $q$.
+      antwoord: |-
+        $12 + \frac45 \cdot 5(q - 5) = 0$, dus $q - 5 = -3$ en $q = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: -3
+          uitleg: |-
+            Dat is $q - \ybar$. Tel er nog $\ybar = 5$ bij op.
+    - opgave: |-
+        Waar of niet waar: ligt het nieuwe punt rechtsboven het oude gemiddelde punt, dan wordt $s_{xy}$ groter.
+      antwoord: |-
+        niet waar: $\Sxy$ stijgt, maar je deelt door $4$ in plaats van door $3$. Bij $(4, 6)$ is $s_{xy} = \frac{12{,}8}{4} = 3{,}2 < 4$
+      nakijken: {waar: false}
+    - opgave: |-
+        Toon de formule aan. Stel $d = p - \xbar$ en $e = q - \ybar$; het nieuwe gemiddelde punt is $\bigl(\xbar + \frac{d}{n + 1},\ \ybar + \frac{e}{n + 1}\bigr)$.
+      antwoord: |-
+        de $n$ oude punten geven samen $\Sxy + n \cdot \frac{de}{(n + 1)^2}$, want de sommen van de oude afwijkingen zijn $0$. Het nieuwe punt geeft $\frac{nd}{n + 1} \cdot \frac{ne}{n + 1}$. Samen is dat $\Sxy + \frac{n(1 + n)}{(n + 1)^2}\,de = \Sxy + \frac{n}{n + 1}\,de$
 
 - id: b1-grenzen
   soort: bundel
@@ -856,6 +1815,64 @@
       antwoord: |-
         bijvoorbeeld $(0, 0)$, $(3, 5)$, $(6, 10)$: afwijkingen $-3, 0, 3$ en $-5, 0, 5$, op één stijgende rechte
 
+- id: b1-onderweg
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [covariantie, correlatiecoëfficiënt, variantie, bewijs, context, waar of niet waar]
+  opgave: |-
+    Een leerling gaat met de bus en dan met de trein naar school. De busrit duurt $x$ minuten, de treinrit $y$ minuten, samen $t = x + y$. Over een jaar is $s_x = 3$ en $s_y = 4$. Je mag gebruiken dat $s_t^2 = s_x^2 + s_y^2 + 2s_{xy}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $s_{xt} = s_x^2 + s_{xy}$.
+      antwoord: |-
+        $t_i - \overline t = (x_i - \xbar) + (y_i - \ybar)$, dus $\som (x_i - \xbar)(t_i - \overline t) = \Sxx + \Sxy$; deel door $n - 1$
+    - opgave: |-
+        Stel dat $r_{xy} = 0$. Bereken $r_{xt}$.
+      antwoord: |-
+        $s_{xt} = 9$ en $s_t = \sqrt{9 + 16} = 5$: $r_{xt} = \frac{9}{3 \cdot 5} = 0{,}6$
+      nakijken: {getal: 0.6}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $t$ bevat $x$ zelf: ook als $x$ en $y$ niet samenhangen, hangen $x$ en $t$ wel samen.
+        - antwoord: 1.8
+          uitleg: |-
+            Deel ook door $s_x$. Een correlatie is nooit groter dan $1$.
+        - antwoord: 0.43
+          uitleg: |-
+            Standaardafwijkingen tel je niet zomaar op: $s_t$ is $\sqrt{9 + 16} = 5$, niet $7$.
+    - opgave: |-
+        Hoeveel procent van de variantie van de totale tijd verklaart de duur van de busrit dan?
+      antwoord: |-
+        $r_{xt}^2 = 0{,}36$: $36~\%$ (en de treinrit de andere $64~\%$)
+      nakijken: {getal: 36, eenheid: '%'}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Dat is $r_{xt}$. Het verklaarde deel is het kwadraat.
+      sectie: 3
+    - opgave: |-
+        Bij welke waarde van $r_{xy}$ zou $r_{xt} = 0$ zijn?
+      antwoord: |-
+        $s_{xt} = 0$ als $s_{xy} = -s_x^2 = -9$: $r_{xy} = \frac{-9}{3 \cdot 4} = -0{,}75$
+      nakijken: {getal: -0.75}
+      fouten:
+        - antwoord: -9
+          uitleg: |-
+            Dat is $s_{xy}$. Deel nog door $s_x\,s_y$.
+        - antwoord: -1
+          uitleg: |-
+            Ga na wanneer $s_{xt} = s_x^2 + s_{xy}$ nul is.
+    - opgave: |-
+        De leerling vindt $r_{xt} = 0{,}6$. Waar of niet waar: daaruit volgt dat de trein meestal langer rijdt op dagen dat de bus langer rijdt.
+      antwoord: |-
+        niet waar: in b is $r_{xt} = 0{,}6$ terwijl $r_{xy} = 0$
+      nakijken: {waar: false}
+
 - id: b1-symmetrisch
   soort: bundel
   niveau: 3
@@ -876,6 +1893,60 @@
       antwoord: |-
         niet waar: $\ybar = 0$ en $(n - 1)\,s_{xy} = \som x_i^4 > 0$ (als niet alle $x_i$ nul zijn)
       nakijken: {waar: false}
+
+- id: b1-cs-uiterste
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Cauchy-Schwarz
+  sectie: 3
+  tags: [cauchy-schwarz, maximum, minimum]
+  opgave: |-
+    Gebruik de ongelijkheid van Cauchy-Schwarz om een grootste of kleinste waarde te vinden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor $x$ en $y$ geldt $x^2 + y^2 = 45$. Hoe groot is $2x + y$ hoogstens? Kies $\vec u = (2, 1)$.
+      antwoord: |-
+        $(2x + y)^2 \leqslant (4 + 1) \cdot 45 = 225$: hoogstens $15$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 225
+          uitleg: |-
+            Dat is een grens voor $(2x + y)^2$. Neem nog de wortel.
+    - opgave: |-
+        Voor welk punt $(x, y)$ wordt die waarde bereikt? Online geef je $x$ en dan $y$.
+      antwoord: |-
+        gelijkheid als $(x, y) = k(2, 1)$; uit $2x + y = 5k = 15$ volgt $k = 3$: $(6, 3)$
+      nakijken: {getallen: [6, 3]}
+      fouten:
+        - antwoord: [-6, -3]
+          uitleg: |-
+            Daar is $2x + y = -15$: dat is de kleinste waarde.
+        - antwoord: [3, 6]
+          uitleg: |-
+            Daar is $2x + y = 12$. $(x, y)$ moet een veelvoud van $(2, 1)$ zijn.
+    - opgave: |-
+        Voor $a$, $b$ en $c$ geldt $a + 2b + 2c = 18$. Hoe klein kan $a^2 + b^2 + c^2$ worden?
+      antwoord: |-
+        met $\vec u = (1, 2, 2)$: $18^2 \leqslant 9(a^2 + b^2 + c^2)$, dus minstens $\frac{324}{9} = 36$
+      nakijken: {getal: 36}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In de ongelijkheid staat het kwadraat van het scalair product: $18^2$, niet $18$.
+        - antwoord: 108
+          uitleg: |-
+            Deel door $\abs{\vec u}^2 = 9$, niet door $\abs{\vec u} = 3$.
+    - opgave: |-
+        Voor welke $a$, $b$ en $c$ is dat zo? Online in die volgorde.
+      antwoord: |-
+        $(a, b, c) = k(1, 2, 2)$ met $9k = 18$, dus $k = 2$: $a = 2$, $b = 4$, $c = 4$
+      nakijken: {getallen: [2, 4, 4]}
+      fouten:
+        - antwoord: [3.6, 3.6, 3.6]
+          uitleg: |-
+            Met drie gelijke getallen is de som van de kwadraten $38{,}88$. Voor een gelijkheid moet $(a, b, c)$ een veelvoud van $(1, 2, 2)$ zijn.
 
 - id: b1-cs-toepassing
   soort: bundel
