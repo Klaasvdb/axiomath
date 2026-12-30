@@ -197,6 +197,74 @@
         $1 + 2\bigl(x - \tfrac\pi4\bigr) + 2\bigl(x - \tfrac\pi4\bigr)^2$
       nakijken: {uitdr: 1+2*(x-pi/4)+2*(x-pi/4)^2}
 
+- id: b3-teruglezen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Taylorveelterm rond $a$
+  sectie: 1
+  tags: [taylorveelterm, afgeleiden, terugredeneren]
+  opgave: |-
+    Van een functie $f$ ken je alleen haar Taylorveelterm van orde 3 rond 2: \[ T_3(x) = 5 - 3(x - 2)^2 + 4(x - 2)^3 . \]
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef $f(2)$, $f'(2)$, $f''(2)$ en $f'''(2)$, in die volgorde.
+      antwoord: |-
+        $f(2) = 5$, $f'(2) = 0$, $f''(2) = 2! \cdot (-3) = -6$, $f'''(2) = 3! \cdot 4 = 24$
+      nakijken: {getallen: [5, 0, -6, 24]}
+      fouten:
+        - antwoord: [5, 0, -3, 4]
+          uitleg: |-
+            Dat zijn de coëfficiënten. De $k$-de afgeleide is $k!$ keer de coëfficiënt.
+        - antwoord: [5, 0, -1.5, 0.6667]
+          uitleg: |-
+            Vermenigvuldig de coëfficiënt met $k!$, deel er niet door.
+        - antwoord: [5, 0, -6, 12]
+          uitleg: |-
+            $3! = 6$, niet 3.
+    - opgave: |-
+        Wat heeft $f$ in 2?
+      antwoord: |-
+        (A) een lokaal maximum: $f'(2) = 0$ en $f''(2) = -6 < 0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              een lokaal maximum
+            - |-
+              een lokaal minimum
+            - |-
+              geen extremum
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $f''(2) = -6$ is negatief: de grafiek ligt onder haar horizontale raaklijn.
+        - antwoord: 2
+          uitleg: |-
+            De term met $x - 2$ ontbreekt, dus $f'(2) = 0$. En $f''(2)$ is niet 0.
+    - opgave: |-
+        Geef de Taylorveelterm van orde 2 van de afgeleide $f'$ rond 2.
+      antwoord: |-
+        Leid $T_3$ af: $-6(x - 2) + 12(x - 2)^2$.
+      nakijken: {uitdr: -6*(x-2)+12*(x-2)^2}
+      fouten:
+        - antwoord: 5-3*(x-2)^2
+          uitleg: |-
+            Dat is $T_2$ van $f$ zelf. Leid $T_3$ af.
+        - antwoord: -6*(x-2)+24*(x-2)^2
+          uitleg: |-
+            De tweede afgeleide van $f'$ in 2 is 24. Deel die nog door $2!$.
+        - antwoord: -6*x+12*x^2
+          uitleg: |-
+            Rond 2 schrijf je de veelterm in machten van $x - 2$.
+    - opgave: |-
+        Waar of niet waar: uit $T_3$ volgt dat $f(3) = 6$.
+      antwoord: |-
+        niet waar: $T_3(3) = 6$, maar dat is alleen een benadering van $f(3)$. Zonder iets te weten over $f^{(4)}$ ken je de fout niet.
+      nakijken: {waar: false}
+
 - id: b3-benader
   soort: bundel
   niveau: 1
@@ -224,6 +292,157 @@
       antwoord: |-
         $1 - 0{,}08 + 0{,}001\,067 \approx 0{,}921\,067$
       nakijken: {getal: 0.9210667, tol: 1.0e-06}
+
+- id: b3-halveren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Benaderen met een veelterm
+  sectie: 2
+  tags: [maclaurinveelterm, benaderen, foutafschatting, context]
+  opgave: |-
+    Een programma berekent $\e^x$ voor $x > 0$ in drie stappen. Het halveert $x$ tot het een getal $u \leqslant 0{,}1$ krijgt. Dan berekent het $T_2(u) = 1 + u + \tfrac{u^2}{2}$. Ten slotte kwadrateert het de uitkomst even vaak als het halveerde, want $\e^{2u} = (\e^u)^2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe vaak halveert het programma voor $\e^3$?
+      antwoord: |-
+        $3 \to 1{,}5 \to 0{,}75 \to 0{,}375 \to 0{,}1875 \to 0{,}093\,75$: $5$ keer
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Na 4 keer is $u = 0{,}1875$, en dat is nog groter dan $0{,}1$.
+        - antwoord: 30
+          uitleg: |-
+            Je deelde 3 door $0{,}1$. Halveren gaat sneller: na 5 keer heb je door $2^5 = 32$ gedeeld.
+    - opgave: |-
+        Welke waarde vindt het programma voor $\e^3$? Rond af op twee decimalen.
+      antwoord: |-
+        $T_2(0{,}093\,75)^{32} \approx 1{,}098\,144\,5^{32} \approx 20{,}00$ (echte waarde $20{,}09$)
+      nakijken: {getal: 20.0, tol: 0.02}
+      fouten:
+        - antwoord: 8.5
+          uitleg: |-
+            Dat is $T_2(3)$, zonder te halveren: 3 ligt te ver van 0.
+        - antwoord: 1.098
+          uitleg: |-
+            Dat is $T_2(u)$. Je moet nog 5 keer kwadrateren.
+        - antwoord: 1.597
+          uitleg: |-
+            5 keer kwadrateren is niet de macht 5, maar de macht $2^5 = 32$.
+        - antwoord: 20.09
+          uitleg: |-
+            Dat is de echte waarde van $\e^3$. Het programma vindt iets minder.
+    - opgave: |-
+        De waarde $T_2(u)$ is hier $0{,}0128\,\%$ te klein. Bij kwadrateren verdubbelt zo'n kleine procentuele fout ongeveer, want $(1 - \delta)^2 \approx 1 - 2\delta$. Hoeveel procent is de uitkomst voor $\e^3$ dan ongeveer te klein?
+      antwoord: |-
+        5 keer verdubbelen: $32 \cdot 0{,}0128\,\% \approx 0{,}41\,\%$
+      nakijken: {getal: 0.41, tol: 0.01, eenheid: '%'}
+      fouten:
+        - antwoord: 0.064
+          uitleg: |-
+            Je vermenigvuldigde met 5. De fout verdubbelt 5 keer, dus vermenigvuldig met $2^5 = 32$.
+        - antwoord: 0.128
+          uitleg: |-
+            Je vermenigvuldigde met $2 \cdot 5 = 10$. De fout verdubbelt 5 keer, dus vermenigvuldig met $2^5 = 32$.
+    - opgave: |-
+        Het programma halveert één keer extra, en kwadrateert dus ook één keer extra. Hoeveel keer kleiner wordt de fout in $\e^3$ ongeveer?
+      antwoord: |-
+        De fout van $T_2(u)$ is ongeveer $\tfrac{u^3}{6}$ en wordt $2^3 = 8$ keer kleiner. Eén keer extra kwadrateren verdubbelt ze weer: samen $4$ keer kleiner.
+      nakijken: {getal: 4, tol: 0.2}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dat klopt voor $T_2(u)$, maar de extra kwadrering verdubbelt de fout weer.
+        - antwoord: 2
+          uitleg: |-
+            De fout van $T_2(u)$ is evenredig met $u^3$, niet met $u^2$: ze wordt 8 keer kleiner voor je kwadrateert.
+
+- id: b3-viergrafieken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Grafieken
+  sectie: 1
+  tags: [maclaurinveelterm, grafiek, aflezen, coëfficiënt]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.95cm,y=.6cm,font=\scriptsize]
+        \begin{scope}
+          \roosterleeg{-1}{1}{1}{-1}{1}{3}
+          \foreach \t in {-1,0,1}{\node[below,inner sep=2pt] at (\t,-1) {$\t$};}
+          \foreach \t in {0,1,2,3}{\node[left,inner sep=2pt] at (-1,\t) {$\t$};}
+          \kromme[line width=1.2pt]{-1}{1}{exp(-\x)}
+          \node[font=\sffamily\bfseries\footnotesize] at (0,-2.1) {1};
+        \end{scope}
+        \begin{scope}[shift={(3.6,0)}]
+          \roosterleeg{-1}{1}{1}{-1}{1}{3}
+          \foreach \t in {-1,0,1}{\node[below,inner sep=2pt] at (\t,-1) {$\t$};}
+          \foreach \t in {0,1,2,3}{\node[left,inner sep=2pt] at (-1,\t) {$\t$};}
+          \kromme[line width=1.2pt]{-1}{1}{2-exp(-\x)}
+          \node[font=\sffamily\bfseries\footnotesize] at (0,-2.1) {2};
+        \end{scope}
+        \begin{scope}[shift={(0,-7.3)}]
+          \roosterleeg{-1}{1}{1}{-1}{1}{3}
+          \foreach \t in {-1,0,1}{\node[below,inner sep=2pt] at (\t,-1) {$\t$};}
+          \foreach \t in {0,1,2,3}{\node[left,inner sep=2pt] at (-1,\t) {$\t$};}
+          \kromme[line width=1.2pt]{-1}{1}{2-exp(\x)}
+          \node[font=\sffamily\bfseries\footnotesize] at (0,-2.1) {3};
+        \end{scope}
+        \begin{scope}[shift={(3.6,-7.3)}]
+          \roosterleeg{-1}{1}{1}{-1}{1}{3}
+          \foreach \t in {-1,0,1}{\node[below,inner sep=2pt] at (\t,-1) {$\t$};}
+          \foreach \t in {0,1,2,3}{\node[left,inner sep=2pt] at (-1,\t) {$\t$};}
+          \kromme[line width=1.2pt]{-1}{1}{cos(\x r)}
+          \node[font=\sffamily\bfseries\footnotesize] at (0,-2.1) {4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafieken van vier functies. Welke grafiek hoort bij de Maclaurinveelterm $T_2$ in a, b en c? Kijk naar de helling in 0, en of de grafiek daar boven of onder haar raaklijn ligt. Online geef je het nummer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $T_2(x) = 1 + x - \tfrac12 x^2$
+      antwoord: |-
+        grafiek 2: $f'(0) = 1 > 0$ (stijgend) en $f''(0) = -1 < 0$ (onder haar raaklijn)
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Grafiek 3 daalt in 0. De coëfficiënt van $x$ is $f'(0)$, en die is hier positief.
+        - antwoord: 1
+          uitleg: |-
+            Kijk naar de tekens: $+x$ hoort bij een stijgende grafiek, $-\tfrac12 x^2$ bij een grafiek onder haar raaklijn. Bij grafiek 1 is het net omgekeerd.
+    - opgave: |-
+        $T_2(x) = 1 - x - \tfrac12 x^2$
+      antwoord: |-
+        grafiek 3: ze daalt in 0 en ligt daar onder haar raaklijn
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Grafiek 1 daalt ook in 0, maar ligt boven haar raaklijn: daar is $f''(0) > 0$.
+        - antwoord: 2
+          uitleg: |-
+            Grafiek 2 stijgt in 0. De coëfficiënt van $x$ is $f'(0)$, en die is hier negatief.
+    - opgave: |-
+        $T_2(x) = 1 - \tfrac12 x^2$
+      antwoord: |-
+        grafiek 4: de raaklijn in 0 is horizontaal, want de term met $x$ ontbreekt
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij grafiek 2 is de helling in 0 niet nul. Hier ontbreekt de term met $x$, dus $f'(0) = 0$.
+        - antwoord: 3
+          uitleg: |-
+            Bij grafiek 3 is de helling in 0 niet nul. Hier ontbreekt de term met $x$, dus $f'(0) = 0$.
+    - opgave: |-
+        Waar of niet waar: bij grafiek 1 is de coëfficiënt van $x^2$ in $T_2$ negatief.
+      antwoord: |-
+        niet waar: grafiek 1 ligt boven haar raaklijn in 0, dus $f''(0) > 0$ en de coëfficiënt $\tfrac{f''(0)}{2}$ is positief
+      nakijken: {waar: false}
 
 - id: b3-graf
   soort: bundel
@@ -268,6 +487,154 @@
             - |-
               $1 + x - x^3$
 
+- id: b3-tweeparabolen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Grafieken
+  sectie: 1
+  tags: [taylorveelterm, grafiek, aflezen, benaderen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize]
+        \rooster{0}{1}{6}{0}{1}{6}
+        \kromme[line width=1.3pt]{0.667}{6}{4/\x}
+        \kromme[grijs,dashed,thick]{0.634}{2.366}{4-4*(\x-1)+4*(\x-1)^2}
+        \kromme[grijs,densely dotted,thick]{0}{6}{2-(\x-2)+(\x-2)^2/2}
+        \fill[accent] (1,4) circle (2pt);
+        \fill[accent] (2,2) circle (2pt);
+        \node[right] at (2.36,5.6) {$P$};
+        \node[left] at (5.6,5.4) {$Q$};
+        \node[above,text=accent] at (5.5,.75) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De dikke kromme is de grafiek van $f(x) = \tfrac4x$. De parabolen $P$ (gestreept) en $Q$ (gestippeld) zijn allebei een Taylorveelterm $T_2$ van $f$, maar rond een ander punt: 1 of 2.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het voorschrift van $Q$.
+      antwoord: |-
+        $Q$ raakt de kromme in $(2, 2)$, dus $a = 2$. Met $f(2) = 2$, $f'(2) = -1$ en $f''(2) = 1$: $Q(x) = 2 - (x - 2) + \tfrac12(x - 2)^2$.
+      nakijken: {uitdr: 2-(x-2)+(x-2)^2/2}
+      fouten:
+        - antwoord: 2-(x-2)+(x-2)^2
+          uitleg: |-
+            Deel $f''(2) = 1$ nog door $2! = 2$.
+        - antwoord: 2-x+x^2/2
+          uitleg: |-
+            Rond 2 schrijf je de veelterm in machten van $x - 2$.
+        - antwoord: 4-4*(x-1)+4*(x-1)^2
+          uitleg: |-
+            Dat is $P$, de veelterm rond 1.
+    - opgave: |-
+        Hoe groot is de fout $|f(4) - Q(4)|$?
+      antwoord: |-
+        $Q(4) = 2 - 2 + 2 = 2$ en $f(4) = 1$, dus de fout is $1$ (af te lezen op de figuur)
+      nakijken: {getal: 1, tol: 0.05}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is $Q(4)$ zelf. Trek er $f(4)$ van af.
+    - opgave: |-
+        Welke parabool benadert $f(1{,}4)$ het best? Reken na.
+      antwoord: |-
+        (B) $Q$: $f(1{,}4) \approx 2{,}86$, $P(1{,}4) = 3{,}04$ en $Q(1{,}4) = 2{,}78$. Het punt 1 ligt dichter bij $1{,}4$, maar daar verandert $f$ veel sneller.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $P$
+            - |-
+              $Q$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $1{,}4$ ligt wel dichter bij 1 dan bij 2, maar de afstand is niet alles: de derde afgeleide van $f$ is bij 1 veel groter. Bereken $P(1{,}4)$ en $Q(1{,}4)$.
+    - opgave: |-
+        Waar of niet waar: omdat $Q$ een laagste punt heeft voor $x = 3$, heeft ook $f$ daar in de buurt een minimum.
+      antwoord: |-
+        niet waar: $f'(x) = -\tfrac{4}{x^2}$ is nooit 0. Ver van 2 zegt $Q$ weinig over $f$.
+      nakijken: {waar: false}
+
+- id: b3-extremum
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Grafieken
+  sectie: 1
+  tags: [maclaurinveelterm, extremum, parameter, denkopgave]
+  opgave: |-
+    Dicht bij 0 beslist de eerste term na $f(0)$ die niet nul is, hoe een grafiek eruitziet. Neem $f(x) = \cos x + p\,x^2$, met $p$ een reëel getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de coëfficiënt van $x^2$ in de Maclaurinveelterm $T_2$ van $f$, in functie van $p$.
+      antwoord: |-
+        $f''(x) = -\cos x + 2p$, dus $\tfrac{f''(0)}{2!} = \tfrac{2p - 1}{2} = p - \tfrac12$
+      nakijken: {letter: p, uitdr: p-1/2}
+      fouten:
+        - antwoord: 2*p-1
+          uitleg: |-
+            Dat is $f''(0)$. Deel nog door $2! = 2$.
+        - antwoord: p-1
+          uitleg: |-
+            In de veelterm van $\cos x$ is de coëfficiënt van $x^2$ gelijk aan $-\tfrac12$, niet $-1$.
+    - opgave: |-
+        De functie $f$ heeft in 0 een lokaal maximum als $p < g$, en anders niet. Bepaal $g$.
+      antwoord: |-
+        $f'(0) = 0$, en $f''(0) < 0$ als $p < \tfrac12$. Voor $p > \tfrac12$ is het een minimum, en ook voor $p = \tfrac12$ (zie c): $g = \tfrac12$.
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Niet het teken van $p$ telt, maar dat van de hele coëfficiënt $p - \tfrac12$.
+        - antwoord: 1
+          uitleg: |-
+            Let op de faculteit: de coëfficiënt van $x^2$ is $p - \tfrac12$.
+    - opgave: |-
+        Neem $p = \tfrac12$. Wat heeft $f$ dan in 0?
+      antwoord: |-
+        (B) een lokaal minimum: de term met $x^2$ valt weg, en $T_4(x) = 1 + \tfrac{x^4}{24}$ is overal minstens 1
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              een lokaal maximum
+            - |-
+              een lokaal minimum
+            - |-
+              geen extremum
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De cosinus alleen heeft in 0 een maximum, maar $\tfrac12 x^2$ heft de term $-\tfrac{x^2}{2}$ op. Kijk naar de volgende term, $\tfrac{x^4}{24}$.
+        - antwoord: 2
+          uitleg: |-
+            $f''(0) = 0$ beslist nog niets. Kijk naar de volgende term die niet nul is: $\tfrac{x^4}{24}$.
+    - opgave: |-
+        Wat heeft $h(x) = \e^x - x - \tfrac12 x^2$ in 0?
+      antwoord: |-
+        (C) geen extremum: $h(x) = 1 + \tfrac{x^3}{6} + \cdots$, en $x^3$ wisselt van teken in 0 (een buigpunt met een horizontale raaklijn)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              een lokaal maximum
+            - |-
+              een lokaal minimum
+            - |-
+              geen extremum
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $h'(0) = 0$ volstaat niet. De eerste term na de constante is $\tfrac{x^3}{6}$, en die is negatief voor $x < 0$.
+        - antwoord: 0
+          uitleg: |-
+            De termen met $x$ en $x^2$ vallen weg. Wat overblijft, begint met $1 + \tfrac{x^3}{6}$.
+
 - id: b3-rest1
   soort: bundel
   niveau: 1
@@ -296,6 +663,67 @@
         $\tfrac{0{,}5^4}{4!} \approx 0{,}002\,60$; $M = 1$ omdat $\e^t \leqslant 1$ voor $t \leqslant 0$
       nakijken: {getal: 0.002604, tol: 1.0e-05}
 
+- id: b3-welkem
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De restterm
+  sectie: 2
+  tags: [restterm, foutafschatting, afgeleiden]
+  opgave: |-
+    In $|R_n(x)| \leqslant \dfrac{M|x|^{n+1}}{(n+1)!}$ is $\bigl|f^{(n+1)}(t)\bigr| \leqslant M$ voor elke $t$ tussen 0 en $x$. Bepaal de kleinste $M$ die je mag nemen.
+  lijst: reeks
+  kolommen: 2
+  delen:
+    - opgave: |-
+        $f(x) = \e^{-x}$, \ $n = 3$, \ $x = 2$
+      antwoord: |-
+        $f^{(4)}(t) = \e^{-t}$ is het grootst in $t = 0$: $M = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 0.1353
+          uitleg: |-
+            Dat is de waarde in $t = 2$. Op $[0, 2]$ daalt $\e^{-t}$, dus ze is het grootst in 0.
+        - antwoord: 7.389
+          uitleg: |-
+            Dat is $\e^2$. De vierde afgeleide is $\e^{-t}$, en die is hoogstens $\e^0$.
+    - opgave: |-
+        $f(x) = \sin(2x)$, \ $n = 2$, \ $x = 0{,}3$
+      antwoord: |-
+        $f'''(t) = -8\cos(2t)$, in absolute waarde het grootst in $t = 0$: $M = 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            $M = 1$ geldt voor $\sin x$. Hier geeft elke keer afleiden een factor 2.
+        - antwoord: 4
+          uitleg: |-
+            Dat hoort bij $f''$. Voor $n = 2$ heb je de derde afgeleide nodig.
+        - antwoord: 16
+          uitleg: |-
+            Dat hoort bij de vierde afgeleide. Voor $n = 2$ heb je de derde nodig.
+    - opgave: |-
+        $f(x) = \ln(1 + x)$, \ $n = 2$, \ $x = 0{,}5$
+      antwoord: |-
+        $f'''(t) = \tfrac{2}{(1 + t)^3}$ is op $[0;\ 0{,}5]$ het grootst in $t = 0$: $M = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0.5926
+          uitleg: |-
+            Dat is de waarde in $t = 0{,}5$. De derde afgeleide daalt, dus ze is het grootst in 0.
+        - antwoord: 1
+          uitleg: |-
+            Dat hoort bij $f''(t) = -\tfrac{1}{(1 + t)^2}$. Voor $n = 2$ heb je de derde afgeleide nodig.
+    - opgave: |-
+        $f(x) = \ln(1 + x)$, \ $n = 2$, \ $x = -0{,}5$
+      antwoord: |-
+        Op $[-0{,}5;\ 0]$ is $\tfrac{2}{(1 + t)^3}$ het grootst in $t = -0{,}5$: $M = \tfrac{2}{0{,}5^3} = 16$
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de waarde in $t = 0$. Links van 0 is $1 + t$ kleiner, en de derde afgeleide dus groter.
+
 - id: b3-rest2
   soort: bundel
   niveau: 2
@@ -322,6 +750,84 @@
       antwoord: |-
         $f^{(n+1)}(t) = \tfrac{(-1)^n\, n!}{(1 + t)^{n+1}}$, dus $M = n!$ en de grens is $\tfrac{0{,}2^{n+1}}{n+1}$: $0{,}0004$ voor $n = 3$ en $0{,}000\,064$ voor $n = 4$, dus $n = 4$
       nakijken: {getal: 4}
+
+- id: b3-fouttabel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De restterm
+  sectie: 2
+  tags: [restterm, tabel, terugredeneren]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|c|c|c|}\hline
+      $x$ & $A$ & $B$ & $C$ & $D$ \\ \hline
+      0,4 & 116 & 9182 & 1182 & 106 \\ \hline
+      0,2 & 6,9 & 2140 & 140 & 6,7 \\ \hline
+      0,1 & 0,43 & 517 & 17 & 0,42 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    De tabel geeft de fout $|f(x) - T_n(x)|$, als veelvoud van $10^{-5}$: 17 betekent $17 \cdot 10^{-5}$. De kolommen $A$, $B$ en $C$ horen bij $f(x) = \e^x$, met $n = 1$, $2$ en $3$ in een andere volgorde. Kolom $D$ hoort bij $f(x) = \cos x$ met $n = 2$. Kijk telkens wat er met de fout gebeurt als je $x$ halveert.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke $n$ hoort bij $A$, bij $B$ en bij $C$? Antwoord in die volgorde.
+      antwoord: |-
+        Bij $\e^x$ is de fout voor kleine $x$ ongeveer evenredig met $x^{n+1}$. Bij $A$ wordt ze ongeveer 16 keer kleiner, bij $B$ 4 keer en bij $C$ 8 keer: $n = 3$, $1$ en $2$.
+      nakijken: {getallen: [3, 1, 2]}
+      fouten:
+        - antwoord: [4, 2, 3]
+          uitleg: |-
+            De fout is evenredig met $x^{n+1}$, niet met $x^n$. Trek overal 1 af.
+        - antwoord: [1, 3, 2]
+          uitleg: |-
+            Een hogere orde geeft dicht bij 0 een kleinere fout, geen grotere.
+    - opgave: |-
+        Welk getal komt er in kolom $C$ ongeveer bij \mbox{$x = 0{,}05$}? Rond af op één decimaal.
+      antwoord: |-
+        ongeveer acht keer kleiner dan 17: $\tfrac{17}{8} \approx 2{,}1$
+      nakijken: {getal: 2.1, tol: 0.1}
+      fouten:
+        - antwoord: 8.5
+          uitleg: |-
+            Als je $x$ halveert, halveert de fout niet: bij $C$ wordt ze telkens ongeveer 8 keer kleiner.
+        - antwoord: 4.25
+          uitleg: |-
+            Een factor 4 hoort bij $T_1$. In kolom $C$ wordt de fout telkens ongeveer 8 keer kleiner.
+    - opgave: |-
+        Hoeveel keer kleiner wordt de fout van $T_5$ van $\e^x$ ongeveer als je $x$ halveert, voor $x$ dicht bij 0?
+      antwoord: |-
+        De fout is ongeveer evenredig met $x^6$: $2^6 = 64$ keer.
+      nakijken: {getal: 64, tol: 2}
+      fouten:
+        - antwoord: 32
+          uitleg: |-
+            Dat is $2^5$. De fout van $T_5$ is evenredig met $x^6$.
+        - antwoord: 12
+          uitleg: |-
+            De factor is een macht: $2^6$, niet $2 \cdot 6$.
+    - opgave: |-
+        In kolom $D$ is $n = 2$, en toch wordt de fout telkens ongeveer 16 keer kleiner. Hoe komt dat?
+      antwoord: |-
+        (A) bij $\cos x$ is de coëfficiënt van $x^3$ nul, dus $T_2 = T_3$ en de fout begint met $\tfrac{x^4}{24}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              bij $\cos x$ is $T_3 = T_2$
+            - |-
+              bij $\cos x$ mag je $M = 1$ nemen
+            - |-
+              $\cos x$ is kleiner dan $\e^x$ voor $x > 0$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat klopt, maar een vaste $M$ verandert niet hoeveel keer kleiner de fout wordt als je $x$ halveert. Daarvoor telt de macht van $x$.
+        - antwoord: 2
+          uitleg: |-
+            Dat klopt, maar de functiewaarden zeggen niets over de fout. Kijk welke term na $T_2$ de eerste is die niet nul is.
 
 - id: b3-lagrange
   soort: bundel
@@ -386,6 +892,72 @@
         $\ln\bigl(1 + \tfrac14\bigr) = \ln\tfrac54 \approx 0{,}223$
       nakijken: {getal: 0.2231, tol: 0.001}
       sectie: 4
+
+- id: b3-welkex
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Gekende reeksen
+  sectie: 4
+  tags: [taylorreeks, logaritme, binomiaalreeks, boogtangens, terugredeneren]
+  opgave: |-
+    Je wilt het getal berekenen met de gegeven reeks. Welke $x$ vul je in? Kijk na of de reeks daar convergeert.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\ln 0{,}4$ met de reeks van $\ln(1 + x)$
+      antwoord: |-
+        $1 + x = 0{,}4$: $x = -0{,}6$
+      nakijken: {getal: -0.6}
+      fouten:
+        - antwoord: 0.4
+          uitleg: |-
+            Met $x = 0{,}4$ krijg je $\ln 1{,}4$. Los $1 + x = 0{,}4$ op.
+        - antwoord: 0.6
+          uitleg: |-
+            Let op het teken: $1 + x = 0{,}4$ geeft een negatieve $x$.
+    - opgave: |-
+        $\ln 5$ met de reeks van $\ln(1 + x)$. Gebruik $\ln 5 = -\ln\tfrac15$.
+      antwoord: |-
+        $1 + x = \tfrac15$: $x = -0{,}8$, en $\ln 5$ is het tegengestelde van de som
+      nakijken: {getal: -0.8}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            $\ln(1 + 4) = \ln 5$, maar de reeks convergeert alleen voor $-1 < x \leqslant 1$. Gebruik $\ln\tfrac15$.
+        - antwoord: 0.2
+          uitleg: |-
+            Met $x = 0{,}2$ krijg je $\ln 1{,}2$. Los $1 + x = \tfrac15$ op.
+    - opgave: |-
+        $\sqrt[3]{10}$ met de reeks van $\sqrt[3]{1 + x}$. Gebruik $\sqrt[3]{10} = 2\,\sqrt[3]{1 + x}$.
+      antwoord: |-
+        $10 = 8(1 + x)$: $x = \tfrac14$
+      nakijken: {getal: 0.25}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Voor $x = 9$ convergeert de binomiaalreeks niet. Breng eerst $8 = 2^3$ buiten de wortel.
+        - antwoord: 4
+          uitleg: |-
+            De factor 2 komt onder de derdemachtswortel als $2^3 = 8$, niet als 2.
+        - antwoord: 1.25
+          uitleg: |-
+            Dat is $1 + x$. Trek nog 1 af.
+    - opgave: |-
+        $\dfrac\pi6$ met de reeks van $\bgtan x$. Rond af op drie decimalen.
+      antwoord: |-
+        $x = \tan\tfrac\pi6 = \tfrac{1}{\sqrt3} \approx 0{,}577$
+      nakijken: {getal: 0.5774, tol: 0.0006}
+      fouten:
+        - antwoord: 0.5236
+          uitleg: |-
+            Dat is $\tfrac\pi6$ zelf. Je zoekt de $x$ met $\bgtan x = \tfrac\pi6$, dus $x = \tan\tfrac\pi6$.
+        - antwoord: 1.732
+          uitleg: |-
+            Dat is $\tan\tfrac\pi3$. Bovendien convergeert de reeks daar niet.
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is $\sin\tfrac\pi6$. Je hebt de tangens nodig.
 
 - id: b3-som2
   soort: bundel
@@ -478,6 +1050,66 @@
       antwoord: |-
         $= \e \cdot \e^x$: $\e + \e x + \tfrac\e2 x^2$, voor elke $x$
       nakijken: {uitdr: e+e*x+e*x^2/2}
+
+- id: b3-uitveelterm
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Substitueren
+  sectie: 3
+  tags: [maclaurinveelterm, substitutie, terugredeneren]
+  opgave: |-
+    Van een functie $f$ ken je alleen de Maclaurinveelterm $T_3(x) = 1 + 2x - x^2 + 3x^3$. Je kunt daar toch andere Maclaurinveeltermen uit afleiden. Let op de gevraagde orde: laat hogere machten weg.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef $T_3$ van $f(2x)$.
+      antwoord: |-
+        Vervang $x$ door $2x$: $1 + 4x - 4x^2 + 24x^3$.
+      nakijken: {uitdr: 1+4*x-4*x^2+24*x^3}
+      fouten:
+        - antwoord: 1+4*x-2*x^2+6*x^3
+          uitleg: |-
+            Neem de macht ook van de 2: $(2x)^2 = 4x^2$ en $(2x)^3 = 8x^3$.
+        - antwoord: 2+4*x-2*x^2+6*x^3
+          uitleg: |-
+            Dat is $T_3$ van $2f(x)$. Vervang $x$ door $2x$.
+    - opgave: |-
+        Geef $T_3$ van $x\,f(x)$.
+      antwoord: |-
+        $x \cdot (1 + 2x - x^2 + \cdots)$: $x + 2x^2 - x^3$
+      nakijken: {uitdr: x+2*x^2-x^3}
+      fouten:
+        - antwoord: x+2*x^2-x^3+3*x^4
+          uitleg: |-
+            Dat is $T_4$. Van orde 3 laat je de term met $x^4$ weg.
+    - opgave: |-
+        Geef $T_3$ van $\e^x f(x)$. Vermenigvuldig de twee veeltermen.
+      antwoord: |-
+        $(1 + 2x - x^2 + 3x^3)\bigl(1 + x + \tfrac{x^2}{2} + \tfrac{x^3}{6}\bigr)$ geeft tot en met $x^3$: $1 + 3x + \tfrac32 x^2 + \tfrac{19}{6}x^3$
+      nakijken: {uitdr: 1+3*x+3*x^2/2+19*x^3/6}
+      fouten:
+        - antwoord: 1+2*x-x^2/2+x^3/2
+          uitleg: |-
+            Je vermenigvuldigde de coëfficiënten van dezelfde macht. Werk het product uit: ook $2x \cdot x$ en $1 \cdot \tfrac{x^2}{2}$ geven een term met $x^2$.
+        - antwoord: 2+3*x-x^2/2+19*x^3/6
+          uitleg: |-
+            Dat is de som van de twee veeltermen. Je hebt het product nodig.
+    - opgave: |-
+        Tot welke orde ken je de Maclaurinveelterm van $f(x^2)$ zeker, als je alleen $T_3$ van $f$ hebt? Geef de hoogste orde.
+      antwoord: |-
+        $f(x^2) = 1 + 2x^2 - x^4 + 3x^6 + \cdots$ De volgende term heeft $x^8$ en ken je niet, maar de term met $x^7$ is zeker 0: orde $7$.
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De term met $x^7$ ken je ook: er komen alleen even machten voor, dus ze is 0.
+        - antwoord: 3
+          uitleg: |-
+            Vervang $x$ door $x^2$ in $T_3$: de laatste term wordt $3x^6$.
+        - antwoord: 8
+          uitleg: |-
+            De term met $x^8$ komt van de term met $x^4$ van $f$, en die ken je niet.
 
 - id: b3-lnreeks
   soort: bundel
@@ -672,6 +1304,115 @@
             - |-
               $\bigl]-\tfrac12, \tfrac12\bigr[$
 
+- id: b3-tweepunten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Convergentie-interval
+  sectie: 3
+  tags: [convergentie-interval, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.43cm,font=\scriptsize]
+        \draw[->,lijngrijs] (-5.6,0) -- (8.4,0) node[right,text=black] {$x$};
+        \foreach \t in {-5,...,8}{\draw[lijngrijs] (\t,.08) -- (\t,-.08);}
+        \draw[accent,thick] (1,.17) -- (1,-.17);
+        \fill[accent] (4,0) circle (2.4pt);
+        \draw[accent,fill=white,thick] (-4,0) circle (2.4pt);
+        \foreach \t in {-4,1,4}{\node[below=3pt] at (\t,0) {$\t$};}
+        \node[above=3pt] at (-4,0) {divergent};
+        \node[above=3pt] at (1,0) {midden};
+        \node[above=3pt] at (4.6,0) {convergent};
+      \end{tikzpicture}
+  opgave: |-
+    Een reeks $\sum a_n (x - 1)^n$ convergeert in $x = 4$ en divergeert in $x = -4$. Meer weet je niet. Wat besluit je voor de gegeven $x$?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $x = -1$
+      antwoord: |-
+        (A) convergeert zeker: $-1$ ligt op afstand 2 van het middelpunt 1, en 4 op afstand 3
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              convergeert zeker
+            - |-
+              divergeert zeker
+            - |-
+              niet te beslissen
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Vergelijk de afstanden tot het middelpunt 1: $-1$ ligt dichterbij dan 4, en daar convergeert de reeks.
+        - antwoord: 1
+          uitleg: |-
+            Het middelpunt is 1, niet 0. $-1$ ligt dichter bij 1 dan 4.
+    - opgave: |-
+        $x = 7$
+      antwoord: |-
+        (B) divergeert zeker: 7 ligt op afstand 6 van het middelpunt, verder dan $-4$ (afstand 5)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              convergeert zeker
+            - |-
+              divergeert zeker
+            - |-
+              niet te beslissen
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In $-4$, op afstand 5 van het middelpunt, divergeert de reeks. 7 ligt nog verder: op afstand 6.
+        - antwoord: 0
+          uitleg: |-
+            7 ligt op afstand 6 van het middelpunt. De reeks divergeert al op afstand 5.
+    - opgave: |-
+        $x = 5{,}5$
+      antwoord: |-
+        (C) niet te beslissen: de afstand $4{,}5$ ligt tussen 3 (convergent) en 5 (divergent)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              convergeert zeker
+            - |-
+              divergeert zeker
+            - |-
+              niet te beslissen
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je weet niet dat het interval in 4 stopt. Het kan ook verder lopen, bijvoorbeeld tot $5{,}8$.
+        - antwoord: 0
+          uitleg: |-
+            $5{,}5$ ligt verder van het middelpunt dan 4. Het interval kan al in 4 stoppen.
+    - opgave: |-
+        $x = -2$
+      antwoord: |-
+        (C) niet te beslissen: $-2$ ligt even ver van het middelpunt als 4. Is 4 een randpunt, dan kan de reeks in het andere randpunt $-2$ divergeren.
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              convergeert zeker
+            - |-
+              divergeert zeker
+            - |-
+              niet te beslissen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $-2$ ligt even ver als 4, maar het interval kan $]{-2}, 4]$ zijn: van twee randpunten hoort er soms maar één bij.
+        - antwoord: 1
+          uitleg: |-
+            Het interval kan best groter zijn dan $]{-2}, 4]$. Dan convergeert de reeks ook in $-2$.
+
 - id: b3-interval2
   soort: bundel
   niveau: 2
@@ -731,6 +1472,106 @@
               $[-1, 1[$
             - |-
               $]-1, 1]$
+
+- id: b3-middelpunt
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Convergentie-interval
+  sectie: 3
+  tags: [convergentie-interval, taylorreeks, parameter]
+  opgave: |-
+    Het middelpunt $a$ van een Taylorreeks bepaalt mee waar ze convergeert. Voor $a > 0$ is
+    \[ \frac1x = \frac{1}{a + (x - a)} = \frac1a \cdot \frac{1}{1 + \frac{x - a}{a}} , \]
+    en dat is de som van een meetkundige reeks met quotiënt $-\dfrac{x - a}{a}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal het convergentie-interval van de Taylorreeks van $\dfrac1x$ rond 3.
+      antwoord: |-
+        (A) $]0, 6[$: $\bigl|\tfrac{x - 3}{3}\bigr| < 1$ geeft $|x - 3| < 3$; in 0 en 6 is het quotiënt $\pm1$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $]0, 6[$
+            - |-
+              $]0, 6]$
+            - |-
+              $]2, 4[$
+            - |-
+              $]{-3}, 3[$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            In $x = 6$ is het quotiënt $-1$: de termen gaan niet naar 0, dus daar divergeert de reeks.
+        - antwoord: 2
+          uitleg: |-
+            De voorwaarde is $\bigl|\tfrac{x - 3}{3}\bigr| < 1$, niet $|x - 3| < 1$.
+        - antwoord: 3
+          uitleg: |-
+            Het interval ligt rond het middelpunt 3, niet rond 0.
+    - opgave: |-
+        De Taylorreeks van $\dfrac1x$ rond $a$ convergeert in $x = 10$ als $a > g$. Bepaal $g$.
+      antwoord: |-
+        Het interval is $]0, 2a[$, en $10 < 2a$ geeft $a > 5$: $g = 5$.
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            10 moet in het interval liggen, maar hoeft niet links van het middelpunt te liggen. Het interval is $]0, 2a[$.
+        - antwoord: 20
+          uitleg: |-
+            Je verdubbelde 10. Het interval is $]0, 2a[$, dus $2a$ moet groter zijn dan 10.
+    - opgave: |-
+        Je berekent $\tfrac1{10}$ met een vast aantal termen van de Taylorreeks van $\dfrac1x$ rond $a$. Met welke $a$ worden de termen het snelst klein?
+      antwoord: |-
+        (B) $a = 12{,}5$: het quotiënt is dan $\tfrac{2{,}5}{12{,}5} = 0{,}2$; voor $a = 8$ is het in absolute waarde $\tfrac28 = 0{,}25$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $a = 8$
+            - |-
+              $a = 12{,}5$
+            - |-
+              even snel
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            8 ligt dichter bij 10, maar het quotiënt telt, en dat is $\tfrac{|10 - a|}{a}$. Bereken het voor de twee waarden.
+        - antwoord: 2
+          uitleg: |-
+            Bereken $\tfrac{|10 - a|}{a}$ voor de twee waarden: ze zijn niet gelijk.
+    - opgave: |-
+        Er geldt ook \mbox{$\ln x = \ln 2 + \ln\bigl(1 + \tfrac{x - 2}{2}\bigr)$}. Bepaal het convergentie-interval van de Taylorreeks van $\ln x$ rond 2.
+      sectie: 4
+      antwoord: |-
+        (C) $]0, 4]$: $-1 < \tfrac{x - 2}{2} \leqslant 1$ geeft $0 < x \leqslant 4$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $]0, 4[$
+            - |-
+              $[0, 4]$
+            - |-
+              $]0, 4]$
+            - |-
+              $]1, 3]$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De reeks van $\ln(1 + u)$ convergeert ook in $u = 1$, dus het rechterrandpunt hoort erbij.
+        - antwoord: 1
+          uitleg: |-
+            In $x = 0$ is $u = -1$: daar staat min de harmonische reeks, en $\ln 0$ bestaat niet.
+        - antwoord: 3
+          uitleg: |-
+            De voorwaarde is $-1 < \tfrac{x - 2}{2} \leqslant 1$, niet $-1 < x - 2 \leqslant 1$.
 
 - id: b3-ln
   soort: bundel
@@ -891,6 +1732,158 @@
         $\tfrac{100}{2 \cdot 6371}$ km $\approx 0{,}007\,85$ km $\approx 7{,}85$ m
       nakijken: {getal: 7.848, tol: 0.01, eenheid: m}
 
+- id: b3-slackline
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, binomiaalreeks, benaderen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.6cm,y=.6cm,font=\scriptsize]
+        \draw[grijs,line width=3pt] (0,-1.9) -- (0,1.2);
+        \draw[grijs,line width=3pt] (9,-1.9) -- (9,1.2);
+        \draw[grijs,dashed] (0,0) -- (9,0);
+        \draw[accent,thick] (0,0) -- (4.5,-1.1) -- (9,0);
+        \draw[<->,grijs] (4.5,-.05) -- (4.5,-1.05);
+        \fill[accent] (4.5,-1.1) circle (1.8pt);
+        \node[above] at (2.25,0) {$d$};
+        \node[above] at (6.75,0) {$d$};
+        \node[right] at (4.5,-.42) {$h$};
+      \end{tikzpicture}
+  opgave: |-
+    Een slackline is een band tussen twee bomen op een afstand $2d$. Wie precies in het midden staat, duwt de band $h$ naar beneden. De band is eerst recht en wordt dan $L = 2\sqrt{d^2 + h^2} - 2d$ langer. Meestal is $h$ klein tegenover $d$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $\sqrt{d^2 + h^2} = d\sqrt{1 + \tfrac{h^2}{d^2}}$ en neem twee termen van de binomiaalreeks. Welke benadering vind je voor $L$?
+      antwoord: |-
+        (A) $\tfrac{h^2}{d}$: $L \approx 2d\bigl(1 + \tfrac{h^2}{2d^2}\bigr) - 2d = \tfrac{h^2}{d}$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $\dfrac{h^2}{d}$
+            - |-
+              $\dfrac{h^2}{2d}$
+            - |-
+              $\dfrac{h^2}{d^2}$
+            - |-
+              $\dfrac{2h^2}{d}$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is het verschil voor één helft van de band. Er zijn twee helften.
+        - antwoord: 2
+          uitleg: |-
+            Vermenigvuldig $\tfrac{h^2}{2d^2}$ nog met $2d$, niet met 2.
+        - antwoord: 3
+          uitleg: |-
+            In de binomiaalreeks staat de factor $\alpha = \tfrac12$: $\sqrt{1 + u} \approx 1 + \tfrac u2$.
+    - opgave: |-
+        De bomen staan 20 m uit elkaar en de band zakt 60 cm. Hoeveel cm wordt de band langer? Gebruik de benadering.
+      antwoord: |-
+        $d = 10$ m en $h = 0{,}6$ m: $\tfrac{0{,}36}{10} = 0{,}036$ m $= 3{,}6$ cm
+      nakijken: {getal: 3.6, tol: 0.01, eenheid: cm}
+      fouten:
+        - antwoord: 1.8
+          uitleg: |-
+            De bomen staan $2d$ uit elkaar, dus $d = 10$ m en niet 20 m.
+        - antwoord: 0.036
+          uitleg: |-
+            Dat is in meter. Zet nog om naar cm.
+    - opgave: |-
+        Een andere band tussen dezelfde bomen wordt 1 cm langer. Hoeveel cm zakt hij in het midden? Rond af op 1 cm.
+      antwoord: |-
+        $h \approx \sqrt{L\,d} = \sqrt{0{,}01 \cdot 10} \approx 0{,}316$ m: ongeveer $32$ cm
+      nakijken: {getal: 32, tol: 0.5, eenheid: cm}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            $h^2 = L\,d = 0{,}1$, dus $h = \sqrt{0{,}1}$. Je vergat de wortel.
+        - antwoord: 45
+          uitleg: |-
+            Je nam $d = 20$ m. De halve afstand is 10 m.
+        - antwoord: 0.316
+          uitleg: |-
+            Dat is in meter. Zet nog om naar cm.
+    - opgave: |-
+        Waar of niet waar: de benadering met twee termen geeft voor elke $h > 0$ een te grote waarde voor $L$.
+      antwoord: |-
+        waar: $\bigl(1 + \tfrac u2\bigr)^2 = 1 + u + \tfrac{u^2}{4} > 1 + u$, dus $\sqrt{1 + u} < 1 + \tfrac u2$ voor elke $u > 0$
+      nakijken: {waar: true}
+
+- id: b3-dobbelsteen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Contexten
+  sectie: 4
+  tags: [context, logaritme, taylorreeks, limiet, denkopgave]
+  opgave: |-
+    Een spelletje heeft een dobbelsteen met $n$ even waarschijnlijke uitkomsten, van 1 tot $n$. Je gooit $n$ keer. De kans dat je nooit 1 gooit, is $p_n = \Bigl(1 - \dfrac1n\Bigr)^n$, met $n \geqslant 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $\ln p_n = n\ln\Bigl(1 - \dfrac1n\Bigr)$ en gebruik de reeks van de logaritme. Geef de eerste twee termen. Online geef je hun som.
+      antwoord: |-
+        $n\bigl(-\tfrac1n - \tfrac{1}{2n^2} - \cdots\bigr)$: $-1 - \tfrac{1}{2n}$
+      nakijken: {letter: n, uitdr: -1-1/(2*n)}
+      fouten:
+        - antwoord: -1+1/(2*n)
+          uitleg: |-
+            Met $x = -\tfrac1n$ is ook $-\tfrac{x^2}{2}$ negatief: alle termen hebben een minteken.
+        - antwoord: 1-1/(2*n)
+          uitleg: |-
+            Vul $x = -\tfrac1n$ in, niet $x = \tfrac1n$.
+        - antwoord: -1/n-1/(2*n^2)
+          uitleg: |-
+            Dat is $\ln\bigl(1 - \tfrac1n\bigr)$. Vermenigvuldig nog met $n$.
+    - opgave: |-
+        Bereken $\displaystyle\lim_{n\to+\infty} p_n$. Rond af op drie decimalen.
+      antwoord: |-
+        $\ln p_n \to -1$, dus $p_n \to \e^{-1} \approx 0{,}368$
+      nakijken: {getal: 0.3679, tol: 0.001}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het grondtal gaat naar 1, maar de exponent gaat naar $+\infty$. Kijk naar $\ln p_n$.
+        - antwoord: 0
+          uitleg: |-
+            De kans om 1 te gooien wordt kleiner, maar je gooit ook vaker. Kijk naar $\ln p_n$.
+        - antwoord: -1
+          uitleg: |-
+            Dat is de limiet van $\ln p_n$.
+    - opgave: |-
+        Uit a volgt $p_n \approx \e^{-1} \cdot \e^{-1/(2n)}$. Neem $\e^u \approx 1 + u$. Hoeveel procent ligt $p_{20}$ dan ongeveer onder de limiet?
+      antwoord: |-
+        $\e^{-1/40} \approx 1 - \tfrac{1}{40}$: ongeveer $2{,}5\,\%$ (echte waarde $2{,}55\,\%$)
+      nakijken: {getal: 2.5, tol: 0.06, eenheid: '%'}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            De term is $\tfrac{1}{2n}$, niet $\tfrac1n$.
+        - antwoord: 97.5
+          uitleg: |-
+            Dat is hoeveel procent $p_{20}$ van de limiet is. Gevraagd is hoeveel ze eronder ligt.
+        - antwoord: 0.025
+          uitleg: |-
+            Zet nog om naar procent.
+    - opgave: |-
+        Vanaf welke $n$ ligt $p_n$ volgens die benadering minder dan $1\,\%$ onder de limiet?
+      antwoord: |-
+        $\tfrac{1}{2n} < 0{,}01$ geeft $n > 50$: vanaf $n = 51$
+      nakijken: {getal: 51}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            Voor $n = 50$ is het precies $1\,\%$, nog niet minder.
+        - antwoord: 101
+          uitleg: |-
+            De term is $\tfrac{1}{2n}$, niet $\tfrac1n$.
+
 - id: b3-atan
   soort: bundel
   niveau: 1
@@ -967,6 +1960,115 @@
       antwoord: |-
         $\tfrac{x^2 - \cdots}{x^2/2 - \cdots}$: $2$
       nakijken: {getal: 2}
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [maclaurinveelterm, restterm, convergentie-interval, tegenvoorbeeld, meerkeuze]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? De functie $f$ is zo vaak afleidbaar als je wilt. Verklaar, of geef een voorbeeld en een tegenvoorbeeld.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Als $f$ een even functie is, dan is haar Maclaurinveelterm $T_3$ gelijk aan $T_2$.
+      sectie: 1
+      antwoord: |-
+        (A) altijd: de grafiek van een even functie is symmetrisch om de $y$-as, en dan komen er alleen even machten voor. De coëfficiënt van $x^3$ is 0.
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Als $f(-x) = f(x)$, dan is $-f'''(-x) = f'''(x)$. Vul $x = 0$ in: $f'''(0) = 0$.
+    - opgave: |-
+        De Maclaurinveelterm $T_2$ van $f$ heeft graad 2.
+      sectie: 1
+      antwoord: |-
+        (B) soms: wel bij $\e^x$, niet bij $\sin x$, want daar is $T_2(x) = x$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Orde en graad zijn niet hetzelfde: als $f''(0) = 0$, valt de term met $x^2$ weg, zoals bij $\sin x$.
+    - opgave: |-
+        De Maclaurinveelterm $T_5$ geeft een betere benadering van $f(2)$ dan $T_2$.
+      sectie: 4
+      antwoord: |-
+        (B) soms: wel bij $\e^x$, niet bij $\ln(1 + x)$, want daar is $T_2(2) = 0$ en $T_5(2) \approx 5{,}07$, terwijl $\ln 3 \approx 1{,}10$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Buiten het convergentie-interval kunnen meer termen het erger maken. Probeer $f(x) = \ln(1 + x)$.
+    - opgave: |-
+        De bovengrens uit de afschatting van de restterm is gelijk aan de echte fout, als je $M$ zo klein mogelijk kiest en $x \neq 0$.
+      sectie: 2
+      antwoord: |-
+        (B) soms: bij $f(x) = x^2$ met $T_1(x) = 0$ is $M = 2$, en $\tfrac{2x^2}{2!} = x^2$ is precies de fout. Bij $\e^x$ is de bovengrens groter dan de fout.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het is een bovengrens: bij $\e^x$ is de echte fout kleiner.
+        - antwoord: 2
+          uitleg: |-
+            Als $f^{(n+1)}$ constant is, is er geen verschil. Probeer $f(x) = x^2$ met $T_1$.
+    - opgave: |-
+        Een reeks $\sum a_n x^n$ convergeert in $x = 3$ en divergeert in $x = -2$.
+      sectie: 3
+      antwoord: |-
+        (C) nooit: het convergentie-interval ligt rond 0. Als 3 erin ligt, dan ook elke $x$ met $|x| < 3$.
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Alleen de twee randpunten kunnen verschillen, en die liggen even ver van 0. $-2$ ligt dichter bij 0 dan 3.
 
 - id: b3-fouten
   soort: bundel
@@ -1081,6 +2183,81 @@
         waar: $f'(0) = 0$ en $f''(0) = -1 < 0$
       nakijken: {waar: true}
       sectie: 1
+
+- id: b3-breuk
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [maclaurinveelterm, taylorreeks, parameter, limiet, denkopgave]
+  opgave: |-
+    Je kunt $\e^x$ ook benaderen met een breuk in plaats van een veelterm. Neem $f(x) = \dfrac{1 + ax}{1 + bx}$, met $a$ en $b$ reële getallen. Gebruik $\dfrac{1}{1 + bx} = 1 - bx + b^2x^2 - b^3x^3 + \cdots$
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $a$ en $b$ hebben $f$ en $\e^x$ dezelfde Maclaurinveelterm $T_2$? Geef eerst $a$, dan $b$.
+      antwoord: |-
+        $f(x) = 1 + (a - b)x - b(a - b)x^2 + \cdots$ Dus $a - b = 1$ en $-b = \tfrac12$: $a = \tfrac12$, $b = -\tfrac12$.
+      nakijken: {getallen: [0.5, -0.5]}
+      fouten:
+        - antwoord: [1, 0]
+          uitleg: |-
+            Dan is $f(x) = 1 + x$ en klopt alleen $T_1$. Ook de coëfficiënt van $x^2$ moet $\tfrac12$ zijn.
+        - antwoord: [0, -1]
+          uitleg: |-
+            De coëfficiënt van $x^2$ in $\e^x$ is $\tfrac{1}{2!}$, niet 1.
+        - antwoord: [1.5, 0.5]
+          uitleg: |-
+            De coëfficiënt van $x^2$ in $f$ is $b^2 - ab = -b(a - b)$: let op het teken.
+    - opgave: |-
+        Bereken $f(0{,}2)$ met die $a$ en $b$, als benadering van $\e^{0{,}2}$. Rond af op vier decimalen.
+      antwoord: |-
+        $\tfrac{1{,}1}{0{,}9} \approx 1{,}2222$ (echte waarde $1{,}2214$)
+      nakijken: {getal: 1.2222, tol: 0.0001}
+      fouten:
+        - antwoord: 1.22
+          uitleg: |-
+            Dat is $T_2(0{,}2)$. Vul in de breuk in.
+        - antwoord: 0.8182
+          uitleg: |-
+            Je verwisselde teller en noemer. Dat is een benadering van $\e^{-0{,}2}$.
+    - opgave: |-
+        Bereken $\displaystyle\lim_{x\to0} \frac{f(x) - \e^x}{x^3}$ met die $a$ en $b$.
+      antwoord: |-
+        De coëfficiënt van $x^3$ is in $f$ gelijk aan $b^2(a - b) = \tfrac14$, en in $\e^x$ aan $\tfrac16$: $\tfrac14 - \tfrac16 = \tfrac{1}{12} \approx 0{,}083$.
+      nakijken: {getal: 0.08333, tol: 0.001}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is alleen de coëfficiënt van $x^3$ in $f$. Trek er die van $\e^x$ nog van af.
+        - antwoord: 0
+          uitleg: |-
+            De coëfficiënten zijn gelijk tot en met $x^2$, maar niet bij $x^3$.
+        - antwoord: -0.08333
+          uitleg: |-
+            Let op de volgorde: $f(x) - \e^x$.
+    - opgave: |-
+        Wat benadert $\e^x$ het best, als $x$ dicht bij 0 ligt?
+      antwoord: |-
+        (B) de breuk $f$: haar fout is ongeveer $\tfrac{x^3}{12}$, die van $T_2$ ongeveer $\tfrac{x^3}{6}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de veelterm $T_2$ van $\e^x$
+            - |-
+              de breuk $f$
+            - |-
+              ze zijn even goed
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Ze hebben dezelfde $T_2$, maar niet dezelfde fout. Vergelijk de limiet in c met $\lim \tfrac{\e^x - T_2(x)}{x^3} = \tfrac16$.
+        - antwoord: 0
+          uitleg: |-
+            Vergelijk de fouten: die van $T_2$ is ongeveer $\tfrac{x^3}{6}$, die van $f$ volgt uit c.
 
 - id: b3-denk
   soort: bundel
