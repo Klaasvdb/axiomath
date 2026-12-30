@@ -140,6 +140,102 @@
         waar: wie geen knoop twee keer bezoekt, gebruikt ook geen boog twee keer
       nakijken: {waar: true}
 
+- id: b2-welkerij
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Wandeling, spoor en pad
+  sectie: 1
+  tags: [wandeling]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{E/0/0, F/2.2/0, G/3.2/1.4, H/1.1/2.3, I/-0.8/1.5, J/1.1/1}
+        \bogen{E/F, F/G, G/H, H/I, I/E, J/E, J/F, J/H, J/I}
+      \end{tikzpicture}
+  opgave: |-
+    Kies telkens de juiste rij knopen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke rij is een cykel?
+      antwoord: |-
+        (B) $J, H, G, F, J$: terug in $J$, en geen andere knoop twee keer
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $E, F, J, H, I$
+            - |-
+              $J, H, G, F, J$
+            - |-
+              $F, G, I, E, F$
+            - |-
+              $E, F, J, E, F$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is een pad: een cykel eindigt in zijn beginknoop.
+        - antwoord: 2
+          uitleg: |-
+            Er is geen boog tussen $G$ en $I$.
+    - opgave: |-
+        Welke rij is een spoor, maar geen pad?
+      antwoord: |-
+        (C) $H, J, F, E, J$: vier verschillende bogen, maar $J$ staat er twee keer
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $I, E, J, F, G$
+            - |-
+              $E, F, J, E, F$
+            - |-
+              $H, J, F, E, J$
+            - |-
+              $G, F, J, G$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Geen enkele knoop staat er twee keer: dit is wel een pad.
+        - antwoord: 1
+          uitleg: |-
+            De boog $EF$ wordt twee keer gebruikt: dat is geen spoor.
+    - opgave: |-
+        Welke rij is een circuit, maar geen cykel?
+      antwoord: |-
+        (A) $E, F, J, H, I, J, E$: zes verschillende bogen, en je komt twee keer in $J$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $E, F, J, H, I, J, E$
+            - |-
+              $E, F, G, H, I, E$
+            - |-
+              $J, H, I, J, F$
+            - |-
+              $F, J, I, J, F$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Alleen de beginknoop komt terug: dit is wel een cykel.
+        - antwoord: 3
+          uitleg: |-
+            De bogen $FJ$ en $JI$ worden twee keer gebruikt: dat is geen circuit.
+    - opgave: |-
+        Je verlengt het pad $I, E, F$ achteraan met één knoop, zodat het een pad blijft. Hoeveel knopen kun je kiezen?
+      antwoord: |-
+        $2$: $G$ of $J$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $F$ heeft drie buren, maar $E$ staat al in het pad.
+
 - id: b2-paden
   soort: bundel
   niveau: 2
@@ -274,6 +370,51 @@
       antwoord: |-
         $2$: bijvoorbeeld $CD$ en $EF$
       nakijken: {getal: 2}
+
+- id: b2-stroomnet
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Samenhangend
+  sectie: 1
+  tags: [samenhangend, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.75]
+        \knopen{C/0/1.6, K/0/-0.1, L/1.3/0.75, M/2.8/0.75, N/3.9/1.6, P/3.9/-0.1, O/5/0.75, Q/6.4/0.75}
+        \bogen{C/K, C/L, K/L, L/M, M/N, M/P, N/O, O/P, O/Q}
+      \end{tikzpicture}
+  opgave: |-
+    De graaf toont een stroomnet: een centrale $C$, zeven posten en de kabels ertussen. Een post heeft stroom als er langs werkende kabels een pad is naar $C$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De kabel $LM$ valt uit. Hoeveel posten zitten zonder stroom?
+      antwoord: |-
+        $5$: $M$, $N$, $O$, $P$ en $Q$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Niet alleen $M$: ook alle posten achter $M$ krijgen geen stroom meer.
+    - opgave: |-
+        Bij hoeveel van de negen kabels is het net niet meer samenhangend als alleen die ene kabel uitvalt?
+      antwoord: |-
+        $2$: $LM$ en $OQ$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Kijk ook naar het uiteinde van het net: $Q$ hangt aan één kabel.
+    - opgave: |-
+        Hoeveel kabels moeten er minstens tegelijk uitvallen, zodat $N$ geen stroom heeft, terwijl $LM$ blijft werken?
+      antwoord: |-
+        $2$: bijvoorbeeld $MN$ en $NO$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Teken één kabel bij, zodat het net altijd samenhangend blijft als er één kabel uitvalt.
+      antwoord: |-
+        een kabel van $Q$ naar $C$, $K$ of $L$: dan ligt elke kabel op een cykel
 
 - id: b2-cykels
   soort: bundel
@@ -479,6 +620,54 @@
         ja: alle graden zijn even
       nakijken: {waar: true}
 
+- id: b2-doortocht
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Eulercircuit en eulerspoor
+  sectie: 2
+  tags: [eulercircuit, eulerspoor, graad]
+  opgave: |-
+    Je schrijft een eulercircuit of een eulerspoor als een rij knopen, met het begin en het einde erbij.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In de rij van een eulercircuit staan 13 knopen. Hoeveel bogen heeft de graaf?
+      antwoord: |-
+        $12$: elke stap van een knoop naar de volgende is een boog
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Tel de stappen, niet de knopen: tussen 13 knopen in een rij zijn er 12 stappen.
+    - opgave: |-
+        Een eulercircuit begint in $A$, en $\gr{B} = 6$. Hoe vaak staat $B$ in de rij?
+      antwoord: |-
+        $3$: elke doortocht gebruikt twee bogen
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Elke keer dat je door $B$ komt, gebruik je twee bogen: één om aan te komen en één om te vertrekken.
+    - opgave: |-
+        Een eulercircuit begint in $A$, en $\gr{A} = 4$. Hoe vaak staat $A$ in de rij?
+      antwoord: |-
+        $3$: vooraan, achteraan en bij één doortocht
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Het begin en het einde gebruiken samen maar twee van de vier bogen: er is nog een doortocht.
+    - opgave: |-
+        Een eulerspoor loopt van $U$ naar een andere knoop $V$, en $\gr{U} = 5$. Hoe vaak staat $U$ in de rij?
+      antwoord: |-
+        $3$: vooraan en bij twee doortochten
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Tel ook de beginplaats mee: het vertrek gebruikt één boog, de twee doortochten de andere vier.
+
 - id: b2-circuit1
   soort: bundel
   niveau: 1
@@ -533,6 +722,44 @@
     Waar moet een eulerspoor beginnen en eindigen? Geef er een.
   antwoord: |-
     in $A$ en $C$, de knopen met een oneven graad; bijvoorbeeld $A, B, C, E, A, D, E, F, C$
+
+- id: b2-eulercontrole
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een eulerroute zoeken
+  sectie: 2
+  tags: [eulerspoor, fout zoeken]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{W/0/0, X/0/1.6, Y/1.4/0.8, Z/2.8/1.6, V/2.8/0, U/4.2/0.8}
+        \bogen{W/X, W/Y, X/Y, Y/Z, Y/V, Z/V, Z/U, V/U}
+      \end{tikzpicture}
+  opgave: |-
+    Is de rij knopen een eulerspoor van de graaf? Zo niet, wat loopt er mis?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $Z, Y, X, W, Y, V, U, Z, V$
+      antwoord: |-
+        ja: alle 8 bogen, elk één keer
+      nakijken: {waar: true}
+    - opgave: |-
+        $V, Z, Y, W, X, Y, V, U$
+      antwoord: |-
+        nee: de boog $UZ$ ontbreekt
+      nakijken: {waar: false}
+    - opgave: |-
+        $V, U, Z, V, Y, W, X, Y, V$
+      antwoord: |-
+        nee: de boog $VY$ staat er twee keer in, en $YZ$ ontbreekt
+      nakijken: {waar: false}
+    - opgave: |-
+        $Z, U, V, Y, W, X, Y, Z, V$
+      antwoord: |-
+        ja: alle 8 bogen, elk één keer
+      nakijken: {waar: true}
 
 - id: b2-sneeuw
   soort: bundel
@@ -651,6 +878,80 @@
         $1$: een boog tussen $A$ en $D$
       nakijken: {getal: 1}
 
+- id: b2-nachtwaker
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Elke boog één keer
+  sectie: 2
+  tags: [model opstellen, eulerspoor, eulercircuit, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8,font=\footnotesize]
+        \draw[thick] (0,0) rectangle (5.4,3) (0,1.5) -- (5.4,1.5) (1.8,1.5) -- (1.8,3) (3.6,0) -- (3.6,3);
+        \foreach \x/\y in {0.5/1.5, 1.3/1.5, 2.7/1.5, 4.5/1.5}{\fill[accent] (\x-.22,\y-.07) rectangle (\x+.22,\y+.07);}
+        \foreach \x/\y in {1.8/2.25, 3.6/2.25, 3.6/0.75}{\fill[accent] (\x-.07,\y-.22) rectangle (\x+.07,\y+.22);}
+        \node at (0.9,2.25) {1}; \node at (2.7,2.25) {2}; \node at (4.5,2.25) {3}; \node at (4.5,0.75) {4}; \node at (1.8,0.75) {hal};
+      \end{tikzpicture}
+  opgave: |-
+    Het grondplan toont een bibliotheek met een hal en vier zalen. De dikke streepjes zijn deuren. Een nachtwaker wil door elke deur precies één keer gaan, en doet ze dan achter zich op slot. Maak een graaf, met de hal en de zalen als knopen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel deuren heeft de hal?
+      antwoord: |-
+        $4$: twee naar zaal 1, één naar zaal 2 en één naar zaal 4
+      nakijken: {getal: 4}
+    - opgave: |-
+        Kan hij in de hal beginnen?
+      antwoord: |-
+        nee: de zalen 1 en 2 hebben graad 3, dus hij moet daar beginnen en eindigen
+      nakijken: {waar: false}
+    - opgave: |-
+        Hij begint in zaal 1. In welke zaal eindigt hij? Geef zo'n ronde.
+      antwoord: |-
+        in zaal 2; bijvoorbeeld 1, hal, 1, 2, 3, 4, hal, 2 (er zijn er nog)
+    - opgave: |-
+        Er komt één deur bij tussen twee ruimtes die naast elkaar liggen. Daarna kan de ronde wel in de hal beginnen en eindigen. Tussen welke ruimtes komt die deur?
+      antwoord: |-
+        tussen zaal 1 en zaal 2: dan zijn alle graden even
+
+- id: b2-loipes
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Elke boog één keer
+  sectie: 2
+  tags: [eulercircuit, eulerspoor, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{H/0/0, A/0/1.6, B/1.8/1.6, C/1.8/0, D/0.9/-1.4, E/2.9/-1.2, F/-1.1/-1.2}
+        \bogen{H/A, A/B, B/C, C/H, H/D, D/C, C/E, E/D, D/F, F/H}
+      \end{tikzpicture}
+  opgave: |-
+    De graaf toont de loipes van een langlaufgebied. Een machine moet 's nachts elke open loipe precies één keer rijden, liefst in een ronde vanaf de hut $H$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Alle loipes zijn open. Kan de machine in $H$ vertrekken en er ook eindigen?
+      antwoord: |-
+        ja: de graaf is samenhangend en alle graden zijn even
+      nakijken: {waar: true}
+    - opgave: |-
+        De loipe $AB$ gaat dicht. Waar moet de machine nu beginnen en eindigen?
+      antwoord: |-
+        in $A$ en $B$ (of omgekeerd): alleen die knopen hebben nu een oneven graad
+    - opgave: |-
+        De loipe $AB$ blijft dicht, en er gaan nog loipes dicht, tot de machine weer in $H$ kan vertrekken en eindigen. Hoeveel loipes zijn er dan minstens dicht, $AB$ meegeteld?
+      antwoord: |-
+        $4$: $AB$, $HA$, $BC$ en $CH$; aan $A$ en $B$ ligt dan geen open loipe meer, en $H$ en $C$ hebben weer een even graad
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Zonder $AB$, $HA$ en $BC$ hebben $H$ en $C$ een oneven graad: ook $CH$ moet dicht.
+
 - id: b2-wnw
   soort: bundel
   niveau: 2
@@ -716,6 +1017,46 @@
         $3$: zes knopen met een oneven graad, en elk stuk heeft hoogstens twee uiteinden
       nakijken: {getal: 3}
 
+- id: b2-veegwagen
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [eulercircuit, kortste pad, gewogen graaf, context, denkopgave]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{G/0/0, A/1.4/1.4, B/1.4/-1.4, C/2.7/1.4, D/2.7/-1.4, E/4/1.4, F/4/-1.4, H/5.4/0}
+        \gbogen{G/A/4, G/B/3, A/B/6, A/C/3, B/D/2, C/E/2, D/F/3, E/F/6, E/H/4, F/H/5}
+      \end{tikzpicture}
+  opgave: |-
+    Een veegwagen vertrekt aan de garage $G$, moet door elke straat minstens één keer, en eindigt weer in $G$. De graaf toont de straten, met hun lengte in hm.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel hm straten zijn er in totaal?
+      antwoord: |-
+        $38$ hm
+      nakijken: {getal: 38}
+    - opgave: |-
+        Hoeveel kruispunten hebben een oneven graad?
+      antwoord: |-
+        $4$: $A$, $B$, $E$ en $F$
+      nakijken: {getal: 4}
+    - opgave: |-
+        Hoeveel hm rijdt de veegwagen minstens? Vergelijk de manieren om de kruispunten met een oneven graad in paren te verdelen.
+      antwoord: |-
+        $48$ hm: hij rijdt $A, C, E$ (5 hm) en $B, D, F$ (5 hm) twee keer, samen 10 hm extra; met de paren $A, B$ en $E, F$ is dat $6 + 6 = 12$ hm, met $A, F$ en $B, E$ is het nog meer
+      nakijken: {getal: 48}
+      fouten:
+        - antwoord: 38
+          uitleg: |-
+            Er zijn vier oneven graden: elke straat precies één keer lukt niet, dus hij moet stukken twee keer rijden.
+        - antwoord: 50
+          uitleg: |-
+            Je rijdt $AB$ en $EF$ twee keer. Verdeel de vier kruispunten ook eens anders in paren.
+
 - id: b2-bewijs3
   pakketten: [5]
   soort: bundel
@@ -728,6 +1069,19 @@
     Bewijs: heeft een samenhangende graaf een eulerspoor van $U$ naar $V$, met $U \neq V$, dan heeft hij na een extra boog tussen $U$ en $V$ een eulercircuit.
   antwoord: |-
     Volg het eulerspoor van $U$ naar $V$, en ga dan langs de extra boog terug naar $U$. Zo gebruik je elke boog precies één keer, ook de nieuwe, en kom je terug in je beginknoop: een eulercircuit. (Of met de graden: alleen $U$ en $V$ hadden een oneven graad, en de extra boog maakt beide even.)
+
+- id: b2-bewijs4
+  pakketten: [5]
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen
+  sectie: 2
+  tags: [bewijs, eulercircuit, samenhangend]
+  opgave: |-
+    Bewijs: laat je in een samenhangende eulergraaf één boog weg, dan is de graaf nog altijd samenhangend. Tip: laat het eulercircuit met die boog beginnen.
+  antwoord: |-
+    Neem een eulercircuit en noem de weggelaten boog $UV$. Je kunt een circuit in elke knoop en met elke boog laten beginnen, dus laat het beginnen met de stap van $U$ naar $V$. De rest van het circuit is een wandeling van $V$ naar $U$ langs alle andere bogen. De graaf was samenhangend, dus elke knoop ligt aan een boog en staat in het circuit; hij staat dus ook in die wandeling, want ook $U$ en $V$ staan erin. Tussen elke twee knopen is er dan een stuk van die wandeling, en dat gebruikt de boog $UV$ niet.
 
 - id: b2-dijkstra1
   soort: bundel
@@ -842,6 +1196,57 @@
       antwoord: |-
         $F$, op afstand 12
 
+- id: b2-tabellezen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Algoritme van Dijkstra
+  sectie: 3
+  tags: [dijkstra, kortste pad, gewogen graaf]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.2}\small\begin{tabular}{|c|c|c|c|c|c|}
+      \hline
+      \textbf{definitief} & $L$ & $M$ & $N$ & $O$ & $P$ \\ \hline
+      $K$: 0 & 8 ($K$) & $\infty$ & \textbf{3 ($K$)} & $\infty$ & $\infty$ \\ \hline
+      $N$: 3 & \textbf{7 ($N$)} & 13 ($N$) & -- & $\infty$ & $\infty$ \\ \hline
+      $L$: 7 & -- & 13 ($N$) & -- & 16 ($L$) & \textbf{9 ($L$)} \\ \hline
+      $P$: 9 & -- & \textbf{12 ($P$)} & -- & 15 ($P$) & -- \\ \hline
+      $M$: 12 & -- & -- & -- & \textbf{15 ($P$)} & -- \\ \hline
+      $O$: 15 & -- & -- & -- & -- & -- \\ \hline
+      \end{tabular}
+  opgave: |-
+    Iemand paste het algoritme van Dijkstra toe vanuit $K$. Je krijgt alleen de tabel, niet de graaf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de afstand van $K$ tot $M$?
+      antwoord: |-
+        $12$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Dat is een voorlopige afstand. In de rij van $P$ wordt ze nog verbeterd.
+    - opgave: |-
+        Wat is het kortste pad van $K$ naar $O$?
+      antwoord: |-
+        $K, N, L, P, O$: lees achterstevoren af, $O \leftarrow P \leftarrow L \leftarrow N \leftarrow K$
+    - opgave: |-
+        Hoe lang is de boog $LP$?
+      antwoord: |-
+        $2$: van $7$ naar $9$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            $9$ is de afstand van $K$ tot $P$. Trek de afstand van $K$ tot $L$ ervan af.
+    - opgave: |-
+        Is er een boog tussen $K$ en $M$?
+      antwoord: |-
+        nee: in de rij van $K$ staat bij $M$ nog $\infty$
+      nakijken: {waar: false}
+
 - id: b2-dijkstratabel
   soort: bundel
   niveau: 2
@@ -871,6 +1276,95 @@
       antwoord: |-
         $12$ km: $A, K, L, M$
       nakijken: {getal: 12}
+
+- id: b2-wegdicht
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Algoritme van Dijkstra
+  sectie: 3
+  tags: [dijkstra, kortste pad, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.85]
+        \knopen{H/0/0, A/0.4/1.9, B/1.9/0.2, C/2.4/2.1, D/3.7/0.4, E/4.4/2.3, S/5.4/0.7}
+        \gbogen{H/A/3, H/B/9, A/B/7, A/C/6, B/C/3, B/D/6, C/D/4, C/E/7, D/E/9, D/S/4, E/S/9}
+      \end{tikzpicture}
+  opgave: |-
+    Femke fietst van huis ($H$) naar het station ($S$). De graaf toont de fietstijden in minuten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel minuten duurt de snelste route?
+      antwoord: |-
+        $17$ minuten: $H, A, C, D, S$
+      nakijken: {getal: 17}
+      fouten:
+        - antwoord: 19
+          uitleg: |-
+            Dat is $H, B, D, S$, de route met de minste bogen. Er is een snellere.
+    - opgave: |-
+        Haar trein vertrekt om 8.02 uur, en ze wil 4 minuten vroeger aan het station zijn. Hoe laat vertrekt ze ten laatste?
+      antwoord: |-
+        om 7.41 uur: 17 minuten voor 7.58 uur
+    - opgave: |-
+        De weg $BC$ is afgesloten. Hoeveel minuten langer duurt de snelste route dan?
+      antwoord: |-
+        $0$: de snelste route gaat niet langs $BC$
+      nakijken: {getal: 0}
+    - opgave: |-
+        $BC$ is weer open, maar $DS$ is afgesloten. Hoeveel minuten langer dan eerst duurt de snelste route nu?
+      antwoord: |-
+        $25 - 17 = 8$ minuten: $H, A, C, E, S$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Dat is de nieuwe duur. De vraag is hoeveel langer dat is dan 17 minuten.
+
+- id: b2-kazernes
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Algoritme van Dijkstra
+  sectie: 3
+  tags: [dijkstra, kortste pad, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{K/0/0, A/1.3/1.2, B/1.3/-1.2, C/3/1.2, D/3/-1.2, E/4.7/1.2, F/4.7/-1.2, L/6/0}
+        \gbogen{K/A/2, K/B/5, A/B/2, A/C/8, B/D/4, C/D/4, C/E/9, D/F/6, E/F/4, E/L/6, F/L/3}
+      \end{tikzpicture}
+  opgave: |-
+    In $K$ en $L$ staat een brandweerkazerne. De graaf toont de rijtijden in minuten naar de dorpen $A$ tot $F$. Bij een brand rukt de kazerne uit die er het snelst is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel minuten na het vertrek is de brandweer in dorp $D$?
+      antwoord: |-
+        $8$ minuten: $K, A, B, D$; vanuit $L$ duurt het 9 minuten
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Dat is de tijd vanuit $L$, of vanuit $K$ via de boog $KB$. Er is een snellere route vanuit $K$.
+    - opgave: |-
+        Naar welke dorpen rukt kazerne $K$ uit?
+      antwoord: |-
+        $A$, $B$, $C$ en $D$ (na 2, 4, 10 en 8 minuten); $L$ rukt uit naar $E$ en $F$ (na 6 en 3 minuten)
+    - opgave: |-
+        Welk dorp wacht het langst op de brandweer?
+      antwoord: |-
+        $C$: 10 minuten
+    - opgave: |-
+        Kazerne $L$ sluit. Hoeveel minuten langer duurt het dan tot de brandweer in $E$ is?
+      antwoord: |-
+        $18 - 6 = 12$ minuten
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Dat is de tijd vanuit $K$. Vergelijk met de 6 minuten vanuit $L$.
 
 - id: b2-dijkstragericht
   soort: bundel
@@ -902,6 +1396,151 @@
       antwoord: |-
         $10$ minuten: $C, E, D, A, B$; de rechtstreekse pijl van $C$ naar $B$ duurt 12 minuten
       nakijken: {getal: 10}
+
+- id: b2-ski
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Algoritme van Dijkstra
+  sectie: 3
+  tags: [dijkstra, gerichte graaf, gewogen graaf, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.85]
+        \knopen{D/2.2/-0.3, A/0/2, B/4.4/2, C/2.2/1.6, T/2.2/3.8}
+        \gpijlen{D/A/7, A/T/9, D/B/14, T/C/4, C/D/6, A/C/2, B/C/2}
+        \draw[pijl] (B) to[bend left=18] node[gewicht] {$5$} (T);
+        \draw[pijl] (T) to[bend left=18] node[gewicht] {$3$} (B);
+      \end{tikzpicture}
+  opgave: |-
+    In een skigebied ligt het dorp $D$ in het dal en $T$ op de top. De pijlen $DA$, $AT$, $DB$ en $BT$ zijn liften, de andere zijn pistes. De gewichten zijn tijden in minuten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe lang duurt de snelste weg van $D$ naar $T$?
+      antwoord: |-
+        $16$ minuten: $D, A, T$
+      nakijken: {getal: 16}
+    - opgave: |-
+        Hoe lang duurt de snelste weg van $A$ naar $B$?
+      antwoord: |-
+        $12$ minuten: $A, T, B$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Van $C$ naar $B$ is er geen pijl: die piste loopt van $B$ naar $C$.
+    - opgave: |-
+        En van $B$ naar $A$?
+      antwoord: |-
+        $15$ minuten: $B, C, D, A$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            In een gerichte graaf is de terugweg niet altijd even lang: de pijlen $AT$ en $TB$ mag je niet omgekeerd volgen.
+    - opgave: |-
+        De lift $AT$ ligt stil. Hoeveel minuten langer duurt de snelste weg van $D$ naar $T$ dan?
+      antwoord: |-
+        $3$ minuten: nu is het $D, B, T$, in 19 minuten
+      nakijken: {getal: 3}
+
+- id: b2-eulerfout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 2
+  tags: [eulercircuit, eulerspoor, fout zoeken]
+  opgave: |-
+    Alle grafen in deze oefening zijn samenhangend. Wat is er fout in de redenering?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Milan: \textit{Alle graden zijn even. Toch raakte ik vast in mijn beginknoop, terwijl er nog bogen over waren. Dus er is geen eulercircuit.}
+      antwoord: |-
+        er is er wel een: vanuit een knoop op zijn circuit met een vrije boog maakt hij een nieuw circuit, en dat last hij in
+    - opgave: |-
+        Noor: \textit{Er zijn precies twee knopen met graad 3, de andere hebben graad 2 of 4. Ik begin mijn eulerspoor in een knoop met graad 4, want daar heb ik de meeste keuze.}
+      antwoord: |-
+        een eulerspoor begint hier in een knoop met graad 3, en eindigt in de andere
+    - opgave: |-
+        Elias: \textit{Er zijn vier knopen met een oneven graad. Ik teken één boog bij, dus dan zijn er nog twee, en is er een eulerspoor.}
+      antwoord: |-
+        dat klopt alleen als de boog twee knopen met een oneven graad verbindt; anders blijven er vier, of worden het er zes
+    - opgave: |-
+        Aya: \textit{Twee knopen hebben graad 1, de andere hebben een even graad. In een knoop met graad 1 loop je vast, dus er is geen eulerspoor.}
+      antwoord: |-
+        er is er wel een: het begint in de ene knoop met graad 1 en eindigt in de andere
+
+- id: b2-tabelfout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  sectie: 3
+  tags: [dijkstra, kortste pad, fout zoeken]
+  figuur:
+    code: |-
+      \begin{tabular}{@{}c@{}}
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{S/0/0, A/1.8/1.2, B/1.8/-1.2, C/3.8/1.2, D/3.8/-1.2, T/5.6/0}
+        \gbogen{S/A/7, S/B/3, A/B/6, A/C/2, B/D/9, C/D/2, C/T/8, D/T/4}
+      \end{tikzpicture}\\[2mm]
+      \renewcommand{\arraystretch}{1.2}\small\begin{tabular}{|c|c|c|c|c|c|}
+      \hline
+      \textbf{definitief} & $A$ & $B$ & $C$ & $D$ & $T$ \\ \hline
+      $S$: 0 & 7 ($S$) & \textbf{3 ($S$)} & $\infty$ & $\infty$ & $\infty$ \\ \hline
+      $B$: 3 & \textbf{9 ($B$)} & -- & $\infty$ & 12 ($B$) & $\infty$ \\ \hline
+      $A$: 9 & -- & -- & \textbf{11 ($A$)} & 12 ($B$) & $\infty$ \\ \hline
+      $C$: 11 & -- & -- & -- & \textbf{12 ($B$)} & 19 ($C$) \\ \hline
+      $D$: 12 & -- & -- & -- & -- & \textbf{16 ($D$)} \\ \hline
+      $T$: 16 & -- & -- & -- & -- & -- \\ \hline
+      \end{tabular}
+      \end{tabular}
+  opgave: |-
+    Jonas zocht met het algoritme van Dijkstra het kortste pad van $S$ naar $T$. In zijn tabel maakte hij één fout, en daarna rekende hij ermee verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke rij maakte hij de fout?
+      antwoord: |-
+        (B) in de rij van $B$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $S$
+            - |-
+              $B$
+            - |-
+              $A$
+            - |-
+              $C$
+            - |-
+              $D$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Met de afstand 9 voor $A$ is die rij juist gerekend. De fout zit een rij hoger.
+    - opgave: |-
+        Wat deed hij fout?
+      antwoord: |-
+        via $B$ is de afstand tot $A$ gelijk aan $3 + 6 = 9$, en dat is niet beter dan 7: er moet 7 ($S$) blijven staan
+    - opgave: |-
+        Wat is de juiste afstand van $S$ tot $T$?
+      antwoord: |-
+        $15$
+      nakijken: {getal: 15}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Dat is de afstand uit de tabel van Jonas. Begin opnieuw vanaf de rij met de fout.
+    - opgave: |-
+        Wat is het kortste pad?
+      antwoord: |-
+        $S, A, C, D, T$
 
 - id: b2-nieuweweg
   soort: bundel
@@ -958,6 +1597,46 @@
       antwoord: |-
         $13 - 12 = 1$ minuut
       nakijken: {getal: 1}
+
+- id: b2-vertraging
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [kortste pad, gewogen graaf, context, denkopgave]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=0.8]
+        \knopen{A/0/0, B/1.7/1.3, C/3.3/0.3, D/5.4/1.2, E/2.9/-1.6}
+        \gbogen{A/B/x, B/C/5, C/D/x, A/C/9, B/D/11, A/E/10, E/D/6}
+      \end{tikzpicture}
+  opgave: |-
+    Een bericht gaat door een computernetwerk van $A$ naar $D$, langs het kortste pad. De gewichten zijn vertragingen in milliseconden. De kabels $AB$ en $CD$ zijn van hetzelfde type en hebben allebei de vertraging $x$, een geheel getal groter dan 0.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoe groot is de afstand van $A$ tot $D$ als $x = 2$?
+      antwoord: |-
+        $2 + 5 + 2 = 9$ ms: $A, B, C, D$
+      nakijken: {getal: 9}
+    - opgave: |-
+        De afstand van $A$ tot $D$ is 14 ms. Hoe groot is $x$?
+      antwoord: |-
+        $5$: het kortste pad is dan $A, C, D$, met $9 + x = 14$; via $A, B, C, D$ duurt het $5 + 2 \cdot 5 = 15$ ms
+      nakijken: {getal: 5}
+    - opgave: |-
+        Vanaf welke waarde van $x$ is $A, E, D$ het enige kortste pad?
+      antwoord: |-
+        $8$: $A, E, D$ duurt 16 ms, en $9 + x$ is groter dan 16 vanaf $x = 8$; $5 + 2x$ en $11 + x$ zijn dan ook groter
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Bij $x = 7$ duurt $A, C, D$ ook 16 ms: dan zijn er twee kortste paden.
+        - antwoord: 6
+          uitleg: |-
+            Bij $x = 6$ is $A, B, C, D$ al langer dan 16 ms, maar $A, C, D$ duurt maar 15 ms.
 
 - id: b2-dijkstrawnw
   soort: bundel
