@@ -49,16 +49,18 @@ Op 23 nov 2026 gebouwd (alle versies, zonder fouten, `??` of Overfull boven 2 pt
 
 ## Oefenbundel
 
-Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 218 van de 225 deelvragen hebben `nakijken`. Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../../Opmaak/README.md>).
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 403 van de 424 deelvragen hebben `nakijken`. Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../../Opmaak/README.md>).
 
 | Bestand | Aantal | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
-| `01-cyclische-groepen.yaml` | 75 | 36/35/4 | 8 |
-| `02-deelgroepen-en-lagrange.yaml` | 60 | 32/24/4 | 6 |
-| `03-groepsmorfismen.yaml` | 60 | 23/33/4 | 8 |
+| `01-cyclische-groepen.yaml` | 142 | 59/67/16 | 9 |
+| `02-deelgroepen-en-lagrange.yaml` | 128 | 53/58/17 | 8 |
+| `03-groepsmorfismen.yaml` | 124 | 44/64/16 | 10 |
 | `gemengd.yaml` | 30 | 15/12/3 | 4 |
-| **Totaal** | **225** | **106/104/15** | |
+| **Totaal** | **424** | **171/201/52** | |
 
 - **Soorten:** machten en ordes in $(\Zn{n}, \plusn)$ en $\Zs{n}$, eindige en oneindige orde, exponenten modulo de orde, voortbrengers, is $\Zs{n}$ cyclisch, de orde van een permutatie (cykels en twee rijen), deelgroepen herkennen en tellen, nevenklassen uitschrijven en tellen, de stelling van Lagrange (waar of niet waar), $\varphi(n)$ en de eenheden, Euler, morfismen herkennen, het beeld van een voortbrenger, de kern, isomorf of niet (via de ordes), producten van cyclische groepen, de kleine groepen, en denkopgaven.
+- **Extra oefeningen (29 dec 2026):** 15 per hoofdstuk (45 in totaal, 199 deelvragen), voor de oefeningendatabank; de cijfers hierboven tellen ze mee. Ze brengen figuren en tabellen om af te lezen, opgaven in stappen, een foute stap in een redenering, terugrekenen, meer bewijzen en 120 `fouten` met een uitleg. Hoofdstuk 1: cykels die niet disjunct zijn, rekenen met een tabel van machten, altijd/soms/nooit; contexten: banden wisselen, een fiets zonder vrijloop. Hoofdstuk 2: een deelgroepenschema en een groepstabel lezen, linker- en rechternevenklassen, machten waarbij Euler niet mag; contexten: ingekleurde zeshoeken, een borduurpatroon, wisselluiden. Hoofdstuk 3: vergelijkingen met een kern, groepstabellen vertalen, groepen met 8 elementen, altijd/soms/nooit; contexten: een digitale klok, een speelscherm, bits versturen. Ze zijn apart nagerekend.
+- **Lengte:** met de extra oefeningen heeft elk hoofdstuk meer deelvragen (124 tot 142) dan de richtlijn van 60 tot 100, en 12 % is niveau 3.
 - **Nagerekend met een script** (scratchpad, niet in de repo): alle ordes, voortbrengers, deelgroepen, nevenklassen, kernen, ordes in producten en de isomorfie (alle ordes vergeleken).
-- **Overlap met het boek:** gecontroleerd met een script; wat overblijft, is alleen notatie (de namen van verzamelingen en groepen).
+- **Overlap met het boek:** de eerste versie heeft toch opgaven die ook in het boek staan (gevonden op 29 dec 2026, nog te vervangen): `b1-orde` j, k en n, `b1-voortbr` b, d, e en f, `b1-cyclisch` (bijna volledig), `b1-kleinste` a en b, `b1-denk` b, c en d, `b2-isdeel` a, b en c, `b2-aantal` (Z12 en Z16), `b2-nevenkl` a en d, `b2-lagrange` d, `b2-phi` ($\varphi(9)$ en $\varphi(20)$), `b2-eenheden` (behalve Z18), `b2-denk` a en c, `b3-iso` a en g (c, f, h, j en k in een andere vorm), `b3-klein` (behalve 11), `b3-kies` a, c en d, en `b3-denk` c en d. De extra oefeningen zijn met het boek vergeleken.
