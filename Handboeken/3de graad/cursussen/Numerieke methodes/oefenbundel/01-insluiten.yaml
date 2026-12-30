@@ -93,6 +93,69 @@
           juist: 0
           opties: ["0", "1", "2", "3"]
 
+- id: b1-snijpunten
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Startinterval
+  sectie: 1
+  tags: [startinterval, tekenwissel, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize]
+        \rooster{0}{1}{6}{0}{1}{5}
+        \kromme{0}{6}{.5*(\x-3)^2}
+        \draw[fel!80!black,thick] (0,1) -- (6,4);
+        \node[above right,inner sep=2pt,text=accent] at (.15,4.35) {$y = g(x)$};
+        \node[above left,inner sep=2pt,text=fel!80!black] at (4.1,3.05) {$y = h(x)$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafieken van $g$ (de parabool) en $h$ (de rechte). Je wilt $g(x) = h(x)$ oplossen met de methode van de intervalmiddens, en neemt daarvoor $f(x) = g(x) - h(x)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $f(3)$ af.
+      antwoord: |-
+        $f(3) = g(3) - h(3) = 0 - 2{,}5 = -2{,}5$
+      nakijken: {getal: -2.5, tol: 0.15}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is $g(3)$. Trek er nog $h(3)$ van af.
+        - antwoord: 2.5
+          uitleg: |-
+            Dat is $h(3) - g(3)$. Bij $f$ staat $g$ eerst.
+    - opgave: |-
+        Op welk van deze intervallen heeft $f$ een tekenwissel?
+      antwoord: |-
+        (B) $[1, 2]$: in 1 ligt de parabool boven de rechte ($f > 0$), in 2 eronder ($f < 0$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $[0, 1]$
+            - |-
+              $[1, 2]$
+            - |-
+              $[2, 3]$
+            - |-
+              $[3, 4]$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In 3 is $g$ nul, maar $f$ niet. Zoek waar de twee grafieken elkaar snijden.
+    - opgave: |-
+        Er is nog een oplossing. Tussen welke twee opeenvolgende gehele getallen ligt ze?
+      antwoord: |-
+        $[5, 6]$: $f(5) = 2 - 3{,}5 < 0$ en $f(6) = 4{,}5 - 4 > 0$
+      nakijken: {getallen: [5, 6]}
+    - opgave: |-
+        Waar of niet waar: je kunt starten met $[0, 6]$.
+      antwoord: |-
+        niet waar: $f(0) = 3{,}5$ en $f(6) = 0{,}5$ zijn allebei positief, dus er is geen tekenwissel, al zijn er twee oplossingen
+      nakijken: {waar: false}
+
 - id: b1-midden
   soort: bundel
   niveau: 1
@@ -172,6 +235,179 @@
         - antwoord: 0.00390625
           uitleg: |-
             Dat is de lengte van het interval. Het midden ligt hoogstens een halve lengte van de nulwaarde.
+
+- id: b1-stappen-grafiek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Intervalmiddens
+  sectie: 1
+  tags: [intervalmiddens, foutgrens, aantal stappen, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.6cm,y=.4cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=1,ystep=1] (0,-7) grid (8,4);
+        \draw[->,grijs] (0,0) -- (8.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-7) -- (0,4.7) node[above,text=black] {$y$};
+        \foreach \t in {1,2,3,4,5}{\node[below,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {6,7,8}{\node[above,inner sep=1.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-6,-4,-2,2,4}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \kromme{0}{8}{.25*(5.4-\x)*(\x+2)}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een continue functie $f$. Je past de methode van de intervalmiddens toe op $[0, 8]$, zonder iets te berekenen: het teken van $f$ lees je af.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef $m_0$, $m_1$ en $m_2$.
+      antwoord: |-
+        $m_0 = 4$ ($+$), $m_1 = 6$ ($-$), $m_2 = 5$ ($+$)
+      nakijken: {getallen: [4, 6, 5]}
+      fouten:
+        - antwoord: [4, 2, 1]
+          uitleg: |-
+            Je houdt telkens de verkeerde helft. $f(0)$ en $f(4)$ zijn allebei positief: de tekenwissel ligt in $[4, 8]$.
+    - opgave: |-
+        In welk interval ligt de nulwaarde na drie stappen?
+      antwoord: |-
+        $[5, 6]$
+      nakijken: {getallen: [5, 6]}
+      fouten:
+        - antwoord: [4, 5]
+          uitleg: |-
+            $f(4)$ en $f(5)$ zijn allebei positief: daar is geen tekenwissel.
+        - antwoord: [4, 6]
+          uitleg: |-
+            Dat is het interval na twee stappen. Gebruik nog het teken van $f(5)$.
+    - opgave: |-
+        Hoeveel stappen zijn daarna nog minstens nodig voor de foutgrens 0,1?
+      antwoord: |-
+        3: na drie stappen is de foutgrens $\frac12$, en $\frac{1}{2 \cdot 2^2} = 0{,}125 > 0{,}1$, maar $\frac{1}{2 \cdot 2^3} = 0{,}0625 \leqslant 0{,}1$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dan is de foutgrens nog 0,125.
+        - antwoord: 4
+          uitleg: |-
+            Dan is de lengte van het interval kleiner dan 0,1. De foutgrens van het midden is maar de helft van die lengte.
+        - antwoord: 6
+          uitleg: |-
+            Dat is het totale aantal stappen. De eerste drie zijn al gedaan.
+    - opgave: |-
+        Waar of niet waar: elke continue functie met dezelfde tekens in 0, 4, 5, 6 en 8 geeft op $[0, 8]$ dezelfde $m_0$ tot $m_3$.
+      antwoord: |-
+        waar: de methode gebruikt alleen het teken in de eindpunten en in de middens, dus ook dan is $m_3 = 5{,}5$
+      nakijken: {waar: true}
+
+- id: b1-terug-middens
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Intervalmiddens
+  sectie: 1
+  tags: [intervalmiddens, foutgrens, terugredeneren, tabel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|c|c|c|}\hline
+      $n$ & 0 & 1 & 2 & 3 \\ \hline
+      $m_n$ & 12 & 14 & 13 & 13,5 \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Van een zoektocht met de methode van de intervalmiddens zijn alleen de middens bewaard. In geen enkel midden was $f$ precies 0.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat was het startinterval $[a_0, b_0]$?
+      antwoord: |-
+        $[8, 16]$: van $m_0$ naar $m_1$ is een vierde van de lengte, dus $b_0 - a_0 = 4 \cdot 2 = 8$, met 12 in het midden
+      nakijken: {getallen: [8, 16]}
+      fouten:
+        - antwoord: [10, 14]
+          uitleg: |-
+            $m_1 = 14$ is het midden van $[12, b_0]$, niet het eindpunt $b_0$.
+        - antwoord: [12, 16]
+          uitleg: |-
+            Dat is het interval na één stap: 14 is er het midden van.
+    - opgave: |-
+        Vooraf was $f(a_0) > 0$. Welk teken hebben $f(12)$, $f(14)$ en $f(13)$, in die volgorde?
+      antwoord: |-
+        (A) $+$, $-$, $+$: na 12 en na 13 ging het naar rechts, dus daar is $f$ positief zoals in $a_0$; na 14 ging het naar links
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $+$, $-$, $+$
+            - |-
+              $-$, $+$, $-$
+            - |-
+              $+$, $+$, $-$
+            - |-
+              $-$, $-$, $+$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Is $f(12) < 0$, dan ligt de tekenwissel in $[a_0, 12]$, en dan is het volgende midden kleiner dan 12.
+    - opgave: |-
+        Van welk interval is $m_3$ het midden?
+      antwoord: |-
+        $[13, 14]$
+      nakijken: {getallen: [13, 14]}
+    - opgave: |-
+        Wat is de foutgrens van $m_3$?
+      antwoord: |-
+        de halve lengte van $[13, 14]$: $0{,}5$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is de lengte van het interval. Het midden ligt hoogstens een halve lengte van de nulwaarde.
+        - antwoord: 0.25
+          uitleg: |-
+            Dat is de foutgrens van $m_4$, één stap verder.
+
+- id: b1-scheef
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Intervalmiddens
+  sectie: 1
+  tags: [intervalmiddens, aantal stappen, denkopgave, parameter, bewijs]
+  opgave: |-
+    Iemand kiest bij elke stap niet het midden, maar het punt op een derde van het interval, geteld vanaf de linkergrens: $x_n = a_n + \frac{b_n - a_n}{3}$. Daarna houdt hij zoals altijd het deel met de tekenwissel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hij start met $[0, 9]$. Hoe lang is het interval na drie stappen in het beste geval, en hoe lang in het slechtste geval? Rond af op twee decimalen.
+      antwoord: |-
+        in het beste geval telkens een derde: $\frac{9}{27} \approx 0{,}33$; in het slechtste telkens twee derde: $9 \cdot \frac{8}{27} \approx 2{,}67$
+      nakijken: {getallen: [0.3333, 2.6667], tol: 0.006}
+    - opgave: |-
+        Hoeveel stappen zijn minstens nodig om zeker te zijn dat het interval minstens duizend keer korter is, waar de nulwaarde ook ligt?
+      antwoord: |-
+        $\left(\frac32\right)^n \geqslant 1000$, dus $n \geqslant \frac{\ln 1000}{\ln 1{,}5} \approx 17{,}04$: 18 stappen
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 17
+          uitleg: |-
+            $1{,}5^{17} \approx 985$ is net te klein: rond naar boven af.
+        - antwoord: 7
+          uitleg: |-
+            Dat geldt alleen als je telkens het korte deel houdt. Om zeker te zijn, reken je met het lange deel, twee derde.
+        - antwoord: 10
+          uitleg: |-
+            Dat is het aantal bij halveren.
+    - opgave: |-
+        Waar of niet waar: er zijn functies waarbij zijn interval na tien stappen korter is dan bij halveren.
+      antwoord: |-
+        waar: ligt de nulwaarde heel dicht bij de linkergrens, dan houdt hij telkens het korte deel, en $\left(\frac13\right)^{10} < \left(\frac12\right)^{10}$
+      nakijken: {waar: true}
+    - opgave: |-
+        Neem nu het punt op een deel $p$ van het interval, met $0 < p < 1$. Toon aan dat je per stap nooit een betere garantie krijgt dan bij halveren.
+      antwoord: |-
+        De twee delen zijn $p$ en $1 - p$ keer zo lang als het interval. In het slechtste geval houd je het langste. De som is 1, dus het langste is minstens $\frac12$, en precies $\frac12$ alleen als $p = 1 - p$, dus $p = \frac12$.
 
 - id: b1-aantal
   soort: bundel
@@ -292,6 +528,63 @@
         Een factor 100: 7, want $2^6 = 64 < 100 \leqslant 2^7 = 128$
       nakijken: {getal: 7}
 
+- id: b1-afronden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Foutgrens en aantal stappen
+  sectie: 1
+  tags: [foutgrens, tekenwissel, afronden, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|}\hline
+      $x$ & $f(x)$ \\ \hline
+      5,13 & $-0{,}048$ \\ \hline
+      5,135 & $0{,}004$ \\ \hline
+      5,14 & $0{,}057$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een benadering afronden is pas veilig als je weet aan welke kant van de grens de nulwaarde ligt. De functie $f(x) = x^2 + \ln x - 28$ is stijgend. De tabel geeft drie functiewaarden, afgerond op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welk van de twee intervallen uit de tabel ligt de nulwaarde? Geef de grenzen.
+      antwoord: |-
+        $[5{,}13;\ 5{,}135]$
+      nakijken: {getallen: [5.13, 5.135], tol: 0.0001}
+      fouten:
+        - antwoord: [5.135, 5.14]
+          uitleg: |-
+            $f(5{,}135)$ en $f(5{,}14)$ zijn allebei positief: daar is geen tekenwissel.
+    - opgave: |-
+        Rond de nulwaarde af op twee decimalen.
+      antwoord: |-
+        $5{,}13$, want ze ligt net onder de grens 5,135
+      nakijken: {getal: 5.13, tol: 0.001}
+      fouten:
+        - antwoord: 5.14
+          uitleg: |-
+            $f(5{,}135)$ is klein, maar niet nul. Het teken telt: de nulwaarde is kleiner dan 5,135, dus je rondt naar beneden af.
+    - opgave: |-
+        Van een andere nulwaarde is 5,2473 een benadering, met foutgrens 0,0005. Je rondt af op zoveel decimalen dat het resultaat zeker juist is. Hoeveel decimalen zijn dat hoogstens?
+      antwoord: |-
+        2: de nulwaarde ligt in $[5{,}2468;\ 5{,}2478]$. Op twee decimalen is dat zeker 5,25, op drie decimalen kan het 5,247 of 5,248 zijn.
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De nulwaarde ligt tussen 5,2468 en 5,2478. De grens 5,2475 ligt daartussen, dus op drie decimalen ben je niet zeker.
+    - opgave: |-
+        Dezelfde vraag voor de benadering 1,4961 met foutgrens 0,002.
+      antwoord: |-
+        1: in $[1{,}4941;\ 1{,}4981]$ kan de afronding op twee decimalen 1,49 of 1,50 zijn; op één decimaal is het zeker 1,5
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De grens 1,495 ligt tussen 1,4941 en 1,4981: op twee decimalen kan het 1,49 of 1,50 zijn.
+
 - id: b1-rf1
   soort: bundel
   niveau: 1
@@ -368,6 +661,69 @@
         $c_0 = 10 + 4 \cdot \frac{10}{16} = 12{,}5$
       nakijken: {getal: 12.5}
 
+- id: b1-koorde-figuur
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Regula falsi
+  sectie: 2
+  tags: [regula falsi, koorde, aflezen, figuur]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.95cm,y=.6cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=1,ystep=1] (0,-3) grid (6,7);
+        \draw[->,grijs] (0,0) -- (6.4,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-3) -- (0,7.5) node[above,text=black] {$y$};
+        \foreach \t in {1,2}{\node[above left,inner sep=2pt] at (\t,0) {$\t$};}
+        \node[below right,inner sep=2pt] at (3,0) {$3$};
+        \foreach \t in {4,5,6}{\node[below,inner sep=2.5pt] at (\t,0) {$\t$};}
+        \foreach \t in {-2,2,4,6}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \kromme{.5}{5.18}{.5*(\x)^2-\x-1.5}
+        \draw[fel!80!black,thick] (1,-2) -- (5,6);
+        \fill[accent] (1,-2) circle (2pt);
+        \fill[accent] (5,6) circle (2pt);
+        \fill[accent] (2,-1.5) circle (2pt) node[below right,text=black,inner sep=2pt] {$(2;\ {-1{,}5})$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een functie $f$ met nulwaarde 3, en de koorde door de punten met $x = 1$ en $x = 5$. Je start de regula falsi op $[1, 5]$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees $c_0$ af.
+      antwoord: |-
+        $c_0 = 2$: daar snijdt de koorde de $x$-as
+      nakijken: {getal: 2, tol: 0.05}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat is de nulwaarde van $f$ zelf. $c_0$ is het snijpunt van de koorde met de $x$-as.
+    - opgave: |-
+        Welk interval houd je over?
+      antwoord: |-
+        $[2, 5]$, want $f(2) = -1{,}5 < 0$ en $f(5) = 6 > 0$
+      nakijken: {getallen: [2, 5]}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            $f(1)$ en $f(2)$ zijn allebei negatief: daar is geen tekenwissel.
+    - opgave: |-
+        Bereken $c_1$.
+      antwoord: |-
+        $c_1 = 2 + 1{,}5 \cdot \frac{5 - 2}{6 + 1{,}5} = 2{,}6$
+      nakijken: {getal: 2.6}
+      fouten:
+        - antwoord: 4.4
+          uitleg: |-
+            Je hebt de gewichten omgekeerd. $|f(2)|$ is kleiner dan $f(5)$, dus $c_1$ ligt dichter bij 2 dan bij 5.
+        - antwoord: 3.5
+          uitleg: |-
+            Dat is het midden van $[2, 5]$. De regula falsi gebruikt de koorde.
+    - opgave: |-
+        Waar of niet waar: als je verder rekent, komt er een schatting $c_n > 3$.
+      antwoord: |-
+        niet waar: de grafiek is hol, dus elke koorde ligt boven de grafiek en snijdt de $x$-as links van 3
+      nakijken: {waar: false}
+
 - id: b1-rf2
   soort: bundel
   niveau: 2
@@ -395,6 +751,111 @@
       antwoord: |-
         $c_0 = 3{,}5$, dan op $[3;\ 3{,}5]$: $c_1 \approx 3{,}4667$
       nakijken: {getallen: [3.5, 3.4667], tol: 0.0001}
+
+- id: b1-terug-rf
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Regula falsi
+  sectie: 2
+  tags: [regula falsi, gewogen gemiddelde, terugredeneren, parameter]
+  opgave: |-
+    Een continue functie $f$ heeft een tekenwissel in $[a, b]$, en $c_0$ is de eerste schatting van de regula falsi.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op $[2, 10]$ is $f(2) = -3$ en $c_0 = 4$. Bereken $f(10)$.
+      antwoord: |-
+        De koorde stijgt 3 van $x = 2$ tot $x = 4$, dus $1{,}5$ per eenheid: $f(10) = 6 \cdot 1{,}5 = 9$.
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Je hebt de verhouding omgekeerd. $c_0$ ligt het dichtst bij 2, dus $|f(2)|$ is de kleinste van de twee.
+    - opgave: |-
+        Op $[1, b]$ is $f(1) = -2$, $f(b) = 10$ en $c_0 = 2$. Bereken $b$.
+      antwoord: |-
+        De koorde stijgt 2 per eenheid, dus 10 van $x = 2$ tot $x = b$: $b - 2 = 5$ en $b = 7$.
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 2.2
+          uitleg: |-
+            Je hebt de verhouding omgekeerd. $f(b)$ is vijf keer zo groot als $|f(1)|$, dus $b$ ligt ook vijf keer zo ver van $c_0$.
+        - antwoord: 6
+          uitleg: |-
+            De afstand 5 tel je vanaf $c_0 = 2$, niet vanaf 1.
+    - opgave: |-
+        $|f(a)|$ is vier keer zo groot als $|f(b)|$. Welk deel van de afstand van $a$ naar $b$ ligt links van $c_0$? Geef een decimaal getal.
+      antwoord: |-
+        $\frac{c_0 - a}{b - a} = \frac{|f(a)|}{|f(a)| + |f(b)|} = \frac45 = 0{,}8$
+      nakijken: {getal: 0.8}
+      fouten:
+        - antwoord: 0.2
+          uitleg: |-
+            Dat is het deel rechts van $c_0$. De schatting ligt het dichtst bij $b$, waar $|f|$ het kleinst is.
+        - antwoord: 0.75
+          uitleg: |-
+            De stukken verhouden zich als 4 tot 1. Samen zijn dat 5 delen, geen 4.
+    - opgave: |-
+        Waar of niet waar: vervang je $f$ door $10f$, dan blijft $c_0$ dezelfde.
+      antwoord: |-
+        waar: $f(a)$ en $f(b)$ worden allebei tien keer zo groot, en in $c_0 = a - f(a) \cdot \frac{b - a}{f(b) - f(a)}$ valt die factor weg
+      nakijken: {waar: true}
+
+- id: b1-macht
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Regula falsi
+  sectie: 2
+  tags: [regula falsi, denkopgave, parameter, limiet]
+  opgave: |-
+    Voor elk natuurlijk getal $k \geqslant 1$ is $f_k(x) = x^k - \frac12$. Je past de regula falsi toe op $[0, 1]$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $c_0$ is dezelfde voor elke $k$. Hoeveel is $c_0$?
+      antwoord: |-
+        $f_k(0) = -\frac12$ en $f_k(1) = \frac12$, dus $c_0 = 0{,}5$
+      nakijken: {getal: 0.5}
+    - opgave: |-
+        Voor welke $k$ is $c_0$ de exacte nulwaarde?
+      antwoord: |-
+        $\left(\frac12\right)^k = \frac12$ alleen voor $k = 1$: dan is de grafiek een rechte
+      nakijken: {getal: 1}
+    - opgave: |-
+        Bereken $c_1$ voor $k = 2$. Rond af op drie decimalen.
+      antwoord: |-
+        op $[0{,}5;\ 1]$, met $f_2(0{,}5) = -0{,}25$ en $f_2(1) = 0{,}5$: $c_1 = 0{,}5 + 0{,}25 \cdot \frac{0{,}5}{0{,}75} \approx 0{,}667$
+      nakijken: {getal: 0.66667, tol: 0.001}
+      fouten:
+        - antwoord: 0.8333
+          uitleg: |-
+            Je hebt de gewichten omgekeerd. $|f_2(0{,}5)| < f_2(1)$, dus $c_1$ ligt dichter bij 0,5 dan bij 1.
+        - antwoord: 0.75
+          uitleg: |-
+            Dat is het midden van $[0{,}5;\ 1]$.
+    - opgave: |-
+        Naar welk getal gaat $c_1$ als $k \to +\infty$?
+      antwoord: |-
+        $f_k(0{,}5) = \left(\frac12\right)^k - \frac12 \to -\frac12$ en $f_k(1) = \frac12$, dus $c_1$ gaat naar het midden van $[0{,}5;\ 1]$: $0{,}75$
+      nakijken: {getal: 0.75}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Naar 1 gaat de nulwaarde zelf. De schatting $c_1$ blijft ver achter.
+        - antwoord: 0.5
+          uitleg: |-
+            $f_k(0{,}5)$ gaat naar $-\frac12$, niet naar 0. De koorde snijdt de as dus niet bij 0,5.
+    - opgave: |-
+        Wat is de kleinste $k$ waarvoor de nulwaarde groter is dan 0,9?
+      antwoord: |-
+        $f_k$ stijgt op $[0, 1]$, dus de nulwaarde is groter dan 0,9 als $0{,}9^k < 0{,}5$: $0{,}9^6 \approx 0{,}53$ en $0{,}9^7 \approx 0{,}48$, dus $k = 7$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            $0{,}9^6 \approx 0{,}53$ is nog groter dan 0,5: de nulwaarde ligt dan net onder 0,9.
 
 - id: b1-vast
   soort: bundel
@@ -448,6 +909,115 @@
         keuze:
           juist: 0
           opties: [de linkergrens $a$, de rechtergrens $b$]
+
+- id: b1-rf-tabel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vast eindpunt
+  sectie: 2
+  tags: [regula falsi, vast eindpunt, hol en bol, foutgrens, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{|c|c|c|}\hline
+      $n$ & $c_n$ & teken van $f(c_n)$ \\ \hline
+      0 & 4,42 & $+$ \\ \hline
+      1 & 2,90 & $-$ \\ \hline
+      2 & 3,33 & $+$ \\ \hline
+      3 & 3,21 & $+$ \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een continue functie $f$ stijgt op $[0, 8]$, met $f(0) < 0 < f(8)$. De tabel toont vier stappen van de regula falsi op dat interval. Reken met de afgeronde getallen uit de tabel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Op welk interval $[a_3, b_3]$ is $c_3$ berekend?
+      antwoord: |-
+        $[0;\ 4{,}42]$, dan $[2{,}90;\ 4{,}42]$, dan $[a_3, b_3] = [2{,}90;\ 3{,}33]$
+      nakijken: {getallen: [2.9, 3.33], tol: 0.001}
+      fouten:
+        - antwoord: [2.9, 3.21]
+          uitleg: |-
+            Dat is het interval ná de stap met $c_3$. Gebruik alleen de tekens in $c_0$, $c_1$ en $c_2$.
+        - antwoord: [0, 3.33]
+          uitleg: |-
+            $f(2{,}90) < 0$: ook de linkergrens is opgeschoven.
+    - opgave: |-
+        Wat is de kleinste foutgrens voor $c_3$ die je uit de tabel kunt halen?
+      antwoord: |-
+        $f(3{,}21) > 0$, dus de nulwaarde ligt in $[2{,}90;\ 3{,}21]$: de foutgrens is $3{,}21 - 2{,}90 = 0{,}31$
+      nakijken: {getal: 0.31, tol: 0.001}
+      fouten:
+        - antwoord: 0.12
+          uitleg: |-
+            Dat is de afstand tot 3,33. De nulwaarde ligt aan de andere kant van $c_3$, want $f(3{,}21) > 0$.
+        - antwoord: 0.155
+          uitleg: |-
+            De halve lengte is alleen een foutgrens voor het midden. Hier is $c_3$ een eindpunt van het interval.
+    - opgave: |-
+        Waar of niet waar: de grafiek van $f$ kan hol zijn op heel $[0, 8]$.
+      antwoord: |-
+        niet waar: dan zou telkens hetzelfde eindpunt blijven staan, en hier verschuiven ze allebei (eerst $b$, dan $a$, dan weer $b$)
+      nakijken: {waar: false}
+    - opgave: |-
+        Hoeveel stappen van de intervalmiddens op $[0, 8]$ zijn minstens nodig voor een interval dat niet langer is dan $[a_3, b_3]$?
+      antwoord: |-
+        $\frac{8}{2^n} \leqslant 0{,}43$: na 4 stappen is de lengte $0{,}5$, na 5 stappen $0{,}25$, dus 5 stappen
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Na 4 stappen is de lengte 0,5, en $[a_3, b_3]$ heeft lengte 0,43.
+
+- id: b1-wortelformule
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Vast eindpunt
+  sectie: 2
+  tags: [regula falsi, vast eindpunt, denkopgave, parameter, bewijs]
+  opgave: |-
+    Je zoekt $\sqrt p$ met $f(x) = x^2 - p$ en de regula falsi op $[a, b]$, met $0 < a < \sqrt p < b$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $c_0 = \dfrac{ab + p}{a + b}$.
+      antwoord: |-
+        $c_0 = \frac{a(b^2 - p) - b(a^2 - p)}{b^2 - a^2} = \frac{ab(b - a) + p(b - a)}{(b - a)(b + a)} = \frac{ab + p}{a + b}$
+    - opgave: |-
+        Bereken zo $c_0$ voor $\sqrt 7$ op $[2, 3]$.
+      antwoord: |-
+        $c_0 = \frac{2 \cdot 3 + 7}{2 + 3} = 2{,}6$
+      nakijken: {getal: 2.6}
+      fouten:
+        - antwoord: 2.4
+          uitleg: |-
+            Je hebt de gewichten omgekeerd: $f(2) = -3$ en $f(3) = 2$, dus $c_0$ ligt dichter bij 3.
+        - antwoord: 2.5
+          uitleg: |-
+            Dat is het midden van $[2, 3]$.
+    - opgave: |-
+        Toon aan dat $\sqrt p - c_0 = \dfrac{(\sqrt p - a)(b - \sqrt p)}{a + b}$. Wat besluit je over $c_0$ en $b$?
+      antwoord: |-
+        $\sqrt p\,(a + b) - ab - p = (\sqrt p - a)(b - \sqrt p)$. De factoren zijn positief, dus $c_0 < \sqrt p$: elke schatting is te klein, en $b$ blijft bij elke stap staan.
+    - opgave: |-
+        Neem $p = 2$ en $b = 2$. Na veel stappen wordt de fout bij elke stap met ongeveer hetzelfde getal vermenigvuldigd. Welk getal is dat? Rond af op twee decimalen.
+      antwoord: |-
+        Met $a = c_n$ is $\frac{\sqrt 2 - c_{n+1}}{\sqrt 2 - c_n} = \frac{2 - \sqrt 2}{c_n + 2}$. Omdat $c_n \to \sqrt 2$, gaat dat naar $\frac{2 - \sqrt 2}{2 + \sqrt 2} \approx 0{,}17$.
+      nakijken: {getal: 0.171573, tol: 0.006}
+      fouten:
+        - antwoord: 0.59
+          uitleg: |-
+            Dat is $b - \sqrt p$. Deel nog door $a + b$, met $a$ dicht bij $\sqrt 2$.
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is de factor voor de foutgrens bij de intervalmiddens.
+    - opgave: |-
+        Waar of niet waar: met $b = 1{,}5$ in plaats van $b = 2$ daalt de fout voor $p = 2$ sneller.
+      antwoord: |-
+        waar: de factor wordt $\frac{1{,}5 - \sqrt 2}{1{,}5 + \sqrt 2} \approx 0{,}03$; hoe dichter het vaste eindpunt bij de nulwaarde ligt, hoe beter
+      nakijken: {waar: true}
 
 - id: b1-mislopen
   soort: bundel
@@ -531,6 +1101,84 @@
           juist: 2
           opties: [ze vindt een nulwaarde, er is geen tekenwissel, ze vindt geen nulwaarde want $f$ is niet continu, ze vindt maar één van de nulwaarden]
 
+- id: b1-drie-nulwaarden
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Wat kan er mislopen?
+  sectie: 1
+  tags: [voorwaarden, startinterval, intervalmiddens, aflezen, figuur, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.7cm,y=.6cm,font=\scriptsize]
+        \draw[black!14,very thin,xstep=1,ystep=1] (0,-4) grid (8,3);
+        \draw[->,grijs] (0,0) -- (8.5,0) node[right,text=black] {$x$};
+        \draw[->,grijs] (0,-4) -- (0,3.6) node[above,text=black] {$y$};
+        \foreach \t in {2,3,4,8}{\node[below,inner sep=2pt] at (\t,0) {$\t$};}
+        \node[below right,inner sep=2pt] at (1,0) {$1$};
+        \foreach \t in {5,6}{\node[above,inner sep=2pt] at (\t,0) {$\t$};}
+        \node[above left,inner sep=2pt] at (7,0) {$7$};
+        \foreach \t in {-4,-3,-2,-1,1,2,3}{\node[left,inner sep=1.5pt] at (0,\t) {$\t$};}
+        \kromme{0}{8}{.12*(\x-1)*(\x-4.5)*(\x-7)}
+        \foreach \r in {1,4.5,7}{\fill[fel!80!black] (\r,0) circle (2pt);}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van een continue functie $f$ met nulwaarden 1; 4,5 en 7. Je gebruikt de methode van de intervalmiddens.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke nulwaarde vind je met startinterval $[0, 8]$?
+      antwoord: |-
+        1: $f(4) > 0$, dus $[0, 4]$ blijft over, met alleen de nulwaarde 1 (het derde midden, $m_2$, is er zelfs precies)
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 4.5
+          uitleg: |-
+            4,5 ligt het dichtst bij $m_0 = 4$, maar dat telt niet. $f(4)$ en $f(8)$ zijn allebei positief, dus je houdt $[0, 4]$.
+        - antwoord: 7
+          uitleg: |-
+            $f(4)$ en $f(8)$ zijn allebei positief: de helft $[4, 8]$ valt weg.
+    - opgave: |-
+        Met welk startinterval vind je 4,5?
+      antwoord: |-
+        (B) $[2, 5]$: $f(2) > 0$ en $f(5) < 0$, en 4,5 is de enige nulwaarde erin
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $[0, 5]$
+            - |-
+              $[2, 5]$
+            - |-
+              $[2, 8]$
+            - |-
+              $[5, 8]$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $f(0)$ en $f(5)$ zijn allebei negatief: geen tekenwissel, want er liggen twee nulwaarden in $[0, 5]$.
+        - antwoord: 2
+          uitleg: |-
+            $f(2)$ en $f(8)$ zijn allebei positief: geen tekenwissel, want er liggen twee nulwaarden in $[2, 8]$.
+        - antwoord: 3
+          uitleg: |-
+            Er is een tekenwissel, maar 4,5 ligt niet in $[5, 8]$: je vindt 7.
+    - opgave: |-
+        Je vervangt $f$ door $-f$. Welke nulwaarde vind je nu met startinterval $[0, 8]$?
+      antwoord: |-
+        nog altijd 1: alle tekens keren om, dus de tekenwissels blijven waar ze zijn
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Ook $-f(0)$ en $-f(4)$ hebben een verschillend teken. Je houdt dus dezelfde helft als bij $f$.
+    - opgave: |-
+        Het startinterval bevat de drie nulwaarden, en geen enkel midden valt precies op 4,5. Waar of niet waar: de middens kunnen dan toch naar 4,5 gaan.
+      antwoord: |-
+        niet waar: dan is $f(a_0) < 0 < f(b_0)$, en dat blijft bij elke stap zo ($-$ links, $+$ rechts); vlak bij 4,5 gaat $f$ net van $+$ naar $-$
+      nakijken: {waar: false}
+
 - id: b1-waar
   soort: bundel
   niveau: 1
@@ -577,6 +1225,74 @@
         niet waar: het interval krimpt niet op een vaste manier; je stopt als twee schattingen weinig verschillen, en controleert met een tekenwissel
       nakijken: {waar: false}
       sectie: 3
+
+- id: b1-altijd-soms
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [altijd soms nooit, intervalmiddens, foutgrens, regula falsi, meerkeuze]
+  opgave: |-
+    Een continue functie $f$ heeft een tekenwissel in $[a, b]$ en daar precies één nulwaarde $c$. Geen enkel midden $m_n$ is precies $c$. Geldt de uitspraak altijd, soms (bij de ene functie wel, bij de andere niet) of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De foutgrens van $m_{n+1}$ is de helft van de foutgrens van $m_n$.
+      antwoord: |-
+        (A) altijd: elke stap halveert het interval, wat $f$ ook is
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [altijd, soms, nooit]
+      sectie: 1
+    - opgave: |-
+        De echte fout van $m_1$ is kleiner dan de echte fout van $m_0$.
+      antwoord: |-
+        (B) soms: op $[0, 1]$ is $m_1 = 0{,}75$ beter dan $m_0 = 0{,}5$ als $c = 0{,}7$, maar slechter als $c = 0{,}51$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Alleen de foutgrens daalt altijd. Ligt $c$ heel dicht bij $m_0$, dan ligt $m_1$ er verder van.
+      sectie: 1
+    - opgave: |-
+        $f(a_5)$ en $f(b_5)$ hebben hetzelfde teken.
+      antwoord: |-
+        (C) nooit: je houdt bij elke stap de helft met de tekenwissel
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [altijd, soms, nooit]
+      sectie: 1
+    - opgave: |-
+        Is $|f(m_3)| < 0{,}001$, dan is $|m_3 - c| < 0{,}001$.
+      antwoord: |-
+        (B) soms: bij een steile grafiek wel, maar bij een heel vlakke kan $f(m_3)$ klein zijn terwijl $m_3$ nog ver van $c$ ligt
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een kleine functiewaarde is geen kleine fout. Bij $f(x) = 0{,}0001\,(x - c)$ is $f(x)$ ook ver van $c$ nog klein.
+      sectie: 1
+    - opgave: |-
+        De eerste schatting $c_0$ van de regula falsi is gelijk aan $m_0$.
+      antwoord: |-
+        (B) soms: precies als $f(a) = -f(b)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [altijd, soms, nooit]
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Zijn $f(a)$ en $f(b)$ even groot met een ander teken, dan snijdt de koorde de $x$-as precies in het midden.
+      sectie: 2
 
 - id: b1-fouten
   soort: bundel
@@ -669,6 +1385,156 @@
           juist: 0
           opties: [de methode van de intervalmiddens, de regula falsi]
 
+- id: b1-programma
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vergelijken en kiezen
+  sectie: 3
+  tags: [programma, intervalmiddens, aantal stappen, zoek de fout, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.1}%
+      \begin{tabular}{|l|}\hline
+      \texttt{def zoek(f, a, b, eps):} \\
+      \texttt{\ \ \ \ n = 0} \\
+      \texttt{\ \ \ \ while (b - a) / 2 > eps:} \\
+      \texttt{\ \ \ \ \ \ \ \ m = (a + b) / 2} \\
+      \texttt{\ \ \ \ \ \ \ \ if f(a) * f(m) <= 0:} \\
+      \texttt{\ \ \ \ \ \ \ \ \ \ \ \ b = m} \\
+      \texttt{\ \ \ \ \ \ \ \ else:} \\
+      \texttt{\ \ \ \ \ \ \ \ \ \ \ \ a = m} \\
+      \texttt{\ \ \ \ \ \ \ \ n = n + 1} \\
+      \texttt{\ \ \ \ return n} \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Dit programma halveert zolang de foutgrens van het midden groter is dan \texttt{eps}. De regels onder \texttt{while} worden dus herhaald zolang de voorwaarde klopt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een functie $f$ heeft een tekenwissel in $[0, 8]$. Welk getal geeft \texttt{zoek(f, 0, 8, 0.5)}?
+      antwoord: |-
+        3: de foutgrens gaat van 4 naar 2, 1 en 0,5, en 0,5 is niet groter dan 0,5
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Na 3 stappen is $\frac{b - a}{2} = 0{,}5$. Dat is niet groter dan \texttt{eps}, dus het programma stopt.
+        - antwoord: 2
+          uitleg: |-
+            Na 2 stappen is $\frac{b - a}{2} = 1$, nog groter dan 0,5: er volgt nog een stap.
+    - opgave: |-
+        Je wilt niet het aantal stappen, maar een benadering met foutgrens \texttt{eps}. Wat zet je op de laatste regel?
+      antwoord: |-
+        (B) \texttt{return (a + b) / 2}, het midden van het laatste interval; \texttt{m} is nog het midden van het vorige interval
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{return m}
+            - |-
+              \texttt{return (a + b) / 2}
+            - |-
+              \texttt{return (b - a) / 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            \texttt{m} is het midden van het vorige interval en nu een eindpunt van het laatste. De fout kan dan tot twee keer \texttt{eps} zijn.
+        - antwoord: 2
+          uitleg: |-
+            Dat is de foutgrens, niet de benadering.
+    - opgave: |-
+        Bram verwisselt \texttt{b = m} en \texttt{a = m}. Welk interval heeft zijn programma na drie stappen voor $f(x) = x - 3$ op $[0, 8]$?
+      antwoord: |-
+        $[4, 8]$, dan $[4, 6]$, dan $[4, 5]$: het houdt de verkeerde helft, en de nulwaarde 3 is weg
+      nakijken: {getallen: [4, 5]}
+      fouten:
+        - antwoord: [2, 3]
+          uitleg: |-
+            Dat geeft het juiste programma. Bij Bram wordt \texttt{a} gelijk aan \texttt{m} als er een tekenwissel in $[a, m]$ is.
+    - opgave: |-
+        Een computer rekent met ongeveer 16 beduidende cijfers. Wat doet het juiste programma voor $f(x) = x^2 - 2$ op $[1, 2]$ met $\texttt{eps} = 10^{-20}$?
+      antwoord: |-
+        (C) Het stopt nooit: na ongeveer 50 stappen ligt er geen getal van de computer meer tussen \texttt{a} en \texttt{b}. Het afgeronde midden is dan \texttt{a} of \texttt{b} zelf, en het interval wordt niet meer korter.
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              het geeft $\sqrt 2$ exact
+            - |-
+              het stopt na 66 stappen
+            - |-
+              het stopt nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met exacte getallen zou dat kloppen. Maar de computer rondt elk midden af op ongeveer 16 cijfers.
+
+- id: b1-kabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [context, intervalmiddens, aantal stappen, tabel]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.2}%
+      \begin{tabular}{|c|c|}\hline
+      afstand (m) & signaal \\ \hline
+      320 & ja \\ \hline
+      480 & nee \\ \hline
+      400 & ja \\ \hline
+      440 & nee \\ \hline
+      \end{tabular}}
+  opgave: |-
+    Een ondergrondse kabel van 640 m is op één plaats onderbroken. Een technicus meet of het signaal vanaf het begin (0 m) een punt nog bereikt. Hij meet telkens in het midden van het stuk waarin de breuk nog kan zitten. De tabel toont zijn eerste vier metingen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tussen welke afstanden zit de breuk na deze vier metingen?
+      antwoord: |-
+        tussen $400$ m (nog signaal) en $440$ m (geen signaal meer)
+      nakijken: {getallen: [400, 440]}
+      fouten:
+        - antwoord: [440, 480]
+          uitleg: |-
+            In 440 m is er al geen signaal meer: de breuk ligt ervoor.
+        - antwoord: [320, 400]
+          uitleg: |-
+            In 400 m is er nog signaal: tot daar is de kabel heel.
+    - opgave: |-
+        Hoeveel metingen zijn er in totaal nodig om het stuk met de breuk hoogstens 5 m lang te maken?
+      antwoord: |-
+        $\frac{640}{2^n} \leqslant 5$, dus $2^n \geqslant 128$: 7 metingen
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Na 6 metingen is het stuk nog 10 m lang.
+        - antwoord: 3
+          uitleg: |-
+            Zoveel metingen komen er nog bij. Tel de eerste vier mee.
+    - opgave: |-
+        En hoeveel als de kabel vijf keer zo lang is?
+      antwoord: |-
+        $\frac{3200}{2^n} \leqslant 5$, dus $2^n \geqslant 640$: 10 metingen, want $2^9 = 512$ en $2^{10} = 1024$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 35
+          uitleg: |-
+            Vijf keer zo lang vraagt geen vijf keer zoveel metingen: elke extra meting halveert het stuk.
+        - antwoord: 9
+          uitleg: |-
+            Na 9 metingen is het stuk nog 6,25 m lang.
+    - opgave: |-
+        Waar of niet waar: zijn er twee breuken, dan vindt de technicus zo altijd de breuk die het dichtst bij het begin ligt.
+      antwoord: |-
+        waar: het signaal komt tot aan de eerste breuk en niet verder, dus de overgang van ja naar nee ligt altijd bij de eerste
+      nakijken: {waar: true}
+
 - id: b1-doos
   soort: bundel
   niveau: 2
@@ -746,6 +1612,62 @@
         Toon met een tekenwissel aan dat $c_0$ op 0,01 s juist is.
       antwoord: |-
         $f(14{,}727) \approx -0{,}5 < 0$ en $f(14{,}747) \approx 0{,}4 > 0$: de oplossing ligt in $[c_0 - 0{,}01;\ c_0 + 0{,}01]$
+
+- id: b1-luifel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [context, intervalmiddens, aantal stappen, foutgrens, rekenwerk]
+  opgave: |-
+    Een ingenieur zoekt de kleinste staaldikte waarbij een luifel een storm doorstaat. Een computersimulatie zegt voor één dikte of de luifel het houdt, en duurt meer dan een uur. Hij simuleert eerst 10 mm (de luifel bezwijkt) en 30 mm (de luifel houdt het), en halveert daarna. Als schatting geeft hij het midden van het laatste interval; die dikte simuleert hij niet meer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel simulaties zijn er in totaal minstens nodig voor een foutgrens van 0,5 mm?
+      antwoord: |-
+        $n \geqslant \log_2 40 - 1 \approx 4{,}32$, dus 5 stappen met elk één simulatie, en de 2 simulaties vooraf: 7
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is het aantal stappen. Tel ook de simulaties voor 10 mm en 30 mm mee.
+        - antwoord: 6
+          uitleg: |-
+            Met 4 stappen is de foutgrens $\frac{20}{2^5} = 0{,}625$ mm, te groot. Rond het aantal stappen naar boven af.
+        - antwoord: 8
+          uitleg: |-
+            Reken met de halve lengte van het interval, en simuleer het laatste midden niet meer.
+    - opgave: |-
+        In een weekend passen er in totaal 10 simulaties. Welke foutgrens haalt hij daarmee? Geef het antwoord in mm, afgerond op drie decimalen.
+      antwoord: |-
+        $10 - 2 = 8$ stappen: $\frac{20}{2^9} \approx 0{,}039$ mm
+      nakijken: {getal: 0.0390625, tol: 0.0006, eenheid: mm}
+      fouten:
+        - antwoord: 0.078
+          uitleg: |-
+            Dat is de lengte van het interval na 8 stappen. De foutgrens van het midden is de helft.
+        - antwoord: 0.01
+          uitleg: |-
+            Twee van de tien simulaties dienen voor 10 mm en 30 mm. Er blijven 8 stappen over.
+    - opgave: |-
+        Met twee computers kan hij per ronde twee diktes tegelijk simuleren. Hij verdeelt het interval dan telkens in drie gelijke delen en houdt het juiste derde. Hoeveel rondes zijn er na de simulaties voor 10 mm en 30 mm minstens nodig voor een foutgrens van 0,5 mm?
+      antwoord: |-
+        $\frac{20}{2 \cdot 3^k} \leqslant 0{,}5$, dus $3^k \geqslant 20$: 3 rondes, want $3^2 = 9$ en $3^3 = 27$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dan is het hele interval korter dan 0,5 mm. De foutgrens van het midden is de halve lengte.
+        - antwoord: 2
+          uitleg: |-
+            Na 2 rondes is de foutgrens $\frac{20}{2 \cdot 9} \approx 1{,}1$ mm.
+    - opgave: |-
+        Waar of niet waar: met twee computers heeft hij voor die foutgrens in totaal ook minder simulaties nodig.
+      antwoord: |-
+        niet waar: 3 rondes van 2 simulaties zijn er 6, tegen 5 met halveren (telkens met 2 simulaties vooraf); hij wint tijd, geen rekenwerk
+      nakijken: {waar: false}
 
 - id: b1-denk
   soort: bundel
