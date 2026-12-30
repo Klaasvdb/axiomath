@@ -36,21 +36,23 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 179 eigen oefeningen in `oefenbundel/`, één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (15 dec 2026), nog na te lezen door een leerkracht. 241 eigen oefeningen in `oefenbundel/` (179 in de eerste versie, 62 extra op 30 dec 2026), één bestand per hoofdstuk en `gemengd.yaml`. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
-**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 1: daar verschilt de nummering van de secties per pakket); 126 van de 844 deelvragen hebben `nakijken` (een getal zoals een determinant of een element, een dimensie of een oplossing van een stelsel als `getallen`, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven vooral de matrices zelf (het schema heeft nog geen soort voor een matrix), de oplossingen met een parameter, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
+**Velden voor online** (21 dec 2026, zie *Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `tags`, en `sectie` als ze bij één sectie hoort (niet in hoofdstuk 1: daar verschilt de nummering van de secties per pakket); 405 van de 1126 deelvragen hebben `nakijken`, met 466 `fouten` met een uitleg. Zonder de extra oefeningen van 30 dec 2026 zijn dat er 126 van de 844, zonder `fouten` (een getal zoals een determinant of een element, een dimensie of een oplossing van een stelsel als `getallen`, of waar of niet waar). Die zijn met een script uit het antwoord van het boek gehaald en nagelezen. Zonder `nakijken` blijven vooral de matrices zelf (het schema heeft nog geen soort voor een matrix), de oplossingen met een parameter, de antwoorden in woorden en de bewijzen. Het boek en de bundel veranderen er niet door.
 
 | Bestand | Pakket 1 | Pakket 2 | Pakket 3 | Pakket 4 |
 |---|---|---|---|---|
-| `01-rekenen-met-matrices.yaml` | 219 | 233 | 233 | 233 |
-| `02-stelsels.yaml` | niet | 162 | 162 | 172 |
-| `03-inverse-determinant-rang.yaml` | niet | niet | niet | 150 |
-| `04-matrixmodellen.yaml` | 148 | 150 | 150 | 150 |
+| `01-rekenen-met-matrices.yaml` | 283 | 302 | 302 | 302 |
+| `02-stelsels.yaml` | niet | 228 | 228 | 247 |
+| `03-inverse-determinant-rang.yaml` | niet | niet | niet | 218 |
+| `04-matrixmodellen.yaml` | 214 | 215 | 215 | 215 |
 | `gemengd.yaml` | 86 | 88 | 88 | 101 |
-| **Totaal** | **453** | **633** | **633** | **806** |
-| Niveau 1/2/3 | 213/202/38 | 292/274/67 | 292/274/67 | 367/352/87 |
+| **Totaal** | **583** | **833** | **833** | **1083** |
+| Niveau 1/2/3 | 255/266/62 | 355/368/110 | 355/368/110 | 453/482/148 |
 
-De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 14 (pakket 1) of 15 thema's, hoofdstuk 2 13 of 14 (pakket 4), hoofdstuk 3 14, hoofdstuk 4 16, Gemengd 6 tot 8.
+De getallen zijn deelvragen, na de keuze per pakket (een drill met `meng:` telt per deelvraag). Hoofdstuk 1 heeft 14 (pakket 1) of 15 thema's, hoofdstuk 2 13 of 14 (pakket 4), hoofdstuk 3 15, hoofdstuk 4 16, Gemengd 6 tot 8.
+
+**Extra oefeningen (30 dec 2026).** 15 bij hoofdstuk 1, 17 bij hoofdstuk 2 (waarvan 2 met een parameter, alleen voor pakket 4), en 15 bij hoofdstuk 3 en bij hoofdstuk 4. Bijna elke nieuwe deelvraag heeft `nakijken`, en ze brengen wat ontbrak: figuren en tabellen (een plan van een doolhof, rechten bij rijen, gestapelde staven, determinanten in een tabel), terugredeneren (ontbrekende elementen, van de oplossing naar het stelsel, een rijbewerking ongedaan maken, een graaf uit $V^2$), de meetkundige betekenis van de determinant, een evenwicht dat verschuift als een kans verandert, twee maatregelen vergelijken, een foute stap in een volledige uitwerking, en altijd, soms of nooit. Nieuw thema: *Meetkundige betekenis* in hoofdstuk 3. Nieuwe contexten (verzonnen, op de reactie van ammoniak en de telling in volleybal na): computergeheugen, berghutten, een zwart-witfoto, een duikcentrum, een naaiatelier, spots, kano's, tafels op een eetfestijn, looplussen, een kluis, ammoniak, limonade, een klimpark, een hamster, een eekhoorn, salamanders, veerboten, een doolhof, een vijver, duiventillen, volleybal, een weidevogel, hazen en composteren. In het bestaande zijn twee dingen verbeterd: `b1-elem1` b kijkt nu rij en kolom apart na, en in `b4-ctx-ontbijt` b is 383 nu 386. De antwoorden zijn nagekeken met een script en met de hand.
 
 Keuzes:
 
@@ -60,13 +62,13 @@ Keuzes:
 
 **Eigen werk.** Geen opgave is dezelfde als een opgave uit de oefeningenbank of de hoofdstukken van deze cursus, of uit de andere oefenbundels: nagekeken met een script op de tekst van elke deelvraag en op elke formule apart, tegen de oefeningenbanken, hoofdstukken en bundels van alle cursussen. Vervangen: onder meer een stelsel met een parameter gelijk aan `h2-o22`, matrices uit `h3-isinverse`, `h3-rangst` en `h3-o4`, een instructie van `h2-soort2`, en overgangs- en lesliematrices die al in de cursus Eigenwaarden en eigenvectoren stonden. Wat blijft, zijn gewone rekenregels als $(AB)\tr = B\tr A\tr$ of $(A + B)(A - B)$ en korte gegevens als "rang $A = 3$".
 
-**Nagerekend** met eigen scripts (SymPy, niet in de repo): 525 van de 844 deelvragen (met de varianten per pakket) automatisch uit de LaTeX van opgave en antwoord: elke bewerking opnieuw uitgerekend (ook of een som of product bestaat en welke dimensie het heeft), rijbewerkingen stap na stap, rijgereduceerde vormen, elk stelsel opgelost en het antwoord ingevuld (bepaald, onbepaald met de parametervorm, strijdig; stelsels met een parameter per geval en met proefwaarden), inversen ($AA^{-1} = I$), determinanten, rang, Cramer, toestanden $X_1$, $X_2$ en $X_{10}$, evenwichten (exact en afgerond), groeifactoren van lesliematrices, de getallen in de contexten en elke keten $a = b = c$. Die controles en de mutatietest vonden onder meer een foute toestand na twee jaar (internetproviders, in woorden), een verkeerd evenwicht bij de autoverhuur, een foute groeifactor bij de vangst, verkeerde determinanten in een opgave met rekenregels en een determinantvergelijking met reële oplossingen waar het antwoord er geen gaf; alles verbeterd. De 319 andere deelvragen (waar of niet waar, uitleg, bewijzen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1402 van de 1470 mutaties (95 %; eerst 91 %, tot de controles ook de getallen in woorden, de vergelijking bij een evenwicht en de uitzonderingen bij een rang met parameter nakeken). De gemiste zitten in indices en exponenten ($a_{23}$, $M^{30}$), in gegevens die het antwoord herhaalt en in tussenstappen van uitleg.
+**Nagerekend** (eerste versie) met eigen scripts (SymPy, niet in de repo): 525 van de 844 deelvragen (met de varianten per pakket) automatisch uit de LaTeX van opgave en antwoord: elke bewerking opnieuw uitgerekend (ook of een som of product bestaat en welke dimensie het heeft), rijbewerkingen stap na stap, rijgereduceerde vormen, elk stelsel opgelost en het antwoord ingevuld (bepaald, onbepaald met de parametervorm, strijdig; stelsels met een parameter per geval en met proefwaarden), inversen ($AA^{-1} = I$), determinanten, rang, Cramer, toestanden $X_1$, $X_2$ en $X_{10}$, evenwichten (exact en afgerond), groeifactoren van lesliematrices, de getallen in de contexten en elke keten $a = b = c$. Die controles en de mutatietest vonden onder meer een foute toestand na twee jaar (internetproviders, in woorden), een verkeerd evenwicht bij de autoverhuur, een foute groeifactor bij de vangst, verkeerde determinanten in een opgave met rekenregels en een determinantvergelijking met reële oplossingen waar het antwoord er geen gaf; alles verbeterd. De 319 andere deelvragen (waar of niet waar, uitleg, bewijzen) zijn met de hand nagekeken. Een mutatietest (één cijfer veranderen, drie keer per antwoord) ving 1402 van de 1470 mutaties (95 %; eerst 91 %, tot de controles ook de getallen in woorden, de vergelijking bij een evenwicht en de uitzonderingen bij een rang met parameter nakeken). De gemiste zitten in indices en exponenten ($a_{23}$, $M^{30}$), in gegevens die het antwoord herhaalt en in tussenstappen van uitleg.
 
 Na te kijken door een leerkracht:
 
 - de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
 - de contexten: alle gegevens zijn verzonnen (fictieve steden, populaties en bedrijven);
-- de verdeling over de niveaus: in pakket 1 is 8 % niveau 3 (geen bewijzen), in pakket 2-4 10 %;
+- de verdeling over de niveaus: in pakket 1 is 11 % niveau 3 (geen bewijzen), in pakket 2 en 3 13 % en in pakket 4 14 %;
 - de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen. De logs van de bundels van de vier pakketten zijn schoon (geen `Overfull`, ook geen `\vbox`).
 
 ## Na te kijken
