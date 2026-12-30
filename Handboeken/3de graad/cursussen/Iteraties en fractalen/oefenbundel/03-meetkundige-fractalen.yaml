@@ -36,6 +36,59 @@
         $16$ lijnstukken van $5$ cm, samen $80$ cm
       nakijken: {getallen: [16, 5, 80]}
 
+- id: b3-antenne
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De Koch-kromme
+  sectie: 1
+  tags: [koch-kromme, logaritme, ongelijkheid, context]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \draw[grijs,fill=black!4] (-.15,-.15) rectangle (4.65,1.45);
+        \draw[accent,thick] (0,0) [lindenmayer system={Kochkromme, axiom=F, order=2, step={.5cm}, angle=60}] lindenmayer system;
+        \draw[grijs,<->] (0,-.4) -- (4.5,-.4) node[midway,below,text=black] {8,1 cm};
+      \end{tikzpicture}
+  opgave: |-
+    Een ontwerper plooit de draad van een antenne als een Koch-kromme, zodat een lange draad in een klein doosje past. De uiteinden van de draad liggen 8,1 cm uit elkaar. De figuur toont de draad na 2 stappen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De draad moet minstens 20 cm lang zijn. Hoeveel stappen zijn er minstens nodig?
+      antwoord: |-
+        $8{,}1 \cdot \bigl(\tfrac43\bigr)^n \geqslant 20$ geeft $n \geqslant 3{,}14$: 4 stappen
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Na 3 stappen is de draad $8{,}1 \cdot \bigl(\tfrac43\bigr)^3 = 19{,}2$ cm lang: net te kort. Rond hier naar boven af.
+    - opgave: |-
+        Hoe lang is de draad na dat aantal stappen?
+      antwoord: |-
+        $8{,}1 \cdot \bigl(\tfrac43\bigr)^4 = 25{,}6$ cm
+      nakijken: {getal: 25.6, eenheid: cm}
+    - opgave: |-
+        De machine kan geen rechte stukjes plooien die korter zijn dan 0,5 mm. Hoeveel stappen kan de ontwerper hoogstens nemen?
+      antwoord: |-
+        $\tfrac{81}{3^n} \geqslant 0{,}5$ geeft $3^n \leqslant 162$, dus $n \leqslant 4{,}63$: 4 stappen
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Na 5 stappen is een stukje nog $\tfrac{81}{3^5} \approx 0{,}33$ mm lang: te kort. Rond hier naar beneden af.
+    - opgave: |-
+        De kromme komt nooit hoger dan de top van de eerste bult. Hoe hoog moet het doosje dan minstens zijn, in hele mm? De dikte van de draad tellen we niet mee.
+      antwoord: |-
+        De hoogte van een gelijkzijdige driehoek met zijde 27 mm is $\tfrac{\sqrt3}{2} \cdot 27 \approx 23{,}4$ mm: het doosje is minstens 24 mm hoog
+      nakijken: {getal: 24, eenheid: mm}
+      fouten:
+        - antwoord: 23
+          uitleg: |-
+            De top ligt op ongeveer 23,4 mm: in een doosje van 23 mm past de draad niet.
+
 - id: b3-sneeuw
   soort: bundel
   niveau: 1
@@ -120,6 +173,64 @@
         $81$ driehoekjes met zijde $1{,}25$ cm; $\bigl(\tfrac34\bigr)^4 \approx 0{,}316$ blijft over
       nakijken: {getallen: [81, 1.25, 0.31640625], tol: 0.001}
 
+- id: b3-gaten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De driehoek van Sierpiński
+  sectie: 1
+  tags: ['driehoek van sierpiński', meetkundige reeks, omtrek]
+  figuur:
+    opties: |-
+      3.4cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[fill=accent!70]\sierpinski{3}{0}{0}{3.2}\end{scope}
+        \draw[grijs] (0,0) -- (3.2,0) -- (1.6,2.7713) -- cycle;
+        \node[below] at (1.6,-.05) {na 3 stappen};
+      \end{tikzpicture}
+  opgave: |-
+    Tel deze keer de witte driehoeken, die je weghaalt om de driehoek van Sierpiński te maken. In stap 1 is dat er één, in stap 2 zijn het er drie.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel driehoeken haal je in stap 6 weg?
+      antwoord: |-
+        één uit elk van de $3^5 = 243$ driehoeken die er na 5 stappen zijn: $243$
+      nakijken: {getal: 243}
+      fouten:
+        - antwoord: 729
+          uitleg: |-
+            $3^6 = 729$ driehoeken blijven er na stap 6 over. In stap 6 haal je er één weg uit elk van de $3^5$ driehoeken van stap 5.
+    - opgave: |-
+        Hoeveel witte driehoeken zijn er in totaal na 6 stappen?
+      antwoord: |-
+        $1 + 3 + 9 + 27 + 81 + 243 = 364$
+      nakijken: {getal: 364}
+    - opgave: |-
+        Geef een formule voor het totale aantal witte driehoeken na $n$ stappen, zonder somteken of puntjes.
+      antwoord: |-
+        de som van een meetkundige rij: $\tfrac{3^n - 1}{2}$
+      nakijken: {uitdr: '(3^n-1)/2', letter: n}
+      fouten:
+        - antwoord: '3^(n-1)'
+          uitleg: |-
+            Zoveel driehoeken haal je in stap $n$ weg. Tel ook die van alle vorige stappen mee.
+    - opgave: |-
+        Na hoeveel stappen zijn er voor het eerst meer dan 10\,000 witte driehoeken?
+      antwoord: |-
+        $\tfrac{3^n - 1}{2} > 10\,000$ geeft $3^n > 20\,001$: na 10 stappen (na 9 stappen zijn het er 9841)
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Na 9 stappen zijn er $\tfrac{3^9 - 1}{2} = 9841$ witte driehoeken: nog net te weinig.
+    - opgave: |-
+        De grote driehoek heeft zijde 48 cm. Hoe groot is de som van de omtrekken van alle witte driehoeken na 3 stappen?
+      antwoord: |-
+        zijden van 24, 12 en 6 cm: $1 \cdot 72 + 3 \cdot 36 + 9 \cdot 18 = 342$ cm
+      nakijken: {getal: 342, eenheid: cm}
+
 - id: b3-cantor
   soort: bundel
   niveau: 1
@@ -200,6 +311,383 @@
         keuze:
           juist: 0
           opties: [ja, nee]
+
+- id: b3-rand
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De Cantorverzameling
+  tags: [cantorverzameling, dimensie, parameter]
+  figuur:
+    opties: |-
+      4.8cm
+    code: |-
+      \begin{tikzpicture}[x=4.4cm,y=.55cm,font=\scriptsize]
+        \draw[accent,line width=2.2pt] (0,0) -- (1,0);
+        \foreach \x in {0,.6}{\draw[accent,line width=2.2pt] (\x,-1) -- ++(.4,0);}
+        \foreach \x in {0,.24,.6,.84}{\draw[accent,line width=2.2pt] (\x,-2) -- ++(.16,0);}
+        \node[above] at (.2,-1) {$a$}; \node[above] at (.8,-1) {$a$};
+        \node[below] at (0,-2.15) {$0$}; \node[below] at (1,-2.15) {$1$};
+      \end{tikzpicture}
+  opgave: |-
+    Neem een getal $a$ met $0 < a < \tfrac12$. Houd van $[0, 1]$ alleen links en rechts een stuk met lengte $a$. Doe met elk stuk hetzelfde: houd links en rechts een stuk dat $a$ keer zo lang is, en herhaal. Voor $a = \tfrac13$ krijg je de Cantorverzameling. De figuur toont de eerste twee stappen voor $a = 0{,}4$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $a = 0{,}4$. Hoeveel stukken zijn er na 3 stappen, en hoe lang zijn ze samen? Antwoord in die volgorde, op drie decimalen waar nodig.
+      antwoord: |-
+        $8$ stukken, samen $(2 \cdot 0{,}4)^3 = 0{,}512$
+      nakijken: {getallen: [8, 0.512], tol: 0.001}
+      fouten:
+        - antwoord: [8, 0.064]
+          uitleg: |-
+            $0{,}4^3 = 0{,}064$ is de lengte van één stuk. Er zijn er 8.
+      sectie: 1
+    - opgave: |-
+        Geef een formule voor de gelijkvormigheidsdimensie $D$ in functie van $a$.
+      antwoord: |-
+        $N = 2$ en $s = \tfrac1a$, dus $D = \tfrac{\log 2}{\log(1/a)}$
+      nakijken: {uitdr: 'log(2)/log(1/a)', letter: a}
+      fouten:
+        - antwoord: 'log(2)/log(a)'
+          uitleg: |-
+            Een kopie is $a$ keer zo lang, dus $\tfrac1a$ keer kleiner: $s = \tfrac1a$. Met $s = a$ wordt $D$ negatief.
+      sectie: 2
+    - opgave: |-
+        Voor welke $a$ is $D = 0{,}8$? Op drie decimalen.
+      antwoord: |-
+        $\bigl(\tfrac1a\bigr)^{0{,}8} = 2$, dus $a = 2^{-1{,}25} \approx 0{,}420$
+      nakijken: {getal: 0.42, tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        Je kiest $a$ steeds dichter bij $\tfrac12$, maar altijd kleiner. Wat gebeurt er met $D$, en met de totale lengte die er na oneindig veel stappen overblijft?
+      antwoord: |-
+        (B) $D \to \tfrac{\log 2}{\log 2} = 1$, maar $(2a)^n \to 0$ zodra $2a < 1$: de lengte is 0 voor elke $a < \tfrac12$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: ['$D$ nadert 1 en de lengte nadert 1', '$D$ nadert 1 en de lengte is altijd 0', '$D$ nadert $\tfrac12$ en de lengte is altijd 0', '$D$ nadert 2 en de lengte nadert 1']
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $D$ nadert inderdaad 1. Maar voor een vaste $a < \tfrac12$ is de lengte na $n$ stappen $(2a)^n$, met $2a < 1$. Waar gaat dat naartoe?
+      sectie: 2
+
+- id: b3-dik
+  soort: bundel
+  niveau: 3
+  thema: |-
+    De Cantorverzameling
+  sectie: 1
+  tags: [cantorverzameling, meetkundige reeks, bewijs, denkopgave]
+  opgave: |-
+    Vertrek van $[0, 1]$. In stap $k$ haal je uit het midden van elk overblijvend stuk een open interval met lengte $\tfrac{1}{5^k}$ weg: eerst één interval met lengte $\tfrac15$, dan twee met lengte $\tfrac{1}{25}$, en zo verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel lengte haal je in stap $k$ in totaal weg? Geef een formule in $k$.
+      antwoord: |-
+        uit elk van de $2^{k-1}$ stukken gaat $\tfrac{1}{5^k}$ weg: $\tfrac{2^{k-1}}{5^k}$
+      nakijken: {uitdr: '2^(k-1)/5^k', letter: k}
+      fouten:
+        - antwoord: '2^k/5^k'
+          uitleg: |-
+            Bij het begin van stap $k$ zijn er pas $2^{k-1}$ stukken: in stap 1 is het er één.
+    - opgave: |-
+        Hoeveel lengte blijft er na oneindig veel stappen over? Op drie decimalen.
+      antwoord: |-
+        Weg gaat $\tfrac{1/5}{1 - 2/5} = \tfrac13$, dus er blijft $\tfrac23 \approx 0{,}667$ over
+      nakijken: {getal: 0.6667, tol: 0.001}
+      fouten:
+        - antwoord: 0.333
+          uitleg: |-
+            Dat is de lengte die je weghaalt.
+    - opgave: |-
+        Toon aan dat er toch geen enkel interval overblijft, hoe klein ook.
+      antwoord: |-
+        Na $n$ stappen zijn er $2^n$ even lange stukken, samen korter dan 1, dus elk stuk is korter dan $\tfrac{1}{2^n}$. Een interval met lengte $d > 0$ dat overblijft, zou na elke stap in één stuk liggen, maar zodra $\tfrac{1}{2^n} < d$ past het daar niet in.
+    - opgave: |-
+        Vervang $\tfrac{1}{5^k}$ door $q^k$, met $0 < q \leqslant \tfrac13$. Geef een formule in $q$ voor de lengte die overblijft.
+      antwoord: |-
+        $1 - \tfrac{q}{1 - 2q} = \tfrac{1 - 3q}{1 - 2q}$
+      nakijken: {uitdr: '(1-3*q)/(1-2*q)', letter: q}
+    - opgave: |-
+        Voor welke $q$ blijft er precies de helft van de lengte over? En voor welke $q$ blijft er lengte 0 over? Antwoord in die volgorde, op drie decimalen waar nodig.
+      antwoord: |-
+        $2(1 - 3q) = 1 - 2q$ geeft $q = \tfrac14$, en $1 - 3q = 0$ geeft $q = \tfrac13 \approx 0{,}333$: dat is de gewone Cantorverzameling
+      nakijken: {getallen: [0.25, 0.3333], tol: 0.001}
+
+- id: b3-houden
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Naar nul of naar oneindig
+  sectie: 1
+  tags: [meetkundige rij, omtrek, oppervlakte, meerkeuze]
+  opgave: |-
+    Verdeel een vierkant met zijde 1 in 9 gelijke vierkantjes, houd er $k$, en herhaal met elk vierkantje dat je houdt. Wat gebeurt er met de som van de omtrekken van alle vierkantjes, en met hun totale oppervlakte?
+  lijst: reeks
+  kolommen: 5
+  delen:
+    - opgave: |-
+        $k = 2$
+      antwoord: |-
+        (A) omtrek $4\bigl(\tfrac23\bigr)^n$, oppervlakte $\bigl(\tfrac29\bigr)^n$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [beide naar 0, 'omtrek blijft gelijk, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte blijft gelijk']
+    - opgave: |-
+        $k = 3$
+      antwoord: |-
+        (B) omtrek $4\bigl(\tfrac33\bigr)^n = 4$, oppervlakte $\bigl(\tfrac39\bigr)^n$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [beide naar 0, 'omtrek blijft gelijk, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte blijft gelijk']
+    - opgave: |-
+        $k = 4$
+      antwoord: |-
+        (C) omtrek $4\bigl(\tfrac43\bigr)^n$, oppervlakte $\bigl(\tfrac49\bigr)^n$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [beide naar 0, 'omtrek blijft gelijk, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte blijft gelijk']
+    - opgave: |-
+        $k = 7$
+      antwoord: |-
+        (C) omtrek $4\bigl(\tfrac73\bigr)^n$, oppervlakte $\bigl(\tfrac79\bigr)^n$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [beide naar 0, 'omtrek blijft gelijk, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte blijft gelijk']
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Ook als je 7 van de 9 vierkantjes houdt, verlies je bij elke stap oppervlakte: ze wordt telkens met $\tfrac79$ vermenigvuldigd.
+    - opgave: |-
+        $k = 9$
+      antwoord: |-
+        (D) omtrek $4\bigl(\tfrac93\bigr)^n$, oppervlakte $1$: je houdt alles
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [beide naar 0, 'omtrek blijft gelijk, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte naar 0', 'omtrek naar oneindig, oppervlakte blijft gelijk']
+
+- id: b3-stap2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een regel uit een figuur
+  tags: [zelfgelijkvormig, aflezen, meetkundige rij, meerkeuze]
+  figuur:
+    opties: |-
+      7cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[yshift=1.25cm]
+          \foreach \a/\b in {0/0,1/0,0/1,0/2}{\fill[accent!60] (.6*\a,.6*\b) rectangle ++(.6,.6);}
+          \draw[grijs,step=.6] (0,0) grid (1.8,1.8);
+          \node[below] at (.9,-.05) {stap 1};
+        \end{scope}
+        \begin{scope}[shift={(2.6,2.5)},scale=.2]
+          \foreach \a/\b in {1/0,0/1,0/2}{\fill[accent!60] (3*\a,3*\b) rectangle ++(3,3);}
+          \foreach \c/\d in {0/0,1/0,0/1,0/2}{\fill[accent!60] (\c,\d) rectangle ++(1,1);}
+          \draw[black!25,very thin] (0,0) grid (9,9); \draw[grijs,step=3] (0,0) grid (9,9);
+          \node[below] at (4.5,-.2) {figuur 1};
+        \end{scope}
+        \begin{scope}[shift={(4.8,2.5)},scale=.2]
+          \foreach \a/\b in {0/0,1/0,0/1,0/2}{\foreach \c/\d in {2/0,1/0,2/1,2/2}{\fill[accent!60] ({3*\a+\c},{3*\b+\d}) rectangle ++(1,1);}}
+          \draw[black!25,very thin] (0,0) grid (9,9); \draw[grijs,step=3] (0,0) grid (9,9);
+          \node[below] at (4.5,-.2) {figuur 2};
+        \end{scope}
+        \begin{scope}[shift={(2.6,0)},scale=.2]
+          \foreach \a/\b in {0/0,1/0,0/1,0/2}{\foreach \c/\d in {0/0,1/0,0/1,0/2}{\fill[accent!60] ({3*\a+\c},{3*\b+\d}) rectangle ++(1,1);}}
+          \draw[black!25,very thin] (0,0) grid (9,9); \draw[grijs,step=3] (0,0) grid (9,9);
+          \node[below] at (4.5,-.2) {figuur 3};
+        \end{scope}
+        \begin{scope}[shift={(4.8,0)},scale=.2]
+          \foreach \a in {0,1,2}{\foreach \b in {0,1,2}{\foreach \c/\d in {0/0,1/0,0/1,0/2}{\fill[accent!60] ({3*\a+\c},{3*\b+\d}) rectangle ++(1,1);}}}
+          \draw[black!25,very thin] (0,0) grid (9,9); \draw[grijs,step=3] (0,0) grid (9,9);
+          \node[below] at (4.5,-.2) {figuur 4};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Verdeel een vierkant in 9 gelijke vierkantjes en houd alleen de vier gekleurde (stap 1). Doe met elk gekleurd vierkantje hetzelfde, zonder te draaien of te spiegelen, en herhaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke figuur toont stap 2?
+      antwoord: |-
+        (C) figuur 3: elk van de vier gekleurde vierkantjes wordt een verkleinde kopie van stap 1, en wat wit is, blijft wit
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [figuur 1, figuur 2, figuur 3, figuur 4]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hier is alleen het vierkantje linksonder verdeeld. Verdeel elk gekleurd vierkantje.
+        - antwoord: 1
+          uitleg: |-
+            De kleine kopieën zijn gespiegeld. Vergelijk ze met stap 1.
+        - antwoord: 3
+          uitleg: |-
+            Wat in stap 1 wegviel, komt niet terug: in een wit vierkantje komt niets meer.
+      sectie: 1
+    - opgave: |-
+        Hoeveel gekleurde vierkantjes zijn er na 4 stappen, en hoeveel keer kleiner is hun zijde dan die van het eerste vierkant? Antwoord in die volgorde.
+      antwoord: |-
+        $4^4 = 256$ vierkantjes, met een zijde die $3^4 = 81$ keer kleiner is
+      nakijken: {getallen: [256, 81]}
+      fouten:
+        - antwoord: [16, 12]
+          uitleg: |-
+            Bij elke stap vermenigvuldig je opnieuw met 4 en met 3: dat geeft $4^4$ en $3^4$, niet $4 \cdot 4$ en $4 \cdot 3$.
+      sectie: 1
+    - opgave: |-
+        Welk deel van de oppervlakte is na $n$ stappen nog gekleurd?
+      antwoord: |-
+        $\bigl(\tfrac49\bigr)^n$
+      nakijken: {uitdr: '(4/9)^n', letter: n}
+      fouten:
+        - antwoord: '(5/9)^n'
+          uitleg: |-
+            In stap 1 valt $\tfrac59$ weg. Wat overblijft, is telkens $\tfrac49$ van de vorige oppervlakte.
+        - antwoord: '(4/3)^n'
+          uitleg: |-
+            De zijde wordt 3 keer kleiner, dus de oppervlakte van een vierkantje 9 keer.
+      sectie: 1
+    - opgave: |-
+        Welke bekende figuur heeft dezelfde gelijkvormigheidsdimensie?
+      antwoord: |-
+        (A) de Koch-kromme: ook $N = 4$ en $s = 3$, dus $D = \tfrac{\log 4}{\log 3} \approx 1{,}262$
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [de Koch-kromme, de driehoek van Sierpiński, de Cantorverzameling, een vierkant]
+      sectie: 2
+
+- id: b3-regel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een regel uit een figuur
+  tags: [zelfgelijkvormig, dimensie, aflezen]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[yshift=1.7cm,scale=.72]
+          \draw[black!14,very thin] (0,0) grid (5,1);
+          \draw[grijs,dashed] (0,0) -- (5,0);
+          \draw[accent,very thick] (0,0) -- (2,0) -- (2,1) -- (3,1) -- (3,0) -- (5,0);
+          \foreach \x/\y in {0/0,1/0,2/0,2/1,3/1,3/0,4/0,5/0}{\fill[accent] (\x,\y) circle (2pt);}
+          \node[left] at (-.1,.5) {K};
+        \end{scope}
+        \begin{scope}[scale=.6]
+          \draw[black!14,very thin] (0,0) grid (6,1);
+          \draw[grijs,dashed] (0,0) -- (6,0);
+          \draw[accent,very thick] (0,0) -- (1,0) -- (1,1) -- (2,1) -- (2,0) -- (4,0) -- (4,1) -- (5,1) -- (5,0) -- (6,0);
+          \foreach \x/\y in {0/0,1/0,1/1,2/1,2/0,3/0,4/0,4/1,5/1,5/0,6/0}{\fill[accent] (\x,\y) circle (2.4pt);}
+          \node[left] at (-.1,.5) {L};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de eerste stap van twee krommen. Je begint telkens met één lijnstuk, van het linkeruiteinde naar het rechteruiteinde, en vervangt dat door de lijnstukken tussen de stippen. Doe met elk nieuw lijnstuk hetzelfde, en herhaal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Uit hoeveel kopieën $N$ van zichzelf bestaat kromme K, en hoeveel keer kleiner ($s$) zijn die? Antwoord in die volgorde.
+      antwoord: |-
+        $N = 7$ en $s = 5$
+      nakijken: {getallen: [7, 5]}
+      fouten:
+        - antwoord: [5, 7]
+          uitleg: |-
+            Omgekeerd: $N$ is het aantal lijnstukken tussen de stippen, en $s$ hoeveel van die lijnstukken er op het eerste lijnstuk passen.
+      sectie: 2
+    - opgave: |-
+        Dezelfde vraag voor kromme L.
+      antwoord: |-
+        $N = 10$ en $s = 6$
+      nakijken: {getallen: [10, 6]}
+      sectie: 2
+    - opgave: |-
+        Bereken de gelijkvormigheidsdimensie van K en van L, in die volgorde, op drie decimalen.
+      antwoord: |-
+        $\tfrac{\log 7}{\log 5} \approx 1{,}209$ en $\tfrac{\log 10}{\log 6} \approx 1{,}285$
+      nakijken: {getallen: [1.209, 1.285], tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        Kromme K begint met een lijnstuk van 50 cm. Hoe lang is ze na 3 stappen?
+      antwoord: |-
+        $50 \cdot \bigl(\tfrac75\bigr)^3 = 137{,}2$ cm
+      nakijken: {getal: 137.2, eenheid: cm}
+      fouten:
+        - antwoord: 110
+          uitleg: |-
+            Alleen in stap 1 komt er 20 cm bij. Daarna komt er telkens $\tfrac25$ van de nieuwe lengte bij: vermenigvuldig drie keer met $\tfrac75$.
+      sectie: 1
+
+- id: b3-eiland
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Een regel uit een figuur
+  tags: [dimensie, omtrek, oppervlakte, bewijs, denkopgave]
+  figuur:
+    opties: |-
+      5cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[shift={(0,2.9)},scale=1]
+          \fill[accent!15,draw=accent,thick] (0.000,0.000) -- (1.550,0.000) -- (1.550,1.550) -- (0.000,1.550) -- cycle;
+          \node[below] at (0.775,-0.05) {stap 0};
+        \end{scope}
+        \begin{scope}[shift={(2.6,2.9)},scale=1]
+          \fill[accent!15,draw=accent,thick] (0.000,0.000) -- (0.620,-0.310) -- (0.930,0.310) -- (1.550,0.000) -- (1.860,0.620) -- (1.240,0.930) -- (1.550,1.550) -- (0.930,1.860) -- (0.620,1.240) -- (0.000,1.550) -- (-0.310,0.930) -- (0.310,0.620) -- cycle;
+          \draw[grijs,dashed] (0,0) rectangle (1.55,1.55);
+          \node[below] at (0.775,-0.36) {stap 1};
+        \end{scope}
+        \begin{scope}[shift={(1.05,0)},scale=1.15]
+          \fill[accent!15,draw=accent,thick] (0.000,0.000) -- (0.025,-0.136) -- (0.161,-0.112) -- (0.186,-0.248) -- (0.322,-0.223) -- (0.298,-0.087) -- (0.434,-0.062) -- (0.459,-0.198) -- (0.595,-0.174) -- (0.620,-0.310) -- (0.756,-0.285) -- (0.732,-0.149) -- (0.868,-0.124) -- (0.843,0.012) -- (0.707,-0.012) -- (0.682,0.124) -- (0.818,0.149) -- (0.794,0.285) -- (0.930,0.310) -- (0.955,0.174) -- (1.091,0.198) -- (1.116,0.062) -- (1.252,0.087) -- (1.228,0.223) -- (1.364,0.248) -- (1.389,0.112) -- (1.525,0.136) -- (1.550,0.000) -- (1.686,0.025) -- (1.662,0.161) -- (1.798,0.186) -- (1.773,0.322) -- (1.637,0.298) -- (1.612,0.434) -- (1.748,0.459) -- (1.724,0.595) -- (1.860,0.620) -- (1.835,0.756) -- (1.699,0.732) -- (1.674,0.868) -- (1.538,0.843) -- (1.562,0.707) -- (1.426,0.682) -- (1.401,0.818) -- (1.265,0.794) -- (1.240,0.930) -- (1.376,0.955) -- (1.352,1.091) -- (1.488,1.116) -- (1.463,1.252) -- (1.327,1.228) -- (1.302,1.364) -- (1.438,1.389) -- (1.414,1.525) -- (1.550,1.550) -- (1.525,1.686) -- (1.389,1.662) -- (1.364,1.798) -- (1.228,1.773) -- (1.252,1.637) -- (1.116,1.612) -- (1.091,1.748) -- (0.955,1.724) -- (0.930,1.860) -- (0.794,1.835) -- (0.818,1.699) -- (0.682,1.674) -- (0.707,1.538) -- (0.843,1.562) -- (0.868,1.426) -- (0.732,1.401) -- (0.756,1.265) -- (0.620,1.240) -- (0.595,1.376) -- (0.459,1.352) -- (0.434,1.488) -- (0.298,1.463) -- (0.322,1.327) -- (0.186,1.302) -- (0.161,1.438) -- (0.025,1.414) -- (0.000,1.550) -- (-0.136,1.525) -- (-0.112,1.389) -- (-0.248,1.364) -- (-0.223,1.228) -- (-0.087,1.252) -- (-0.062,1.116) -- (-0.198,1.091) -- (-0.174,0.955) -- (-0.310,0.930) -- (-0.285,0.794) -- (-0.149,0.818) -- (-0.124,0.682) -- (0.012,0.707) -- (-0.012,0.843) -- (0.124,0.868) -- (0.149,0.732) -- (0.285,0.756) -- (0.310,0.620) -- (0.174,0.595) -- (0.198,0.459) -- (0.062,0.434) -- (0.087,0.298) -- (0.223,0.322) -- (0.248,0.186) -- (0.112,0.161) -- (0.136,0.025) -- cycle;
+          \draw[grijs,dashed] (0,0) rectangle (1.55,1.55);
+          \node[below] at (0.775,-0.36) {stap 3};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Begin met een vierkant met zijde 10 cm. Vervang elke zijde door een Z van drie even lange stukken die loodrecht op elkaar staan, met dezelfde uiteinden als de zijde (stap 1 in de figuur). Doe met elke nieuwe zijde hetzelfde, telkens met de Z in dezelfde draaizin, en herhaal. De streeplijn is telkens het eerste vierkant.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel keer korter wordt een zijde bij elke stap? Op drie decimalen.
+      antwoord: |-
+        Zijn de drie stukken 1 lang, dan is de oude zijde de schuine zijde van een rechthoekige driehoek met rechthoekszijden 2 en 1: $\sqrt5 \approx 2{,}236$ keer
+      nakijken: {getal: 2.236, tol: 0.001}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De drie stukken liggen niet op één lijn: samen zijn ze langer dan de oude zijde. Zoek een rechthoekige driehoek met de oude zijde als schuine zijde.
+      sectie: 2
+    - opgave: |-
+        Bereken de gelijkvormigheidsdimensie van de kromme die uit één zijde ontstaat, op drie decimalen.
+      antwoord: |-
+        $N = 3$ en $s = \sqrt5$: $D = \tfrac{\log 3}{\log\sqrt5} \approx 1{,}365$
+      nakijken: {getal: 1.365, tol: 0.001}
+      sectie: 2
+    - opgave: |-
+        Hoe groot is de omtrek na 4 stappen?
+      antwoord: |-
+        $40 \cdot \bigl(\tfrac{3}{\sqrt5}\bigr)^4 = 40 \cdot \tfrac{81}{25} = 129{,}6$ cm
+      nakijken: {getal: 129.6, eenheid: cm}
+      sectie: 1
+    - opgave: |-
+        Toon aan dat de oppervlakte na elke stap 100 cm\textsuperscript{2} blijft.
+      antwoord: |-
+        De drie stukken vormen een Z die symmetrisch is om het midden van de oude zijde: een halve draai om dat midden wisselt het driehoekje aan de ene kant met dat aan de andere kant. Wat er aan de ene kant van een zijde bijkomt, gaat er aan de andere kant dus af. De omtrek gaat naar oneindig, de oppervlakte verandert niet.
+      sectie: 1
 
 - id: b3-dimensie
   soort: bundel
@@ -309,6 +797,124 @@
         $N = 4$, $s = 2$, $D = \tfrac{\log 4}{\log 2} = 2$: een geheel getal, hoewel de figuur in de ruimte ligt en geen vlak is
       nakijken: {getal: 2}
 
+- id: b3-terug
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Dimensie
+  sectie: 2
+  tags: [dimensie, logaritme, terugrekenen]
+  opgave: |-
+    Een zelfgelijkvormige figuur bestaat uit $N$ kopieën van zichzelf, elk $s$ keer kleiner, en heeft dimensie $D$. Reken terug.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $D = \tfrac43$ en $s = 8$. Bepaal $N$.
+      antwoord: |-
+        $N = s^D = 8^{4/3} = 2^4 = 16$
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 10.667
+          uitleg: |-
+            $D$ is een exponent: $N = 8^{4/3}$, niet $8 \cdot \tfrac43$.
+    - opgave: |-
+        $D = \tfrac32$ en $N = 64$. Bepaal $s$.
+      antwoord: |-
+        $s^{3/2} = 64$, dus $s = 64^{2/3} = 16$
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 512
+          uitleg: |-
+            $64^{3/2} = 512$, maar hier is $64$ het aantal kopieën: los $s^{3/2} = 64$ op.
+    - opgave: |-
+        $D = \tfrac12$ en $N = 5$. Bepaal $s$.
+      antwoord: |-
+        $\sqrt s = 5$, dus $s = 25$
+      nakijken: {getal: 25}
+    - opgave: |-
+        De Cantorverzameling bestaat uit 2 kopieën van zichzelf, maar ook uit 8 kleinere kopieën die even groot zijn. Hoeveel keer kleiner dan de Cantorverzameling zijn die?
+      antwoord: |-
+        $8 = 2^3$: je zoomt drie keer in, dus $3^3 = 27$ keer kleiner. De dimensie blijft dezelfde: $\tfrac{\log 8}{\log 27} = \tfrac{\log 2}{\log 3}$
+      nakijken: {getal: 27}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Van 2 naar 8 kopieën ga je via 4. Een kopie wordt drie keer na elkaar 3 keer kleiner: $3^3$, niet $3 \cdot 3$.
+
+- id: b3-wortels
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Dimensie
+  sectie: 2
+  tags: [dimensie, logaritme, aflezen, context]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      \begin{tikzpicture}[x=2cm,y=1cm,font=\scriptsize]
+        \def\asx{\log\tfrac1\varepsilon}\def\asy{\log N(\varepsilon)}
+        \roosterleeg{0}{.5}{2}{0}{.5}{4}
+        \foreach \t in {1,2}{\node[below,inner sep=2pt] at (\t,0) {$\t$};}
+        \foreach \t in {1,2,3,4}{\node[left,inner sep=2pt] at (0,\t) {$\t$};}
+        \node[below left,inner sep=2pt] at (0,0) {$0$};
+        \draw[grijs,dashed,thick] (0,1.5) -- (2,4);
+        \draw[accent,thick] (0,1) -- (2,4);
+        \foreach \x in {0,.5,1,1.5,2}{\fill[grijs] (\x,{1.5+1.25*\x}) circle (1.6pt); \fill[accent] (\x,{1+1.5*\x}) circle (1.6pt);}
+        \node[text=accent] at (.75,1.75) {A};
+        \node[text=grijs] at (.75,2.8) {B};
+      \end{tikzpicture}
+  opgave: |-
+    Van de wortels van twee planten, A (volle lijn) en B (streeplijn), is een scan gemaakt. Leg er een rooster over met hokjes van zijde $\varepsilon$, in cm, en noem $N(\varepsilon)$ het aantal hokjes dat de wortels raken. Zet je $\log N(\varepsilon)$ uit tegenover $\log\tfrac1\varepsilon$, dan liggen de punten van elke plant op een rechte. De richtingscoëfficiënt van die rechte is een schatting van de dimensie van de wortels.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Lees de dimensie van de wortels van A en van B af, in die volgorde.
+      antwoord: |-
+        A: $\tfrac{4 - 1}{2} = 1{,}5$, en B: $\tfrac{4 - 1{,}5}{2} = 1{,}25$
+      nakijken: {getallen: [1.5, 1.25], tol: 0.05}
+      fouten:
+        - antwoord: [2, 2]
+          uitleg: |-
+            Deel het verschil in hoogte door het verschil op de horizontale as. De rechten beginnen niet in de oorsprong.
+    - opgave: |-
+        Met hokjes van 0,1 mm geven de twee planten hetzelfde aantal. Hoeveel hokjes zijn dat?
+      antwoord: |-
+        $\varepsilon = 0{,}01$ cm geeft $\log\tfrac1\varepsilon = 2$ en $\log N(\varepsilon) = 4$: $10\,000$ hokjes
+      nakijken: {getal: 10000}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Op de verticale as staat $\log N(\varepsilon)$, niet $N(\varepsilon)$ zelf.
+        - antwoord: 316
+          uitleg: |-
+            Let op de eenheid: $\varepsilon$ staat in cm, en 0,1 mm is 0,01 cm.
+    - opgave: |-
+        Hoeveel hokjes van 1 mm raken de wortels van A? Rond af op een tiental.
+      antwoord: |-
+        $\varepsilon = 0{,}1$ cm geeft $\log N(\varepsilon) = 2{,}5$: $10^{2{,}5} \approx 316$, dus ongeveer $320$ hokjes
+      nakijken: {getal: 320, tol: 40}
+    - opgave: |-
+        Met welke factor groeit het aantal hokjes bij A als je $\varepsilon$ halveert? Op één decimaal.
+      antwoord: |-
+        $N(\varepsilon) = C\,\varepsilon^{-1{,}5}$, dus met $2^{1{,}5} \approx 2{,}8$
+      nakijken: {getal: 2.8, tol: 0.1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat klopt voor een gewone kromme, met dimensie 1. Hier wordt het aantal $2^D$ keer zo groot.
+        - antwoord: 4
+          uitleg: |-
+            Dat klopt voor een vlak stuk, met dimensie 2. Hier wordt het aantal $2^D$ keer zo groot.
+    - opgave: |-
+        Een betere scanner laat hokjes van 0,01 mm toe, en de rechten lopen gewoon door. Van welke plant raken de wortels dan de meeste hokjes?
+      antwoord: |-
+        (A) plant A: bij $\log\tfrac1\varepsilon = 3$ is $\log N(\varepsilon) = 5{,}5$ voor A en $5{,}25$ voor B. De grootste dimensie wint als de hokjes klein genoeg zijn.
+      nakijken:
+        keuze:
+          juist: 0
+          opties: [plant A, plant B, evenveel]
+
 - id: b3-T
   soort: bundel
   niveau: 1
@@ -351,6 +957,100 @@
       antwoord: |-
         $(6, 10)$
       nakijken: {getallen: [6, 10]}
+
+- id: b3-punt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Fractalen als dekpunt
+  sectie: 3
+  tags: [transformatie, itereren, 'driehoek van sierpiński', dekpunt]
+  opgave: |-
+    Neem $A_1(0, 0)$, $A_2(16, 0)$, $A_3(8, 12)$ en $T_i(P) = \tfrac12(P + A_i)$. We itereren een figuur $F_0$: elke $F_n$ is de unie van $T_1(F_{n-1})$, $T_2(F_{n-1})$ en $T_3(F_{n-1})$. Bij a en b is $F_0$ één punt, $(8, 4)$. Bij c en d is $F_0$ een cirkel met straal 4 en middelpunt $(8, 4)$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $F_0$ is het punt. Geef de drie punten van $F_1$, in de volgorde $T_1$, $T_2$, $T_3$, telkens eerst $x$ en dan $y$.
+      antwoord: |-
+        $(4, 2)$, $(12, 2)$ en $(8, 8)$
+      nakijken: {getallen: [4, 2, 12, 2, 8, 8]}
+    - opgave: |-
+        $F_0$ is het punt. Uit hoeveel punten bestaat $F_5$? Er vallen nooit twee punten samen.
+      antwoord: |-
+        $3^5 = 243$
+      nakijken: {getal: 243}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Bij elke stap geeft elk punt drie nieuwe punten: het aantal wordt telkens met 3 vermenigvuldigd.
+    - opgave: |-
+        $F_0$ is de cirkel. Hoe groot is de som van de omtrekken van alle cirkels in $F_3$? Op twee decimalen.
+      antwoord: |-
+        $3^3 = 27$ cirkels met straal $\tfrac{4}{2^3} = 0{,}5$: samen $27 \cdot 2\pi \cdot 0{,}5 = 27\pi \approx 84{,}82$
+      nakijken: {getal: 84.82, tol: 0.01}
+    - opgave: |-
+        $F_0$ is de cirkel. Naar welke figuur gaat $F_n$ als $n$ heel groot wordt?
+      antwoord: |-
+        (C) naar de driehoek van Sierpiński met hoekpunten $A_1$, $A_2$ en $A_3$: dat is het dekpunt van de iteratie, en de startfiguur maakt niet uit
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [naar één punt, 'naar de drie punten $A_1$, $A_2$ en $A_3$', naar een driehoek van Sierpiński, naar een gevulde driehoek]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De straal van de cirkels gaat naar 0, maar er komen er altijd meer: $3^n$, en ze liggen niet alleen bij de hoekpunten.
+
+- id: b3-cyclus
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Fractalen als dekpunt
+  sectie: 3
+  tags: [transformatie, chaosspel, cyclus, bewijs, denkopgave]
+  opgave: |-
+    Neem $A_1(0, 0)$, $A_2(14, 0)$, $A_3(0, 14)$ en $T_i(P) = \tfrac12(P + A_i)$. Je speelt het chaosspel zonder dobbelsteen: je past telkens $T_1$, dan $T_2$, dan $T_3$ toe, en begint opnieuw. Drie zulke stappen samen noemen we een ronde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk punt komt na één ronde weer op zijn plaats? Geef eerst $x$ en dan $y$.
+      antwoord: |-
+        Na een ronde is $P$ verplaatst naar $\tfrac18 P + \tfrac18 A_1 + \tfrac14 A_2 + \tfrac12 A_3$. Dat is $P$ als $P = \tfrac17(A_1 + 2A_2 + 4A_3) = (4, 8)$
+      nakijken: {getallen: [4, 8]}
+      fouten:
+        - antwoord: [4, 2]
+          uitleg: |-
+            Je hebt de volgorde omgekeerd: pas eerst $T_1$ toe, dan $T_2$, en $T_3$ als laatste.
+    - opgave: |-
+        Langs welke twee andere punten komt dat punt in elke ronde? Geef ze in de volgorde waarin je ze bereikt.
+      antwoord: |-
+        $T_1(4, 8) = (2, 4)$ en $T_2(2, 4) = (8, 2)$, en $T_3(8, 2) = (4, 8)$: een cyclus met periode 3
+      nakijken: {getallen: [2, 4, 8, 2]}
+    - opgave: |-
+        Toon aan dat je vanuit elk startpunt die drie punten nadert.
+      antwoord: |-
+        Elke $T_i$ halveert de afstand tussen twee punten. De afstand tussen jouw punt en het punt van de cyclus waarmee het samen vertrekt, wordt dus bij elke ronde 8 keer kleiner en gaat naar 0.
+    - opgave: |-
+        Een startpunt ligt op afstand 100 van $(4, 8)$. Na hoeveel volledige rondes is de afstand tot $(4, 8)$ voor het eerst kleiner dan 0,01?
+      antwoord: |-
+        $\tfrac{100}{8^k} < 0{,}01$ geeft $8^k > 10\,000$: na 5 rondes ($8^4 = 4096$ is te weinig)
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Zoveel stappen zijn er nodig: $2^{14} > 10\,000$. Een ronde telt drie stappen.
+    - opgave: |-
+        Je laat de eerste 100 punten weg en tekent de volgende 10\,000. Wat zie je?
+      antwoord: |-
+        (B) drie stippen: zonder toeval komt je punt niet overal in de driehoek van Sierpiński
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [de driehoek van Sierpiński, drie stippen, één stip, 'dat hangt af van het startpunt']
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Na 100 stappen is elke afstand meer dan $10^{30}$ keer kleiner: van het startpunt zie je niets meer.
 
 - id: b3-ongelijk
   soort: bundel
@@ -485,6 +1185,173 @@
       antwoord: |-
         De afstand halveert bij elke stap: $\tfrac{10}{2^n} < 0{,}01$ geeft $2^n > 1000$: na 10 stappen
       nakijken: {getal: 10}
+
+- id: b3-adres
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het chaosspel
+  sectie: 3
+  tags: [chaosspel, transformatie, aflezen, 'driehoek van sierpiński']
+  figuur:
+    opties: |-
+      5.2cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \begin{scope}[fill=accent!25]\sierpinski{2}{0}{0}{4.4}\end{scope}
+        \draw[grijs] (0,0) -- (4.4,0) -- (2.2,3.8105) -- cycle;
+        \foreach \x/\r/\l in {1.65/3/a,1.1/2/b,2.2/2/c,.55/1/d,2.75/1/e,0/0/f,1.1/0/g,2.2/0/h,3.3/0/i}{\node at ({\x+.55},{.9526*\r+.32}) {\l};}
+        \node[below left,inner sep=1.5pt] at (0,0) {$A_1$}; \node[below right,inner sep=1.5pt] at (4.4,0) {$A_2$};
+        \node[above] at (2.2,3.81) {$A_3$};
+      \end{tikzpicture}
+  opgave: |-
+    Je speelt het chaosspel met $T_i(P) = \tfrac12(P + A_i)$ in de driehoek $A_1A_2A_3$. De figuur toont de negen driehoekjes van de driehoek van Sierpiński na 2 stappen. Je punt ligt al ergens binnen de grote driehoek.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Je past eerst $T_3$ toe, dan $T_1$. In welk driehoekje ligt je punt nu?
+      antwoord: |-
+        (B) in d: $T_3$ brengt het naar de bovenste driehoek, en $T_1$ verkleint alles naar $A_1$ toe. Je zit dus bovenaan in de driehoek bij $A_1$
+      nakijken:
+        keuze:
+          juist: 1
+          opties: [b, d, f, g]
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat krijg je als je eerst $T_1$ toepast en dan $T_3$. De laatste stap bepaalt in welke van de drie grote driehoeken je zit.
+    - opgave: |-
+        Je past eerst $T_1$ toe, dan $T_2$. In welk driehoekje ligt je punt nu?
+      antwoord: |-
+        (C) in h: in de driehoek bij $A_2$ (de laatste stap), en daarin aan de kant van $A_1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties: [e, g, h, i]
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat krijg je als je eerst $T_2$ toepast en dan $T_1$. De laatste stap bepaalt in welke van de drie grote driehoeken je zit.
+    - opgave: |-
+        Je punt ligt nu binnen driehoekje c. Welke twee transformaties paste je het laatst toe? Geef hun nummers, eerst de voorlaatste.
+      antwoord: |-
+        eerst $T_2$ en dan $T_3$: nummers $2$ en $3$
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [3, 2]
+          uitleg: |-
+            Driehoekje c ligt in de driehoek bij $A_3$, dus $T_3$ was de laatste.
+    - opgave: |-
+        De grote driehoek is gelijkzijdig met zijde 24 cm. Van een punt ken je alleen de laatste vijf transformaties. Hoe groot is de zijde van het kleinste driehoekje waarvan je zeker weet dat het punt erin ligt?
+      antwoord: |-
+        elke transformatie halveert de driehoek waarin het punt kan liggen: $\tfrac{24}{2^5} = 0{,}75$ cm
+      nakijken: {getal: 0.75, eenheid: cm}
+
+- id: b3-vier
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het chaosspel
+  tags: [chaosspel, transformatie, dimensie, dekpunt]
+  figuur:
+    opties: |-
+      4.2cm
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize,scale=.32]
+        \foreach \a in {0,6}{\foreach \b in {0,6}{\fill[accent!20] (\a,\b) rectangle ++(4,4);
+          \foreach \c in {0,2.4}{\foreach \d in {0,2.4}{\fill[accent!75] (\a+\c,\b+\d) rectangle ++(1.6,1.6);}}}}
+        \draw[grijs] (0,0) rectangle (10,10);
+        \node[below left,inner sep=1.5pt] at (0,0) {$A_1$}; \node[below right,inner sep=1.5pt] at (10,0) {$A_2$};
+        \node[above right,inner sep=1.5pt] at (10,10) {$A_3$}; \node[above left,inner sep=1.5pt] at (0,10) {$A_4$};
+      \end{tikzpicture}
+  opgave: |-
+    Speel het chaosspel met de vier hoekpunten $A_1(0, 0)$, $A_2(10, 0)$, $A_3(10, 10)$ en $A_4(0, 10)$ van een vierkant, en met $T_i(P) = 0{,}4\,P + 0{,}6\,A_i$: de afstand tot $A_i$ wordt met $0{,}4$ vermenigvuldigd. De figuur toont het vierkant na 1 stap (licht) en na 2 stappen (donker).
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Begin in $P_0(5, 5)$. Pas eerst $T_2$ toe, dan $T_3$. Geef $P_1$ en $P_2$, telkens eerst $x$ en dan $y$.
+      antwoord: |-
+        $P_1 = (2 + 6;\ 2 + 0) = (8, 2)$ en $P_2 = (3{,}2 + 6;\ 0{,}8 + 6) = (9{,}2;\ 6{,}8)$
+      nakijken: {getallen: [8, 2, 9.2, 6.8]}
+      fouten:
+        - antwoord: [7.5, 2.5, 8.75, 6.25]
+          uitleg: |-
+            Je ging telkens halfweg. Hier houd je maar $0{,}4$ van de afstand tot het hoekpunt over.
+      sectie: 3
+    - opgave: |-
+        Hoe groot is de zijde van een licht vierkant, en hoe breed is de strook tussen twee lichte vierkanten? Antwoord in die volgorde.
+      antwoord: |-
+        $0{,}4 \cdot 10 = 4$, en $10 - 2 \cdot 4 = 2$
+      nakijken: {getallen: [4, 2]}
+      sectie: 3
+    - opgave: |-
+        Bereken de gelijkvormigheidsdimensie van de figuur die op het einde overblijft, op drie decimalen.
+      antwoord: |-
+        $N = 4$ en $s = \tfrac{1}{0{,}4} = 2{,}5$, dus $D = \tfrac{\log 4}{\log 2{,}5} \approx 1{,}513$
+      nakijken: {getal: 1.513, tol: 0.001}
+      fouten:
+        - antwoord: -1.513
+          uitleg: |-
+            $s$ zegt hoeveel keer kleiner een kopie is: $s = \tfrac{1}{0{,}4} = 2{,}5$, niet $0{,}4$.
+      sectie: 2
+    - opgave: |-
+        Neem nu dezelfde vier hoekpunten met $T_i(P) = \tfrac12(P + A_i)$. Welke figuur $S$ is dan het dekpunt: welke $S$ is de unie van $T_1(S)$, $T_2(S)$, $T_3(S)$ en $T_4(S)$?
+      antwoord: |-
+        (D) het volle vierkant: vier vierkanten met halve zijde vullen het precies, en $D = \tfrac{\log 4}{\log 2} = 2$
+      nakijken:
+        keuze:
+          juist: 3
+          opties: [de driehoek van Sierpiński, het tapijt van Sierpiński, alleen de vier hoekpunten, het volle vierkant]
+      sectie: 3
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [altijd soms nooit, meerkeuze]
+  opgave: |-
+    Geldt de uitspraak altijd, soms of nooit? Verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een zelfgelijkvormige figuur met $N > s$ heeft een dimensie groter dan 1.
+      antwoord: |-
+        (A) altijd: $\log N > \log s > 0$, dus $\tfrac{\log N}{\log s} > 1$
+      nakijken: {keuze: {juist: 0, opties: [altijd, soms, nooit]}}
+      sectie: 2
+    - opgave: |-
+        De dimensie van een zelfgelijkvormige figuur met vier kopieën is een geheel getal.
+      antwoord: |-
+        (B) soms: wel bij een vierkant ($s = 2$), niet bij de Koch-kromme ($s = 3$)
+      nakijken: {keuze: {juist: 1, opties: [altijd, soms, nooit]}}
+      sectie: 2
+    - opgave: |-
+        De figuren van een iteratie blijven allemaal binnen dezelfde cirkel, en hun omtrek gaat naar oneindig. Dan gaat hun oppervlakte ook naar oneindig.
+      antwoord: |-
+        (C) nooit: de oppervlakte blijft altijd kleiner dan die van de cirkel, zoals bij de sneeuwvlok van Koch
+      nakijken: {keuze: {juist: 2, opties: [altijd, soms, nooit]}}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Hoe grillig de rand ook wordt: kan de oppervlakte ooit groter zijn dan die van de cirkel?
+      sectie: 1
+    - opgave: |-
+        Een kromme wordt bij elke stap langer. Dan gaat haar lengte naar oneindig.
+      antwoord: |-
+        (B) soms: wel bij de Koch-kromme, waar de lengte telkens met $\tfrac43$ vermenigvuldigd wordt, maar niet als er eerst $\tfrac12$ cm bijkomt, dan $\tfrac14$ cm, dan $\tfrac18$ cm, \ldots
+      nakijken: {keuze: {juist: 1, opties: [altijd, soms, nooit]}}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Denk aan een meetkundige reeks met reden $\tfrac12$: er komt altijd iets bij, en toch blijft de som eindig.
+      sectie: 1
+    - opgave: |-
+        Bij het chaosspel met $T_i(P) = \tfrac12(P + A_i)$ ligt het dekpunt van $T_i \circ T_j$ op de driehoek van Sierpiński.
+      antwoord: |-
+        (A) altijd: een baan die op de driehoek van Sierpiński begint, blijft erop en nadert dat dekpunt. Lag het dekpunt in een weggehaalde driehoek, dan kwam de baan daar ook in, en dat kan niet.
+      nakijken: {keuze: {juist: 0, opties: [altijd, soms, nooit]}}
+      sectie: 3
 
 - id: b3-waar
   soort: bundel
