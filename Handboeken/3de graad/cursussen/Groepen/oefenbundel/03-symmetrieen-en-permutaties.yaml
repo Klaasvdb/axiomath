@@ -65,6 +65,245 @@
         $2n$
       nakijken: {uitdr: 2*n}
 
+- id: b3-tegels
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Symmetrieën tellen
+  sectie: 1
+  tags: [symmetrie, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.05]
+        \begin{scope}
+        \fill[accent!8] (-.9,-.9) rectangle (.9,.9);
+        \fill[accent!55] (-.9,0) rectangle (0,.9) (0,-.9) rectangle (.9,0);
+        \draw[accent,thick] (-.9,-.9) rectangle (.9,.9);
+        \node at (0,-1.2) {A};
+        \end{scope}
+        \begin{scope}[xshift=2.5cm]
+        \fill[accent!55] (-.9,-.9) rectangle (.9,.9);
+        \draw[accent,thick,fill=accent!8] (-.4,-.9) -- (.9,-.4) -- (.4,.9) -- (-.9,.4) -- cycle;
+        \draw[accent,thick] (-.9,-.9) rectangle (.9,.9);
+        \node at (0,-1.2) {B};
+        \end{scope}
+        \begin{scope}[yshift=-2.75cm]
+        \fill[accent!8] (-.9,-.9) rectangle (.9,.9);
+        \fill[accent!55] (-.9,-.9) -- (-.45,-.9) -- (.9,.45) -- (.9,.9) -- (.45,.9) -- (-.9,-.45) -- cycle;
+        \fill[white,draw=accent,thick] (.62,.62) circle (.14);
+        \draw[accent,thick] (-.9,-.9) rectangle (.9,.9);
+        \node at (0,-1.2) {C};
+        \end{scope}
+        \begin{scope}[xshift=2.5cm,yshift=-2.75cm]
+        \fill[accent!8] (-.9,-.9) rectangle (.9,.9);
+        \foreach \h in {0,90,180,270}{\fill[accent!55,rotate=\h] (.9,.9) -- (.2,.9) arc[start angle=180,end angle=270,radius=.7] -- cycle;}
+        \draw[accent,thick] (-.9,-.9) rectangle (.9,.9);
+        \node at (0,-1.2) {D};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    Vier vierkante tegels hebben elk een eigen patroon. Een symmetrie legt de tegel met patroon en al op zichzelf.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel symmetrieën hebben A, B, C en D, in die volgorde? Tel $e$ mee.
+      antwoord: |-
+        $4$, $4$, $2$ en $8$
+      nakijken: {getallen: [4, 4, 2, 8]}
+      fouten:
+        - antwoord: [3, 3, 1, 7]
+          uitleg: |-
+            Tel ook de identiteit e mee.
+    - opgave: |-
+        Hoeveel spiegelingen zitten daarbij, in dezelfde volgorde?
+      antwoord: |-
+        $2$, $0$, $1$ en $4$
+      nakijken: {getallen: [2, 0, 1, 4]}
+    - opgave: |-
+        Welke tegel ziet er na een halve draai anders uit?
+      antwoord: |-
+        (C) de stip komt in de hoek ertegenover
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              A
+            - |-
+              B
+            - |-
+              C
+            - |-
+              D
+    - opgave: |-
+        In tegel C komt een tweede, gelijke stip aan het andere uiteinde van de band. Hoeveel symmetrieën heeft de tegel dan?
+      antwoord: |-
+        $4$: ook de halve draai en de spiegeling om de andere diagonaal
+      nakijken: {getal: 4}
+
+- id: b3-kleuren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Symmetrieën tellen
+  sectie: 1
+  tags: [symmetrie, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.3]
+        \draw[accent,thick,fill=accent!8,line join=round] (0:1) \foreach \k in {1,...,5}{-- (60*\k:1)} -- cycle;
+        \foreach \k in {0,60,120}{\draw[accent,thick] (\k:1) -- (\k+180:1);}
+        \foreach \k in {1,...,6}{\node at (30+60*\k:.6) {$\k$};}
+      \end{tikzpicture}
+  opgave: |-
+    Een regelmatige zeshoek is verdeeld in zes gelijke driehoeken. De nummers staan er alleen om ze aan te wijzen. Je kleurt de genoemde driehoeken rood, de andere blijven wit. Hoeveel symmetrieën heeft de gekleurde figuur ($e$ meegeteld)?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Alleen driehoek $1$ is rood.
+      antwoord: |-
+        $2$: $e$ en één spiegeling
+      nakijken: {getal: 2}
+    - opgave: |-
+        Driehoeken $1$ en $4$ zijn rood.
+      antwoord: |-
+        $4$: $e$, de halve draai en twee spiegelingen
+      nakijken: {getal: 4}
+    - opgave: |-
+        Driehoeken $1$, $3$ en $5$ zijn rood.
+      antwoord: |-
+        $6$: drie draaiingen en drie spiegelingen
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat zijn alleen de draaiingen. Er zijn ook drie spiegelingen.
+    - opgave: |-
+        Je wilt dat alleen $e$ overblijft. Hoeveel driehoeken kleur je dan minstens rood?
+      antwoord: |-
+        $3$, bijvoorbeeld $1$, $2$ en $4$: met één of twee rode driehoeken blijft er altijd een spiegeling over
+      nakijken: {getal: 3}
+
+- id: b3-stroken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Symmetrieën samenstellen
+  sectie: 1
+  tags: [symmetrie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,line join=round]
+        \foreach \n in {1,...,4}{\node at (-.75,1-\n) {$\n$};
+          \draw[lijngrijs] (-.4,1.36-\n) -- (4.8,1.36-\n) (-.4,.64-\n) -- (4.8,.64-\n);
+          \node at (-.22,1-\n) {$\cdots$};\node at (4.62,1-\n) {$\cdots$};}
+        \foreach \k in {0,...,4}{\begin{scope}[xshift=.95*\k cm+.3cm]
+          \draw[accent,very thick] (-.2,.22) -- (0,-.22) -- (.2,.22);
+          \draw[accent,thick,fill=accent!22,yshift=-1cm] (-.1,-.22) -- (-.1,.22) arc[start angle=90,end angle=-90,radius=.22] -- cycle;
+          \draw[accent,very thick,yshift=-2cm] (-.18,-.22) -- (-.18,.22) -- (.18,-.22) -- (.18,.22);
+          \draw[accent,very thick,yshift=-3cm] (-.13,-.22) -- (-.13,.22) -- (.17,.22) (-.13,0) -- (.09,0);
+          \end{scope}}
+        \draw[fel!85!black,thick,dashed] (2.2,-.42) -- (2.2,.5) node[above,inner sep=1pt,text=black] {$s$};
+      \end{tikzpicture}
+  opgave: |-
+    Vier stroken lopen naar links en naar rechts oneindig ver door. Elke strook herhaalt één motief, telkens op afstand $d$. De verschuivingen over een veelvoud van $d$ zijn dus altijd symmetrieën. Geef bij a, b en c het nummer van de strook.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke strook heeft ook een spiegeling om een horizontale as?
+      antwoord: |-
+        strook $2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        Welke strook heeft ook een halve draai?
+      antwoord: |-
+        strook $3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Na een halve draai staan de motieven van strook 1 op hun kop.
+    - opgave: |-
+        Welke strook heeft alleen die verschuivingen, en geen andere symmetrieën?
+      antwoord: |-
+        strook $4$
+      nakijken: {getal: 4}
+    - opgave: |-
+        In strook $1$ is $s$ de spiegeling om de as in de figuur, en $t$ de verschuiving over $d$ naar rechts. Wat is $t \circ s$?
+      antwoord: |-
+        (B) leg $s$ door $0$: dan is $(t \circ s)(x) = -x + d$, en dat is de spiegeling om de as door $\tfrac d2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de spiegeling om de as midden door het volgende motief rechts van $s$
+            - |-
+              de spiegeling om de as halfweg tussen dat motief en het motief op $s$
+            - |-
+              de verschuiving over $2d$ naar rechts
+
+- id: b3-tweeassen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Symmetrieën samenstellen
+  sectie: 1
+  tags: [symmetrie, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.1]
+        \draw[accent,thick,fill=accent!8,line join=round] (90:1) \foreach \k in {1,...,5}{-- (90+60*\k:1)} -- cycle;
+        \draw[grijs,dashed] (90:1.65) node[above,text=black,inner sep=2pt] {$p$} -- (270:1.5);
+        \draw[grijs,dashed] (120:1.65) node[above left,text=black,inner sep=1pt] {$q$} -- (300:1.5);
+        \foreach \k in {1,...,6}{\node[fill=white,inner sep=1pt] at (30+60*\k:1.27) {$\k$};}
+      \end{tikzpicture}
+  opgave: |-
+    De plaatsen van de hoekpunten van een regelmatige zeshoek zijn genummerd. De spiegelassen $p$ en $q$ liggen vast in het vlak en maken een hoek van $30^\circ$. We noemen elke spiegeling zoals haar as.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Spiegel eerst om $p$ en dan om $q$. Op welke plaats komen de hoekpunten van plaats $1$ en van plaats $2$ terecht, in die volgorde?
+      antwoord: |-
+        $2$ en $3$ (via $1$ en $6$)
+      nakijken: {getallen: [2, 3]}
+      fouten:
+        - antwoord: [6, 1]
+          uitleg: |-
+            Dat is eerst q en dan p.
+    - opgave: |-
+        $q \circ p$ is een draaiing. Over hoeveel graden, tegen de wijzers van de klok in?
+      antwoord: |-
+        $60^\circ$, twee keer de hoek tussen de assen
+      nakijken: {getal: 60}
+      fouten:
+        - antwoord: 30
+          uitleg: |-
+            Dat is de hoek tussen de assen. De draaiing gaat over het dubbele.
+    - opgave: |-
+        Over hoeveel graden tegen de wijzers van de klok in draait $p \circ q$? Geef een hoek tussen $0^\circ$ en $360^\circ$.
+      antwoord: |-
+        $300^\circ$: $p \circ q$ is de inverse van $q \circ p$
+      nakijken: {getal: 300}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            In de andere volgorde draai je over dezelfde hoek, maar met de wijzers van de klok mee.
+    - opgave: |-
+        Je spiegelt zeven keer na elkaar, telkens om een van de zes assen van de zeshoek. Wat is het resultaat?
+      antwoord: |-
+        (B) een spiegeling: zes spiegelingen geven samen een draaiing (of $e$), en met de zevende erbij wordt dat een spiegeling
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd een draaiing
+            - |-
+              altijd een spiegeling
+            - |-
+              dat hangt af van de assen
+
 - id: b3-samen
   soort: bundel
   niveau: 1
@@ -167,6 +406,109 @@
           uitleg: |-
             Dat is sigma na tau. Bij tau o sigma werkt eerst sigma.
 
+- id: b3-pijlen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Permutaties samenstellen
+  sectie: 2
+  tags: [permutatie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small]
+        \begin{scope}[yshift=1cm]\pijlen{2,3,5,1,4}\end{scope}
+        \pijlen{2,3,1,5,4}
+        \node[anchor=east] at (.3,1.5) {$\sigma$};
+        \node[anchor=east] at (.3,.5) {$\tau$};
+      \end{tikzpicture}
+  opgave: |-
+    Het pijlendiagram toont $\sigma$ boven $\tau$. Geef telkens de onderste rij, of het getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\sigma$
+      antwoord: |-
+        $\sigma = \perm{1 & 2 & 3 & 4 & 5 \\ 2 & 3 & 5 & 1 & 4}$
+      nakijken: {getallen: [2, 3, 5, 1, 4]}
+      fouten:
+        - antwoord: [4, 1, 2, 5, 3]
+          uitleg: |-
+            Dat is de inverse: je volgde de pijlen van onder naar boven.
+    - opgave: |-
+        $\tau \circ \sigma$
+      antwoord: |-
+        $\tau \circ \sigma = \perm{1 & 2 & 3 & 4 & 5 \\ 3 & 1 & 4 & 2 & 5}$
+      nakijken: {getallen: [3, 1, 4, 2, 5]}
+      fouten:
+        - antwoord: [3, 5, 2, 4, 1]
+          uitleg: |-
+            Dat is sigma na tau. Bij tau o sigma werkt eerst sigma: volg de pijlen van boven naar onder.
+    - opgave: |-
+        het getal dat $\tau \circ \sigma$ op zijn plaats laat
+      antwoord: |-
+        $5$
+      nakijken: {getal: 5}
+    - opgave: |-
+        $(\tau \circ \sigma)^{-1}$
+      antwoord: |-
+        $(\tau \circ \sigma)^{-1} = \perm{1 & 2 & 3 & 4 & 5 \\ 2 & 4 & 1 & 3 & 5}$: volg de pijlen van onder naar boven
+      nakijken: {getallen: [2, 4, 1, 3, 5]}
+
+- id: b3-vijfhoek
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Symmetrie en permutatie
+  sectie: 2
+  tags: [symmetrie, permutatie]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=1.1]
+        \draw[accent,thick,fill=accent!8,line join=round] (90:1) \foreach \k in {1,...,4}{-- (90+72*\k:1)} -- cycle;
+        \foreach \k in {1,...,5}{\node[inner sep=1pt] at (18+72*\k:1.25) {$\k$};}
+      \end{tikzpicture}
+  opgave: |-
+    De plaatsen van de hoekpunten van een regelmatige vijfhoek zijn genummerd zoals in de figuur. Een symmetrie stuurt elke plaats naar een plaats, en is dus een permutatie van $\{1, 2, 3, 4, 5\}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Geef de onderste rij van de draaiing over $72^\circ$ tegen de wijzers van de klok in.
+      antwoord: |-
+        $\perm{1 & 2 & 3 & 4 & 5 \\ 2 & 3 & 4 & 5 & 1}$
+      nakijken: {getallen: [2, 3, 4, 5, 1]}
+      fouten:
+        - antwoord: [5, 1, 2, 3, 4]
+          uitleg: |-
+            Dat is de draaiing met de wijzers van de klok mee. Tegen de wijzers in gaat plaats 1 naar plaats 2.
+    - opgave: |-
+        Geef de onderste rij van de spiegeling om de as door plaats $3$.
+      antwoord: |-
+        $\perm{1 & 2 & 3 & 4 & 5 \\ 5 & 4 & 3 & 2 & 1}$
+      nakijken: {getallen: [5, 4, 3, 2, 1]}
+    - opgave: |-
+        $\perm{1 & 2 & 3 & 4 & 5 \\ 4 & 5 & 1 & 2 & 3}$ is een draaiing. Over hoeveel graden, tegen de wijzers van de klok in?
+      antwoord: |-
+        $3 \cdot 72^\circ = 216^\circ$
+      nakijken: {getal: 216}
+      fouten:
+        - antwoord: 144
+          uitleg: |-
+            Dat is de hoek met de wijzers van de klok mee.
+    - opgave: |-
+        Welke permutatie is geen symmetrie van de vijfhoek?
+      antwoord: |-
+        (C) plaats $1$ en $2$ zijn buren, maar hun beelden $1$ en $4$ niet: een zijde zou een diagonaal worden
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\perm{1 & 2 & 3 & 4 & 5 \\ 3 & 4 & 5 & 1 & 2}$
+            - |-
+              $\perm{1 & 2 & 3 & 4 & 5 \\ 2 & 1 & 5 & 4 & 3}$
+            - |-
+              $\perm{1 & 2 & 3 & 4 & 5 \\ 1 & 4 & 2 & 5 & 3}$
+
 - id: b3-inv
   soort: bundel
   niveau: 1
@@ -263,6 +605,58 @@
         $4$
       nakijken: {getal: 4}
 
+- id: b3-kringen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De orde van een element
+  sectie: 3
+  tags: [orde, permutatie, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,
+          punt/.style={circle,draw=accent,thick,fill=accent!8,inner sep=0pt,minimum size=5.5mm},
+          pijl/.style={-{Stealth[length=2mm]},accent,thick,bend right=22}]
+        \foreach \k/\h in {1/90,2/210,3/330}{\node[punt] (n\k) at (\h:.85) {$\k$};}
+        \draw[pijl] (n1) to (n2); \draw[pijl] (n2) to (n3); \draw[pijl] (n3) to (n1);
+        \begin{scope}[xshift=2.75cm,yshift=.2cm]
+        \foreach \k/\h in {4/135,5/225,6/315,7/45}{\node[punt] (n\k) at (\h:1) {$\k$};}
+        \draw[pijl] (n4) to (n5); \draw[pijl] (n5) to (n6); \draw[pijl] (n6) to (n7); \draw[pijl] (n7) to (n4);
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De pijlen tonen een permutatie $\sigma$ van $\{1, 2, \ldots, 7\}$: van elk getal vertrekt een pijl naar zijn beeld. Zo is $\sigma(1) = 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de orde van $\sigma$?
+      antwoord: |-
+        $12$: $\sigma^k = e$ als $k$ een veelvoud is van $3$ en van $4$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Tel de lengtes van de kringen niet op: zoek het kleinste veelvoud van 3 en 4.
+    - opgave: |-
+        Verwissel in $\sigma$ de beelden van $1$ en $4$: nu gaat $1$ naar $5$ en $4$ naar $2$. Wat is de orde van de nieuwe permutatie?
+      antwoord: |-
+        $7$: er is nog één kring, $1 \to 5 \to 6 \to 7 \to 4 \to 2 \to 3 \to 1$
+      nakijken: {getal: 7}
+    - opgave: |-
+        Vertrek opnieuw van $\sigma$ en verwissel de beelden van $4$ en $6$. Wat is nu de orde?
+      antwoord: |-
+        $6$: de kring van vier valt uiteen in $4 \to 7 \to 4$ en $5 \to 6 \to 5$
+      nakijken: {getal: 6}
+    - opgave: |-
+        Vul $\sigma$ aan tot een permutatie van $\{1, 2, \ldots, 9\}$ die ook $8$ en $9$ met elkaar wisselt. Wat is haar orde?
+      antwoord: |-
+        $12$: $12$ is ook een veelvoud van $2$
+      nakijken: {getal: 12}
+      fouten:
+        - antwoord: 24
+          uitleg: |-
+            Vermenigvuldig de lengtes niet zomaar: 12 is al een veelvoud van 3, 4 en 2.
+
 - id: b3-ordemod
   soort: bundel
   niveau: 2
@@ -353,6 +747,87 @@
         $x = \sigma^{-1} \circ \tau = \perm{1 & 2 & 3 & 4 & 5 \\ 5 & 2 & 4 & 1 & 3}$
       nakijken: {getallen: [5, 2, 4, 1, 3]}
 
+- id: b3-lezers
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, permutatie, invers element]
+  opgave: |-
+    Zes leerlingen lezen elkaars verhaal. In de eerste ronde gaat het verhaal van leerling $k$ naar leerling $\sigma(k)$, met $\sigma = \perm{1 & 2 & 3 & 4 & 5 & 6 \\ 4 & 6 & 5 & 3 & 1 & 2}$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Van welke leerling krijgt leerling $3$ in de eerste ronde het verhaal?
+      antwoord: |-
+        van leerling $4$, want $\sigma(4) = 3$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Leerling 5 krijgt het verhaal van leerling 3. Hier zoek je wie zijn verhaal aan 3 geeft.
+    - opgave: |-
+        Wie leest wiens verhaal? Geef de onderste rij van de permutatie die bij elke lezer de schrijver geeft.
+      antwoord: |-
+        $\sigma^{-1} = \perm{1 & 2 & 3 & 4 & 5 & 6 \\ 5 & 6 & 4 & 1 & 3 & 2}$
+      nakijken: {getallen: [5, 6, 4, 1, 3, 2]}
+    - opgave: |-
+        In elke volgende ronde geeft leerling $k$ het pas gelezen verhaal door aan leerling $\sigma(k)$. Wie leest in de tweede ronde het verhaal van leerling $1$?
+      antwoord: |-
+        leerling $3$, want $1 \to 4 \to 3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        Na hoeveel ronden heeft iedereen voor het eerst tegelijk zijn eigen verhaal terug?
+      antwoord: |-
+        $4$, de orde van $\sigma$: $1 \to 4 \to 3 \to 5 \to 1$ en $2 \to 6 \to 2$
+      sectie: 3
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Na 2 ronden hebben alleen leerling 2 en 6 hun eigen verhaal terug.
+
+- id: b3-dans
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 2
+  tags: [context, permutatie, vergelijking]
+  opgave: |-
+    Vijf dansers staan op een rij, op de plaatsen $1$ tot $5$. Wie op plaats $k$ staat, gaat bij dansfiguur $\sigma$ naar plaats $\sigma(k)$ en bij figuur $\tau$ naar plaats $\tau(k)$, met $\sigma = \perm{1 & 2 & 3 & 4 & 5 \\ 3 & 1 & 5 & 2 & 4}$ en $\tau = \perm{1 & 2 & 3 & 4 & 5 \\ 1 & 4 & 3 & 2 & 5}$. Geef telkens de onderste rij.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Ze dansen eerst $\sigma$ en dan $\tau$. Welke permutatie is dat samen?
+      antwoord: |-
+        $\tau \circ \sigma = \perm{1 & 2 & 3 & 4 & 5 \\ 3 & 1 & 5 & 4 & 2}$
+      nakijken: {getallen: [3, 1, 5, 4, 2]}
+      fouten:
+        - antwoord: [3, 2, 5, 1, 4]
+          uitleg: |-
+            Dat is eerst tau en dan sigma.
+    - opgave: |-
+        Welke slotfiguur $x$ brengt na $\sigma$ en $\tau$ iedereen terug op zijn beginplaats?
+      antwoord: |-
+        $x = (\tau \circ \sigma)^{-1} = \perm{1 & 2 & 3 & 4 & 5 \\ 2 & 5 & 1 & 4 & 3}$
+      nakijken: {getallen: [2, 5, 1, 4, 3]}
+    - opgave: |-
+        De dans moet met $\tau$ beginnen. Welke figuur $y$ dansen ze daarna om toch dezelfde eindstand te krijgen als in vraag a?
+      antwoord: |-
+        $y \circ \tau = \tau \circ \sigma$, dus $y = \tau \circ \sigma \circ \tau^{-1} = \perm{1 & 2 & 3 & 4 & 5 \\ 3 & 4 & 5 & 1 & 2}$
+      nakijken: {getallen: [3, 4, 5, 1, 2]}
+      fouten:
+        - antwoord: [3, 1, 5, 2, 4]
+          uitleg: |-
+            Dat is sigma zelf. Eerst tau en dan sigma geeft een andere eindstand.
+    - opgave: |-
+        Ze dansen $\sigma$, dan een nieuwe figuur $z$ en dan $\tau$. Daarna staan ze in de omgekeerde volgorde: wie op $1$ begon, staat op $5$, wie op $2$ begon, op $4$, enzovoort. Welke figuur is $z$?
+      antwoord: |-
+        $\tau \circ z \circ \sigma = \omega$ met $\omega = \perm{1 & 2 & 3 & 4 & 5 \\ 5 & 4 & 3 & 2 & 1}$, dus $z = \tau^{-1} \circ \omega \circ \sigma^{-1} = \perm{1 & 2 & 3 & 4 & 5 \\ 2 & 4 & 5 & 1 & 3}$
+      nakijken: {getallen: [2, 4, 5, 1, 3]}
+
 - id: b3-structuur
   soort: bundel
   niveau: 2
@@ -400,6 +875,162 @@
         waar
       nakijken: {waar: true}
 
+- id: b3-wieldop
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Dezelfde structuur
+  sectie: 3
+  tags: [isomorf, symmetrie, orde]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\small,scale=.78]
+        \foreach \n/\x/\y in {1/0/0,2/2.6/0,3/5.2/0,4/0/-2.9,5/2.6/-2.9,6/5.2/-2.9}{%
+          \draw[accent,thick,fill=accent!8] (\x,\y) circle (1);
+          \node at (\x,\y-1.35) {$\n$};}
+        \foreach \h in {90,210,330}{\draw[accent,ultra thick] (0,0) -- (\h:1);}
+        \begin{scope}[xshift=2.6cm]\foreach \h in {45,135,225,315}{\draw[accent,ultra thick] (0,0) to[bend left=50] (\h:1);}\end{scope}
+        \begin{scope}[xshift=5.2cm]\draw[accent,ultra thick] (90:1) -- (270:1);\end{scope}
+        \begin{scope}[yshift=-2.9cm]\foreach \h in {30,90,...,330}{\draw[accent,ultra thick] (0,0) to[bend left=50] (\h:1);}\end{scope}
+        \begin{scope}[xshift=2.6cm,yshift=-2.9cm]\foreach \h in {90,270}{\draw[accent,ultra thick] (0,0) to[bend left=50] (\h:1);}\end{scope}
+        \begin{scope}[xshift=5.2cm,yshift=-2.9cm]\foreach \h in {90,210,330}{\draw[accent,ultra thick] (0,0) to[bend left=50] (\h:1);}\end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De tekening toont zes wieldoppen, met rechte of gebogen spaken. Geef het nummer van de wieldop waarvan de symmetriegroep dezelfde structuur heeft als de gegeven groep.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $(\Zn{6}, \plusn)$
+      antwoord: |-
+        $4$: zes draaiingen, geen spiegelingen
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Wieldop 1 heeft ook zes symmetrieën, maar die groep is niet commutatief.
+    - opgave: |-
+        $(S_3, \circ)$
+      antwoord: |-
+        $1$: drie draaiingen en drie spiegelingen, zoals de gelijkzijdige driehoek
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Wieldop 4 heeft ook zes symmetrieën, maar die groep is commutatief.
+    - opgave: |-
+        $\bigl(\{1, 3, 5, 7\}, \maaln\bigr)$ in $\Zn{8}$
+      antwoord: |-
+        $3$: vier symmetrieën, en elke symmetrie is haar eigen inverse
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Bij wieldop 2 heeft de kwartdraai orde 4, en zo'n element is er in de gegeven groep niet.
+    - opgave: |-
+        $\bigl(\{1, i, -1, -i\}, \cdot\bigr)$
+      antwoord: |-
+        $2$: de kwartdraai heeft orde $4$, net als $i$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Wieldop 3 heeft vier symmetrieën, maar geen enkele heeft orde 4.
+    - opgave: |-
+        $\bigl(\{1, -1\}, \cdot\bigr)$
+      antwoord: |-
+        $5$: alleen $e$ en de halve draai
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Een rechte staaf heeft ook twee spiegelingen: samen vier symmetrieën.
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [inzicht, symmetrie, permutatie, orde]
+  opgave: |-
+    Klopt de uitspraak altijd, soms of nooit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een figuur met de kwartdraai om een punt als symmetrie heeft ook een spiegeling als symmetrie.
+      antwoord: |-
+        (B) soms: een vierkant wel, een molentje met vier schuine wieken niet
+      sectie: 1
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Je spiegelt een regelmatige zevenhoek om een van zijn assen en dan om een andere. Daarna staat elk hoekpunt weer op zijn beginplaats.
+      antwoord: |-
+        (C) nooit: $s \circ t = e$ geeft $s = t^{-1} = t$, en de assen zijn verschillend
+      sectie: 1
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        $\sigma$ en $\tau$ zijn permutaties in $S_4$ die $1$ allebei van zijn plaats halen. Dan haalt $\tau \circ \sigma$ het getal $1$ ook van zijn plaats.
+      antwoord: |-
+        (B) soms: niet als $\tau$ het getal $\sigma(1)$ terugstuurt naar $1$, bijvoorbeeld als $\sigma$ en $\tau$ allebei $1$ en $2$ wisselen
+      sectie: 2
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Een permutatie in $S_5$ van orde $5$ laat minstens één getal op zijn plaats.
+      antwoord: |-
+        (C) nooit: de vijf getallen vormen samen één kring
+      sectie: 3
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Een groep heeft vier elementen, en elk element is zijn eigen inverse. Dan heeft ze dezelfde structuur als de symmetriegroep van een rechthoek.
+      antwoord: |-
+        (A) altijd: er is dan maar één manier om de groepstabel in te vullen
+      sectie: 3
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+
 - id: b3-fout
   soort: bundel
   niveau: 2
@@ -426,6 +1057,176 @@
       antwoord: |-
         Er zijn ook $4$ spiegelingen: samen $8$.
       nakijken: {getal: 8}
+
+- id: b3-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Klassieke fouten
+  tags: [fout zoeken, orde, symmetrie]
+  opgave: |-
+    In de uitwerkingen van vraag a en vraag c zit een fout. Geef het nummer van de eerste foute stap, en verbeter in vraag b en vraag d.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De orde van $s_1 \circ s_2$ in de symmetriegroep van de gelijkzijdige driehoek:\par\nobreak
+        (1) \ een spiegeling is haar eigen inverse, dus $s_1^2 = e$ en $s_2^2 = e$\par\nobreak
+        (2) \ dan is $(s_1 \circ s_2)^2 = s_1^2 \circ s_2^2$\par\nobreak
+        (3) \ dus $(s_1 \circ s_2)^2 = e$, en de orde is $2$
+      antwoord: |-
+        stap $2$: $(s_1 \circ s_2)^2 = s_1 \circ s_2 \circ s_1 \circ s_2$, en $s_1$ en $s_2$ mag je niet van plaats wisselen, want de groep is niet commutatief
+      sectie: 3
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Stap 3 volgt uit stap 1 en 2. De eerste fout zit dus vroeger.
+    - opgave: |-
+        Wat is de juiste orde van $s_1 \circ s_2$?
+      antwoord: |-
+        $3$: $s_1 \circ s_2 = r$
+      sectie: 3
+      nakijken: {getal: 3}
+    - opgave: |-
+        De samenstelling $s_2 \circ r^2$ in dezelfde groep:\par\nobreak
+        (1) \ eerst $r^2$: boven staat hoekpunt $2$, linksonder $3$ en rechtsonder $1$\par\nobreak
+        (2) \ de as van $s_2$ gaat door hoekpunt $2$, en dat staat nu boven\par\nobreak
+        (3) \ dus wisselen de hoekpunten linksonder en rechtsonder van plaats
+      antwoord: |-
+        stap $2$: de as van $s_2$ ligt vast in het vlak en gaat altijd door de hoek linksonder
+      sectie: 1
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Stap 3 volgt uit stap 2. De eerste fout zit dus vroeger.
+    - opgave: |-
+        Welke symmetrie is $s_2 \circ r^2$ dan wel?
+      antwoord: |-
+        (A) $s_1$: $s_2$ wisselt $2$ boven met $1$ rechtsonder, en $3$ blijft linksonder
+      sectie: 1
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $s_1$
+            - |-
+              $s_2$
+            - |-
+              $s_3$
+
+- id: b3-helft
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 1
+  tags: [symmetrie, bewijs, inzicht]
+  opgave: |-
+    Een figuur heeft eindig veel symmetrieën: draaiingen $r_1, r_2, \ldots, r_k$ (ook $e$ is er een, over $0^\circ$) en minstens één spiegeling $s$. Je mag gebruiken: twee spiegelingen van de figuur na elkaar geven een draaiing, en een spiegeling en een draaiing na elkaar geven een spiegeling.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Toon aan dat $r_1 \circ s, r_2 \circ s, \ldots, r_k \circ s$ allemaal verschillende spiegelingen van de figuur zijn.
+      antwoord: |-
+        Het zijn symmetrieën van de figuur, want de symmetrieën vormen een groep, en het zijn spiegelingen. Is $r_i \circ s = r_j \circ s$, dan volgt $r_i = r_j$ door $s$ te schrappen.
+    - opgave: |-
+        Toon aan dat elke spiegeling $t$ van de figuur in die rij staat.
+      antwoord: |-
+        $t \circ s$ is een draaiing van de figuur, dus $t \circ s = r_i$ voor een $i$. Dan is $r_i \circ s = t \circ s \circ s = t$.
+    - opgave: |-
+        Een figuur heeft $22$ symmetrieën, en minstens één ervan is een spiegeling. Hoeveel draaiingen heeft ze ($e$ meegeteld)?
+      antwoord: |-
+        $11$: volgens a en b zijn er evenveel spiegelingen als draaiingen
+      nakijken: {getal: 11}
+    - opgave: |-
+        Een figuur heeft $15$ symmetrieën. Hoeveel daarvan zijn spiegelingen?
+      antwoord: |-
+        $0$: met minstens één spiegeling is het aantal symmetrieën $2k$, en dus even
+      nakijken: {getal: 0}
+
+- id: b3-tabel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [groepstabel, isomorf, orde, permutatie, bewijs]
+  figuur:
+    code: |-
+      \begin{bewtabel}[5.5mm]{6}{*}{1 & 2 & 3 & 4 & 5 & 6}
+      1 & 5 & 3 & 2 & 6 & 1 & 4 \\ \hline
+      2 & 3 & 6 & 4 & 5 & 2 & 1 \\ \hline
+      3 & 2 & 4 & 6 & 1 & 3 & 5 \\ \hline
+      4 & 6 & 5 & 1 & 3 & 4 & 2 \\ \hline
+      5 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+      6 & 4 & 1 & 5 & 2 & 6 & 3 \\ \hline
+      \end{bewtabel}
+  opgave: |-
+    Hiernaast staat de tabel van een groep $(G, *)$ met $G = \{1, 2, 3, 4, 5, 6\}$. Zoals in de stelling van Cayley is $\lambda_a$ de permutatie $x \mapsto a * x$ van $G$: de rij van $a$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $a$ is $\lambda_a = \lambda_2 \circ \lambda_6$?
+      antwoord: |-
+        $a = 2 * 6 = 1$
+      nakijken: {getal: 1}
+    - opgave: |-
+        Bepaal de orde van $1$, $2$, $3$, $4$, $5$ en $6$ in $G$, in die volgorde.
+      antwoord: |-
+        $2$, $6$, $3$, $6$, $1$ en $3$; het neutraal element is $5$
+      nakijken: {getallen: [2, 6, 3, 6, 1, 3]}
+    - opgave: |-
+        $G$ heeft dezelfde structuur als $(\Zn{6}, \plusn)$. Geef $2$ de nieuwe naam $1$. Welke naam in $\Zn{6}$ krijgen dan $1$, $3$, $4$, $5$ en $6$, in die volgorde?
+      antwoord: |-
+        $3$, $4$, $5$, $0$ en $2$: de machten van $2$ in $G$ zijn $2$, $6$, $1$, $3$, $4$, $5$, en $2^k$ krijgt de naam $k$ (en $5$ de naam $0$)
+      nakijken: {getallen: [3, 4, 5, 0, 2]}
+    - opgave: |-
+        Toon aan: is $a$ in een groep niet het neutraal element, dan laat $\lambda_a$ geen enkel element op zijn plaats.
+      antwoord: |-
+        Stel dat $\lambda_a(x) = x$, dus $a * x = x = e * x$. Schrap $x$ rechts: $a = e$. Dat kan niet.
+
+- id: b3-tel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [permutatie, orde, inzicht]
+  opgave: |-
+    Hoeveel permutaties $\sigma$ in $S_5$ voldoen aan de voorwaarde?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\sigma(1) = 2$ en $\sigma$ is haar eigen inverse.
+      antwoord: |-
+        $4$: dan is $\sigma(2) = 1$, en van $3$, $4$ en $5$ blijven alle drie op hun plaats, of twee ervan wisselen
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Ook op 3, 4 en 5 moet de permutatie haar eigen inverse zijn: een kring van drie mag niet.
+    - opgave: |-
+        $\sigma(1) = 2$, $\sigma(2) = 3$ en $\sigma$ heeft orde $5$.
+      antwoord: |-
+        $2$: één kring van vijf, $1 \to 2 \to 3 \to 4 \to 5 \to 1$ of $1 \to 2 \to 3 \to 5 \to 4 \to 1$
+      sectie: 3
+      nakijken: {getal: 2}
+    - opgave: |-
+        $\sigma$ laat precies vier getallen op hun plaats.
+      antwoord: |-
+        $0$: het vijfde getal kan dan alleen nog naar zichzelf
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Blijven er vier getallen staan, dan is er voor het vijfde maar één beeld over: zichzelf.
+    - opgave: |-
+        $\sigma \circ \alpha = \alpha \circ \sigma$, met $\alpha$ de permutatie die alleen $1$ en $2$ wisselt.
+      antwoord: |-
+        $2 \cdot 3! = 12$: links gaat $1$ naar $\sigma(2)$, rechts naar $\alpha\bigl(\sigma(1)\bigr)$. Dus verandert $\alpha$ het getal $\sigma(1)$, en is $\sigma(1)$ gelijk aan $1$ of $2$ en $\sigma(2)$ het andere getal. De beelden van $3$, $4$ en $5$ mag je dan vrij kiezen
+      nakijken: {getal: 12}
 
 - id: b3-denk
   soort: bundel

@@ -28,19 +28,21 @@ Elk hoofdstuk nagelopen tegen de ontwerpregels en de skill `handboek-hoofdstuk`,
 
 ## Oefenbundel
 
-Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 211 van de 215 deelvragen hebben `nakijken` (waar of niet waar, meerkeuze, een getal, de onderste rij van een permutatie). Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
+Eerste versie (19 dec 2026), nog na te lezen door een leerkracht. In het schema voor online (*Oefeningenbank voor online* in de [ontwerpregels](../../../../Ontwerp/ontwerpregels.md)): elke oefening heeft `sectie` en `tags`, en 397 van de 409 deelvragen hebben `nakijken` (waar of niet waar, meerkeuze, een getal, de onderste rij van een permutatie). Open blijven de bewijzen. Hoe de bundel gebouwd wordt: *De oefenbundel* in [Opmaak/README.md](<../../../../Opmaak/README.md>).
 
 | Bestand | Pakket 4 | Niveau 1/2/3 | Thema's |
 |---|---|---|---|
-| `01-bewerkingen.yaml` | 61 | 32/25/4 | 8 |
-| `02-groepen.yaml` | 63 | 35/23/5 | 7 |
-| `03-symmetrieen-en-permutaties.yaml` | 61 | 26/31/4 | 8 |
+| `01-bewerkingen.yaml` | 124 | 54/54/16 | 11 |
+| `02-groepen.yaml` | 132 | 56/57/19 | 9 |
+| `03-symmetrieen-en-permutaties.yaml` | 123 | 46/61/16 | 12 |
 | `gemengd.yaml` | 30 | 13/14/3 | 4 |
-| **Totaal** | **215** | **106/93/16** | |
+| **Totaal** | **409** | **169/186/54** | |
 
 - **Soorten:** is het een bewerking of een groep (waar of niet waar, met de eis die faalt), rekenen met een bewerking op $\Z$, associatief en commutatief (meerkeuze; berekend op een bereik), neutraal en invers element (ook met breuken), een bewerkingstabel lezen en een groepstabel aanvullen, rekenen en vergelijkingen modulo $n$, welke elementen een inverse hebben, rekenregels in een groep, symmetrieën tellen, permutaties samenstellen en omkeren (met de klassieke fout $\sigma \circ \tau$ in `fouten`), ordes, dezelfde structuur, klassieke fouten en denkopgaven.
+- **Extra oefeningen (29 dec 2026):** 15 per hoofdstuk (45 in totaal, 194 deelvragen), voor de oefeningendatabank; de cijfers hierboven tellen ze mee. Ze brengen figuren en tabellen om af te lezen, opgaven in stappen, een foute stap in een redenering, altijd/soms/nooit, genoeg informatie of niet, meer bewijzen en 72 `fouten` met een uitleg. Hoofdstuk 1: gesloten deelverzamelingen, een tabel bij een voorschrift, een parameter; contexten: procentuele veranderingen na elkaar, licht of donker scherm. Hoofdstuk 2: een verzameling herstellen tot het een groep is, een fout vakje in een tabel, links en rechts oplossen; contexten: landingsbanen, draaiknoppen van een radio, lampen omschakelen, snelheden optellen. Hoofdstuk 3: symmetrieën samenstellen, van symmetrie naar permutatie, de stelling van Cayley op een tabel; contexten: tegels, stroken, verhalen doorgeven, een dans, wieldoppen. Ze zijn apart nagerekend.
+- **Lengte:** met de extra oefeningen heeft elk hoofdstuk meer deelvragen (123 tot 132) dan de richtlijn van 60 tot 100, en 13 % is niveau 3.
 - **Nagerekend met een script** (scratchpad, niet in de repo): alle bewerkingen, eigenschappen, neutrale en inverse elementen, tabellen, rekenwerk modulo $n$, samenstellingen, inversen en ordes. De afspraak van het boek: bij $\tau \circ \sigma$ werkt eerst $\sigma$.
-- **Overlap met het boek:** gecontroleerd; wat overblijft zijn losse permutaties van $S_3$ (er zijn er maar zes).
+- **Overlap met het boek:** de eerste versie heeft toch opgaven die ook in het boek staan (gevonden op 29 dec 2026, nog te vervangen): `b1-bewerking` a, b, h, i en j, `b1-denk` a en d, `b3-symm` a, c, d, f, g, h en j, `b3-structuur` a, c, d, f en g, en `b3-fout` c. Losse permutaties van $S_3$ komen ook terug (er zijn er maar zes). De extra oefeningen zijn met het boek vergeleken.
 
 ## Na te kijken
 
