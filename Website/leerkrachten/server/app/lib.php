@@ -115,10 +115,11 @@ function db() {
   // Kolommen die later kwamen. reacties.team: een antwoord van het team, ook met een sleutel. reacties.naam: wie
   // antwoordde met een sleutel (zonder account, gebruiker 0). sleutels.naam: voor wie de sleutel is.
   // feedback.oorspronkelijk: waar een opmerking eerst stond (JSON met versie, pagina, rect, hoofdstuk, sectie), sinds herplaats.py
-  // ze naar een nieuwe versie verplaatste. gebruikers.melding_gezien: de laatste melding (Beheer → Meldingen) die een beheerder zag. feedback.benaderd: 1 als die nieuwe plek bij benadering is (het citaat stond er niet meer).
+  // ze naar een nieuwe versie verplaatste. gebruikers.melding_gezien: de laatste melding (Beheer → Meldingen) die een beheerder zag, en
+  // melding_tijd: wanneer (de teller komt hoogstens één keer per 24 uur terug). feedback.benaderd: 1 als die nieuwe plek bij benadering is (het citaat stond er niet meer).
   foreach (['reacties' => ['team' => 'INTEGER', 'naam' => 'TEXT'], 'sleutels' => ['naam' => 'TEXT'],
             'feedback' => ['oorspronkelijk' => 'TEXT', 'benaderd' => 'INTEGER'],
-            'gebruikers' => ['melding_gezien' => 'INTEGER']] as $tabel => $kolommen) {
+            'gebruikers' => ['melding_gezien' => 'INTEGER', 'melding_tijd' => 'INTEGER']] as $tabel => $kolommen) {
     $er = array_column($pdo->query("PRAGMA table_info($tabel)")->fetchAll(), 'name');
     foreach ($kolommen as $k => $type) if (!in_array($k, $er, true)) $pdo->exec("ALTER TABLE $tabel ADD COLUMN $k $type");
   }
@@ -1357,7 +1358,7 @@ function taak_laat($ik) {
     fout('Dit taakje staat niet op jouw naam.', 409);
   taken_antwoord($ik);
 }
-/* Een PR indienen, voor een taakje of (zonder id) voor iets anders. Het team krijgt een melding op de site en een mail. */
+/* Een PR indienen, voor een taakje of (zonder id) voor iets anders. Het team krijgt een melding op de site, geen mail. */
 function taak_indienen($ik) {
   $d = body();
   $pr = rtrim(tekstveld($d, 'pr', 200), '/');
@@ -1371,11 +1372,6 @@ function taak_indienen($ik) {
     fout('Dit taakje staat niet op jouw naam. Neem het eerst.', 409);
   if (!rij('SELECT 1 FROM meldingen WHERE pr = ? AND taak IS ?', [$pr, $t['id'] ?? null])) {  // twee keer indienen: één melding
     q('INSERT INTO meldingen(tijd, naam, pr, taak, titel, tekst) VALUES (?,?,?,?,?,?)', [time(), $ik['naam'], $pr, $t['id'] ?? null, $t['titel'] ?? null, $tekst]);
-    $wat = $t['titel'] ?? 'zonder taakje';
-    $mail = "{$ik['naam']} diende een pull request in.\n\nTaakje: $wat\nPull request: $pr\n" . ($tekst !== '' ? "\n$tekst\n" : '')
-          . "\nAlle meldingen: " . site_url() . "/#/beheer/meldingen\n";
-    foreach (q("SELECT id, email FROM gebruikers WHERE rol = 'beheerder' AND actief = 1")->fetchAll() as $g)
-      if (!stuur_mail($g['email'], "Pull request #{$x[1]} van {$ik['naam']}", $mail)) error_log("axiomath: melding niet gemaild aan gebruiker {$g['id']}");
   }
   taken_antwoord($ik);
 }
@@ -1400,7 +1396,11 @@ function taken_beheer($ik, $m, $delen) {
   }
   taken_antwoord($ik);
 }
+/* De teller in de kop: hoogstens één keer per 24 uur. Wie nieuwe meldingen bekeek, ziet pas een dag later weer een teller,
+   met alles wat intussen binnenkwam. In de lijst zelf staat alles meteen. */
+const MELDING_RUST = 86400;
 function meldingen_nieuw($ik) {
+  if ((int)($ik['melding_tijd'] ?? 0) > time() - MELDING_RUST) return 0;
   return (int)rij('SELECT COUNT(*) AS n FROM meldingen WHERE id > ?', [(int)($ik['melding_gezien'] ?? 0)])['n'];
 }
 /* Beheer → Meldingen: wie de lijst opent, heeft ze gezien (per beheerder). */
@@ -1412,7 +1412,7 @@ function meldingen($ik) {
                                 'titel' => $r['titel'], 'tekst' => $r['tekst'], 'nieuw' => (int)$r['id'] > $gezien,
                                 'status' => $r['taak'] ? ($stand[$r['taak']] ?? 'open') : null],
                      q('SELECT * FROM meldingen ORDER BY id DESC LIMIT 200')->fetchAll());
-  if ($rijen) q('UPDATE gebruikers SET melding_gezien = ? WHERE id = ?', [$rijen[0]['id'], $ik['id']]);
+  if ($rijen && $rijen[0]['nieuw']) q('UPDATE gebruikers SET melding_gezien = ?, melding_tijd = ? WHERE id = ?', [$rijen[0]['id'], time(), $ik['id']]);
   antwoord($rijen);
 }
 

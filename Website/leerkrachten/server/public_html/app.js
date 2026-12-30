@@ -1697,7 +1697,7 @@ function toonPrivacy() {
 
     sectie("Meewerken met een sleutel", md(`
 - Wie meewerkt met zijn eigen Claude, krijgt een sleutel op naam. We bewaren die naam, een onomkeerbare hash van de sleutel, wanneer hij laatst gebruikt is, welke taakjes je neemt en de pull requests die je indient.
-- Het team en de andere medewerkers met een sleutel zien je naam bij je taakjes. Dient iemand een pull request in, dan krijgt het team een mail met die naam.
+- Het team en de andere medewerkers met een sleutel zien je naam bij je taakjes. Dient iemand een pull request in, dan krijgt het team op de site een melding met die naam.
 - Op de pagina *Meewerken* blijft de sleutel in je eigen browser, tot je hem daar laat vergeten.
 
 `)),
@@ -2419,7 +2419,7 @@ async function beheerMeldingen() {
       h("div", { class: "wp-acties" }, prLink(m.pr), m.status === "klaar" ? h("span", { class: "pil" }, icoon("vink"), "klaar") : m.status === "ingediend" && [
         h("button", { class: "knop klein", type: "button", onclick: () => zet(m, "klaar", "Taakje klaar.") }, "Gemerged: taakje klaar"),
         h("button", { class: "knop-tekst klein", type: "button", onclick: () => confirm("Het taakje weer openzetten? Iedereen kan het dan nemen.") && zet(m, "open", "Taakje staat weer open.") }, "Zet weer open")])))
-      : [h("p", { class: "leeg" }, "Nog geen meldingen. Dient een medewerker een pull request in, dan staat dat hier, en krijgt het team een mail.")]));
+      : [h("p", { class: "leeg" }, "Nog geen meldingen. Dient een medewerker een pull request in, dan staat dat hier. De teller in de kop komt hoogstens één keer per dag.")]));
   };
   await teken();
   S.ik.meldingen = 0;  // gezien; de tellers in de kop en de tab gaan weg
