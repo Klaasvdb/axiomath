@@ -105,6 +105,106 @@
       antwoord: |-
         de vier, met $\frac{25}{15} \approx 1{,}67$
 
+- id: b4-x2-4
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De grootheid $X^2$
+  sectie: 1
+  tags: [chi-kwadraat, staafdiagram, meerkeuze, context]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.35cm,y=.085cm,font=\scriptsize]
+        \foreach \t in {4,8,...,44}{\draw[black!14,very thin] (.4,\t) -- (4.6,\t);}
+        \foreach \i/\o/\e in {1/32/40,2/36/30,3/16/20,4/16/10}{%
+          \staaf{\i-.14}{\o}{.26}
+          \fill[fel!60] (\i+.01,0) rectangle (\i+.27,\e); \draw[fel!80!black] (\i+.01,0) rectangle (\i+.27,\e);
+          \node[above,inner sep=1.5pt] at (\i-.14,\o) {\o}; \node[above,inner sep=1.5pt] at (\i+.14,\e) {\e};}
+        \draw[->,grijs] (.4,0) -- (4.8,0);
+        \draw[->,grijs] (.4,0) -- (.4,48);
+        \foreach \i/\n in {1/wit,2/paars,3/geel,4/rood}{\node[below] at (\i,0) {\strut\n};}
+        \foreach \t in {8,16,...,40}{\node[left] at (.4,\t) {\t};}
+        \fill[accent!55] (2.9,42.5) rectangle (3.08,45.5); \node[right] at (3.08,44) {waargenomen};
+        \fill[fel!60] (2.9,36.5) rectangle (3.08,39.5); \node[right] at (3.08,38) {verwacht};
+      \end{tikzpicture}
+  opgave: |-
+    In een bloemenweide is 40~\% van de bloemen wit, 30~\% paars, 20~\% geel en 10~\% rood. Een bioloog noteert op welke kleur 100 hommels landen. Het model zegt dat hommels niet op de kleur letten.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel hommels verwacht het model op een rode bloem?
+      antwoord: |-
+        $100 \cdot 0{,}1 = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Dat is het waargenomen aantal. Het verwachte aantal is $n\,p$ met $p = 0{,}1$.
+        - antwoord: 25
+          uitleg: |-
+            Je gaf elke kleur dezelfde kans, maar er zijn niet evenveel bloemen van elke kleur.
+    - opgave: |-
+        Bij welke kleur ligt het waargenomen aantal het verst van het verwachte?
+      antwoord: |-
+        (A) wit: $32 - 40 = -8$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              wit
+            - |-
+              paars
+            - |-
+              geel
+            - |-
+              rood
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Bij rood is het verschil 6, bij wit 8.
+    - opgave: |-
+        Welke kleur draagt het meest bij aan $X^2$?
+      antwoord: |-
+        (D) rood: $\frac{6^2}{10} = 3{,}6$, en wit maar $\frac{8^2}{40} = 1{,}6$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              wit
+            - |-
+              paars
+            - |-
+              geel
+            - |-
+              rood
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Het verschil is bij wit het grootst, maar je deelt nog door $E$. Een verschil van 6 bij 10 verwachte telt zwaarder dan 8 bij 40.
+    - opgave: |-
+        Bereken $X^2$.
+      antwoord: |-
+        $1{,}6 + 1{,}2 + 0{,}8 + 3{,}6 = 7{,}2$
+      nakijken: {getal: 7.2, tol: 0.01}
+      fouten:
+        - antwoord: 6.25
+          uitleg: |-
+            Je deelde door het waargenomen aantal $O$. Deel door het verwachte aantal $E$.
+        - antwoord: 0
+          uitleg: |-
+            De som van de verschillen is altijd 0. Kwadrateer elk verschil eerst.
+        - antwoord: 0.4
+          uitleg: |-
+            Je vergat te kwadrateren: het is $\frac{(O - E)^2}{E}$.
+        - antwoord: 1.2
+          uitleg: |-
+            Je vergat te kwadrateren: het is $\frac{(O - E)^2}{E}$.
+        - antwoord: 152
+          uitleg: |-
+            Dat is de som van de kwadraten. Deel elk kwadraat nog door $E$.
+
 - id: b4-chi-1
   soort: bundel
   niveau: 1
@@ -202,6 +302,104 @@
       antwoord: |-
         $\approx 37{,}566$
       nakijken: {getal: 37.566, tol: 0.04}
+
+- id: b4-chi-4
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kansen en kritieke waarden
+  sectie: 2
+  tags: [chi-kwadraatverdeling, p-waarde, rekentoestel, grafiek, meerkeuze]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[font=\scriptsize]
+        \foreach \naam/\dx/\dy/\a/\b in {I/0/0/6/14,II/3.7/0/.001/6,III/0/-2.9/2/6,IV/3.7/-2.9/2/14}{
+          \begin{scope}[shift={(\dx,\dy)},x=.2cm,y=8cm]
+            \fill[fel!70] (\a,0) -- plot[domain=\a:\b,samples=40] (\x,{chidich(\x,4)}) -- (\b,0) -- cycle;
+            \draw[accent,thick] plot[domain=.001:14,samples=70,smooth] (\x,{chidich(\x,4)});
+            \draw[->,grijs] (0,0) -- (15,0) node[right,text=black] {$x$};
+            \draw[->,grijs] (0,0) -- (0,.23);
+            \foreach \t in {0,2,6}{\node[below] at (\t,0) {\t};}
+            \node[font=\small] at (9.5,.2) {figuur \naam};
+          \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    Elke figuur toont de dichtheid van $\chi^2_4$, met een gekleurd gebied.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke figuur hoort bij \texttt{$\chi^2$cdf(6,1E99,4)}?
+      antwoord: |-
+        (A) figuur I: alles rechts van 6
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              I
+            - |-
+              II
+            - |-
+              III
+            - |-
+              IV
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De ondergrens is 6 en de bovengrens is heel groot: het gebied ligt rechts van 6.
+    - opgave: |-
+        Een toets met 4 vrijheidsgraden geeft $X^2 = 2$. In welke figuur is de oppervlakte de p-waarde?
+      antwoord: |-
+        (D) figuur IV: de p-waarde is $P(\chi^2_4 \geqslant 2)$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              I
+            - |-
+              II
+            - |-
+              III
+            - |-
+              IV
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De p-waarde is de hele staart rechts van 2, ook voorbij 6.
+        - antwoord: 0
+          uitleg: |-
+            Dat is de p-waarde bij $X^2 = 6$.
+    - opgave: |-
+        De oppervlakte is $0{,}199$ in figuur I en $0{,}736$ in figuur IV. Hoe groot is ze in figuur III? Gebruik geen rekentoestel met $\chi^2$.
+      antwoord: |-
+        $0{,}736 - 0{,}199 = 0{,}537$
+      nakijken: {getal: 0.537, tol: 0.001}
+      fouten:
+        - antwoord: 0.935
+          uitleg: |-
+            Je telde op. Figuur IV bestaat uit de gebieden van figuur I en figuur III samen: trek af.
+        - antwoord: 0.264
+          uitleg: |-
+            Dat is $1 - 0{,}736$: het gebied links van 2.
+    - opgave: |-
+        En in figuur II?
+      antwoord: |-
+        $1 - 0{,}199 = 0{,}801$
+      nakijken: {getal: 0.801, tol: 0.001}
+      fouten:
+        - antwoord: 0.264
+          uitleg: |-
+            Dat is het gebied links van 2. In figuur II loopt het tot 6.
+    - opgave: |-
+        Waar op de $x$-as ligt $\E(\chi^2_4)$?
+      antwoord: |-
+        bij $4$: $\E(\chi^2_k) = k$; dat is rechts van de top, want de verdeling is scheef naar rechts
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Daar ligt de top. De lange staart rechts trekt de verwachtingswaarde naar rechts: $\E(\chi^2_k) = k$.
 
 - id: b4-chi-3
   soort: bundel
@@ -302,6 +500,126 @@
         $X^2 = 18{,}6$, $\vg = 8$, $\alpha = 0{,}05$
       antwoord: |-
         $P(\chi^2_{8} \geqslant 18{,}6) \approx 0{,}017$; $0{,}017 \leqslant 0{,}05$: $H_0$ verwerpen
+
+- id: b4-pw-3
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De p-waarde en het besluit
+  sectie: 3
+  tags: [chi-kwadraattoets, p-waarde, kritieke waarde, rekentoestel, meerkeuze]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|c|c|c|c|}\hline
+      $\vg$ & $\alpha = 0{,}10$ & $\alpha = 0{,}05$ & $\alpha = 0{,}01$ \\\hline
+      3 & 6,25 & 7,81 & 11,34 \\\hline
+      4 & 7,78 & 9,49 & 13,28 \\\hline
+      5 & 9,24 & 11,07 & 15,09 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Een laptop toont elke dag een van vijf achtergrondfoto's. $H_0$: elke foto is even waarschijnlijk. Tel je 200 dagen lang welke foto verschijnt, dan vind je $X^2 = 10{,}2$. De tabel geeft kritieke waarden.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel vrijheidsgraden heeft de toets?
+      antwoord: |-
+        $5 - 1 = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat is het aantal categorieën. De vijf afwijkingen tellen op tot 0, dus maar vier zijn vrij.
+        - antwoord: 199
+          uitleg: |-
+            Het aantal vrijheidsgraden hangt af van het aantal categorieën, niet van het aantal dagen.
+    - opgave: |-
+        Wat weet je over de p-waarde, met alleen de tabel?
+      antwoord: |-
+        (C): $9{,}49 \leqslant 10{,}2 < 13{,}28$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              groter dan 0,10
+            - |-
+              tussen 0,05 en 0,10
+            - |-
+              tussen 0,01 en 0,05
+            - |-
+              kleiner dan 0,01
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Kijk in de rij van $\vg = 4$, niet in die van 5.
+        - antwoord: 3
+          uitleg: |-
+            Dan moet $X^2$ minstens 13,28 zijn.
+        - antwoord: 0
+          uitleg: |-
+            Dan is $X^2$ kleiner dan 7,78. Hoe groter $X^2$, hoe kleiner de p-waarde.
+    - opgave: |-
+        Wat typ je in voor de p-waarde?
+      antwoord: |-
+        (B): de rechterstaart, met 4 vrijheidsgraden
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              \texttt{$\chi^2$cdf(0,10.2,4)}
+            - |-
+              \texttt{$\chi^2$cdf(10.2,1E99,4)}
+            - |-
+              \texttt{$\chi^2$cdf(10.2,1E99,5)}
+            - |-
+              \texttt{$\chi^2$cdf(10.2,1E99,200)}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is de linkerstaart. Alleen een grote $X^2$ wijst op een afwijking, dus je zoekt de kans op 10,2 \textit{of meer}.
+        - antwoord: 2
+          uitleg: |-
+            Het laatste getal is het aantal vrijheidsgraden, niet het aantal categorieën.
+        - antwoord: 3
+          uitleg: |-
+            Het laatste getal is het aantal vrijheidsgraden, niet het aantal waarnemingen.
+    - opgave: |-
+        Bereken de p-waarde op drie decimalen.
+      antwoord: |-
+        $\approx 0{,}037$
+      nakijken: {getal: 0.037, tol: 0.001}
+      fouten:
+        - antwoord: 0.963
+          uitleg: |-
+            Dat is de linkerstaart $P(\chi^2_4 \leqslant 10{,}2)$.
+        - antwoord: 0.07
+          uitleg: |-
+            Je rekende met 5 vrijheidsgraden.
+        - antwoord: 0.074
+          uitleg: |-
+            Je verdubbelde de p-waarde. Dat hoeft niet: door het kwadraat zitten te veel en te weinig allebei al in de rechterstaart.
+    - opgave: |-
+        Wat besluit je bij $\alpha = 0{,}05$?
+      antwoord: |-
+        (A): $0{,}037 \leqslant 0{,}05$, dus $H_0$ verwerpen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              Waarschijnlijk zijn de foto's niet even waarschijnlijk.
+            - |-
+              De kans dat de foto's even waarschijnlijk zijn, is 3,7~\%.
+            - |-
+              De foto's kunnen even waarschijnlijk zijn: $H_0$ blijft staan.
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De p-waarde is geen kans op $H_0$. Ze is de kans op een $X^2$ van minstens 10,2 \textit{als} $H_0$ klopt.
+        - antwoord: 2
+          uitleg: |-
+            De p-waarde is kleiner dan $\alpha$: je verwerpt $H_0$.
 
 - id: b4-vg-1
   soort: bundel
@@ -593,6 +911,189 @@
       antwoord: |-
         de seizoenen zijn niet even lang: de winter telt 90 dagen, de lente en de zomer 92
 
+- id: b4-gof-9
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De aanpassingstoets
+  sectie: 3
+  tags: [aanpassingstoets, tabel, meerkeuze, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|c|c|c|}\hline
+      rijtuig & zitplaatsen & reizigers \\\hline
+      1 & 60 & 21 \\\hline
+      2 & 60 & 30 \\\hline
+      3 & 80 & 40 \\\hline
+      4 & 100 & 59 \\\hline
+      totaal & 300 & 150 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Een trein heeft vier rijtuigen. Een treinbegeleider telt de reizigers die alleen reizen. Verdelen ze zich over de rijtuigen volgens het aantal zitplaatsen? Toets bij $\alpha = 0{,}05$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke nulhypothese past bij de vraag?
+      antwoord: |-
+        (B); $H_1$: minstens één kans is anders
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $p_1 = p_2 = p_3 = p_4 = \frac14$
+            - |-
+              $p_1 = p_2 = \frac15$, $p_3 = \frac{4}{15}$, $p_4 = \frac13$
+            - |-
+              $p_1 = \frac{7}{50}$, $p_2 = \frac15$, $p_3 = \frac{4}{15}$, $p_4 = \frac{59}{150}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dan zou elk rijtuig evenveel reizigers krijgen. De vraag gaat over het aantal zitplaatsen, en dat verschilt.
+        - antwoord: 2
+          uitleg: |-
+            Dat zijn de verhoudingen in de gegevens zelf. $H_0$ komt uit het model: de zitplaatsen.
+    - opgave: |-
+        Bereken de verwachte aantallen, van rijtuig 1 tot 4.
+      antwoord: |-
+        $30;\allowbreak\ 30;\allowbreak\ 40;\allowbreak\ 50$, allemaal minstens 5
+      nakijken: {getallen: [30, 30, 40, 50]}
+      fouten:
+        - antwoord: [37.5, 37.5, 37.5, 37.5]
+          uitleg: |-
+            Je verdeelde de reizigers gelijk over de rijtuigen. De kans van een rijtuig is zijn deel van de 300 zitplaatsen.
+        - antwoord: [60, 60, 80, 100]
+          uitleg: |-
+            Dat zijn de zitplaatsen. Er zijn maar 150 reizigers.
+    - opgave: |-
+        Bereken $X^2$ op twee decimalen.
+      antwoord: |-
+        $2{,}7 + 0 + 0 + 1{,}62 = 4{,}32$
+      nakijken: {getal: 4.32, tol: 0.01}
+      fouten:
+        - antwoord: 5.23
+          uitleg: |-
+            Je deelde door het waargenomen aantal $O$. Deel door $E$.
+        - antwoord: 21.25
+          uitleg: |-
+            Je rekende met 37,5 reizigers per rijtuig.
+    - opgave: |-
+        Bereken de p-waarde op drie decimalen.
+      antwoord: |-
+        $\vg = 3$: $P(\chi^2_3 \geqslant 4{,}32) \approx 0{,}229$
+      nakijken: {getal: 0.229, tol: 0.005}
+      fouten:
+        - antwoord: 0.771
+          uitleg: |-
+            Dat is de linkerstaart. De p-waarde is $P(\chi^2_3 \geqslant 4{,}32)$.
+        - antwoord: 0.364
+          uitleg: |-
+            Je rekende met 4 vrijheidsgraden. Er zijn 4 categorieën, dus $\vg = 3$.
+    - opgave: |-
+        Wat besluit je?
+      antwoord: |-
+        (C): $0{,}229 > 0{,}05$, dus $H_0$ niet verwerpen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              De reizigers verdelen zich niet volgens de zitplaatsen.
+            - |-
+              Het is bewezen dat de reizigers zich volgens de zitplaatsen verdelen.
+            - |-
+              De aantallen spreken niet tegen dat de reizigers zich volgens de zitplaatsen verdelen.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Daarvoor moet de p-waarde hoogstens 0,05 zijn.
+        - antwoord: 1
+          uitleg: |-
+            Niet verwerpen is geen bewijs. Ook andere verdelingen kunnen bij deze aantallen passen.
+
+- id: b4-gof-10
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De aanpassingstoets
+  sectie: 3
+  tags: [aanpassingstoets, rekentoestel, omgekeerd, meerkeuze, context]
+  figuur:
+    code: |-
+      {\ttfamily\small\renewcommand{\arraystretch}{1.1}\begin{tabular}[t]{|l|}\hline
+      $\chi^2$GOF-Test \\
+      \ $\chi^2$=12.25 \\
+      \ p=.0155859 \\
+      \ df=4 \\
+      \ CNTRB=\{3.025 .4 5.625 1.6 1.6\} \\\hline
+      \end{tabular}}
+  opgave: |-
+    In een bos hangen lichtvallen voor nachtvlinders. Een bioloog vangt in één nacht 200 nachtvlinders, en toetst of elke val even vaak gekozen wordt. Het scherm toont het resultaat: \texttt{df} is het aantal vrijheidsgraden, \texttt{CNTRB} geeft de bijdrage van val 1, val 2, enzovoort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel vallen hangen er?
+      antwoord: |-
+        $\vg = k - 1 = 4$, dus $k = 5$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Dat is het aantal vrijheidsgraden. Er is één categorie meer.
+        - antwoord: 3
+          uitleg: |-
+            Je trok 1 af van het aantal vrijheidsgraden. Het is omgekeerd: $\vg = k - 1$.
+    - opgave: |-
+        Hoeveel nachtvlinders verwacht je per val?
+      antwoord: |-
+        $\frac{200}{5} = 40$
+      nakijken: {getal: 40}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            Je deelde door 4. Er zijn 5 vallen.
+    - opgave: |-
+        In val 3 zaten er meer dan verwacht. Hoeveel?
+      antwoord: |-
+        $\frac{(O - 40)^2}{40} = 5{,}625$, dus $(O - 40)^2 = 225$ en $O = 40 + 15 = 55$
+      nakijken: {getal: 55}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Ook dan is de bijdrage 5,625, maar het waren er \textit{meer} dan 40.
+        - antwoord: 45.625
+          uitleg: |-
+            De bijdrage is niet het verschil $O - E$, maar $\frac{(O - E)^2}{E}$.
+        - antwoord: 15
+          uitleg: |-
+            Dat is het verschil met het verwachte aantal. Tel er nog 40 bij op.
+    - opgave: |-
+        Wat besluit je?
+      antwoord: |-
+        (B): $0{,}01 < 0{,}0156 \leqslant 0{,}05$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $H_0$ verwerpen bij $\alpha = 0{,}05$ en ook bij $\alpha = 0{,}01$
+            - |-
+              $H_0$ verwerpen bij $\alpha = 0{,}05$, maar niet bij $\alpha = 0{,}01$
+            - |-
+              $H_0$ verwerpen bij $\alpha = 0{,}01$, maar niet bij $\alpha = 0{,}05$
+            - |-
+              $H_0$ bij geen van beide verwerpen
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De p-waarde 0,0156 is groter dan 0,01.
+        - antwoord: 2
+          uitleg: |-
+            Dat kan nooit: is de p-waarde hoogstens 0,01, dan is ze zeker hoogstens 0,05.
+        - antwoord: 3
+          uitleg: |-
+            Je verwerpt als de p-waarde hoogstens $\alpha$ is, en $0{,}0156 \leqslant 0{,}05$.
+
 - id: b4-samen-1
   soort: bundel
   niveau: 2
@@ -666,6 +1167,112 @@
         Bereken $X^2$ en de p-waarde, en besluit.
       antwoord: |-
         $X^2 \approx 1{,}38$; $P(\chi^2_{2} \geqslant 1{,}38) \approx 0{,}502$; $0{,}502 > 0{,}05$: $H_0$ niet verwerpen; het binomiale model past
+
+- id: b4-samen-4
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Samennemen en geschatte parameters
+  sectie: 3
+  tags: [aanpassingstoets, vrijheidsgraden, binomiale verdeling, tabel, meerkeuze, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|c|c|c|}\hline
+      treffers & $O$ & $E$ \\\hline
+      0 & 23 & 17,65 \\\hline
+      1 & 41 & 45,38 \\\hline
+      2 & 48 & 48,62 \\\hline
+      3 & 24 & 27,78 \\\hline
+      4 & 10 & 8,93 \\\hline
+      5 & 3 & 1,53 \\\hline
+      6 & 1 & 0,11 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Bij kubb gooi je per beurt 6 stokken naar houten blokken. Amira noteert in 150 beurten het aantal treffers $X$. Ze schat haar trefkans $p$ uit de 900 worpen, en berekent de verwachte aantallen $E$ met het model $B(6;\, p)$. Toets bij $\alpha = 0{,}05$ of dat model past.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke $p$ vond ze?
+      antwoord: |-
+        $\frac{41 + 96 + 72 + 40 + 15 + 6}{900} = \frac{270}{900} = 0{,}3$
+      nakijken: {getal: 0.3}
+      fouten:
+        - antwoord: 1.8
+          uitleg: |-
+            Dat is het gemiddelde aantal treffers per beurt. Deel nog door de 6 worpen van een beurt.
+    - opgave: |-
+        Welke klassen neemt ze samen?
+      antwoord: |-
+        (C): 5 en 6 samen geven maar $1{,}64 < 5$; met 4 erbij is $E = 10{,}57$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              geen
+            - |-
+              5 en 6
+            - |-
+              4, 5 en 6
+            - |-
+              3, 4, 5 en 6
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Elke $E$ moet minstens 5 zijn. Bij 5 en 6 treffers is dat niet zo.
+        - antwoord: 1
+          uitleg: |-
+            $1{,}53 + 0{,}11 = 1{,}64$ is nog altijd kleiner dan 5.
+        - antwoord: 3
+          uitleg: |-
+            Dat is te veel: met 4, 5 en 6 samen is $E$ al minstens 5.
+    - opgave: |-
+        Hoeveel vrijheidsgraden heeft de toets?
+      antwoord: |-
+        5 klassen over, en $p$ geschat: $5 - 1 - 1 = 3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Amira schatte $p$ uit haar worpen. Dat kost één vrijheidsgraad extra.
+        - antwoord: 5
+          uitleg: |-
+            Tel de klassen \textit{na} het samennemen: dat zijn er 5, en dan nog min 1 en min 1.
+    - opgave: |-
+        Bereken $X^2$ op twee decimalen.
+      antwoord: |-
+        $\frac{5{,}35^2}{17{,}65} + \frac{4{,}38^2}{45{,}38} + \frac{0{,}62^2}{48{,}62} + \frac{3{,}78^2}{27{,}78} + \frac{3{,}43^2}{10{,}57} \approx 3{,}68$
+      nakijken: {getal: 3.68, tol: 0.02}
+      fouten:
+        - antwoord: 11.36
+          uitleg: |-
+            Je nam de kleine klassen niet samen. De klasse met 6 treffers draagt dan alleen al ongeveer 7 bij.
+    - opgave: |-
+        Bereken de p-waarde. Wat besluit je?
+      antwoord: |-
+        (A): $P(\chi^2_3 \geqslant 3{,}68) \approx 0{,}298 > 0{,}05$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              p-waarde $\approx 0{,}298$: $H_0$ niet verwerpen, het model kan kloppen
+            - |-
+              p-waarde $\approx 0{,}702$: $H_0$ niet verwerpen, het model kan kloppen
+            - |-
+              p-waarde $\approx 0{,}298$: $H_0$ verwerpen, het model past niet
+            - |-
+              p-waarde $\approx 0{,}045$: $H_0$ verwerpen, het model past niet
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat is de linkerstaart. De p-waarde is $P(\chi^2_3 \geqslant 3{,}68)$.
+        - antwoord: 2
+          uitleg: |-
+            De p-waarde is juist, maar je verwerpt $H_0$ alleen als ze hoogstens 0,05 is.
+        - antwoord: 3
+          uitleg: |-
+            Die p-waarde krijg je als je niets samenneemt ($X^2 \approx 11{,}36$ met 5 vrijheidsgraden). Zo beslissen een paar zeldzame beurten over de hele toets.
 
 - id: b4-samen-3
   soort: bundel
@@ -797,6 +1404,155 @@
         rijtotalen $12$ en $18$; kolomtotalen $10$ en $20$. Mag je de toets gebruiken?
       antwoord: |-
         $4;\ 8$, \ $6;\ 12$: nee, één verwacht aantal is kleiner dan 5
+
+- id: b4-kruis-5
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Verwachte aantallen in een kruistabel
+  sectie: 4
+  tags: [onafhankelijkheidstoets, kruistabel, vrijheidsgraden, meerkeuze, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|l|c|c|c|c|}\hline
+       & plastic & metaal & papier & totaal \\\hline
+      strand & 102 & 46 & 32 & 180 \\\hline
+      duinpad & 48 & 44 & 28 & 120 \\\hline
+      totaal & 150 & 90 & 60 & 300 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Vrijwilligers rapen 300 stuks zwerfvuil op, op het strand en langs een duinpad. Hangt de soort zwerfvuil samen met de plaats?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel stuks plastic verwacht je op het strand als soort en plaats onafhankelijk zijn?
+      antwoord: |-
+        $\frac{180 \cdot 150}{300} = 90$
+      nakijken: {getal: 90}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            Je deelde het rijtotaal door het aantal kolommen. Maar plastic is de helft van al het zwerfvuil, geen derde.
+        - antwoord: 75
+          uitleg: |-
+            Je verdeelde het plastic gelijk over de twee plaatsen. Maar op het strand lag meer zwerfvuil dan op het pad.
+        - antwoord: 50
+          uitleg: |-
+            Je verdeelde de 300 stuks gelijk over de 6 vakjes. Gebruik rijtotaal maal kolomtotaal, gedeeld door $n$.
+    - opgave: |-
+        Wat betekent dat getal?
+      antwoord: |-
+        (B): dan is het aandeel plastic op beide plaatsen even groot, $\frac{150}{300} = 50~\%$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Zoveel plastic lag er echt op het strand.
+            - |-
+              Zoveel plastic zou er op het strand liggen als het aandeel plastic op het strand en langs het pad gelijk was.
+            - |-
+              Zoveel plastic zou er op het strand liggen als er op het strand en langs het pad evenveel plastic lag.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Echt waren het er 102: dat is het waargenomen aantal $O$.
+        - antwoord: 2
+          uitleg: |-
+            Dan was het de helft van 150, dus 75. Onafhankelijk betekent hetzelfde \textit{aandeel}, niet hetzelfde aantal.
+    - opgave: |-
+        Bereken de verwachte aantallen langs het duinpad: plastic, metaal en papier.
+      antwoord: |-
+        $60;\allowbreak\ 36;\allowbreak\ 24$
+      nakijken: {getallen: [60, 36, 24]}
+      fouten:
+        - antwoord: [40, 40, 40]
+          uitleg: |-
+            Je verdeelde het rijtotaal gelijk over de kolommen. Reken voor elke kolom rijtotaal maal kolomtotaal, gedeeld door 300.
+        - antwoord: [90, 54, 36]
+          uitleg: |-
+            Dat zijn de verwachte aantallen op het strand.
+    - opgave: |-
+        Hoeveel verwachte aantallen moet je met de formule berekenen, als je daarna de totalen gebruikt?
+      antwoord: |-
+        $\vg = (2 - 1)(3 - 1) = 2$: de vier andere volgen uit de totalen
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Na twee vakjes in dezelfde rij volgen de andere uit de rij- en kolomtotalen.
+        - antwoord: 5
+          uitleg: |-
+            Dat is $2 \cdot 3 - 1$. Niet alleen het eindtotaal ligt vast, maar elk rijtotaal en elk kolomtotaal.
+        - antwoord: 3
+          uitleg: |-
+            Het derde vakje van een rij volgt al uit het rijtotaal.
+    - opgave: |-
+        Bereken $X^2$ op twee decimalen, en besluit bij $\alpha = 0{,}05$ met de kritieke waarde $5{,}99$.
+      antwoord: |-
+        $X^2 \approx 8{,}07$; dat is minstens $5{,}99$: $H_0$ (onafhankelijk) verwerpen; soort en plaats hangen waarschijnlijk samen, met meer plastic op het strand (57~\% tegenover 40~\%)
+      nakijken: {getal: 8.07, tol: 0.02}
+      fouten:
+        - antwoord: 3.23
+          uitleg: |-
+            Je telde alleen de bijdragen van het strand. $X^2$ gaat over alle zes de vakjes.
+
+- id: b4-kruis-6
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Verwachte aantallen in een kruistabel
+  sectie: 4
+  tags: [kruistabel, vrijheidsgraden, waar of niet waar]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.55cm,y=.5cm,font=\scriptsize]
+        \foreach \naam/\dx/\dy/\vakjes in {I/0/0/{0/0,1/0,0/1,1/1},II/5.4/0/{0/0,1/0,2/0,0/1},III/0/-5.2/{0/0,1/0,1/1,2/2},IV/5.4/-5.2/{0/0,1/1,2/2}}{
+          \begin{scope}[shift={(\dx,\dy)}]
+            \foreach \k/\r in \vakjes {\fill[accent!45] (\k,-\r) rectangle (\k+1,-\r-1);}
+            \draw[grijs] (0,-3) grid[xstep=1,ystep=1] (3,0);
+            \draw[grijs] (3,0) rectangle (4,-3); \draw[grijs] (0,-3) rectangle (3,-4); \draw[grijs] (3,-3) rectangle (4,-4);
+            \foreach \i in {0,1,2}{\node at (3.5,-\i-.5) {\textsf{T}}; \node at (\i+.5,-3.5) {\textsf{T}};}
+            \node at (3.5,-3.5) {$n$};
+            \node[font=\small] at (2,.45) {tabel \naam};
+          \end{scope}}
+      \end{tikzpicture}
+  opgave: |-
+    Van een kruistabel met 3 rijen en 3 kolommen ken je alle totalen (\textsf{T}) en de aantallen in de gekleurde vakjes.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar of niet waar? Tabel I kun je helemaal aanvullen.
+      antwoord: |-
+        waar: eerst de derde kolom en de derde rij, en dan het vakje rechtsonder
+      nakijken: {waar: true}
+    - opgave: |-
+        Waar of niet waar? Tabel II kun je helemaal aanvullen.
+      antwoord: |-
+        niet waar: het derde getal in de eerste rij volgde al uit de twee andere; in rij 2 en 3 blijven bij kolom 2 en 3 vier vakjes over, waar je telkens $d$ kunt optellen en aftrekken zonder dat een totaal verandert
+      nakijken: {waar: false}
+    - opgave: |-
+        Waar of niet waar? Tabel III kun je helemaal aanvullen.
+      antwoord: |-
+        waar: rij 1 geeft kolom 3, kolom 2 geeft rij 3, en dan volgen de andere
+      nakijken: {waar: true}
+    - opgave: |-
+        Waar of niet waar? Tabel IV kun je helemaal aanvullen.
+      antwoord: |-
+        niet waar: in elke rij en elke kolom ontbreken er twee; er zijn $(3 - 1)(3 - 1) = 4$ vrije vakjes, en je kent er maar 3
+      nakijken: {waar: false}
+    - opgave: |-
+        Een andere kruistabel heeft 12 vakjes (zonder de totalen), en de onafhankelijkheidstoets heeft 5 vrijheidsgraden. Hoeveel rijen en kolommen zijn er? Geef eerst het kleinste getal.
+      antwoord: |-
+        $2$ en $6$, want $(2 - 1)(6 - 1) = 5$; bij $3$ en $4$ zijn het er 6
+      nakijken: {getallen: [2, 6]}
+      fouten:
+        - antwoord: [3, 4]
+          uitleg: |-
+            Dan is $\vg = 2 \cdot 3 = 6$.
+        - antwoord: [1, 12]
+          uitleg: |-
+            Met één rij is er geen tweede variabele, en $\vg = 0$.
 
 - id: b4-kruis-4
   soort: bundel
@@ -1049,6 +1805,294 @@
       antwoord: |-
         $\vg = 1$; $P(\chi^2_{1} \geqslant 1{,}94) \approx 0{,}164$; $0{,}164 > 0{,}05$: $H_0$ niet verwerpen; geen bewijs dat de voorkeur verschilt tussen de klassen
 
+- id: b4-onafh-7
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De onafhankelijkheidstoets
+  sectie: 4
+  tags: [onafhankelijkheidstoets, experiment, tabel, meerkeuze, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|l|c|c|c|}\hline
+       & komt & komt niet & totaal \\\hline
+      brief & 54 & 66 & 120 \\\hline
+      e-mail & 36 & 84 & 120 \\\hline
+      totaal & 90 & 150 & 240 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Een museum nodigt 240 leden uit voor een avond. Een loting bepaalt wie een papieren brief krijgt en wie een e-mail. Toets bij $\alpha = 0{,}05$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de nulhypothese?
+      antwoord: |-
+        (C); $H_1$: ze hangen samen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              Er komen evenveel leden als er wegblijven.
+            - |-
+              Er komen meer leden na een brief dan na een e-mail.
+            - |-
+              Of een lid komt, is onafhankelijk van het soort uitnodiging.
+            - |-
+              Of een lid komt, hangt samen met het soort uitnodiging.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hoeveel leden er in totaal komen, doet er niet toe. Het gaat om het verband met de uitnodiging.
+        - antwoord: 1
+          uitleg: |-
+            $H_0$ zegt altijd dat er geen verband is. Wat je vermoedt, zet je niet in $H_0$.
+        - antwoord: 3
+          uitleg: |-
+            Dat is $H_1$.
+    - opgave: |-
+        Bereken de verwachte aantallen in de rij van de brief: komt en komt niet.
+      antwoord: |-
+        $\frac{120 \cdot 90}{240} = 45$ en $75$; in de rij van de e-mail net zo, allemaal minstens 5
+      nakijken: {getallen: [45, 75]}
+      fouten:
+        - antwoord: [60, 60]
+          uitleg: |-
+            Je verdeelde de 120 brieven gelijk over de twee kolommen. Maar van alle leden komt $\frac{90}{240}$, niet de helft.
+    - opgave: |-
+        Bereken $X^2$ op twee decimalen.
+      antwoord: |-
+        $\frac{81}{45} + \frac{81}{75} + \frac{81}{45} + \frac{81}{75} = 5{,}76$
+      nakijken: {getal: 5.76, tol: 0.01}
+      fouten:
+        - antwoord: 2.88
+          uitleg: |-
+            Dat is de bijdrage van één rij. Tel alle vier de vakjes op.
+        - antwoord: 5.94
+          uitleg: |-
+            Je deelde door het waargenomen aantal $O$. Deel door $E$.
+    - opgave: |-
+        Bereken de p-waarde op drie decimalen.
+      antwoord: |-
+        $\vg = 1$: $P(\chi^2_1 \geqslant 5{,}76) \approx 0{,}016$
+      nakijken: {getal: 0.016, tol: 0.001}
+      fouten:
+        - antwoord: 0.984
+          uitleg: |-
+            Dat is de linkerstaart. De p-waarde is $P(\chi^2_1 \geqslant 5{,}76)$.
+        - antwoord: 0.124
+          uitleg: |-
+            Je rekende met $2 \cdot 2 - 1 = 3$ vrijheidsgraden. Het is $(2 - 1)(2 - 1) = 1$.
+        - antwoord: 0.218
+          uitleg: |-
+            Je rekende met $2 \cdot 2 = 4$ vrijheidsgraden. Het is $(2 - 1)(2 - 1) = 1$.
+    - opgave: |-
+        Welk besluit is het beste?
+      antwoord: |-
+        (D): $0{,}016 \leqslant 0{,}05$, en door de loting verschillen de groepen verder alleen door het toeval
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              Het verschil kan toeval zijn.
+            - |-
+              Er is een samenhang, maar misschien kregen de trouwste leden vaker een brief.
+            - |-
+              Wie een brief krijgt, komt zeker.
+            - |-
+              Een brief brengt waarschijnlijk meer leden naar het museum dan een e-mail.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De p-waarde is kleiner dan 0,05: zo'n verschil ontstaat zelden door toeval.
+        - antwoord: 1
+          uitleg: |-
+            Bij een enquête kon dat. Hier besliste een loting wie een brief kreeg, dus de trouwe leden zitten in beide groepen.
+        - antwoord: 2
+          uitleg: |-
+            Van de 120 leden met een brief kwamen er 54, dus 45~\%.
+
+- id: b4-onafh-8
+  soort: bundel
+  niveau: 3
+  thema: |-
+    De onafhankelijkheidstoets
+  sectie: 4
+  tags: [onafhankelijkheidstoets, samenhang en oorzaak, denkopgave, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|l|l|c|c|}\hline
+      tocht & stokken & spierpijn & geen \\\hline
+      10 km & met & 6 & 24 \\
+      & zonder & 18 & 72 \\\hline
+      30 km & met & 36 & 24 \\
+      & zonder & 12 & 8 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Na een wandeldag met twee tochten vraagt een clubblad aan 200 wandelaars of ze met wandelstokken liepen, en of ze de dag nadien spierpijn hadden. De kop in het clubblad: \textit{Wandelstokken geven spierpijn!}
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het clubblad telt de twee tochten samen. Maak die kruistabel met 2 rijen en 2 kolommen, en bereken $X^2$ op twee decimalen.
+      antwoord: |-
+        met stokken $42;\ 48$ en zonder $30;\ 80$; $E = \begin{array}{c} 32{,}4;\ 57{,}6 \\ 39{,}6;\ 70{,}4 \end{array}$; \ $X^2 \approx 8{,}08$
+      nakijken: {getal: 8.08, tol: 0.02}
+    - opgave: |-
+        Bereken de p-waarde op drie decimalen, en besluit bij $\alpha = 0{,}05$.
+      antwoord: |-
+        $P(\chi^2_1 \geqslant 8{,}08) \approx 0{,}004$: $H_0$ (onafhankelijk) verwerpen; stokken en spierpijn hangen samen
+      nakijken: {getal: 0.004, tol: 0.001}
+      fouten:
+        - antwoord: 0.044
+          uitleg: |-
+            Je rekende met $2 \cdot 2 - 1 = 3$ vrijheidsgraden. Het is $(2 - 1)(2 - 1) = 1$.
+        - antwoord: 0.996
+          uitleg: |-
+            Dat is de linkerstaart.
+    - opgave: |-
+        Bereken nu $X^2$ voor de wandelaars van 10~km apart, en dan voor die van 30~km.
+      antwoord: |-
+        $0$ en $0$: op 10~km heeft 20~\% spierpijn en op 30~km 60~\%, telkens met én zonder stokken
+      nakijken: {getallen: [0, 0]}
+    - opgave: |-
+        Wat verklaart de samenhang in de samengetelde tabel?
+      antwoord: |-
+        (B): op 30~km nam 75~\% stokken mee, op 10~km maar 25~\%; de afstand hangt samen met allebei
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Stokken geven spierpijn, vooral op een korte tocht.
+            - |-
+              Wie de lange tocht liep, had vaker stokken mee én vaker spierpijn.
+            - |-
+              Wie spierpijn kreeg, haalde daarna stokken.
+            - |-
+              De samenhang is een rekenfout: twee keer $X^2 = 0$ geeft samen altijd 0.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Op de korte tocht had met en zonder stokken evenveel \% van de wandelaars spierpijn: 20~\%.
+        - antwoord: 2
+          uitleg: |-
+            De spierpijn kwam pas de dag nadien. En binnen elke tocht is er geen enkele samenhang.
+        - antwoord: 3
+          uitleg: |-
+            De tabel van alle wandelaars samen geeft echt $X^2 \approx 8{,}08$. Bekijk welke tocht de meeste wandelaars met stokken heeft.
+
+- id: b4-toets-1
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Welke toets?
+  tags: [toets kiezen, meerkeuze, context]
+  opgave: |-
+    Een vogelasiel houdt van elke vogel de soort, de vindplaats, de oorzaak van de verwonding, het gewicht en de duur van het verblijf bij. Welke toets past bij de vraag?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Komen merels, duiven en meeuwen even vaak binnen?
+      antwoord: |-
+        (A): één variabele, met kansen $\frac13$, $\frac13$ en $\frac13$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              aanpassingstoets
+            - |-
+              onafhankelijkheidstoets
+            - |-
+              geen van beide
+    - opgave: |-
+        Hangt de oorzaak (raam, kat of verkeer) samen met de vindplaats (stad of platteland)?
+      antwoord: |-
+        (B): twee categorische variabelen, in een kruistabel met $\vg = 2$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              aanpassingstoets
+            - |-
+              onafhankelijkheidstoets
+            - |-
+              geen van beide
+    - opgave: |-
+        Weegt een merel bij het vertrek gemiddeld 100 gram?
+      antwoord: |-
+        (C): een vraag over een gemiddelde, dus een t-toets
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              aanpassingstoets
+            - |-
+              onafhankelijkheidstoets
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Een gewicht is een meetwaarde, geen categorie. Een chi-kwadraattoets werkt met aantallen per categorie.
+    - opgave: |-
+        Vijf jaar geleden was de oorzaak in 50~\% van de gevallen een raam, in 30~\% een kat en in 20~\% het verkeer. Gelden die percentages nog?
+      antwoord: |-
+        (A): één variabele (de oorzaak), met vooraf gegeven kansen
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              aanpassingstoets
+            - |-
+              onafhankelijkheidstoets
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Er is maar één variabele: de oorzaak. De percentages van vroeger zijn het model.
+    - opgave: |-
+        Blijft een zwaardere vogel minder dagen in het asiel?
+      antwoord: |-
+        (C): gewicht en aantal dagen zijn getallen, geen categorieën; daar past een spreidingsdiagram bij
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              aanpassingstoets
+            - |-
+              onafhankelijkheidstoets
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Er zijn twee variabelen, maar het zijn getallen en geen categorieën. Een kruistabel past daar niet zomaar bij.
+    - opgave: |-
+        Is de kans om te genezen voor elke oorzaak dezelfde?
+      antwoord: |-
+        (B): de variabelen \textit{oorzaak} en \textit{geneest of niet} zijn dan onafhankelijk
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              aanpassingstoets
+            - |-
+              onafhankelijkheidstoets
+            - |-
+              geen van beide
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je vergelijkt drie groepen vogels, en elke vogel geneest of niet. Dat zijn twee variabelen in een kruistabel.
+
 - id: b4-z-1
   soort: bundel
   niveau: 2
@@ -1076,6 +2120,74 @@
         Besluit bij $\alpha = 0{,}05$. Waarom is een chi-kwadraattoets altijd tweezijdig in deze zin?
       antwoord: |-
         $H_0$ niet verwerpen: zijn bewering kan kloppen. $X^2$ kwadrateert de afwijking: te veel en te weinig raak tellen allebei
+
+- id: b4-z-2
+  soort: bundel
+  niveau: 1
+  thema: |-
+    $X^2$ en $z$
+  sectie: 2
+  tags: [chi-kwadraatverdeling, normale verdeling, kritieke waarde, meerkeuze]
+  opgave: |-
+    $Z$ is standaardnormaal, en $\chi^2_1 = Z^2$. Gebruik $P(Z \geqslant 1{,}3) \approx 0{,}0968$ en $P(Z \geqslant 1{,}645) \approx 0{,}05$, en verder geen kansen van je rekentoestel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke gebeurtenis is dezelfde als $\chi^2_1 \geqslant 9$?
+      antwoord: |-
+        (C): $Z^2 \geqslant 9$ als $Z \geqslant 3$ of $Z \leqslant -3$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $Z \geqslant 3$
+            - |-
+              $Z \geqslant 9$
+            - |-
+              $|Z| \geqslant 3$
+            - |-
+              $|Z| \geqslant 9$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Ook het kwadraat van een getal onder $-3$ is minstens 9.
+        - antwoord: 1
+          uitleg: |-
+            $\chi^2_1$ is het kwadraat van $Z$: neem de wortel van 9, en denk ook aan de negatieve kant.
+        - antwoord: 3
+          uitleg: |-
+            Neem nog de wortel: $Z^2 \geqslant 9$ als $|Z| \geqslant 3$.
+    - opgave: |-
+        Bereken $P(\chi^2_1 \geqslant 1{,}69)$ op drie decimalen.
+      antwoord: |-
+        $1{,}69 = 1{,}3^2$: $2 \cdot 0{,}0968 \approx 0{,}194$
+      nakijken: {getal: 0.194, tol: 0.001}
+      fouten:
+        - antwoord: 0.0968
+          uitleg: |-
+            Dat is maar één staart van $Z$. Ook $Z \leqslant -1{,}3$ geeft een kwadraat van minstens 1,69.
+    - opgave: |-
+        Bereken $P(\chi^2_1 \leqslant 1{,}69)$ op drie decimalen.
+      antwoord: |-
+        $1 - 0{,}194 = 0{,}806$
+      nakijken: {getal: 0.806, tol: 0.001}
+      fouten:
+        - antwoord: 0.903
+          uitleg: |-
+            Dat is $P(Z \leqslant 1{,}3)$. Je moet beide staarten van $Z$ weglaten.
+    - opgave: |-
+        Wat is de kritieke waarde van $\chi^2_1$ bij $\alpha = 0{,}10$, op twee decimalen?
+      antwoord: |-
+        $1{,}645^2 \approx 2{,}71$: de twee staarten van $0{,}05$ geven samen $0{,}10$
+      nakijken: {getal: 2.71, tol: 0.01}
+      fouten:
+        - antwoord: 1.645
+          uitleg: |-
+            Dat is de grens voor $Z$. Kwadrateer ze nog.
+        - antwoord: 3.84
+          uitleg: |-
+            Dat is de kritieke waarde bij $\alpha = 0{,}05$, het kwadraat van 1,96.
 
 - id: b4-wnw-1
   soort: bundel
@@ -1154,6 +2266,121 @@
         niet waar: je neemt ze samen met een buur; weglaten verandert $n$ en het model
       nakijken: {waar: false}
 
+- id: b4-asn-1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [chi-kwadraat, waar of niet waar, meerkeuze]
+  opgave: |-
+    Klopt de uitspraak altijd, soms of nooit? Verklaar. Alle verwachte aantallen zijn minstens 5.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bij een aanpassingstoets zijn alle verwachte aantallen gelijk.
+      antwoord: |-
+        (B) soms: alleen als het model elke categorie dezelfde kans geeft
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt bij een zuivere dobbelsteen, maar niet bij een model zoals $3 : 1$.
+    - opgave: |-
+        De som van de verwachte aantallen is gelijk aan het aantal waarnemingen.
+      antwoord: |-
+        (A) altijd: $\sum n p_i = n$, want de kansen zijn samen 1
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        $X^2$ is een geheel getal.
+      antwoord: |-
+        (B) soms: 60 en 40 bij verwacht 50 en 50 geeft 4, maar 55 en 45 geeft 1 en 56 en 44 geeft $1{,}44$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Het kan toevallig: 60 en 40 bij verwacht 50 en 50 geeft $2 + 2 = 4$.
+    - opgave: |-
+        Je verwerpt $H_0$ bij $\alpha = 0{,}01$. Dan verwerp je $H_0$ met dezelfde gegevens ook bij $\alpha = 0{,}05$.
+      antwoord: |-
+        (A) altijd: is de p-waarde hoogstens $0{,}01$, dan zeker hoogstens $0{,}05$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Omgekeerd klopt het maar soms. Hier is de p-waarde hoogstens 0,01, en dus ook hoogstens 0,05.
+    - opgave: |-
+        $X^2$ is kleiner dan het aantal vrijheidsgraden, en je verwerpt $H_0$ bij $\alpha = 0{,}05$.
+      antwoord: |-
+        (C) nooit: $\E(\chi^2_\vg) = \vg$, dus zo'n $X^2$ is heel gewoon; elke kritieke waarde bij $0{,}05$ is groter dan $\vg$ (3,84 bij 1, 5,99 bij 2, 7,81 bij 3, \ldots)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Vergelijk de kritieke waarden bij $\alpha = 0{,}05$ met het aantal vrijheidsgraden: 3,84 bij 1, 5,99 bij 2, 7,81 bij 3.
+    - opgave: |-
+        Van twee toetsen heeft die met de grootste $X^2$ ook de kleinste p-waarde.
+      antwoord: |-
+        (B) soms: zeker bij evenveel vrijheidsgraden, maar $X^2 = 5$ bij $\vg = 1$ geeft $0{,}025$ en $X^2 = 8$ bij $\vg = 6$ geeft $0{,}238$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt alleen bij evenveel vrijheidsgraden. Met meer vrijheidsgraden is een grote $X^2$ gewoner.
+
 - id: b4-fout-1
   soort: bundel
   niveau: 2
@@ -1205,6 +2432,100 @@
       antwoord: |-
         $5 - 1 - 1 = 3$: de geschatte $\lambda$ kost een vrijheidsgraad
 
+- id: b4-fout-3
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Zoek de fout
+  sectie: 3
+  tags: [aanpassingstoets, vrijheidsgraden, fout zoeken, meerkeuze, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.2}\begin{tabular}[t]{|l@{\ \ }p{5.9cm}|}\hline
+      Stap 1 & $E\colon\ 20;\ 80;\ 50;\ 46;\ 4$ \\
+      Stap 2 & $4 < 5$, dus ik neem de laatste twee klassen samen: \\
+       & $O\colon\ 30;\ 70;\ 58;\ 42$ \\
+       & $E\colon\ 20;\ 80;\ 50;\ 50$ \\
+      Stap 3 & $X^2 = 5 + 1{,}25 + 1{,}28 + 1{,}28 = 8{,}81$ \\
+      Stap 4 & Er zijn 5 klassen, dus $\vg = 4$. \\
+      Stap 5 & $P(\chi^2_4 \geqslant 8{,}81) \approx 0{,}066 > 0{,}05$: \\
+       & ik verwerp $H_0$ niet. \\\hline
+      \end{tabular}}
+  opgave: |-
+    Volgens de uitbater van een minigolf bestaat 10~\% van de groepen uit 1 speler, 40~\% uit 2, 25~\% uit 3, 23~\% uit 4 en 2~\% uit 5 of meer spelers. Een jobstudent telt 200 groepen: 30, 70, 58, 40 en 2. Hij toetst bij $\alpha = 0{,}05$ of de percentages kloppen, en maakt één fout.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap zit de fout?
+      antwoord: |-
+        (D) stap 4: na het samennemen zijn er nog 4 klassen
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+            - |-
+              stap 5
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $200 \cdot 0{,}1 = 20$, $200 \cdot 0{,}4 = 80$, enzovoort: stap 1 klopt.
+        - antwoord: 1
+          uitleg: |-
+            Samennemen met een buur is juist: $46 + 4 = 50$ en $40 + 2 = 42$.
+        - antwoord: 2
+          uitleg: |-
+            Reken na: $\frac{10^2}{20} = 5$, $\frac{10^2}{80} = 1{,}25$ en twee keer $\frac{8^2}{50} = 1{,}28$. Stap 3 klopt.
+        - antwoord: 4
+          uitleg: |-
+            Met 4 vrijheidsgraden klopt die p-waarde. Maar zijn er wel 4 vrijheidsgraden?
+    - opgave: |-
+        Hoeveel vrijheidsgraden zijn er echt?
+      antwoord: |-
+        $4 - 1 = 3$; er is niets geschat
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De percentages komen van de uitbater, niet uit de telling. Er is geen parameter geschat.
+    - opgave: |-
+        Bereken de juiste p-waarde op drie decimalen.
+      antwoord: |-
+        $P(\chi^2_3 \geqslant 8{,}81) \approx 0{,}032$
+      nakijken: {getal: 0.032, tol: 0.001}
+      fouten:
+        - antwoord: 0.012
+          uitleg: |-
+            Je rekende met 2 vrijheidsgraden. Er is geen parameter geschat.
+    - opgave: |-
+        Wat is het juiste besluit?
+      antwoord: |-
+        (B): $0{,}032 \leqslant 0{,}05$, dus $H_0$ verwerpen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              Hetzelfde als dat van de jobstudent: $H_0$ niet verwerpen.
+            - |-
+              De percentages van de uitbater kloppen waarschijnlijk niet.
+            - |-
+              De percentages van de uitbater kloppen.
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De juiste p-waarde is kleiner dan 0,05: het besluit keert om.
+        - antwoord: 2
+          uitleg: |-
+            De juiste p-waarde is kleiner dan 0,05. En ook zonder verwerpen zou de toets dat niet bewijzen.
+
 - id: b4-bewijs-1
   soort: bundel
   niveau: 3
@@ -1251,6 +2572,59 @@
         Wat is de kleinste waarde die $X^2$ kan aannemen bij $n = 10$ en $k = 3$? Waarom is ze niet 0?
       antwoord: |-
         $\sum O_i^2$ is het kleinst als de aantallen zo gelijk mogelijk zijn: $3;\ 3;\ 4$ geeft $\frac{3}{10} \cdot 34 - 10 = 0{,}2$; 10 is niet deelbaar door 3, dus $O_i = E$ kan niet
+
+- id: b4-bewijs-3
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  sectie: 3
+  tags: [chi-kwadraat, aanpassingstoets, bewijs, denkopgave]
+  opgave: |-
+    Twee categorieën hebben waargenomen aantallen $O_1$, $O_2$ en verwachte aantallen $E_1$, $E_2$. Je neemt ze samen. Schrijf $D_1 = O_1 - E_1$ en $D_2 = O_2 - E_2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $O_1 = 14$, $O_2 = 12$, $E_1 = 8$ en $E_2 = 16$. Bereken wat de twee categorieën samen bijdragen aan $X^2$ als je ze apart houdt, en daarna de bijdrage van de samengenomen categorie. Rond af op twee decimalen.
+      antwoord: |-
+        $\frac{36}{8} + \frac{16}{16} = 5{,}5$ en $\frac{(26 - 24)^2}{24} \approx 0{,}17$
+      nakijken: {getallen: [5.5, 0.17], tol: 0.01}
+      fouten:
+        - antwoord: [5.5, 5.5]
+          uitleg: |-
+            De bijdragen tel je niet op. Tel eerst de aantallen op, en bereken dan één bijdrage.
+    - opgave: |-
+        Toon aan dat $\dfrac{D_1^2}{E_1} + \dfrac{D_2^2}{E_2} - \dfrac{(D_1 + D_2)^2}{E_1 + E_2} = \dfrac{(D_1 E_2 - D_2 E_1)^2}{E_1 E_2 (E_1 + E_2)}$.
+      antwoord: |-
+        op dezelfde noemer is de teller $(D_1^2 E_2 + D_2^2 E_1)(E_1 + E_2) - (D_1 + D_2)^2 E_1 E_2 = D_1^2 E_2^2 + D_2^2 E_1^2 - 2 D_1 D_2 E_1 E_2 = (D_1 E_2 - D_2 E_1)^2$
+    - opgave: |-
+        Door samennemen wordt $X^2$ dus nooit groter. Wanneer blijft $X^2$ precies gelijk?
+      antwoord: |-
+        (C): $D_1 E_2 = D_2 E_1$, dus $\frac{O_1}{E_1} - 1 = \frac{O_2}{E_2} - 1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              als $E_1 = E_2$
+            - |-
+              als $D_1 = -D_2$
+            - |-
+              als $\frac{O_1}{E_1} = \frac{O_2}{E_2}$
+            - |-
+              als $O_1 = O_2$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dan is de samengenomen bijdrage 0, en gaat er net het meeste verloren (tenzij $D_1 = D_2 = 0$).
+        - antwoord: 0
+          uitleg: |-
+            Dan staat er in de teller $(D_1 - D_2)^2 E_1^2$. Dat is alleen 0 als ook $D_1 = D_2$.
+    - opgave: |-
+        Waar of niet waar? Door samennemen wordt de p-waarde nooit kleiner. Verklaar.
+      antwoord: |-
+        niet waar: ook $\vg$ daalt met 1; blijft $X^2$ gelijk (en niet 0), dan wordt de p-waarde kleiner, want $P(\chi^2_{\vg - 1} \geqslant X^2) < P(\chi^2_\vg \geqslant X^2)$
+      nakijken: {waar: false}
 
 - id: b4-denk-1
   soort: bundel
@@ -1321,6 +2695,86 @@
         Een leerling gooit 6 keer en krijgt zes zessen: $X^2 = 30$, een heel kleine p-waarde. Mag hij zo besluiten dat de dobbelsteen vals is?
       antwoord: |-
         niet met deze toets: alle $E_i = 1 < 5$. Wel is $P(\text{zes zessen}) = \bigl(\frac16\bigr)^6 \approx 0{,}00002$ bij een zuivere dobbelsteen: heel verdacht
+
+- id: b4-denk-5
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Bewijzen en denkopgaven
+  tags: [aanpassingstoets, chi-kwadraatverdeling, vrijheidsgraden, denkopgave, context]
+  figuur:
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.15}\begin{tabular}[t]{|l|c|c|c|}\hline
+      kleur & klas A & klas B & samen \\\hline
+      rood & 29 & 12 & 41 \\\hline
+      geel & 13 & 28 & 41 \\\hline
+      groen & 17 & 23 & 40 \\\hline
+      blauw & 21 & 17 & 38 \\\hline
+      totaal & 80 & 80 & 160 \\\hline
+      \end{tabular}}
+  opgave: |-
+    Twee klassen maken elk een draaitol met vier even grote gekleurde vakken, en laten hem 80 keer draaien. $H_0$: beide tollen zijn zuiver.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $X^2$ voor klas A, en dan voor klas B. Verwerpt een van de klassen de zuiverheid van haar tol bij $\alpha = 0{,}05$?
+      antwoord: |-
+        $7$ en $7{,}3$; nee, allebei kleiner dan de kritieke waarde $7{,}81$ bij $\vg = 3$ (p-waarde $\approx 0{,}072$ en $\approx 0{,}063$)
+      nakijken: {getallen: [7, 7.3], tol: 0.01}
+    - opgave: |-
+        De leerkracht telt de twee waarden van $X^2$ op. Hoeveel vrijheidsgraden heeft die som onder $H_0$? Verklaar met de definitie van de chi-kwadraatverdeling.
+      antwoord: |-
+        $3 + 3 = 6$: elke $X^2$ gedraagt zich als een som van 3 kwadraten van onafhankelijke standaardnormale variabelen, en de twee klassen draaien onafhankelijk
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Elke klas brengt haar eigen 3 vrije afwijkingen mee.
+        - antwoord: 7
+          uitleg: |-
+            Er zijn 8 aantallen, maar in elke klas ligt het totaal vast: $8 - 2 = 6$.
+    - opgave: |-
+        Bereken de p-waarde bij die som, op drie decimalen, en besluit bij $\alpha = 0{,}05$.
+      antwoord: |-
+        $P(\chi^2_6 \geqslant 14{,}3) \approx 0{,}026$: $H_0$ verwerpen; minstens één van de tollen is waarschijnlijk niet zuiver
+      nakijken: {getal: 0.026, tol: 0.001}
+      fouten:
+        - antwoord: 0.003
+          uitleg: |-
+            Je rekende met 3 vrijheidsgraden. Bij de som horen er $3 + 3$.
+        - antwoord: 0.974
+          uitleg: |-
+            Dat is de linkerstaart.
+    - opgave: |-
+        Een leerling neemt de kolom \textit{samen} en toetst die met $E = 40$. Welke $X^2$ vindt hij?
+      antwoord: |-
+        $\frac{1 + 1 + 0 + 4}{40} = 0{,}15$
+      nakijken: {getal: 0.15, tol: 0.005}
+      fouten:
+        - antwoord: 14.3
+          uitleg: |-
+            Dat is de som van de twee waarden van $X^2$. Hier tel je eerst de aantallen op.
+    - opgave: |-
+        Waarom vindt die leerling niets verdachts?
+      antwoord: |-
+        (A): rood is bij A te vaak en bij B te weinig gevallen, bij geel is het omgekeerd
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              De tollen wijken in tegengestelde richting af, en in de som heffen die afwijkingen elkaar op.
+            - |-
+              Met meer waarnemingen wordt $X^2$ altijd kleiner.
+            - |-
+              Hij mocht de kolom niet toetsen, want $E$ is te klein.
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Bij dezelfde verhoudingen wordt $X^2$ net groter met meer waarnemingen.
+        - antwoord: 2
+          uitleg: |-
+            Elke $E$ is 40, ruim boven 5.
 
 - id: b4-denk-4
   soort: bundel
