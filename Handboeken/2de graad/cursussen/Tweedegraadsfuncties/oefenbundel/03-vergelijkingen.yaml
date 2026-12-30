@@ -149,6 +149,50 @@
       antwoord: |-
         $(-4)^2 = 16$, niet $-16$: $V = \emptyset$
 
+- id: b3-stap
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Fouten zoeken
+  sectie: 3
+  tags: [discriminant, vergelijking, fout zoeken]
+  opgave: |-
+    In elke uitwerking is precies één stap fout; de stappen erna rekenen met die fout verder. Zoek die stap, en geef de juiste oplossingen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $2x^2 + 7x - 4 = 0$
+        \par stap 1: $D = 49 + 32 = 81$ \qquad stap 2: $x = \tfrac{7 \pm 9}{4}$ \qquad stap 3: $V = \bigl\{-\tfrac12, 4\bigr\}$
+      antwoord: |-
+        stap 2: in de formule staat $-b = -7$, dus $V = \bigl\{-4, \tfrac12\bigr\}$
+      nakijken: {getallen: [-4, 0.5], volgorde: vrij}
+      fouten:
+        - antwoord: [-0.5, 4]
+          uitleg: |-
+            Kijk naar het teken van $b$: in de formule staat $-b$, en hier is dat $-7$.
+    - opgave: |-
+        $x^2 - 8x + 7 = 0$
+        \par stap 1: $D = 64 - 28 = 36$ \qquad stap 2: $x = 8 \pm \tfrac62$ \qquad stap 3: $V = \{5, 11\}$
+      antwoord: |-
+        stap 2: je deelt de hele teller door $2a$, dus $x = \tfrac{8 \pm 6}{2}$ en $V = \{1, 7\}$
+      nakijken: {getallen: [1, 7], volgorde: vrij}
+      fouten:
+        - antwoord: [5, 11]
+          uitleg: |-
+            Deel ook $-b = 8$ door $2a$, niet alleen $\sqrt D$.
+    - opgave: |-
+        $3x^2 - 2x = 1$
+        \par stap 1: $a = 3$, $b = -2$ en $c = 1$ \qquad stap 2: $D = 4 - 12 = -8$ \qquad stap 3: $V = \emptyset$
+      antwoord: |-
+        stap 1: herleid eerst op nul, dan is $c = -1$ en $D = 16$, dus $V = \bigl\{-\tfrac13, 1\bigr\}$
+      nakijken: {getallen: [-0.3333333, 1], volgorde: vrij, tol: 0.000001}
+    - opgave: |-
+        $x^2 - 3x - 18 = 0$
+        \par stap 1: $D = -3^2 + 72 = 63$ \qquad stap 2: $x = \tfrac{3 \pm \sqrt{63}}{2}$
+      antwoord: |-
+        stap 1: $b^2 = (-3)^2 = 9$, dus $D = 81$ en $V = \{-3, 6\}$
+      nakijken: {getallen: [-3, 6], volgorde: vrij}
+
 - id: b3-merkwaardig
   soort: bundel
   niveau: 1
@@ -261,6 +305,43 @@
         $V = \{3\}$
       nakijken: {getal: 3}
 
+- id: b3-zelfde
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Eerst herleiden op nul
+  sectie: 2
+  tags: [vergelijking, product-nulregel]
+  opgave: |-
+    Heeft de vergelijking precies dezelfde oplossingen als $x^2 - 5x - 24 = 0$? Beslis zonder een vergelijking op te lossen, en verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $0,1x^2 - 0,5x - 2,4 = 0$
+      antwoord: |-
+        ja: beide leden zijn door $10$ gedeeld
+      nakijken: {waar: true}
+    - opgave: |-
+        $x(x - 5) = 24$
+      antwoord: |-
+        ja: werk uit en trek $24$ af
+      nakijken: {waar: true}
+    - opgave: |-
+        $x^2 + 5x - 24 = 0$
+      antwoord: |-
+        nee: alleen de term in $x$ is van teken veranderd (dat geeft de tegengestelde oplossingen)
+      nakijken: {waar: false}
+    - opgave: |-
+        $x(x^2 - 5x - 24) = 0$
+      antwoord: |-
+        nee: ook $0$ is een oplossing, want de factor $x$ kan nul zijn
+      nakijken: {waar: false}
+    - opgave: |-
+        $(x^2 - 5x - 24)^2 = 0$
+      antwoord: |-
+        ja: een kwadraat is alleen nul als het getal zelf nul is
+      nakijken: {waar: true}
+
 - id: b3-D
   soort: bundel
   niveau: 1
@@ -298,6 +379,117 @@
       antwoord: |-
         $D = 9$: 2 oplossingen
       nakijken: {getallen: [9, 2]}
+
+- id: b3-schets
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De discriminant
+  sectie: 3
+  tags: [discriminant, aantal oplossingen, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.3cm,y=0.24cm]
+        \roosterleeg{-3}{1}{4}{-4}{1}{4}
+        \parabool{-0.6}{1}{2.4}{-2.2}{4.2}
+        \node[accent,font=\small] at (-2.2,2.6) {$f$};
+        \begin{scope}[shift={(11,0)}]
+          \roosterleeg{-3}{1}{4}{-4}{1}{4}
+          \parabool{0.6}{1.5}{0}{-1.08}{4.08}
+          \node[accent,font=\small] at (-2.2,2.6) {$g$};
+        \end{scope}
+        \begin{scope}[shift={(0,-12.5)}]
+          \roosterleeg{-3}{1}{4}{-4}{1}{4}
+          \parabool{-0.4}{-0.5}{-1}{-3.24}{2.24}
+          \node[accent,font=\small] at (-2.2,2.6) {$h$};
+        \end{scope}
+        \begin{scope}[shift={(11,-12.5)}]
+          \roosterleeg{-3}{1}{4}{-4}{1}{4}
+          \parabool{0.5}{2}{1.2}{-0.37}{4.37}
+          \node[accent,font=\small] at (-2.2,2.6) {$k$};
+        \end{scope}
+      \end{tikzpicture}
+  opgave: |-
+    De schetsen tonen de grafieken van vier functies van de vorm $ax^2 + bx + c$. Wat weet je over $a$ en over de discriminant $D$?
+  lijst: reeks
+  kolommen: 4
+  delen:
+    - opgave: |-
+        $f$
+      antwoord: |-
+        $a < 0$, $D > 0$ (twee snijpunten met de $x$-as)
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $a > 0$, $D > 0$
+            - |-
+              $a > 0$, $D = 0$
+            - |-
+              $a > 0$, $D < 0$
+            - |-
+              $a < 0$, $D > 0$
+            - |-
+              $a < 0$, $D < 0$
+    - opgave: |-
+        $g$
+      antwoord: |-
+        $a > 0$, $D = 0$ (de top ligt op de $x$-as)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $a > 0$, $D > 0$
+            - |-
+              $a > 0$, $D = 0$
+            - |-
+              $a > 0$, $D < 0$
+            - |-
+              $a < 0$, $D > 0$
+            - |-
+              $a < 0$, $D < 0$
+    - opgave: |-
+        $h$
+      antwoord: |-
+        $a < 0$, $D < 0$ (geen snijpunt)
+      nakijken:
+        keuze:
+          juist: 4
+          opties:
+            - |-
+              $a > 0$, $D > 0$
+            - |-
+              $a > 0$, $D = 0$
+            - |-
+              $a > 0$, $D < 0$
+            - |-
+              $a < 0$, $D > 0$
+            - |-
+              $a < 0$, $D < 0$
+    - opgave: |-
+        $k$
+      antwoord: |-
+        $a > 0$, $D < 0$ (geen snijpunt)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $a > 0$, $D > 0$
+            - |-
+              $a > 0$, $D = 0$
+            - |-
+              $a > 0$, $D < 0$
+            - |-
+              $a < 0$, $D > 0$
+            - |-
+              $a < 0$, $D < 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De parabool ligt boven de $x$-as, maar $D$ zegt iets over het aantal snijpunten: hier zijn er geen.
 
 - id: b3-formule1
   soort: bundel
@@ -414,6 +606,157 @@
         $V = \{-8, 2\}$
       nakijken: {getallen: [-8, 2], volgorde: vrij}
 
+- id: b3-methode
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Kies de methode
+  sectie: 3
+  tags: [methode kiezen, vergelijking]
+  opgave: |-
+    Welke methode is hier de snelste? Je hoeft de vergelijking niet op te lossen.
+  lijst: reeks
+  kolommen: 3
+  delen:
+    - opgave: |-
+        $7x^2 - 2x = 0$
+      antwoord: |-
+        $x$ buiten haakjes brengen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              herleiden tot $x^2 = k$
+            - |-
+              $x$ buiten haakjes brengen
+            - |-
+              meteen de product-nulregel
+            - |-
+              de discriminant
+    - opgave: |-
+        $(3x - 1)(x + 8) = 0$
+      antwoord: |-
+        meteen de product-nulregel
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              herleiden tot $x^2 = k$
+            - |-
+              $x$ buiten haakjes brengen
+            - |-
+              meteen de product-nulregel
+            - |-
+              de discriminant
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat kan, maar dan werk je eerst de haakjes uit. Het product staat er al, met $0$ in het rechterlid.
+    - opgave: |-
+        $5 - 4x^2 = 0$
+      antwoord: |-
+        herleiden tot $x^2 = k$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              herleiden tot $x^2 = k$
+            - |-
+              $x$ buiten haakjes brengen
+            - |-
+              meteen de product-nulregel
+            - |-
+              de discriminant
+    - opgave: |-
+        $3x^2 - 5x - 1 = 0$
+      antwoord: |-
+        de discriminant
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              herleiden tot $x^2 = k$
+            - |-
+              $x$ buiten haakjes brengen
+            - |-
+              meteen de product-nulregel
+            - |-
+              de discriminant
+    - opgave: |-
+        $(x - 4)(x + 1) = 2$
+      antwoord: |-
+        de discriminant: het rechterlid is niet $0$, dus eerst herleiden tot $x^2 - 3x - 6 = 0$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              herleiden tot $x^2 = k$
+            - |-
+              $x$ buiten haakjes brengen
+            - |-
+              meteen de product-nulregel
+            - |-
+              de discriminant
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De product-nulregel werkt alleen met $0$ in het rechterlid.
+    - opgave: |-
+        $9x = 4x^2$
+      antwoord: |-
+        $x$ buiten haakjes brengen: $4x^2 - 9x = 0$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              herleiden tot $x^2 = k$
+            - |-
+              $x$ buiten haakjes brengen
+            - |-
+              meteen de product-nulregel
+            - |-
+              de discriminant
+
+- id: b3-tweemanieren
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kies de methode
+  sectie: 2
+  tags: [methode kiezen, vergelijking, uitwerken]
+  opgave: |-
+    Los $(3x - 6)^2 = 81$ op twee manieren op.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Eerste manier: welke twee getallen kan $3x - 6$ zijn? Los daarmee de vergelijking op.
+      antwoord: |-
+        $3x - 6 = 9$ of $3x - 6 = -9$, dus $V = \{-1, 5\}$
+      nakijken: {getallen: [-1, 5], volgorde: vrij}
+      fouten:
+        - antwoord: [9, -9]
+          uitleg: |-
+            Dat zijn de waarden van $3x - 6$. Zoek nog de $x$ die erbij hoort.
+    - opgave: |-
+        Tweede manier: werk uit, herleid op nul en deel door $9$. Je krijgt $x^2 + bx + c = 0$. Geef $b$ en $c$, in die volgorde.
+      antwoord: |-
+        $b = -4$ en $c = -5$: $9x^2 - 36x - 45 = 0$
+      nakijken: {getallen: [-4, -5]}
+    - opgave: |-
+        Los die vergelijking op. Vind je hetzelfde?
+      antwoord: |-
+        ja: $(x + 1)(x - 5) = 0$
+    - opgave: |-
+        Waarom lukt de eerste manier niet bij $(x - 4)^2 = 3x$?
+      antwoord: |-
+        in het rechterlid staat geen getal maar $3x$: je weet niet van welk getal je de wortel neemt; werk uit tot $x^2 - 11x + 16 = 0$
+
 - id: b3-gegeven
   soort: bundel
   niveau: 2
@@ -435,6 +778,59 @@
       antwoord: |-
         $c = 4$; de andere oplossing is $-1$
       nakijken: {getallen: [4, -1]}
+
+- id: b3-ontbreekt
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Een oplossing is gegeven
+  sectie: 2
+  tags: [vergelijking, product-nulregel, parameter]
+  opgave: |-
+    Welk getal hoort op de plaats van $\square$?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $(x - 4)(x + \square) = 0$ heeft de oplossingen $4$ en $-7$.
+      antwoord: |-
+        $7$
+      nakijken: {getal: 7}
+      fouten:
+        - antwoord: -7
+          uitleg: |-
+            Vul $x = -7$ in: de factor $x + \square$ moet dan nul zijn.
+    - opgave: |-
+        $\square\, x^2 - 12 = 0$ heeft de oplossingen $2$ en $-2$.
+      antwoord: |-
+        $3$
+      nakijken: {getal: 3}
+    - opgave: |-
+        $5x^2 + \square\, x = 0$ heeft de oplossingen $0$ en $3$.
+      antwoord: |-
+        $-15$, want $5x(x - 3) = 5x^2 - 15x$
+      nakijken: {getal: -15}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            Dan is $5x(x + 3) = 0$, met de oplossingen $0$ en $-3$.
+    - opgave: |-
+        $x^2 + \square\, x + 12 = 0$ heeft de oplossingen $2$ en $6$.
+      antwoord: |-
+        $-8$, want $(x - 2)(x - 6) = x^2 - 8x + 12$
+      nakijken: {getal: -8}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dan is $(x + 2)(x + 6) = 0$, met de oplossingen $-2$ en $-6$.
+    - opgave: |-
+        $2x^2 - 10x + \square = 0$ heeft de oplossingen $1$ en $4$.
+      antwoord: |-
+        $8$, want $2(x - 1)(x - 4) = 2x^2 - 10x + 8$
+      nakijken: {getal: 8}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Het getal voor $x^2$ is $2$: werk $2(x - 1)(x - 4)$ uit, of vul $x = 1$ in.
 
 - id: b3-waar
   soort: bundel
@@ -472,6 +868,74 @@
       antwoord: |-
         waar: de tweede is de eerste maal $-2$
       nakijken: {waar: true}
+
+- id: b3-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  sectie: 3
+  tags: [aantal oplossingen, vergelijking]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar? Neem telkens $a \neq 0$, en verklaar kort.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De vergelijking $ax^2 + bx = 0$ heeft de oplossing $0$.
+      antwoord: |-
+        altijd: $a \cdot 0^2 + b \cdot 0 = 0$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        De vergelijking $ax^2 + c = 0$, met $a$ en $c$ allebei positief, heeft een oplossing.
+      antwoord: |-
+        nooit: $ax^2 + c$ is minstens $c$, en dat is positief
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Heeft $ax^2 + bx + c = 0$ twee oplossingen, dan heeft $ax^2 + bx + c = 1$ er ook twee.
+      antwoord: |-
+        soms: wel bij $x^2 - 4$, niet bij $-x^2 + 0,5$ (het maximum is maar $0,5$)
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+    - opgave: |-
+        Zijn $a$, $b$ en $c$ alle drie positief, dan heeft $ax^2 + bx + c = 0$ een positieve oplossing.
+      antwoord: |-
+        nooit: voor $x > 0$ is elke term positief, dus de som is niet nul
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
 
 - id: b3-ontbind
   pakketten: [4, 5]
@@ -644,6 +1108,86 @@
       antwoord: |-
         $V = \emptyset$
 
+- id: b3-tabel
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Grafisch oplossen
+  sectie: 4
+  tags: [tabel, vergelijking, symmetrie]
+  figuur:
+    code: |-
+      \waardetabel{8}{{-2} & {-1} & 0 & 1 & 2 & 3 & 4 & 5}{5 & {-1} & {-5} & {-7} & {-7} & {-5} & {-1} & 5}
+  opgave: |-
+    De tabel hoort bij een tweedegraadsfunctie $f$. Je kent het voorschrift niet.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Los op: $f(x) = 5$.
+      antwoord: |-
+        $V = \{-2, 5\}$
+      nakijken: {getallen: [-2, 5], volgorde: vrij}
+    - opgave: |-
+        Los op: $f(x) = -5$.
+      antwoord: |-
+        $V = \{0, 3\}$
+      nakijken: {getallen: [0, 3], volgorde: vrij}
+    - opgave: |-
+        De vergelijking $f(x) = 0$ heeft één positieve oplossing. Tussen welke twee opeenvolgende gehele getallen ligt die?
+      antwoord: |-
+        tussen $4$ en $5$ (daar gaat $f(x)$ van negatief naar positief)
+      nakijken: {getallen: [4, 5]}
+    - opgave: |-
+        De vergelijking $f(x) = -7,25$ heeft precies één oplossing. Welke?
+      antwoord: |-
+        $1,5$ (de top ligt midden tussen twee punten op dezelfde hoogte)
+      nakijken: {getal: 1.5}
+
+- id: b3-welkerechte
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Grafisch oplossen
+  sectie: 4
+  tags: [grafisch oplossen, grafiek, symmetrie, aantal oplossingen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.45cm,y=0.42cm]
+        \roosterleeg{-3}{1}{7}{-5}{1}{5}
+        \xgetallen{-3,-2,1,2,3,4,6,7}\ygetallen{3,4,-1,-2,-3,-4}
+        \node[above,inner sep=1.5pt,font=\scriptsize] at (-1.25,0) {$-1$};
+        \node[above,inner sep=1.5pt,font=\scriptsize] at (5.2,0) {$5$};
+        \parabool{-0.5}{2}{4}{-2.2}{6.2}
+        \node[accent,font=\small] at (4.6,2.7) {$f$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont de grafiek van $f(x) = -0,5x^2 + 2x + 2$. Gebruik de grafiek, en reken zo weinig mogelijk.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor welke $k$ heeft $f(x) = k$ precies één oplossing?
+      antwoord: |-
+        $k = 4$ (de rechte $y = 4$ raakt de parabool in de top)
+      nakijken: {getal: 4}
+    - opgave: |-
+        Voor een bepaalde $k$ is $-1$ een oplossing van $f(x) = k$. Wat is de andere oplossing?
+      antwoord: |-
+        $5$: de oplossingen liggen symmetrisch om de as $x = 2$
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            De symmetrieas is hier niet de $y$-as, maar $x = 2$.
+    - opgave: |-
+        Met welke rechte $y = k$ los je $-0,5x^2 + 2x + 6 = 0$ op deze figuur op? Geef $k$ en daarna de twee oplossingen, de kleinste eerst.
+      antwoord: |-
+        $k = -4$, en de oplossingen zijn $-2$ en $6$: trek $4$ af van beide leden, dan staat links $f(x)$
+      nakijken: {getallen: [-4, -2, 6]}
+      fouten:
+        - antwoord: [4, 2, 2]
+          uitleg: |-
+            $-0,5x^2 + 2x + 6$ is $f(x) + 4$. Uit $f(x) + 4 = 0$ volgt $f(x) = -4$.
+
 - id: b3-snijpunt
   soort: bundel
   niveau: 2
@@ -698,6 +1242,69 @@
     $7$ of $-12$
   nakijken: {getallen: [-12, 7], volgorde: vrij}
 
+- id: b3-tekst
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vraagstukken
+  sectie: 5
+  tags: [context, vraagstuk, vergelijking]
+  opgave: |-
+    Welke vergelijking past bij de tekst?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Van een vierkante lap stof met zijde $x$ dm knip je langs één kant een strook van $2$ dm breed af. Er blijft $63$ dm$^2$ over.
+      antwoord: |-
+        $x(x - 2) = 63$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $x^2 - 2 = 63$
+            - |-
+              $x(x - 2) = 63$
+            - |-
+              $(x - 2)^2 = 63$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Je knipt maar langs één kant: alleen die afmeting wordt $2$ dm kleiner.
+    - opgave: |-
+        Een plank van $13$ dm lang steunt schuin tegen de rand van een podium van $x$ dm hoog. Op de vloer ligt het begin van de plank $x + 7$ dm van het podium.
+      antwoord: |-
+        $x^2 + (x + 7)^2 = 169$ (de stelling van Pythagoras)
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $x + (x + 7) = 13$
+            - |-
+              $x(x + 7) = 169$
+            - |-
+              $x^2 + (x + 7)^2 = 169$
+    - opgave: |-
+        Bij een prijs van $6$ euro verkoopt een koor $40$ kaarten. Voor elke euro die een kaart duurder wordt, verkoopt het er $4$ minder. Het koor verhoogt de prijs met $x$ euro en ontvangt $256$ euro.
+      antwoord: |-
+        $(6 + x)(40 - 4x) = 256$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $(6 + x)(40 - 4x) = 256$
+            - |-
+              $(6 + x)(40 - x) = 256$
+            - |-
+              $6x(40 - 4x) = 256$
+    - opgave: |-
+        Hoe lang was de zijde van de lap stof in de eerste tekst?
+      antwoord: |-
+        $9$ dm: $x^2 - 2x - 63 = 0$ geeft $x = 9$ of $x = -7$, en een lengte is positief
+      nakijken: {getal: 9, eenheid: dm}
+
 - id: b3-kurk
   soort: bundel
   niveau: 2
@@ -745,6 +1352,103 @@
   antwoord: |-
     $40$ cm: $(x + 10)^2 = 2500$, dus $x + 10 = 50$
   nakijken: {getal: 40, eenheid: cm}
+
+- id: b3-patroon
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vraagstukken
+  sectie: 5
+  tags: [vraagstuk, vergelijking, voorschrift opstellen]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=0.36cm,y=0.36cm]
+        \foreach \n/\s in {1/0,2/4,3/9}{
+          \foreach \i in {0,...,\n}{\foreach \j in {1,...,\n}{\fill[accent] (\s+\i,\j) circle (2.6pt);}}
+          \fill[inkt] (\s,\n+1) circle (2.6pt);
+          \fill[inkt] (\s+\n,\n+1) circle (2.6pt);
+          \node[font=\scriptsize] at (\s+.5*\n,-.1) {figuur \n};
+        }
+      \end{tikzpicture}
+  opgave: |-
+    Het patroon gaat zo verder: figuur $n$ heeft $n$ volle rijen, en daarboven nog twee stippen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel stippen heeft figuur $4$?
+      antwoord: |-
+        $22$
+      nakijken: {getal: 22}
+    - opgave: |-
+        Hoeveel stippen heeft figuur $n$?
+      antwoord: |-
+        $n^2 + n + 2$: $n$ rijen van $n + 1$ stippen, en nog $2$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $4n$
+            - |-
+              $n^2 + 3$
+            - |-
+              $n^2 + n + 2$
+            - |-
+              $2n^2 + 2$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt voor figuur $1$ en $2$, maar figuur $3$ heeft $14$ stippen.
+    - opgave: |-
+        Welke figuur heeft $92$ stippen?
+      antwoord: |-
+        figuur $9$: $n^2 + n - 90 = 0$ geeft $n = 9$ of $n = -10$
+      nakijken: {getal: 9}
+    - opgave: |-
+        Heeft een van de figuren precies $60$ stippen?
+      antwoord: |-
+        nee: $n^2 + n - 58 = 0$ heeft $D = 233$ en geen gehele oplossing (figuur $7$ heeft $58$ stippen, figuur $8$ al $74$)
+      nakijken: {waar: false}
+
+- id: b3-boot
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vraagstukken
+  sectie: 5
+  tags: [context, vraagstuk, vergelijking, symmetrie]
+  opgave: |-
+    Een boot voor rondvaarten heeft $35$ plaatsen. Hoe groter een groep, hoe goedkoper: in een groep van $x$ personen betaalt elke persoon $30 - 0,5x$ euro.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel betaalt een groep van $10$ personen samen?
+      antwoord: |-
+        $250$ euro: $10 \cdot 25$
+      nakijken: {getal: 250, eenheid: euro}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Dat is de prijs per persoon.
+    - opgave: |-
+        Een groep betaalt samen $400$ euro. Hoeveel personen zijn er?
+      antwoord: |-
+        $20$: $x(30 - 0,5x) = 400$ geeft $x = 20$ of $x = 40$, en $40$ personen kunnen niet op de boot
+      nakijken: {getal: 20}
+      fouten:
+        - antwoord: 40
+          uitleg: |-
+            Dat is een oplossing van de vergelijking, maar de boot heeft maar $35$ plaatsen.
+    - opgave: |-
+        Kan een groep samen $500$ euro betalen?
+      antwoord: |-
+        nee: $x^2 - 60x + 1000 = 0$ heeft $D = -400 < 0$
+      nakijken: {waar: false}
+    - opgave: |-
+        Een groep van $35$ personen betaalt samen evenveel als een kleinere groep. Hoe groot is die groep? Gebruik de symmetrie.
+      antwoord: |-
+        $25$ personen: de nulwaarden zijn $0$ en $60$, dus de symmetrieas is $x = 30$
+      nakijken: {getal: 25}
 
 - id: b3-topnul
   soort: bundel
@@ -795,6 +1499,108 @@
       antwoord: |-
         $4$ m (bij $x = 4$, midden tussen de nulwaarden)
       nakijken: {getal: 4, eenheid: m}
+
+- id: b3-kalender
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 5
+  tags: [denkopgave, context, vraagstuk]
+  opgave: |-
+    Op een maandkalender staan de weken onder elkaar: recht onder een datum staat de datum van een week later.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Twee data staan recht onder elkaar en hebben als product $198$. Welke data? Geef de vroegste eerst.
+      antwoord: |-
+        $11$ en $18$: $x(x + 7) = 198$ geeft $x = 11$ of $x = -18$
+      nakijken: {getallen: [11, 18]}
+    - opgave: |-
+        Kan het product van twee data recht onder elkaar $100$ zijn?
+      antwoord: |-
+        nee: $x^2 + 7x - 100 = 0$ heeft $D = 449$ en geen gehele oplossing ($7 \cdot 14 = 98$ en $8 \cdot 15 = 120$)
+      nakijken: {waar: false}
+    - opgave: |-
+        In een blok van $3$ op $3$ data is het product van de data linksboven en rechtsonder $192$. Welke datum staat in het midden? Kies je onbekende slim.
+      antwoord: |-
+        $16$: noem de middelste datum $x$, dan is $(x - 8)(x + 8) = 192$, dus $x^2 = 256$
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dat is de datum linksboven.
+
+- id: b3-anderefunctie
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [denkopgave, nulwaarden, transformatie, symmetrie]
+  opgave: |-
+    Een tweedegraadsfunctie $f$ heeft de nulwaarden $2$ en $6$. Meer weet je niet over $f$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Los op: $f(x - 3) = 0$.
+      antwoord: |-
+        $V = \{5, 9\}$, want $x - 3$ moet $2$ of $6$ zijn
+      nakijken: {getallen: [5, 9], volgorde: vrij}
+      fouten:
+        - antwoord: [-1, 3]
+          uitleg: |-
+            Controleer met $x = 3$: dan staat er $f(0)$, en $0$ is geen nulwaarde.
+    - opgave: |-
+        Los op: $f(2x) = 0$.
+      antwoord: |-
+        $V = \{1, 3\}$, want $2x$ moet $2$ of $6$ zijn
+      nakijken: {getallen: [1, 3], volgorde: vrij}
+      fouten:
+        - antwoord: [4, 12]
+          uitleg: |-
+            Controleer met $x = 4$: dan staat er $f(8)$, en $8$ is geen nulwaarde.
+    - opgave: |-
+        Los op: $f(-x) = 0$.
+      antwoord: |-
+        $V = \{-6, -2\}$, want $-x$ moet $2$ of $6$ zijn
+      nakijken: {getallen: [-6, -2], volgorde: vrij}
+    - opgave: |-
+        Je krijgt nog een gegeven: $1$ is een oplossing van $f(x) = 5$. Wat is de andere oplossing?
+      antwoord: |-
+        $7$: de symmetrieas is $x = 4$, midden tussen de nulwaarden
+      nakijken: {getal: 7}
+
+- id: b3-geheel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkopgave, ontbinden, vergelijking]
+  opgave: |-
+    Denk aan de som-productmethode. De getallen $b$ en $c$ zijn hier altijd geheel.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Voor hoeveel waarden van $b$ heeft $x^2 + bx + 12 = 0$ twee gehele oplossingen?
+      antwoord: |-
+        $6$: $12$ is $1 \cdot 12$, $2 \cdot 6$ of $3 \cdot 4$, en ook met twee negatieve getallen, dus $b$ is $\pm 13$, $\pm 8$ of $\pm 7$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Denk ook aan twee negatieve getallen, zoals $-3$ en $-4$.
+    - opgave: |-
+        Voor welke positieve $c$ heeft $x^2 + 5x + c = 0$ gehele oplossingen? Geef ze allemaal.
+      antwoord: |-
+        $4$ en $6$: twee positieve gehele getallen met som $5$ zijn $1$ en $4$, of $2$ en $3$
+      nakijken: {getallen: [4, 6], volgorde: vrij}
+    - opgave: |-
+        Kan $x^2 + bx + 1 = 0$ twee verschillende gehele oplossingen hebben?
+      antwoord: |-
+        nee: alleen $1 \cdot 1$ en $(-1) \cdot (-1)$ geven $1$, en dan zijn de twee gelijk
+      nakijken: {waar: false}
 
 - id: b3-denk
   soort: bundel
