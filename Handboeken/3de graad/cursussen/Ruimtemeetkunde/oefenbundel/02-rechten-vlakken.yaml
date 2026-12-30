@@ -86,6 +86,101 @@
         niet waar: geen enkele $r$ geeft alle drie de coördinaten
       nakijken: {waar: false}
 
+- id: b2-lijnstuk
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Punten van een rechte
+  sectie: 1
+  tags: [parametervergelijking, inzicht]
+  figuur:
+    opties: |-
+      5.6cm
+    code: |-
+      \begin{tikzpicture}[x=.62cm,y=.21cm,font=\scriptsize]
+        \draw[accent,thick] (-2.8,-2.8) -- (5.8,5.8);
+        \foreach \i/\n in {-2/H,-1/K,1/L,2/M,4/T,5/U} {\fill (\i,\i) circle (.05cm); \node[above left,inner sep=2pt] at (\i,\i) {$\n$};}
+        \foreach \i/\n in {0/A,3/B} {\fill[accent] (\i,\i) circle (.075cm); \node[above left,inner sep=2pt] at (\i,\i) {$\n$};}
+      \end{tikzpicture}
+  opgave: |-
+    De punten in de figuur liggen op de rechte $AB$, telkens even ver van elkaar. We beschrijven de rechte met \mbox{$P = A + r\,\overrightarrow{AB}$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke waarde van $r$ hoort bij $T$?
+      antwoord: |-
+        $r = \tfrac43$: van $A$ naar $B$ zijn het $3$ stappen, van $A$ naar $T$ zijn het er $4$
+      nakijken: {getal: 1.3333333333, tol: 0.01}
+      fouten:
+        - antwoord: 0.3333333333
+          uitleg: |-
+            Je telt vanaf $B$. De parameter $r$ telt vanaf het steunpunt $A$.
+        - antwoord: 4
+          uitleg: |-
+            Bij $r = 1$ hoort het punt $B$, en dat is al $3$ stappen ver. Eén stap is dus $\tfrac13$.
+    - opgave: |-
+        Welk punt hoort bij $r = -\tfrac13$?
+      antwoord: |-
+        (B) $K$: één stap vanaf $A$, weg van $B$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $H$
+            - |-
+              $K$
+            - |-
+              $L$
+            - |-
+              $M$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $H$ hoort $r = -\tfrac23$: dat zijn twee stappen.
+        - antwoord: 2
+          uitleg: |-
+            Bij $L$ hoort $r = \tfrac13$. Een negatieve $r$ geeft een punt aan de andere kant van $A$.
+        - antwoord: 3
+          uitleg: |-
+            Bij $M$ hoort $r = \tfrac23$. Tel vanaf $A$, en niet vanaf $B$.
+    - opgave: |-
+        Welke waarden van $r$ horen bij het lijnstuk $[LU]$? Geef de kleinste en de grootste.
+      antwoord: |-
+        $\tfrac13 \leqslant r \leqslant \tfrac53$
+      nakijken: {getallen: [0.3333333333, 1.6666666667], tol: 0.01}
+      fouten:
+        - antwoord: [0, 1]
+          uitleg: |-
+            Die waarden horen bij het lijnstuk $[AB]$.
+        - antwoord: [1, 5]
+          uitleg: |-
+            Je telt stappen. Eén stap is $\tfrac13$, want bij $B$ hoort $r = 1$.
+    - opgave: |-
+        Beschrijf dezelfde rechte met $P = B + s\,\overrightarrow{BA}$. Welke waarde van $s$ hoort bij $L$?
+      antwoord: |-
+        $s = \tfrac23$: van $B$ naar $L$ zijn het $2$ stappen van de $3$
+      nakijken: {getal: 0.6666666667, tol: 0.01}
+      fouten:
+        - antwoord: 0.3333333333
+          uitleg: |-
+            Dat is de waarde van $r$, vanaf $A$. Het steunpunt is nu $B$.
+        - antwoord: -0.6666666667
+          uitleg: |-
+            De richtingsvector is nu $\overrightarrow{BA}$: van $B$ naar $L$ ga je vooruit.
+    - opgave: |-
+        Neem $A(2, -1, 5)$ en $U(12, 4, -5)$. Bereken de coördinaten van $B$.
+      antwoord: |-
+        $\overrightarrow{AB} = \tfrac35\,\overrightarrow{AU} = \vcr{6}{3}{-6}$, dus $B(8, 2, -1)$
+      nakijken: {getallen: [8, 2, -1]}
+      fouten:
+        - antwoord: [6, 3, -6]
+          uitleg: |-
+            Dat is de vector $\overrightarrow{AB}$. Tel hem nog op bij $A$.
+        - antwoord: [7, 1.5, 0]
+          uitleg: |-
+            Dat is het midden van $[AU]$. Van $A$ naar $B$ zijn het $3$ van de $5$ stappen.
+
 - id: b2-tweepunten
   soort: bundel
   niveau: 1
@@ -117,6 +212,264 @@
         $A(4, 2, -2)$ en $B(0, 1, 4)$
       antwoord: |-
         bv. $x = 4 - 4r,\ y = 2 - r,\ z = -2 + 6r$
+
+- id: b2-omzetten
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Eén rechte, veel vergelijkingen
+  sectie: 1
+  tags: [parametervergelijking, inzicht]
+  opgave: |-
+    De rechten $l\colon (2, -1, 4) + r\vcr{3}{1}{-2}$ en $m\colon (8, 1, 0) + s\vcr{-6}{-2}{4}$ vallen samen. Elk punt van die rechte krijgt dus een waarde van $r$ en een waarde van $s$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke waarde van $r$ hoort bij het steunpunt van $m$?
+      antwoord: |-
+        $r = 2$, want $2 + 3r = 8$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij $s = 0$ hoort het steunpunt $(8, 1, 0)$ van $m$. Bij $r = 0$ hoort een ander punt: $(2, -1, 4)$.
+    - opgave: |-
+        Welke waarde van $r$ hoort bij het punt met $s = 3$?
+      antwoord: |-
+        $r = -4$: het punt is $(-10, -5, 12)$
+      nakijken: {getal: -4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Hetzelfde punt heeft op $l$ en op $m$ meestal een andere waarde van de parameter. Bereken eerst het punt met $s = 3$.
+        - antwoord: -6
+          uitleg: |-
+            Je houdt rekening met de richtingsvectoren, maar niet met de verschillende steunpunten.
+    - opgave: |-
+        Het verband is $r = as + b$. Bepaal $a$ en $b$.
+      antwoord: |-
+        $2 + 3r = 8 - 6s$ geeft $r = -2s + 2$: $a = -2$ en $b = 2$
+      nakijken: {getallen: [-2, 2]}
+      fouten:
+        - antwoord: [-0.5, 1]
+          uitleg: |-
+            Dat is het omgekeerde verband: $s = -\tfrac12 r + 1$.
+        - antwoord: [2, 2]
+          uitleg: |-
+            Let op het teken: de richtingsvectoren hebben een tegengestelde zin.
+    - opgave: |-
+        Neem het lijnstuk met $0 \leqslant r \leqslant 1$. Geef de kleinste en de grootste waarde van $s$ op dat lijnstuk.
+      antwoord: |-
+        $\tfrac12 \leqslant s \leqslant 1$: bij $r = 0$ hoort $s = 1$, en bij $r = 1$ hoort $s = \tfrac12$
+      nakijken: {getallen: [0.5, 1]}
+      fouten:
+        - antwoord: [0, 1]
+          uitleg: |-
+            Dat zijn de waarden van $r$. Zoek $s$ bij $r = 0$ en bij $r = 1$.
+        - antwoord: [0, 2]
+          uitleg: |-
+            Je vult $0$ en $1$ in voor $s$. Zoek $s$ zodat $r = 0$ en $r = 1$.
+    - opgave: |-
+        Welke vergelijking hoort ook bij deze rechte?
+      antwoord: |-
+        (C): $(5, 0, 2)$ hoort bij $r = 1$, en $\vcr{-3}{-1}{2} = -\vcr{3}{1}{-2}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $(3, 1, -2) + t\vcr{2}{-1}{4}$
+            - |-
+              $(2, -1, 4) + t\vcr{8}{1}{0}$
+            - |-
+              $(5, 0, 2) + t\vcr{-3}{-1}{2}$
+            - |-
+              $(5, 0, 2) + t\vcr{3}{1}{2}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Hier zijn het steunpunt en de richtingsvector verwisseld.
+        - antwoord: 1
+          uitleg: |-
+            $(8, 1, 0)$ is een punt van de rechte, geen richtingsvector.
+        - antwoord: 3
+          uitleg: |-
+            Het punt klopt, maar $\vcr{3}{1}{2}$ is geen veelvoud van $\vcr{3}{1}{-2}$: let op de derde coördinaat.
+
+- id: b2-rooster
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Parametervergelijkingen van een vlak
+  sectie: 2
+  tags: [parametervergelijking, vector, inzicht]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      \begin{tikzpicture}[x={(1cm,.2cm)},y={(.4cm,.8cm)},font=\scriptsize]
+        \fill[accent!8] (-1.4,-1.3) -- (3.4,-1.3) -- (3.4,2.4) -- (-1.4,2.4) -- cycle;
+        \foreach \i in {-1,0,1,2,3} \draw[accent!45] (\i,-1.3) -- (\i,2.4);
+        \foreach \i in {-1,0,1,2} \draw[accent!45] (-1.4,\i) -- (3.4,\i);
+        \draw[->,accent,very thick] (0,0) -- (1,0); \draw[->,accent,very thick] (0,0) -- (0,1);
+        \node[below] at (.55,-.03) {$\vec u$}; \node[left] at (.02,.55) {$\vec v$};
+        \fill (0,0) circle (.06cm) node[below left,inner sep=2pt] {$A$};
+        \fill (2,1) circle (.06cm) node[below right,inner sep=2pt] {$P$};
+        \fill (-1,2) circle (.06cm) node[below right,inner sep=2pt] {$Q$};
+      \end{tikzpicture}
+  opgave: |-
+    De figuur toont een stuk van het vlak $A + r\,\vec u + s\,\vec v$, met een rooster van lijnen evenwijdig met $\vec u$ en $\vec v$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $r$ en $s$ voor het punt $P$.
+      antwoord: |-
+        $r = 2$ en $s = 1$
+      nakijken: {getallen: [2, 1]}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            $r$ hoort bij $\vec u$ en $s$ bij $\vec v$: ga eerst $2$ keer $\vec u$ ver, en dan $1$ keer $\vec v$.
+    - opgave: |-
+        Bepaal $r$ en $s$ voor het punt $Q$.
+      antwoord: |-
+        $r = -1$ en $s = 2$
+      nakijken: {getallen: [-1, 2]}
+      fouten:
+        - antwoord: [1, 2]
+          uitleg: |-
+            Van $A$ naar $Q$ ga je tegen de zin van $\vec u$ in: $r$ is negatief.
+        - antwoord: [2, -1]
+          uitleg: |-
+            $r$ hoort bij $\vec u$ en $s$ bij $\vec v$, niet omgekeerd.
+    - opgave: |-
+        Neem $A(1, 0, 2)$, $\vec u = \vcr{2}{1}{0}$ en $\vec v = \vcr{0}{-1}{3}$. Bereken de coördinaten van $P$.
+      antwoord: |-
+        $(1, 0, 2) + 2\vcr{2}{1}{0} + \vcr{0}{-1}{3} = (5, 1, 5)$
+      nakijken: {getallen: [5, 1, 5]}
+      fouten:
+        - antwoord: [4, 1, 3]
+          uitleg: |-
+            Dat is de vector $\overrightarrow{AP} = 2\vec u + \vec v$. Tel hem nog op bij $A$.
+        - antwoord: [3, -1, 8]
+          uitleg: |-
+            Dat is $A + \vec u + 2\vec v$: $r$ en $s$ zijn verwisseld.
+    - opgave: |-
+        Bepaal $r$ en $s$ voor het midden van $[PQ]$.
+      antwoord: |-
+        $r = \tfrac{2 - 1}{2} = \tfrac12$ en $s = \tfrac{1 + 2}{2} = \tfrac32$
+      nakijken: {getallen: [0.5, 1.5]}
+      fouten:
+        - antwoord: [-1.5, 0.5]
+          uitleg: |-
+            Dat hoort bij de helft van $\overrightarrow{PQ}$, vanuit $A$. Vertrek vanuit $P$, of neem het gemiddelde.
+    - opgave: |-
+        Welke figuur vormen alle punten met $s = 1$?
+      antwoord: |-
+        (B): $A + r\,\vec u + \vec v = (A + \vec v) + r\,\vec u$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de rechte door $A$ met richtingsvector $\vec u$
+            - |-
+              de rechte door $A + \vec v$ met richtingsvector $\vec u$
+            - |-
+              de rechte door $A$ met richtingsvector $\vec v$
+            - |-
+              het hele vlak
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Bij die rechte is $s = 0$.
+        - antwoord: 2
+          uitleg: |-
+            Bij die rechte is $r = 0$, en neemt $s$ alle waarden aan.
+        - antwoord: 3
+          uitleg: |-
+            Er is nog maar één vrije parameter, $r$: dat geeft een rechte.
+
+- id: b2-stapfout
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Parametervergelijkingen van een vlak
+  sectie: 2
+  tags: [parametervergelijking, vergelijking vlak, fout zoeken]
+  figuur:
+    opties: |-
+      6.2cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{@{}l@{\enspace}l@{}}
+        stap 1 & $x + y = 4 + 3s$ \\
+        stap 2 & $y + z = 5 + s$ \\
+        stap 3 & $x + y = 4 + 3(y + z - 5)$ \\
+        stap 4 & $x + y = 3y + 3z - 1$ \\
+        stap 5 & $x - 2y - 3z = -1$
+      \end{tabular}}
+  opgave: |-
+    Mila zoekt een cartesiaanse vergelijking van het vlak \[x = 1 + r + 2s, \quad y = 3 - r + s, \quad z = 2 + r .\] In haar uitwerking staat één fout.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        In welke stap maakt ze de fout?
+      antwoord: |-
+        (D) stap 4: $4 + 3(y + z - 5) = 3y + 3z - 11$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              stap 1
+            - |-
+              stap 2
+            - |-
+              stap 3
+            - |-
+              stap 4
+            - |-
+              stap 5
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Deze stap klopt: $1 + r + 2s + 3 - r + s = 4 + 3s$.
+        - antwoord: 1
+          uitleg: |-
+            Deze stap klopt: $3 - r + s + 2 + r = 5 + s$.
+        - antwoord: 2
+          uitleg: |-
+            Deze stap klopt: uit stap 2 volgt $s = y + z - 5$, en dat vult ze in stap 1 in.
+        - antwoord: 4
+          uitleg: |-
+            Deze stap volgt juist uit stap 4. De fout staat er al vroeger.
+    - opgave: |-
+        De juiste vergelijking is $x - 2y - 3z = d$. Bepaal $d$.
+      antwoord: |-
+        $d = -11$; controle met $r = s = 0$: $1 - 6 - 6 = -11$
+      nakijken: {getal: -11}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            Dat is de uitkomst van Mila. Vul het punt $(1, 3, 2)$ in ter controle.
+        - antwoord: 11
+          uitleg: |-
+            Het teken is fout: $r = s = 0$ geeft $1 - 6 - 6$.
+    - opgave: |-
+        Waar of niet waar: minstens één punt van het vlak voldoet aan de vergelijking van Mila.
+      antwoord: |-
+        niet waar: voor elk punt van het vlak is $x - 2y - 3z = -11$, dus nooit $-1$. Eén punt invullen is al genoeg om de fout te ontdekken.
+      nakijken: {waar: false}
+    - opgave: |-
+        Voor welke $r$ en $s$ krijg je het snijpunt van het vlak met de $x$-as?
+      antwoord: |-
+        $z = 0$ geeft $r = -2$, en $y = 0$ geeft dan $s = -5$: het punt $(-11, 0, 0)$
+      nakijken: {getallen: [-2, -5]}
+      fouten:
+        - antwoord: [-2, -1]
+          uitleg: |-
+            Let op het teken in $y = 3 - r + s$: met $r = -2$ is dat $5 + s$.
 
 - id: b2-d
   soort: bundel
@@ -230,6 +583,71 @@
       antwoord: |-
         $x - 2y + 2z = 0$ (of een veelvoud)
 
+- id: b2-wasplaats
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Vlak door drie punten
+  sectie: 2
+  tags: [vergelijking vlak, context]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{c|ccc}
+        $z$ (cm) & $x = 0$ & $x = 3$ & $x = 6$ \\ \hline
+        $y = 0$ & & $11$ & \\
+        $y = 2$ & $10$ & & \\
+        $y = 4$ & & & $0$
+      \end{tabular}}
+  opgave: |-
+    Een wasplaats voor fietsen krijgt een vlakke vloer van $6$~m bij $4$~m, die helt naar een afvoer in de hoek \mbox{$x = 6$}, \mbox{$y = 4$}. De tabel geeft de hoogte $z$ (in cm, boven de afvoer) in drie punten; $x$ en $y$ zijn in meter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De vergelijking van de vloer is $x + by + cz = d$. Bepaal $b$, $c$ en $d$.
+      antwoord: |-
+        $x + 2y + z = 14$: $b = 2$, $c = 1$ en $d = 14$
+      nakijken: {getallen: [2, 1, 14]}
+      fouten:
+        - antwoord: [1, 2, 14]
+          uitleg: |-
+            De getallen kloppen, de volgorde niet: controleer met het punt $(3, 0, 11)$.
+    - opgave: |-
+        Hoe hoog komt de vloer in de hoek $x = 0$, $y = 0$ en in de hoek $x = 6$, $y = 0$? Geef de twee hoogtes in cm, in die volgorde.
+      antwoord: |-
+        $14$~cm en $8$~cm
+      nakijken: {getallen: [14, 8]}
+      fouten:
+        - antwoord: [8, 14]
+          uitleg: |-
+            De getallen kloppen, maar de volgorde is omgekeerd.
+    - opgave: |-
+        Na het gieten meet men in de hoek $x = 0$, $y = 4$ een hoogte van $7$~cm. Hoeveel cm is dat te hoog?
+      antwoord: |-
+        $z = 14 - 0 - 8 = 6$, dus $1$~cm te hoog
+      nakijken: {getal: 1, eenheid: cm}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dat is de hoogte die de hoek moet hebben. Vergelijk ze met de gemeten $7$~cm.
+    - opgave: |-
+        De punten van de vloer op $8$~cm hoogte liggen op een rechte. Geef de richtingsvector van die rechte met tweede coördinaat $1$.
+      antwoord: |-
+        $z = 8$ en $x + 2y = 6$: de richtingsvector is $\vcr{-2}{1}{0}$
+      nakijken: {getallen: [-2, 1, 0]}
+      fouten:
+        - antwoord: [2, 1, 0]
+          uitleg: |-
+            Wordt $y$ groter, dan moet $x$ kleiner worden: $x = 6 - 2y$.
+        - antwoord: [6, 1, 0]
+          uitleg: |-
+            $x = 6 - 2y$: het getal $6$ hoort bij een punt van de rechte, niet bij de richting.
+        - antwoord: [-2, 1, 8]
+          uitleg: |-
+            Op de rechte blijft de hoogte $8$: $z$ verandert niet, dus de derde coördinaat is $0$.
+
 - id: b2-asafsnede
   soort: bundel
   niveau: 1
@@ -271,6 +689,74 @@
       antwoord: |-
         $(3, 0, 0)$, $(0, 1, 0)$, $(0, 0, 4)$
       nakijken: {getallen: [3, 1, 4]}
+
+- id: b2-spoor
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Asafsneden
+  sectie: 2
+  tags: [asafsnede, vergelijking vlak]
+  figuur:
+    opties: |-
+      5.2cm
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.62,font=\scriptsize]
+        \draw[->,lijngrijs] (0,0,0) -- (7.4,0,0) node[below left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,0,0) -- (0,5,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,0) -- (0,0,4) node[above,text=black] {$z$};
+        \fill[accent!20,opacity=.7] (6,0,0) -- (0,4,0) -- (0,0,3) -- cycle;
+        \draw[accent,thick] (6,0,0) -- (0,4,0) -- (0,0,3) -- cycle;
+        \fill (2,0,2) circle (.05cm) node[above left] {$S$};
+        \node[left] at (6,0,0) {$6$}; \node[below] at (0,4,0) {$4$}; \node[above right,inner sep=2pt] at (0,0,3) {?};
+        \node[right=2pt] at (0,0,0) {$O$};
+      \end{tikzpicture}
+  opgave: |-
+    Een vlak $\alpha$ snijdt de $x$-as in $(6, 0, 0)$ en de $y$-as in $(0, 4, 0)$. Het punt $S(2, 0, 2)$ ligt ook in $\alpha$. De figuur toont het stuk van $\alpha$ tussen de drie assen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar snijdt $\alpha$ de $z$-as? Geef de $z$-coördinaat.
+      antwoord: |-
+        $z = 3$: in het $xz$-vlak is $\tfrac{x}{6} + \tfrac{z}{t} = 1$, en $S$ geeft $\tfrac{2}{t} = \tfrac23$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is de hoogte van $S$, maar $S$ ligt niet op de $z$-as.
+        - antwoord: 4
+          uitleg: |-
+            $S$ is niet het midden van het lijnstuk tussen de assen: dat midden heeft $x = 3$.
+    - opgave: |-
+        De vergelijking van $\alpha$ is $ax + by + cz = 12$. Bepaal $a$, $b$ en $c$.
+      antwoord: |-
+        $\tfrac{x}{6} + \tfrac{y}{4} + \tfrac{z}{3} = 1$, maal $12$: $2x + 3y + 4z = 12$, dus $a = 2$, $b = 3$ en $c = 4$
+      nakijken: {getallen: [2, 3, 4]}
+      fouten:
+        - antwoord: [6, 4, 3]
+          uitleg: |-
+            Dat zijn de asafsneden. Ze staan in de noemers van de asafsnedenvergelijking, ze zijn niet de coëfficiënten.
+    - opgave: |-
+        Geef de richtingsvector met eerste coördinaat $3$ van de snijlijn van $\alpha$ met het $xy$-vlak.
+      antwoord: |-
+        $\vcr{3}{-2}{0}$, want $\vcr{6}{-4}{0}$ gaat van $(0, 4, 0)$ naar $(6, 0, 0)$
+      nakijken: {getallen: [3, -2, 0]}
+      fouten:
+        - antwoord: [3, 2, 0]
+          uitleg: |-
+            Van $(0, 4, 0)$ naar $(6, 0, 0)$ wordt $x$ groter en $y$ kleiner.
+    - opgave: |-
+        Een vlak $\beta$ snijdt de $x$-as en de $y$-as in dezelfde punten als $\alpha$, maar de $z$-as dubbel zo hoog. De vergelijking van $\beta$ is $ax + by + cz = 12$. Bepaal $a$, $b$ en $c$.
+      antwoord: |-
+        $\tfrac{z}{6}$ in plaats van $\tfrac{z}{3}$: $2x + 3y + 2z = 12$, dus $a = 2$, $b = 3$ en $c = 2$
+      nakijken: {getallen: [2, 3, 2]}
+      fouten:
+        - antwoord: [2, 3, 8]
+          uitleg: |-
+            Een dubbele asafsnede geeft een half zo grote coëfficiënt, geen dubbele.
+        - antwoord: [2, 3, 6]
+          uitleg: |-
+            $6$ is de nieuwe asafsnede. De coëfficiënt is $\tfrac{12}{6}$.
 
 - id: b2-as
   soort: bundel
@@ -374,6 +860,172 @@
             - |-
               het $yz$-vlak
 
+- id: b2-kubusvlakken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Vlakken evenwijdig met een as
+  sectie: 2
+  tags: [vergelijking vlak, inzicht]
+  figuur:
+    opties: |-
+      7.6cm
+    code: |-
+      \begin{tabular}{@{}c@{\enspace}c@{}}
+      \begin{tikzpicture}[ruimte,scale=.27,font=\scriptsize]
+        \draw[grijs,dashed] (0,0,0) -- (6,0,0) (0,0,0) -- (0,6,0) (0,0,0) -- (0,0,6);
+        \fill[accent!30,opacity=.75] (0,0,0) -- (6,6,0) -- (6,6,6) -- (0,0,6) -- cycle;
+        \draw[accent,thick] (0,0,0) -- (6,6,0) -- (6,6,6) -- (0,0,6) -- cycle;
+        \draw[grijs] (6,0,0) -- (6,6,0) -- (0,6,0) (6,0,0) -- (6,0,6) -- (0,0,6) -- (0,6,6) -- (6,6,6) -- (6,0,6) (6,6,0) -- (6,6,6) (0,6,0) -- (0,6,6);
+        \draw[->,lijngrijs] (6,0,0) -- (8,0,0) node[left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,6,0) -- (0,7.6,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,6) -- (0,0,7.6) node[above,text=black] {$z$};
+        \node at (6,3,-2) {\textbf{(1)}};
+      \end{tikzpicture} &
+      \begin{tikzpicture}[ruimte,scale=.27,font=\scriptsize]
+        \draw[grijs,dashed] (0,0,0) -- (6,0,0) (0,0,0) -- (0,6,0) (0,0,0) -- (0,0,6);
+        \fill[accent!30,opacity=.75] (0,0,0) -- (0,6,0) -- (6,6,6) -- (6,0,6) -- cycle;
+        \draw[accent,thick] (0,0,0) -- (0,6,0) -- (6,6,6) -- (6,0,6) -- cycle;
+        \draw[grijs] (6,0,0) -- (6,6,0) -- (0,6,0) (6,0,0) -- (6,0,6) -- (0,0,6) -- (0,6,6) -- (6,6,6) -- (6,0,6) (6,6,0) -- (6,6,6) (0,6,0) -- (0,6,6);
+        \draw[->,lijngrijs] (6,0,0) -- (8,0,0) node[left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,6,0) -- (0,7.6,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,6) -- (0,0,7.6) node[above,text=black] {$z$};
+        \node at (6,3,-2) {\textbf{(2)}};
+      \end{tikzpicture} \\[1mm]
+      \begin{tikzpicture}[ruimte,scale=.27,font=\scriptsize]
+        \draw[grijs,dashed] (0,0,0) -- (6,0,0) (0,0,0) -- (0,6,0) (0,0,0) -- (0,0,6);
+        \fill[accent!30,opacity=.75] (6,6,0) -- (0,6,0) -- (0,0,6) -- (6,0,6) -- cycle;
+        \draw[accent,thick] (6,6,0) -- (0,6,0) -- (0,0,6) -- (6,0,6) -- cycle;
+        \draw[grijs] (6,0,0) -- (6,6,0) -- (0,6,0) (6,0,0) -- (6,0,6) -- (0,0,6) -- (0,6,6) -- (6,6,6) -- (6,0,6) (6,6,0) -- (6,6,6) (0,6,0) -- (0,6,6);
+        \draw[->,lijngrijs] (6,0,0) -- (8,0,0) node[left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,6,0) -- (0,7.6,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,6) -- (0,0,7.6) node[above,text=black] {$z$};
+        \node at (6,3,-2) {\textbf{(3)}};
+      \end{tikzpicture} &
+      \begin{tikzpicture}[ruimte,scale=.27,font=\scriptsize]
+        \draw[grijs,dashed] (0,0,0) -- (6,0,0) (0,0,0) -- (0,6,0) (0,0,0) -- (0,0,6);
+        \fill[accent!30,opacity=.75] (6,0,0) -- (0,6,0) -- (0,6,6) -- (6,0,6) -- cycle;
+        \draw[accent,thick] (6,0,0) -- (0,6,0) -- (0,6,6) -- (6,0,6) -- cycle;
+        \draw[grijs] (6,0,0) -- (6,6,0) -- (0,6,0) (6,0,0) -- (6,0,6) -- (0,0,6) -- (0,6,6) -- (6,6,6) -- (6,0,6) (6,6,0) -- (6,6,6) (0,6,0) -- (0,6,6);
+        \draw[->,lijngrijs] (6,0,0) -- (8,0,0) node[left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,6,0) -- (0,7.6,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,6) -- (0,0,7.6) node[above,text=black] {$z$};
+        \node at (6,3,-2) {\textbf{(4)}};
+      \end{tikzpicture}
+      \end{tabular}
+  opgave: |-
+    Een kubus met ribbe $6$ heeft een hoekpunt in de oorsprong en ribben langs de drie assen. In elke figuur is een vlak door vier hoekpunten gekleurd. Welke vergelijking hoort erbij?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het vlak in figuur (1).
+      antwoord: |-
+        (B) $x - y = 0$: het vlak is evenwijdig met de $z$-as (de $z$-as ligt er zelfs in), en gaat door $(0, 0, 0)$ en $(6, 6, 0)$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $x + y = 6$
+            - |-
+              $x - y = 0$
+            - |-
+              $x + z = 6$
+            - |-
+              $x - z = 0$
+            - |-
+              $y + z = 6$
+            - |-
+              $y - z = 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat vlak is ook evenwijdig met de $z$-as, maar het gaat niet door de oorsprong.
+        - antwoord: 3
+          uitleg: |-
+            In die vergelijking ontbreekt $y$: dat vlak is evenwijdig met de $y$-as.
+    - opgave: |-
+        Het vlak in figuur (2).
+      antwoord: |-
+        (D) $x - z = 0$: het vlak is evenwijdig met de $y$-as (de $y$-as ligt er zelfs in), en gaat door $(0, 0, 0)$ en $(6, 0, 6)$
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              $x + y = 6$
+            - |-
+              $x - y = 0$
+            - |-
+              $x + z = 6$
+            - |-
+              $x - z = 0$
+            - |-
+              $y + z = 6$
+            - |-
+              $y - z = 0$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat vlak is ook evenwijdig met de $y$-as, maar het gaat niet door de oorsprong.
+        - antwoord: 5
+          uitleg: |-
+            In die vergelijking ontbreekt $x$: dat vlak is evenwijdig met de $x$-as.
+    - opgave: |-
+        Het vlak in figuur (3).
+      antwoord: |-
+        (E) $y + z = 6$: het vlak is evenwijdig met de $x$-as, en gaat door $(0, 6, 0)$ en $(0, 0, 6)$
+      nakijken:
+        keuze:
+          juist: 4
+          opties:
+            - |-
+              $x + y = 6$
+            - |-
+              $x - y = 0$
+            - |-
+              $x + z = 6$
+            - |-
+              $x - z = 0$
+            - |-
+              $y + z = 6$
+            - |-
+              $y - z = 0$
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dat vlak is ook evenwijdig met de $x$-as, maar het gaat door de oorsprong.
+        - antwoord: 2
+          uitleg: |-
+            In die vergelijking ontbreekt $y$: dat vlak is evenwijdig met de $y$-as.
+    - opgave: |-
+        Het vlak in figuur (4).
+      antwoord: |-
+        (A) $x + y = 6$: het vlak is evenwijdig met de $z$-as, en gaat door $(6, 0, 0)$ en $(0, 6, 0)$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $x + y = 6$
+            - |-
+              $x - y = 0$
+            - |-
+              $x + z = 6$
+            - |-
+              $x - z = 0$
+            - |-
+              $y + z = 6$
+            - |-
+              $y - z = 0$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat vlak is ook evenwijdig met de $z$-as, maar het gaat door de oorsprong.
+        - antwoord: 2
+          uitleg: |-
+            In die vergelijking ontbreekt $y$: dat vlak is evenwijdig met de $y$-as.
+
 - id: b2-xyvlak
   soort: bundel
   niveau: 2
@@ -410,6 +1062,122 @@
       antwoord: |-
         $(0, -4, 0)$
       nakijken: {getallen: [0, -4, 0]}
+
+- id: b2-tweevgl
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Snijlijn van twee vlakken
+  sectie: 3
+  tags: [snijlijn, inzicht]
+  opgave: |-
+    Een rechte in de ruimte heeft twee cartesiaanse vergelijkingen nodig.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke vergelijkingen horen bij de $y$-as?
+      antwoord: |-
+        (B): op de $y$-as liggen de punten $(0, y, 0)$, met $y$ vrij
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $y = 0$
+            - |-
+              $x = 0$ en $z = 0$
+            - |-
+              $x = 0$ en $y = 0$
+            - |-
+              $y = 0$ en $z = 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $y = 0$ is het $xz$-vlak: daar is $y$ net niet vrij.
+        - antwoord: 2
+          uitleg: |-
+            Dan is alleen $z$ vrij: dat is de $z$-as.
+        - antwoord: 3
+          uitleg: |-
+            Dan is alleen $x$ vrij: dat is de $x$-as.
+    - opgave: |-
+        Met welke as is de rechte $x = 3$ en $z = 2$ evenwijdig?
+      antwoord: |-
+        (B): alleen $y$ is vrij, dus $\vcr{0}{1}{0}$ is een richtingsvector
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              met de $x$-as
+            - |-
+              met de $y$-as
+            - |-
+              met de $z$-as
+            - |-
+              met geen enkele as
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Op de rechte is $x$ altijd $3$: je beweegt niet in de richting van de $x$-as.
+        - antwoord: 2
+          uitleg: |-
+            Op de rechte is $z$ altijd $2$: je beweegt niet in de richting van de $z$-as.
+        - antwoord: 3
+          uitleg: |-
+            $y$ ontbreekt in de twee vergelijkingen en is dus vrij.
+    - opgave: |-
+        Welke vergelijkingen horen bij de rechte door $(2, 5, 0)$ die evenwijdig is met de $z$-as?
+      antwoord: |-
+        (A): $x$ en $y$ liggen vast, $z$ is vrij
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $x = 2$ en $y = 5$
+            - |-
+              $x = 2$, $y = 5$ en $z = 0$
+            - |-
+              $z = 0$
+            - |-
+              $x + y = 7$
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Met drie zulke vergelijkingen ligt ook $z$ vast: dan blijft alleen het punt $(2, 5, 0)$ over.
+        - antwoord: 2
+          uitleg: |-
+            $z = 0$ is het $xy$-vlak. Evenwijdig met de $z$-as betekent dat $z$ vrij is.
+        - antwoord: 3
+          uitleg: |-
+            Dat is één vergelijking, dus een vlak. De rechte ligt er wel in.
+    - opgave: |-
+        In het $xy$-vlak ligt de rechte door $(0, -3, 0)$ en $(1, -1, 0)$. Welke vergelijkingen horen bij die rechte in de ruimte?
+      antwoord: |-
+        (C): $y = 2x - 3$ alleen is een vlak, evenwijdig met de $z$-as
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $y = 2x - 3$
+            - |-
+              $z = 2x - 3$ en $y = 0$
+            - |-
+              $y = 2x - 3$ en $z = 0$
+            - |-
+              $y = 2x - 3$ en $x = 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Eén vergelijking is in de ruimte een vlak: $z$ is hier nog vrij.
+        - antwoord: 1
+          uitleg: |-
+            Die rechte ligt in het $xz$-vlak, want daar is $y = 0$.
+        - antwoord: 3
+          uitleg: |-
+            Met $x = 0$ ligt ook $y$ vast: die rechte is evenwijdig met de $z$-as.
 
 - id: b2-snijlijn
   soort: bundel
@@ -476,6 +1244,223 @@
       antwoord: |-
         bv. $x = -2 - 2r,\ y = -6r,\ z = 2 - 8r$
 
+- id: b2-diagonaal
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Snijlijn van twee vlakken
+  sectie: 3
+  tags: [snijlijn, vergelijking vlak, inzicht]
+  figuur:
+    opties: |-
+      4.8cm
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.72,font=\scriptsize]
+        \draw[grijs,dashed] (0,0,0) -- (4,0,0) (0,0,0) -- (0,4,0) (0,0,0) -- (0,0,4);
+        \fill[accent!25,opacity=.6] (4,0,0) -- (0,4,0) -- (0,4,4) -- (4,0,4) -- cycle;
+        \fill[grijs!30,opacity=.6] (4,4,0) -- (0,4,0) -- (0,0,4) -- (4,0,4) -- cycle;
+        \draw[accent] (4,0,0) -- (0,4,0) (0,4,4) -- (4,0,4);
+        \draw[grijs] (4,4,0) -- (4,0,4) (0,4,0) -- (0,0,4);
+        \draw[grijs] (4,0,0) -- (4,4,0) -- (0,4,0) (4,0,0) -- (4,0,4) -- (0,0,4) -- (0,4,4) -- (4,4,4) -- (4,0,4) (4,4,0) -- (4,4,4) (0,4,0) -- (0,4,4);
+        \draw[accent,very thick] (0,4,0) -- (4,0,4);
+        \node[above left,inner sep=2pt] at (0,0,0) {$O$}; \node[left] at (4,0,0) {$A$}; \node[below] at (4,4,0) {$B$}; \node[right] at (0,4,0) {$C$};
+        \node[above] at (0,0,4) {$D$}; \node[left] at (4,0,4) {$E$}; \node[below right,inner sep=2pt] at (4,4,4) {$F$}; \node[above] at (0,4,4) {$G$};
+      \end{tikzpicture}
+  opgave: |-
+    De kubus heeft ribbe $4$, een hoekpunt in $O$, en $A$, $C$ en $D$ op de $x$-, de $y$- en de $z$-as. De gekleurde vlakken zijn $x + y = 4$ en $y + z = 4$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke twee hoekpunten liggen in allebei de vlakken?
+      antwoord: |-
+        (C): $C(0, 4, 0)$ en $E(4, 0, 4)$ kloppen in de twee vergelijkingen
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $O$ en $F$
+            - |-
+              $A$ en $G$
+            - |-
+              $C$ en $E$
+            - |-
+              $B$ en $D$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $O(0, 0, 0)$ voldoet aan geen van beide vergelijkingen.
+        - antwoord: 1
+          uitleg: |-
+            $A$ en $G$ liggen in het vlak $x + y = 4$, maar niet in $y + z = 4$: een punt moet aan de twee vergelijkingen voldoen.
+        - antwoord: 3
+          uitleg: |-
+            $B$ en $D$ liggen in het vlak $y + z = 4$, maar niet in $x + y = 4$: een punt moet aan de twee vergelijkingen voldoen.
+    - opgave: |-
+        Geef de richtingsvector met eerste coördinaat $1$ van de snijlijn van de twee vlakken.
+      antwoord: |-
+        $\overrightarrow{CE} = \vcr{4}{-4}{4}$, dus $\vcr{1}{-1}{1}$
+      nakijken: {getallen: [1, -1, 1]}
+      fouten:
+        - antwoord: [1, 1, 1]
+          uitleg: |-
+            Wordt $x$ groter, dan wordt $y$ kleiner, want $x + y = 4$.
+        - antwoord: [1, 0, 1]
+          uitleg: |-
+            Dat zijn de coördinaten van $E$, gedeeld door $4$. Neem de vector van $C$ naar $E$.
+    - opgave: |-
+        Welke vergelijkingen horen bij de rechte $AG$?
+      antwoord: |-
+        (B): $A(4, 0, 0)$ en $G(0, 4, 4)$ kloppen in de twee vergelijkingen
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $x + y = 4$ en $y + z = 4$
+            - |-
+              $x + y = 4$ en $y - z = 0$
+            - |-
+              $x - y = 0$ en $y + z = 4$
+            - |-
+              $x - y = 0$ en $y - z = 0$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            $A(4, 0, 0)$ klopt niet in $y + z = 4$. Dit is de rechte $CE$.
+        - antwoord: 2
+          uitleg: |-
+            $A(4, 0, 0)$ klopt niet in $x - y = 0$. Dit is de rechte $BD$.
+        - antwoord: 3
+          uitleg: |-
+            $A(4, 0, 0)$ klopt niet in $x - y = 0$. Dit is de rechte $OF$.
+    - opgave: |-
+        Ook het vlak $x + cz = d$ bevat de rechte $CE$. Bepaal $c$ en $d$.
+      antwoord: |-
+        $C$ geeft $d = 0$, en $E$ geeft dan $4 + 4c = 0$: het vlak is $x - z = 0$, dus $c = -1$ en $d = 0$
+      nakijken: {getallen: [-1, 0]}
+      fouten:
+        - antwoord: [1, 4]
+          uitleg: |-
+            In $x + z = 4$ klopt $C(0, 4, 0)$ niet: invullen geeft $0$.
+
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  sectie: 2
+  tags: [vergelijking vlak, inzicht]
+  opgave: |-
+    Is de uitspraak altijd, soms of nooit waar?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een vlak met een vergelijking zonder $z$ bevat de $z$-as.
+      antwoord: |-
+        (B) soms: $x + y = 0$ wel, $x + y = 3$ niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Zo'n vlak is evenwijdig met de $z$-as. De $z$-as ligt er alleen in als ook de oorsprong in het vlak ligt.
+        - antwoord: 2
+          uitleg: |-
+            Kijk naar $x + y = 0$: elk punt $(0, 0, z)$ voldoet.
+    - opgave: |-
+        Een vlak door de oorsprong heeft een asafsnedenvergelijking $\tfrac{x}{p} + \tfrac{y}{q} + \tfrac{z}{t} = 1$.
+      antwoord: |-
+        (C) nooit: de oorsprong invullen geeft $0 = 1$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Elk vlak heeft een cartesiaanse vergelijking, maar niet elk vlak heeft een asafsnedenvergelijking. Vul de oorsprong in.
+        - antwoord: 1
+          uitleg: |-
+            Vul de oorsprong in: er staat altijd $0 = 1$, welke $p$, $q$ en $t$ je ook neemt.
+    - opgave: |-
+        Twee verschillende vergelijkingen van de vorm $ax + by + cz = d$ stellen twee verschillende vlakken voor.
+      antwoord: |-
+        (B) soms: $x + y + z = 1$ en $2x + 2y + 2z = 2$ zijn hetzelfde vlak, $x = 1$ en $x = 2$ niet
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Vermenigvuldig een vergelijking met $2$: de vergelijking verandert, het vlak niet.
+        - antwoord: 2
+          uitleg: |-
+            $x = 1$ en $x = 2$ zijn twee verschillende vlakken.
+    - opgave: |-
+        De rechte door twee verschillende punten van een vlak ligt helemaal in dat vlak.
+      antwoord: |-
+        (A) altijd: de vector tussen de twee punten is evenwijdig met het vlak, dus elk punt $A + r\,\overrightarrow{AB}$ ligt erin
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Vertrek in $A$ en ga verder in de richting van $\overrightarrow{AB}$: je komt nooit uit het vlak.
+        - antwoord: 2
+          uitleg: |-
+            Neem de punten $(1, 0, 0)$ en $(0, 1, 0)$ in het $xy$-vlak: heel de rechte heeft $z = 0$.
+    - opgave: |-
+        Is $\vec u = 2\vec v$ met $\vec v \neq \vec 0$, dan stelt $A + r\,\vec u + s\,\vec v$ een vlak voor.
+      antwoord: |-
+        (C) nooit: $r\,\vec u + s\,\vec v = (2r + s)\,\vec v$, dus het is een rechte
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Twee parameters zijn niet genoeg voor een vlak: de twee richtingen moeten verschillen.
+        - antwoord: 1
+          uitleg: |-
+            De twee vectoren zijn altijd collineair, welke $\vec v$ je ook neemt: je krijgt maar één richting.
+
 - id: b2-fout
   soort: bundel
   niveau: 2
@@ -501,6 +1486,131 @@
         De asafsnedenvergelijking van het vlak door $(2, 0, 0)$, $(0, 3, 0)$, $(0, 0, 4)$ is $2x + 3y + 4z = 1$.
       antwoord: |-
         Het is $\tfrac{x}{2} + \tfrac{y}{3} + \tfrac{z}{4} = 1$, of $6x + 4y + 3z = 12$.
+
+- id: b2-potvis
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [parametervergelijking, context]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.3}%
+      \begin{tabular}{c|ccc}
+        $t$ & $2$ & $5$ & $6$ \\ \hline
+        $x$ & $190$ & $250$ & \\
+        $y$ & & $600$ & $660$ \\
+        $z$ & $-180$ & & $-540$
+      \end{tabular}}
+  opgave: |-
+    Een potvis met een zender duikt op $t = 0$ onder het wateroppervlak ($z = 0$). Neem aan dat hij in rechte lijn zwemt en elke minuut evenveel opschuift. De tabel geeft een deel van zijn plaats, met $t$ in minuten en $x$, $y$ en $z$ in meter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel verplaatst de potvis zich per minuut? Geef de drie coördinaten van die vector.
+      antwoord: |-
+        $\vcr{20}{60}{-90}$: $x$ verandert met $60$ in $3$ minuten, $y$ met $60$ in $1$ minuut en $z$ met $-360$ in $4$ minuten
+      nakijken: {getallen: [20, 60, -90]}
+      fouten:
+        - antwoord: [60, 60, -360]
+          uitleg: |-
+            Deel nog door het aantal minuten: tussen de metingen van $x$ zitten $3$ minuten, tussen die van $z$ zitten er $4$.
+        - antwoord: [20, 60, 90]
+          uitleg: |-
+            Let op het teken: de potvis daalt, dus $z$ wordt kleiner.
+    - opgave: |-
+        In welk punt dook de potvis onder?
+      antwoord: |-
+        $t = 0$: $(150, 300, 0)$
+      nakijken: {getallen: [150, 300, 0]}
+      fouten:
+        - antwoord: [190, 420, -180]
+          uitleg: |-
+            Dat is de plaats bij de eerste meting, op $t = 2$. Ga nog $2$ minuten terug.
+        - antwoord: [170, 360, -90]
+          uitleg: |-
+            Dat is de plaats op $t = 1$. Ga vanaf $t = 2$ twee minuten terug.
+    - opgave: |-
+        Na hoeveel minuten is hij $900$~m diep?
+      antwoord: |-
+        $-90t = -900$, dus na $10$ minuten
+      nakijken: {getal: 10, eenheid: min}
+      fouten:
+        - antwoord: -10
+          uitleg: |-
+            Onder water is $z$ negatief: op $900$~m diepte is $z = -900$.
+    - opgave: |-
+        Hoeveel meter zwemt de potvis per minuut?
+      antwoord: |-
+        $\sqrt{20^2 + 60^2 + (-90)^2} = 110$~m
+      nakijken: {getal: 110, eenheid: m}
+      fouten:
+        - antwoord: 170
+          uitleg: |-
+            Je telt de drie coördinaten op, zonder hun teken. De afstand is de norm van de vector.
+        - antwoord: 90
+          uitleg: |-
+            Dat is alleen hoeveel hij daalt.
+
+- id: b2-kleurverloop
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 1
+  tags: [parametervergelijking, context]
+  opgave: |-
+    Een scherm maakt elke kleur met drie getallen van $0$ tot en met $255$: de hoeveelheid rood, groen en blauw. Een kleur is dus een punt $(x, y, z)$. Een balk van $20$~cm lang verloopt van de kleur $A(240, 40, 100)$, helemaal links, naar $B(40, 140, 200)$, helemaal rechts: de kleuren doorlopen gelijkmatig het lijnstuk $[AB]$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke kleur staat op $5$~cm van de linkerkant?
+      antwoord: |-
+        $A + \tfrac14\,\overrightarrow{AB} = (240, 40, 100) + \tfrac14\vcr{-200}{100}{100} = (190, 65, 125)$
+      nakijken: {getallen: [190, 65, 125]}
+      fouten:
+        - antwoord: [90, 115, 175]
+          uitleg: |-
+            Dat is de kleur op $5$~cm van de rechterkant. Vertrek in $A$.
+        - antwoord: [-50, 25, 25]
+          uitleg: |-
+            Dat is $\tfrac14\,\overrightarrow{AB}$. Tel die vector nog op bij $A$.
+    - opgave: |-
+        Welke kleur van de balk heeft $100$ als hoeveelheid groen?
+      antwoord: |-
+        $40 + 100r = 100$ geeft $r = \tfrac35$: de kleur $(120, 100, 160)$
+      nakijken: {getallen: [120, 100, 160]}
+      fouten:
+        - antwoord: [-120, 60, 60]
+          uitleg: |-
+            Dat is $\tfrac35\,\overrightarrow{AB}$. Tel die vector nog op bij $A$.
+    - opgave: |-
+        Neem als parameter de afstand $s$ tot de linkerkant, in cm. Welke richtingsvector hoort daarbij?
+      antwoord: |-
+        $\tfrac{1}{20}\,\overrightarrow{AB} = \vcr{-10}{5}{5}$: zoveel verandert de kleur per cm
+      nakijken: {getallen: [-10, 5, 5]}
+      fouten:
+        - antwoord: [-200, 100, 100]
+          uitleg: |-
+            Met die vector ben je bij $s = 1$ al in $B$. Hier hoort $B$ bij $s = 20$.
+        - antwoord: [10, -5, -5]
+          uitleg: |-
+            Dat is de richting van $B$ naar $A$. Van links naar rechts neemt rood af.
+    - opgave: |-
+        Je maakt de balk langer: de kleuren gaan voorbij $B$ even snel door in dezelfde richting. Hoe lang kan de balk hoogstens worden?
+      antwoord: |-
+        $240 - 10s \geqslant 0$ geeft $s \leqslant 24$: hoogstens $24$~cm (groen en blauw halen $255$ pas bij $43$~cm en $31$~cm)
+      nakijken: {getal: 24, eenheid: cm}
+      fouten:
+        - antwoord: 31
+          uitleg: |-
+            Bij $31$~cm haalt blauw $255$, maar rood is dan al lang op $0$ gekomen.
+        - antwoord: 43
+          uitleg: |-
+            Bij $43$~cm haalt groen $255$, maar rood en blauw zijn dan al buiten hun grenzen.
 
 - id: b2-context
   soort: bundel
@@ -528,6 +1638,247 @@
       antwoord: |-
         Het vlak is $y - 2z = -6$, dus $z = 4$~m.
       nakijken: {eenheid: m, getal: 4}
+
+- id: b2-reep
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Contexten
+  sectie: 3
+  tags: [snijlijn, vergelijking vlak, context]
+  opgave: |-
+    Een reep bevat $x$ gram koolhydraten, $y$ gram eiwitten en $z$ gram vetten. Een gram koolhydraten of eiwitten levert $4$~kcal, een gram vetten $9$~kcal. De reep levert $252$~kcal, dus $4x + 4y + 9z = 252$. Dat is de vergelijking van een vlak.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Waar snijdt dat vlak de $z$-as? Geef de $z$-coördinaat.
+      antwoord: |-
+        $z = 28$: een reep met alleen vetten bevat er $28$~g van
+      nakijken: {getal: 28}
+      fouten:
+        - antwoord: 63
+          uitleg: |-
+            Dat is de asafsnede op de $x$-as en op de $y$-as: een reep met alleen koolhydraten of alleen eiwitten.
+    - opgave: |-
+        Koolhydraten, eiwitten en vetten wegen samen $48$~g. Hoeveel gram vetten bevat de reep?
+      antwoord: |-
+        $x + y = 48 - z$, dus $4(48 - z) + 9z = 252$ en $z = 12$~g
+      nakijken: {getal: 12, eenheid: g}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            Je verdeelt de $48$~g gelijk over de drie stoffen. Controleer: $4 \cdot 16 + 4 \cdot 16 + 9 \cdot 16$ is geen $252$.
+    - opgave: |-
+        De mogelijke repen van $48$~g liggen op de snijlijn van twee vlakken. Geef de richtingsvector van die snijlijn met eerste coördinaat $1$.
+      antwoord: |-
+        $z = 12$ en $x + y = 36$: de richtingsvector is $\vcr{1}{-1}{0}$
+      nakijken: {getallen: [1, -1, 0]}
+      fouten:
+        - antwoord: [1, 1, 0]
+          uitleg: |-
+            Meer koolhydraten betekent minder eiwitten, want $x + y$ blijft $36$.
+        - antwoord: [1, -1, 12]
+          uitleg: |-
+            Op de snijlijn is $z$ altijd $12$: $z$ verandert niet, dus de derde coördinaat is $0$.
+    - opgave: |-
+        Neem $x$ als parameter. Welke waarden van $x$ zijn zinvol? Geef de kleinste en de grootste.
+      antwoord: |-
+        $0 \leqslant x \leqslant 36$, want ook $y = 36 - x$ mag niet negatief zijn
+      nakijken: {getallen: [0, 36]}
+      fouten:
+        - antwoord: [0, 48]
+          uitleg: |-
+            Er zit altijd $12$~g vetten in de reep: $x$ en $y$ zijn samen maar $36$~g.
+        - antwoord: [0, 63]
+          uitleg: |-
+            $63$~g is de asafsnede van het eerste vlak. De reep moet ook $48$~g wegen.
+    - opgave: |-
+        In de reep van $48$~g zit drie keer zoveel koolhydraten als eiwitten. Geef $x$, $y$ en $z$.
+      antwoord: |-
+        $x = 3y$ en $x + y = 36$: $(27, 9, 12)$
+      nakijken: {getallen: [27, 9, 12]}
+      fouten:
+        - antwoord: [9, 27, 12]
+          uitleg: |-
+            Je wisselt $x$ en $y$: er zijn meer koolhydraten dan eiwitten.
+        - antwoord: [36, 12, 12]
+          uitleg: |-
+            Dat weegt samen $60$~g: $x + y$ moet $36$ zijn.
+
+- id: b2-doorsnede
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [vergelijking vlak, inzicht]
+  figuur:
+    opties: |-
+      4.6cm
+    code: |-
+      \begin{tikzpicture}[ruimte,scale=.7,font=\scriptsize]
+        \draw[grijs,dashed] (0,0,0) -- (4,0,0) (0,0,0) -- (0,4,0) (0,0,0) -- (0,0,4);
+        \draw[grijs] (4,0,0) -- (4,4,0) -- (0,4,0) (4,0,0) -- (4,0,4) -- (0,0,4) -- (0,4,4) -- (4,4,4) -- (4,0,4) (4,4,0) -- (4,4,4) (0,4,0) -- (0,4,4);
+        \draw[->,lijngrijs] (4,0,0) -- (5.6,0,0) node[left,text=black] {$x$};
+        \draw[->,lijngrijs] (0,4,0) -- (0,5.3,0) node[right,text=black] {$y$};
+        \draw[->,lijngrijs] (0,0,4) -- (0,0,5.2) node[above,text=black] {$z$};
+        \node[above left,inner sep=2pt] at (0,0,0) {$O$}; \node[left] at (4,0,0) {$A$}; \node[below] at (4,4,0) {$B$}; \node[below right,inner sep=2pt] at (0,4,0) {$C$};
+        \node[above left,inner sep=2pt] at (0,0,4) {$D$}; \node[left] at (4,0,4) {$E$}; \node[below right,inner sep=2pt] at (4,4,4) {$F$}; \node[above right,inner sep=2pt] at (0,4,4) {$G$};
+      \end{tikzpicture}
+  opgave: |-
+    De kubus heeft ribbe $4$, een hoekpunt in $O$, en $A$, $C$ en $D$ op de $x$-, de $y$- en de $z$-as. Hij wordt doorgezaagd volgens het vlak $2x + y + 2z = 10$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $2x + y + 2z$ in elk hoekpunt. In hoeveel hoekpunten is de uitkomst kleiner dan $10$?
+      antwoord: |-
+        in $4$: $O$ ($0$), $C$ ($4$), $A$ ($8$) en $D$ ($8$). In $B$ en $G$ is ze $12$, in $E$ $16$ en in $F$ $20$.
+      nakijken: {getal: 4}
+    - opgave: |-
+        In welk punt zaag je door de ribbe $[AB]$?
+      antwoord: |-
+        $x = 4$ en $z = 0$ geven $y = 2$: $(4, 2, 0)$
+      nakijken: {getallen: [4, 2, 0]}
+      fouten:
+        - antwoord: [5, 0, 0]
+          uitleg: |-
+            Dat is het snijpunt met de $x$-as. Het ligt buiten de kubus. Op $[AB]$ is $x = 4$ en $z = 0$.
+    - opgave: |-
+        In welk punt zaag je door de ribbe $[CG]$?
+      antwoord: |-
+        $x = 0$ en $y = 4$ geven $z = 3$: $(0, 4, 3)$
+      nakijken: {getallen: [0, 4, 3]}
+      fouten:
+        - antwoord: [0, 0, 5]
+          uitleg: |-
+            Dat is het snijpunt met de $z$-as. Het ligt buiten de kubus. Op $[CG]$ is $x = 0$ en $y = 4$.
+    - opgave: |-
+        Hoeveel hoekpunten heeft het zaagvlak?
+      antwoord: |-
+        $6$: je zaagt door een ribbe als de uitkomst in het ene uiteinde kleiner is dan $10$ en in het andere groter, en dat is zo bij $[AB]$, $[AE]$, $[DE]$, $[DG]$, $[CG]$ en $[BC]$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De drie snijpunten met de assen, $(5, 0, 0)$, $(0, 10, 0)$ en $(0, 0, 5)$, liggen buiten de kubus. Tel de ribben die je doorzaagt.
+        - antwoord: 4
+          uitleg: |-
+            Tel niet de hoekpunten van de kubus, maar de ribben waarvan de uiteinden aan verschillende kanten van het vlak liggen.
+    - opgave: |-
+        Hoe lang is de zijde van het zaagvlak in het voorvlak $x = 4$ van de kubus? Rond af op $0{,}01$.
+      antwoord: |-
+        van $(4, 2, 0)$ op $[AB]$ naar $(4, 0, 1)$ op $[AE]$: $\sqrt5 \approx 2{,}24$
+      nakijken: {getal: 2.24, tol: 0.01}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Je telt $2$ en $1$ op. Het is de schuine zijde van een rechthoekige driehoek met rechthoekszijden $2$ en $1$.
+
+- id: b2-familie
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [snijlijn, parameter, bewijs]
+  opgave: |-
+    Bij elk getal $a$ hoort een vlak $\alpha_a\colon x + ay + (a - 1)z = 2a + 3$. Al die vlakken hebben een rechte $l$ gemeen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem de vlakken met $a = 0$ en $a = 1$. Bepaal het punt van hun snijlijn met $z = 0$.
+      antwoord: |-
+        $x - z = 3$ en $x + y = 5$: het punt $(3, 2, 0)$
+      nakijken: {getallen: [3, 2, 0]}
+      fouten:
+        - antwoord: [3, 5, 0]
+          uitleg: |-
+            Dat punt klopt in $x - z = 3$, maar niet in $x + y = 5$. Het moet in de twee vlakken liggen.
+    - opgave: |-
+        Geef de richtingsvector met eerste coördinaat $1$ van die snijlijn.
+      antwoord: |-
+        $z = x - 3$ en $y = 5 - x$: $\vcr{1}{-1}{1}$
+      nakijken: {getallen: [1, -1, 1]}
+      fouten:
+        - antwoord: [1, 1, 1]
+          uitleg: |-
+            Uit $x + y = 5$ volgt $y = 5 - x$: wordt $x$ groter, dan wordt $y$ kleiner.
+    - opgave: |-
+        Toon aan dat die snijlijn in elk vlak $\alpha_a$ ligt.
+      antwoord: |-
+        Vul $(3 + r, 2 - r, r)$ in: $3 + r + a(2 - r) + (a - 1)r = 3 + r + 2a - ar + ar - r = 2a + 3$, voor elke $r$ en elke $a$.
+    - opgave: |-
+        Voor welke $a$ gaat $\alpha_a$ door het punt $(5, 3, 1)$?
+      antwoord: |-
+        $5 + 3a + a - 1 = 2a + 3$ geeft $a = -\tfrac12$
+      nakijken: {getal: -0.5}
+      fouten:
+        - antwoord: -1
+          uitleg: |-
+            De coëfficiënt van $z$ is $a - 1$, niet $a$.
+    - opgave: |-
+        Voor hoeveel waarden van $a$ gaat $\alpha_a$ door het punt $(5, 1, 1)$?
+      antwoord: |-
+        voor geen enkele: $5 + a + a - 1 = 2a + 3$ geeft $4 = 3$. Het vlak door $l$ en dat punt is $y + z = 2$, en dat vlak hoort bij geen enkele $a$.
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Vul het punt in: $a$ valt weg, en er blijft $4 = 3$ over.
+
+- id: b2-vastpunt
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [asafsnede, bewijs, inzicht]
+  opgave: |-
+    Bekijk alle vlakken $\tfrac{x}{p} + \tfrac{y}{q} + \tfrac{z}{t} = 1$ waarbij $\tfrac1p + \tfrac1q + \tfrac1t = \tfrac14$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $t$ als $p = 8$ en $q = 16$.
+      antwoord: |-
+        $\tfrac1t = \tfrac14 - \tfrac18 - \tfrac1{16} = \tfrac1{16}$, dus $t = 16$
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 0.0625
+          uitleg: |-
+            Dat is $\tfrac1t$. Neem nog het omgekeerde.
+        - antwoord: -20
+          uitleg: |-
+            De asafsneden zelf tellen niet op tot $4$: het gaat om hun omgekeerden.
+    - opgave: |-
+        In dat vlak ligt één punt $(k, k, k)$ met drie gelijke coördinaten. Bepaal $k$.
+      antwoord: |-
+        $k \cdot \bigl(\tfrac18 + \tfrac1{16} + \tfrac1{16}\bigr) = 1$ geeft $k = 4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 0.25
+          uitleg: |-
+            Uit $k \cdot \tfrac14 = 1$ volgt $k = 4$.
+    - opgave: |-
+        Toon aan dat al die vlakken door dat punt gaan.
+      antwoord: |-
+        Vul $(4, 4, 4)$ in: $\tfrac4p + \tfrac4q + \tfrac4t = 4\bigl(\tfrac1p + \tfrac1q + \tfrac1t\bigr) = 4 \cdot \tfrac14 = 1$.
+    - opgave: |-
+        Een van die vlakken snijdt de $x$-as en de $y$-as in $(2, 0, 0)$ en $(0, 2, 0)$. Bepaal $t$.
+      antwoord: |-
+        $\tfrac1t = \tfrac14 - \tfrac12 - \tfrac12 = -\tfrac34$, dus $t = -\tfrac43$
+      nakijken: {getal: -1.3333333333, tol: 0.01}
+      fouten:
+        - antwoord: -0.75
+          uitleg: |-
+            Dat is $\tfrac1t$. Neem nog het omgekeerde.
+        - antwoord: 1.3333333333
+          uitleg: |-
+            Let op het teken: $\tfrac12 + \tfrac12$ is al meer dan $\tfrac14$, dus $\tfrac1t$ is negatief.
+    - opgave: |-
+        Waar of niet waar: minstens één van die vlakken snijdt de $x$-as in $(4, 0, 0)$.
+      antwoord: |-
+        waar: dan moet $\tfrac1q + \tfrac1t = 0$, bijvoorbeeld $q = 1$ en $t = -1$: het vlak $\tfrac{x}{4} + y - z = 1$
+      nakijken: {waar: true}
 
 - id: b2-denk
   soort: bundel
