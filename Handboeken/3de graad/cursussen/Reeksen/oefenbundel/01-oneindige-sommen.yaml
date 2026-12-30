@@ -96,6 +96,73 @@
         $2$, $6$, $162$ \ ($u_n = 2 \cdot 3^{n-1}$)
       nakijken: {getallen: [2, 6, 162]}
 
+- id: b1-vierreeksen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Partieelsommen
+  sectie: 1
+  tags: [partieelsom, grafiek]
+  figuur:
+    opties: |-
+      7.2cm
+    code: |-
+      \begin{tabular}{@{}c@{\hspace{3mm}}c@{}}
+        \minigrafiek{grafiek 1}{-.1}{1.25}{0.5,1}{1/1,2/.5,3/.75,4/.625,5/.6875,6/.65625} &
+        \minigrafiek{grafiek 2}{-.1}{1.25}{0.5,1}{1/1,2/.5,3/.25,4/.125,5/.0625,6/.03125} \\[2mm]
+        \minigrafiek{grafiek 3}{-.2}{2.5}{1,2}{1/1,2/1.5,3/1.75,4/1.875,5/1.9375,6/1.96875} &
+        \minigrafiek{grafiek 4}{-.4}{5}{1,2,3,4}{1/.5,2/1.1667,3/1.9167,4/2.7167,5/3.55,6/4.4071}
+      \end{tabular}
+  opgave: |-
+    Elke grafiek toont de partieelsommen $s_1$ tot $s_6$ van een reeks. Welke grafiek hoort bij de reeks in a, b en c? Online geef je het nummer.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\displaystyle\sominf{n=1} \frac{1}{2^{n-1}}$
+      antwoord: |-
+        grafiek 3: $s_1 = 1$, $s_2 = \tfrac32$, $s_3 = \tfrac74$, \ldots
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            In grafiek 2 lees je de termen $1$, $\tfrac12$, $\tfrac14$, \ldots\ af. De grafieken tonen de partieelsommen: tel de termen op.
+    - opgave: |-
+        $\displaystyle\sominf{n=1} \Bigl(-\frac12\Bigr)^{n-1}$
+      antwoord: |-
+        grafiek 1: $s_1 = 1$, $s_2 = \tfrac12$, $s_3 = \tfrac34$, \ldots
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            $s_1$ en $s_2$ kloppen, maar de derde term is positief: $s_3 = 1 - \tfrac12 + \tfrac14 = \tfrac34$.
+    - opgave: |-
+        $\displaystyle\sominf{n=1} \frac{n}{n+1}$
+      antwoord: |-
+        grafiek 4: $s_1 = \tfrac12$, en je telt telkens bijna 1 bij
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            De termen gaan naar 1, maar de partieelsommen vlakken niet af: je telt telkens bijna 1 bij. Kijk ook naar $s_1 = \tfrac12$.
+    - opgave: |-
+        Bepaal de term $u_2$ van de reeks bij grafiek 2.
+      antwoord: |-
+        $u_2 = s_2 - s_1 = \tfrac12 - 1 = -\tfrac12$
+      nakijken: {getal: -0.5}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is $s_2$, of het verschil in de verkeerde volgorde. De grafiek daalt: $u_2 = s_2 - s_1$ is negatief.
+    - opgave: |-
+        Bij grafiek 2 is $s_n = \tfrac{1}{2^{n-1}}$ voor elke $n$. Wat is de som van die reeks?
+      antwoord: |-
+        $\lim s_n = 0$
+      nakijken: {getal: 0}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Je telde de partieelsommen op. De som van de reeks is de limiet van $s_n$.
+
 - id: b1-mr
   soort: bundel
   niveau: 1
@@ -186,6 +253,121 @@
       antwoord: |-
         $q = \cos^2\tfrac\pi6 = \tfrac34$: $\dfrac{1}{1 - 3/4} = 4$
       nakijken: {getal: 4}
+
+- id: b1-stroken
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Meetkundige reeks
+  sectie: 1
+  tags: [meetkundige reeks, figuur]
+  figuur:
+    opties: |-
+      6.6cm
+    code: |-
+      \begin{tikzpicture}[x=6.3cm,y=1.5cm]
+        \foreach \k in {1,...,4}{%
+          \pgfmathsetmacro{\l}{1-3^(1-\k)}
+          \pgfmathsetmacro{\d}{3^(-\k)}
+          \fill[accent!45] (\l,0) rectangle ({\l+\d},1);
+          \draw[accent] ({\l+\d},0) -- ({\l+\d},1) ({\l+2*\d},0) -- ({\l+2*\d},1);}
+        \draw[accent,thick] (0,0) rectangle (1,1);
+      \end{tikzpicture}
+  opgave: |-
+    Verdeel een strook in drie gelijke delen. Kleur het linkse deel, laat het middelste wit, en verdeel het rechtse opnieuw in drie gelijke delen. Zo ga je eindeloos door. De figuur toont vier stappen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk deel van de strook is gekleurd na drie stappen?
+      antwoord: |-
+        $\tfrac13 + \tfrac19 + \tfrac1{27} = \tfrac{13}{27}$
+      nakijken: {getal: 0.4815, tol: 0.001}
+      fouten:
+        - antwoord: 0.037
+          uitleg: |-
+            Dat is alleen het deel dat er in de derde stap bij komt. Tel de drie stappen op.
+    - opgave: |-
+        Welk deel is gekleurd als je eindeloos doorgaat?
+      antwoord: |-
+        $\dfrac{1/3}{1 - 1/3} = \tfrac12$. Dat zie je ook zo: elke stap kleurt evenveel als ze wit laat.
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 1.5
+          uitleg: |-
+            De eerste term is $\tfrac13$, niet 1. Meer dan de hele strook kan ook niet.
+    - opgave: |-
+        Verdeel nu telkens in vijf gelijke delen: je kleurt er drie, laat er één wit en verdeelt het laatste opnieuw. Welk deel is op den duur gekleurd?
+      antwoord: |-
+        $\dfrac{3/5}{1 - 1/5} = \tfrac34$
+      nakijken: {getal: 0.75}
+      fouten:
+        - antwoord: 0.6
+          uitleg: |-
+            Dat is het deel na één stap. In het laatste vijfde kleur je verder.
+        - antwoord: 1.5
+          uitleg: |-
+            Het quotiënt is niet $\tfrac35$: je gaat telkens verder in $\tfrac15$ van het vorige stuk.
+    - opgave: |-
+        Iemand verdeelt telkens in $k$ gelijke delen: één deel kleuren, één deel opnieuw verdelen, de rest wit laten. Op den duur is $\tfrac1{12}$ gekleurd. Bepaal $k$.
+      antwoord: |-
+        $\dfrac{1/k}{1 - 1/k} = \dfrac{1}{k - 1} = \tfrac1{12}$, dus $k = 13$
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 12
+          uitleg: |-
+            Dan is na de eerste stap al $\tfrac1{12}$ gekleurd, en daarna komt er nog bij.
+
+- id: b1-rest
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Meetkundige reeks
+  sectie: 1
+  tags: [meetkundige reeks, rest]
+  opgave: |-
+    Een meetkundige reeks heeft een positieve eerste term en een quotiënt $q$ met $0 < q < 1$. Tel je alleen de eerste $N$ termen op, dan mis je de rest $r_N = u_{N+1} + u_{N+2} + \cdots$
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $q = 0{,}9$. Hoeveel keer zo groot als de laatst opgetelde term $u_N$ is de rest $r_N$?
+      antwoord: |-
+        $r_N = \dfrac{0{,}9\,u_N}{1 - 0{,}9} = 9\,u_N$, dus $9$ keer
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 10
+          uitleg: |-
+            Dan tel je $u_N$ zelf mee. De rest begint bij $u_{N+1} = 0{,}9\,u_N$.
+    - opgave: |-
+        De eerste term van een reeks met $q = 0{,}9$ is 1. Waar of niet waar: stop je net na de eerste term die kleiner is dan $0{,}001$, dan is ook de rest kleiner dan $0{,}001$.
+      antwoord: |-
+        niet waar: de rest is 9 keer die term, en dus ongeveer $0{,}009$. Een kleine laatste term betekent niet dat je dicht bij de som bent.
+      nakijken: {waar: false}
+    - opgave: |-
+        Bij welk quotiënt is de rest altijd even groot als de laatst opgetelde term?
+      antwoord: |-
+        $\dfrac{q}{1 - q} = 1$, dus $q = \tfrac12$
+      nakijken: {getal: 0.5}
+    - opgave: |-
+        De eerste twee termen zijn samen $64\,\%$ van de som. Bepaal $q$.
+      antwoord: |-
+        $s_2 = S(1 - q^2)$, dus $q^2 = 0{,}36$ en $q = 0{,}6$
+      nakijken: {getal: 0.6}
+      fouten:
+        - antwoord: 0.8
+          uitleg: |-
+            $q^2$ is het deel dat je mist, niet het deel dat je hebt: $1 - q^2 = 0{,}64$.
+        - antwoord: 0.36
+          uitleg: |-
+            Dat is $q^2$. Trek nog de vierkantswortel.
+    - opgave: |-
+        Hoeveel termen van de reeks uit d heb je minstens nodig voor $99\,\%$ van de som?
+      antwoord: |-
+        $0{,}6^n \leqslant 0{,}01$ geeft $n \geqslant 9{,}01\ldots$, dus $10$ termen
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            $0{,}6^9 \approx 0{,}0101$ is nog net groter dan $0{,}01$. Rond bij \textit{minstens} naar boven af.
 
 - id: b1-tel
   soort: bundel
@@ -305,6 +487,138 @@
       antwoord: |-
         $\dfrac3n - \dfrac{2}{n+1}$
       nakijken: {getallen: [3, -2]}
+
+- id: b1-getallenas
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Telescoperende reeksen
+  sectie: 1
+  tags: [telescoperende reeks, figuur]
+  figuur:
+    opties: |-
+      7.4cm
+    code: |-
+      \begin{tikzpicture}[x=1.05cm,y=1cm,font=\scriptsize]
+        \draw[->,grijs] (.6,0) -- (7.5,0);
+        \foreach \t in {1,...,7} \draw[grijs] (\t,.07) -- (\t,-.07) node[below,text=black] {$\t$};
+        \foreach \n in {5,...,40} \fill[accent] ({1+6/\n},0) circle (1pt);
+        \foreach \n/\p in {1/7,2/4,3/3,4/2.5}{%
+          \fill[accent] (\p,0) circle (1.8pt);
+          \node[above=2pt,text=accent] at (\p,0) {$b_{\n}$};}
+        \foreach \a/\b/\n in {4/7/1,3/4/2,2.5/3/3}{%
+          \draw[lijngrijs,densely dashed] (\a,-.45) -- (\a,-.85) (\b,-.45) -- (\b,-.85);
+          \draw[<->] (\a,-.75) -- (\b,-.75) node[midway,below] {$u_{\n}$};}
+      \end{tikzpicture}
+  opgave: |-
+    De getallen $b_1$, $b_2$, $b_3$, \ldots\ op de getallenas dalen en gaan naar 1. Het getal $b_4$ ligt midden tussen 2 en 3. Voor elke $n$ is $u_n = b_n - b_{n+1}$. Lees af en bereken.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        de termen $u_1$ en $u_2$ \ (online in die volgorde)
+      antwoord: |-
+        $u_1 = 3$, $u_2 = 1$
+      nakijken: {getallen: [3, 1]}
+      fouten:
+        - antwoord: [7, 4]
+          uitleg: |-
+            Dat zijn $b_1$ en $b_2$. Een term is de afstand tussen twee opeenvolgende punten.
+    - opgave: |-
+        de partieelsom $s_3 = u_1 + u_2 + u_3$
+      antwoord: |-
+        $s_3 = b_1 - b_4 = 7 - 2{,}5 = 4{,}5$
+      nakijken: {getal: 4.5}
+      fouten:
+        - antwoord: 4
+          uitleg: |-
+            Je stopte bij $b_3$, maar $u_3$ loopt nog tot $b_4$.
+    - opgave: |-
+        de som van de reeks $\displaystyle\sominf{n=1} u_n$
+      antwoord: |-
+        $b_1 - \lim b_n = 7 - 1 = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            De getallen $b_n$ gaan naar 1, niet naar 0: trek die limiet nog af.
+    - opgave: |-
+        de som $\displaystyle\sominf{n=3} u_n$
+      antwoord: |-
+        $b_3 - \lim b_n = 3 - 1 = 2$
+      nakijken: {getal: 2}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Trek ook hier de limiet 1 van $b_n$ af.
+        - antwoord: 1.5
+          uitleg: |-
+            Je begon bij $b_4$. De eerste term is $u_3$, en die begint bij $b_3$.
+
+- id: b1-driestappen
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Telescoperende reeksen
+  tags: [telescoperende reeks, partieelsom]
+  opgave: |-
+    Soms vallen getallen weg die verder uit elkaar staan. Bij a en b is ${u_n = b_n - b_{n+3}}$, met ${b_1 = 7}$, $b_2 = 5$, $b_3 = 4$ en $\displaystyle\lim_{n\to+\infty} b_n = 2$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de partieelsom $s_{10}$?
+      antwoord: |-
+        (B): $b_4$ tot $b_{10}$ komen één keer met een plus en één keer met een min voor
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              $b_1 - b_{11}$
+            - |-
+              $b_1 + b_2 + b_3 - b_{11} - b_{12} - b_{13}$
+            - |-
+              $b_1 + b_2 + b_3 - b_{13}$
+            - |-
+              $b_1 + b_2 + b_3 - b_8 - b_9 - b_{10}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat klopt als $u_n = b_n - b_{n+1}$. Hier valt $b_2$ niet weg: geen enkele term bevat $-b_2$.
+        - antwoord: 2
+          uitleg: |-
+            Vooraan blijven er drie over, en achteraan dus ook: $-b_{11}$ komt uit $u_8$, en geen enkele term bevat $+b_{11}$.
+        - antwoord: 3
+          uitleg: |-
+            De laatste term is $u_{10} = b_{10} - b_{13}$: $b_{10}$ komt ook met een plus voor.
+      sectie: 1
+    - opgave: |-
+        Bereken de som van de reeks.
+      antwoord: |-
+        $7 + 5 + 4 - 3 \cdot 2 = 10$
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 16
+          uitleg: |-
+            De drie laatste getallen gaan elk naar 2, niet naar 0.
+        - antwoord: 14
+          uitleg: |-
+            Achteraan blijven er drie getallen over die elk naar 2 gaan: trek $3 \cdot 2$ af.
+        - antwoord: 5
+          uitleg: |-
+            Dat is $b_1 - \lim b_n$, voor $u_n = b_n - b_{n+1}$. Hier blijven er vooraan drie getallen over.
+      sectie: 1
+    - opgave: |-
+        Voor welk natuurlijk getal $k$ is $\displaystyle\sominf{n=1} \Bigl(\frac1n - \frac{1}{n+k}\Bigr) = \frac{137}{60}$?
+      antwoord: |-
+        de som is $1 + \tfrac12 + \cdots + \tfrac1k$, en dat is $\tfrac{137}{60}$ voor $k = 5$
+      nakijken: {getal: 5}
+      sectie: 1
+    - opgave: |-
+        Waar of niet waar: als je $k$ groot genoeg kiest, is de som in c groter dan 1000.
+      antwoord: |-
+        waar: de som is de $k$-de partieelsom van de harmonische reeks, en die groeit boven elke grens
+      nakijken: {waar: true}
+      sectie: 3
 
 - id: b1-reg
   soort: bundel
@@ -487,6 +801,111 @@
             - |-
               de test zegt niets
 
+- id: b1-watvolgt
+  soort: bundel
+  niveau: 1
+  thema: |-
+    De termen gaan naar nul
+  sectie: 2
+  tags: [termen naar nul, partieelsom, meerkeuze]
+  opgave: |-
+    Van een reeks $\sominf{n=1} u_n$ met partieelsommen $s_n$ weet je alleen wat er staat. Wat volgt eruit?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $\displaystyle\lim_{n\to+\infty} u_n = 0{,}001$
+      antwoord: |-
+        (B) de reeks divergeert: de termen gaan niet naar 0
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de reeks convergeert
+            - |-
+              de reeks divergeert
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Klein is niet genoeg: na een tijd tel je telkens ongeveer $0{,}001$ bij, en dat groeit boven elke grens.
+        - antwoord: 2
+          uitleg: |-
+            Dat zou zo zijn als de limiet 0 was. Hier gaan de termen niet naar 0.
+    - opgave: |-
+        $\displaystyle\lim_{n\to+\infty} u_n = 0$
+      antwoord: |-
+        (C) dat kun je niet weten: $\sum \tfrac1{2^n}$ convergeert, $\sum \tfrac1n$ divergeert
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              de reeks convergeert
+            - |-
+              de reeks divergeert
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Ook bij de harmonische reeks gaan de termen naar 0, en die divergeert.
+    - opgave: |-
+        $\displaystyle\lim_{n\to+\infty} s_n = 0$
+      antwoord: |-
+        (A) de reeks convergeert, met som 0
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              de reeks convergeert
+            - |-
+              de reeks divergeert
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Hier gaan de partieelsommen naar 0, niet de termen. Hun limiet is de som van de reeks.
+    - opgave: |-
+        $u_n = 3$ voor elke even $n$
+      antwoord: |-
+        (B) de reeks divergeert: wat de andere termen ook zijn, $u_n$ gaat niet naar 0
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              de reeks convergeert
+            - |-
+              de reeks divergeert
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Je kent de oneven termen niet, maar dat hoeft ook niet: er blijven termen gelijk aan 3, dus $u_n$ gaat niet naar 0.
+    - opgave: |-
+        $\displaystyle\lim_{n\to+\infty} (s_n - s_{n-1}) = 0$
+      antwoord: |-
+        (C) dat kun je niet weten: $s_n - s_{n-1} = u_n$, dus er staat alleen dat de termen naar 0 gaan
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              de reeks convergeert
+            - |-
+              de reeks divergeert
+            - |-
+              dat kun je niet weten
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat $s_n$ steeds trager verandert, betekent niet dat $s_n$ een limiet heeft. Denk aan de harmonische reeks.
+
 - id: b1-harm
   soort: bundel
   niveau: 1
@@ -612,6 +1031,71 @@
       antwoord: |-
         nee: per figuurtje zijn het er gemiddeld $s_n$, en de harmonische reeks divergeert. Het groeit wel traag, ongeveer als $\ln n$.
 
+- id: b1-blokken
+  soort: bundel
+  niveau: 2
+  thema: |-
+    De harmonische reeks
+  sectie: 3
+  tags: [harmonische reeks, tabel]
+  figuur:
+    opties: |-
+      6.2cm
+    code: |-
+      {\small\renewcommand{\arraystretch}{1.3}\begin{tabular}[t]{|c|c|c|}\hline
+      blok & noemers & som van het blok \\\hline
+      1 & 1 tot 9 & $2{,}829$ \\\hline
+      2 & 10 tot 99 & $2{,}348$ \\\hline
+      3 & 100 tot 999 & $2{,}307$ \\\hline
+      4 & 1000 tot 9999 & $2{,}303$ \\\hline
+      \end{tabular}}
+  opgave: |-
+    Zet de termen van de harmonische reeks $\sominf{n=1} \frac1n$ in blokken: in blok $k$ staan de breuken waarvan de noemer $k$ cijfers heeft. De tabel geeft de som van elk blok, afgerond op drie decimalen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel termen telt blok 4?
+      antwoord: |-
+        $9999 - 999 = 9000$
+      nakijken: {getal: 9000}
+      fouten:
+        - antwoord: 8999
+          uitleg: |-
+            Van 1000 tot en met 9999: tel er één bij het verschil.
+        - antwoord: 9999
+          uitleg: |-
+            Dat is het aantal termen van de vier blokken samen.
+    - opgave: |-
+        Vervang in blok 4 elke noemer door 10\,000. Welke ondergrens voor de som van het blok geeft dat?
+      antwoord: |-
+        $9000 \cdot \tfrac{1}{10\,000} = 0{,}9$. Voor elk ander blok vind je zo dezelfde ondergrens, dus de reeks divergeert.
+      nakijken: {getal: 0.9}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Het blok telt geen 10\,000 termen: de eerste 999 noemers horen er niet bij.
+    - opgave: |-
+        Neem aan dat de blokken 5 en 6 elk ook ongeveer $2{,}303$ opleveren. Schat $s_{999\,999}$ op één decimaal.
+      antwoord: |-
+        $2{,}829 + 2{,}348 + 2{,}307 + 3 \cdot 2{,}303 = 14{,}393 \approx 14{,}4$
+      nakijken: {getal: 14.4, tol: 0.05}
+      fouten:
+        - antwoord: 12.1
+          uitleg: |-
+            Je telde maar vijf blokken. De noemer 999\,999 heeft zes cijfers.
+    - opgave: |-
+        Neem aan dat elk volgend blok ongeveer $2{,}303$ oplevert. Hoeveel cijfers heeft $n$ als $s_n$ voor het eerst groter is dan 30?
+      antwoord: |-
+        na blok 4 is de som $9{,}787$, en $\tfrac{30 - 9{,}787}{2{,}303} \approx 8{,}8$: het gebeurt in het negende blok daarna, dus $n$ heeft $13$ cijfers
+      nakijken: {getal: 13}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            Dat is het aantal blokken na blok 4. Tel de eerste vier blokken erbij.
+        - antwoord: 12
+          uitleg: |-
+            Na blok 12 is de som ongeveer $28{,}2$: dat is nog geen 30.
+
 - id: b1-proc1
   soort: bundel
   niveau: 1
@@ -644,6 +1128,54 @@
         $\dfrac{90}{1 - 2/3} = 270$ cm: nee
       nakijken: {getal: 270, eenheid: cm}
 
+- id: b1-festival
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Oneindige processen
+  sectie: 4
+  tags: [context, meetkundige reeks]
+  opgave: |-
+    Een muziekfestival geeft 2 miljoen euro uit in een stad: dat is ronde 1. Wie dat geld ontvangt, geeft $60\,\%$ ervan opnieuw uit in de stad: dat is ronde 2. Wie dat ontvangt, geeft er weer $60\,\%$ van uit in de stad, en zo verder.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel euro wordt er in ronde 4 uitgegeven?
+      antwoord: |-
+        $2\,000\,000 \cdot 0{,}6^3 = 432\,000$ euro
+      nakijken: {getal: 432000, eenheid: euro}
+      fouten:
+        - antwoord: 259200
+          uitleg: |-
+            Dat is ronde 5. Ronde 1 is de 2 miljoen zelf, dus bij ronde 4 vermenigvuldig je drie keer met $0{,}6$.
+    - opgave: |-
+        Hoeveel miljoen euro wordt er in alle rondes samen uitgegeven?
+      antwoord: |-
+        $\dfrac{2}{1 - 0{,}6} = 5$ miljoen euro
+      nakijken: {getal: 5}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Dat zijn alle rondes na de eerste. De 2 miljoen van ronde 1 telt ook mee.
+    - opgave: |-
+        In welke ronde wordt er voor het eerst minder dan 1000 euro uitgegeven?
+      antwoord: |-
+        $2\,000\,000 \cdot 0{,}6^{n-1} < 1000$ geeft $n - 1 > 14{,}8\ldots$, dus in ronde $16$
+      nakijken: {getal: 16}
+      fouten:
+        - antwoord: 15
+          uitleg: |-
+            In ronde 15 is het nog ongeveer 1567 euro. De exponent is $n - 1$, niet $n$.
+    - opgave: |-
+        De stad wil dat de 2 miljoen euro samen met alle volgende rondes 8 miljoen euro oplevert. Hoeveel procent moet er dan telkens opnieuw in de stad uitgegeven worden?
+      antwoord: |-
+        $\dfrac{2}{1 - q} = 8$, dus $q = 0{,}75$: $75\,\%$
+      nakijken: {getal: 75, eenheid: '%'}
+      fouten:
+        - antwoord: 25
+          uitleg: |-
+            Dat is $1 - q$: het deel dat de stad telkens verlaat of gespaard wordt.
+
 - id: b1-decimaal
   soort: bundel
   niveau: 1
@@ -671,6 +1203,71 @@
       antwoord: |-
         $3 + \tfrac{6}{100} \cdot \tfrac{10}{9} = \tfrac{46}{15}$
       nakijken: {getal: 3.067, tol: 0.01}
+
+- id: b1-talstelsel
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Repeterende decimalen
+  sectie: 1
+  tags: [meetkundige reeks, repeterend decimaal, talstelsel]
+  opgave: |-
+    In het talstelsel met grondtal $g$ betekent $0{,}c_1c_2c_3\ldots$ de som $\dfrac{c_1}{g} + \dfrac{c_2}{g^2} + \dfrac{c_3}{g^3} + \cdots$ In het tweetallig stelsel ($g = 2$) is $0{,}101$ dus gelijk aan $\tfrac12 + \tfrac18 = \tfrac58$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke breuk is $0{,}010101\ldots$ in het tweetallig stelsel?
+      antwoord: |-
+        $\tfrac14 + \tfrac1{16} + \tfrac1{64} + \cdots = \dfrac{1/4}{1 - 1/4} = \tfrac13$
+      nakijken: {getal: 0.3333, tol: 0.001}
+      fouten:
+        - antwoord: 0.0101
+          uitleg: |-
+            Dat is $\tfrac1{99}$, de waarde in het tientallig stelsel. Hier staan na de komma halven, vierden, achtsten, \ldots
+        - antwoord: 0.6667
+          uitleg: |-
+            De eerste 1 staat op de tweede plaats na de komma: ze is $\tfrac14$ waard, niet $\tfrac12$.
+    - opgave: |-
+        Welke breuk is $0{,}121212\ldots$ in het drietallig stelsel ($g = 3$)?
+      antwoord: |-
+        $\tfrac13 + \tfrac29 = \tfrac59$ per groepje van twee, met quotiënt $\tfrac19$: $\dfrac{5/9}{1 - 1/9} = \tfrac58$
+      nakijken: {getal: 0.625}
+      fouten:
+        - antwoord: 0.8333
+          uitleg: |-
+            Het quotiënt is niet $\tfrac13$: elk groepje van twee cijfers schuift twee plaatsen op, dus $q = \tfrac19$.
+    - opgave: |-
+        In het tientallig stelsel is $0{,}4999\ldots$ gelijk aan $0{,}5$. Welke schrijfwijze is in het tweetallig stelsel gelijk aan $0{,}1$?
+      antwoord: |-
+        (A): $\tfrac14 + \tfrac18 + \tfrac1{16} + \cdots = \dfrac{1/4}{1 - 1/2} = \tfrac12$
+      nakijken:
+        keuze:
+          juist: 0
+          opties:
+            - |-
+              $0{,}01111\ldots$
+            - |-
+              $0{,}01010\ldots$
+            - |-
+              $0{,}00111\ldots$
+            - |-
+              $0{,}11111\ldots$
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            Dat is $\tfrac18 + \tfrac1{16} + \cdots = \tfrac14$, de helft te weinig.
+        - antwoord: 3
+          uitleg: |-
+            Dat is $\tfrac12 + \tfrac14 + \tfrac18 + \cdots = 1$.
+    - opgave: |-
+        Bij welk grondtal $g$ is $0{,}222\ldots$ gelijk aan $\tfrac14$?
+      antwoord: |-
+        $\dfrac{2/g}{1 - 1/g} = \dfrac{2}{g - 1} = \tfrac14$, dus $g = 9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 8
+          uitleg: |-
+            Dan is het eerste cijfer alleen al $\tfrac28 = \tfrac14$ waard, en er komt nog bij.
 
 - id: b1-proc2
   soort: bundel
@@ -710,6 +1307,195 @@
               eindig
             - |-
               oneindig
+
+- id: b1-dak
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Oneindige processen
+  sectie: 4
+  tags: [context, meetkundige reeks, figuur]
+  figuur:
+    opties: |-
+      7.4cm
+    code: |-
+      \begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\scriptsize]
+        \foreach \k in {0,...,14}{%
+          \pgfmathsetmacro{\z}{1.5*0.75^\k}
+          \pgfmathsetmacro{\l}{6*(1-0.75^\k)}
+          \draw[accent,fill=accent!20] (\l,0) rectangle ({\l+\z},\z);}
+        \draw[thick] (0,0) -- (6,0) -- (0,2) -- cycle;
+        \foreach \x/\y/\n in {.75/.75/1,2.0625/.5625/2,3.0469/.4219/3} \node at (\x,\y) {\n};
+        \draw[<->] (-.2,0) -- (-.2,2) node[midway,left] {2 m};
+        \draw[<->] (0,-.2) -- (6,-.2) node[midway,below] {6 m};
+      \end{tikzpicture}
+  opgave: |-
+    De zijmuur van een zolder is een rechthoekige driehoek, 2 m hoog en 6 m breed. Tegen die muur teken je vierkante kasten naast elkaar, van links naar rechts. Elke kast raakt met haar hoek rechtsboven het dak. De eerste kast heeft een zijde van $1{,}5$ m. In gedachten gaat dat eindeloos door.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Rechts van de eerste kast blijft een driehoek over met dezelfde vorm als de hele muur. Hoeveel meter is de zijde van de tweede kast?
+      antwoord: |-
+        de nieuwe driehoek is $1{,}5$ m hoog in plaats van 2 m, dus de factor is $0{,}75$: $1{,}5 \cdot 0{,}75 = 1{,}125$ m
+      nakijken: {getal: 1.125, tol: 0.005, eenheid: m}
+    - opgave: |-
+        Hoeveel vierkante meter van de muur bedekken alle kasten samen? Rond af op twee decimalen.
+      antwoord: |-
+        $\dfrac{1{,}5^2}{1 - 0{,}75^2} = \tfrac{36}{7} \approx 5{,}14$ m²
+      nakijken: {getal: 5.143, tol: 0.01}
+      fouten:
+        - antwoord: 9
+          uitleg: |-
+            De zijden krimpen met factor $0{,}75$, de oppervlaktes met factor $0{,}75^2$. De hele muur is trouwens maar 6 m².
+        - antwoord: 6
+          uitleg: |-
+            Dat is de oppervlakte van de hele muur, of de som van de zijden. Tel de oppervlaktes van de kasten op.
+    - opgave: |-
+        Hoeveel procent van de muur blijft onbedekt? Rond af op één decimaal.
+      antwoord: |-
+        $1 - \dfrac{36/7}{6} = \tfrac17 \approx 14{,}3\,\%$
+      nakijken: {getal: 14.3, tol: 0.1, eenheid: '%'}
+      fouten:
+        - antwoord: 85.7
+          uitleg: |-
+            Dat is het deel dat wel bedekt is.
+    - opgave: |-
+        Een andere zolder is ook 2 m hoog, maar daar heeft de eerste kast een zijde van $1{,}6$ m. Hoeveel meter breed is die muur?
+      antwoord: |-
+        de factor is $\tfrac{1{,}6}{2} = 0{,}8$, en de zijden vullen samen de hele breedte: $\dfrac{1{,}6}{1 - 0{,}8} = 8$ m
+      nakijken: {getal: 8, eenheid: m}
+      fouten:
+        - antwoord: 6.4
+          uitleg: |-
+            De breedte is niet evenredig met de zijde van de eerste kast, want de hoogte blijft 2 m. Zoek eerst de factor.
+
+- id: b1-dubbelglas
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Oneindige processen
+  sectie: 4
+  tags: [context, meetkundige reeks, figuur]
+  figuur:
+    opties: |-
+      5.6cm
+    code: |-
+      \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>={Stealth[length=1.6mm]}]
+        \fill[black!12] (0,-.2) rectangle (.12,3.3);
+        \fill[black!12] (2,-.2) rectangle (2.12,3.3);
+        \draw[grijs] (0,-.2) rectangle (.12,3.3) (2,-.2) rectangle (2.12,3.3);
+        \draw[accent,thick,->] (-1.3,3.289) -- (-.6,3.009);
+        \draw[accent,thick] (-.6,3.009) -- (.06,2.745) -- (2.06,1.945) -- (.06,1.145) -- (2.06,.345);
+        \draw[accent,thick,->] (2.06,1.945) -- (3.1,1.529) node[right] {bundel 1};
+        \draw[accent,thick,->] (2.06,.345) -- (3.1,-.071) node[right] {bundel 2};
+        \draw[accent,dashed] (2.06,.345) -- (1.06,-.055);
+        \draw[accent,->] (.06,2.745) -- (-.9,2.361);
+        \draw[accent,->] (.06,1.145) -- (-.9,.761);
+        \node[above] at (.06,3.3) {ruit 1};
+        \node[above] at (2.06,3.3) {ruit 2};
+        \node[below left] at (-.9,3.12) {licht};
+      \end{tikzpicture}
+  opgave: |-
+    Een ruit kaatst ongeveer $8\,\%$ van het licht terug. Neem aan dat ze de andere $92\,\%$ doorlaat. Bij dubbel glas kaatst een deel van het licht tussen de twee ruiten heen en weer. Bij elke keer dat het ruit 2 bereikt, gaat er een bundel naar binnen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Hoeveel procent van het licht zit in bundel 1? Rond af op één decimaal.
+      antwoord: |-
+        $0{,}92^2 = 0{,}8464$: ongeveer $84{,}6\,\%$
+      nakijken: {getal: 84.6, tol: 0.05, eenheid: '%'}
+      fouten:
+        - antwoord: 84
+          uitleg: |-
+            De tweede ruit kaatst $8\,\%$ terug van wat er aankomt, niet van al het licht: vermenigvuldig twee keer met $0{,}92$.
+    - opgave: |-
+        Met welke factor vermenigvuldig je een bundel om de volgende te krijgen?
+      antwoord: |-
+        het licht kaatst nog eens terug op ruit 2 en op ruit 1: $0{,}08^2 = 0{,}0064$
+      nakijken: {getal: 0.0064, tol: 0.00001}
+      fouten:
+        - antwoord: 0.08
+          uitleg: |-
+            Tussen twee bundels kaatst het licht twee keer terug: op ruit 2 en op ruit 1.
+        - antwoord: 0.16
+          uitleg: |-
+            Twee keer terugkaatsen is twee keer vermenigvuldigen met $0{,}08$, niet optellen.
+    - opgave: |-
+        Hoeveel procent van het licht komt er in totaal door het dubbele glas? Rond af op één decimaal.
+      antwoord: |-
+        $\dfrac{0{,}8464}{1 - 0{,}0064} \approx 0{,}8519$: ongeveer $85{,}2\,\%$
+      nakijken: {getal: 85.2, tol: 0.05, eenheid: '%'}
+      fouten:
+        - antwoord: 84.6
+          uitleg: |-
+            Dat is alleen bundel 1. Tel ook de volgende bundels mee.
+        - antwoord: 92
+          uitleg: |-
+            Met quotiënt $0{,}08$ vind je zoveel als één ruit doorlaat. Tussen twee bundels kaatst het licht twee keer terug.
+    - opgave: |-
+        Een ander soort ruit kaatst een deel $r$ terug en laat de rest door. Twee zulke ruiten laten samen $80\,\%$ van het licht door. Hoeveel procent kaatst één ruit terug? Rond af op één decimaal.
+      antwoord: |-
+        $\dfrac{(1 - r)^2}{1 - r^2} = \dfrac{1 - r}{1 + r} = 0{,}8$, dus $r = \tfrac19 \approx 11{,}1\,\%$
+      nakijken: {getal: 11.1, tol: 0.05, eenheid: '%'}
+      fouten:
+        - antwoord: 10.6
+          uitleg: |-
+            Je loste $(1 - r)^2 = 0{,}8$ op: dan telt alleen de eerste bundel mee.
+        - antwoord: 10
+          uitleg: |-
+            Je verdeelde de $20\,\%$ over de twee ruiten. Het licht kaatst ook tussen de ruiten heen en weer.
+
+- id: b1-taart
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Oneindige processen
+  sectie: 4
+  tags: [context, meetkundige reeks, parameter]
+  opgave: |-
+    Mila en Noor eten om beurten van een taart, in gedachten eindeloos lang. Mila begint. Ze neemt telkens $\tfrac14$ van wat er nog ligt. Noor neemt telkens $\tfrac13$ van wat er dan nog ligt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk deel van de taart ligt er nog als ze elk één keer genomen hebben?
+      antwoord: |-
+        $\tfrac34 \cdot \tfrac23 = \tfrac12$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0.4167
+          uitleg: |-
+            Noor neemt $\tfrac13$ van de rest, niet $\tfrac13$ van de hele taart.
+    - opgave: |-
+        Welk deel van de taart krijgt Mila in totaal?
+      antwoord: |-
+        $\tfrac14 + \tfrac14 \cdot \tfrac12 + \tfrac14 \cdot \tfrac14 + \cdots = \dfrac{1/4}{1 - 1/2} = \tfrac12$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 0.3333
+          uitleg: |-
+            Je nam $\tfrac14$ als quotiënt. Tussen twee beurten van Mila blijft er $\tfrac12$ van de taart over.
+        - antwoord: 1
+          uitleg: |-
+            Je nam $\tfrac34$ als quotiënt, maar tussen twee beurten van Mila eet Noor ook.
+    - opgave: |-
+        Waar of niet waar: Noor krijgt in totaal meer dan Mila, want ze neemt telkens een groter deel.
+      antwoord: |-
+        niet waar: Noor krijgt ook de helft, want $\tfrac13$ van $\tfrac34$ is $\tfrac14$: in elke ronde nemen ze evenveel
+      nakijken: {waar: false}
+    - opgave: |-
+        De volgende keer neemt Mila telkens $\tfrac15$ van wat er ligt. Welk deel van wat er dan nog ligt, moet Noor telkens nemen om in totaal evenveel te krijgen als Mila?
+      antwoord: |-
+        in elke ronde evenveel: $\tfrac45\,b = \tfrac15$, dus $b = \tfrac14$
+      nakijken: {getal: 0.25}
+      fouten:
+        - antwoord: 0.2
+          uitleg: |-
+            Dan neemt Noor $\tfrac15$ van $\tfrac45$, en dat is minder dan $\tfrac15$.
+    - opgave: |-
+        Nu nemen ze allebei telkens hetzelfde deel $p$ van wat er ligt, met $0 < p < 1$. Mila begint en krijgt in totaal $\tfrac47$ van de taart. Bepaal $p$.
+      antwoord: |-
+        $\dfrac{p}{1 - (1 - p)^2} = \dfrac{p}{2p - p^2} = \dfrac{1}{2 - p} = \tfrac47$, dus $p = \tfrac14$
+      nakijken: {getal: 0.25}
 
 - id: b1-fouten
   soort: bundel
@@ -834,6 +1620,118 @@
       nakijken: {waar: true}
       sectie: 2
 
+- id: b1-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Altijd, soms of nooit
+  tags: [altijd soms nooit, rekenregels, meerkeuze]
+  opgave: |-
+    Klopt de uitspraak altijd, soms of nooit? Verklaar, of geef een voorbeeld en een tegenvoorbeeld.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De partieelsommen van $\sum u_n$ en van $\sum w_n$ gaan naar $+\infty$. Dan convergeert $\sum (u_n - w_n)$.
+      antwoord: |-
+        (B) soms: wel bij $u_n = \tfrac1n$ en $w_n = \tfrac1{n+1}$, niet bij $u_n = \tfrac2n$ en $w_n = \tfrac1n$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De rekenregel voor een verschil geldt alleen als beide reeksen convergeren. Neem $u_n = \tfrac2n$ en $w_n = \tfrac1n$.
+        - antwoord: 2
+          uitleg: |-
+            De termen kunnen tegen elkaar wegvallen. Neem $u_n = \tfrac1n$ en $w_n = \tfrac1{n+1}$.
+      sectie: 3
+    - opgave: |-
+        $\sum u_n$ convergeert. Dan convergeert ook $\sum (u_n + 0{,}001)$.
+      antwoord: |-
+        (C) nooit: $u_n \to 0$, dus de nieuwe termen gaan naar $0{,}001$ en niet naar 0
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Je telt oneindig veel keer $0{,}001$ bij. Kijk naar de limiet van de nieuwe termen.
+      sectie: 2
+    - opgave: |-
+        $\sum u_n = 4$ en $\sum w_n = 3$. Dan is $\sum u_n w_n = 12$.
+      antwoord: |-
+        (B) soms: niet bij $u_n = \tfrac{4}{2^n}$ en $w_n = \tfrac{3}{2^n}$, want $\sum \tfrac{12}{4^n} = 4$. Wel als $u_1 = 4$, $w_1 = 3$ en alle andere termen 0 zijn.
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Er is geen rekenregel voor producten. Probeer het met $u_n = \tfrac{4}{2^n}$ en $w_n = \tfrac{3}{2^n}$.
+        - antwoord: 2
+          uitleg: |-
+            Meestal klopt het niet, maar zoek eens een voorbeeld met bijna alleen nullen.
+      sectie: 2
+    - opgave: |-
+        $\sum u_n$ convergeert, en $s_n > 5$ voor elke $n$. Dan is de som groter dan 5.
+      antwoord: |-
+        (B) soms: niet bij $s_n = 5 + \tfrac1n$, want dan is de som 5; wel bij $s_n = 6 + \tfrac1n$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            De partieelsommen kunnen dalen naar 5 zonder 5 te bereiken. Dan is de som precies 5.
+      sectie: 1
+    - opgave: |-
+        De reeks met haakjes $(u_1 + u_2) + (u_3 + u_4) + \cdots$ convergeert. Dan convergeert ook $\sum u_n$.
+      antwoord: |-
+        (B) soms: niet bij $1 - 1 + 1 - 1 + \cdots$, want met haakjes staat er $0 + 0 + \cdots$; wel bij $\sum \tfrac{1}{2^n}$
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              altijd
+            - |-
+              soms
+            - |-
+              nooit
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Met haakjes zie je alleen $s_2$, $s_4$, $s_6$, \ldots\ Denk aan $1 - 1 + 1 - 1 + \cdots$
+      sectie: 1
+
 - id: b1-param
   soort: bundel
   niveau: 2
@@ -867,6 +1765,127 @@
       antwoord: |-
         de som is $\tfrac{(1/2)^m}{1/2} = \tfrac{1}{2^{m-1}}$, dus $m = 7$
       nakijken: {getal: 7}
+
+- id: b1-welkesom
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Een onbekende bepalen
+  sectie: 1
+  tags: [parameter, meetkundige reeks]
+  opgave: |-
+    Welke waarden kan de som van een convergente meetkundige reeks aannemen? Alle termen zijn reële getallen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        De eerste term is 1. Dan kan de som elk getal groter dan $g$ zijn, maar geen ander getal. Bepaal~$g$.
+      antwoord: |-
+        $\tfrac{1}{1 - q}$ met $-1 < q < 1$: de noemer ligt tussen 0 en 2, dus de som is groter dan $g = \tfrac12$
+      nakijken: {getal: 0.5}
+      fouten:
+        - antwoord: 1
+          uitleg: |-
+            Dat geldt alleen als $q$ positief is. Bij een negatief quotiënt is de som kleiner dan de eerste term.
+    - opgave: |-
+        De eerste term is 10. Wat is het kleinste natuurlijke getal dat de som kan zijn?
+      antwoord: |-
+        de som is groter dan $5$, dus $6$, met $q = -\tfrac23$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 5
+          uitleg: |-
+            Dan zou $q = -1$ zijn, en dan divergeert de reeks.
+        - antwoord: 11
+          uitleg: |-
+            Het quotiënt mag ook negatief zijn.
+    - opgave: |-
+        De som is 8. Hoe groot kan de tweede term hoogstens zijn?
+      antwoord: |-
+        de eerste term is $8(1 - q)$, de tweede $8q(1 - q)$: een parabool met top bij $q = \tfrac12$, en daar is de tweede term $2$
+      nakijken: {getal: 2}
+    - opgave: |-
+        De som is 8 en de tweede term is $-10$. Hoeveel zulke reeksen zijn er?
+      antwoord: |-
+        $8q(1 - q) = -10$ geeft $q = \tfrac{1 \pm \sqrt6}{2}$. Alleen $q \approx -0{,}72$ ligt tussen $-1$ en 1, dus er is $1$ reeks.
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 2
+          uitleg: |-
+            De vergelijking heeft twee oplossingen, maar bij $q \approx 1{,}72$ divergeert de reeks.
+
+- id: b1-driehoekstabel
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 2
+  tags: [denkopgave, meetkundige reeks, tabel]
+  figuur:
+    opties: |-
+      6cm
+    code: |-
+      {\renewcommand{\arraystretch}{1.5}$\begin{array}{r|ccccc}
+      \text{rij 1} & \tfrac13 & \tfrac19 & \tfrac1{27} & \tfrac1{81} & \cdots \\
+      \text{rij 2} & & \tfrac19 & \tfrac1{27} & \tfrac1{81} & \cdots \\
+      \text{rij 3} & & & \tfrac1{27} & \tfrac1{81} & \cdots \\
+      \text{rij 4} & & & & \tfrac1{81} & \cdots \\
+      \vdots & & & & & \ddots
+      \end{array}$}
+  opgave: |-
+    De tabel loopt eindeloos door, naar rechts en naar onder. Alle getallen zijn positief, en dan mag je ze zowel per kolom als per rij optellen: het totaal is hetzelfde.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Tel eerst elke kolom op. Welke reeks krijg je?
+      antwoord: |-
+        (C): in kolom $n$ staat $n$ keer $\tfrac{1}{3^n}$
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $\sominf{n=1} \tfrac{1}{3^n}$
+            - |-
+              $\sominf{n=1} \tfrac{1}{n\,3^n}$
+            - |-
+              $\sominf{n=1} \tfrac{n}{3^n}$
+            - |-
+              $\sominf{n=1} \tfrac{n}{3^{n-1}}$
+      fouten:
+        - antwoord: 0
+          uitleg: |-
+            Dat is alleen de eerste rij.
+    - opgave: |-
+        Bereken de som van rij 3.
+      antwoord: |-
+        $\dfrac{1/27}{1 - 1/3} = \tfrac1{18}$
+      nakijken: {getal: 0.05556, tol: 0.0001}
+      fouten:
+        - antwoord: 0.5
+          uitleg: |-
+            Dat is de som van rij 1. Rij 3 begint pas bij $\tfrac1{27}$.
+    - opgave: |-
+        Bereken $\displaystyle\sominf{n=1} \frac{n}{3^n}$ met de sommen van de rijen.
+      antwoord: |-
+        $\tfrac12 + \tfrac16 + \tfrac1{18} + \cdots = \dfrac{1/2}{1 - 1/3} = \tfrac34$
+      nakijken: {getal: 0.75}
+    - opgave: |-
+        Bereken $\displaystyle\sominf{n=1} \frac{2n - 1}{3^n}$.
+      antwoord: |-
+        $2 \cdot \tfrac34 - \tfrac12 = 1$
+      nakijken: {getal: 1}
+      fouten:
+        - antwoord: 1.5
+          uitleg: |-
+            Je vergat $-\sominf{n=1} \tfrac{1}{3^n} = -\tfrac12$.
+        - antwoord: 0.5
+          uitleg: |-
+            Je trok 1 af, maar $\sominf{n=1} \tfrac{1}{3^n}$ is $\tfrac12$.
+    - opgave: |-
+        Vervang $\tfrac13$ door $q$, met $0 < q < 1$. Voor welke $q$ is $\displaystyle\sominf{n=1} n\,q^n$ precies het dubbele van $\displaystyle\sominf{n=1} q^n$?
+      antwoord: |-
+        de rijsommen geven $\dfrac{q}{(1 - q)^2}$. Dat is $\dfrac{2q}{1 - q}$ als $\dfrac{1}{1 - q} = 2$, dus $q = \tfrac12$
+      nakijken: {getal: 0.5}
 
 - id: b1-denk
   soort: bundel
