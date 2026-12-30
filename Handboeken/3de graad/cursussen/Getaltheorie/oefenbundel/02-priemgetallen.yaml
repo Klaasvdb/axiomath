@@ -65,6 +65,64 @@
         waar
       nakijken: {waar: true}
 
+- id: b2-zeefstop
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Priemgetallen herkennen
+  sectie: 1
+  tags: [priemgetal, grafiek, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.54]
+        \foreach \r in {0,...,9}{\foreach \k in {1,...,12}{%
+          \pgfmathtruncatemacro{\g}{12*\r+\k}%
+          \pgfmathtruncatemacro{\weg}{\g>5 && (mod(\g,2)==0 || mod(\g,3)==0 || mod(\g,5)==0) || \g==4}%
+          \ifnum\g>1
+            \ifnum\weg=1
+              \getalvak[black!14]{\k}{9-\r}{\g}
+              \draw[black!45] (\k+.12,9.12-\r) -- (\k+.88,9.88-\r);
+            \else
+              \getalvak{\k}{9-\r}{\g}
+            \fi
+          \fi}}
+      \end{tikzpicture}
+  opgave: |-
+    Iemand zoekt alle priemgetallen tot en met 120 met de zeef van Eratosthenes, maar is te vroeg gestopt. De grijze getallen zijn al geschrapt.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Van welke priemgetallen zijn de veelvouden al geschrapt?
+      antwoord: |-
+        $2$, $3$ en $5$
+      nakijken: {getallen: [2, 3, 5], volgorde: vrij}
+    - opgave: |-
+        Met welk priemgetal moet je nog zeven voor de zeef klaar is?
+      antwoord: |-
+        alleen met $7$: het volgende priemgetal is $11$, en $11^2 = 121 > 120$
+      nakijken: {getal: 7}
+    - opgave: |-
+        Welke getallen schrap je dan nog?
+      antwoord: |-
+        $49$, $77$, $91$ en $119$
+      nakijken: {getallen: [49, 77, 91, 119], volgorde: vrij}
+      fouten:
+        - antwoord: [49, 77, 91]
+          uitleg: |-
+            Kijk ook voorbij 100: $119 = 7 \cdot 17$.
+        - antwoord: [49, 77, 119]
+          uitleg: |-
+            $91$ lijkt een priemgetal, maar $91 = 7 \cdot 13$.
+    - opgave: |-
+        In de figuur staan nog 34 witte vakjes. Hoeveel priemgetallen zijn er tot en met 120?
+      antwoord: |-
+        $34 - 4 = 30$
+      nakijken: {getal: 30}
+      fouten:
+        - antwoord: 34
+          uitleg: |-
+            Vier van de witte getallen moet je nog schrappen.
+
 - id: b2-test
   soort: bundel
   niveau: 1
@@ -102,6 +160,155 @@
       antwoord: |-
         $\sqrt{10000} \approx 100$: tot en met $97$
       nakijken: {getal: 97}
+
+- id: b2-stoppen
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Een priemtest
+  sectie: 1
+  tags: [priemgetal, priemtest, fout zoeken]
+  opgave: |-
+    Tot waar moet je testen?
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Noor deelt $1271$ door alle priemgetallen van $2$ tot en met $29$. Geen enkele rest is $0$, en ze besluit dat $1271$ een priemgetal is. Welk priemgetal moest ze nog proberen?
+      antwoord: |-
+        $31$: $\sqrt{1271} \approx 35{,}7$, en $1271 = 31 \cdot 41$ is samengesteld
+      nakijken: {getal: 31}
+    - opgave: |-
+        Daan toont aan dat $907$ een priemgetal is. Hij deelt door alle $154$ priemgetallen die kleiner zijn dan $907$. Hoeveel delingen volstaan?
+      antwoord: |-
+        $\sqrt{907} \approx 30{,}1$, dus de priemgetallen van $2$ tot en met $29$: $10$ delingen
+      nakijken: {getal: 10}
+      fouten:
+        - antwoord: 29
+          uitleg: |-
+            Je deelt niet door elk getal, alleen door de priemgetallen tot en met $29$. Tel ze.
+        - antwoord: 11
+          uitleg: |-
+            $31$ hoeft niet meer: $31^2 = 961 > 907$.
+    - opgave: |-
+        Waar of niet waar? Een getal tussen $2000$ en $2200$ zonder priemdeler tot en met $43$ is zeker een priemgetal.
+      antwoord: |-
+        waar: het volgende priemgetal is $47$, en $47^2 = 2209 > 2200$
+      nakijken: {waar: true}
+    - opgave: |-
+        Wat is het kleinste samengestelde getal waarvan alle priemdelers groter zijn dan $30$?
+      antwoord: |-
+        $31^2 = 961$
+      nakijken: {getal: 961}
+      fouten:
+        - antwoord: 1147
+          uitleg: |-
+            De twee priemfactoren mogen gelijk zijn.
+
+- id: b2-rijbouw
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Oneindig veel priemgetallen
+  sectie: 2
+  tags: [priemgetal, inzicht]
+  opgave: |-
+    Met het idee van Euclides maak je een rij priemgetallen. Kies een eerste priemgetal. Herhaal dan telkens: vermenigvuldig alle getallen die al in de rij staan, tel er 1 bij, en zet de kleinste priemdeler van dat resultaat achteraan in de rij.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Begin met $5$. Welke drie getallen komen erbij? Online geef je ze in volgorde.
+      antwoord: |-
+        $5 + 1 = 6$, $5 \cdot 2 + 1 = 11$ en $5 \cdot 2 \cdot 11 + 1 = 111 = 3 \cdot 37$: erbij komen $2$, $11$ en $3$
+      nakijken: {getallen: [2, 11, 3]}
+      fouten:
+        - antwoord: [2, 11, 37]
+          uitleg: |-
+            $111 = 3 \cdot 37$: neem de kleinste priemdeler.
+        - antwoord: [2, 11, 111]
+          uitleg: |-
+            $111$ is geen priemgetal: de som van de cijfers is $3$.
+    - opgave: |-
+        Begin met $13$. Welke drie getallen komen erbij? Online geef je ze in volgorde.
+      antwoord: |-
+        $13 + 1 = 14$, $13 \cdot 2 + 1 = 27$ en $13 \cdot 2 \cdot 3 + 1 = 79$: erbij komen $2$, $3$ en $79$
+      nakijken: {getallen: [2, 3, 79]}
+      fouten:
+        - antwoord: [2, 27, 703]
+          uitleg: |-
+            $27$ is geen priemgetal: neem de kleinste priemdeler, $3$.
+    - opgave: |-
+        Waar of niet waar? In zo'n rij is elk getal vanaf het derde groter dan het getal ervoor.
+      antwoord: |-
+        niet waar: bij a komt $3$ na $11$
+      nakijken: {waar: false}
+    - opgave: |-
+        Waar of niet waar? Hetzelfde priemgetal kan twee keer in zo'n rij staan.
+      antwoord: |-
+        niet waar: deel je het product plus 1 door een getal uit de rij, dan is de rest $1$
+      nakijken: {waar: false}
+    - opgave: |-
+        Je begint met een oneven priemgetal. Welk getal komt er dan altijd als eerste bij? Waarom?
+      antwoord: |-
+        $2$, want een oneven getal plus 1 is even
+      nakijken: {getal: 2}
+
+- id: b2-min1
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Oneindig veel priemgetallen
+  sectie: 2
+  tags: [priemgetal, bewijs, fout zoeken]
+  figuur:
+    code: |-
+      \renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}r@{\quad}>{\RaggedRight\arraybackslash}p{6.4cm}@{}}
+        (1) & Neem de eerste $k$ priemgetallen $p_1, p_2, \ldots, p_k$, met $k \geqslant 2$. \\
+        (2) & Noem $N = p_1 p_2 \cdots p_k - 1$. \\
+        (3) & Geen enkel van die $k$ priemgetallen is een deler van $N$. \\
+        (4) & Dus $N$ is een priemgetal. \\
+        (5) & $N$ is groter dan $p_k$, dus er is een priemgetal groter dan $p_k$.
+      \end{tabular}
+  opgave: |-
+    Een leerling bewijst dat er oneindig veel priemgetallen zijn met het product min 1, in plaats van plus 1. Eén regel volgt niet uit de vorige regels.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welke regel? Geef het nummer.
+      antwoord: |-
+        regel $4$: $N$ kan een product zijn van priemgetallen die niet in de lijst staan
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Regel (3) klopt: deelt $p$ het product en ook $N$, dan deelt $p$ hun verschil, en dat is $1$.
+        - antwoord: 5
+          uitleg: |-
+            Regel (5) volgt wel uit regel (4). De fout staat vroeger.
+    - opgave: |-
+        Bereken $N$ voor $k = 4$ en ontbind $N$. Online geef je de priemfactoren van $N$.
+      antwoord: |-
+        $N = 2 \cdot 3 \cdot 5 \cdot 7 - 1 = 209 = 11 \cdot 19$
+      nakijken: {getallen: [11, 19], volgorde: vrij}
+    - opgave: |-
+        Wat is de rest als je $N$ deelt door $p_k$?
+      antwoord: |-
+        (C) $p_k - 1$: $N = p_k (p_1 \cdots p_{k - 1} - 1) + p_k - 1$, en een rest is nooit negatief
+      nakijken:
+        keuze:
+          juist: 2
+          opties:
+            - |-
+              $-1$
+            - |-
+              $1$
+            - |-
+              $p_k - 1$
+            - |-
+              $p_1 p_2 \cdots p_{k - 1} - 1$
+    - opgave: |-
+        Verbeter regel (4) en (5), zodat het bewijs klopt.
+      antwoord: |-
+        (4) $N \geqslant 5$ heeft een priemdeler $p$. (5) Volgens (3) is $p$ geen van $p_1, \ldots, p_k$. Dat zijn alle priemgetallen tot en met $p_k$, dus $p > p_k$.
 
 - id: b2-ontbind
   soort: bundel
@@ -166,6 +373,116 @@
         $3^{2} \cdot 5 \cdot 11 \cdot 13$
       nakijken: {getallen: [3, 3, 5, 11, 13], volgorde: vrij}
 
+- id: b2-boom
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Ontbinden in priemfactoren
+  sectie: 3
+  tags: [priemontbinding, inzicht]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.05cm,y=.95cm,font=\small,
+          knoop/.style={draw=accent,rounded corners=2pt,inner sep=3pt,minimum width=6mm},
+          blad/.style={draw=accent,thick,fill=accent!14,circle,inner sep=1pt,minimum size=5.6mm}]
+        \node[knoop] (A) at (3,3) {$A$};
+        \node[knoop] (B) at (1.5,2) {$B$};
+        \node[knoop] (z) at (4.5,2) {$77$};
+        \node[knoop] (v) at (.5,1) {$4$};
+        \node[knoop] (d) at (2.5,1) {$15$};
+        \node[blad] (e) at (4,1) {$7$};
+        \node[blad] (f) at (5,1) {$D$};
+        \node[blad] (g) at (0,0) {$2$};
+        \node[blad] (h) at (1,0) {$C$};
+        \node[blad] (i) at (2,0) {$3$};
+        \node[blad] (j) at (3,0) {$5$};
+        \foreach \p/\q in {A/B,A/z,B/v,B/d,z/e,z/f,v/g,v/h,d/i,d/j}{\draw[grijs] (\p) -- (\q);}
+      \end{tikzpicture}
+  opgave: |-
+    In de boom is elk getal het product van de twee getallen eronder. Een tak stopt bij een priemgetal, in een cirkel. Vier getallen zijn vervangen door een letter.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bepaal $C$ en $D$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $C = 2$ en $D = 11$
+      nakijken: {getallen: [2, 11]}
+    - opgave: |-
+        Bepaal $A$ en $B$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $A = 60 \cdot 77 = 4620$ en $B = 4 \cdot 15 = 60$
+      nakijken: {getallen: [4620, 60]}
+    - opgave: |-
+        Teken een andere boom voor $A$, die begint met $66 \cdot 70$. Welke getallen staan er in de cirkels?
+      antwoord: |-
+        dezelfde: $2$, $2$, $3$, $5$, $7$ en $11$, want de ontbinding is uniek
+      nakijken: {getallen: [2, 2, 3, 5, 7, 11], volgorde: vrij}
+    - opgave: |-
+        Met welk natuurlijk getal vermenigvuldig je $A$ minstens om een veelvoud van $72$ te krijgen?
+      antwoord: |-
+        $A = 2^2 \cdot 3 \cdot 5 \cdot 7 \cdot 11$ en $72 = 2^3 \cdot 3^2$: nog één factor 2 en één factor 3, dus met $6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 72
+          uitleg: |-
+            Dat werkt, maar $A$ bevat al een deel van de factoren van 72.
+    - opgave: |-
+        Wat is het kleinste getal waarvan de boom $7$ cirkels heeft?
+      antwoord: |-
+        zeven keer de kleinste priemfactor: $2^7 = 128$
+      nakijken: {getal: 128}
+      fouten:
+        - antwoord: 510510
+          uitleg: |-
+            De priemfactoren hoeven niet verschillend te zijn.
+
+- id: b2-kwadraat
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Kwadraten en derdemachten
+  sectie: 3
+  tags: [priemontbinding, inzicht]
+  opgave: |-
+    Kijk naar de exponenten in de priemontbinding. Alle letters zijn natuurlijke getallen, niet $0$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de kleinste $k$ waarvoor $2^5 \cdot 3^2 \cdot 5 \cdot 7^4 \cdot k$ een kwadraat is?
+      antwoord: |-
+        elke exponent moet even zijn: $k = 2 \cdot 5 = 10$
+      nakijken: {getal: 10}
+    - opgave: |-
+        Wat is de kleinste $k$ waarvoor $600 \cdot k$ een derdemacht is?
+      antwoord: |-
+        $600 = 2^3 \cdot 3 \cdot 5^2$, en elke exponent moet een drievoud zijn: $k = 3^2 \cdot 5 = 45$
+      nakijken: {getal: 45}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            Dan is $600 \cdot k$ een kwadraat, geen derdemacht.
+        - antwoord: 15
+          uitleg: |-
+            De exponent van 3 moet een drievoud worden: $3 \cdot 3^2 = 3^3$.
+    - opgave: |-
+        Hoeveel getallen van $1$ tot en met $5000$ zijn tegelijk een kwadraat en een derdemacht?
+      antwoord: |-
+        elke exponent is een zesvoud: $1^6$, $2^6$, $3^6$ en $4^6 = 4096$, dus $4$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            Vergeet $1$ niet.
+    - opgave: |-
+        Wat is het kleinste getal $n$ waarvoor $\tfrac n2$ een kwadraat is en $\tfrac n5$ een derdemacht?
+      antwoord: |-
+        exponent van 2: oneven en een drievoud, dus $3$; exponent van 5: even en 1 meer dan een drievoud, dus $4$. Zo is $n = 2^3 \cdot 5^4 = 5000$
+      nakijken: {getal: 5000}
+    - opgave: |-
+        Toon aan: als $ab$ een kwadraat is en $\ggd(a, b) = 1$, dan zijn $a$ en $b$ allebei een kwadraat.
+      antwoord: |-
+        Een priemfactor van $a$ komt niet voor in $b$. Zijn exponent in $a$ is dus die in $ab$, en die is even. Alle exponenten in $a$ zijn even, dus $a$ is een kwadraat. Voor $b$ gaat het net zo.
+
 - id: b2-delers
   soort: bundel
   niveau: 2
@@ -229,6 +546,160 @@
         $997$: $(1 + 1) = 2$
       nakijken: {getal: 2}
 
+- id: b2-delersrooster
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het aantal delers
+  sectie: 4
+  tags: [delers, priemontbinding, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=1.15cm,y=1cm,font=\small]
+        \foreach \i in {0,...,4}{\draw[lijngrijs] (\i,0) -- (\i,2);}
+        \foreach \j in {0,1,2}{\draw[lijngrijs] (0,\j) -- (4,\j);}
+        \foreach \i in {0,...,4}{\foreach \j in {0,1,2}{\fill[accent] (\i,\j) circle (2pt);}}
+        \node[below left,inner sep=2pt] at (0,0) {$1$};
+        \node[above right,inner sep=2pt] at (4,2) {$n$};
+        \node[above right,inner sep=2.5pt] at (3,1) {$P$};
+        \draw[->,fel!85!black,thick] (.12,-.3) -- (.88,-.3) node[midway,below] {${}\cdot 2$};
+        \draw[->,fel!85!black,thick] (-.42,.12) -- (-.42,.88) node[midway,left] {${}\cdot 7$};
+      \end{tikzpicture}
+  opgave: |-
+    Elk punt van het rooster stelt een getal voor. Linksonder staat $1$. Een stap naar rechts is maal 2, een stap naar boven is maal 7. Zo zie je alle delers van $n$.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Welk getal is $n$?
+      antwoord: |-
+        $n = 2^4 \cdot 7^2 = 784$
+      nakijken: {getal: 784}
+      fouten:
+        - antwoord: 10976
+          uitleg: |-
+            Tel de stappen, niet de punten: 4 stappen naar rechts en 2 naar boven.
+    - opgave: |-
+        Hoeveel punten van het rooster zijn een deler van $P$?
+      antwoord: |-
+        de punten links van en onder $P$, met $P$ zelf en de punten op dezelfde lijn: $(3 + 1)(1 + 1) = 8$
+      nakijken: {getal: 8}
+    - opgave: |-
+        Hoeveel punten van het rooster zijn een veelvoud van $P$?
+      antwoord: |-
+        $2 \cdot 2 = 4$: $P = 56$, $112$, $392$ en $784$
+      nakijken: {getal: 4}
+      fouten:
+        - antwoord: 3
+          uitleg: |-
+            $P$ is ook een veelvoud van zichzelf.
+        - antwoord: 1
+          uitleg: |-
+            Ook de punten recht boven en recht naast $P$ zijn veelvouden, en $P$ zelf.
+    - opgave: |-
+        Welk getal $Q$ van het rooster voldoet aan \mbox{$P \cdot Q = n$}? Waar ligt $Q$ tegenover $P$?
+      antwoord: |-
+        $Q = 2^1 \cdot 7^1 = 14$: het spiegelbeeld van $P$ ten opzichte van het midden van het rooster
+      nakijken: {getal: 14}
+
+- id: b2-delersterug
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het aantal delers
+  sectie: 4
+  tags: [delers, priemontbinding, inzicht]
+  opgave: |-
+    Het aantal positieve delers is gekend. Zoek het getal.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Het getal $2^k \cdot 3^2 \cdot 5$ heeft precies $42$ delers. Bepaal $k$.
+      antwoord: |-
+        $(k + 1) \cdot 3 \cdot 2 = 42$, dus $k = 6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            De factor is $k + 1$, niet $k$.
+    - opgave: |-
+        Een getal heeft precies $10$ delers, en zijn priemfactoren zijn precies $2$ en $5$. Welke getallen kunnen dat zijn?
+      antwoord: |-
+        $10 = 5 \cdot 2$, dus de exponenten zijn $4$ en $1$: $2^4 \cdot 5 = 80$ of $2 \cdot 5^4 = 1250$
+      nakijken: {getallen: [80, 1250], volgorde: vrij}
+      fouten:
+        - antwoord: [80]
+          uitleg: |-
+            De exponent 4 kan ook bij de priemfactor 5 staan.
+    - opgave: |-
+        Hoeveel getallen van $1$ tot en met $200$ hebben precies $3$ delers?
+      antwoord: |-
+        alleen het kwadraat van een priemgetal: $4$, $9$, $25$, $49$, $121$ en $169$, dus $6$
+      nakijken: {getal: 6}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Niet elk kwadraat: $16$ heeft 5 delers.
+    - opgave: |-
+        Een getal $n$ heeft precies $6$ delers. Hoeveel delers heeft $n^2$?
+      antwoord: |-
+        (D) $n = p^5$ geeft $n^2 = p^{10}$ met $11$ delers, en $n = p^2 q$ geeft $n^2 = p^4 q^2$ met $15$ delers
+      nakijken:
+        keuze:
+          juist: 3
+          opties:
+            - |-
+              altijd $11$
+            - |-
+              altijd $12$
+            - |-
+              altijd $15$
+            - |-
+              $11$ of $15$
+
+- id: b2-faculteit
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Priemfactoren van een faculteit
+  sectie: 4
+  tags: [priemontbinding, faculteit, inzicht]
+  opgave: |-
+    Tel priemfactoren zonder de faculteit uit te rekenen.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Wat is de exponent van $3$ in de priemontbinding van $40!$?
+      antwoord: |-
+        $13$ drievouden, $4$ negenvouden en $1$ veelvoud van 27: $13 + 4 + 1 = 18$
+      nakijken: {getal: 18}
+      fouten:
+        - antwoord: 13
+          uitleg: |-
+            Een veelvoud van 9 levert een extra factor 3, en 27 nog een.
+    - opgave: |-
+        Wat is de grootste $k$ waarvoor $18^k$ een deler is van $40!$?
+      antwoord: |-
+        $18^k = 2^k \cdot 3^{2k}$. De exponent van 3 is $18$, dus $2k \leqslant 18$. De exponent van 2 is $38$, meer dan genoeg. Dus $k = 9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Elke factor 18 gebruikt twee factoren 3.
+    - opgave: |-
+        Wat is de kleinste $n$ waarvoor $n!$ eindigt op minstens $10$ nullen?
+      antwoord: |-
+        $44!$ heeft $8 + 1 = 9$ factoren 5, en $45!$ heeft er $9 + 1 = 10$: $n = 45$
+      nakijken: {getal: 45}
+      fouten:
+        - antwoord: 50
+          uitleg: |-
+            $25$ levert twee factoren 5.
+    - opgave: |-
+        Waar of niet waar? Er is een $n$ waarvoor $n!$ op precies $5$ nullen eindigt.
+      antwoord: |-
+        niet waar: $24!$ eindigt op $4$ nullen en $25!$ op $6$, want $25 = 5^2$
+      nakijken: {waar: false}
+
 - id: b2-ggdkgv
   soort: bundel
   niveau: 1
@@ -271,6 +742,80 @@
       antwoord: |-
         ggd $12$, kgv $720$
       nakijken: {getallen: [12, 720]}
+
+- id: b2-cirkels
+  soort: bundel
+  niveau: 1
+  thema: |-
+    Ggd en kgv
+  sectie: 4
+  tags: [ggd, kgv, priemontbinding, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[scale=.92,font=\small]
+        \fill[accent!12] (0,0) circle (1.5);
+        \fill[accent!12] (1.9,0) circle (1.5);
+        \begin{scope}\clip (0,0) circle (1.5);\fill[accent!30] (1.9,0) circle (1.5);\end{scope}
+        \draw[accent,thick] (0,0) circle (1.5);
+        \draw[accent,thick] (1.9,0) circle (1.5);
+        \node at (-1.25,1.35) {$a$};
+        \node at (3.15,1.35) {$b$};
+        \node at (-.65,.6) {$2$};
+        \node at (-.95,-.1) {$3$};
+        \node at (-.4,-.7) {$3$};
+        \node at (.95,.65) {$2$};
+        \node at (.95,0) {$2$};
+        \node at (.95,-.65) {$5$};
+        \node at (2.55,.5) {$5$};
+        \node at (2.55,-.5) {$7$};
+      \end{tikzpicture}
+  opgave: |-
+    In de linkercirkel staan de priemfactoren van $a$, in de rechtercirkel die van $b$, elk zo vaak als ze voorkomen. In het midden staan de factoren die $a$ en $b$ gemeen hebben.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Bereken $a$ en $b$. Online geef je ze in die volgorde.
+      antwoord: |-
+        $a = 2^3 \cdot 3^2 \cdot 5 = 360$ en $b = 2^2 \cdot 5^2 \cdot 7 = 700$
+      nakijken: {getallen: [360, 700]}
+      fouten:
+        - antwoord: [18, 35]
+          uitleg: |-
+            De factoren in het midden horen bij $a$ en ook bij $b$.
+    - opgave: |-
+        Lees $\ggd(a, b)$ en $\kgv(a, b)$ af. Online geef je eerst de ggd.
+      antwoord: |-
+        ggd: het midden, $2^2 \cdot 5 = 20$; kgv: alle factoren in de figuur, $2^3 \cdot 3^2 \cdot 5^2 \cdot 7 = 12\,600$
+      nakijken: {getallen: [20, 12600]}
+      fouten:
+        - antwoord: [20, 252000]
+          uitleg: |-
+            Dat is $a \cdot b$: tel de factoren in het midden maar één keer.
+        - antwoord: [20, 630]
+          uitleg: |-
+            De factoren in het midden horen ook bij het kgv.
+    - opgave: |-
+        Vervang $a$ door $7a$ en teken de figuur opnieuw. Wat worden de ggd en het kgv? Online geef je eerst de ggd.
+      antwoord: |-
+        de factor $7$ schuift naar het midden: ggd $140$, en het kgv blijft $12\,600$
+      nakijken: {getallen: [140, 12600]}
+      fouten:
+        - antwoord: [140, 88200]
+          uitleg: |-
+            $b$ heeft al een factor 7, dus het kgv krijgt er geen bij.
+        - antwoord: [20, 88200]
+          uitleg: |-
+            $b$ heeft ook een factor 7: die komt in het midden.
+    - opgave: |-
+        Van twee andere getallen is de ggd $12$ en het kgv $360$. Het ene getal is $72$. Bepaal het andere.
+      antwoord: |-
+        $\tfrac{12 \cdot 360}{72} = 60$
+      nakijken: {getal: 60}
+    - opgave: |-
+        Waar of niet waar? Er zijn twee getallen met ggd $12$ en kgv $90$.
+      antwoord: |-
+        niet waar: de ggd deelt beide getallen en dus ook hun kgv, maar $12 \ndeelt 90$
+      nakijken: {waar: false}
 
 - id: b2-gaten
   soort: bundel
@@ -356,6 +901,47 @@
         waar: de stelling van Bertrand (bewezen door Chebyshev)
       nakijken: {waar: true}
 
+- id: b2-altijd
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Waar of niet waar
+  tags: [priemgetal, priemontbinding, inzicht]
+  opgave: |-
+    De letters $p$ en $q$ zijn verschillende priemgetallen, en $n$ is een natuurlijk getal, niet $0$. Is de uitspraak altijd, soms of nooit waar? Verklaar.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        $p + q$ is een priemgetal.
+      sectie: 1
+      antwoord: |-
+        (B) soms: $2 + 3 = 5$ wel, $3 + 5 = 8$ niet
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 1}}
+    - opgave: |-
+        $pq$ is een kwadraat.
+      sectie: 3
+      antwoord: |-
+        (C) nooit: de exponent van $p$ is $1$, en dat is oneven
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 2}}
+    - opgave: |-
+        $(p + 1)(q + 1)$ is een priemgetal.
+      sectie: 1
+      antwoord: |-
+        (C) nooit: het is een product van twee getallen die minstens $3$ zijn
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 2}}
+    - opgave: |-
+        $p^2$ heeft precies drie positieve delers.
+      sectie: 4
+      antwoord: |-
+        (A) altijd: $1$, $p$ en $p^2$
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 0}}
+    - opgave: |-
+        Als $p \deelt n^2$, dan $p^2 \deelt n$.
+      sectie: 3
+      antwoord: |-
+        (B) soms: wel voor $n = p^2$, niet voor $n = p$. Altijd waar is alleen $p \deelt n$.
+      nakijken: {keuze: {opties: [altijd, soms, nooit], juist: 1}}
+
 - id: b2-kgv
   soort: bundel
   niveau: 2
@@ -382,6 +968,190 @@
       antwoord: |-
         $\kgv(15, 12) = 60$ jaar
       nakijken: {getal: 60}
+
+- id: b2-scherm
+  soort: bundel
+  niveau: 2
+  thema: |-
+    Het kgv in context
+  sectie: 4
+  tags: [kgv, context, grafiek]
+  figuur:
+    code: |-
+      \begin{tikzpicture}[x=.62cm,y=.6cm,font=\scriptsize]
+        \foreach \i in {0,...,3}{%
+          \pgfmathtruncatemacro{\n}{\i+1}%
+          \draw[accent,thick,fill=accent!16] ({2.5*\i},1.3) rectangle ++(2.5,1);
+          \node at ({2.5*\i+1.25},1.8) {beeld \n};}
+        \foreach \i in {0,...,9}{\draw[grijs,fill=black!6] (\i,0) rectangle ++(1,1);
+          \pgfmathtruncatemacro{\n}{\i+1}\node at (\i+.5,.5) {\n};}
+        \node[above right,inner sep=2pt] at (0,2.3) {film: 24 beelden per seconde};
+        \node[below right,inner sep=2pt] at (0,0) {scherm: 60 verversingen per seconde};
+      \end{tikzpicture}
+  opgave: |-
+    Een scherm tekent zijn beeld een vast aantal keer per seconde opnieuw: dat is de verversingsfrequentie, in hertz (Hz). Een video \emph{past} op een scherm als die frequentie een veelvoud is van het aantal beelden per seconde van de video. Dan blijft elk beeld even lang staan.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Een film met $24$ beelden per seconde past niet op een scherm van $60$ Hz. Beeld 1 en verversing 1 beginnen samen. Na hoeveel beelden en hoeveel verversingen beginnen ze voor het eerst opnieuw samen? Online geef je eerst het aantal beelden.
+      antwoord: |-
+        na $2$ beelden en $5$ verversingen: $\tfrac{24}{60} = \tfrac25$
+      nakijken: {getallen: [2, 5]}
+      fouten:
+        - antwoord: [4, 10]
+          uitleg: |-
+            Dat klopt ook, maar het is niet de eerste keer.
+    - opgave: |-
+        Welke van deze aantallen beelden per seconde passen op een scherm van $144$ Hz: $24$, $25$, $30$, $48$, $60$?
+      antwoord: |-
+        $24$ en $48$, want $144 = 2^4 \cdot 3^2$ is geen veelvoud van $5$
+      nakijken: {getallen: [24, 48], volgorde: vrij}
+    - opgave: |-
+        Wat is de kleinste verversingsfrequentie, in Hz, waarop video's met $24$, $30$ en $60$ beelden per seconde allemaal passen?
+      antwoord: |-
+        $24 = 2^3 \cdot 3$, $30 = 2 \cdot 3 \cdot 5$ en $60 = 2^2 \cdot 3 \cdot 5$: $2^3 \cdot 3 \cdot 5 = 120$ (Hz)
+      nakijken: {getal: 120}
+      fouten:
+        - antwoord: 60
+          uitleg: |-
+            $60$ is geen veelvoud van $24$.
+    - opgave: |-
+        En als ook video's met $25$ beelden per seconde moeten passen?
+      antwoord: |-
+        $25 = 5^2$, dus $2^3 \cdot 3 \cdot 5^2 = 600$ (Hz)
+      nakijken: {getal: 600}
+      fouten:
+        - antwoord: 3000
+          uitleg: |-
+            $120$ heeft al één factor $5$, dus je hebt er nog maar één nodig.
+
+- id: b2-irrationaal
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 3
+  tags: [priemontbinding, bewijs, inzicht]
+  opgave: |-
+    We zoeken alle natuurlijke getallen $n \geqslant 1$ waarvoor $\sqrt n$ rationaal is.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem een natuurlijk getal $m \geqslant 1$. Welke exponenten kan het priemgetal $5$ hebben in de priemontbinding van $5m^2$?
+      antwoord: |-
+        (B) elk oneven getal: in $m^2$ is de exponent van 5 even ($0$, $2$, $4$, \ldots), en er komt 1 bij
+      nakijken:
+        keuze:
+          juist: 1
+          opties:
+            - |-
+              alleen 1
+            - |-
+              elk oneven getal
+            - |-
+              elk even getal
+            - |-
+              elk getal vanaf 1
+    - opgave: |-
+        Stel dat $\sqrt n = \tfrac ab$ met $a, b \in \N_0$. Toon aan dat $n$ een kwadraat is.
+      antwoord: |-
+        Dan is $nb^2 = a^2$. Neem een priemgetal $p$ met exponent $e$ in $n$, $f$ in $b$ en $g$ in $a$. Omdat de ontbinding uniek is, geldt $e + 2f = 2g$, dus $e$ is even. Alle exponenten in $n$ zijn even, dus $n$ is een kwadraat.
+    - opgave: |-
+        Hoeveel van de getallen $\sqrt1, \sqrt2, \sqrt3, \ldots, \sqrt{200}$ zijn irrationaal?
+      antwoord: |-
+        $14^2 = 196$, dus er zijn $14$ kwadraten: $200 - 14 = 186$
+      nakijken: {getal: 186}
+      fouten:
+        - antwoord: 14
+          uitleg: |-
+            Dat is het aantal rationale getallen in de rij.
+    - opgave: |-
+        Hoeveel van de getallen $\sqrt[3]1, \sqrt[3]2, \sqrt[3]3, \ldots, \sqrt[3]{200}$ zijn rationaal? Pas je redenering van b aan.
+      antwoord: |-
+        nu is $e + 3f = 3g$, dus $e$ is een drievoud: alleen de derdemachten $1$, $8$, $27$, $64$ en $125$, dus $5$
+      nakijken: {getal: 5}
+
+- id: b2-delersproduct
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [delers, bewijs, inzicht]
+  opgave: |-
+    Noem $P(n)$ het product van alle positieve delers van $n$. Zo is \mbox{$P(4) = 1 \cdot 2 \cdot 4 = 8$}.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Schrijf $P(28)$ als macht van $28$. Wat is de exponent?
+      antwoord: |-
+        $(1 \cdot 28) \cdot (2 \cdot 14) \cdot (4 \cdot 7) = 28^3$: exponent $3$
+      nakijken: {getal: 3}
+      fouten:
+        - antwoord: 6
+          uitleg: |-
+            De zes delers vormen drie paren met product $28$.
+    - opgave: |-
+        Een getal $n$ heeft $t$ positieve delers. Toon aan dat $P(n)^2 = n^t$.
+      antwoord: |-
+        Doorloopt $d$ alle delers van $n$, dan doorloopt $\tfrac nd$ ze ook allemaal, in een andere volgorde. $P(n)^2$ is dus het product van alle $d \cdot \tfrac nd = n$, en dat zijn $t$ factoren $n$.
+    - opgave: |-
+        Schrijf $P(100)$ als macht van $10$. Wat is de exponent?
+      antwoord: |-
+        $100 = 2^2 \cdot 5^2$ heeft $9$ delers, dus $P(100)^2 = 100^9 = 10^{18}$ en $P(100) = 10^9$: exponent $9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            Dat is de exponent van $P(100)^2$.
+    - opgave: |-
+        Voor hoeveel getallen $n$ van $2$ tot en met $30$ is $P(n) = n^2$?
+      antwoord: |-
+        $n$ moet $4$ delers hebben, dus $n = pq$ of $n = p^3$: $6$, $10$, $14$, $15$, $21$, $22$, $26$ en $8$, $27$. Dat zijn er $9$
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 7
+          uitleg: |-
+            Ook $p^3$ heeft vier delers: $8$ en $27$ tellen mee.
+
+- id: b2-kwadraatverschil
+  soort: bundel
+  niveau: 3
+  thema: |-
+    Denkopgaven
+  sectie: 4
+  tags: [delers, priemontbinding, bewijs, inzicht]
+  opgave: |-
+    We zoeken natuurlijke getallen $x$ en $y$ met $x^2 - y^2 = n$, voor een oneven getal $n > 1$. Gebruik $x^2 - y^2 = (x - y)(x + y)$: elke oplossing hoort bij een ontbinding van $n$ in twee factoren.
+  lijst: enumerate
+  delen:
+    - opgave: |-
+        Neem $n = 45$. Welke waarden kan $x$ hebben?
+      antwoord: |-
+        $45 = 1 \cdot 45 = 3 \cdot 15 = 5 \cdot 9$, en $x$ is telkens de helft van de som: $23$, $9$ en $7$
+      nakijken: {getallen: [23, 9, 7], volgorde: vrij}
+      fouten:
+        - antwoord: [22, 6, 2]
+          uitleg: |-
+            Dat zijn de waarden van $y$.
+    - opgave: |-
+        Hoeveel oplossingen $(x, y)$ zijn er voor $n = 3^2 \cdot 5^2 \cdot 7$?
+      antwoord: |-
+        $3 \cdot 3 \cdot 2 = 18$ delers, dus $9$ paren en $9$ oplossingen
+      nakijken: {getal: 9}
+      fouten:
+        - antwoord: 18
+          uitleg: |-
+            $x - y$ is de kleinste van de twee delers: elk paar telt één keer.
+    - opgave: |-
+        Toon aan dat er precies één oplossing is als $n$ een oneven priemgetal $p$ is, en geef ze.
+      antwoord: |-
+        De enige ontbinding is $1 \cdot p$, dus $x - y = 1$ en $x + y = p$. Zo is $x = \tfrac{p + 1}{2}$ en $y = \tfrac{p - 1}{2}$, en dat zijn natuurlijke getallen omdat $p$ oneven is.
+    - opgave: |-
+        Ontbind $2491$ in priemfactoren zonder rekentoestel. Vertrek van $50^2 = 2500$.
+      antwoord: |-
+        $2491 = 50^2 - 3^2 = 47 \cdot 53$
+      nakijken: {getallen: [47, 53], volgorde: vrij}
 
 - id: b2-denk
   soort: bundel
