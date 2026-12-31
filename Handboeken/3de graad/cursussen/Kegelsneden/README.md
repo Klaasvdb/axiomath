@@ -63,7 +63,7 @@ Na te kijken door een leerkracht:
 
 - de uitleg bij *Waar of niet waar*, *Zoek de fout*, de bewijzen en de denkopgaven: die tekst is niet machinaal gecontroleerd;
 - de contexten: de banen van Mars, Pluto en Halley gebruiken afgeronde echte waarden, de andere gegevens zijn verzonnen;
-- de omvang: elk hoofdstuk heeft nu 215 tot 237 deelvragen, veel meer dan de richtlijn van 60 tot 100. Te beslissen of alles in de PDF komt, of een deel alleen online;
+- de omvang: elk hoofdstuk heeft nu 215 tot 237 deelvragen, veel meer dan de richtlijn van 60 tot 100. De extra oefeningen hebben `alleen_online: true` (beslist op 30 dec 2026) en staan niet in de gedrukte bundel;
 - de bladspiegel: de antwoorden staan dicht op elkaar in twee kolommen. De logs van de drie bundels zijn schoon (geen `Overfull`, ook geen `\vbox`).
 
 ## Na te kijken
